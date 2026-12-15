@@ -24,7 +24,7 @@ export const nav: NavGroup[] = [
   {
     title: "General",
     links: [
-      { title: "Introduction", href: "/" },
+      { title: "Introduction", href: "/introduction" },
       { title: "Quick start", href: "/quick-start" },
       { title: "Installation", href: "/installation" },
     ],

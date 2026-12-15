@@ -1,0 +1,59 @@
+/* O mundo tem 1440x810 e a câmera o amplia até 1920x1080: a interface sai maior que numa tela comum. */
+html {
+  scrollbar-gutter: auto;
+}
+
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #ffffff;
+  cursor: none;
+}
+
+textarea {
+  caret-animation: manual;
+}
+
+#world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 810px;
+  transform-origin: 0 0;
+}
+
+#backdrop {
+  position: absolute;
+  inset: -200px;
+  background: url("/scenery/calm-sea.jpg") center / cover;
+  filter: blur(14px) saturate(1.15);
+}
+
+/* A compressão do vídeo apaga as bordas claras: aqui elas são um tom mais escuras. */
+#window {
+  --border: #d6d6d6;
+  --input: #c9c9c9;
+
+  position: absolute;
+  inset: 44px 72px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 7px rgb(255 255 255 / 0.35),
+    0 30px 70px -20px rgb(10 30 50 / 0.45);
+}
+
+#cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  transform-origin: 4px 4px;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.28));
+  pointer-events: none;
+}

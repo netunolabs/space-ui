@@ -11,8 +11,8 @@ export function NotFound() {
         description="This page does not exist, or it moved."
       />
       <p className="doc-prose">
-        Go back to the <Link to="/">introduction</Link>, or use the search at
-        the top.
+        Go back to the <Link to="/introduction">introduction</Link>, or use the
+        search at the top.
       </p>
     </DocPage>
   )

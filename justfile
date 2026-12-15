@@ -25,6 +25,11 @@ storybook: _deps
 docs: _deps
     pnpm -C docs dev --port {{ docs_port }} --strictPort --host 127.0.0.1
 
+# Regrava o vídeo da home a partir da demo. Precisa do macOS e do `just docs` no ar em outro terminal.
+[doc("Regrava o vídeo da home (macOS, com o `just docs` no ar)")]
+film: _deps
+    bash docs/film/shoot.sh "http://127.0.0.1:{{ docs_port }}/film/index.html"
+
 # Storybook e documentação juntos. Ctrl+C derruba os dois.
 dev: _deps
     #!/usr/bin/env bash

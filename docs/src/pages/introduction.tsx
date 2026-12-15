@@ -45,7 +45,7 @@ const steps = [
 ]
 
 export function Introduction() {
-  usePageTitle()
+  usePageTitle("Introduction")
   return (
     <article
       data-doc-article

@@ -65,6 +65,26 @@
   }
 }
 
+@utility site-column {
+  margin-inline: auto;
+  max-width: 1280px;
+}
+
+/* A linha do site atravessa a janela, e a coluna do meio cruza com ela. */
+@utility site-rule {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    border-top: 1px solid var(--docs-rule);
+    transform: translateX(-50%);
+  }
+}
+
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 12px;

@@ -1,0 +1,95 @@
+// Junta os quadros num mp4 H.264: swift docs/film/encode.swift <pasta> <saida.mp4> <fps> <kbps>
+import AVFoundation
+import CoreGraphics
+import ImageIO
+
+let args = CommandLine.arguments
+let folder = URL(fileURLWithPath: args[1])
+let output = URL(fileURLWithPath: args[2])
+let fps = Int32(args[3])!
+let bitrate = Int(args[4])! * 1000
+let dissolve = Int(fps) * 6 / 10
+let width = 1920
+let height = 1080
+
+let frames = try FileManager.default
+  .contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+  .filter { $0.pathExtension == "jpg" }
+  .sorted { $0.lastPathComponent < $1.lastPathComponent }
+
+try? FileManager.default.removeItem(at: output)
+let writer = try AVAssetWriter(outputURL: output, fileType: .mp4)
+writer.shouldOptimizeForNetworkUse = true
+let color: [String: Any] = [
+  AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+  AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+  AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
+]
+let input = AVAssetWriterInput(
+  mediaType: .video,
+  outputSettings: [
+    AVVideoCodecKey: AVVideoCodecType.h264,
+    AVVideoWidthKey: width,
+    AVVideoHeightKey: height,
+    AVVideoColorPropertiesKey: color,
+    AVVideoCompressionPropertiesKey: [
+      AVVideoAverageBitRateKey: bitrate,
+      AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
+      AVVideoH264EntropyModeKey: AVVideoH264EntropyModeCABAC,
+      AVVideoMaxKeyFrameIntervalDurationKey: 4,
+      AVVideoExpectedSourceFrameRateKey: fps,
+      AVVideoAllowFrameReorderingKey: true,
+    ],
+  ])
+input.expectsMediaDataInRealTime = false
+let adaptor = AVAssetWriterInputPixelBufferAdaptor(
+  assetWriterInput: input,
+  sourcePixelBufferAttributes: [
+    kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+    kCVPixelBufferWidthKey as String: width,
+    kCVPixelBufferHeightKey as String: height,
+  ])
+writer.add(input)
+guard writer.startWriting() else { fatalError("\(writer.error!)") }
+writer.startSession(atSourceTime: .zero)
+
+// O navegador mostra BT.709 sem converter a curva: em sRGB, o verde sai igual ao da página.
+let space = CGColorSpace(name: CGColorSpace.sRGB)!
+let layout = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+
+func load(_ url: URL) -> CGImage {
+  let source = CGImageSourceCreateWithURL(url as CFURL, nil)!
+  return CGImageSourceCreateImageAtIndex(source, 0, nil)!
+}
+
+// O fim se dissolve no primeiro quadro: o vídeo recomeça sem corte.
+let opening = load(frames[0])
+let bounds = CGRect(x: 0, y: 0, width: width, height: height)
+
+for (index, frame) in frames.enumerated() {
+  autoreleasepool {
+    while !input.isReadyForMoreMediaData { usleep(2000) }
+    var buffer: CVPixelBuffer?
+    CVPixelBufferPoolCreatePixelBuffer(nil, adaptor.pixelBufferPool!, &buffer)
+    CVPixelBufferLockBaseAddress(buffer!, [])
+    let context = CGContext(
+      data: CVPixelBufferGetBaseAddress(buffer!), width: width, height: height,
+      bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buffer!),
+      space: space, bitmapInfo: layout)!
+    context.interpolationQuality = .high
+    context.draw(load(frame), in: bounds)
+    let left = frames.count - index
+    if left <= dissolve {
+      context.setAlpha(CGFloat(dissolve - left + 1) / CGFloat(dissolve))
+      context.draw(opening, in: bounds)
+    }
+    CVPixelBufferUnlockBaseAddress(buffer!, [])
+    adaptor.append(buffer!, withPresentationTime: CMTime(value: Int64(index), timescale: fps))
+  }
+}
+input.markAsFinished()
+let done = DispatchSemaphore(value: 0)
+writer.finishWriting { done.signal() }
+done.wait()
+if writer.status != .completed { fatalError("\(writer.error!)") }
+print("\(frames.count) quadros em \(output.lastPathComponent)")
