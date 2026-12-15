@@ -2,6 +2,8 @@
 
 O UI kit da Netuno: componentes sobre o [ui-sdk](https://ui-sdk.dev) (comportamento e acessibilidade), com o visual do [shadcn/ui](https://ui.shadcn.com) calibrado para a marca. Storybook para desenvolver e uma doc em Vite para documentar.
 
+Documentação: [space-ui.netuno.studio](https://space-ui.netuno.studio).
+
 O kit é um **registry do shadcn**: o app roda `shadcn add @space-ui/<componente>` e recebe o código-fonte, que passa a ser dele. Como configurar o app está na página Installation da doc ([`docs/src/pages/installation.tsx`](docs/src/pages/installation.tsx)).
 
 | Pasta | O que é | Porta |
