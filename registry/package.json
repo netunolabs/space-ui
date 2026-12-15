@@ -1,0 +1,41 @@
+{
+  "name": "space-ui-registry",
+  "private": true,
+  "type": "module",
+  "description": "A fonte do registry do space-ui: componentes, stories e o setup.",
+  "scripts": {
+    "storybook": "storybook dev",
+    "build-storybook": "storybook build --quiet",
+    "typecheck": "tsc --noEmit",
+    "test-stories": "vitest run",
+    "install-browser": "playwright install --with-deps chromium"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "catalog:",
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/react": "catalog:",
+    "class-variance-authority": "catalog:",
+    "cn": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "10.6.6",
+    "@storybook/addon-docs": "10.6.6",
+    "@storybook/addon-vitest": "10.6.6",
+    "@storybook/react-vite": "10.6.6",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.66.0",
+    "storybook": "10.6.6",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "5.1.2"
+  },
+  "license": "MIT"
+}

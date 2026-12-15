@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-input",
+  "title": "Time Input",
+  "dependencies": [
+    "@ui-sdk/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/time-input.tsx",
+      "content": "\"use client\"\n\nimport * as TI from \"@ui-sdk/react/time-input\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\n/* Sem filhos, o ui-sdk renderiza os segmentos sozinho: o estilo deles vem por\n   seletor (`[data-slot=time-input-segment]`). */\n\nfunction TimeInput({\n  className,\n  locale = \"pt-BR\",\n  ...props\n}: React.ComponentProps<typeof TI.TimeInput>) {\n  const base = cn(\n    \"inline-flex h-9 w-fit min-w-0 items-center rounded-lg border border-input bg-background px-3 text-sm tabular-nums shadow-xs transition-[color,box-shadow]\",\n    \"focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring\",\n    \"data-invalid:border-destructive data-invalid:ring-destructive/20\",\n    \"data-disabled:pointer-events-none data-disabled:opacity-50\",\n    \"[&_[data-slot=time-input-segment]]:rounded-sm [&_[data-slot=time-input-segment]]:px-0.5 [&_[data-slot=time-input-segment]]:outline-none\",\n    \"[&_[data-slot=time-input-segment]:focus]:bg-accent [&_[data-slot=time-input-segment]:focus]:text-accent-foreground\",\n    \"[&_[data-slot=time-input-segment][data-empty]]:text-muted-foreground\",\n    \"[&_[data-slot=time-input-segment][data-type=literal]]:px-0 [&_[data-slot=time-input-segment][data-type=literal]]:text-muted-foreground\",\n  )\n  return (\n    <TI.TimeInput\n      locale={locale}\n      className={\n        typeof className === \"function\"\n          ? (state) => cn(base, className(state))\n          : cn(base, className)\n      }\n      {...props}\n    />\n  )\n}\n\nexport { TimeInput }\n",
+      "type": "registry:ui",
+      "target": "@ui/time-input.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

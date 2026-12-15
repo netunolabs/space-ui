@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "title": "Popover",
+  "dependencies": [
+    "@ui-sdk/react"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/popover.tsx",
+      "content": "\"use client\"\n\nimport {\n  PopoverClose as PopoverClosePrimitive,\n  PopoverContent as PopoverContentPrimitive,\n  PopoverDescription as PopoverDescriptionPrimitive,\n  Popover as PopoverPrimitive,\n  PopoverTitle as PopoverTitlePrimitive,\n  PopoverTrigger as PopoverTriggerPrimitive,\n} from \"@ui-sdk/react/popover\"\nimport type * as React from \"react\"\n\nimport { partClass } from \"@/lib/part-class\"\n\nconst Popover = PopoverPrimitive\nconst PopoverTrigger = PopoverTriggerPrimitive\nconst PopoverClose = PopoverClosePrimitive\n\n/* `m-0` desfaz a margem automática que o navegador dá a elementos `[popover]`. */\nfunction PopoverContent<Payload = unknown>({\n  className,\n  sideOffset = 6,\n  ...props\n}: React.ComponentProps<typeof PopoverContentPrimitive<Payload>>) {\n  return (\n    <PopoverContentPrimitive<Payload>\n      sideOffset={sideOffset}\n      className={partClass(\n        \"m-0 flex max-h-(--available-height) w-72 flex-col gap-2 overflow-y-auto rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-md outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction PopoverTitle({\n  className,\n  ...props\n}: React.ComponentProps<typeof PopoverTitlePrimitive>) {\n  return (\n    <PopoverTitlePrimitive\n      className={partClass(\"font-medium leading-none\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PopoverDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof PopoverDescriptionPrimitive>) {\n  return (\n    <PopoverDescriptionPrimitive\n      className={partClass(\"text-muted-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverTitle,\n  PopoverTrigger,\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/popover.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

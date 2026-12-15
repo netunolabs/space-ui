@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "title": "Kbd",
+  "dependencies": [
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/kbd.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\n/* `inverse` é para superfícies em `--foreground`, como o conteúdo do Tooltip. */\nconst kbdVariants = cva(\n  \"inline-flex h-5 min-w-5 shrink-0 items-center justify-center gap-0.5 rounded-sm px-1 font-sans text-xs leading-none font-normal whitespace-nowrap ring-1 ring-inset select-none [&_svg]:size-3 [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        default: \"text-faint-foreground ring-border-subtle\",\n        inverse: \"text-background/75 ring-background/25\",\n      },\n    },\n    defaultVariants: { variant: \"default\" },\n  },\n)\n\ntype KbdProps = React.ComponentProps<\"kbd\"> & VariantProps<typeof kbdVariants>\n\nfunction Kbd({ className, variant = \"default\", ...props }: KbdProps) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      data-variant={variant}\n      className={cn(kbdVariants({ variant }), className)}\n      {...props}\n    />\n  )\n}\n\nfunction KbdGroup({ className, ...props }: React.ComponentProps<\"kbd\">) {\n  return (\n    <kbd\n      data-slot=\"kbd-group\"\n      className={cn(\"inline-flex items-center gap-1 font-sans\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type { KbdProps }\nexport { Kbd, KbdGroup }\n",
+      "type": "registry:ui",
+      "target": "@ui/kbd.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

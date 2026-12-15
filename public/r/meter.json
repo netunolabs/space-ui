@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "title": "Meter",
+  "dependencies": [
+    "@ui-sdk/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/meter.tsx",
+      "content": "\"use client\"\n\nimport * as MeterPrimitive from \"@ui-sdk/react/meter\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { partClass } from \"@/lib/part-class\"\n\nfunction Meter({\n  className,\n  ...props\n}: React.ComponentProps<typeof MeterPrimitive.Meter>) {\n  return (\n    <MeterPrimitive.Meter\n      className={partClass(\n        \"grid w-full grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-2\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction MeterLabel({\n  className,\n  ...props\n}: React.ComponentProps<typeof MeterPrimitive.MeterLabel>) {\n  return (\n    <MeterPrimitive.MeterLabel\n      className={partClass(\"text-sm font-medium\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction MeterValue({\n  className,\n  ...props\n}: React.ComponentProps<typeof MeterPrimitive.MeterValue>) {\n  return (\n    <MeterPrimitive.MeterValue\n      className={partClass(\n        \"text-right text-sm text-muted-foreground tabular-nums\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction MeterTrack({\n  className,\n  ...props\n}: React.ComponentProps<typeof MeterPrimitive.MeterTrack>) {\n  return (\n    <MeterPrimitive.MeterTrack\n      className={partClass(\n        \"col-span-2 h-2 w-full overflow-hidden rounded-full bg-secondary\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\n/* O Meter não tem atributo de estado: `percent` só chega no `className` em função. */\nfunction MeterIndicator({\n  className,\n  alertAt = 90,\n  ...props\n}: React.ComponentProps<typeof MeterPrimitive.MeterIndicator> & {\n  /** Percentual a partir do qual a barra fica vermelha. */\n  alertAt?: number\n}) {\n  return (\n    <MeterPrimitive.MeterIndicator\n      className={(state) =>\n        cn(\n          \"h-full rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none\",\n          state.percent >= alertAt ? \"bg-destructive\" : \"bg-primary\",\n          typeof className === \"function\" ? className(state) : className,\n        )\n      }\n      {...props}\n    />\n  )\n}\n\nexport { Meter, MeterIndicator, MeterLabel, MeterTrack, MeterValue }\n",
+      "type": "registry:ui",
+      "target": "@ui/meter.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

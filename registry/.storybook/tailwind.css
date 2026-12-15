@@ -1,0 +1,7 @@
+/* A folha de entrada do Storybook: o análogo do `globals.css` de um app. */
+/* O ui-sdk injeta um pouco de CSS na camada `ui-sdk`. Declarada antes do
+   Tailwind, ela perde para tudo o que é nosso. */
+@layer ui-sdk;
+@import "tailwindcss";
+@import "../setup/space-ui.css";
+@source "../ui";

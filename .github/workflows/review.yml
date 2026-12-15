@@ -1,0 +1,188 @@
+# O review de IA (OpenCodeReview) roda quando todos os checks do PR passam. Os gatilhos
+# workflow_run, status e check_suite só disparam com este arquivo na main.
+
+name: review
+
+on:
+  workflow_run:
+    workflows: ["*", "!review"]
+    types: [completed]
+  status:
+  check_suite:
+    types: [completed]
+  pull_request:
+    types: [ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Número do PR (revisa o PR inteiro, mesmo que o commit já tenha review)
+        required: true
+        type: number
+      sha:
+        description: Commit do diff que você leu (obrigatório para PR de fork)
+        required: false
+        type: string
+
+permissions: {}
+
+jobs:
+  gate:
+    name: review / gate
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || github.event_name == 'pull_request'
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request'
+          && github.event.workflow_run.conclusion == 'success')
+      || (github.event_name == 'status' && github.event.state == 'success')
+      || (github.event_name == 'check_suite' && github.event.check_suite.conclusion == 'success')
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    # Um gate por commit de cada vez: o segundo vê a marca `review` que o primeiro deixou.
+    concurrency:
+      group: review-gate-${{ github.event.workflow_run.head_sha || github.event.sha || github.event.check_suite.head_sha || github.event.pull_request.head.sha || inputs.pr }}
+      cancel-in-progress: false
+    # O `gh pr checks` lê o run de cada check, e isso exige `actions: read` em repositório privado.
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: write
+    outputs:
+      ok: ${{ steps.gate.outputs.ok }}
+      pr: ${{ steps.gate.outputs.pr }}
+      sha: ${{ steps.gate.outputs.sha }}
+      base: ${{ steps.gate.outputs.base }}
+    steps:
+      # O script vem sempre da main, nunca do PR.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ inputs.sha || github.event.workflow_run.head_sha || github.event.sha || github.event.check_suite.head_sha || github.event.pull_request.head.sha }}
+          PR: ${{ inputs.pr || github.event.pull_request.number }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+          HAS_KEY: ${{ secrets.REVIEW_ANTHROPIC_API_KEY != '' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: .github/scripts/review-gate.sh
+
+  ocr:
+    name: review / ocr
+    needs: gate
+    if: needs.gate.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Um review já cobrado vai até o fim; o commit mais novo espera na fila, no lugar do anterior.
+    concurrency:
+      group: review-ocr-${{ needs.gate.outputs.pr }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ needs.gate.outputs.pr }}
+      SHA: ${{ needs.gate.outputs.sha }}
+      LABEL: review-parcial
+    outputs:
+      skipped: ${{ steps.pre.outputs.skip }}
+      terminal: ${{ steps.post.outputs.terminal }}
+    steps:
+      # Na fila, o PR pode ter mudado ou ganhado a label desde o gate.
+      - id: pre
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          read -r state head partial < <(gh pr view "$PR" --json state,headRefOid,labels |
+            jq -r --arg label "$LABEL" '[.state, .headRefOid, any(.labels[]; .name == $label)] | @tsv')
+          skip=false
+          [[ "$state" == OPEN && "$head" == "$SHA" ]] || skip=true
+          [[ "$FORCE" == true || "$partial" == false ]] || skip=true
+          echo "skip=$skip" >>"$GITHUB_OUTPUT"
+          [[ "$skip" == false ]] || echo "review pulado: o PR #$PR mudou ou tem a label $LABEL"
+      # A action lê o PR pelos objetos do git, sem rodar código dele. O checkout é o da main,
+      # ou o merge do PR no ready_for_review.
+      - id: ocr
+        if: steps.pre.outputs.skip == 'false'
+        uses: alibaba/open-code-review@d924178d2637413fbf924d138922a59a778c2c5a # v1.14.12
+        with:
+          ocr_version: 1.14.12
+          llm_url: https://api.anthropic.com
+          llm_protocol: anthropic
+          llm_use_anthropic: "true"
+          llm_auth_header: x-api-key
+          llm_auth_token: ${{ secrets.REVIEW_ANTHROPIC_API_KEY }}
+          llm_model: ${{ vars.REVIEW_MODEL || 'claude-sonnet-5-5' }}
+          # O Claude 5.5 recusa thinking desligado (o padrão da action). O drop_block descarta o
+          # thinking que a compressão do OCR invalida.
+          llm_extra_body: '{"thinking":{"type":"adaptive","block_binding":{"prefix_mismatch_behavior":"drop_block"}},"output_config":{"effort":"medium"}}'
+          llm_extra_headers: anthropic-beta=thinking-binding-controls-2026-08-01
+          # Sem teto: o review cobre o PR inteiro. A variável REVIEW_MAX_TOKENS põe um, se precisar.
+          max_tokens_budget: ${{ vars.REVIEW_MAX_TOKENS || '0' }}
+          effort: low
+          language: Brazilian Portuguese
+          pr_number: ${{ needs.gate.outputs.pr }}
+          head_sha: ${{ needs.gate.outputs.sha }}
+          base_ref: ${{ needs.gate.outputs.base }}
+          sticky_summary: "true"
+          checkpoint_range: "true"
+          full_review: ${{ github.event_name == 'workflow_dispatch' }}
+          incremental: "true"
+      # Um arquivo em failed(budget) põe a label: sem checkpoint, o push seguinte revisaria o PR inteiro.
+      - id: post
+        if: always() && steps.pre.outputs.skip == 'false'
+        run: |
+          result=$(find "$RUNNER_TEMP" -maxdepth 2 -path '*/ocr-review.*/ocr-result.json' | head -1)
+          terminal=$(jq -r '.manifest.terminal_state // .status // empty' "$result" 2>/dev/null || true)
+          budget=$(jq -r 'any(.manifest.coverage.failed[]?; .classification == "budget")' "$result" 2>/dev/null || echo false)
+          echo "terminal=$terminal" >>"$GITHUB_OUTPUT"
+          echo "review: $terminal, arquivo em failed(budget): $budget"
+          if [[ "$budget" == true ]]; then
+            gh api -X POST "repos/$GH_REPO/labels" -f "name=$LABEL" -f color=fbca04 \
+              -f "description=O review de IA não cobriu o PR inteiro. Tire a label para voltar ao automático." >/dev/null 2>&1 || true
+            gh api -X POST "repos/$GH_REPO/issues/$PR/labels" -f "labels[]=$LABEL" >/dev/null ||
+              echo "::warning::não consegui pôr a label $LABEL no PR #$PR"
+          elif [[ "$terminal" == complete || "$terminal" == skipped ]]; then
+            gh api -X DELETE "repos/$GH_REPO/issues/$PR/labels/$LABEL" >/dev/null 2>&1 || true
+          fi
+
+  # Fecha a marca `review` mesmo quando o ocr falha, é cancelado ou nem começa.
+  status:
+    name: review / status
+    needs: [gate, ocr]
+    if: always() && needs.gate.outputs.ok == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SHA: ${{ needs.gate.outputs.sha }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      RESULT: ${{ needs.ocr.result }}
+      SKIPPED: ${{ needs.ocr.outputs.skipped }}
+      TERMINAL: ${{ needs.ocr.outputs.terminal }}
+    steps:
+      - run: |
+          state=error
+          description="O review de IA falhou, veja o run."
+          if [[ "$SKIPPED" == true ]]; then
+            description="O review de IA não rodou: o PR mudou ou ganhou a label review-parcial na fila."
+          elif [[ "$RESULT" == cancelled ]]; then
+            description="O review de IA foi cancelado."
+          elif [[ "$RESULT" == success && "$TERMINAL" == partial ]]; then
+            state=success
+            description="O review de IA não cobriu o PR inteiro, veja o resumo."
+          elif [[ "$RESULT" == success ]]; then
+            state=success
+            description="O review de IA terminou."
+          fi
+          gh api -X POST "repos/$GH_REPO/statuses/$SHA" -f "state=$state" -f context=review \
+            -f "description=$description" -f "target_url=$RUN_URL" >/dev/null

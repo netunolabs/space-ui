@@ -1,0 +1,48 @@
+import { basename } from "node:path"
+import { fileURLToPath } from "node:url"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig, type Plugin } from "vite"
+
+import { spaceUi } from "../registry/setup/space-ui.vite.ts"
+
+const path = (relative: string) =>
+  fileURLToPath(new URL(relative, import.meta.url))
+
+const DEMO = "?demo"
+
+// `import demo from "./x.tsx?demo"` traz o componente e o código do mesmo arquivo: a página não tem como juntar um com o outro errado.
+function demos(): Plugin {
+  return {
+    name: "space-ui-docs:demo",
+    enforce: "pre",
+    load(id) {
+      if (!id.endsWith(DEMO)) return null
+      const file = id.slice(0, -DEMO.length)
+      return [
+        `import Component from ${JSON.stringify(file)}`,
+        `import code from ${JSON.stringify(`${file}?raw`)}`,
+        `export default { Component, code, file: ${JSON.stringify(basename(file))} }`,
+      ].join("\n")
+    },
+  }
+}
+
+export default defineConfig({
+  plugins: [demos(), react(), tailwindcss(), spaceUi()],
+  // Os `@/` do kit apontam para `registry/`, como num app depois do `shadcn add`.
+  resolve: {
+    alias: [
+      { find: /^~\//, replacement: `${path("src")}/` },
+      {
+        find: /^@\/components\/ui\/ai-chat\//,
+        replacement: `${path("../registry/ai-chat")}/`,
+      },
+      {
+        find: /^@\/components\/ui\//,
+        replacement: `${path("../registry/ui")}/`,
+      },
+      { find: /^@\/lib\//, replacement: `${path("../registry/lib")}/` },
+    ],
+  },
+})
