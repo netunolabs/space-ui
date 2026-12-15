@@ -34,7 +34,7 @@ As portas mudam com `SPACE_UI_STORYBOOK_PORT` e `SPACE_UI_DOCS_PORT`. Elas não 
 
 ## CI
 
-Todo PR e todo push na `main` rodam [`ci.yml`](.github/workflows/ci.yml): `repo / secrets` (gitleaks), `repo / lint` (actionlint e shellcheck), `repo / comments`, `check`, `quality`, `stories 1/4` a `4/4` e `audit`. Todos são obrigatórios no ruleset da `main` ([`.github/rulesets/main.json`](.github/rulesets/main.json)).
+Todo PR e todo push na `main` rodam [`ci.yml`](.github/workflows/ci.yml): `repo / secrets` (gitleaks), `repo / lint` (actionlint e shellcheck), `repo / comments`, `check`, `quality`, `stories 1/4` a `4/4` e `audit`. Todos são obrigatórios no ruleset da `main` ([`.github/rulesets/main.json`](.github/rulesets/main.json)). As tags `v*` não mudam nem saem depois de criadas ([`tags.json`](.github/rulesets/tags.json)), porque os apps instalam por elas. As actions são fixadas pelo commit.
 
 Não há pacote: o release é só tag e notas. No push da `main`, depois dos checks, o job `release` roda o semantic-release ([`.releaserc.json`](.releaserc.json)), que cria a tag `vX.Y.Z` e a Release. Só contam os commits que mudaram `public/r/`, o que o app recebe: um commit só da doc não gera tag. A versão vem do Conventional Commit (`feat` é minor, `!` é major, o resto é patch). `just release-dry-run` mostra a próxima versão.
 
@@ -71,6 +71,10 @@ Componente que não existe no ui-sdk se constrói com `definePrimitive` (`@ui-sd
 ## Requisitos
 
 Node 26 (`.nvmrc`), pnpm 12 (versão em `packageManager`), [just](https://just.systems) e Docker para `ci-lint` e `secrets-scan`. Se o Node vem do nvm e não está no `PATH` (shells não interativos), o `justfile` encontra a v26 instalada sozinho.
+
+## Contribuir
+
+Veja o [`CONTRIBUTING.md`](CONTRIBUTING.md). Falha de segurança não vai em issue: siga o [`SECURITY.md`](SECURITY.md).
 
 ## Licença
 
