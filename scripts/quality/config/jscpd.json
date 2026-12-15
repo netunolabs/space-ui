@@ -1,0 +1,7 @@
+{
+  "minTokens": 50,
+  "format": ["typescript", "tsx"],
+  "ignore": ["**/*.stories.tsx", "**/*.d.ts", "**/node_modules/**"],
+  "reporters": ["console"],
+  "gitignore": true
+}

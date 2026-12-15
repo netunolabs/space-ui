@@ -1,0 +1,44 @@
+// O Biome do portão (passo 1). Não estende o biome.json da raiz, que é o
+// portão de correção do `just lint`: repetir as regras reportaria tudo duas vezes.
+{
+  "$schema": "../../../node_modules/@biomejs/biome/configuration_schema.json",
+  "root": true,
+  "vcs": { "enabled": false },
+  "files": {
+    "includes": [
+      "**/registry/ui/**/*.tsx",
+      "**/registry/ai-chat/**/*.ts",
+      "**/registry/ai-chat/**/*.tsx",
+      "**/registry/lib/**/*.ts",
+      "**/registry/setup/**/*.ts",
+      "**/docs/src/**/*.ts",
+      "**/docs/src/**/*.tsx",
+      "!**/*.d.ts",
+      "!**/*.stories.tsx",
+      "!**/node_modules"
+    ]
+  },
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "none",
+      "style": { "noParameterAssign": "error" },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": { "maxAllowedComplexity": 15 }
+        },
+        "useMaxParams": { "level": "error", "options": { "max": 4 } }
+      },
+      "correctness": {
+        "noNestedComponentDefinitions": "error",
+        "noReactPropAssignments": "error"
+      },
+      "nursery": {
+        "noReactObjectTypeAsDefaultProp": "error"
+      }
+    }
+  }
+}

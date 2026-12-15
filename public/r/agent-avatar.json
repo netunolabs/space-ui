@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-avatar",
+  "title": "Agent Avatar",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup",
+    "@space-ui/status-dot"
+  ],
+  "files": [
+    {
+      "path": "registry/ai-chat/agent-avatar.tsx",
+      "content": "import { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { StatusDot, type StatusTone } from \"./status-dot\"\n\ntype AgentHue = \"netuno\" | \"mare\" | \"nebulosa\" | \"saturno\" | \"aurora\" | \"marte\"\n\ntype AgentAvatarSize = 14 | 16 | 20 | 24 | 32 | 40\n\nconst sizes: Record<AgentAvatarSize, string> = {\n  14: \"size-3.5\",\n  16: \"size-4\",\n  20: \"size-5\",\n  24: \"size-6\",\n  32: \"size-8\",\n  40: \"size-10\",\n}\n\nconst dotSizes: Record<AgentAvatarSize, string> = {\n  14: \"size-1.5 ring-1\",\n  16: \"size-1.5 ring-1\",\n  20: \"size-2 ring-[1.5px]\",\n  24: \"size-2 ring-[1.5px]\",\n  32: \"size-2.5 ring-2\",\n  40: \"size-3 ring-2\",\n}\n\n/* `--agent` para o elemento que leva a cor do agente: linha de 2px, fundo de 12%, avatar. */\nfunction agentHueStyle(hue: AgentHue) {\n  return { \"--agent\": `var(--${hue})` } as React.CSSProperties\n}\n\ntype AgentAvatarProps = Omit<React.ComponentProps<\"span\">, \"children\"> & {\n  hue?: AgentHue\n  size?: AgentAvatarSize\n  /** Ponto no canto. Decorativo como o planeta: o estado vai em texto ao lado. */\n  status?: StatusTone\n  pulse?: boolean\n}\n\n/* Decorativo: o nome do agente vem sempre ao lado. Os tons (`--agent-lit`…) vêm do space-ui.css. */\nfunction AgentAvatar({\n  hue = \"netuno\",\n  size = 14,\n  status,\n  pulse,\n  className,\n  style,\n  ...props\n}: AgentAvatarProps) {\n  return (\n    <span\n      data-slot=\"agent-avatar\"\n      data-hue={hue}\n      aria-hidden=\"true\"\n      className={cn(\"relative inline-block shrink-0\", sizes[size], className)}\n      style={{ ...agentHueStyle(hue), ...style }}\n      {...props}\n    >\n      <svg viewBox=\"0 0 32 32\" className=\"block size-full\" aria-hidden=\"true\">\n        <circle cx=\"16\" cy=\"16\" r=\"16\" className=\"fill-(--agent-lit)\" />\n        <path\n          d=\"M16 0a16 16 0 0 1 0 32a22 22 0 0 0 5 -16a22 22 0 0 0 -5 -16z\"\n          transform=\"rotate(38 16 16)\"\n          className=\"fill-(--agent-shade)\"\n        />\n        <circle\n          cx=\"11\"\n          cy=\"11.5\"\n          r=\"2.6\"\n          className=\"fill-(--agent-crater) opacity-75\"\n        />\n        <circle\n          cx=\"9.5\"\n          cy=\"19\"\n          r=\"1.5\"\n          className=\"fill-(--agent-crater) opacity-60\"\n        />\n      </svg>\n      {status && (\n        <StatusDot\n          tone={status}\n          pulse={pulse}\n          className={cn(\n            \"absolute -right-0.5 -bottom-0.5 ring-(--agent-avatar-ring,var(--background))\",\n            dotSizes[size],\n          )}\n        />\n      )}\n    </span>\n  )\n}\n\nexport type { AgentAvatarProps, AgentAvatarSize, AgentHue }\nexport { AgentAvatar, agentHueStyle }\n",
+      "type": "registry:ui",
+      "target": "@ui/ai-chat/agent-avatar.tsx"
+    }
+  ],
+  "categories": [
+    "ai-chat"
+  ],
+  "type": "registry:ui"
+}

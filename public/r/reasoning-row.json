@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-row",
+  "title": "Reasoning Row",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/chat-format",
+    "@space-ui/chat-prose",
+    "@space-ui/detail-box",
+    "@space-ui/setup",
+    "@space-ui/work-row"
+  ],
+  "files": [
+    {
+      "path": "registry/ai-chat/reasoning-row.tsx",
+      "content": "\"use client\"\n\nimport { type Icon, IconBrain } from \"@tabler/icons-react\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport type { DateInput } from \"./chat-format\"\nimport { ChatProse } from \"./chat-prose\"\nimport { DetailBox } from \"./detail-box\"\nimport {\n  STATUS_WORDS,\n  WorkRowHeader,\n  WorkRowIcon,\n  WorkRowNested,\n  WorkRowPanel,\n  WorkRowRoot,\n  WorkRowTitle,\n} from \"./work-row\"\nimport {\n  hasContent,\n  SpentVerb,\n  spentTitle,\n  useWorkOpen,\n  WorkMeta,\n  type WorkOpenProps,\n  type WorkRootAttrs,\n  workTitle,\n} from \"./work-row.helpers\"\n\ntype ReasoningStatus = \"running\" | \"done\" | \"stopped\"\n\ntype ReasoningRowProps = WorkRootAttrs &\n  WorkOpenProps & {\n    status?: ReasoningStatus\n    /** Segundos do raciocínio terminado; até 1 s, a linha diz só \"Pensou\". */\n    duration?: number\n    /** Início do raciocínio em andamento: o tempo aparece a partir de 2 s. */\n    startedAt?: DateInput\n    now?: DateInput\n    /** IconBrain por padrão; `null` tira o ícone, como no indicador de trabalho. */\n    icon?: Icon | null\n    /** O texto do raciocínio, já renderizado. Só existe no DOM com a linha aberta. */\n    children?: React.ReactNode\n  }\n\nconst VERB = { running: \"Pensando…\", done: \"Pensou\" }\n\n/* Um trecho de raciocínio: abre sozinho enquanto o texto chega e recolhe quando termina. */\nfunction ReasoningRow({\n  status = \"done\",\n  duration,\n  startedAt,\n  now,\n  icon = IconBrain,\n  open,\n  defaultOpen,\n  onOpenChange,\n  children,\n  ...props\n}: ReasoningRowProps) {\n  const running = status === \"running\"\n  const body = hasContent(children)\n  const [isOpen, setOpen] = useWorkOpen(running, {\n    open,\n    defaultOpen,\n    onOpenChange,\n  })\n  const spent = { verb: VERB, running, duration }\n  return (\n    <WorkRowRoot\n      status={status}\n      collapsible={body}\n      open={body ? isOpen : undefined}\n      onOpenChange={setOpen}\n      {...props}\n    >\n      <WorkRowHeader>\n        {icon && <WorkRowIcon icon={icon} />}\n        <WorkRowTitle\n          title={workTitle([spentTitle(spent)], STATUS_WORDS[status])}\n        >\n          <SpentVerb {...spent} />\n        </WorkRowTitle>\n        <WorkMeta status={status} startedAt={startedAt} now={now} />\n      </WorkRowHeader>\n      {body && (\n        <WorkRowPanel>\n          <WorkRowNested variant=\"deep\">\n            <DetailBox label=\"Raciocínio\" size=\"reasoning\" follow={running}>\n              <ChatProse className=\"text-[13px] leading-5 text-muted-foreground\">\n                {children}\n              </ChatProse>\n            </DetailBox>\n          </WorkRowNested>\n        </WorkRowPanel>\n      )}\n    </WorkRowRoot>\n  )\n}\n\ntype ReasoningImageProps = {\n  alt?: string\n  /** O `node` do react-markdown: não vai para o DOM. */\n  node?: unknown\n  className?: string\n}\n\n/* Uma imagem no raciocínio vira texto, como o `components.img` do react-markdown. */\nfunction ReasoningImage({ alt, className }: ReasoningImageProps) {\n  return (\n    <span data-slot=\"reasoning-image\" className={cn(className)}>\n      [Imagem: {alt || \"sem descrição\"}]\n    </span>\n  )\n}\n\nexport type { ReasoningImageProps, ReasoningRowProps, ReasoningStatus }\nexport { ReasoningImage, ReasoningRow }\n",
+      "type": "registry:ui",
+      "target": "@ui/ai-chat/reasoning-row.tsx"
+    }
+  ],
+  "categories": [
+    "ai-chat"
+  ],
+  "type": "registry:ui"
+}

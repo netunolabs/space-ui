@@ -1,0 +1,24 @@
+{
+  "include": ["src", "vite.config.ts"],
+  "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "types": ["node", "vite/client"],
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "paths": {
+      "~/*": ["./src/*"],
+      "@/components/ui/ai-chat/*": ["../registry/ai-chat/*"],
+      "@/components/ui/*": ["../registry/ui/*"],
+      "@/lib/*": ["../registry/lib/*"]
+    },
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "allowImportingTsExtensions": true
+  }
+}

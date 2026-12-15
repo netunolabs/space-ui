@@ -1,0 +1,43 @@
+// Código morto (passo 5). "!" marca o que vai para quem consome o kit.
+{
+  "$schema": "../../../node_modules/knip/schema-jsonc.json",
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/**/*.{mjs,cjs}"],
+      // Rodam pelo justfile e pelo .releaserc.json, que o knip não lê.
+      "ignoreDependencies": [
+        "@ast-grep/cli",
+        "@biomejs/biome",
+        "@semantic-release/*",
+        "conventional-changelog-conventionalcommits",
+        "dependency-cruiser",
+        "jscpd",
+        "oxlint",
+        "oxlint-tsgolint",
+        "semantic-release",
+        "shadcn"
+      ]
+    },
+    "registry": {
+      "entry": [
+        "ui/*.tsx!",
+        "ai-chat/*.{ts,tsx}!",
+        "setup/*.ts!",
+        ".storybook/*.{ts,tsx}"
+      ],
+      "project": ["{ui,ai-chat,lib,setup}/**/*.{ts,tsx,css}!"],
+      // O `@import "tailwindcss"` do CSS do Storybook, que o knip não lê.
+      "ignoreDependencies": ["tailwindcss"]
+    },
+    "docs": {
+      "project": ["src/**/*.{ts,tsx,css}!"],
+      // Quem importa é o kit, lido pelos `paths`; a doc declara as dependências dele como um app.
+      "ignoreDependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "class-variance-authority"
+      ]
+    }
+  }
+}

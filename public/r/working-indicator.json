@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "working-indicator",
+  "title": "Working Indicator",
+  "dependencies": [
+    "@tabler/icons-react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/activity-motion",
+    "@space-ui/announcer",
+    "@space-ui/chat-format",
+    "@space-ui/chat-hooks",
+    "@space-ui/reasoning-row",
+    "@space-ui/setup",
+    "@space-ui/work-row"
+  ],
+  "files": [
+    {
+      "path": "registry/ai-chat/working-indicator.tsx",
+      "content": "\"use client\"\n\nimport { IconPlayerStop } from \"@tabler/icons-react\"\nimport { cn } from \"cn\"\nimport * as React from \"react\"\n\nimport { ShineText } from \"./activity-motion\"\nimport { useAnnouncer } from \"./announcer\"\nimport type { DateInput } from \"./chat-format\"\nimport { useDelayed } from \"./chat-hooks\"\nimport { ReasoningRow } from \"./reasoning-row\"\nimport { hasContent } from \"./work-row.helpers\"\n\ntype WorkingIndicatorProps = Omit<\n  React.ComponentProps<\"div\">,\n  \"ref\" | \"children\"\n> & {\n  /** Mostra a linha. Esconda enquanto a conversa está parada, um pedido espera ou a última linha já mostra o verbo. */\n  visible?: boolean\n  /** \"Trabalhando…\" por padrão; ou o que o agente espera: \"Esperando o Meta Ads responder…\". */\n  label?: string\n  /** Depois de \"Parar\", até o agente confirmar. */\n  stopping?: boolean\n  /** O raciocínio que está chegando: a linha vira \"Pensando…\", que abre. */\n  reasoning?: React.ReactNode\n  /** Início do raciocínio: o tempo de \"Pensando…\" aparece a partir de 2 s. */\n  reasoningStartedAt?: DateInput\n  reasoningOpen?: boolean\n  onReasoningOpenChange?: (open: boolean) => void\n  /** Espera antes de aparecer, como os 1,5 s numa conversa vazia. */\n  delay?: number\n  /** O que o leitor de tela ouve ao aparecer: \"Mídia paga está trabalhando\". Cada texto toca uma vez por `turnId`. */\n  announcement?: string\n  /** Muda a cada turno: o mesmo anúncio volta a tocar no turno seguinte. */\n  turnId?: string | number\n}\n\n/* Esconder e mostrar no mesmo turno não repete a frase; escondido, `announce(\"\")` esvazia a região na hora. */\nfunction useAnnounceOnce(\n  shown: boolean,\n  text: string | undefined,\n  turnId: string | number | undefined,\n) {\n  const { announce, region } = useAnnouncer()\n  const said = React.useRef<string | undefined>(undefined)\n  const speaking = React.useRef(false)\n  React.useEffect(() => {\n    if (!shown) {\n      if (speaking.current) announce(\"\")\n      speaking.current = false\n      return\n    }\n    const key = `${turnId ?? \"\"}|${text ?? \"\"}`\n    if (!text || said.current === key) return\n    said.current = key\n    speaking.current = true\n    announce(text)\n  }, [shown, text, turnId, announce])\n  return region\n}\n\n/* Entra com altura e opacidade em 180 ms; ao sair, apaga e a altura cai de uma vez. */\nconst enter =\n  \"mt-3 grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity,margin-top] duration-180 ease-[cubic-bezier(0.16,1,0.3,1)] starting:mt-0 starting:grid-rows-[0fr] starting:opacity-0\"\n\nconst leave =\n  \"mt-0 grid-rows-[0fr] opacity-0 [transition:opacity_120ms_ease-out,grid-template-rows_0s_120ms,margin-top_0s_120ms]\"\n\n/* A linha do fim da conversa enquanto o agente trabalha e nenhuma outra mostra isso. Sem giro, só o brilho. */\nfunction WorkingIndicator({\n  visible = true,\n  label = \"Trabalhando…\",\n  stopping = false,\n  reasoning,\n  reasoningStartedAt,\n  reasoningOpen,\n  onReasoningOpenChange,\n  delay = 0,\n  announcement,\n  turnId,\n  ...props\n}: WorkingIndicatorProps) {\n  const shown = useDelayed(visible, delay)\n  const announcer = useAnnounceOnce(shown, announcement, turnId)\n  const thinking = hasContent(reasoning) && !stopping\n  return (\n    <div data-slot=\"working-indicator\" {...props}>\n      <div\n        data-visible={shown || undefined}\n        aria-hidden={!shown || undefined}\n        inert={!shown}\n        className={cn(\n          \"grid reduced-motion:transition-none\",\n          shown ? enter : leave,\n        )}\n      >\n        <div className=\"min-h-0 overflow-hidden\">\n          {thinking ? (\n            <ReasoningRow\n              status=\"running\"\n              icon={null}\n              startedAt={reasoningStartedAt}\n              open={reasoningOpen}\n              defaultOpen={false}\n              onOpenChange={onReasoningOpenChange}\n            >\n              {reasoning}\n            </ReasoningRow>\n          ) : (\n            <p className=\"flex min-h-7 items-center gap-1.5 px-2 text-sm leading-5 font-normal text-muted-foreground\">\n              {stopping && (\n                <IconPlayerStop\n                  aria-hidden=\"true\"\n                  stroke={1.75}\n                  className=\"size-3.5 shrink-0 text-icon\"\n                />\n              )}\n              <ShineText active={shown}>\n                {stopping ? \"Parada pedida\" : label}\n              </ShineText>\n            </p>\n          )}\n        </div>\n      </div>\n      {announcer}\n    </div>\n  )\n}\n\nexport type { WorkingIndicatorProps }\nexport { WorkingIndicator }\n",
+      "type": "registry:ui",
+      "target": "@ui/ai-chat/working-indicator.tsx"
+    }
+  ],
+  "categories": [
+    "ai-chat"
+  ],
+  "type": "registry:ui"
+}

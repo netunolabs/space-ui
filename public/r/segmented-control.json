@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "title": "Segmented Control",
+  "dependencies": [
+    "@ui-sdk/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/segmented-control.tsx",
+      "content": "\"use client\"\n\nimport {\n  SegmentedControlIndicator as SegmentedControlIndicatorPrimitive,\n  SegmentedControlItem as SegmentedControlItemPrimitive,\n  SegmentedControl as SegmentedControlPrimitive,\n} from \"@ui-sdk/react/segmented-control\"\nimport { cva } from \"class-variance-authority\"\nimport * as React from \"react\"\n\nimport { partClass } from \"@/lib/part-class\"\n\n/* `compact` é o segmentado sem trilho dos cabeçalhos do chat: 28px, 13px e o escolhido em `--state-active`. */\ntype SegmentedControlSize = \"default\" | \"compact\"\n\nconst SizeContext = React.createContext<SegmentedControlSize>(\"default\")\n\nconst rootVariants = cva(\n  \"relative isolate inline-flex w-fit items-center text-muted-foreground data-disabled:opacity-50 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch\",\n  {\n    variants: {\n      size: {\n        default:\n          \"rounded-lg bg-muted p-[3px] data-[orientation=horizontal]:h-9\",\n        compact: \"gap-0.5 data-[orientation=horizontal]:h-7\",\n      },\n    },\n  },\n)\n\nconst itemVariants = cva(\n  \"inline-flex h-full flex-1 cursor-default items-center justify-center gap-1.5 border border-transparent whitespace-nowrap transition-colors outline-none select-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring data-checked:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      size: {\n        default:\n          \"rounded-md px-3 py-1 text-sm font-medium [&_svg:not([class*='size-'])]:size-4\",\n        compact:\n          \"rounded-lg px-2 text-[13px] font-normal [&_svg:not([class*='size-'])]:size-3.5\",\n      },\n    },\n  },\n)\n\nconst indicatorVariants = cva(\n  \"absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) -z-10 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) transition-[top,left,width,height] duration-200 motion-reduce:transition-none\",\n  {\n    variants: {\n      size: {\n        default:\n          \"rounded-md bg-background shadow-sm dark:border dark:border-input dark:bg-input/30\",\n        compact: \"rounded-lg bg-state-active\",\n      },\n    },\n  },\n)\n\ntype SegmentedControlProps<T extends string> = React.ComponentProps<\n  typeof SegmentedControlPrimitive<T>\n> & { size?: SegmentedControlSize }\n\nfunction SegmentedControl<T extends string = string>({\n  className,\n  children,\n  size = \"default\",\n  ...props\n}: SegmentedControlProps<T>) {\n  return (\n    <SizeContext.Provider value={size}>\n      <SegmentedControlPrimitive<T>\n        data-size={size}\n        className={partClass(rootVariants({ size }), className)}\n        {...props}\n      >\n        {typeof children === \"function\" ? (\n          children\n        ) : (\n          <>\n            <SegmentedControlIndicator />\n            {children}\n          </>\n        )}\n      </SegmentedControlPrimitive>\n    </SizeContext.Provider>\n  )\n}\n\nfunction SegmentedControlItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof SegmentedControlItemPrimitive>) {\n  const size = React.useContext(SizeContext)\n  return (\n    <SegmentedControlItemPrimitive\n      className={partClass(itemVariants({ size }), className)}\n      {...props}\n    />\n  )\n}\n\nfunction SegmentedControlIndicator({\n  className,\n  ...props\n}: React.ComponentProps<typeof SegmentedControlIndicatorPrimitive>) {\n  const size = React.useContext(SizeContext)\n  return (\n    <SegmentedControlIndicatorPrimitive\n      className={partClass(indicatorVariants({ size }), className)}\n      {...props}\n    />\n  )\n}\n\nexport type { SegmentedControlProps }\nexport { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem }\n",
+      "type": "registry:ui",
+      "target": "@ui/segmented-control.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-dot",
+  "title": "Status Dot",
+  "dependencies": [
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/activity-motion",
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ai-chat/status-dot.tsx",
+      "content": "\"use client\"\n\nimport { cva } from \"class-variance-authority\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { pausable, useMotionPause } from \"./activity-motion\"\n\ntype StatusTone = \"info\" | \"success\" | \"warning\" | \"danger\" | \"neutral\"\n\nconst statusDotVariants = cva(\"inline-block size-2 shrink-0 rounded-full\", {\n  variants: {\n    tone: {\n      info: \"bg-status-info ring-status-info/20\",\n      success: \"bg-status-success ring-status-success/20\",\n      warning: \"bg-status-warning ring-status-warning/20\",\n      danger: \"bg-status-danger ring-status-danger/20\",\n      neutral: \"bg-faint-foreground ring-faint-foreground/20\",\n    },\n    pulse: {\n      true: cn(\"animate-pulse reduced-motion:animate-none\", pausable),\n      false: \"\",\n    },\n    halo: { true: \"ring-3\", false: \"\" },\n  },\n  defaultVariants: { tone: \"info\", pulse: false, halo: false },\n})\n\ntype StatusDotProps = Omit<React.ComponentProps<\"span\">, \"children\" | \"ref\"> & {\n  tone?: StatusTone\n  /** Pulsa enquanto algo acontece; para fora da tela e com movimento reduzido. */\n  pulse?: boolean\n  /** Um anel de 3px no tom do ponto, para o que pede atenção. */\n  halo?: boolean\n}\n\n/* Só a cor: o sentido vem em texto ao lado (rótulo, título ou `sr-only`). */\nfunction StatusDot({\n  tone = \"info\",\n  pulse = false,\n  halo = false,\n  className,\n  ...props\n}: StatusDotProps) {\n  const [ref, paused] = useMotionPause<HTMLSpanElement>(pulse)\n  return (\n    <span\n      ref={ref}\n      data-slot=\"status-dot\"\n      data-tone={tone}\n      data-paused={paused}\n      aria-hidden=\"true\"\n      className={cn(statusDotVariants({ tone, pulse, halo }), className)}\n      {...props}\n    />\n  )\n}\n\nexport type { StatusDotProps, StatusTone }\nexport { StatusDot }\n",
+      "type": "registry:ui",
+      "target": "@ui/ai-chat/status-dot.tsx"
+    }
+  ],
+  "categories": [
+    "ai-chat"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "web-search",
+  "title": "Web Search",
+  "dependencies": [
+    "@tabler/icons-react"
+  ],
+  "registryDependencies": [
+    "@space-ui/chat-format",
+    "@space-ui/setup",
+    "@space-ui/work-row"
+  ],
+  "files": [
+    {
+      "path": "registry/ai-chat/web-search.tsx",
+      "content": "\"use client\"\n\nimport { IconSearch, IconWorld } from \"@tabler/icons-react\"\nimport type * as React from \"react\"\n\nimport type { DateInput } from \"./chat-format\"\nimport { STATUS_WORDS, verbFor, WorkRow } from \"./work-row\"\nimport { type WorkRootAttrs, workTitle } from \"./work-row.helpers\"\n\ntype WebSearchStatus = \"running\" | \"done\" | \"error\" | \"stopped\"\n\ntype WebSearchBase = Omit<WorkRootAttrs, \"children\"> & {\n  status?: WebSearchStatus\n  duration?: number\n  startedAt?: DateInput\n  now?: DateInput\n}\n\ntype SearchQuery = {\n  /** O termo pesquisado, mostrado entre aspas. */\n  query: string\n  url?: never\n}\n\ntype OpenedPage = {\n  /** A página aberta: o domínio vira link e o caminho fica ao lado. */\n  url: string\n  query?: never\n}\n\ntype WebSearchProps = WebSearchBase & (SearchQuery | OpenedPage)\n\nconst SEARCH = {\n  running: \"Pesquisando\",\n  done: \"Pesquisou\",\n  failed: \"Pesquisar\",\n}\nconst OPEN = { running: \"Abrindo\", done: \"Abriu\", failed: \"Abrir\" }\n\n/* O texto comum dentro do objeto: o termo e o caminho ficam na tinta do verbo, sem peso. */\nconst plain = \"font-normal text-(--wr-verb)\"\n\nfunction split(url: string) {\n  try {\n    const { protocol, hostname, pathname, search } = new URL(url)\n    if (protocol !== \"http:\" && protocol !== \"https:\") return undefined\n    const path = `${pathname}${search}`\n    return {\n      host: hostname.replace(/^www\\./, \"\"),\n      path: path === \"/\" ? \"\" : path,\n    }\n  } catch {\n    return undefined\n  }\n}\n\n/* Só uma página da web vira link: o `javascript:` ou o endereço quebrado que vem do agente fica como texto. */\nfunction PageLink({ url }: { url: string }) {\n  const page = split(url)\n  if (!page) return <span className={plain}>{url}</span>\n  const { host, path } = page\n  return (\n    <>\n      <a\n        href={url}\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n        className=\"rounded-xs text-inherit no-underline outline-ring hover:underline hover:underline-offset-3 focus-visible:outline-2\"\n      >\n        {host}\n        <span className=\"sr-only\"> (abre numa aba nova)</span>\n      </a>\n      {path && <span className={plain}>{path}</span>}\n    </>\n  )\n}\n\n/* Uma pesquisa ou uma página aberta numa linha estática; várias seguidas viram um resumo de etapas. */\nfunction WebSearch({ status = \"done\", url, query, ...props }: WebSearchProps) {\n  const verb = url === undefined ? SEARCH : OPEN\n  const object: React.ReactNode =\n    url === undefined ? (\n      <span className={plain}>“{query}”</span>\n    ) : (\n      <PageLink url={url} />\n    )\n  const subject = url ?? `“${query}”`\n  return (\n    <WorkRow\n      icon={url === undefined ? IconSearch : IconWorld}\n      verb={verb}\n      object={object}\n      status={status}\n      title={workTitle([verbFor(verb, status), subject], STATUS_WORDS[status])}\n      {...props}\n    />\n  )\n}\n\nexport type { WebSearchProps, WebSearchStatus }\nexport { WebSearch }\n",
+      "type": "registry:ui",
+      "target": "@ui/ai-chat/web-search.tsx"
+    }
+  ],
+  "categories": [
+    "ai-chat"
+  ],
+  "type": "registry:ui"
+}

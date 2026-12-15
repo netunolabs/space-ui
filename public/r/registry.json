@@ -1,0 +1,3469 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "space-ui",
+  "homepage": "https://github.com/netunolabs/space-ui",
+  "items": [
+    {
+      "name": "setup",
+      "type": "registry:lib",
+      "title": "Setup",
+      "description": "Os tokens da marca, o partClass e o plugin do Vite, com as versões exatas do ui-sdk.",
+      "files": [
+        {
+          "path": "registry/lib/part-class.ts",
+          "type": "registry:lib",
+          "target": "@lib/part-class.ts"
+        },
+        {
+          "path": "registry/setup/space-ui.css",
+          "type": "registry:file",
+          "target": "@lib/space-ui.css"
+        },
+        {
+          "path": "registry/setup/space-ui.vite.ts",
+          "type": "registry:file",
+          "target": "~/space-ui.vite.ts"
+        }
+      ],
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@tabler/icons-react@3.51.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "dependencies": [
+        "@ui-sdk/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "dependencies": [
+        "@ui-sdk/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-input",
+      "type": "registry:ui",
+      "title": "File Input",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/file-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/password-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/password-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "platform-picker",
+      "type": "registry:ui",
+      "title": "Platform Picker",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/platform-picker.primitive.ts",
+          "type": "registry:lib",
+          "target": "@ui/platform-picker.primitive.ts"
+        },
+        {
+          "path": "registry/ui/platform-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/platform-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "dependencies": [
+        "@ui-sdk/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "@ui/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-input",
+      "type": "registry:ui",
+      "title": "Time Input",
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/time-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/time-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "token-input",
+      "type": "registry:ui",
+      "title": "Token Input",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/token-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/token-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/kbd",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-approval",
+      "type": "registry:ui",
+      "title": "Action Approval",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/checkbox",
+        "@space-ui/icon-box",
+        "@space-ui/menu",
+        "@space-ui/request-banner",
+        "@space-ui/request-frame",
+        "@space-ui/schedule-post",
+        "@space-ui/setup",
+        "@space-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/action-approval.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/action-approval.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/action-approval.preview.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/action-approval.preview.tsx"
+        },
+        {
+          "path": "registry/ai-chat/action-approval.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/action-approval.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-receipt",
+      "type": "registry:ui",
+      "title": "Action Receipt",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/chat-time",
+        "@space-ui/detail-box",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/menu",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/action-receipt.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/action-receipt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "active-agents",
+      "type": "registry:ui",
+      "title": "Active Agents",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/agent-avatar",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/active-agents.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/active-agents.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/active-agents.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/active-agents.tsx"
+        }
+      ]
+    },
+    {
+      "name": "activity-motion",
+      "type": "registry:ui",
+      "title": "Activity Motion",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/activity-motion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/activity-motion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-avatar",
+      "type": "registry:ui",
+      "title": "Agent Avatar",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/agent-avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/agent-avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-delegation",
+      "type": "registry:ui",
+      "title": "Agent Delegation",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/agent-avatar",
+        "@space-ui/announcer",
+        "@space-ui/chat-format",
+        "@space-ui/chat-prose",
+        "@space-ui/detail-box",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/agent-delegation.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/agent-delegation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-header",
+      "type": "registry:ui",
+      "title": "Agent Header",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/agent-avatar",
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-screen",
+        "@space-ui/icon-action",
+        "@space-ui/input",
+        "@space-ui/menu",
+        "@space-ui/popover",
+        "@space-ui/setup",
+        "@space-ui/side-panel",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/agent-header.about.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/agent-header.about.tsx"
+        },
+        {
+          "path": "registry/ai-chat/agent-header.title.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/agent-header.title.tsx"
+        },
+        {
+          "path": "registry/ai-chat/agent-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/agent-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-message",
+      "type": "registry:ui",
+      "title": "Agent Message",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/agent-avatar",
+        "@space-ui/chat-format",
+        "@space-ui/chat-prose",
+        "@space-ui/chat-time",
+        "@space-ui/icon-action",
+        "@space-ui/long-message",
+        "@space-ui/mention-pill",
+        "@space-ui/message-actions",
+        "@space-ui/message-versions",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/agent-message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/agent-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "announcer",
+      "type": "registry:ui",
+      "title": "Announcer",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/announcer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/announcer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audio-attachment",
+      "type": "registry:ui",
+      "title": "Audio Attachment",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/audio-attachment.chip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/audio-attachment.chip.tsx"
+        },
+        {
+          "path": "registry/ai-chat/audio-attachment.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/audio-attachment.tsx"
+        }
+      ]
+    },
+    {
+      "name": "autonomy-picker",
+      "type": "registry:ui",
+      "title": "Autonomy Picker",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/composer-footer",
+        "@space-ui/menu",
+        "@space-ui/setup",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/autonomy-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/autonomy-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "background-task",
+      "type": "registry:ui",
+      "title": "Background Task",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/action-receipt",
+        "@space-ui/activity-motion",
+        "@space-ui/agent-avatar",
+        "@space-ui/announcer",
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-box",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/background-task.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/background-task.tsx"
+        }
+      ]
+    },
+    {
+      "name": "budget-proposal",
+      "type": "registry:ui",
+      "title": "Budget Proposal",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/input",
+        "@space-ui/request-banner",
+        "@space-ui/request-frame",
+        "@space-ui/schedule-post",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/budget-proposal.notes.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/budget-proposal.notes.tsx"
+        },
+        {
+          "path": "registry/ai-chat/budget-proposal.table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/budget-proposal.table.tsx"
+        },
+        {
+          "path": "registry/ai-chat/budget-proposal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/budget-proposal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "change-diff",
+      "type": "registry:ui",
+      "title": "Change Diff",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/change-diff.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/change-diff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-card",
+      "type": "registry:ui",
+      "title": "Chat Card",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/icon-box",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/chat-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/chat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-format",
+      "type": "registry:lib",
+      "title": "Chat Format",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/chat-format.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/chat-format.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-hooks",
+      "type": "registry:lib",
+      "title": "Chat Hooks",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/chat-hooks.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/chat-hooks.ts"
+        }
+      ]
+    },
+    {
+      "name": "chat-prose",
+      "type": "registry:ui",
+      "title": "Chat Prose",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/chat-prose.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/chat-prose.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-screen",
+      "type": "registry:ui",
+      "title": "Chat Screen",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-hooks",
+        "@space-ui/setup",
+        "@space-ui/side-panel"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/chat-screen.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/chat-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-time",
+      "type": "registry:ui",
+      "title": "Chat Time",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/chat-time.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/chat-time.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/chip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/chip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "choice-question",
+      "type": "registry:ui",
+      "title": "Choice Question",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/date-picker",
+        "@space-ui/icon-action",
+        "@space-ui/input",
+        "@space-ui/kbd",
+        "@space-ui/request-banner",
+        "@space-ui/request-frame",
+        "@space-ui/setup",
+        "@space-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/choice-question.fields.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/choice-question.fields.tsx"
+        },
+        {
+          "path": "registry/ai-chat/choice-question.flow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/choice-question.flow.tsx"
+        },
+        {
+          "path": "registry/ai-chat/choice-question.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/choice-question.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/choice-question.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/choice-question.tsx"
+        }
+      ]
+    },
+    {
+      "name": "citations",
+      "type": "registry:ui",
+      "title": "Citations",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/icon-box",
+        "@space-ui/mention-pill",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/citations.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/citations.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/citations.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/citations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compact-composer",
+      "type": "registry:ui",
+      "title": "Compact Composer",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-hooks",
+        "@space-ui/composer",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/compact-composer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/compact-composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composer-attachments",
+      "type": "registry:ui",
+      "title": "Composer Attachments",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/composer",
+        "@space-ui/file-kind",
+        "@space-ui/setup",
+        "@space-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/composer-attachments.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer-attachments.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composer-footer",
+      "type": "registry:ui",
+      "title": "Composer Footer",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/agent-avatar",
+        "@space-ui/alert-dialog",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/menu",
+        "@space-ui/person-avatar",
+        "@space-ui/popover",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/composer-footer.account.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer-footer.account.tsx"
+        },
+        {
+          "path": "registry/ai-chat/composer-footer.menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer-footer.menu.tsx"
+        },
+        {
+          "path": "registry/ai-chat/composer-footer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composer-menu",
+      "type": "registry:ui",
+      "title": "Composer Menu",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/composer",
+        "@space-ui/menu",
+        "@space-ui/setup",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/composer-menu.reason-tip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer-menu.reason-tip.tsx"
+        },
+        {
+          "path": "registry/ai-chat/composer-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composer-stack",
+      "type": "registry:ui",
+      "title": "Composer Stack",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/composer-stack.cards.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer-stack.cards.tsx"
+        },
+        {
+          "path": "registry/ai-chat/composer-stack.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/announcer",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/kbd",
+        "@space-ui/setup",
+        "@space-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/composer.hooks.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/composer.hooks.ts"
+        },
+        {
+          "path": "registry/ai-chat/composer.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/composer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "connect-account",
+      "type": "registry:ui",
+      "title": "Connect Account",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/announcer",
+        "@space-ui/chat-card",
+        "@space-ui/chat-hooks",
+        "@space-ui/radio-group",
+        "@space-ui/request-frame",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/connect-account.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/connect-account.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/connect-account.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/connect-account.tsx"
+        }
+      ]
+    },
+    {
+      "name": "content-calendar",
+      "type": "registry:ui",
+      "title": "Content Calendar",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/agent-avatar",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/segmented-control",
+        "@space-ui/setup",
+        "@space-ui/status-label"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/content-calendar.list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/content-calendar.list.tsx"
+        },
+        {
+          "path": "registry/ai-chat/content-calendar.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/content-calendar.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/content-calendar.plan.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/content-calendar.plan.ts"
+        },
+        {
+          "path": "registry/ai-chat/content-calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/content-calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "content-ideas",
+      "type": "registry:ui",
+      "title": "Content Ideas",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/content-ideas.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/content-ideas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conversation-column",
+      "type": "registry:ui",
+      "title": "Conversation Column",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-screen",
+        "@space-ui/icon-box",
+        "@space-ui/new-messages-divider",
+        "@space-ui/scroll-to-bottom",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/conversation-column.scroll.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/conversation-column.scroll.ts"
+        },
+        {
+          "path": "registry/ai-chat/conversation-column.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/conversation-column.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conversation-error",
+      "type": "registry:ui",
+      "title": "Conversation Error",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/chat-time",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/conversation-error.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/conversation-error.tsx"
+        },
+        {
+          "path": "registry/ai-chat/conversation-error.turn-stopped.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/conversation-error.turn-stopped.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conversation-history",
+      "type": "registry:ui",
+      "title": "Conversation History",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/icon-action",
+        "@space-ui/popover",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/conversation-history.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/conversation-history.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conversation-outline",
+      "type": "registry:ui",
+      "title": "Conversation Outline",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-hooks",
+        "@space-ui/popover",
+        "@space-ui/setup",
+        "@space-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/conversation-outline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/conversation-outline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conversation-skeleton",
+      "type": "registry:ui",
+      "title": "Conversation Skeleton",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/conversation-skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/conversation-skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-block",
+      "type": "registry:ui",
+      "title": "Copy Block",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/copy-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/copy-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "copy-review",
+      "type": "registry:ui",
+      "title": "Copy Review",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/agent-avatar",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/icon-action",
+        "@space-ui/request-frame",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/copy-review.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/copy-review.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/copy-review.text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/copy-review.text.tsx"
+        },
+        {
+          "path": "registry/ai-chat/copy-review.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/copy-review.tsx"
+        }
+      ]
+    },
+    {
+      "name": "creative-variations",
+      "type": "registry:ui",
+      "title": "Creative Variations",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/checkbox",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/menu",
+        "@space-ui/setup",
+        "@space-ui/status-label"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/creative-variations.column.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/creative-variations.column.tsx"
+        },
+        {
+          "path": "registry/ai-chat/creative-variations.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/creative-variations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "credits-meter",
+      "type": "registry:ui",
+      "title": "Credits Meter",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/meter",
+        "@space-ui/popover",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/credits-meter.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/credits-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "detail-box",
+      "type": "registry:ui",
+      "title": "Detail Box",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/detail-box.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/detail-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-conversation",
+      "type": "registry:ui",
+      "title": "Empty Conversation",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/agent-avatar",
+        "@space-ui/chat-prose",
+        "@space-ui/icon-box",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/empty-conversation.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/empty-conversation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-kind",
+      "type": "registry:lib",
+      "title": "File Kind",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/file-kind.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/file-kind.ts"
+        }
+      ]
+    },
+    {
+      "name": "file-preview",
+      "type": "registry:ui",
+      "title": "File Preview",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/file-kind",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/segmented-control",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/file-preview.content.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/file-preview.content.tsx"
+        },
+        {
+          "path": "registry/ai-chat/file-preview.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/file-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "generated-images",
+      "type": "registry:ui",
+      "title": "Generated Images",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/icon-action",
+        "@space-ui/image-viewer",
+        "@space-ui/popover",
+        "@space-ui/setup",
+        "@space-ui/textarea",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/generated-images.tile.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/generated-images.tile.tsx"
+        },
+        {
+          "path": "registry/ai-chat/generated-images.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/generated-images.tsx"
+        },
+        {
+          "path": "registry/ai-chat/generated-images.viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/generated-images.viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-action",
+      "type": "registry:ui",
+      "title": "Icon Action",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/setup",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/icon-action.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/icon-action.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-box",
+      "type": "registry:ui",
+      "title": "Icon Box",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/icon-box.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/icon-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-viewer",
+      "type": "registry:ui",
+      "title": "Image Viewer",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/dialog",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/image-viewer.media.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/image-viewer.media.tsx"
+        },
+        {
+          "path": "registry/ai-chat/image-viewer.state.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/image-viewer.state.ts"
+        },
+        {
+          "path": "registry/ai-chat/image-viewer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/image-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-announcer",
+      "type": "registry:ui",
+      "title": "Live Announcer",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/announcer",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/setup",
+        "@space-ui/status-label"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/live-announcer.regions.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/live-announcer.regions.ts"
+        },
+        {
+          "path": "registry/ai-chat/live-announcer.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/live-announcer.text.ts"
+        },
+        {
+          "path": "registry/ai-chat/live-announcer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/live-announcer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "long-message",
+      "type": "registry:ui",
+      "title": "Long Message",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/long-message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/long-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-menu",
+      "type": "registry:ui",
+      "title": "Mention Menu",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/agent-avatar",
+        "@space-ui/announcer",
+        "@space-ui/chat-format",
+        "@space-ui/chat-prose",
+        "@space-ui/icon-box",
+        "@space-ui/person-avatar",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/mention-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/mention-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mention-pill",
+      "type": "registry:ui",
+      "title": "Mention Pill",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/agent-avatar",
+        "@space-ui/icon-box",
+        "@space-ui/person-avatar",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/mention-pill.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/mention-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:ui",
+      "title": "Message Actions",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/icon-action",
+        "@space-ui/menu",
+        "@space-ui/setup",
+        "@space-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/message-actions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/message-actions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-attachments",
+      "type": "registry:ui",
+      "title": "Message Attachments",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-format",
+        "@space-ui/file-kind",
+        "@space-ui/image-viewer",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/message-attachments.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/message-attachments.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-editor",
+      "type": "registry:ui",
+      "title": "Message Editor",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-box",
+        "@space-ui/setup",
+        "@space-ui/textarea",
+        "@space-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/message-editor.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/message-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-queue",
+      "type": "registry:ui",
+      "title": "Message Queue",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/setup",
+        "@space-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/message-queue.edges.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/message-queue.edges.ts"
+        },
+        {
+          "path": "registry/ai-chat/message-queue.reorder.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/message-queue.reorder.ts"
+        },
+        {
+          "path": "registry/ai-chat/message-queue.row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/message-queue.row.tsx"
+        },
+        {
+          "path": "registry/ai-chat/message-queue.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/message-queue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-versions",
+      "type": "registry:ui",
+      "title": "Message Versions",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/menu",
+        "@space-ui/message-actions",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/message-versions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/message-versions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metrics-block",
+      "type": "registry:ui",
+      "title": "Metrics Block",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/chat-time",
+        "@space-ui/menu",
+        "@space-ui/setup",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/metrics-block.stats.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/metrics-block.stats.tsx"
+        },
+        {
+          "path": "registry/ai-chat/metrics-block.table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/metrics-block.table.tsx"
+        },
+        {
+          "path": "registry/ai-chat/metrics-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/metrics-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mic-preferences",
+      "type": "registry:ui",
+      "title": "Mic Preferences",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/popover",
+        "@space-ui/setup",
+        "@space-ui/voice-recorder"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/mic-preferences.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/mic-preferences.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mobile-approval",
+      "type": "registry:ui",
+      "title": "Mobile Approval",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/agent-avatar",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/mobile-approval.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/mobile-approval.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/mobile-approval.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/mobile-approval.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model Picker",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/composer",
+        "@space-ui/composer-menu",
+        "@space-ui/popover",
+        "@space-ui/segmented-control",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/model-picker.panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/model-picker.panel.tsx"
+        },
+        {
+          "path": "registry/ai-chat/model-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/model-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "multi-agent-flow",
+      "type": "registry:ui",
+      "title": "Multi Agent Flow",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/detail-box",
+        "@space-ui/icon-box",
+        "@space-ui/plan-checklist",
+        "@space-ui/setup",
+        "@space-ui/status-dot",
+        "@space-ui/status-label",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/multi-agent-flow.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/multi-agent-flow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "new-messages-divider",
+      "type": "registry:ui",
+      "title": "New Messages Divider",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/new-messages-divider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/new-messages-divider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "next-step-suggestions",
+      "type": "registry:ui",
+      "title": "Next Step Suggestions",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/announcer",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chip",
+        "@space-ui/icon-action",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/next-step-suggestions.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/next-step-suggestions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "offline-banner",
+      "type": "registry:ui",
+      "title": "Offline Banner",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/chat-time",
+        "@space-ui/icon-box",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/offline-banner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/offline-banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "peer-agent-message",
+      "type": "registry:ui",
+      "title": "Peer Agent Message",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/icon-box",
+        "@space-ui/mention-pill",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/peer-agent-message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/peer-agent-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pending-requests",
+      "type": "registry:ui",
+      "title": "Pending Requests",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/agent-avatar",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/chat-time",
+        "@space-ui/checkbox",
+        "@space-ui/request-frame",
+        "@space-ui/setup",
+        "@space-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/pending-requests.item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/pending-requests.item.tsx"
+        },
+        {
+          "path": "registry/ai-chat/pending-requests.status.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/pending-requests.status.tsx"
+        },
+        {
+          "path": "registry/ai-chat/pending-requests.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/pending-requests.tsx"
+        }
+      ]
+    },
+    {
+      "name": "person-avatar",
+      "type": "registry:ui",
+      "title": "Person Avatar",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/agent-avatar",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/person-avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/person-avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-checklist",
+      "type": "registry:ui",
+      "title": "Plan Checklist",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/agent-avatar",
+        "@space-ui/chat-format",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/plan-checklist.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/plan-checklist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "plan-review",
+      "type": "registry:ui",
+      "title": "Plan Review",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-hooks",
+        "@space-ui/request-banner",
+        "@space-ui/request-frame",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/plan-review.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/plan-review.tsx"
+        }
+      ]
+    },
+    {
+      "name": "platform-query",
+      "type": "registry:ui",
+      "title": "Platform Query",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/chat-prose",
+        "@space-ui/detail-box",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/platform-query.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/platform-query.tsx"
+        }
+      ]
+    },
+    {
+      "name": "post-preview",
+      "type": "registry:ui",
+      "title": "Post Preview",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/carousel",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/chat-time",
+        "@space-ui/icon-action",
+        "@space-ui/image-viewer",
+        "@space-ui/kbd",
+        "@space-ui/menu",
+        "@space-ui/person-avatar",
+        "@space-ui/segmented-control",
+        "@space-ui/setup",
+        "@space-ui/status-label",
+        "@space-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/post-preview.details.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/post-preview.details.tsx"
+        },
+        {
+          "path": "registry/ai-chat/post-preview.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/post-preview.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/post-preview.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/post-preview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quick-notices",
+      "type": "registry:ui",
+      "title": "Quick Notices",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/chat-time",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/popover",
+        "@space-ui/setup",
+        "@space-ui/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/quick-notices.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/quick-notices.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reasoning-row",
+      "type": "registry:ui",
+      "title": "Reasoning Row",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/chat-prose",
+        "@space-ui/detail-box",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/reasoning-row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/reasoning-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "request-banner",
+      "type": "registry:ui",
+      "title": "Request Banner",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/announcer",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/request-banner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/request-banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "request-frame",
+      "type": "registry:ui",
+      "title": "Request Frame",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/alert-dialog",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-card",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/icon-box",
+        "@space-ui/person-avatar",
+        "@space-ui/request-banner",
+        "@space-ui/segmented-control",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/request-frame.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/request-frame.tsx"
+        },
+        {
+          "path": "registry/ai-chat/request-frame.waiting.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/request-frame.waiting.tsx"
+        }
+      ]
+    },
+    {
+      "name": "request-record",
+      "type": "registry:ui",
+      "title": "Request Record",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/request-record.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/request-record.tsx"
+        }
+      ]
+    },
+    {
+      "name": "response-feedback",
+      "type": "registry:ui",
+      "title": "Response Feedback",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/chip",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/setup",
+        "@space-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/response-feedback.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/response-feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "schedule-post",
+      "type": "registry:ui",
+      "title": "Schedule Post",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/date-picker",
+        "@space-ui/input",
+        "@space-ui/popover",
+        "@space-ui/radio-group",
+        "@space-ui/request-frame",
+        "@space-ui/setup",
+        "@space-ui/status-label"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/schedule-post.picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/schedule-post.picker.tsx"
+        },
+        {
+          "path": "registry/ai-chat/schedule-post.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/schedule-post.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-to-bottom",
+      "type": "registry:ui",
+      "title": "Scroll To Bottom",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/scroll-to-bottom.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/scroll-to-bottom.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-menu",
+      "type": "registry:ui",
+      "title": "Selection Menu",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/announcer",
+        "@space-ui/chat-hooks",
+        "@space-ui/icon-action",
+        "@space-ui/mention-pill",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/selection-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/selection-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "send-button",
+      "type": "registry:ui",
+      "title": "Send Button",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/composer",
+        "@space-ui/kbd",
+        "@space-ui/menu",
+        "@space-ui/setup",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/send-button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/send-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "side-panel",
+      "type": "registry:ui",
+      "title": "Side Panel",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-hooks",
+        "@space-ui/drawer",
+        "@space-ui/icon-action",
+        "@space-ui/setup",
+        "@space-ui/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/side-panel.hooks.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/side-panel.hooks.ts"
+        },
+        {
+          "path": "registry/ai-chat/side-panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/side-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-agent-item",
+      "type": "registry:ui",
+      "title": "Sidebar Agent Item",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/agent-avatar",
+        "@space-ui/conversation-column",
+        "@space-ui/setup",
+        "@space-ui/status-dot",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/sidebar-agent-item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/sidebar-agent-item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status Dot",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/status-dot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-label",
+      "type": "registry:ui",
+      "title": "Status Label",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/status-label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/status-label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps-summary",
+      "type": "registry:ui",
+      "title": "Steps Summary",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/detail-box",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/steps-summary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/steps-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming Text",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/chat-hooks",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/streaming-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/streaming-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "turn-summary",
+      "type": "registry:ui",
+      "title": "Turn Summary",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/detail-box",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/turn-summary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/turn-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "user-message",
+      "type": "registry:ui",
+      "title": "User Message",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-prose",
+        "@space-ui/icon-action",
+        "@space-ui/icon-box",
+        "@space-ui/long-message",
+        "@space-ui/mention-pill",
+        "@space-ui/message-actions",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/user-message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/user-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "voice-recorder",
+      "type": "registry:ui",
+      "title": "Voice Recorder",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/button",
+        "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
+        "@space-ui/composer",
+        "@space-ui/icon-action",
+        "@space-ui/setup",
+        "@space-ui/toast",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/voice-recorder.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/voice-recorder.tsx"
+        },
+        {
+          "path": "registry/ai-chat/voice-recorder.wave.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/voice-recorder.wave.tsx"
+        }
+      ]
+    },
+    {
+      "name": "web-search",
+      "type": "registry:ui",
+      "title": "Web Search",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/web-search.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/web-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "work-row",
+      "type": "registry:ui",
+      "title": "Work Row",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/chat-format",
+        "@space-ui/chat-time",
+        "@space-ui/icon-box",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/work-row.helpers.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/work-row.helpers.tsx"
+        },
+        {
+          "path": "registry/ai-chat/work-row.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/work-row.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/work-row.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/work-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "working-indicator",
+      "type": "registry:ui",
+      "title": "Working Indicator",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/activity-motion",
+        "@space-ui/announcer",
+        "@space-ui/chat-format",
+        "@space-ui/chat-hooks",
+        "@space-ui/reasoning-row",
+        "@space-ui/setup",
+        "@space-ui/work-row"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/working-indicator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/working-indicator.tsx"
+        }
+      ]
+    }
+  ]
+}

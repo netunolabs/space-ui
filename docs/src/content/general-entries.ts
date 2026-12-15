@@ -1,0 +1,232 @@
+import type { GeneralEntry } from "./types"
+
+export const generalEntries: GeneralEntry[] = [
+  {
+    slug: "alert-dialog",
+    name: "Alert dialog",
+    description:
+      "A modal that asks the user to confirm or cancel an action. Supports async confirm actions and a confirm() helper callable from anywhere.",
+    imports: [
+      "AlertDialog",
+      "AlertDialogTrigger",
+      "AlertDialogContent",
+      "AlertDialogAction",
+    ],
+  },
+  {
+    slug: "button",
+    name: "Button",
+    description:
+      "A button with style variants and sizes. An onClick that returns a Promise puts it in a pending state until it resolves.",
+    imports: ["Button"],
+  },
+  {
+    slug: "carousel",
+    name: "Carousel",
+    description:
+      "Pages through slides with native scrolling, swipes and the arrow keys. Previous and Next, dot indicators and an autoplay toggle are optional parts.",
+    imports: [
+      "Carousel",
+      "CarouselViewport",
+      "CarouselContent",
+      "CarouselItem",
+      "CarouselPrevious",
+      "CarouselNext",
+    ],
+  },
+  {
+    slug: "checkbox",
+    name: "Checkbox",
+    description:
+      "A checkbox for on, off and indeterminate choices. CheckboxGroup lets a parent checkbox select or clear the whole group.",
+    imports: ["Checkbox", "CheckboxGroup"],
+  },
+  {
+    slug: "combobox",
+    name: "Combobox",
+    description:
+      "A text input that filters a list of options as the user types. Supports single selection or multiple selection shown as chips.",
+    imports: [
+      "Combobox",
+      "ComboboxControl",
+      "ComboboxInput",
+      "ComboboxContent",
+    ],
+  },
+  {
+    slug: "date-picker",
+    name: "Date picker",
+    description:
+      "A date field with a typed input and a popup calendar. Supports date ranges, multiple months and preset shortcuts.",
+    imports: [
+      "DatePicker",
+      "DatePickerField",
+      "DatePickerInput",
+      "DatePickerContent",
+    ],
+  },
+  {
+    slug: "dialog",
+    name: "Dialog",
+    description:
+      "A modal window for content or forms on top of the page. An action that returns a Promise keeps it open until the Promise resolves.",
+    imports: ["Dialog", "DialogTrigger", "DialogContent", "DialogTitle"],
+  },
+  {
+    slug: "drawer",
+    name: "Drawer",
+    description:
+      "A sheet that slides in from an edge of the screen. Drag it to close, rest it on snap points, or step through them with the handle and the keyboard.",
+    imports: ["Drawer", "DrawerTrigger", "DrawerContent", "DrawerTitle"],
+  },
+  {
+    slug: "field",
+    name: "Field",
+    description:
+      "Wraps a form control with a label, description and error message, and links them to the control for accessibility.",
+    imports: ["Field", "FieldLabel", "FieldDescription", "FieldError"],
+  },
+  {
+    slug: "file-input",
+    name: "File input",
+    description:
+      "Lets users add files by drag and drop, paste or a button, with type, size and count limits and a preview grid.",
+    imports: [
+      "FileInput",
+      "FileInputDropzone",
+      "FileInputTrigger",
+      "FileInputList",
+    ],
+  },
+  {
+    slug: "input",
+    name: "Input",
+    description:
+      "A single-line text input. InputGroup and InputClear add a button that clears the value, for example in a search field.",
+    imports: ["Input"],
+  },
+  {
+    slug: "kbd",
+    name: "Kbd",
+    description:
+      "Shows a key or a shortcut, such as ⌘ K. KbdGroup lines up the keys of a combination, and the inverse variant sits on dark surfaces like a tooltip.",
+    imports: ["Kbd", "KbdGroup"],
+  },
+  {
+    slug: "menu",
+    name: "Menu",
+    description:
+      "A dropdown or context menu of actions, with checkbox, radio and submenu items. An async onSelect keeps the item pending until it resolves.",
+    imports: ["Menu", "MenuTrigger", "MenuContent", "MenuItem"],
+  },
+  {
+    slug: "meter",
+    name: "Meter",
+    description:
+      "Shows a value within a known range, such as budget used. The bar turns red above a threshold, 90% by default.",
+    imports: ["Meter", "MeterLabel", "MeterTrack", "MeterIndicator"],
+  },
+  {
+    slug: "password-input",
+    name: "Password input",
+    description:
+      "A password field with a button that shows and hides what was typed. Submitting the form hides the password again so the browser can offer to save it.",
+    imports: ["PasswordInput"],
+  },
+  {
+    slug: "platform-picker",
+    name: "Platform picker",
+    description:
+      "A group of toggle chips for choosing one or more social platforms. With name, each selected platform is submitted with the form.",
+    imports: ["PlatformPicker", "PlatformPickerItem"],
+  },
+  {
+    slug: "popover",
+    name: "Popover",
+    description:
+      "A floating panel anchored to a trigger, for extra details or a short form. Esc closes it and returns focus to the trigger.",
+    imports: ["Popover", "PopoverTrigger", "PopoverContent", "PopoverTitle"],
+  },
+  {
+    slug: "radio-group",
+    name: "Radio group",
+    description:
+      "A set of options where only one can be chosen, with a single tab stop and arrow keys between them. RadioOption makes a whole row the option.",
+    imports: ["RadioGroup", "Radio", "RadioOption"],
+  },
+  {
+    slug: "segmented-control",
+    name: "Segmented control",
+    description:
+      "A row of mutually exclusive options for switching a view or filter, such as a time period.",
+    imports: ["SegmentedControl", "SegmentedControlItem"],
+  },
+  {
+    slug: "select",
+    name: "Select",
+    description:
+      "Picks one or more options from a popup list. Supports groups, multiple selection and a search field inside the popup.",
+    imports: ["Select", "SelectTrigger", "SelectContent", "SelectItem"],
+  },
+  {
+    slug: "slider",
+    name: "Slider",
+    description:
+      "Picks a number or a range by dragging a thumb or with the arrow keys. The value can be formatted as currency or a percentage.",
+    imports: ["Slider", "SliderControl", "SliderValue"],
+  },
+  {
+    slug: "switch",
+    name: "Switch",
+    description:
+      "A toggle for turning a setting on or off. The change can be canceled, for example to ask for confirmation first.",
+    imports: ["Switch"],
+  },
+  {
+    slug: "tabs",
+    name: "Tabs",
+    description:
+      "Splits related content into panels and shows one at a time, with an indicator that slides under the active tab.",
+    imports: ["Tabs", "TabsList", "TabsTab", "TabsPanel"],
+  },
+  {
+    slug: "textarea",
+    name: "Textarea",
+    description:
+      "A multi-line text input, such as a post caption. Can grow with its content using autoResize.",
+    imports: ["Textarea"],
+  },
+  {
+    slug: "time-input",
+    name: "Time input",
+    description:
+      "A segmented field for entering a time of day, with keyboard stepping, min and max limits and 12 or 24 hour clocks.",
+    imports: ["TimeInput"],
+  },
+  {
+    slug: "toast",
+    name: "Toast",
+    description:
+      "Shows short, stacked notifications. Call toast() from anywhere, with types, action buttons and promise tracking.",
+    imports: ["Toaster", "toast"],
+  },
+  {
+    slug: "token-input",
+    name: "Token input",
+    description:
+      "A text editor that turns typed triggers like # and @ into tokens, with a suggestions popup. hashtagTrigger suggests known hashtags.",
+    imports: [
+      "TokenInput",
+      "TokenInputEditor",
+      "TokenInputSuggestions",
+      "hashtagTrigger",
+    ],
+  },
+  {
+    slug: "tooltip",
+    name: "Tooltip",
+    description:
+      "A short label shown on hover or focus. It also gives an icon-only button its accessible name.",
+    imports: ["Tooltip", "TooltipTrigger", "TooltipContent"],
+  },
+]

@@ -1,0 +1,95 @@
+import { cn } from "cn"
+import type * as React from "react"
+
+import { StatusDot, type StatusTone } from "./status-dot"
+
+type AgentHue = "netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"
+
+type AgentAvatarSize = 14 | 16 | 20 | 24 | 32 | 40
+
+const sizes: Record<AgentAvatarSize, string> = {
+  14: "size-3.5",
+  16: "size-4",
+  20: "size-5",
+  24: "size-6",
+  32: "size-8",
+  40: "size-10",
+}
+
+const dotSizes: Record<AgentAvatarSize, string> = {
+  14: "size-1.5 ring-1",
+  16: "size-1.5 ring-1",
+  20: "size-2 ring-[1.5px]",
+  24: "size-2 ring-[1.5px]",
+  32: "size-2.5 ring-2",
+  40: "size-3 ring-2",
+}
+
+/* `--agent` para o elemento que leva a cor do agente: linha de 2px, fundo de 12%, avatar. */
+function agentHueStyle(hue: AgentHue) {
+  return { "--agent": `var(--${hue})` } as React.CSSProperties
+}
+
+type AgentAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
+  hue?: AgentHue
+  size?: AgentAvatarSize
+  /** Ponto no canto. Decorativo como o planeta: o estado vai em texto ao lado. */
+  status?: StatusTone
+  pulse?: boolean
+}
+
+/* Decorativo: o nome do agente vem sempre ao lado. Os tons (`--agent-lit`…) vêm do space-ui.css. */
+function AgentAvatar({
+  hue = "netuno",
+  size = 14,
+  status,
+  pulse,
+  className,
+  style,
+  ...props
+}: AgentAvatarProps) {
+  return (
+    <span
+      data-slot="agent-avatar"
+      data-hue={hue}
+      aria-hidden="true"
+      className={cn("relative inline-block shrink-0", sizes[size], className)}
+      style={{ ...agentHueStyle(hue), ...style }}
+      {...props}
+    >
+      <svg viewBox="0 0 32 32" className="block size-full" aria-hidden="true">
+        <circle cx="16" cy="16" r="16" className="fill-(--agent-lit)" />
+        <path
+          d="M16 0a16 16 0 0 1 0 32a22 22 0 0 0 5 -16a22 22 0 0 0 -5 -16z"
+          transform="rotate(38 16 16)"
+          className="fill-(--agent-shade)"
+        />
+        <circle
+          cx="11"
+          cy="11.5"
+          r="2.6"
+          className="fill-(--agent-crater) opacity-75"
+        />
+        <circle
+          cx="9.5"
+          cy="19"
+          r="1.5"
+          className="fill-(--agent-crater) opacity-60"
+        />
+      </svg>
+      {status && (
+        <StatusDot
+          tone={status}
+          pulse={pulse}
+          className={cn(
+            "absolute -right-0.5 -bottom-0.5 ring-(--agent-avatar-ring,var(--background))",
+            dotSizes[size],
+          )}
+        />
+      )}
+    </span>
+  )
+}
+
+export type { AgentAvatarProps, AgentAvatarSize, AgentHue }
+export { AgentAvatar, agentHueStyle }

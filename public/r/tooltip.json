@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "dependencies": [
+    "@ui-sdk/react"
+  ],
+  "registryDependencies": [
+    "@space-ui/kbd",
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/tooltip.tsx",
+      "content": "\"use client\"\n\nimport {\n  TooltipContent as TooltipContentPrimitive,\n  Tooltip as TooltipPrimitive,\n  TooltipShortcut as TooltipShortcutPrimitive,\n  TooltipTrigger as TooltipTriggerPrimitive,\n} from \"@ui-sdk/react/tooltip\"\nimport type * as React from \"react\"\n\nimport { partClass } from \"@/lib/part-class\"\n\nimport { Kbd } from \"./kbd\"\n\n/* O conteúdo fica no DOM desde o início e dá nome a um gatilho sem texto; num\n   gatilho com texto, ele descreve. */\n\nfunction Tooltip({\n  delay = 300,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive>) {\n  return <TooltipPrimitive delay={delay} {...props} />\n}\n\nconst TooltipTrigger = TooltipTriggerPrimitive\n\nfunction TooltipContent<Payload = unknown>({\n  className,\n  sideOffset = 6,\n  ...props\n}: React.ComponentProps<typeof TooltipContentPrimitive<Payload>>) {\n  return (\n    <TooltipContentPrimitive<Payload>\n      sideOffset={sideOffset}\n      className={partClass(\n        \"m-0 flex w-fit max-w-xs items-center gap-2 rounded-md border-0 bg-foreground px-3 py-1.5 text-xs text-balance text-background origin-(--transform-origin) transition-[opacity,scale] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction TooltipShortcut({\n  className,\n  ...props\n}: React.ComponentProps<typeof TooltipShortcutPrimitive>) {\n  return (\n    <TooltipShortcutPrimitive\n      render={<Kbd variant=\"inverse\" />}\n      className={partClass(\"-my-0.5\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger }\n",
+      "type": "registry:ui",
+      "target": "@ui/tooltip.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

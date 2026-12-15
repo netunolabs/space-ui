@@ -1,0 +1,26 @@
+// Tamanho e aninhamento (passo 2): o oxlint conta as linhas dentro do JSX, que o Biome pula.
+{
+  "$schema": "../../../node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react"],
+  "categories": {
+    "correctness": "off",
+    "suspicious": "off",
+    "pedantic": "off",
+    "perf": "off",
+    "style": "off",
+    "restriction": "off",
+    "nursery": "off"
+  },
+  "rules": {
+    "max-lines": [
+      "error",
+      { "max": 400, "skipBlankLines": true, "skipComments": true }
+    ],
+    "max-lines-per-function": [
+      "error",
+      { "max": 100, "skipBlankLines": true, "skipComments": true }
+    ],
+    "max-depth": ["error", { "max": 4 }],
+    "react/jsx-max-depth": ["error", { "max": 8 }]
+  }
+}
