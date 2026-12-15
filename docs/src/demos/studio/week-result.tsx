@@ -26,7 +26,12 @@ const drafts: Draft[] = [
 
 const firstPosts: CalendarPost[] = drafts.map(
   ([id, date, time, platform, title]) => ({
-    ...{ id, date, time, platform, title, agent },
+    id,
+    date,
+    time,
+    platform,
+    title,
+    agent,
     status: "proposed",
   }),
 )
@@ -37,13 +42,17 @@ const APPROVE_MS = 220
 export function WeekResult() {
   const [posts, setPosts] = useState(firstPosts)
   const timers = useRef<number[]>([])
-  useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
+  const clearTimers = () => {
+    for (const timer of timers.current) window.clearTimeout(timer)
+  }
+  useEffect(() => clearTimers, [])
 
   const change = (id: string, patch: Partial<CalendarPost>) =>
     setPosts((all) =>
       all.map((post) => (post.id === id ? { ...post, ...patch } : post)),
     )
   const approveAll = () => {
+    clearTimers()
     timers.current = posts.map(({ id }, index) =>
       window.setTimeout(
         () => change(id, { status: "approved" }),

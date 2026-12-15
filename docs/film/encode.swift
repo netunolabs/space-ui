@@ -3,11 +3,18 @@ import AVFoundation
 import CoreGraphics
 import ImageIO
 
+func fail(_ message: String) -> Never {
+  FileHandle.standardError.write(Data("\(message)\n".utf8))
+  exit(1)
+}
+
 let args = CommandLine.arguments
+guard args.count == 5, let fps = Int32(args[3]), let kbps = Int(args[4]) else {
+  fail("uso: encode <pasta> <saida.mp4> <fps> <kbps>")
+}
 let folder = URL(fileURLWithPath: args[1])
 let output = URL(fileURLWithPath: args[2])
-let fps = Int32(args[3])!
-let bitrate = Int(args[4])! * 1000
+let bitrate = kbps * 1000
 let dissolve = Int(fps) * 6 / 10
 let width = 1920
 let height = 1080
@@ -16,6 +23,7 @@ let frames = try FileManager.default
   .contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
   .filter { $0.pathExtension == "jpg" }
   .sorted { $0.lastPathComponent < $1.lastPathComponent }
+guard !frames.isEmpty else { fail("sem quadros em \(folder.path)") }
 
 try? FileManager.default.removeItem(at: output)
 let writer = try AVAssetWriter(outputURL: output, fileType: .mp4)
@@ -50,7 +58,7 @@ let adaptor = AVAssetWriterInputPixelBufferAdaptor(
     kCVPixelBufferHeightKey as String: height,
   ])
 writer.add(input)
-guard writer.startWriting() else { fatalError("\(writer.error!)") }
+guard writer.startWriting() else { fail("\(writer.error!)") }
 writer.startSession(atSourceTime: .zero)
 
 // O navegador mostra BT.709 sem converter a curva: em sRGB, o verde sai igual ao da página.
@@ -68,7 +76,10 @@ let bounds = CGRect(x: 0, y: 0, width: width, height: height)
 
 for (index, frame) in frames.enumerated() {
   autoreleasepool {
-    while !input.isReadyForMoreMediaData { usleep(2000) }
+    while !input.isReadyForMoreMediaData {
+      if writer.status == .failed { fail("\(writer.error!)") }
+      usleep(2000)
+    }
     var buffer: CVPixelBuffer?
     CVPixelBufferPoolCreatePixelBuffer(nil, adaptor.pixelBufferPool!, &buffer)
     CVPixelBufferLockBaseAddress(buffer!, [])
@@ -91,5 +102,5 @@ input.markAsFinished()
 let done = DispatchSemaphore(value: 0)
 writer.finishWriting { done.signal() }
 done.wait()
-if writer.status != .completed { fatalError("\(writer.error!)") }
+if writer.status != .completed { fail("\(writer.error!)") }
 print("\(frames.count) quadros em \(output.lastPathComponent)")

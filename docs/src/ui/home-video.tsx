@@ -4,6 +4,11 @@ import {
 } from "@tabler/icons-react"
 import { useEffect, useRef, useState } from "react"
 
+/* O navegador pode recusar o play; o botão segue o `onPlay` e o `onPause`. */
+const start = (player: HTMLVideoElement | null) => {
+  player?.play().catch(() => {})
+}
+
 const REDUCED = "(prefers-reduced-motion: reduce)"
 
 /* Sem `autoPlay`: com o movimento reduzido, o vídeo espera o clique e mostra o pôster. */
@@ -13,13 +18,13 @@ export function HomeVideo() {
 
   useEffect(() => {
     if (window.matchMedia(REDUCED).matches) return
-    video.current?.play().catch(() => setPlaying(false))
+    start(video.current)
   }, [])
 
   const toggle = () => {
     const player = video.current
     if (!player) return
-    if (player.paused) player.play().catch(() => setPlaying(false))
+    if (player.paused) start(player)
     else player.pause()
   }
 

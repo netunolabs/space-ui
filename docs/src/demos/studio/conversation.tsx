@@ -47,7 +47,7 @@ export function Conversation({ studio, agent, leading }: ConversationProps) {
       value={draft}
       onValueChange={setDraft}
       onSubmit={send}
-      start={<ModelPicker models={models} defaultValue="opus-5.5" />}
+      start={<ModelPicker models={models} defaultValue={models[0].value} />}
       end={
         <SendButton
           hasDraft={draft.trim() !== ""}

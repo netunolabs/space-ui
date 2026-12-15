@@ -72,8 +72,13 @@ function ScheduleRequest({ chosen }: { chosen: string[] }) {
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const answer = (next: ApprovalStatus) => {
+    window.clearTimeout(timer.current)
     setStatus("resolving")
     timer.current = window.setTimeout(() => setStatus(next), 700)
+  }
+  const decline = () => {
+    window.clearTimeout(timer.current)
+    setStatus("declined")
   }
   const approved = status === "approved"
   return (
@@ -86,7 +91,7 @@ function ScheduleRequest({ chosen }: { chosen: string[] }) {
       approveLabel="Agendar post"
       denyLabel="Agora não"
       onApprove={() => answer("approved")}
-      onDeny={() => setStatus("declined")}
+      onDeny={decline}
       announcement={approved ? "Post agendado." : undefined}
       resolution={
         <>

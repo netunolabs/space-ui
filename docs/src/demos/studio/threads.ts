@@ -27,9 +27,19 @@ export type Turn = {
 
 type Waiting = QueuedMessage & { scenario: Scenario }
 
-export type Thread = { turns: Turn[]; queue: Waiting[]; unread: boolean }
+export type Thread = {
+  turns: Turn[]
+  queue: Waiting[]
+  unread: boolean
+  lastId: number
+}
 
-export const emptyThread: Thread = { turns: [], queue: [], unread: false }
+export const emptyThread: Thread = {
+  turns: [],
+  queue: [],
+  unread: false,
+  lastId: 0,
+}
 
 const MS_PER_CHAR = 13
 
@@ -65,13 +75,11 @@ export type ThreadAction = { at: number } & (
   | { type: "reset" }
 )
 
-let lastId = 0
-
 function start(thread: Thread, message: Message, at: number): Thread {
-  lastId += 1
+  const id = thread.lastId + 1
   const { text: prompt, scenario } = message
-  const turn: Turn = { id: lastId, prompt, scenario, startedAt: at }
-  return { ...thread, turns: [...thread.turns, turn] }
+  const turn: Turn = { id, prompt, scenario, startedAt: at }
+  return { ...thread, turns: [...thread.turns, turn], lastId: id }
 }
 
 function stopLast(thread: Thread, at: number): Thread {
@@ -88,9 +96,9 @@ function startNext(thread: Thread, at: number): Thread {
 
 function send(thread: Thread, message: Message, at: number): Thread {
   if (!isWorking(thread, at)) return start(thread, message, at)
-  lastId += 1
+  const lastId = thread.lastId + 1
   const waiting = { ...message, id: `fila-${lastId}` }
-  return { ...thread, queue: [...thread.queue, waiting] }
+  return { ...thread, queue: [...thread.queue, waiting], lastId }
 }
 
 function sendQueued(thread: Thread, id: string, at: number): Thread {

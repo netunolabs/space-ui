@@ -175,7 +175,9 @@ export function direct() {
   Element.prototype.scrollTo = function (this: Element, ...args: unknown[]) {
     const [first] = args
     const options =
-      typeof first === "object" ? { ...first, behavior: "auto" } : undefined
+      first && typeof first === "object"
+        ? { ...first, behavior: "auto" }
+        : undefined
     Reflect.apply(scrollTo, this, options ? [options] : args)
   }
   Object.assign(window, { film: { frame, acts, duration: DURATION } })

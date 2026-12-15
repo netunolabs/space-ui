@@ -1,4 +1,4 @@
-// Grava os quadros do filme: node docs/film/record.mjs <url> <pasta> [fps] [de] [até] [passo]
+// Grava os quadros do filme: node docs/film/record.mjs <url> <pasta> [fps] [parte] [partes]
 import { mkdirSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { join } from "node:path"
@@ -8,8 +8,7 @@ const { chromium } = createRequire(
 )("playwright")
 
 const [url, out, ...numbers] = process.argv.slice(2)
-const [fps = 60, from = 0, to = Number.POSITIVE_INFINITY, every = 1] =
-  numbers.map(Number)
+const [fps = 30, part = 0, parts = 1] = numbers.map(Number)
 const KEY_S = 0.055
 
 mkdirSync(out, { recursive: true })
@@ -55,8 +54,10 @@ const settle = () =>
   )
 
 const total = Math.round(duration * fps)
+const from = Math.round((total * part) / parts)
+const to = Math.round((total * (part + 1)) / parts)
 let clock = 0
-for (let index = 0; index < Math.min(total, to); index++) {
+for (let index = 0; index < to; index++) {
   const t = index / fps
   while (inputs.length && inputs[0].at <= t) await inputs.shift().run()
   const ms = Math.round(t * 1000) - clock
@@ -68,7 +69,7 @@ for (let index = 0; index < Math.min(total, to); index++) {
     [t, index ? 1 / fps : 0],
   )
   await page.mouse.move(pointer.x, pointer.y)
-  if (index < from || index % every) continue
+  if (index < from) continue
   const { data } = await cdp.send("Page.captureScreenshot", {
     format: "jpeg",
     quality: 96,
