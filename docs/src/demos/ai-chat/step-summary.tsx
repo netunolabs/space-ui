@@ -38,7 +38,7 @@ export default function StepsSummaryDemo() {
           />
         ))}
       </StepsSummary>
-      <AgentMessage agentName="Community manager" hue="netuno">
+      <AgentMessage agentName="Community manager" hue="urano">
         <p>
           Os comentários do Kit Natal estão bons: 41 elogios, 5 perguntas sobre
           entrega e 2 reclamações de preço. Separei as 5 perguntas para

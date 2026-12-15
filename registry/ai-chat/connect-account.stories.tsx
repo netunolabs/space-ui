@@ -381,7 +381,7 @@ export const WithToken: Story = {
     platform: { name: "RD Station", icon: IconKey },
     title: "Cole o token da API do RD Station",
     description:
-      "Para a Exportação de dados enviar os leads da campanha. A Netuno guarda o token cifrado.",
+      "Para a Exportação de dados enviar os leads da campanha. A Órbita guarda o token cifrado.",
     actionLabel: "Salvar token",
     children: (
       <ConnectAccountToken
@@ -428,7 +428,7 @@ export const ActionDisabled: Story = {
   name: "Ação desligada até colar o token",
   args: {
     ...WithToken.args,
-    description: "A Netuno guarda o token cifrado.",
+    description: "A Órbita guarda o token cifrado.",
   },
   render: (args) => <TokenFlow {...args} />,
   play: async ({ args, canvas }) => {

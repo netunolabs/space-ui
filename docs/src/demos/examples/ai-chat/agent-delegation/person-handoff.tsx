@@ -9,7 +9,7 @@ import {
 import { AgentHeader } from "@/components/ui/ai-chat/agent-header"
 import { Composer, type ComposerApi } from "@/components/ui/ai-chat/composer"
 
-const community: DelegatedAgent = { name: "Community manager", hue: "netuno" }
+const community: DelegatedAgent = { name: "Community manager", hue: "urano" }
 const reports: DelegatedAgent = { name: "Relatórios", hue: "saturno" }
 
 export default function AgentDelegationPersonHandoff() {

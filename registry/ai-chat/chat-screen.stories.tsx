@@ -38,7 +38,7 @@ import { WorkRow } from "./work-row"
 
 const community: AgentProfile = {
   name: "Community manager",
-  hue: "netuno",
+  hue: "urano",
   description:
     "Respondo comentários e mensagens, escrevo legendas e monto o calendário de posts da Lumi Cosméticos. Nada sai daqui sem a sua aprovação.",
 }

@@ -25,7 +25,7 @@ export const guide: Guide = {
     {
       component: "ActionReceipt",
       description:
-        "One line that records what went out of Netuno: a post, a reply, a budget change. It never dims, so the record stays readable in the history.",
+        "One line that records what went out of the app: a post, a reply, a budget change. It never dims, so the record stays readable in the history.",
       props: [
         {
           name: "children",

@@ -275,7 +275,7 @@ export const Failure: Story = {
 const LOADING = {
   type: "loading",
   title: "Exportando o relatório do Kit Natal…",
-  description: "Leva uns 30 s. Pode continuar usando a Netuno.",
+  description: "Leva uns 30 s. Pode continuar usando a Órbita.",
   duration: undefined,
 } as const
 
@@ -355,7 +355,7 @@ export const WithAction: Story = {
 function TopBar({ children }: { children?: React.ReactNode }) {
   return (
     <div className="flex h-12 w-full items-center gap-2 pr-2.5 pl-4 text-sm">
-      <AgentAvatar hue="netuno" size={16} />
+      <AgentAvatar hue="urano" size={16} />
       <span className="font-medium">Community manager</span>
       <span className="ml-auto flex gap-0.5">
         {children}

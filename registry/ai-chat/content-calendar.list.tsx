@@ -44,7 +44,7 @@ function ListRow({ post }: { post: CalendarPost }) {
 const rowClass = "flex h-9 w-full min-w-0 items-center gap-2 px-3 text-left"
 
 function ListItem({ post, plan }: { post: CalendarPost; plan: Plan }) {
-  const style = agentHueStyle(post.agent?.hue ?? "netuno")
+  const style = agentHueStyle(post.agent?.hue ?? "urano")
   if (statusOf(post) === "existing")
     return (
       <div style={style} className={cn(rowClass, "text-faint-foreground")}>

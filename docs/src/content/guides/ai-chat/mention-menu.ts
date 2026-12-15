@@ -173,7 +173,7 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
           description: "The color of that avatar.",
         },
         {

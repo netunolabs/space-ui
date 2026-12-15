@@ -10,7 +10,7 @@ export default function AgentAvatarSizes() {
   return (
     <div className="grid w-full max-w-md gap-5 text-sm">
       <header className="flex items-center gap-3">
-        <AgentAvatar hue="netuno" size={32} />
+        <AgentAvatar hue="urano" size={32} />
         <div>
           <h4 className="font-medium">Community manager</h4>
           <p className="text-[13px] text-muted-foreground">

@@ -28,7 +28,7 @@ export const requests: ChatEntry[] = [
     registry: "action-approval",
     priority: "essential",
     description:
-      "Asks for the person's yes on anything that leaves Netuno (publish, reply, pause, change a bid), stating the consequence and who will see it.",
+      "Asks for the person's yes on anything that leaves the app (publish, reply, pause, change a bid), stating the consequence and who will see it.",
     states: [
       "waiting on you",
       "waiting on someone else",

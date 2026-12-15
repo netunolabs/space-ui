@@ -1,7 +1,7 @@
 import { AgentHandoff } from "@/components/ui/ai-chat/agent-delegation"
 import { AgentMessage } from "@/components/ui/ai-chat/agent-message"
 
-const community = { name: "Community manager", hue: "netuno" } as const
+const community = { name: "Community manager", hue: "urano" } as const
 const paidMedia = { name: "Mídia paga", hue: "mare" } as const
 
 const boost = [

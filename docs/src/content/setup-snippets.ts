@@ -1,6 +1,6 @@
 export const componentsJson = `{
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "ui-sdk-netuno",
+  "style": "ui-sdk-space",
   "tsx": true,
   "rsc": false,
   "tailwind": {

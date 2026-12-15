@@ -289,7 +289,7 @@ function HeaderFrame({ folded }: { folded: boolean }) {
       className={`max-w-full overflow-hidden rounded-xl bg-background ring-1 ring-border ${folded ? "w-[360px]" : "w-[560px]"}`}
     >
       <AgentHeader
-        agent={{ name: "Community manager", hue: "netuno" }}
+        agent={{ name: "Community manager", hue: "urano" }}
         title="Legendas de Natal"
         folded={folded}
         onNewConversation={onNewConversation}

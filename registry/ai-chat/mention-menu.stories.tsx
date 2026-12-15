@@ -51,7 +51,7 @@ const results: MentionGroup[] = [
         context: "aguardando você",
         kind: "Agente",
         avatar: "agent",
-        hue: "netuno",
+        hue: "urano",
       },
     ],
   },

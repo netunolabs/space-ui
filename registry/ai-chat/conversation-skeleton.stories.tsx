@@ -247,7 +247,7 @@ export const Failed: Story = {
   render: () => (
     <Surface padded={false}>
       <ConversationLoadError
-        description="A conexão com a Netuno caiu no meio. Nada se perdeu."
+        description="A conexão com a Órbita caiu no meio. Nada se perdeu."
         onRetry={onRetry}
       />
     </Surface>

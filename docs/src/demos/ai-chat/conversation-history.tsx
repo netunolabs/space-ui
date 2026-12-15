@@ -66,7 +66,7 @@ export default function ConversationHistoryDemo() {
   return (
     <div className="flex h-[440px] w-full max-w-xl flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
       <AgentHeader
-        agent={{ name: "Community manager", hue: "netuno" }}
+        agent={{ name: "Community manager", hue: "urano" }}
         title={current?.title}
         onNewConversation={startConversation}
         history={

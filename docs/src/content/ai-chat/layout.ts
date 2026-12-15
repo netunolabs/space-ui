@@ -9,7 +9,7 @@ export const layout: ChatEntry[] = [
     registry: "setup",
     priority: "essential",
     description:
-      "The colors, surfaces and text tiers of the chat, built on the Netuno tokens, plus the few new tokens it needs.",
+      "The colors, surfaces and text tiers of the chat, built on the kit tokens, plus the few new tokens it needs.",
     states: [
       "light",
       "dark",

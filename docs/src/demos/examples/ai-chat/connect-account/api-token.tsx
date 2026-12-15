@@ -47,7 +47,7 @@ export default function ConnectAccountApiToken() {
         empty
           ? "Cole o token para salvar. A Exportação de dados manda os leads do Natal por ele."
           : (problem ??
-            "A Exportação de dados manda os leads do Natal por ele. A Netuno guarda o token cifrado.")
+            "A Exportação de dados manda os leads do Natal por ele. A Órbita guarda o token cifrado.")
       }
       actionLabel="Salvar token"
       actionDisabled={empty}

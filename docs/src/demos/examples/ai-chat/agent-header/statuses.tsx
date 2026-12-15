@@ -36,7 +36,7 @@ export default function AgentHeaderStatuses() {
       </SegmentedControl>
       <div className="overflow-hidden rounded-xl ring-1 ring-border">
         <AgentHeader
-          agent={{ name: "Relatórios", hue: "netuno" }}
+          agent={{ name: "Relatórios", hue: "urano" }}
           status={status}
           title="Fechamento de novembro"
           className="border-b-0"

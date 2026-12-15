@@ -46,7 +46,7 @@ function AppBehind() {
         <span className="grid size-5 place-items-center rounded-[5px] bg-foreground text-background">
           <IconTriangleInvertedFilled className="size-3" />
         </span>
-        Netuno
+        Órbita
       </div>
       <div className="h-2.5 w-[70%] rounded-full bg-accent" />
       <div className="h-2.5 w-[52%] rounded-full bg-accent" />

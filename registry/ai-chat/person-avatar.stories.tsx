@@ -17,7 +17,7 @@ const meta = {
       control: "select",
       options: [
         undefined,
-        "netuno",
+        "urano",
         "mare",
         "nebulosa",
         "saturno",
@@ -146,7 +146,7 @@ export const OneInitial: Story = {
 const brands = [
   { name: "Lumi Cosméticos", hue: "marte" },
   { name: "Ateliê Flor de Sal", hue: "mare" },
-  { name: "Bravo Café", hue: "netuno" },
+  { name: "Bravo Café", hue: "urano" },
 ] as const
 
 /* O logo de reserva de uma marca: quadrado, na cor cheia e com a letra branca. */

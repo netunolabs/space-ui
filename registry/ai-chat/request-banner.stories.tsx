@@ -306,9 +306,7 @@ const repliesBody = (
             <span className="text-muted-foreground"> · {comment.when}</span>
           </p>
           <p className="mt-0.5 text-muted-foreground">{comment.question}</p>
-          <p className="mt-1 border-l-2 border-netuno pl-2.5">
-            {comment.reply}
-          </p>
+          <p className="mt-1 border-l-2 border-urano pl-2.5">{comment.reply}</p>
         </div>
       ))}
     </RequestCard>

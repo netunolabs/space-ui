@@ -259,7 +259,7 @@ type ActionReceiptProps = Omit<
   "children" | "title"
 > & {
   status?: ActionReceiptStatus
-  /** O que saiu da Netuno, numa frase: "Publicado no Instagram às 18:02". */
+  /** O que saiu do app, numa frase: "Publicado no Instagram às 18:02". */
   children: React.ReactNode
   /** O texto do `title` e do anúncio quando a frase não é texto puro. */
   title?: string

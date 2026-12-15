@@ -39,7 +39,7 @@ export const CharacterCount: Story = {
           maxLength={2200}
           value={caption}
           onValueChange={(value) => setCaption(value)}
-          placeholder="Novidade na Netuno ✨"
+          placeholder="Novidade na Órbita ✨"
         />
         <FieldDescription>{caption.length} / 2.200</FieldDescription>
       </Field>

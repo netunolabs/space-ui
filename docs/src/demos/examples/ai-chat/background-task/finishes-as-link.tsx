@@ -6,14 +6,14 @@ import { Button } from "@/components/ui/button"
 const stages = ["imagens", "textos", "revisão"]
 
 const channels = [
-  { value: "netuno", label: "Na Netuno" },
+  { value: "app", label: "No app" },
   { value: "whatsapp", label: "No WhatsApp" },
   { value: "email", label: "Por e-mail" },
 ]
 
 export default function BackgroundTaskFinishesAsLink() {
   const [stage, setStage] = useState(1)
-  const [notifyOn, setNotifyOn] = useState(["netuno"])
+  const [notifyOn, setNotifyOn] = useState(["app"])
   const ready = stage > stages.length
 
   return (

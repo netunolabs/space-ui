@@ -77,7 +77,7 @@ const agents: Agent[] = [
   {
     id: "community",
     name: "Community manager",
-    hue: "netuno",
+    hue: "urano",
     status: "waiting",
   },
   { id: "midia", name: "Mídia paga", hue: "mare", status: "working" },

@@ -22,9 +22,9 @@ export default function PersonAvatarTones() {
         </span>
       </li>
       <li className="flex items-center gap-2.5">
-        <PersonAvatar name="Netuno" tone="brand" initials={1} size={24} />
+        <PersonAvatar name="Órbita" tone="brand" initials={1} size={24} />
         <span>
-          <span className="font-medium">Netuno</span>
+          <span className="font-medium">Órbita</span>
           <span className="block text-[13px] text-muted-foreground">
             A própria marca, cheia e com a letra branca
           </span>

@@ -1,4 +1,4 @@
-# space-ui: o UI kit da Netuno. `just` lista os comandos.
+# space-ui. `just` lista os comandos.
 
 # Em shell não interativo o nvm não carrega: entra a maior v26 instalada.
 export PATH := `if command -v node >/dev/null 2>&1; then printf %s "$PATH"; else d=$(ls -d "$HOME"/.nvm/versions/node/v26.* 2>/dev/null | sort -V | tail -1); printf %s "${d:+$d/bin:}$PATH"; fi`

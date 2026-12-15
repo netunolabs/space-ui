@@ -65,7 +65,7 @@ function CauseError({ cause, retrying, onRetry }: CauseErrorProps) {
     return (
       <ConversationError
         severity="blocking"
-        title="A Netuno perdeu o acesso à página Lumi Cosméticos no Facebook"
+        title="A Órbita perdeu o acesso à página Lumi Cosméticos no Facebook"
         description="Alguém removeu a permissão. Nada foi respondido desde as 8:15."
         retrying={retrying}
         retryingTitle="Reconectando ao Facebook…"

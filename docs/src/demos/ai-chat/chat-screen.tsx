@@ -23,7 +23,7 @@ import { WorkRow } from "@/components/ui/ai-chat/work-row"
 
 const agent: AgentProfile = {
   name: "Community manager",
-  hue: "netuno",
+  hue: "urano",
   description:
     "Respondo comentários e mensagens, escrevo legendas e monto o calendário de posts da Lumi Cosméticos. Nada sai daqui sem a sua aprovação.",
 }

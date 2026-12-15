@@ -230,7 +230,7 @@ export const agentWork: ChatEntry[] = [
     registry: "action-receipt",
     priority: "important",
     description:
-      "Leaves an auditable record in the conversation of everything that went out from Netuno, with a link and undo when possible.",
+      "Leaves an auditable record in the conversation of everything that went out of the app, with a link and undo when possible.",
     states: [
       "done",
       "undo available (with countdown)",

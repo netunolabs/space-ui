@@ -18,7 +18,7 @@ const AGENTS: SceneAgent[] = [
   {
     id: "community",
     name: "Community manager",
-    hue: "netuno",
+    hue: "urano",
     article: "o",
     status: "waiting",
     description:

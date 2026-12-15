@@ -209,7 +209,7 @@ const comment = (user: string, when: string, text: string, reply: string) => (
       {user} <span className="text-faint-foreground">· {when}</span>
     </p>
     <p className="text-muted-foreground">{text}</p>
-    <p className="border-l-2 border-netuno pl-2.5 text-foreground">{reply}</p>
+    <p className="border-l-2 border-urano pl-2.5 text-foreground">{reply}</p>
   </div>
 )
 

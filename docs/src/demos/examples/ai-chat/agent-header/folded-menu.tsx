@@ -13,7 +13,7 @@ export default function AgentHeaderFoldedMenu() {
     <div className="grid w-full max-w-sm gap-2">
       <div className="overflow-hidden rounded-xl ring-1 ring-border">
         <AgentHeader
-          agent={{ name: "Community manager", hue: "netuno" }}
+          agent={{ name: "Community manager", hue: "urano" }}
           defaultTitle="Respostas da semana"
           folded
           leading={

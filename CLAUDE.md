@@ -1,6 +1,6 @@
 # space-ui
 
-O UI kit da Netuno, sobre o ui-sdk, entregue como um registry do shadcn (`shadcn add @space-ui/<nome>`). Veja o [README](README.md) para o mapa das pastas e o roteiro de um componente novo.
+Um UI kit para apps com IA, sobre o ui-sdk, entregue como um registry do shadcn (`shadcn add @space-ui/<nome>`). Veja o [README](README.md) para o mapa das pastas e o roteiro de um componente novo.
 
 O repo é público: nada de segredo, URL interna, dado de cliente ou nome de repositório privado no código, nos commits, nas PRs ou nas issues. Exemplos usam `example.com`, inclusive no lugar do domínio da marca.
 

@@ -24,7 +24,7 @@ const hashtags = [
 ]
 
 const perfis = [
-  { value: "netuno", label: "@netuno" },
+  { value: "orbita", label: "@orbita" },
   { value: "lojaaurora", label: "@lojaaurora" },
   { value: "marte.studio", label: "@marte.studio" },
   { value: "saturno_cafe", label: "@saturno_cafe" },

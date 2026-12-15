@@ -304,7 +304,7 @@ function ConversationErrorAction({
 
 type ConversationErrorLinkProps = React.ComponentProps<"a"> & { icon?: Icon }
 
-/* Para fora da Netuno, como a página de status da plataforma: abre numa aba nova. */
+/* Para fora do app, como a página de status da plataforma: abre numa aba nova. */
 function ConversationErrorLink({
   icon: Glyph,
   className,

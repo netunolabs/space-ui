@@ -156,8 +156,8 @@ export const guide: Guide = {
         },
         {
           name: "agentHue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
-          default: '"netuno"',
+          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          default: '"urano"',
           description: "The color of the line beside each suggested reply.",
         },
         {

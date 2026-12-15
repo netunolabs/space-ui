@@ -274,8 +274,7 @@ function ResultPanel({
       )}
       {status === "needs-desktop" && (
         <p className={hint}>
-          A Netuno abre este pedido na próxima vez que você entrar pelo
-          computador.
+          O app abre este pedido na próxima vez que você entrar pelo computador.
         </p>
       )}
     </div>

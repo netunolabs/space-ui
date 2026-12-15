@@ -24,7 +24,7 @@ export default function GeneratedConversationMessageNotices() {
       </PeerAgentMessage>
       <PeerAgentMessage
         kind="needs-you"
-        agent={{ label: "Gestor de anúncios", hue: "netuno", href: "#gestor" }}
+        agent={{ label: "Gestor de anúncios", hue: "urano", href: "#gestor" }}
         preview="Quer que eu suba o lance do Remarketing de R$ 1,20 para R$ 1,50?"
       />
     </div>

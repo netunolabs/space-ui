@@ -142,7 +142,7 @@ function CalendarSlot({
   ...props
 }: CalendarSlotProps) {
   const status = statusOf(post)
-  const hue = agentHueStyle(post.agent?.hue ?? "netuno")
+  const hue = agentHueStyle(post.agent?.hue ?? "urano")
   if (status === "existing")
     return (
       <div
@@ -192,7 +192,7 @@ function DropPreview({ post }: { post: CalendarPost }) {
   return (
     <div aria-hidden="true" className="flex flex-col gap-1">
       <div
-        style={agentHueStyle(post.agent?.hue ?? "netuno")}
+        style={agentHueStyle(post.agent?.hue ?? "urano")}
         className={cn(
           slotClass,
           "relative z-10 translate-x-1 -translate-y-[3px] bg-popover shadow-[inset_2px_0_0_var(--agent),var(--popover-shadow)]",

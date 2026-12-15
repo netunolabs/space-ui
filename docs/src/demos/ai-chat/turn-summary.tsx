@@ -35,7 +35,7 @@ export default function TurnSummaryDemo() {
           duration={21}
         />
       </TurnSummary>
-      <AgentMessage agentName="Community manager" hue="netuno">
+      <AgentMessage agentName="Community manager" hue="urano">
         <p>
           Pronto. Montei o calendário de 14 a 20 de dezembro com 6 posts: 3
           carrosséis, 2 Reels e 1 post do Kit Natal.

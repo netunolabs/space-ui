@@ -11,7 +11,7 @@ export const foundations: ChatEntry[] = [
       "A small planet in the agent's color, from 14 to 40px, with an optional status dot. agentHueStyle paints any parent in the same color.",
     states: [
       "default",
-      "agent colors (Netuno, Maré, Nebulosa, Saturno, Aurora, Marte)",
+      "agent colors (Urano, Maré, Nebulosa, Saturno, Aurora, Marte)",
       "sizes from 14 to 40px",
       "with a status dot",
       "inline with the agent's name",
@@ -26,7 +26,7 @@ export const foundations: ChatEntry[] = [
     registry: "person-avatar",
     priority: "essential",
     description:
-      "The initials of a person or a brand, from 14 to 28px. It takes an agent's tint, the Netuno color, or a square shape for a brand without a logo.",
+      "The initials of a person or a brand, from 14 to 28px. It takes an agent's tint, the default blue, or a square shape for a brand without a logo.",
     states: [
       "default (two initials)",
       "sizes from 14 to 28px",

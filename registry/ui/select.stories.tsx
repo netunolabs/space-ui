@@ -75,15 +75,15 @@ export const Groups: Story = {
         <SelectContent>
           <SelectGroup>
             <SelectGroupLabel>Instagram</SelectGroupLabel>
-            <SelectItem value="ig-netuno">@netuno.ai</SelectItem>
-            <SelectItem value="ig-loja">@netuno.loja</SelectItem>
+            <SelectItem value="ig-lumi">@lumicosmeticos</SelectItem>
+            <SelectItem value="ig-loja">@lumi.loja</SelectItem>
           </SelectGroup>
           <SelectSeparator />
           <SelectGroup>
             <SelectGroupLabel>Facebook</SelectGroupLabel>
-            <SelectItem value="fb-netuno">Netuno</SelectItem>
+            <SelectItem value="fb-lumi">Lumi Cosméticos</SelectItem>
             <SelectItem value="fb-loja" disabled>
-              Netuno Loja (desconectada)
+              Lumi Loja (desconectada)
             </SelectItem>
           </SelectGroup>
         </SelectContent>

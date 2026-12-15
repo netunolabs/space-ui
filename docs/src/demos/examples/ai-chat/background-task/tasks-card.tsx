@@ -26,7 +26,7 @@ const initialTasks = (): Task[] => [
   {
     id: "caixinha",
     text: "Community manager: respondendo 18 perguntas da caixinha",
-    agent: { hue: "netuno" },
+    agent: { hue: "urano" },
     startedAt: secondsAgo(12),
   },
 ]

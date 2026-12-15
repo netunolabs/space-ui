@@ -488,7 +488,7 @@ export const StatusLevels: Story = {
 }
 
 const agents: { hue: AgentHue; name: string }[] = [
-  { hue: "netuno", name: "Community manager" },
+  { hue: "urano", name: "Community manager" },
   { hue: "mare", name: "Mídia paga" },
   { hue: "nebulosa", name: "Controle de verba" },
   { hue: "saturno", name: "Pesquisa de pauta" },

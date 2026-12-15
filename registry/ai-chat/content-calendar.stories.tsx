@@ -5,7 +5,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { sampleImages } from "../.storybook/samples"
 import { type CalendarPost, ContentCalendar } from "./content-calendar"
 
-const agent = { name: "Community manager", hue: "netuno" as const }
+const agent = { name: "Community manager", hue: "urano" as const }
 
 const carousel: CalendarPost = {
   id: "carrossel",

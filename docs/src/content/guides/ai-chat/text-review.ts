@@ -89,7 +89,7 @@ export const guide: Guide = {
         },
         {
           name: "agentHue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
           default: '"aurora"',
           description: "The color of the reviewer's avatar.",
         },

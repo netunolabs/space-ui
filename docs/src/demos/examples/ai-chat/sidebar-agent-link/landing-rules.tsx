@@ -22,7 +22,7 @@ const team: {
     hue: "saturno",
     status: "waiting",
   },
-  { id: "relatorios", name: "Relatórios", hue: "netuno", status: "working" },
+  { id: "relatorios", name: "Relatórios", hue: "urano", status: "working" },
   { id: "comentarios", name: "Comentários", hue: "aurora", status: "unread" },
   { id: "sac", name: "SAC do Instagram", hue: "marte", status: "failed" },
   { id: "tendencias", name: "Tendências", hue: "mare", status: "idle" },

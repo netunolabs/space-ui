@@ -8,7 +8,7 @@ import {
 import { RadioGroup, RadioOption } from "@/components/ui/radio-group"
 
 const hues: { value: AgentHue; label: string }[] = [
-  { value: "netuno", label: "Netuno" },
+  { value: "urano", label: "Urano" },
   { value: "mare", label: "Maré" },
   { value: "nebulosa", label: "Nebulosa" },
   { value: "saturno", label: "Saturno" },

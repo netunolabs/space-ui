@@ -30,7 +30,7 @@ export default function ConnectAccountBlockingBanner() {
       <ConnectAccount
         platform={instagram}
         status={status}
-        title="O Instagram desconectou a Netuno"
+        title="O Instagram desconectou a Órbita"
         description="Sem o acesso, o Community manager não lê nem responde os comentários de @lumicosmeticos."
         actionLabel="Reconectar"
         dismissLabel={null}

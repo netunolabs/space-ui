@@ -3,7 +3,7 @@ import type * as React from "react"
 
 import { StatusDot, type StatusTone } from "./status-dot"
 
-type AgentHue = "netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"
+type AgentHue = "urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"
 
 type AgentAvatarSize = 14 | 16 | 20 | 24 | 32 | 40
 
@@ -40,7 +40,7 @@ type AgentAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
 
 /* Decorativo: o nome do agente vem sempre ao lado. Os tons (`--agent-lit`…) vêm do space-ui.css. */
 function AgentAvatar({
-  hue = "netuno",
+  hue = "urano",
   size = 14,
   status,
   pulse,

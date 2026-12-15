@@ -31,7 +31,7 @@ const SHORT_CAPTION =
 
 const photo = sampleImages[7]
 
-const community: AgentProfile = { name: "Community manager", hue: "netuno" }
+const community: AgentProfile = { name: "Community manager", hue: "urano" }
 
 type Look = "closed" | "beside" | "phone" | "folded"
 

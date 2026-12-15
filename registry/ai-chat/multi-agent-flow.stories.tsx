@@ -15,7 +15,7 @@ const secondsAgo = (seconds: number) => new Date(now.getTime() - seconds * 1000)
 
 const agents = {
   research: { name: "Pesquisa de público", hue: "saturno" },
-  community: { name: "Community manager", hue: "netuno" },
+  community: { name: "Community manager", hue: "urano" },
   reviewer: { name: "Revisor de textos", hue: "aurora" },
   paidMedia: { name: "Mídia paga", hue: "mare" },
   budget: { name: "Controle de verba", hue: "nebulosa" },

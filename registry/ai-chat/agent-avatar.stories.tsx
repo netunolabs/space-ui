@@ -7,11 +7,11 @@ const meta = {
   title: "AI Chat/Base/Avatar do agente",
   component: AgentAvatar,
   tags: ["autodocs"],
-  args: { hue: "netuno", size: 32 },
+  args: { hue: "urano", size: 32 },
   argTypes: {
     hue: {
       control: "select",
-      options: ["netuno", "mare", "nebulosa", "saturno", "aurora", "marte"],
+      options: ["urano", "mare", "nebulosa", "saturno", "aurora", "marte"],
     },
     size: { control: "select", options: [14, 16, 20, 24, 32, 40] },
     status: {
@@ -39,7 +39,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const [avatar] = avatarsIn(canvasElement)
     await expect(avatar).toHaveAttribute("aria-hidden", "true")
-    await expect(avatar.style.getPropertyValue("--agent")).toBe("var(--netuno)")
+    await expect(avatar.style.getPropertyValue("--agent")).toBe("var(--urano)")
     await expect(avatar.getBoundingClientRect().width).toBe(32)
     const [lit, shade, crater] = fills(avatar)
     await expect(new Set([lit, shade, crater]).size).toBe(3)
@@ -47,7 +47,7 @@ export const Default: Story = {
 }
 
 const agents: { hue: AgentHue; name: string }[] = [
-  { hue: "netuno", name: "Community manager" },
+  { hue: "urano", name: "Community manager" },
   { hue: "mare", name: "Mídia paga" },
   { hue: "nebulosa", name: "Controle de verba" },
   { hue: "saturno", name: "Pesquisa de pauta" },
@@ -114,7 +114,7 @@ export const WithStatus: Story = {
         <span className="text-muted-foreground">trabalhando</span>
       </li>
       <li className="flex items-center gap-2">
-        <AgentAvatar hue="netuno" size={32} status="warning" />
+        <AgentAvatar hue="urano" size={32} status="warning" />
         <span className="font-medium">Community manager</span>
         <span className="text-muted-foreground">espera você</span>
       </li>

@@ -22,7 +22,7 @@ const agents: Agent[] = [
     working: true,
   },
   {
-    hue: "netuno",
+    hue: "urano",
     name: "Community manager",
     activity: "Espera a sua aprovação",
     status: "warning",

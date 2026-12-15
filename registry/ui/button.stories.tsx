@@ -493,7 +493,7 @@ export const TriggerSlot: Story = {
           Modelo
         </PopoverTrigger>
         <PopoverContent aria-label="Modelo e raciocínio">
-          Netuno 2
+          Órbita 2
         </PopoverContent>
       </Popover>
       <Tooltip>

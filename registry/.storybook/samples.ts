@@ -8,7 +8,7 @@ import landscape6 from "./samples/landscape-6.webp"
 import landscape7 from "./samples/landscape-7.webp"
 import landscape8 from "./samples/landscape-8.webp"
 
-// As imagens de exemplo das stories: paisagens pintadas, a direção de imagem da Netuno.
+// As imagens de exemplo das stories: paisagens pintadas.
 export const sampleImages = [
   {
     src: landscape1,

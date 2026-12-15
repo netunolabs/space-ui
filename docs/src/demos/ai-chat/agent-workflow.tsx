@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/ai-chat/multi-agent-flow"
 
 const research = { name: "Pesquisa de pauta", hue: "saturno" } as const
-const writer = { name: "Community manager", hue: "netuno" } as const
+const writer = { name: "Community manager", hue: "urano" } as const
 const reviewer = { name: "Revisor de textos", hue: "aurora" } as const
 const paidMedia = { name: "Mídia paga", hue: "mare" } as const
 

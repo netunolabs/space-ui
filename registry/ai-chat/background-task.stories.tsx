@@ -543,7 +543,7 @@ const STOPPABLE = [
   {
     id: "replies",
     text: "Community manager: respondendo 18 perguntas da caixinha",
-    agent: { hue: "netuno" as const },
+    agent: { hue: "urano" as const },
     startedAt: secondsAgo(12),
   },
 ]

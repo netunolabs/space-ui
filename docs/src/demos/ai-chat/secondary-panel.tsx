@@ -100,7 +100,7 @@ export default function SecondaryPanelDemo() {
         panel={<SidePanel items={panelItems} />}
       >
         <AgentHeader
-          agent={{ name: "Community manager", hue: "netuno" }}
+          agent={{ name: "Community manager", hue: "urano" }}
           title="Legendas de Natal"
           folded={false}
         />

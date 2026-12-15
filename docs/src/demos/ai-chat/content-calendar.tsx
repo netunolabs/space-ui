@@ -5,7 +5,7 @@ import {
   ContentCalendar,
 } from "@/components/ui/ai-chat/content-calendar"
 
-const agent = { name: "Community manager", hue: "netuno" as const }
+const agent = { name: "Community manager", hue: "urano" as const }
 
 const week: CalendarPost[] = [
   {

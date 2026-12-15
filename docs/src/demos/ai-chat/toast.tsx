@@ -74,7 +74,7 @@ export default function ToastDemo() {
   return (
     <div className="w-full max-w-xl overflow-hidden rounded-xl bg-background ring-1 ring-border">
       <div className="flex h-12 items-center gap-2 border-b border-border pr-2.5 pl-4 text-sm">
-        <AgentAvatar hue="netuno" size={16} />
+        <AgentAvatar hue="urano" size={16} />
         <span className="flex-1 font-medium">Community manager</span>
         <NoticeCenter
           notices={history}

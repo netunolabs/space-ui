@@ -248,7 +248,7 @@ export const Revoked: Story = {
   name: "Acesso revogado",
   args: {
     severity: "blocking",
-    title: "A Netuno perdeu o acesso ao Instagram @lumicosmeticos",
+    title: "A Órbita perdeu o acesso ao Instagram @lumicosmeticos",
     description:
       "A permissão foi removida no Meta Business. Nada foi publicado. Reconecte para continuar.",
     action: (
@@ -260,7 +260,7 @@ export const Revoked: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("alert")).toHaveTextContent(
-      "A Netuno perdeu o acesso ao Instagram @lumicosmeticos",
+      "A Órbita perdeu o acesso ao Instagram @lumicosmeticos",
     )
     const reconnect = canvas.getByRole("button", { name: "Reconectar conta" })
     await userEvent.click(reconnect)

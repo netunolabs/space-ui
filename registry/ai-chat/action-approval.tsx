@@ -221,7 +221,7 @@ function bannerHead({ status, waitingFor }: ActionApprovalProps) {
   return { label: "Aprovação necessária" }
 }
 
-/* Para tudo o que sai da Netuno: o título diz a consequência e o sim nunca é uma tecla só. */
+/* Para tudo o que sai do app: o título diz a consequência e o sim nunca é uma tecla só. */
 function ActionApproval(props: ActionApprovalProps) {
   const { status = "pending", resolution } = props
   const [askingReason, setAskingReason] = React.useState(false)

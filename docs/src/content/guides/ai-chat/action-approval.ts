@@ -31,7 +31,7 @@ export const guide: Guide = {
     {
       component: "ActionApproval",
       description:
-        "A request banner that asks for a yes before anything leaves Netuno, and the record that stays after the answer. The title states the consequence and the approve button names it.",
+        "A request banner that asks for a yes before anything leaves the app, and the record that stays after the answer. The title states the consequence and the approve button names it.",
       props: [
         {
           name: "summary",

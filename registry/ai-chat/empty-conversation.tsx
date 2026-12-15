@@ -263,7 +263,7 @@ function AccountsLine({
 function EmptyConversation({
   name,
   description,
-  hue = "netuno",
+  hue = "urano",
   suggestions,
   loading = false,
   accounts,

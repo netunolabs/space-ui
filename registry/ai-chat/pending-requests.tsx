@@ -304,7 +304,7 @@ function PendingRequests({
   onApproveAll,
   approvedCount,
   onSendApproved,
-  agentHue = "netuno",
+  agentHue = "urano",
   sensitiveHint,
   now,
   className,

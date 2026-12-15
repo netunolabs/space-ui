@@ -1,4 +1,4 @@
-/* A única definição de cor, tipo e forma do kit, com os valores do brandbook da Netuno.
+/* A única definição de cor, tipo e forma do kit.
    O tema segue o `data-theme` do <html> pelo `light-dark()`. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -13,7 +13,7 @@
 
   /* Paleta complementar: só para categorias (gráficos, etiquetas). Nunca em
      botão ou link. */
-  --netuno: #406cae;
+  --urano: #406cae;
   --marte: #a85432;
   --saturno: #ac8137;
   --nebulosa: #7861a0;
@@ -50,7 +50,7 @@
   --ring: var(--aurora);
 
   --chart-1: var(--aurora);
-  --chart-2: var(--netuno);
+  --chart-2: var(--urano);
   --chart-3: var(--marte);
   --chart-4: light-dark(var(--saturno), #d6b06a);
   --chart-5: light-dark(var(--nebulosa), #b3a1d6);
@@ -79,7 +79,7 @@
 
   /* Status em ponto e fundo de 12%. A Aurora e o Saturno dão ~3,5:1 no
      branco: texto de status usa sempre o `-text`. */
-  --status-info: light-dark(var(--netuno), #6b95d6);
+  --status-info: light-dark(var(--urano), #6b95d6);
   --status-success: light-dark(var(--aurora), #6cae88);
   --status-warning: light-dark(var(--saturno), #c99b4e);
   --status-danger: light-dark(var(--destructive), #e0594a);
@@ -206,7 +206,7 @@
   --color-aurora-suave: var(--aurora-suave);
   --color-aurora-profunda: var(--aurora-profunda);
 
-  --color-netuno: var(--netuno);
+  --color-urano: var(--urano);
   --color-marte: var(--marte);
   --color-saturno: var(--saturno);
   --color-nebulosa: var(--nebulosa);

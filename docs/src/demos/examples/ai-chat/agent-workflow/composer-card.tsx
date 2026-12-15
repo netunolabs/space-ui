@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/ai-chat/multi-agent-flow"
 
 const creative = { name: "Criativos", hue: "aurora" } as const
-const community = { name: "Community manager", hue: "netuno" } as const
+const community = { name: "Community manager", hue: "urano" } as const
 const media = { name: "Mídia paga", hue: "mare" } as const
 
 function christmasCampaign(bannerStartedAt: number): FlowPhase[] {

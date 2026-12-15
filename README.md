@@ -1,6 +1,6 @@
 # space-ui
 
-O UI kit da Netuno: componentes sobre o [ui-sdk](https://ui-sdk.dev) (comportamento e acessibilidade), com o visual do [shadcn/ui](https://ui.shadcn.com) calibrado para a marca. Storybook para desenvolver e uma doc em Vite para documentar.
+Componentes de UI para a era da IA: chat, trabalho do agente, aprovações e os blocos em volta, sobre o [ui-sdk](https://ui-sdk.dev) (comportamento e acessibilidade), com o visual do [shadcn/ui](https://ui.shadcn.com) calibrado para apps com IA. Storybook para desenvolver e uma doc em Vite para documentar.
 
 Documentação: [space-ui.netuno.studio](https://space-ui.netuno.studio).
 
@@ -76,4 +76,4 @@ Node 26 (`.nvmrc`), pnpm 12 (versão em `packageManager`), [just](https://just.s
 
 O código é [MIT](LICENSE). Parte dos componentes adapta o [shadcn/ui](https://github.com/shadcn-ui/ui), também MIT: o aviso está em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-A licença não cobre o nome, o logo e a marca Netuno. As pinturas da doc estão em domínio público, com a fonte de cada uma em [`docs/src/content/scenery.ts`](docs/src/content/scenery.ts).
+A licença não cobre o nome, o logo e a marca space-ui. As pinturas da doc estão em domínio público, com a fonte de cada uma em [`docs/src/content/scenery.ts`](docs/src/content/scenery.ts).

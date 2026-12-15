@@ -41,7 +41,7 @@ const REQUEST = `aumentar o orçamento da campanha Kit Natal em ${BUDGET}`
 const APPLIED = `Apliquei a mudança. O Kit Natal passa a gastar ${formatCurrency(1200)} por dia.`
 const APPLIED_FULL = `${APPLIED.slice(0, -1)} a partir de hoje, 15:00. Vou acompanhar o custo por compra até domingo.`
 const REFUSED = `Tudo bem, não mexi no orçamento. O Kit Natal continua com ${formatCurrency(800)} por dia.`
-const LOST = "a Netuno perdeu o acesso ao Meta Ads"
+const LOST = "a Órbita perdeu o acesso ao Meta Ads"
 
 const meta = {
   title: "AI Chat/Estados/Anúncios para leitor de tela",
@@ -369,7 +369,7 @@ export const Blocked: Story = {
       dot="danger"
       screen={
         <p className="flex items-center gap-2.5 px-0.5 text-sm leading-[22px]">
-          <IconBox icon={IconAlertCircle} tone="danger" />A Netuno perdeu o
+          <IconBox icon={IconAlertCircle} tone="danger" />A Órbita perdeu o
           acesso ao Meta Ads
         </p>
       }

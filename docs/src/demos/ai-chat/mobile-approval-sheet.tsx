@@ -50,7 +50,7 @@ const pending: PendingApproval[] = [
     id: "carrossel",
     request: {
       agentName: "Community manager",
-      agentHue: "netuno",
+      agentHue: "urano",
       requestedAt: "2026-12-10T14:20:00-03:00",
       summary:
         "Community manager quer publicar o carrossel do Kit Natal no Instagram @lumicosmeticos hoje às 18:00.",
@@ -123,7 +123,7 @@ export default function MobileApprovalSheetDemo() {
       >
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <AgentAvatar hue="mare" size={16} />
-          Netuno · Mídia paga
+          Órbita · Mídia paga
           <span className="ml-auto">agora</span>
         </span>
         <span className="font-medium text-foreground">

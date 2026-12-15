@@ -9,7 +9,7 @@ import { OfflineBanner } from "@/components/ui/ai-chat/offline-banner"
 
 const agent: AgentProfile = {
   name: "Community manager",
-  hue: "netuno",
+  hue: "urano",
   description: "Respondo os comentários e as mensagens da Lumi no Instagram.",
 }
 

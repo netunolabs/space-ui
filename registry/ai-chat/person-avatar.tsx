@@ -47,7 +47,7 @@ type PersonAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
   shape?: "circle" | "square"
   /** A cor de um agente: 18% no fundo para a conta do cliente; com `brand`, cheia e com letra branca. */
   hue?: AgentHue
-  /** Sem ele, `tint` quando há `hue`; `brand` sem `hue` usa a cor da Netuno. */
+  /** Sem ele, `tint` quando há `hue`; `brand` sem `hue` usa o azul `urano`. */
   tone?: PersonAvatarTone
 }
 
@@ -86,7 +86,7 @@ function PersonAvatar({
         personAvatarVariants({ size, shape, tone: resolved }),
         className,
       )}
-      style={colored ? { ...agentHueStyle(hue ?? "netuno"), ...style } : style}
+      style={colored ? { ...agentHueStyle(hue ?? "urano"), ...style } : style}
       {...props}
     >
       {initialsOf(name, initials)}

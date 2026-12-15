@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/ai-chat/multi-agent-flow"
 
 const research = { name: "Pesquisa de público", hue: "saturno" } as const
-const community = { name: "Community manager", hue: "netuno" } as const
+const community = { name: "Community manager", hue: "urano" } as const
 const budget = { name: "Controle de verba", hue: "nebulosa" } as const
 
 const partnerships: FlowPhase[] = [
