@@ -31,3 +31,8 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+
+# O Storybook pede o plugin 0.7, que fixa o glob 13, vulnerável.
+# O plugin só usa o `globSync`, com a mesma API no 14.
+overrides:
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ^14.0.6
