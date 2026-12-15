@@ -6,7 +6,7 @@ fps=30
 kbps=1700
 work=$(mktemp -d)
 pids=()
-trap 'kill "${pids[@]}" 2>/dev/null || true; rm -rf "$work"' EXIT
+trap 'kill ${pids[@]+"${pids[@]}"} 2>/dev/null || true; rm -rf "$work"' EXIT
 
 mkdir -p docs/public/home
 for part in 0 1 2; do
