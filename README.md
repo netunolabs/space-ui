@@ -37,7 +37,7 @@ just secrets-scan  # gitleaks over the history (Docker)
 
 Every PR and every push to `main` runs [`ci.yml`](.github/workflows/ci.yml): `repo / secrets` (gitleaks), `repo / lint` (actionlint and shellcheck), `repo / comments`, `check`, `quality`, `stories 1/4` to `4/4` and `audit`. All of them are required by the `main` ruleset ([`.github/rulesets/main.json`](.github/rulesets/main.json)). The `v*` tags never change or go away once created ([`tags.json`](.github/rulesets/tags.json)), because apps install from them. The actions are pinned by commit.
 
-There is no package: a release is only a tag and its notes. On a push to `main`, after the checks, the `release` job runs semantic-release ([`.releaserc.json`](.releaserc.json)), which creates the `vX.Y.Z` tag and the Release. Only commits that changed `public/r/`, what the app receives, count: a docs-only commit creates no tag. The version comes from the Conventional Commit (`feat` is a minor, `!` is a major, the rest is a patch). `just release-dry-run` shows the next version.
+There is no package: a release is only a tag and its notes. On a push to `main`, after the checks, the `release` job runs semantic-release ([`.releaserc.json`](.releaserc.json)), which creates the `vX.Y.Z` tag and the Release. Only commits that changed `public/r/`, what the app receives, count: a docs-only commit creates no tag. The version comes from the Conventional Commit (`feat` and `!` are a minor, the rest is a patch). While the kit is in `0.x`, a minor can break; moving to `1.0.0` is a decision, made by setting `breaking` back to `major`. `just release-dry-run` shows the next version.
 
 ## How it is built
 

@@ -18,7 +18,7 @@ export const componentsJson = `{
     "utils": "@/lib/utils"
   },
   "registries": {
-    "@space-ui": "https://raw.githubusercontent.com/netunolabs/space-ui/v1.0.0/public/r/{name}.json"
+    "@space-ui": "https://raw.githubusercontent.com/netunolabs/space-ui/v0.4.0/public/r/{name}.json"
   }
 }`
 
