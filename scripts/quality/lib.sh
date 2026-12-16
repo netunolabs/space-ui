@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Roda todos os passos, mesmo depois de um falhar, para mostrar a dívida inteira.
-# `step` mostra a saída só na falha (QUALITY_VERBOSE=1: sempre).
+# Runs every step, even after one fails, to show the whole debt.
+# `step` shows the output only on failure (QUALITY_VERBOSE=1: always).
 
 set -uo pipefail
 
-# Todo caminho do portão é relativo à raiz do repositório.
+# Every path in the gate is relative to the repository root.
 QUALITY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 export QUALITY_ROOT
 
@@ -25,31 +25,27 @@ step() {
   _quality_codes+=("$code")
   _quality_secs+=("$((SECONDS - started))")
   if [ "$code" -ne 0 ] || [ "${QUALITY_VERBOSE:-0}" = "1" ]; then
-    # O fim basta para agir; a saída inteira está a um comando de distância.
+    # The tail is enough to act on; QUALITY_TAIL=100000 shows everything.
     tail -n "${QUALITY_TAIL:-60}" "$log"
-    # Sem linha de "rode de novo": a maioria dos passos é uma função do script
-    # do bloco, e o comando não colaria. QUALITY_TAIL=100000 mostra tudo.
-    printf '  (saída %s)\n\n' "$code"
+    printf '  (exit %s)\n\n' "$code"
   fi
   rm -f "$log"
 }
 
-# O nome do passo vai na última coluna: o printf do bash conta bytes, e um nome
-# com acento desalinharia as colunas depois dele.
 finish() {
   local failed=0 i
-  printf '\n%-10s %-9s %s\n' "resultado" "segundos" "passo"
+  printf '\n%-10s %-9s %s\n' "result" "seconds" "step"
   for i in "${!_quality_names[@]}"; do
     if [ "${_quality_codes[$i]}" -eq 0 ]; then
       printf '%-10s %-9s %s\n' "ok" "${_quality_secs[$i]}" "${_quality_names[$i]}"
     else
-      printf '%-10s %-9s %s\n' "FALHOU" "${_quality_secs[$i]}" "${_quality_names[$i]}"
+      printf '%-10s %-9s %s\n' "FAILED" "${_quality_secs[$i]}" "${_quality_names[$i]}"
       failed=$((failed + 1))
     fi
   done
   if [ "$failed" -gt 0 ]; then
-    printf '\n%s de %s passos de qualidade falharam.\n' "$failed" "${#_quality_names[@]}"
+    printf '\n%s of %s quality steps failed.\n' "$failed" "${#_quality_names[@]}"
     exit 1
   fi
-  printf '\nOs %s passos de qualidade passaram.\n' "${#_quality_names[@]}"
+  printf '\nAll %s quality steps passed.\n' "${#_quality_names[@]}"
 }

@@ -28,11 +28,11 @@ export default function ConnectAccountApiToken() {
       setProblem(
         valid
           ? undefined
-          : "O RD Station recusou esse token. Confira se ele foi copiado inteiro.",
+          : "RD Station rejected this token. Check that it was copied in full.",
       )
       setStatus(valid ? "connected" : "idle")
     } catch {
-      setProblem("Não deu para falar com o RD Station. Tente de novo.")
+      setProblem("Couldn't reach RD Station. Try again.")
       setStatus("idle")
     }
   }
@@ -42,22 +42,22 @@ export default function ConnectAccountApiToken() {
       className="w-full max-w-md"
       platform={{ name: "RD Station", icon: IconKey }}
       status={status}
-      title="Cole o token da API do RD Station"
+      title="Paste the RD Station API token"
       description={
         empty
-          ? "Cole o token para salvar. A Exportação de dados manda os leads do Natal por ele."
+          ? "Paste the token to save. Data export uses it to send the holiday leads."
           : (problem ??
-            "A Exportação de dados manda os leads do Natal por ele. A Órbita guarda o token cifrado.")
+            "Data export uses it to send the holiday leads. Orbit stores the token encrypted.")
       }
-      actionLabel="Salvar token"
+      actionLabel="Save token"
       actionDisabled={empty}
-      waitingLabel="Conferindo com o RD Station…"
-      account="Lumi Cosméticos"
+      waitingLabel="Checking with RD Station…"
+      account="Lumi Cosmetics"
       onAction={() => void save()}
       onDismiss={() => setStatus("dismissed")}
     >
       <ConnectAccountToken
-        label="Token da API"
+        label="API token"
         value={token}
         onValueChange={(next) => {
           setToken(next)

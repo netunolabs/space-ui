@@ -5,7 +5,7 @@ import { Button } from "./button"
 import { createToaster, Toaster, toast } from "./toast"
 
 const meta = {
-  title: "Componentes/Toast",
+  title: "Components/Toast",
   component: Toaster,
   tags: ["autodocs"],
   decorators: [
@@ -29,37 +29,37 @@ export const Types: Story = {
       <Button
         variant="outline"
         onClick={() =>
-          toast("Rascunho salvo", { description: "Sexta, 10h · Instagram" })
+          toast("Draft saved", { description: "Friday, 10:00 · Instagram" })
         }
       >
-        Padrão
+        Default
       </Button>
-      <Button variant="outline" onClick={() => toast.success("Post publicado")}>
-        Sucesso
+      <Button variant="outline" onClick={() => toast.success("Post published")}>
+        Success
       </Button>
       <Button
         variant="outline"
         onClick={() =>
-          toast.warning("Orçamento quase no fim", {
-            description: "Restam R$ 12 do orçamento diário.",
+          toast.warning("Budget almost used up", {
+            description: "$12 left in the daily budget.",
           })
         }
       >
-        Aviso
+        Warning
       </Button>
       <Button
         variant="outline"
         onClick={() =>
-          toast.error("Não foi possível publicar", {
-            description: "O Instagram recusou a imagem (proporção 3:1).",
+          toast.error("Couldn't publish", {
+            description: "Instagram rejected the image (3:1 aspect ratio).",
           })
         }
       >
-        Erro
+        Error
       </Button>
       <Button
         variant="outline"
-        onClick={() => toast.info("A Meta revisa anúncios em até 24h")}
+        onClick={() => toast.info("Meta reviews ads within 24 h")}
       >
         Info
       </Button>
@@ -67,67 +67,67 @@ export const Types: Story = {
   ),
 }
 
-/* Ação (Desfazer) e cancelamento, com o motivo do fechamento. */
+/* Action (Undo) and cancel, with the reason it closed. */
 export const WithAction: Story = {
   render: () => (
     <Button
       variant="outline"
       onClick={() =>
-        toast("Post arquivado", {
-          description: "“Coleção de verão”",
+        toast("Post archived", {
+          description: "“Summer collection”",
           action: {
-            label: "Desfazer",
-            onAction: () => toast.success("Post restaurado"),
+            label: "Undo",
+            onAction: () => toast.success("Post restored"),
           },
-          cancel: { label: "Manter", onCancel: () => undefined },
+          cancel: { label: "Keep", onCancel: () => undefined },
         })
       }
     >
-      Arquivar post
+      Archive post
     </Button>
   ),
 }
 
-/* Um toast de carregamento que vira sucesso ou erro (alterna a cada clique). */
+/* A loading toast that becomes a success or an error (alternates on each click). */
 export const PromiseToast: Story = {
   render: function Render() {
-    let tentativas = 0
-    function publicar() {
-      tentativas += 1
-      const ok = tentativas % 2 === 1
+    let attempts = 0
+    function publish() {
+      attempts += 1
+      const ok = attempts % 2 === 1
       toast.promise(
         wait(1500).then(() => {
-          if (!ok) throw new Error("Falha de rede")
+          if (!ok) throw new Error("Network failure")
         }),
         {
-          loading: "Publicando post…",
-          success: "Post publicado",
+          loading: "Publishing post…",
+          success: "Post published",
           error: {
-            title: "Não foi possível publicar",
-            description: "Verifique a conexão e tente de novo.",
-            action: { label: "Tentar de novo", onAction: publicar },
+            title: "Couldn't publish",
+            description: "Check your connection and try again.",
+            action: { label: "Try again", onAction: publish },
           },
         },
       )
     }
-    return <Button onClick={publicar}>Publicar post</Button>
+    return <Button onClick={publish}>Publish post</Button>
   },
 }
 
-/* Vários de uma vez: a pilha recolhe e expande ao passar o mouse ou focar. */
+/* Several at once: the stack collapses and expands on hover or focus. */
 export const Stack: Story = {
   render: () => (
     <Button
       variant="outline"
       onClick={() => {
-        toast.success("Post 1 publicado")
-        toast.success("Post 2 publicado")
-        toast.success("Post 3 publicado", {
-          description: "Os três posts da campanha estão no ar.",
+        toast.success("Post 1 published")
+        toast.success("Post 2 published")
+        toast.success("Post 3 published", {
+          description: "The campaign's three posts are live.",
         })
       }}
     >
-      Publicar 3 posts
+      Publish 3 posts
     </Button>
   ),
 }
@@ -135,21 +135,17 @@ export const Stack: Story = {
 const drafts = createToaster({ duration: Number.POSITIVE_INFINITY })
 const posts = createToaster({ duration: Number.POSITIVE_INFINITY })
 
-/* Duas pilhas: o F6 fica com a que tem o foco, mesmo entre os botões dela, e volta à mais nova quando o foco sai. */
+/* Two stacks: F6 stays with the one that has the focus, even between its buttons, and goes back to the newest when it leaves. */
 export const SharedShortcut: Story = {
-  name: "F6 entre duas pilhas",
+  name: "F6 between two stacks",
   render: () => (
     <>
       <Toaster
         toaster={drafts}
         align="start"
-        aria-label="Notificações dos rascunhos"
+        aria-label="Draft notifications"
       />
-      <Toaster
-        toaster={posts}
-        align="end"
-        aria-label="Notificações dos posts"
-      />
+      <Toaster toaster={posts} align="end" aria-label="Post notifications" />
     </>
   ),
   play: async () => {
@@ -157,23 +153,23 @@ export const SharedShortcut: Story = {
     drafts.dismiss()
     posts.dismiss()
     try {
-      drafts("Post arquivado", {
-        action: { label: "Desfazer", onAction: () => undefined },
+      drafts("Post archived", {
+        action: { label: "Undo", onAction: () => undefined },
       })
-      await page.findByRole("button", { name: "Desfazer" })
-      posts.success("Post publicado")
-      await page.findByText("Post publicado")
+      await page.findByRole("button", { name: "Undo" })
+      posts.success("Post published")
+      await page.findByText("Post published")
       const older = page.getByRole("region", {
-        name: "Notificações dos rascunhos",
+        name: "Draft notifications",
       })
-      const newer = page.getByRole("region", { name: "Notificações dos posts" })
+      const newer = page.getByRole("region", { name: "Post notifications" })
       await waitFor(() => expect(newer).toHaveAttribute("aria-keyshortcuts"))
       await expect(older).not.toHaveAttribute("aria-keyshortcuts")
 
-      within(older).getByRole("button", { name: "Desfazer" }).focus()
+      within(older).getByRole("button", { name: "Undo" }).focus()
       await waitFor(() => expect(older).toHaveAttribute("aria-keyshortcuts"))
       await expect(newer).not.toHaveAttribute("aria-keyshortcuts")
-      within(older).getByRole("button", { name: "Fechar" }).focus()
+      within(older).getByRole("button", { name: "Close" }).focus()
       await expect(older).toHaveAttribute("aria-keyshortcuts")
 
       ;(document.activeElement as HTMLElement | null)?.blur()

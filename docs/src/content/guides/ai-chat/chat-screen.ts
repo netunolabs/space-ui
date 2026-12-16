@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "with-panel",
       title: "With a side panel",
       description:
-        'Pass a `SidePanel` to `panel` and the screen mounts the `SidePanelLayout` around the conversation; `panelLayout` sets its state. The `AgentHeader` gets the panel button by itself: in a screen this narrow it sits in the ⋯ menu as "Painel lateral".',
+        'Pass a `SidePanel` to `panel` and the screen mounts the `SidePanelLayout` around the conversation; `panelLayout` sets its state. The `AgentHeader` gets the panel button by itself: in a screen this narrow it sits in the ⋯ menu as "Side panel".',
     },
   ],
   api: [

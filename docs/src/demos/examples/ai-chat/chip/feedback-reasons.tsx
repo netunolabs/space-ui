@@ -4,10 +4,10 @@ import { Chip } from "@/components/ui/ai-chat/chip"
 import { Button } from "@/components/ui/button"
 
 const reasons = [
-  "Cores fora da marca",
-  "Produto distorcido",
-  "Texto ilegível",
-  "Não parece Natal",
+  "Off-brand colors",
+  "Distorted product",
+  "Illegible text",
+  "Doesn't feel like the holidays",
 ]
 
 export default function ChipFeedbackReasons() {
@@ -24,7 +24,7 @@ export default function ChipFeedbackReasons() {
   return (
     <fieldset className="grid w-full max-w-md gap-3 text-sm">
       <legend className="mb-2 font-medium">
-        O que não ficou bom na imagem?
+        What didn't work in the image?
       </legend>
       <div className="flex flex-wrap gap-1.5">
         {reasons.map((reason) => (
@@ -39,7 +39,7 @@ export default function ChipFeedbackReasons() {
       </div>
       <div className="flex items-center justify-end gap-3">
         <p role="status" className="text-[13px] text-muted-foreground">
-          {sent && "Obrigado: a próxima imagem leva isso em conta."}
+          {sent && "Thanks: the next image will take this into account."}
         </p>
         <Button
           size="sm"
@@ -47,7 +47,7 @@ export default function ChipFeedbackReasons() {
           focusableWhenDisabled
           onClick={() => setSent(true)}
         >
-          {sent ? "Enviado" : "Enviar"}
+          {sent ? "Sent" : "Send"}
         </Button>
       </div>
     </fieldset>

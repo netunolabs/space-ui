@@ -21,7 +21,9 @@ export default function ActionApprovalConfirmAndRetry() {
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => {
       if (attempts.current === 1) {
-        setError("O Meta Ads não respondeu a tempo. Nada mudou na campanha.")
+        setError(
+          "Meta Ads didn't respond in time. Nothing changed in the campaign.",
+        )
         setStatus("error")
       } else setStatus("approved")
     }, 900)
@@ -32,16 +34,16 @@ export default function ActionApprovalConfirmAndRetry() {
       <ActionApproval
         status={status}
         choice="approve"
-        summary="Orçamento da Natal 2026 para R$ 1.600/dia"
-        title="Aumentar o orçamento da campanha Natal 2026 para R$ 1.600/dia"
-        audience="Até 24/12, o gasto total sobe R$ 5.600"
-        approveLabel="Aumentar orçamento"
-        denyLabel="Manter R$ 1.200"
+        summary="Holiday 2026 budget to $1,600/day"
+        title="Increase the Holiday 2026 campaign budget to $1,600/day"
+        audience="By Dec 24, total spend goes up by $5,600"
+        approveLabel="Increase budget"
+        denyLabel="Keep $1,200"
         confirmation={{
-          title: "Aumentar para R$ 1.600 por dia?",
+          title: "Increase to $1,600 a day?",
           description:
-            "A campanha Natal 2026 passa a gastar R$ 400 a mais por dia no Meta Ads, até 24/12.",
-          confirmLabel: "Aumentar",
+            "The Holiday 2026 campaign will spend $400 more a day on Meta Ads, until Dec 24.",
+          confirmLabel: "Increase",
         }}
         error={error}
         onApprove={apply}
@@ -49,21 +51,21 @@ export default function ActionApprovalConfirmAndRetry() {
         onDeny={() => setStatus("declined")}
         announcement={
           status === "approved"
-            ? "Aprovado. O orçamento da campanha Natal 2026 agora é R$ 1.600 por dia."
+            ? "Approved. The Holiday 2026 campaign budget is now $1,600 a day."
             : undefined
         }
         resolution={
           <ApprovalRecord
             status={status === "approved" ? "approved" : "rejected"}
-            action="aumentar o orçamento da campanha Natal 2026"
+            action="increase the Holiday 2026 campaign budget"
           />
         }
       >
         <ApprovalFacts
           items={[
-            { label: "Hoje", value: "R$ 1.200 por dia" },
-            { label: "Depois", value: "R$ 1.600 por dia" },
-            { label: "Limite mensal", value: "vai a 91% usado" },
+            { label: "Today", value: "$1,200 a day" },
+            { label: "After", value: "$1,600 a day" },
+            { label: "Monthly limit", value: "goes to 91% used" },
           ]}
         />
       </ActionApproval>

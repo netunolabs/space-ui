@@ -10,9 +10,9 @@ import { Button } from "@/components/ui/button"
 const now = "2026-12-29T19:40:00-03:00"
 
 const firstMetrics: PostMetric[] = [
-  { label: "curtidas", value: 1240 },
-  { label: "comentários", value: 86 },
-  { label: "salvamentos", value: 312 },
+  { label: "likes", value: 1240 },
+  { label: "comments", value: 86 },
+  { label: "saves", value: 312 },
 ]
 
 export default function PostPreviewApproval() {
@@ -23,32 +23,32 @@ export default function PostPreviewApproval() {
   return (
     <div className="grid justify-items-start gap-2">
       <PostPreview
-        handle="lumicosmeticos"
+        handle="lumicosmetics"
         media={[
           {
             src: "/scenery/twilight.jpg",
-            alt: "Céu vermelho e dourado do entardecer sobre a floresta",
+            alt: "Red and gold dusk sky over the forest",
           },
         ]}
-        defaultCaption="Que 2027 chegue com a pele leve e o coração mais ainda. Obrigada por este ano com a gente! #reveillon #skincare"
+        defaultCaption="May 2027 arrive with lighter skin and an even lighter heart. Thank you for this year with us! #newyearseve #skincare"
         status={status}
         note={
           published
             ? undefined
-            : "Publica agora no Instagram de @lumicosmeticos, para 48,2 mil seguidores."
+            : "Publishes now on Instagram @lumicosmetics, to 48.2K followers."
         }
         now={now}
         publishedAt={published ? "2026-12-29T19:20:00-03:00" : undefined}
         updatedAt={published ? "2026-12-29T19:38:00-03:00" : undefined}
         metrics={published ? firstMetrics : undefined}
         postUrl={
-          published ? "https://www.instagram.com/lumicosmeticos/" : undefined
+          published ? "https://www.instagram.com/lumicosmetics/" : undefined
         }
         onApprove={() => setStatus("published")}
         onRequestChanges={published ? undefined : () => setChangesAsked(true)}
       />
       <p role="status" className="text-[13px] text-muted-foreground">
-        {changesAsked && !published && "Você pediu um ajuste ao agente."}
+        {changesAsked && !published && "You asked the agent for a change."}
       </p>
       <Button
         variant="quiet"
@@ -60,7 +60,7 @@ export default function PostPreviewApproval() {
           setChangesAsked(false)
         }}
       >
-        Voltar para a aprovação
+        Back to the approval
       </Button>
     </div>
   )

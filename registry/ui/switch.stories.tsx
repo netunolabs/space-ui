@@ -6,10 +6,10 @@ import { Field, FieldDescription, FieldLabel } from "./field"
 import { Switch } from "./switch"
 
 const meta = {
-  title: "Componentes/Switch",
+  title: "Components/Switch",
   component: Switch,
   tags: ["autodocs"],
-  args: { "aria-label": "Publicação automática" },
+  args: { "aria-label": "Automatic publishing" },
 } satisfies Meta<typeof Switch>
 
 export default meta
@@ -19,12 +19,12 @@ export const Default: Story = {}
 
 export const Checked: Story = { args: { defaultChecked: true } }
 
-/* Com movimento reduzido no sistema, o trilho e o polegar trocam sem transição. */
-export const MovimentoReduzido: Story = {
+/* With reduced motion in the system, the track and the thumb change without a transition. */
+export const ReducedMotion: Story = {
   args: { defaultChecked: true },
   play: async ({ canvas }) => {
     const control = canvas.getByRole("switch", {
-      name: "Publicação automática",
+      name: "Automatic publishing",
     })
     await expect(control).toHaveClass("motion-reduce:transition-none")
     const thumb = control.querySelector("[data-slot=switch-thumb], span")
@@ -35,8 +35,8 @@ export const MovimentoReduzido: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="flex gap-3">
-      <Switch disabled aria-label="Desligado e desabilitado" />
-      <Switch disabled defaultChecked aria-label="Ligado e desabilitado" />
+      <Switch disabled aria-label="Off and disabled" />
+      <Switch disabled defaultChecked aria-label="On and disabled" />
     </div>
   ),
 }
@@ -45,36 +45,37 @@ export const InField: Story = {
   render: () => (
     <Field className="w-96">
       <Switch defaultChecked />
-      <FieldLabel>Publicação automática</FieldLabel>
+      <FieldLabel>Automatic publishing</FieldLabel>
       <FieldDescription>
-        O agente publica nos horários de maior alcance sem pedir aprovação.
+        The agent publishes at the times with the most reach without asking for
+        approval.
       </FieldDescription>
     </Field>
   ),
 }
 
-/* `details.cancel()` desfaz a troca: aqui, desligar pede confirmação. */
+/* `details.cancel()` undoes the change: here, turning it off asks for confirmation. */
 export const ControlledWithCancel: Story = {
   render: function ControlledWithCancel() {
     const [on, setOn] = React.useState(true)
     return (
       <div className="flex flex-col gap-2">
-        {/* biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle */}
+        {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control */}
         <label className="flex items-center gap-2 text-sm">
           <Switch
             checked={on}
             onCheckedChange={(checked, details) => {
-              if (!checked && !window.confirm("Pausar todos os anúncios?")) {
+              if (!checked && !window.confirm("Pause all ads?")) {
                 details.cancel()
                 return
               }
               setOn(checked)
             }}
           />
-          Anúncios ativos
+          Active ads
         </label>
         <p className="text-sm text-muted-foreground">
-          Estado: {on ? "ligado" : "pausado"}
+          State: {on ? "on" : "paused"}
         </p>
       </div>
     )

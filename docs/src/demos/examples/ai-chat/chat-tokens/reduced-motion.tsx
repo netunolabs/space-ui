@@ -12,7 +12,7 @@ export default function ChatTokensReducedMotion() {
     <div className="grid w-full max-w-sm gap-3 text-sm">
       <label htmlFor={motionSwitch} className="flex items-center gap-2">
         <Switch id={motionSwitch} checked={calm} onCheckedChange={setCalm} />
-        Reduzir movimento neste app
+        Reduce motion in this app
       </label>
       <div
         data-motion={calm ? "reduce" : undefined}
@@ -20,9 +20,9 @@ export default function ChatTokensReducedMotion() {
       >
         <p className="flex items-center gap-2 px-2 font-medium">
           <StatusDot tone="info" pulse />
-          Mídia paga
+          Paid media
         </p>
-        <WorkingIndicator label="Comparando os 6 criativos do Kit Natal…" />
+        <WorkingIndicator label="Comparing the 6 Holiday Kit creatives…" />
       </div>
     </div>
   )

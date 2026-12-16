@@ -16,19 +16,19 @@ const opening: Update[] = [
   {
     id: "a1",
     createdAt: "2026-12-12T08:40:00-03:00",
-    text: "Subi o lance do remarketing para R$ 2,10 por clique.",
+    text: "I raised the remarketing bid to $2.10 per click.",
   },
   {
     id: "a2",
     createdAt: "2026-12-12T09:30:00-03:00",
-    text: "O custo por compra caiu para R$ 15,80 na última hora.",
+    text: "Cost per purchase dropped to $15.80 in the last hour.",
   },
 ]
 
 const later = [
-  "O público de quem visitou o Kit Natal já passou de 8 mil pessoas.",
-  "Pausei o anúncio em vídeo: gastou R$ 90 sem nenhuma compra.",
-  "A verba de hoje deve durar até as 21h no ritmo atual.",
+  "The audience of people who visited the Holiday Kit is already past 8,000.",
+  "I paused the video ad: it spent $90 without a single purchase.",
+  "Today's budget should last until 21:00 at the current pace.",
 ]
 
 function Updates({
@@ -44,7 +44,7 @@ function Updates({
       {items.map((item) => (
         <Fragment key={item.id}>
           {item.id === cutoff && <NewMessagesDivider />}
-          <AgentMessage agentName="Mídia paga">
+          <AgentMessage agentName="Paid media">
             <p>{item.text}</p>
           </AgentMessage>
         </Fragment>
@@ -82,10 +82,10 @@ export default function UnreadDividerFrozenCutoff() {
           focusableWhenDisabled
           onClick={arrive}
         >
-          Chegar uma atualização
+          Receive an update
         </Button>
         <Button size="compact" variant="outline" onClick={leaveAndReturn}>
-          Sair e voltar
+          Leave and come back
         </Button>
       </div>
       <Updates key={visit.number} items={items} lastSeenAt={visit.lastSeenAt} />

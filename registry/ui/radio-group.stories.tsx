@@ -7,7 +7,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "./field"
 import { Radio, RadioGroup, RadioOption } from "./radio-group"
 
 const meta = {
-  title: "Componentes/RadioGroup",
+  title: "Components/RadioGroup",
   component: RadioGroup,
   tags: ["autodocs"],
 } satisfies Meta<typeof RadioGroup>
@@ -15,37 +15,37 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const formatos = [
+const formats = [
   { value: "feed", label: "Feed" },
   { value: "stories", label: "Stories" },
   { value: "reels", label: "Reels" },
 ]
 
-function Formatos({
+function Formats({
   variant,
   disabled,
 }: {
   variant?: "default" | "neutral"
   disabled?: string
 }) {
-  return formatos.map((formato) => (
-    // biome-ignore lint/a11y/noLabelWithoutControl: o Radio do ui-sdk é o controle
-    <label key={formato.value} className="flex items-center gap-2 text-sm">
+  return formats.map((format) => (
+    // biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Radio is the control
+    <label key={format.value} className="flex items-center gap-2 text-sm">
       <Radio
-        value={formato.value}
+        value={format.value}
         variant={variant}
-        disabled={formato.value === disabled}
+        disabled={format.value === disabled}
       />
-      {formato.label}
+      {format.label}
     </label>
   ))
 }
 
-/* Uma parada de Tab só, no marcado; as setas andam, marcam e dão a volta. */
+/* A single Tab stop, on the selected one; the arrow keys move, select and wrap around. */
 export const Default: Story = {
   render: () => (
-    <RadioGroup aria-label="Formato do post" defaultValue="feed">
-      <Formatos />
+    <RadioGroup aria-label="Post format" defaultValue="feed">
+      <Formats />
     </RadioGroup>
   ),
   play: async ({ canvas }) => {
@@ -71,11 +71,11 @@ export const Default: Story = {
   },
 }
 
-/* Sem `defaultValue` nada começa marcado: o Tab cai no primeiro, e o Espaço marca. */
+/* Without `defaultValue` nothing starts selected: Tab lands on the first one, and Space selects it. */
 export const NothingChecked: Story = {
   render: () => (
-    <RadioGroup aria-label="Formato do post">
-      <Formatos />
+    <RadioGroup aria-label="Post format">
+      <Formats />
     </RadioGroup>
   ),
   play: async ({ canvas }) => {
@@ -90,11 +90,11 @@ export const NothingChecked: Story = {
   },
 }
 
-/* O visual do chat: marcado em `--foreground`, com o check. */
+/* The chat look: selected in `--foreground`, with the check. */
 export const Neutral: Story = {
   render: () => (
-    <RadioGroup aria-label="Formato do post" defaultValue="stories">
-      <Formatos variant="neutral" />
+    <RadioGroup aria-label="Post format" defaultValue="stories">
+      <Formats variant="neutral" />
     </RadioGroup>
   ),
   play: async ({ canvas }) => {
@@ -107,19 +107,19 @@ export const Neutral: Story = {
   },
 }
 
-/* As setas pulam o desabilitado; o grupo desabilitado sai do Tab. */
+/* The arrow keys skip the disabled one; a disabled group leaves the Tab order. */
 export const Disabled: Story = {
-  // Texto de um controle desabilitado é isento de contraste (WCAG 1.4.3).
+  // Text of a disabled control is exempt from contrast (WCAG 1.4.3).
   parameters: {
     a11y: { config: { rules: [{ id: "color-contrast", enabled: false }] } },
   },
   render: () => (
     <div className="flex gap-10">
-      <RadioGroup aria-label="Formato (com Stories indisponível)">
-        <Formatos disabled="stories" />
+      <RadioGroup aria-label="Format (Stories unavailable)">
+        <Formats disabled="stories" />
       </RadioGroup>
-      <RadioGroup aria-label="Formato (bloqueado)" defaultValue="feed" disabled>
-        <Formatos />
+      <RadioGroup aria-label="Format (locked)" defaultValue="feed" disabled>
+        <Formats />
       </RadioGroup>
     </div>
   ),
@@ -136,56 +136,60 @@ export const Disabled: Story = {
       null,
     )
     const locked = canvas.getByRole("radiogroup", {
-      name: "Formato (bloqueado)",
+      name: "Format (locked)",
     })
     await expect(locked).toHaveAttribute("data-disabled")
   },
 }
 
-/* Só leitura: as setas movem o foco e nada muda, e o valor ainda vai no form. */
+/* Read-only: the arrow keys move the focus and nothing changes, and the value still goes in the form. */
 export const ReadOnly: Story = {
   render: () => (
-    <RadioGroup aria-label="Plano da conta" defaultValue="pro" readOnly>
-      {["Grátis", "Pro", "Agência"].map((plano) => (
-        // biome-ignore lint/a11y/noLabelWithoutControl: o Radio do ui-sdk é o controle
-        <label key={plano} className="flex items-center gap-2 text-sm">
-          <Radio value={plano === "Pro" ? "pro" : plano} />
-          {plano}
+    <RadioGroup aria-label="Account plan" defaultValue="pro" readOnly>
+      {["Free", "Pro", "Agency"].map((plan) => (
+        // biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Radio is the control
+        <label key={plan} className="flex items-center gap-2 text-sm">
+          <Radio value={plan === "Pro" ? "pro" : plan} />
+          {plan}
         </label>
       ))}
     </RadioGroup>
   ),
   play: async ({ canvas }) => {
     const pro = canvas.getByRole("radio", { name: "Pro" })
-    const agencia = canvas.getByRole("radio", { name: "Agência" })
+    const agency = canvas.getByRole("radio", { name: "Agency" })
     await userEvent.tab()
     await expect(pro).toHaveFocus()
     await userEvent.keyboard("{ArrowDown}")
-    await expect(agencia).toHaveFocus()
-    await expect(agencia).not.toBeChecked()
+    await expect(agency).toHaveFocus()
+    await expect(agency).not.toBeChecked()
     await expect(pro).toBeChecked()
   },
 }
 
-const contas = [
-  { value: "lumi", label: "Lumi Cosméticos", detail: "act_2093" },
+const accounts = [
+  { value: "lumi", label: "Lumi Cosmetics", detail: "act_2093" },
   { value: "lumi-outlet", label: "Lumi Outlet", detail: "act_4410" },
   { value: "studio", label: "Studio Aurora", detail: "act_7781" },
 ]
 
-/* A linha inteira é o rádio: o conteúdo dá o nome, e um clique em qualquer ponto marca. */
+/* The whole row is the radio: the content gives the name, and a click anywhere selects it. */
 export const Options: Story = {
   render: () => (
     <RadioGroup
-      aria-label="Conta de anúncios"
+      aria-label="Ad account"
       defaultValue="lumi"
       className="w-80 gap-0.5"
     >
-      {contas.map((conta) => (
-        <RadioOption key={conta.value} value={conta.value} variant="neutral">
-          <span className="min-w-0 flex-1 truncate">{conta.label}</span>
+      {accounts.map((account) => (
+        <RadioOption
+          key={account.value}
+          value={account.value}
+          variant="neutral"
+        >
+          <span className="min-w-0 flex-1 truncate">{account.label}</span>
           <span className="text-xs leading-5 text-muted-foreground tabular-nums">
-            {conta.detail}
+            {account.detail}
           </span>
         </RadioOption>
       ))}
@@ -206,56 +210,52 @@ export const Options: Story = {
   },
 }
 
-const horarios = [
+const times = [
   {
-    value: "ter-18",
-    label: "ter, 15 dez · 18:00",
-    reason: "Pico do seu público",
+    value: "tue-18",
+    label: "Tue, Dec 15 · 18:00",
+    reason: "Your audience's peak",
   },
   {
-    value: "qua-12",
-    label: "qua, 16 dez · 12:00",
-    reason: "Almoço, bom para Reels",
+    value: "wed-12",
+    label: "Wed, Dec 16 · 12:00",
+    reason: "Lunchtime, good for Reels",
   },
   {
-    value: "sex-19",
-    label: "sex, 18 dez · 19:00",
-    reason: "Melhor dia da semana",
+    value: "fri-19",
+    label: "Fri, Dec 18 · 19:00",
+    reason: "Best day of the week",
   },
 ]
 
-/* Opções com descrição; sem o círculo, o fundo marca a escolha, como nos horários sugeridos. */
+/* Options with a description; without the circle, the background marks the choice, as in the suggested times. */
 export const OptionsWithDescription: Story = {
   render: () => (
     <div className="grid w-80 gap-6">
       <RadioGroup
-        aria-label="Horário sugerido"
-        defaultValue="ter-18"
+        aria-label="Suggested time"
+        defaultValue="tue-18"
         className="gap-1"
       >
-        {horarios.map((horario) => (
-          <RadioOption key={horario.value} value={horario.value}>
+        {times.map((time) => (
+          <RadioOption key={time.value} value={time.value}>
             <span className="grid">
-              <span className="tabular-nums">{horario.label}</span>
+              <span className="tabular-nums">{time.label}</span>
               <span className="text-xs text-muted-foreground">
-                {horario.reason}
+                {time.reason}
               </span>
             </span>
           </RadioOption>
         ))}
       </RadioGroup>
       <RadioGroup
-        aria-label="Horário sugerido, sem círculo"
-        defaultValue="qua-12"
+        aria-label="Suggested time, without the circle"
+        defaultValue="wed-12"
         className="gap-0.5"
       >
-        {horarios.map((horario) => (
-          <RadioOption
-            key={horario.value}
-            value={horario.value}
-            indicator={false}
-          >
-            <span className="tabular-nums">{horario.label}</span>
+        {times.map((time) => (
+          <RadioOption key={time.value} value={time.value} indicator={false}>
+            <span className="tabular-nums">{time.label}</span>
           </RadioOption>
         ))}
       </RadioGroup>
@@ -266,15 +266,15 @@ export const OptionsWithDescription: Story = {
     await expect(
       plain.querySelector("[data-slot=radio-option-mark]"),
     ).toBeNull()
-    const quarta = canvas.getAllByRole("radio", { name: /qua, 16 dez/ })[1]
-    await expect(quarta).toBeChecked()
-    await expect(getComputedStyle(quarta).backgroundColor).not.toBe(
+    const wednesday = canvas.getAllByRole("radio", { name: /Wed, Dec 16/ })[1]
+    await expect(wednesday).toBeChecked()
+    await expect(getComputedStyle(wednesday).backgroundColor).not.toBe(
       "rgba(0, 0, 0, 0)",
     )
   },
 }
 
-/* `details.cancel()` desfaz a troca: escolher Reels pede confirmação. */
+/* `details.cancel()` undoes the change: choosing Reels asks for confirmation. */
 export const ControlledWithCancel: Story = {
   render: function ControlledWithCancel() {
     const [value, setValue] = React.useState<string | null>("feed")
@@ -282,7 +282,7 @@ export const ControlledWithCancel: Story = {
     return (
       <div className="flex flex-col gap-3">
         <RadioGroup
-          aria-label="Formato do post"
+          aria-label="Post format"
           value={value}
           onValueChange={(next, details) => {
             if (next === "reels") {
@@ -294,11 +294,11 @@ export const ControlledWithCancel: Story = {
             setValue(next)
           }}
         >
-          <Formatos />
+          <Formats />
         </RadioGroup>
         <p className="text-sm text-muted-foreground">
-          Formato: {value}
-          {blocked && " · Reels pede um vídeo"}
+          Format: {value}
+          {blocked && " · Reels needs a video"}
         </p>
       </div>
     )
@@ -307,14 +307,14 @@ export const ControlledWithCancel: Story = {
     await userEvent.click(canvas.getByRole("radio", { name: "Reels" }))
     await expect(canvas.getByRole("radio", { name: "Reels" })).not.toBeChecked()
     await expect(
-      canvas.getByText("Formato: feed · Reels pede um vídeo"),
+      canvas.getByText("Format: feed · Reels needs a video"),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole("radio", { name: "Stories" }))
-    await expect(canvas.getByText("Formato: stories")).toBeVisible()
+    await expect(canvas.getByText("Format: stories")).toBeVisible()
   },
 }
 
-/* Num Field obrigatório: enviar sem escolha mostra o erro e leva o foco ao grupo. */
+/* In a required Field: submitting without a choice shows the error and moves the focus to the group. */
 export const InField: Story = {
   render: function InField() {
     const [sent, setSent] = React.useState("")
@@ -323,54 +323,52 @@ export const InField: Story = {
         className="flex w-80 flex-col gap-4"
         onSubmit={(event) => {
           event.preventDefault()
-          setSent(String(new FormData(event.currentTarget).get("frequencia")))
+          setSent(String(new FormData(event.currentTarget).get("frequency")))
         }}
       >
         <Field>
-          <FieldLabel>Relatório de desempenho</FieldLabel>
-          <FieldDescription>Quando o agente manda o resumo.</FieldDescription>
-          <RadioGroup name="frequencia" required>
-            {["Diário", "Semanal", "Mensal"].map((frequencia) => (
-              // biome-ignore lint/a11y/noLabelWithoutControl: o Radio do ui-sdk é o controle
+          <FieldLabel>Performance report</FieldLabel>
+          <FieldDescription>When the agent sends the summary.</FieldDescription>
+          <RadioGroup name="frequency" required>
+            {["Daily", "Weekly", "Monthly"].map((frequency) => (
+              // biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Radio is the control
               <label
-                key={frequencia}
+                key={frequency}
                 className="flex items-center gap-2 text-sm"
               >
-                <Radio value={frequencia.toLowerCase()} />
-                {frequencia}
+                <Radio value={frequency.toLowerCase()} />
+                {frequency}
               </label>
             ))}
           </RadioGroup>
-          <FieldError>Escolha a frequência do relatório.</FieldError>
+          <FieldError>Choose the report frequency.</FieldError>
         </Field>
         <div className="flex gap-2">
           <Button type="submit" size="sm">
-            Salvar
+            Save
           </Button>
           <Button type="reset" size="sm" variant="outline">
-            Restaurar
+            Reset
           </Button>
         </div>
-        {sent && <p className="text-sm">frequencia = {sent}</p>}
+        {sent && <p className="text-sm">frequency = {sent}</p>}
       </form>
     )
   },
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Salvar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Save" }))
     await waitFor(() =>
-      expect(
-        canvas.getByText("Escolha a frequência do relatório."),
-      ).toBeVisible(),
+      expect(canvas.getByText("Choose the report frequency.")).toBeVisible(),
     )
-    const diario = canvas.getByRole("radio", { name: "Diário" })
-    await waitFor(() => expect(diario).toHaveFocus())
+    const daily = canvas.getByRole("radio", { name: "Daily" })
+    await waitFor(() => expect(daily).toHaveFocus())
     await userEvent.keyboard("{ArrowDown}")
-    await expect(canvas.getByRole("radio", { name: "Semanal" })).toBeChecked()
-    await userEvent.click(canvas.getByRole("button", { name: "Salvar" }))
-    await expect(canvas.getByText("frequencia = semanal")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Restaurar" }))
+    await expect(canvas.getByRole("radio", { name: "Weekly" })).toBeChecked()
+    await userEvent.click(canvas.getByRole("button", { name: "Save" }))
+    await expect(canvas.getByText("frequency = weekly")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Reset" }))
     await expect(
-      canvas.getByRole("radio", { name: "Semanal" }),
+      canvas.getByRole("radio", { name: "Weekly" }),
     ).not.toBeChecked()
   },
 }

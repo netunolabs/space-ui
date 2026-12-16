@@ -5,40 +5,40 @@ import {
   ContentCalendar,
 } from "@/components/ui/ai-chat/content-calendar"
 
-const socialMedia = { name: "Social media", hue: "mare" as const }
+const socialMedia = { name: "Social media", hue: "tide" as const }
 
 const january: CalendarPost[] = [
   {
-    id: "lancamento",
+    id: "launch",
     date: "2027-01-05",
     time: "19:00",
     platform: "instagram",
-    title: "Reels Lançamento do sérum",
+    title: "Serum launch Reel",
     conflict: true,
     agent: socialMedia,
   },
   {
-    id: "live-parceira",
+    id: "partner-live",
     date: "2027-01-05",
     time: "19:00",
     platform: "instagram",
-    title: "Live com a @bellacampos",
+    title: "Live with @bellacampos",
     status: "existing",
   },
   {
-    id: "ingredientes",
+    id: "ingredients",
     date: "2027-01-07",
     time: "12:00",
     platform: "instagram",
-    title: "Carrossel Ingredientes",
+    title: "Ingredients carousel",
     agent: socialMedia,
   },
   {
-    id: "dueto",
+    id: "duet",
     date: "2027-01-08",
     time: "18:30",
     platform: "tiktok",
-    title: "Dueto com a dermatologista",
+    title: "Duet with the dermatologist",
     agent: socialMedia,
   },
 ]
@@ -60,8 +60,8 @@ export default function ContentCalendarConflict() {
       onMove={(post, to) => update(post.id, { ...to, conflict: false })}
       conflict={
         clash && {
-          message: `${clash.title} cai na mesma hora da live com a @bellacampos.`,
-          resolveLabel: "Mover para 20:30",
+          message: `${clash.title} falls at the same time as the live with @bellacampos.`,
+          resolveLabel: "Move to 20:30",
           onResolve: () => update(clash.id, { time: "20:30", conflict: false }),
           onKeep: () => update(clash.id, { conflict: false }),
         }

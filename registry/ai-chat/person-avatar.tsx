@@ -26,7 +26,7 @@ const personAvatarVariants = cva(
       tone: {
         neutral: "bg-state-active text-muted-foreground",
         tint: "bg-[color-mix(in_oklab,var(--agent)_18%,var(--background))] text-foreground ring-1 ring-border ring-inset",
-        brand: "bg-(--agent) font-bold text-(--branco)",
+        brand: "bg-(--agent) font-bold text-(--white)",
       },
     },
     compoundVariants: [
@@ -38,31 +38,31 @@ const personAvatarVariants = cva(
 )
 
 type PersonAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
-  /** "Ana Ribeiro" vira "AR"; um texto de até 2 letras sai como está. */
+  /** "Ana Ribeiro" becomes "AR"; a text of up to 2 letters stays as it is. */
   name: string
   size?: PersonAvatarSize
-  /** Quantas letras: 1 dá só a primeira ("Ana Ribeiro" vira "A"). */
+  /** How many letters: 1 gives only the first ("Ana Ribeiro" becomes "A"). */
   initials?: 1 | 2
-  /** `square` é o logo de reserva de uma marca. */
+  /** `square` is a brand's fallback logo. */
   shape?: "circle" | "square"
-  /** A cor de um agente: 18% no fundo para a conta do cliente; com `brand`, cheia e com letra branca. */
+  /** An agent's color: 18% on the background for the client's account; with `brand`, solid and with a white letter. */
   hue?: AgentHue
-  /** Sem ele, `tint` quando há `hue`; `brand` sem `hue` usa o azul `urano`. */
+  /** Without it, `tint` when there is a `hue`; `brand` without a `hue` uses the `uranus` blue. */
   tone?: PersonAvatarTone
 }
 
 function initialsOf(name: string, count: 1 | 2) {
   const words = name.trim().replace(/^@/, "").split(/\s+/).filter(Boolean)
   const [first = "", ...rest] = words
-  if (count === 1) return first.slice(0, 1).toLocaleUpperCase("pt-BR")
+  if (count === 1) return first.slice(0, 1).toLocaleUpperCase("en-US")
   const letters =
     rest.length > 0
       ? `${first[0]}${rest[rest.length - 1][0]}`
       : first.slice(0, first.length <= 2 ? 2 : 1)
-  return letters.toLocaleUpperCase("pt-BR")
+  return letters.toLocaleUpperCase("en-US")
 }
 
-/* Decorativo como o avatar do agente: o nome da pessoa vem sempre ao lado. */
+/* Decorative like the agent avatar: the person's name is always next to it. */
 function PersonAvatar({
   name,
   size = 16,
@@ -86,7 +86,7 @@ function PersonAvatar({
         personAvatarVariants({ size, shape, tone: resolved }),
         className,
       )}
-      style={colored ? { ...agentHueStyle(hue ?? "urano"), ...style } : style}
+      style={colored ? { ...agentHueStyle(hue ?? "uranus"), ...style } : style}
       {...props}
     >
       {initialsOf(name, initials)}

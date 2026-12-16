@@ -12,13 +12,13 @@ const quietHours: ScheduleSuggestion[] = [
   {
     date: "2026-12-11",
     time: "02:00",
-    reason: "menos compras na madrugada",
+    reason: "fewer purchases overnight",
     activity: 0.08,
   },
   {
     date: "2026-12-12",
     time: "04:30",
-    reason: "o anúncio quase não roda",
+    reason: "the ad barely runs",
     activity: 0.05,
   },
 ]
@@ -36,19 +36,19 @@ export default function SchedulePickerLoadingSuggestions() {
   return (
     <div className="flex flex-col items-center gap-3">
       <SchedulePicker
-        label="Agendar a pausa da campanha"
-        submitLabel="Pausar neste horário"
+        label="Schedule the campaign pause"
+        submitLabel="Pause at this time"
         now="2026-12-10T14:32:00-03:00"
         loadingSuggestions={loading}
         suggestions={quietHours}
         onSchedule={setPausedAt}
       />
       <Button variant="quiet" size="compact" onClick={() => setLoading(true)}>
-        Buscar sugestões de novo
+        Fetch suggestions again
       </Button>
       <p role="status" className="text-[13px] text-muted-foreground">
         {pausedAt &&
-          `A campanha Natal 2026 pausa em ${formatDay(pausedAt.date)}, às ${pausedAt.time}.`}
+          `The Holiday 2026 campaign pauses on ${formatDay(pausedAt.date)}, at ${pausedAt.time}.`}
       </p>
     </div>
   )

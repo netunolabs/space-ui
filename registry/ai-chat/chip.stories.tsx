@@ -9,7 +9,7 @@ const meta = {
   title: "AI Chat/Base/Chip",
   component: Chip,
   tags: ["autodocs"],
-  args: { children: "Informação errada", onClick: fn() },
+  args: { children: "Wrong information", onClick: fn() },
 } satisfies Meta<typeof Chip>
 
 export default meta
@@ -18,11 +18,11 @@ type Story = StoryObj<typeof meta>
 const glyphOf = (chip: HTMLElement) =>
   chip.querySelector<SVGElement>("svg:not([data-slot=spinner])")
 
-/* 28px, 13px/500 e a borda fina; o clique chama o `onClick`. */
+/* 28px, 13px/500 and the thin border; the click calls `onClick`. */
 export const Default: Story = {
-  name: "Padrão",
+  name: "Default",
   play: async ({ args, canvas }) => {
-    const chip = canvas.getByRole("button", { name: "Informação errada" })
+    const chip = canvas.getByRole("button", { name: "Wrong information" })
     await expect(chip.getBoundingClientRect().height).toBe(28)
     await expect(getComputedStyle(chip).fontSize).toBe("13px")
     await expect(getComputedStyle(chip).fontWeight).toBe("500")
@@ -32,13 +32,13 @@ export const Default: Story = {
   },
 }
 
-/* A seta de 14px no tom de ícone, como numa sugestão de próximo passo. */
+/* The 14px arrow in the icon tone, as in a next step suggestion. */
 export const WithIcon: Story = {
-  name: "Com ícone",
-  args: { icon: IconCornerDownRight, children: "Agendar para sexta às 18h" },
+  name: "With icon",
+  args: { icon: IconCornerDownRight, children: "Schedule for Friday at 18:00" },
   play: async ({ canvas }) => {
     const chip = canvas.getByRole("button", {
-      name: "Agendar para sexta às 18h",
+      name: "Schedule for Friday at 18:00",
     })
     const icon = glyphOf(chip)
     await expect(icon).toHaveAttribute("aria-hidden", "true")
@@ -48,12 +48,12 @@ export const WithIcon: Story = {
 }
 
 const reasons = [
-  "Tom errado para a marca",
-  "Informação errada",
-  "Não seguiu o pedido",
-  "Dados desatualizados",
-  "Muito longo",
-  "Outro",
+  "Wrong tone for the brand",
+  "Wrong information",
+  "Didn't follow the request",
+  "Outdated data",
+  "Too long",
+  "Other",
 ]
 
 function Reasons({ initial }: { initial: string[] }) {
@@ -64,7 +64,7 @@ function Reasons({ initial }: { initial: string[] }) {
     )
   return (
     <fieldset className="flex max-w-[440px] flex-wrap gap-1.5 border-0">
-      <legend className="mb-2 text-sm font-medium">O que não funcionou?</legend>
+      <legend className="mb-2 text-sm font-medium">What didn't work?</legend>
       {reasons.map((reason) => (
         <Chip
           key={reason}
@@ -78,15 +78,13 @@ function Reasons({ initial }: { initial: string[] }) {
   )
 }
 
-/* Interruptor: ligado, o fundo pressionado, a borda do campo e o check à esquerda. */
+/* Toggle: when on, the pressed background, the field border and the check on the left. */
 export const Pressed: Story = {
-  name: "Marcado",
-  render: () => (
-    <Reasons initial={["Tom errado para a marca", "Muito longo"]} />
-  ),
+  name: "Checked",
+  render: () => <Reasons initial={["Wrong tone for the brand", "Too long"]} />,
   play: async ({ canvas }) => {
-    const on = canvas.getByRole("button", { name: "Tom errado para a marca" })
-    const off = canvas.getByRole("button", { name: "Informação errada" })
+    const on = canvas.getByRole("button", { name: "Wrong tone for the brand" })
+    const off = canvas.getByRole("button", { name: "Wrong information" })
     await expect(on).toHaveAttribute("aria-pressed", "true")
     await expect(glyphOf(on)).not.toBeNull()
     await expect(off).toHaveAttribute("aria-pressed", "false")
@@ -105,14 +103,14 @@ export const Pressed: Story = {
 }
 
 const suggestions = [
-  "Gerar 3 variações da imagem",
-  "Agendar para sexta às 18h",
-  "Ver o resultado por público",
+  "Generate 3 variations of the image",
+  "Schedule for Friday at 18:00",
+  "See the result by audience",
 ]
 
-/* O escolhido gira e os outros ficam desabilitados, mas ainda no Tab. */
+/* The chosen one spins and the others are disabled, but still in the Tab order. */
 export const Pending: Story = {
-  name: "Enviando",
+  name: "Sending",
   render: () => (
     <div className="flex flex-wrap gap-1.5">
       {suggestions.map((text, index) => (
@@ -130,13 +128,13 @@ export const Pending: Story = {
   ),
   play: async ({ canvas }) => {
     const busy = canvas.getByRole("button", {
-      name: "Agendar para sexta às 18h",
+      name: "Schedule for Friday at 18:00",
     })
     await expect(busy).toHaveAttribute("aria-busy", "true")
     await expect(busy.querySelector("[data-slot=spinner]")).not.toBeNull()
     await expect(glyphOf(busy)).toBeNull()
     const idle = canvas.getByRole("button", {
-      name: "Gerar 3 variações da imagem",
+      name: "Generate 3 variations of the image",
     })
     await expect(idle).toHaveAttribute("aria-disabled", "true")
     await expect(idle.querySelector("[data-slot=spinner]")).toBeNull()
@@ -146,17 +144,17 @@ export const Pending: Story = {
   },
 }
 
-/* Enquanto gira, o clique e o Enter não chegam ao `onClick`, mesmo sem `disabled`, e o leitor de tela ouve que está indisponível. */
+/* While it spins, click and Enter don't reach `onClick`, even without `disabled`, and the screen reader hears that it's unavailable. */
 export const PendingIgnoresPress: Story = {
-  name: "Enviando ignora o clique",
+  name: "Sending ignores the click",
   args: {
     icon: IconCornerDownRight,
-    children: "Agendar para sexta às 18h",
+    children: "Schedule for Friday at 18:00",
     pending: true,
   },
   play: async ({ args, canvas }) => {
     const chip = canvas.getByRole("button", {
-      name: "Agendar para sexta às 18h",
+      name: "Schedule for Friday at 18:00",
     })
     await expect(chip).toHaveAttribute("aria-disabled", "true")
     await expect(chip).toHaveAttribute("aria-busy", "true")
@@ -167,16 +165,16 @@ export const PendingIgnoresPress: Story = {
   },
 }
 
-/* O `onClick` que chama `preventDefault` cancela a troca: o interruptor fica como estava. */
+/* An `onClick` that calls `preventDefault` cancels the change: the toggle stays as it was. */
 export const PressCanceled: Story = {
-  name: "Clique cancelado não alterna",
+  name: "Canceled click doesn't toggle",
   args: {
     pressed: false,
     onPressedChange: fn(),
     onClick: fn((event: React.MouseEvent) => event.preventDefault()),
   },
   play: async ({ args, canvas }) => {
-    const chip = canvas.getByRole("button", { name: "Informação errada" })
+    const chip = canvas.getByRole("button", { name: "Wrong information" })
     await userEvent.click(chip)
     await expect(args.onClick).toHaveBeenCalledOnce()
     await expect(args.onPressedChange).not.toHaveBeenCalled()
@@ -184,13 +182,13 @@ export const PressCanceled: Story = {
   },
 }
 
-/* O foco do teclado ganha o anel do kit; Enter escolhe. */
+/* Keyboard focus gets the kit's ring; Enter chooses. */
 export const Focus: Story = {
-  name: "Foco pelo teclado",
-  args: { icon: IconCornerDownRight, children: "Ver o resultado por público" },
+  name: "Keyboard focus",
+  args: { icon: IconCornerDownRight, children: "See the result by audience" },
   play: async ({ args, canvas }) => {
     const chip = canvas.getByRole("button", {
-      name: "Ver o resultado por público",
+      name: "See the result by audience",
     })
     await userEvent.tab()
     await expect(chip).toHaveFocus()
@@ -200,12 +198,12 @@ export const Focus: Story = {
   },
 }
 
-/* Em 360px as razões quebram em linhas; nenhum chip corta o texto. */
+/* At 360px the reasons wrap into rows; no chip cuts its text. */
 export const Mobile: Story = {
-  name: "No celular",
+  name: "On a phone",
   render: () => (
     <div className="w-[328px]">
-      <Reasons initial={["Muito longo"]} />
+      <Reasons initial={["Too long"]} />
     </div>
   ),
   play: async ({ canvasElement }) => {

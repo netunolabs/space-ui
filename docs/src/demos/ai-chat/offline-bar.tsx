@@ -17,15 +17,15 @@ import { UserMessage } from "@/components/ui/ai-chat/user-message"
 import { Button } from "@/components/ui/button"
 
 const agent: AgentProfile = {
-  name: "Mídia paga",
-  hue: "mare",
+  name: "Paid media",
+  hue: "tide",
   description:
-    "Cuido das campanhas da Lumi no Meta Ads: orçamento, públicos e criativos.",
+    "I handle Lumi's Meta Ads campaigns: budget, audiences and creatives.",
 }
 
 type Message = { id: number; text: string }
 
-// Simula a rede; no app, `online` vem dos eventos online e offline do navegador.
+// Simulates the network; in the app, `online` comes from the browser's online and offline events.
 function useConnection() {
   const [online, setOnline] = useState(false)
   const [attempt, setAttempt] = useState<number>()
@@ -53,7 +53,7 @@ export default function OfflineBarDemo() {
   const [draft, setDraft] = useState("")
   const [sent, setSent] = useState<Message[]>([])
   const [queue, setQueue] = useState<Message[]>([
-    { id: 1, text: `Sobe para ${formatCurrency(1000)} por dia até domingo` },
+    { id: 1, text: `Raise it to ${formatCurrency(1000)} a day until Sunday` },
   ])
   const [delivered, setDelivered] = useState(0)
   const nextId = useRef(2)
@@ -74,7 +74,7 @@ export default function OfflineBarDemo() {
     else setQueue((all) => [...all, message])
     setDraft("")
   }
-  // Editar e Remover saem do DOM com o foco: ele vai para o composer, onde a conversa segue.
+  // Edit and Remove leave the DOM with the focus: it goes to the composer, where the conversation goes on.
   const unqueue = (id: number) => {
     setQueue((all) => all.filter((message) => message.id !== id))
     composer.current?.focus()
@@ -93,7 +93,7 @@ export default function OfflineBarDemo() {
         ) : (
           <IconWifi aria-hidden="true" />
         )}
-        {online ? "Derrubar a internet" : "Voltar a internet"}
+        {online ? "Cut the internet" : "Bring the internet back"}
       </Button>
       <div className="overflow-hidden rounded-xl bg-background ring-1 ring-border">
         <AgentHeader agent={agent} status="working" />
@@ -105,11 +105,11 @@ export default function OfflineBarDemo() {
           onRetry={connection.retry}
         />
         <div className="grid gap-3.5 p-4">
-          <AgentMessage agentName="Mídia paga">
+          <AgentMessage agentName="Paid media">
             <p>
-              Pausei os 2 conjuntos com custo por compra acima de{" "}
-              {formatCurrency(45)}. O Kit Natal segue com {formatCurrency(800)}{" "}
-              por dia.
+              I paused the 2 ad sets with a cost per purchase above{" "}
+              {formatCurrency(45)}. The Holiday Kit stays at{" "}
+              {formatCurrency(800)} a day.
             </p>
           </AgentMessage>
           {sent.map((message) => (
@@ -130,8 +130,8 @@ export default function OfflineBarDemo() {
           ))}
           <Composer
             apiRef={composer}
-            label="Mensagem para a Mídia paga"
-            placeholder="Peça algo à Mídia paga…"
+            label="Message to Paid media"
+            placeholder="Ask Paid media for something…"
             value={draft}
             onValueChange={setDraft}
             onSubmit={submit}

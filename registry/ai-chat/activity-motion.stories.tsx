@@ -25,10 +25,10 @@ import { IconBox } from "./icon-box"
 import { StatusDot } from "./status-dot"
 
 const meta = {
-  title: "AI Chat/Estados/Movimento de atividade",
+  title: "AI Chat/States/Activity motion",
   component: ShineText,
   tags: ["autodocs"],
-  args: { children: "Consultando métricas no Meta Ads" },
+  args: { children: "Checking metrics on Meta Ads" },
 } satisfies Meta<typeof ShineText>
 
 export default meta
@@ -64,7 +64,7 @@ function useStartedAgo(seconds: number) {
 }
 
 export const TextShine: Story = {
-  name: "Brilho em texto",
+  name: "Shine on text",
   render: function Render() {
     const row = useStartedAgo(4)
     const turn = useStartedAgo(72)
@@ -72,15 +72,15 @@ export const TextShine: Story = {
       <Surface>
         <Row>
           <IconBox icon={IconChartBar} />
-          <ShineText>Consultando métricas no Meta Ads</ShineText>
+          <ShineText>Checking metrics on Meta Ads</ShineText>
           <ElapsedTime startedAt={row} className="text-faint-foreground" />
         </Row>
         <Row>
           <ShineText>
-            Trabalhando há <ElapsedTime startedAt={turn} />
+            Working for <ElapsedTime startedAt={turn} />
           </ShineText>
         </Row>
-        <Caption>Linhas de trabalho e o resumo do turno.</Caption>
+        <Caption>Work rows and the turn summary.</Caption>
       </Surface>
     )
   },
@@ -94,22 +94,22 @@ export const TextShine: Story = {
 }
 
 export const IconShine: Story = {
-  name: "Brilho em ícone",
+  name: "Shine on an icon",
   render: () => (
     <Surface>
       <Row>
         <IconBox tone="inherit">
           <ShineIcon icon={IconSparkles} />
         </IconBox>
-        <ShineText>Pensando</ShineText>
+        <ShineText>Thinking</ShineText>
       </Row>
       <Row>
         <IconBox tone="inherit">
           <ShineIcon icon={IconWorld} />
         </IconBox>
-        <ShineText>Pesquisando tendências de skincare no Natal</ShineText>
+        <ShineText>Researching holiday skincare trends</ShineText>
       </Row>
-      <Caption>O mesmo gradiente, como máscara sobre o ícone.</Caption>
+      <Caption>The same gradient, as a mask over the icon.</Caption>
     </Surface>
   ),
   play: async ({ canvasElement }) => {
@@ -120,7 +120,7 @@ export const IconShine: Story = {
 }
 
 export const Spin: Story = {
-  name: "Giro (spinner)",
+  name: "Spin (spinner)",
   render: function Render() {
     const startedAt = useStartedAgo(12)
     return (
@@ -129,7 +129,7 @@ export const Spin: Story = {
           <IconBox>
             <Spinner />
           </IconBox>
-          <span>Gerando vídeo de 15 s para os Reels</span>
+          <span>Generating a 15 s video for Reels</span>
           <ElapsedTime
             startedAt={startedAt}
             className="text-faint-foreground"
@@ -138,10 +138,10 @@ export const Spin: Story = {
         <div className="px-2">
           <Button variant="outline" size="sm" disabled>
             <Spinner className="size-3.5" />
-            Exportando relatório
+            Exporting report
           </Button>
         </div>
-        <Caption>Onde não cabe texto com brilho: botões e avisos.</Caption>
+        <Caption>Where shining text doesn't fit: buttons and notices.</Caption>
       </Surface>
     )
   },
@@ -152,23 +152,23 @@ export const Spin: Story = {
 }
 
 export const Pulse: Story = {
-  name: "Pulso (esqueleto e ponto de status)",
+  name: "Pulse (skeleton and status dot)",
   render: () => (
     <Surface>
       <div
         className="grid gap-2 px-2"
         role="img"
-        aria-label="Carregando a resposta"
+        aria-label="Loading the reply"
       >
         <Skeleton className="w-[92%]" />
         <Skeleton />
         <Skeleton className="w-[70%]" />
       </div>
       <div className="mx-2 flex h-8 items-center gap-2 rounded-lg bg-sidebar-accent pr-2.5 pl-2 text-foreground">
-        <AgentAvatar hue="mare" />
-        <span className="min-w-0 flex-1 truncate font-medium">Mídia paga</span>
+        <AgentAvatar hue="tide" />
+        <span className="min-w-0 flex-1 truncate font-medium">Paid media</span>
         <StatusDot pulse />
-        <span className="sr-only">Trabalhando</span>
+        <span className="sr-only">Working</span>
       </div>
     </Surface>
   ),
@@ -182,15 +182,15 @@ export const Pulse: Story = {
   },
 }
 
-/* Mídia e cartões que ainda chegam: a faixa passa sobre o fundo recuado, sem pulsar. */
+/* Media and cards still on their way: the band sweeps over the recessed background, without pulsing. */
 export const Shimmer: Story = {
-  name: "Faixa (esqueleto de mídia)",
+  name: "Shimmer (media skeleton)",
   render: () => (
     <Surface>
       <div
         className="grid grid-cols-4 gap-1.5 px-2"
         role="img"
-        aria-label="Gerando 4 imagens"
+        aria-label="Generating 4 images"
       >
         {[0, 1, 2, 3].map((index) => (
           <Skeleton
@@ -203,12 +203,12 @@ export const Shimmer: Story = {
       <div
         className="grid gap-2 px-2"
         role="img"
-        aria-label="Abrindo a prévia do arquivo"
+        aria-label="Opening the file preview"
       >
         <Skeleton variant="shimmer" className="w-[80%]" />
         <Skeleton variant="shimmer" className="w-[55%]" />
       </div>
-      <Caption>Imagens geradas, prévias de arquivo e cartões.</Caption>
+      <Caption>Generated images, file previews and cards.</Caption>
     </Surface>
   ),
   play: async ({ canvasElement }) => {
@@ -227,64 +227,68 @@ export const Shimmer: Story = {
 }
 
 export const Sweep: Story = {
-  name: "Varredura (barra sem fim definido)",
+  name: "Sweep (indeterminate bar)",
   render: () => (
     <Surface>
       <div className="grid gap-2 px-2">
         <div className="flex min-h-7 items-center gap-2">
           <IconBox icon={IconPhoto} />
-          <span>Enviando 3 imagens</span>
-          <span className="text-faint-foreground tabular-nums">4,8 MB</span>
+          <span>Sending 3 images</span>
+          <span className="text-faint-foreground tabular-nums">4.8 MB</span>
         </div>
-        <SweepBar label="Enviando 3 imagens" />
+        <SweepBar label="Sending 3 images" />
       </div>
       <div className="grid gap-2 px-2">
         <div className="flex min-h-7 items-center gap-2">
           <IconBox icon={IconFileSpreadsheet} />
-          <span>Exportando dados do Kit Natal</span>
+          <span>Exporting Holiday Kit data</span>
         </div>
-        <SweepBar label="Exportando dados do Kit Natal" />
+        <SweepBar label="Exporting Holiday Kit data" />
       </div>
     </Surface>
   ),
   play: async ({ canvas }) => {
-    const bar = canvas.getByRole("progressbar", { name: "Enviando 3 imagens" })
+    const bar = canvas.getByRole("progressbar", { name: "Sending 3 images" })
     await expect(bar).not.toHaveAttribute("aria-valuenow")
     await expect(animationOf(bar.firstElementChild)).toBe("sweep")
   },
 }
 
-/* `data-motion="reduce"` faz o mesmo que o `prefers-reduced-motion`: tudo parado, pelos dois caminhos. */
+/* `data-motion="reduce"` does the same as `prefers-reduced-motion`: everything still, either way. */
 export const Reduced: Story = {
-  name: "Movimento reduzido (parado)",
+  name: "Reduced motion (still)",
   render: () => (
     <Surface data-motion="reduce">
       <Row>
         <IconBox icon={IconChartBar} />
-        <ShineText>Consultando métricas no Meta Ads</ShineText>
+        <ShineText>Checking metrics on Meta Ads</ShineText>
       </Row>
       <Row>
         <IconBox tone="inherit">
           <ShineIcon icon={IconSparkles} />
         </IconBox>
-        <ShineText>Pensando</ShineText>
+        <ShineText>Thinking</ShineText>
       </Row>
       <Row>
         <IconBox>
           <Spinner />
         </IconBox>
-        <span>Gerando vídeo de 15 s</span>
+        <span>Generating a 15 s video</span>
       </Row>
       <div className="mx-2 flex h-8 items-center gap-2 rounded-lg bg-sidebar-accent pr-2.5 pl-2 text-foreground">
-        <AgentAvatar hue="mare" />
-        <span className="min-w-0 flex-1 truncate font-medium">Mídia paga</span>
+        <AgentAvatar hue="tide" />
+        <span className="min-w-0 flex-1 truncate font-medium">Paid media</span>
         <StatusDot pulse />
-        <span className="sr-only">Trabalhando</span>
+        <span className="sr-only">Working</span>
       </div>
       <div className="px-2">
-        <SweepBar label="Enviando 3 imagens" />
+        <SweepBar label="Sending 3 images" />
       </div>
-      <div className="grid gap-2 px-2" role="img" aria-label="Gerando a capa">
+      <div
+        className="grid gap-2 px-2"
+        role="img"
+        aria-label="Generating the cover"
+      >
         <Skeleton />
         <Skeleton variant="shimmer" className="h-10" />
       </div>
@@ -326,9 +330,9 @@ const setHidden = (hidden: boolean) => {
   document.dispatchEvent(new Event("visibilitychange"))
 }
 
-/* Fora da vista ou com a aba escondida, o brilho e o pulso congelam; rolando até a linha, eles voltam. */
+/* Out of view or with the tab hidden, the shine and the pulse freeze; scrolling to the row brings them back. */
 export const Offscreen: Story = {
-  name: "Fora da tela (pausado)",
+  name: "Off screen (paused)",
   render: function Render() {
     const target = React.useRef<HTMLDivElement>(null)
     const [paused, setPaused] = React.useState(true)
@@ -347,22 +351,21 @@ export const Offscreen: Story = {
     return (
       <Surface>
         <section
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: a caixa que rola precisa do foco para rolar pelo teclado.
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: the scroll box needs the focus to scroll by keyboard.
           tabIndex={0}
-          aria-label="Caixa com rolagem: role para trazer a linha de trabalho"
+          aria-label="Scroll box: scroll to bring the work row into view"
           data-testid="scroller"
           className="mx-2 h-28 overflow-y-auto rounded-lg py-2 ring-1 ring-border ring-inset outline-ring focus-visible:outline-2"
         >
           <p className="h-30 px-2 text-xs text-faint-foreground">
-            Role para baixo. A linha de trabalho está fora da vista e o brilho
-            dela está parado.
+            Scroll down. The work row is out of view and its shine is still.
           </p>
           <div ref={target}>
             <Row>
               <IconBox tone="inherit">
                 <ShineIcon icon={IconChartBar} />
               </IconBox>
-              <ShineText>Consultando métricas no Meta Ads</ShineText>
+              <ShineText>Checking metrics on Meta Ads</ShineText>
               <StatusDot pulse className="ml-auto" />
             </Row>
           </div>
@@ -374,8 +377,8 @@ export const Offscreen: Story = {
         >
           <StatusDot tone={paused ? "warning" : "success"} />
           {paused
-            ? "Fora da vista: o brilho está pausado"
-            : "Na vista: o brilho roda"}
+            ? "Out of view: the shine is paused"
+            : "In view: the shine is running"}
         </p>
       </Surface>
     )
@@ -396,7 +399,7 @@ export const Offscreen: Story = {
     await waitFor(() => expect(shine).not.toHaveAttribute("data-paused"))
     await waitFor(() => expect(pulse).not.toHaveAttribute("data-paused"))
     await expect(
-      await canvas.findByText("Na vista: o brilho roda"),
+      await canvas.findByText("In view: the shine is running"),
     ).toBeVisible()
     setHidden(true)
     await waitFor(() => expect(shine).toHaveAttribute("data-paused"))
@@ -409,9 +412,9 @@ export const Offscreen: Story = {
   },
 }
 
-/* O destaque da mensagem depois de um salto some em 1,6 s; com `shots.settle: false`, a captura fica no quadro em que a story parou. */
+/* The message highlight after a jump fades in 1.6 s; with `shots.settle: false`, the screenshot keeps the frame the story stopped on. */
 export const Flash: Story = {
-  name: "Destaque passageiro",
+  name: "Passing highlight",
   parameters: { shots: { settle: false } },
   render: function Render() {
     const [lit, setLit] = React.useState(false)
@@ -419,21 +422,21 @@ export const Flash: Story = {
       <Surface>
         <Row>
           <Button variant="raised" size="compact" onClick={() => setLit(true)}>
-            Ir para o pedido
+            Go to the request
           </Button>
         </Row>
         <p
           data-testid="target"
           className={`mx-2 rounded-lg px-2 py-1.5 text-foreground ${lit ? "animate-flash reduced-motion:animate-none" : ""}`}
         >
-          Aprovar o orçamento do Kit Natal
+          Approve the Holiday Kit budget
         </p>
       </Surface>
     )
   },
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Ir para o pedido" }),
+      canvas.getByRole("button", { name: "Go to the request" }),
     )
     const target = canvas.getByTestId("target")
     await expect(animationOf(target)).toBe("flash")

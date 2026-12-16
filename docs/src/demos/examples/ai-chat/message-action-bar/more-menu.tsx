@@ -13,17 +13,17 @@ import { toast } from "@/components/ui/toast"
 const answeredAt = "2026-12-11T16:48:00-03:00"
 
 const answer =
-  "As buscas por kits de presente de skincare subiram 340% na última semana [1], e o pico é sempre na quinta à noite [2]."
+  "Searches for skincare gift sets rose 340% in the last week [1], and the peak is always on Thursday night [2]."
 
 const sources = [
-  "[1] Google Trends · 8 dez",
-  "[2] Relatório de audiência da conta · novembro",
+  "[1] Google Trends · Dec 8",
+  "[2] Account audience report · November",
 ]
 
 export default function MessageActionBarMoreMenu() {
   return (
     <AgentMessage
-      agentName="Analista de tendências"
+      agentName="Trend analyst"
       className="w-full max-w-xl"
       actions={
         <MessageActions reveal="always" time={answeredAt}>
@@ -32,15 +32,15 @@ export default function MessageActionBarMoreMenu() {
             <MessageMenuCopyItem
               icon={IconListDetails}
               text={() => [answer, "", ...sources].join("\n")}
-              done="Copiado com as fontes"
+              done="Copied with sources"
             >
-              Copiar com fontes
+              Copy with sources
             </MessageMenuCopyItem>
-            <MenuItem onSelect={() => toast("Salvo nos rascunhos")}>
+            <MenuItem onSelect={() => toast("Saved to drafts")}>
               <MenuItemIcon>
                 <IconBookmark stroke={1.75} />
               </MenuItemIcon>
-              Salvar nos rascunhos
+              Save to drafts
             </MenuItem>
           </MessageMoreMenu>
         </MessageActions>

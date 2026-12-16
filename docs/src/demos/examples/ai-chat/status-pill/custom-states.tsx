@@ -17,49 +17,49 @@ type Account = { name: string; handle: string; icon: Icon; state: ReactNode }
 const accounts: Account[] = [
   {
     name: "Instagram",
-    handle: "@lumicosmeticos",
+    handle: "@lumicosmetics",
     icon: IconBrandInstagram,
     state: (
       <StatusLabel tone="success" mark="dot">
-        Conectada
+        Connected
       </StatusLabel>
     ),
   },
   {
     name: "Meta Ads",
-    handle: "Lumi Cosméticos · conta 4021",
+    handle: "Lumi Cosmetics · account 4021",
     icon: IconBrandMeta,
     state: (
       <StatusLabel tone="warning" mark={IconClock}>
-        Expira em 3 dias
+        Expires in 3 days
       </StatusLabel>
     ),
   },
   {
     name: "TikTok",
-    handle: "@lumi.oficial",
+    handle: "@lumi.official",
     icon: IconBrandTiktok,
     state: (
       <StatusLabel tone="danger" mark={IconLock}>
-        Sem permissão para publicar
+        No permission to publish
       </StatusLabel>
     ),
   },
   {
     name: "Google Ads",
-    handle: "Lumi · Pesquisa",
+    handle: "Lumi · Search",
     icon: IconBrandGoogle,
     state: (
       <StatusLabel tone="info" mark="pulse">
-        Importando 90 dias
+        Importing 90 days
       </StatusLabel>
     ),
   },
   {
     name: "Pinterest",
-    handle: "Nenhuma conta",
+    handle: "No account",
     icon: IconBrandPinterest,
-    state: <StatusLabel mark={null}>Não conectada</StatusLabel>,
+    state: <StatusLabel mark={null}>Not connected</StatusLabel>,
   },
 ]
 

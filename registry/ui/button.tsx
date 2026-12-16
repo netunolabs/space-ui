@@ -29,8 +29,8 @@ const variantHover: Record<ButtonVariant, string> = {
   link: "hover:underline",
 }
 
-/* Texto sobre Aurora é sempre preto (regra da marca). `link` põe a Aurora só no
-   sublinhado: Aurora sobre branco não passa em contraste de texto. */
+/* Text on Aurora is always black. `link` puts Aurora only on the
+   underline: Aurora on white fails text contrast. */
 const variantClasses = cva(
   "inline-flex shrink-0 cursor-default items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&:not([data-pending])_[data-show=pending]]:hidden data-pending:[&_[data-show=idle]]:hidden",
   {
@@ -82,7 +82,7 @@ const buttonVariants = (props?: ButtonVariantProps) => variantClasses(props)
 type ButtonProps = React.ComponentProps<typeof ButtonPrimitive> &
   ButtonVariantProps & {
     "data-slot"?: string
-    /** Desligado, segue no Tab e recebe o ponteiro, sem o hover da variante: para um Tooltip dizer o motivo. */
+    /** When disabled, it stays in the Tab order and gets the pointer, without the variant's hover: lets a Tooltip say why. */
     hoverableWhenDisabled?: boolean
   }
 
@@ -97,14 +97,14 @@ const slotted = (element: React.ReactElement, slot: string) => {
     : React.cloneElement(own, { "data-slot": slot })
 }
 
-/* O ui-sdk põe o data-slot da parte por cima das props; o do elemento do `render`
-   (objeto ou retorno da função) vence, e o que chega ao Button é o padrão. */
+/* The ui-sdk puts the part's data-slot over the props; the one on the `render` element
+   (object or function result) wins, and what reaches Button is the default. */
 function withSlot(
   render: ButtonRender,
   slot: string | undefined,
 ): ButtonRender {
   if (!slot) return render
-  // biome-ignore lint/a11y/useButtonType: o type vem do primitivo, e um type neste elemento venceria o dele.
+  // biome-ignore lint/a11y/useButtonType: the type comes from the primitive, and a type on this element would override it.
   if (!render) return <button data-slot={slot} />
   if (typeof render === "function")
     return ({ "data-slot": _part, ...props }, state) =>
@@ -114,7 +114,7 @@ function withSlot(
     : render
 }
 
-/* Só o hover da variante sai quando desligado: o do autor, no className, fica com ele. */
+/* Only the variant's hover goes away when disabled: the author's own, in className, stays. */
 function hoverableClass(
   variant: ButtonProps["variant"],
   size: ButtonProps["size"],

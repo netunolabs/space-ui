@@ -6,7 +6,7 @@ import "./tailwind.css"
 
 type Theme = "light" | "dark"
 
-// O tema vai em `data-theme` no <html>, como num app: os tokens (`light-dark()`) trocam sozinhos.
+// The theme goes in `data-theme` on <html>, as in an app: the tokens (`light-dark()`) switch on their own.
 const withTheme: Decorator = (Story, context) => {
   document.documentElement.dataset.theme =
     (context.globals.theme as Theme) ?? "light"
@@ -19,18 +19,18 @@ export default definePreview({
     layout: "centered",
     a11y: { test: "error" },
     backgrounds: {
-      options: { page: { name: "Página", value: "var(--background)" } },
+      options: { page: { name: "Page", value: "var(--background)" } },
     },
   },
   globalTypes: {
     theme: {
-      description: "Tema dos tokens",
+      description: "Token theme",
       toolbar: {
-        title: "Tema",
+        title: "Theme",
         icon: "mirror",
         items: [
-          { value: "light", title: "Claro" },
-          { value: "dark", title: "Escuro" },
+          { value: "light", title: "Light" },
+          { value: "dark", title: "Dark" },
         ],
         dynamicTitle: true,
       },

@@ -30,17 +30,17 @@ export default function ConnectAccountBlockingBanner() {
       <ConnectAccount
         platform={instagram}
         status={status}
-        title="O Instagram desconectou a Órbita"
-        description="Sem o acesso, o Community manager não lê nem responde os comentários de @lumicosmeticos."
-        actionLabel="Reconectar"
+        title="Instagram disconnected Orbit"
+        description="Without access, Community manager can't read or reply to the comments on @lumicosmetics."
+        actionLabel="Reconnect"
         dismissLabel={null}
-        waitingLabel="Aguardando o Instagram…"
-        account="@lumicosmeticos"
+        waitingLabel="Waiting for Instagram…"
+        account="@lumicosmetics"
         onAction={reconnect}
       />
       {status !== "connected" && (
-        <ConnectAccountBanner actionLabel="Reconectar" onAction={reconnect}>
-          Reconecte o Instagram para o Community manager voltar a responder
+        <ConnectAccountBanner actionLabel="Reconnect" onAction={reconnect}>
+          Reconnect Instagram so Community manager can reply again
         </ConnectAccountBanner>
       )}
     </div>

@@ -12,14 +12,14 @@ const badge: Record<Tone, string> = {
 }
 
 const campaigns: { name: string; tone: Tone; status: string }[] = [
-  { name: "Natal 2026", tone: "success", status: "No ar" },
+  { name: "Holiday 2026", tone: "success", status: "No ar" },
   {
-    name: "Remarketing de carrinho",
+    name: "Cart remarketing",
     tone: "warning",
-    status: "Verba acabando",
+    status: "Budget running out",
   },
-  { name: "Kit Presente", tone: "info", status: "Em análise no Meta" },
-  { name: "Liquida verão", tone: "danger", status: "Cartão recusado" },
+  { name: "Gift Kit", tone: "info", status: "In review at Meta" },
+  { name: "Summer sale", tone: "danger", status: "Card declined" },
 ]
 
 export default function ChatTokensStatusTones() {

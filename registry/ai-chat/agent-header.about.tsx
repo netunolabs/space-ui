@@ -27,10 +27,10 @@ type AgentStatus = "idle" | "working" | "waiting" | "failed" | "disconnected"
 
 const statuses: Record<AgentStatus, { tone: StatusTone; label: string }> = {
   idle: { tone: "neutral", label: "" },
-  working: { tone: "info", label: "Trabalhando" },
-  waiting: { tone: "warning", label: "Aguardando você" },
-  failed: { tone: "danger", label: "Falhou" },
-  disconnected: { tone: "warning", label: "Conta desconectada" },
+  working: { tone: "info", label: "Working" },
+  waiting: { tone: "warning", label: "Waiting for you" },
+  failed: { tone: "danger", label: "Failed" },
+  disconnected: { tone: "warning", label: "Account disconnected" },
 }
 
 type AgentAccount = { icon: Icon; label: string }
@@ -38,12 +38,12 @@ type AgentAccount = { icon: Icon; label: string }
 type AgentProfile = {
   name: string
   hue?: AgentHue
-  /** Duas linhas sobre o que o agente faz. */
+  /** Two lines about what the agent does. */
   description?: string
   can?: string[]
   cannot?: string[]
   accounts?: AgentAccount[]
-  /** A linha da autonomia: "Pede aprovação antes de publicar ou gastar". */
+  /** The autonomy line: "Asks for approval before publishing or spending". */
   autonomy?: string
 }
 
@@ -92,7 +92,7 @@ type AgentAboutContentProps = Omit<
   "children"
 > & {
   agent: AgentProfile
-  /** Com ele, o rodapé ganha o botão "Ajustes do agente", que fecha o popover antes de chamá-lo. */
+  /** With it, the footer gets the "Agent settings" button, which closes the popover before calling it. */
   onOpenSettings?: () => void
 }
 
@@ -111,7 +111,7 @@ function AgentAboutContent({
     <PopoverContent
       side="bottom"
       align="start"
-      // O gatilho sai 6px para a esquerda por causa do fundo do hover: o painel alinha com o avatar.
+      // The trigger sticks out 6px to the left because of the hover background: the panel aligns with the avatar.
       alignOffset={6}
       className={cn("w-80 gap-3 border-0 p-3 shadow-popover", className)}
       {...props}
@@ -126,19 +126,19 @@ function AgentAboutContent({
         </PopoverDescription>
       )}
       <AboutGroup
-        label="Pode fazer"
+        label="Can do"
         items={lines(agent.can, IconCheck)}
         iconClassName="mt-0.5 size-3.5 text-status-success-text"
         className={listClass}
       />
       <AboutGroup
-        label="Não faz"
+        label="Doesn't do"
         items={lines(agent.cannot, IconX)}
         iconClassName="mt-0.5 size-3.5 text-faint-foreground"
         className={listClass}
       />
       <AboutGroup
-        label="Contas"
+        label="Accounts"
         items={accounts}
         iconClassName="size-4 text-icon"
         className="flex flex-wrap gap-x-3 gap-y-1 text-xs leading-4 text-muted-foreground [&>li]:items-center [&>li]:gap-1.5"
@@ -166,7 +166,7 @@ function AgentAboutContent({
               stroke={1.75}
               className="text-icon"
             />
-            Ajustes do agente
+            Agent settings
           </PopoverClose>
         </div>
       )}
@@ -176,7 +176,7 @@ function AgentAboutContent({
 
 type AgentAboutProps = {
   agent: AgentProfile
-  /** Fora de `idle`, a etiqueta com o ponto aparece ao lado do nome e entra no nome do botão. */
+  /** Other than in `idle`, the label with the dot shows beside the name and joins the button's name. */
   status?: AgentStatus
   open?: boolean
   defaultOpen?: boolean
@@ -185,7 +185,7 @@ type AgentAboutProps = {
   className?: string
 }
 
-/* O nome abre "Sobre este agente" e trunca antes do ⋯; num topo `@container` com menos de 380px de conteúdo, a etiqueta fica só no ponto. */
+/* The name opens "About this agent" and truncates before the ⋯; in a `@container` top with under 380px, the label is just the dot. */
 function AgentAbout({
   agent,
   status = "idle",
@@ -205,7 +205,7 @@ function AgentAbout({
         onOpenChange={(next) => onOpenChange?.(next)}
       >
         <PopoverTrigger
-          aria-label={`${agent.name}${doing}. Ver o que este agente faz`}
+          aria-label={`${agent.name}${doing}. See what this agent does`}
           className={cn(
             "-mx-1.5 inline-flex h-7 max-w-[60%] min-w-0 items-center gap-1.5 rounded-md px-1.5 font-medium text-foreground outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring data-open:bg-accent",
             className,
@@ -217,7 +217,7 @@ function AgentAbout({
         <AgentAboutContent agent={agent} onOpenSettings={onOpenSettings} />
       </Popover>
       {label && (
-        // O status já está no nome do gatilho: a etiqueta não se repete no leitor de tela.
+        // The status is already in the trigger's name: the label is not repeated to screen readers.
         <span
           data-slot="agent-status"
           aria-hidden="true"

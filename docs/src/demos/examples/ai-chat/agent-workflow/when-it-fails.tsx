@@ -4,49 +4,49 @@ import {
   MultiAgentFlowCard,
 } from "@/components/ui/ai-chat/multi-agent-flow"
 
-const research = { name: "Pesquisa de público", hue: "saturno" } as const
-const community = { name: "Community manager", hue: "urano" } as const
-const budget = { name: "Controle de verba", hue: "nebulosa" } as const
+const research = { name: "Audience research", hue: "saturn" } as const
+const community = { name: "Community manager", hue: "uranus" } as const
+const budget = { name: "Budget control", hue: "nebula" } as const
 
 const partnerships: FlowPhase[] = [
   {
-    id: "lista",
-    title: "Lista",
+    id: "list",
+    title: "List",
     tasks: [
       {
         agent: research,
-        text: "levantou 12 influenciadoras de skincare",
+        text: "found 12 skincare influencers",
         status: "done",
         duration: 52,
       },
     ],
   },
   {
-    id: "convites",
-    title: "Convites",
+    id: "invitations",
+    title: "Invitations",
     tasks: [
       {
         agent: community,
-        text: "escreveu o convite",
+        text: "wrote the invitation",
         status: "done",
         duration: 31,
       },
       {
         agent: community,
-        text: "mandar 12 mensagens: o Instagram limitou os envios",
+        text: "send 12 messages: Instagram limited the sends",
         status: "failed",
         duration: 18,
       },
-      { agent: community, text: "acompanhar as respostas", status: "paused" },
+      { agent: community, text: "follow up on the replies", status: "paused" },
     ],
   },
   {
-    id: "contratos",
-    title: "Contratos",
+    id: "contracts",
+    title: "Contracts",
     tasks: [
       {
         agent: budget,
-        text: "reservar R$ 6.000,00 para as parcerias",
+        text: "set aside $6,000.00 for the partnerships",
         status: "queued",
       },
     ],
@@ -57,13 +57,13 @@ export default function AgentWorkflowWhenItFails() {
   return (
     <div className="grid w-full max-w-xl gap-4">
       <MultiAgentFlow
-        name="Parcerias de dezembro"
+        name="December partnerships"
         status="failed"
         phases={partnerships}
         duration={101}
       />
       <MultiAgentFlowCard
-        name="Parcerias de dezembro"
+        name="December partnerships"
         status="failed"
         phases={partnerships}
         duration={101}

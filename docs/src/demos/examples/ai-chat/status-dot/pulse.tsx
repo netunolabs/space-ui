@@ -10,10 +10,10 @@ export default function StatusDotPulse() {
   return (
     <div className="flex w-full max-w-md items-center justify-between gap-3 rounded-xl border border-border px-3.5 py-3 text-sm">
       <div className="min-w-0">
-        <p className="font-medium">Remarketing do Kit Natal</p>
+        <p className="font-medium">Holiday Kit remarketing</p>
         <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-muted-foreground">
           <StatusDot tone={running ? "info" : "neutral"} pulse={running} />
-          {running ? "Veiculando, R$ 120 por dia" : "Pausada por você"}
+          {running ? "Running, $120 a day" : "Paused by you"}
         </p>
       </div>
       <Button
@@ -26,7 +26,7 @@ export default function StatusDotPulse() {
         ) : (
           <IconPlayerPlay aria-hidden="true" />
         )}
-        <span>{running ? "Pausar" : "Retomar"}</span>
+        <span>{running ? "Pause" : "Resume"}</span>
       </Button>
     </div>
   )

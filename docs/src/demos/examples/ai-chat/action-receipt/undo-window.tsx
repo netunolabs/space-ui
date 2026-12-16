@@ -22,13 +22,13 @@ export default function ActionReceiptUndoWindow() {
           now={now}
           undoUntil={pausedAt + 3 * MINUTE}
           onUndo={() => setUndoneAt(now)}
-          meta="Aprovado por você"
+          meta="Approved by you"
         >
-          Pausou o conjunto Público amplo às 11:20
+          Paused the Broad audience ad set at 11:20
         </ActionReceipt>
       ) : (
         <ActionReceipt status="undone" undoneAt={undoneAt}>
-          Conjunto Público amplo voltou a rodar
+          Broad audience ad set is running again
         </ActionReceipt>
       )}
       <div className="flex flex-wrap gap-2">
@@ -37,10 +37,10 @@ export default function ActionReceiptUndoWindow() {
           variant="outline"
           onClick={() => setNow((time) => time + MINUTE)}
         >
-          Passar 1 minuto
+          Skip 1 minute
         </Button>
         <Button size="compact" variant="outline" onClick={reset}>
-          Voltar para 11:20
+          Back to 11:20
         </Button>
       </div>
     </div>

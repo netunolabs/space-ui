@@ -14,35 +14,37 @@ import { Button } from "@/components/ui/button"
 
 const carnival: ContentIdea[] = [
   {
-    id: "maquiagem-resistente",
-    title: "Maquiagem que aguenta o bloco",
+    id: "long-wear-makeup",
+    title: "Makeup that lasts through the street party",
     reason:
-      "Calor, suor e glitter: a pergunta mais comum no direct em fevereiro.",
-    evidence: [{ icon: IconMessageCircle, label: "54 perguntas no direct" }],
+      "Heat, sweat and glitter: the most common question in direct messages in February.",
+    evidence: [
+      { icon: IconMessageCircle, label: "54 questions in direct messages" },
+    ],
     fit: "high",
   },
   {
-    id: "tirar-glitter",
-    title: "Como tirar o glitter sem irritar a pele",
-    reason: "O demaquilante bifásico da Lumi resolve, e quase ninguém sabe.",
+    id: "remove-glitter",
+    title: "How to remove glitter without irritating the skin",
+    reason:
+      "Lumi's two-phase makeup remover does the job, and almost nobody knows.",
     fit: "high",
   },
 ]
 
 const afterCarnival: ContentIdea[] = [
   {
-    id: "quarta-feira",
-    title: "Recuperação da pele na Quarta-feira de Cinzas",
-    reason:
-      "Depois de quatro dias de sol, a busca por máscara calmante dispara.",
-    evidence: [{ icon: IconTrendingUp, label: "“pele pós-carnaval” +180%" }],
+    id: "ash-wednesday",
+    title: "Skin recovery on Ash Wednesday",
+    reason: "After four days of sun, searches for calming masks take off.",
+    evidence: [{ icon: IconTrendingUp, label: "“post-Carnival skin” +180%" }],
     fit: "medium",
   },
   {
-    id: "fantasia",
-    title: "Concurso de fantasia das seguidoras",
-    reason: "Gera muito comentário, mas pouco ligado aos produtos.",
-    evidence: [{ icon: IconConfetti, label: "12 marcas fizeram em 2026" }],
+    id: "costume",
+    title: "Costume contest for followers",
+    reason: "Gets a lot of comments, but has little to do with the products.",
+    evidence: [{ icon: IconConfetti, label: "12 brands did it in 2026" }],
     fit: "low",
   },
 ]
@@ -52,13 +54,13 @@ export default function SuggestedTopicsMoreTopics() {
 
   return (
     <div className="flex w-full max-w-2xl flex-col items-start gap-4">
-      <AgentMessage agentName="Planejamento" className="w-full">
-        <p>Duas pautas para a semana do Carnaval:</p>
+      <AgentMessage agentName="Planning" className="w-full">
+        <p>Two ideas for Carnival week:</p>
         <ContentIdeas ideas={carnival} />
       </AgentMessage>
       {askedForMore && (
-        <AgentMessage agentName="Planejamento" className="w-full">
-          <p>Mais duas, para depois da folia:</p>
+        <AgentMessage agentName="Planning" className="w-full">
+          <p>Two more, for after the party:</p>
           <ContentIdeas ideas={afterCarnival} start={carnival.length + 1} />
         </AgentMessage>
       )}
@@ -69,7 +71,7 @@ export default function SuggestedTopicsMoreTopics() {
         focusableWhenDisabled
         onClick={() => setAskedForMore(true)}
       >
-        Quero mais pautas
+        I want more ideas
       </Button>
     </div>
   )

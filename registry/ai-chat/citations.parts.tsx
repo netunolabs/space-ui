@@ -21,24 +21,24 @@ import { IconBox } from "./icon-box"
 type CitationKind = "web" | "social" | "internal"
 
 type CitationSource = {
-  /** `internal` é dado da própria conta: abre no painel lateral por `onOpenSource`. */
+  /** `internal` is the account's own data: it opens in the side panel through `onOpenSource`. */
   kind?: CitationKind
-  /** Domínio, perfil ou ferramenta, como na lista: "trends.google.com", "@belezaemcasa". */
+  /** Domain, profile or tool, as in the list: "trends.google.com", "@beautyathome". */
   site: string
-  /** O cabeçalho do cartão, quando difere do site: "Instagram · @belezaemcasa". */
+  /** The card's header when it differs from the site: "Instagram · @beautyathome". */
   origin?: string
   title: string
-  /** A linha da lista, quando difere do título (com a métrica). */
+  /** The list row when it differs from the title (with the metric). */
   summary?: string
-  /** Uma métrica da rede social: "1,2 mi visualizações". */
+  /** A social network metric: "1.2M views". */
   metric?: string
-  /** O trecho citado; o pedaço que sustenta a frase vai em `<mark>`. */
+  /** The quoted excerpt; the piece that supports the sentence goes in `<mark>`. */
   excerpt?: React.ReactNode
   date?: string | number | Date
   href?: string
   icon?: Icon
   openLabel?: string
-  /** O link caiu: o título sai riscado e o trecho fica como foi lido em `readAt`. */
+  /** The link went down: the title is struck through and the excerpt stays as read on `readAt`. */
   offline?: boolean
   readAt?: string | number | Date
 }
@@ -50,12 +50,12 @@ const glyphFor = (source: CitationSource) =>
 
 function describeSource(source: CitationSource, number: number) {
   const parts = [
-    source.kind === "internal" ? "dados da conta" : "",
+    source.kind === "internal" ? "account data" : "",
     ...(source.origin ?? source.site).split(" · "),
     source.title,
   ]
-  const down = source.offline ? ", link fora do ar" : ""
-  return `Fonte ${number}: ${parts.filter(Boolean).join(", ")}${down}`
+  const down = source.offline ? ", link offline" : ""
+  return `Source ${number}: ${parts.filter(Boolean).join(", ")}${down}`
 }
 
 const dead = "text-faint-foreground line-through"
@@ -80,7 +80,7 @@ function leaves(source: CitationSource) {
   return href !== undefined && isExternalHref(href)
 }
 
-/* A interna abre no painel lateral pelo app. A aba nova vem do host do link, não do tipo: um caminho relativo fica na aba. */
+/* An internal one opens in the app's side panel. The new tab depends on the link's host, not the type: a relative path stays in the tab. */
 function OpenSource({
   source,
   number,
@@ -107,7 +107,7 @@ function OpenSource({
       className={className}
     >
       {children}
-      {external && <span className="sr-only"> (abre numa aba nova)</span>}
+      {external && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
   )
 }
@@ -123,7 +123,7 @@ function CardLink({ source, number, onOpen }: SourceProps) {
       onOpen={onOpen}
       className={cardLink}
     >
-      {source.openLabel ?? (panel ? "Abrir no painel" : "Abrir")}
+      {source.openLabel ?? (panel ? "Open in the panel" : "Open")}
       <Glyph aria-hidden="true" stroke={1.75} className="size-3" />
     </OpenSource>
   )
@@ -134,7 +134,7 @@ const note =
 
 type SourceCardProps = SourceProps & { pinned: boolean; onClose: () => void }
 
-/* Fica dentro do parágrafo do marcador, por isso só `span`. */
+/* It sits inside the marker's paragraph, so it only uses `span`. */
 function SourceCard({
   source,
   number,
@@ -163,7 +163,7 @@ function SourceCard({
             <Button
               variant="quiet"
               size="icon-xs"
-              aria-label="Fechar a fonte"
+              aria-label="Close the source"
               className="-my-0.5 -mr-1 size-5 rounded-sm"
               onClick={onClose}
             >
@@ -190,8 +190,8 @@ function SourceCard({
         <span className={note}>
           <IconLinkOff aria-hidden="true" stroke={1.75} />
           {read
-            ? `Link fora do ar. O trecho abaixo foi lido em ${formatDate(read)}.`
-            : "Link fora do ar."}
+            ? `Link offline. The excerpt below was read on ${formatDate(read)}.`
+            : "Link offline."}
         </span>
       )}
       {source.excerpt && (
@@ -232,7 +232,7 @@ function SourceRow({ source, number, onOpen }: SourceProps) {
       </span>
       {source.offline && (
         <span className="text-xs whitespace-nowrap text-muted-foreground">
-          Link fora do ar
+          Link offline
         </span>
       )}
       {source.date && (
@@ -261,7 +261,7 @@ function footnote(source: CitationSource) {
     source.title,
     source.origin ?? source.site,
     source.date && formatDate(source.date),
-    source.offline ? "link fora do ar" : safeHref(source.href),
+    source.offline ? "link offline" : safeHref(source.href),
   ]
     .filter(Boolean)
     .join(" · ")

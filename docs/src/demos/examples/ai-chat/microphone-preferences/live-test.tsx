@@ -8,8 +8,8 @@ import {
 import { VoiceButton } from "@/components/ui/ai-chat/voice-recorder"
 
 const devices: MicDevice[] = [
-  { id: "default", label: "Padrão do sistema", kind: "system" },
-  { id: "headset", label: "Headset do Rafael", kind: "headset" },
+  { id: "default", label: "System default", kind: "system" },
+  { id: "headset", label: "Rafael's headset", kind: "headset" },
   { id: "webcam", label: "Webcam C920", kind: "microphone" },
 ]
 
@@ -45,7 +45,7 @@ export default function MicrophonePreferencesLiveTest() {
   return (
     <div className="flex items-center gap-3">
       <p className="text-sm text-muted-foreground">
-        Clique com o botão direito no microfone
+        Right-click the microphone
       </p>
       <MicPreferences
         devices={devices}

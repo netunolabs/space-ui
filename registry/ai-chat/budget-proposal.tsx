@@ -20,7 +20,7 @@ import {
 } from "./budget-proposal.table"
 import { formatCount } from "./chat-format"
 import { useControllableState } from "./chat-hooks"
-// jscpd:ignore-start -- as faixas de pedido importam as mesmas peças do request-frame, como a ActionApproval
+// jscpd:ignore-start -- the request banners import the same parts of request-frame, like ActionApproval
 import type { RequestBannerProps } from "./request-banner"
 import {
   RequestActions,
@@ -60,43 +60,43 @@ type BudgetProposalProps = Pick<
   "open" | "defaultOpen" | "onOpenChange" | "className" | "announce"
 > &
   RequestWaitingProps & {
-    /** O assunto da faixa recolhida: "Mover R$ 400/dia para o Remarketing de carrinho". */
+    /** The subject of the collapsed banner: "Move $400/day to Cart remarketing". */
     summary: string
     title: React.ReactNode
-    /** O porquê, em uma ou duas linhas, com a fonte dos dados. */
+    /** The reason, in one or two lines, with the data source. */
     reason?: React.ReactNode
     lines: BudgetLine[]
-    /** Só os valores que a pessoa ajustou (`id` → reais por dia); o resto segue o `proposed` da linha. */
+    /** Only the amounts the person adjusted (`id` → dollars a day); the rest follows the row's `proposed`. */
     value?: BudgetValues
     defaultValue?: BudgetValues
     onValueChange?: (value: BudgetValues) => void
     adjusting?: boolean
     defaultAdjusting?: boolean
     onAdjustingChange?: (adjusting: boolean) => void
-    /** Depois de "Total diário", como "+R$ 5.600 até 24/12". */
+    /** After "Daily total", such as "+$5,600 until Dec 24". */
     totalNote?: React.ReactNode
     effect?: BudgetEffect
     limit?: BudgetLimit
     overLimit?: BudgetOverLimit
-    /** Os valores mudaram desde a proposta: "Ana alterou o Remarketing às 14:28." */
+    /** The amounts changed since the proposal: "Ana changed Remarketing at 14:28." */
     stale?: React.ReactNode
     onRefresh?: () => void
     status?: BudgetStatus
-    /** Recebe o valor de cada linha, ajustado ou proposto. */
+    /** Gets the amount of each row, adjusted or proposed. */
     onApprove?: (value: BudgetValues) => void
     onDecline?: () => void
-    /** Com ele, aparece o "Agendar para…". */
+    /** With it, "Schedule for…" shows up. */
     onSchedule?: (value?: ScheduleValue) => void
-    /** O seletor de dia e hora: o "Agendar para…" abre um popover e o `onSchedule` recebe o horário. */
+    /** The day and time picker: "Schedule for…" opens a popover and `onSchedule` gets the time. */
     schedulePicker?: Omit<SchedulePickerProps, "onSchedule">
     onRequestApproval?: () => void
     onUndo?: () => void
     onRetry?: () => void
-    /** O que não entrou, na caixa de erro (aplicada em parte). */
+    /** What didn't go in, in the error box (partly applied). */
     error?: React.ReactNode
-    /** Pede um segundo sim acima de um valor: "Vai alterar 3 campanhas no Meta Ads." */
+    /** Asks for a second yes above an amount: "This will change 3 campaigns in Meta Ads." */
     confirmation?: RequestConfirmation
-    /** O que fica na conversa depois de aplicada ou recusada: o recibo com desfazer, o registro. */
+    /** What stays in the conversation once applied or declined: the receipt with undo, the record. */
     resolution?: React.ReactNode
     announcement?: string
   }
@@ -118,30 +118,30 @@ type ActionsProps = BudgetProposalProps & {
 
 function primaryAction(props: ActionsProps, approve: () => void) {
   if (props.status === "partial")
-    return { label: "Tentar de novo", onClick: props.onRetry, disabled: false }
+    return { label: "Try again", onClick: props.onRetry, disabled: false }
   const count = changedLines(props.lines, props.values).length
-  if (count === 0) return { label: "Nada para aplicar", disabled: true }
+  if (count === 0) return { label: "Nothing to apply", disabled: true }
   if (props.overLimit) {
     const first = props.overLimit.approver.trim().split(/\s+/)[0]
     return {
-      label: `Pedir aprovação a ${first}`,
+      label: `Ask ${first} for approval`,
       icon: IconUserShare,
       onClick: props.onRequestApproval,
       title: props.stale
-        ? "Atualize a proposta antes de pedir aprovação"
+        ? "Update the proposal before you ask for approval"
         : undefined,
       disabled: Boolean(props.stale),
     }
   }
   return {
-    label: `Aprovar e aplicar ${formatCount(count, "alteração", "alterações")}`,
+    label: `Approve and apply ${formatCount(count, "change", "changes")}`,
     onClick: approve,
-    title: props.stale ? "Atualize a proposta antes de aprovar" : undefined,
+    title: props.stale ? "Update the proposal before you approve" : undefined,
     disabled: Boolean(props.stale),
   }
 }
 
-/* Aplicada em parte, os botões mudam de texto no mesmo lugar: o foco fica no sim, que vira Tentar de novo. */
+/* When partly applied, the buttons change text in place: focus stays on the yes, which becomes Try again. */
 function BudgetActions(props: ActionsProps) {
   const applying = props.status === "applying"
   const partial = props.status === "partial"
@@ -168,7 +168,7 @@ function BudgetActions(props: ActionsProps) {
           disabled={applying}
           onClick={partial ? props.onUndo : props.onDecline}
         >
-          {partial ? "Desfazer o que entrou" : "Recusar"}
+          {partial ? "Undo what went in" : "Decline"}
         </RequestButton>
       }
     >
@@ -178,12 +178,12 @@ function BudgetActions(props: ActionsProps) {
           disabled={applying}
           onClick={props.onToggleAdjust}
         >
-          {props.adjusting ? "Concluir ajuste" : "Ajustar"}
+          {props.adjusting ? "Finish adjusting" : "Adjust"}
         </RequestButton>
       )}
       {props.onSchedule && !props.adjusting && fresh && (
         <ScheduleAction
-          label="Agendar para…"
+          label="Schedule for…"
           picker={props.schedulePicker}
           onSchedule={props.onSchedule}
           disabled={applying}
@@ -203,7 +203,7 @@ function BudgetActions(props: ActionsProps) {
   )
 }
 
-/* Atualizar sai junto com a nota: o foco passa ao sim, que liga com os valores novos. */
+/* Update goes away with the note: focus moves to the yes, which turns on with the new amounts. */
 function useRefreshFocus() {
   const primaryRef = React.useRef<HTMLButtonElement>(null)
   const staleRef = React.useCallback((node: HTMLDivElement | null) => {
@@ -216,14 +216,14 @@ function useRefreshFocus() {
   return { primaryRef, staleRef }
 }
 
-const proposalLabel = "Proposta de orçamento"
+const proposalLabel = "Budget proposal"
 
 function bannerHead(props: BudgetProposalProps) {
   const { status, stale, summary, waitingFor } = props
   if (status === "partial")
-    return { label: proposalLabel, summary: "aplicada em parte" }
+    return { label: proposalLabel, summary: "partly applied" }
   if (status === "waiting") return { ...waitingHead(waitingFor), summary }
-  if (stale) return { label: proposalLabel, summary: "desatualizada" }
+  if (stale) return { label: proposalLabel, summary: "outdated" }
   return { label: proposalLabel, summary }
 }
 
@@ -240,7 +240,7 @@ function frameProps(props: BudgetProposalProps) {
     ...bannerHead(props),
     error:
       status === "partial"
-        ? props.error || "Parte das alterações não entrou."
+        ? props.error || "Some changes did not go in."
         : undefined,
     errorPoliteness: "assertive" as const,
     busy: status === "applying",
@@ -252,7 +252,7 @@ function frameProps(props: BudgetProposalProps) {
   }
 }
 
-/* Mover verba entre campanhas: antes, depois, total e impacto. Aprovar sempre nomeia quantas mudanças. */
+/* Move budget between campaigns: before, after, total and impact. Approving always says how many changes. */
 function BudgetProposal(props: BudgetProposalProps) {
   const { lines, status = "proposed" } = props
   const [values, setValues] = useControllableState({
@@ -278,12 +278,12 @@ function BudgetProposal(props: BudgetProposalProps) {
   const commit = (id: string, amount: number) => {
     const next = { ...values, [id]: amount }
     setValues(next)
-    announce(`Total diário: ${money(budgetTotals(lines, next).proposed)}`)
+    announce(`Daily total: ${money(budgetTotals(lines, next).proposed)}`)
   }
   const stopAdjusting = () => {
     setAdjusting(false)
     adjustRef.current?.focus()
-    announce("Ajuste concluído.")
+    announce("Adjustment done.")
   }
 
   return (
@@ -295,7 +295,7 @@ function BudgetProposal(props: BudgetProposalProps) {
       ) : null}
       <RequestTitle>
         {partial
-          ? `Aplicada em parte: ${applied.length} de ${formatCount(changed.length, "alteração", "alterações")}`
+          ? `Partly applied: ${applied.length} of ${formatCount(changed.length, "change", "changes")}`
           : props.title}
       </RequestTitle>
       {props.reason && !partial && (

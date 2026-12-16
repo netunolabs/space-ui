@@ -11,21 +11,21 @@ const catalog: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Planos de campanha e textos longos",
+    description: "Campaign plans and long texts",
   },
   {
     value: "sonnet-4.6",
     name: "Sonnet 4.6",
-    description: "O dia a dia da conta",
+    description: "Everyday account work",
   },
   {
     value: "haiku-4.5",
     name: "Haiku 4.5",
-    description: "Respostas curtas a comentários",
+    description: "Short replies to comments",
   },
 ]
 
-/* Faz as vezes da API: a primeira tentativa falha, a segunda traz a lista. */
+/* Stands in for the API: the first attempt fails, the second brings the list. */
 const fetchModels = (attempt: number) =>
   new Promise<ModelOption[]>((resolve, reject) =>
     window.setTimeout(() => {
@@ -64,16 +64,16 @@ export default function ModelPickerLoadingAndError() {
   return (
     <Composer
       className="w-full max-w-xl"
-      label="Mensagem para Relatórios"
+      label="Message to Reports"
       shortcut={null}
-      placeholder="Peça um relatório ou uma comparação"
+      placeholder="Ask for a report or a comparison"
       start={
         <ModelPicker
           models={models}
           status={status}
           defaultValue="sonnet-4.6"
           valueLabel="Sonnet 4.6"
-          errorDetails="O servidor de modelos não respondeu (504)."
+          errorDetails="The model server didn't answer (504)."
           onRetry={retry}
         />
       }

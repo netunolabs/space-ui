@@ -6,19 +6,19 @@ export const guide: Guide = {
       id: "running",
       title: "While the turn runs",
       description:
-        '`status="running"` with `startedAt` reads "Trabalhando" with a time that ticks in the object\'s ink. When the turn ends, pass `duration` and the line fades and reads "Trabalhou por" and the time, such as "15 s". The rows inside stay closed until the person opens them.',
+        '`status="running"` with `startedAt` reads "Working" with a time that ticks in the object\'s ink. When the turn ends, pass `duration` and the line fades and reads "Worked for" and the time, such as "15 s". The rows inside stay closed until the person opens them.',
     },
     {
       id: "lazy-detail",
       title: "Loading the detail on demand",
       description:
-        'With `detail="idle"`, the rows are fetched only when needed: `onLoad` runs when the person opens the line, or rests the mouse on it for 80ms. Set `loading`, then `ready` or `error`. The switch starts on, so the first fetch fails and shows "Tentar de novo", which calls `onLoad` again when there is no `onRetry`.',
+        'With `detail="idle"`, the rows are fetched only when needed: `onLoad` runs when the person opens the line, or rests the mouse on it for 80ms. Set `loading`, then `ready` or `error`. The switch starts on, so the first fetch fails and shows "Try again", which calls `onLoad` again when there is no `onRetry`.',
     },
     {
       id: "older-activity",
       title: "Earlier activity",
       description:
-        '`onLoadOlder` adds "Carregar atividade anterior" at the top of a long turn. Return a Promise and the button stays busy until it settles; pass `undefined` once there is nothing older.',
+        '`onLoadOlder` adds "Load earlier activity" at the top of a long turn. Return a Promise and the button stays busy until it settles; pass `undefined` once there is nothing older.',
     },
   ],
   api: [
@@ -36,12 +36,12 @@ export const guide: Guide = {
             {
               name: "running",
               description:
-                '"Trabalhando", with shine and a time that ticks from `startedAt`.',
+                '"Working", with shine and a time that ticks from `startedAt`.',
             },
             {
               name: "done",
               description:
-                '"Trabalhou por 1 min 28 s", faded, or just "Trabalhou" without `duration`.',
+                '"Worked for 1 min 28 s", faded, or just "Worked" without `duration`.',
             },
           ],
         },
@@ -55,7 +55,7 @@ export const guide: Guide = {
           name: "duration",
           type: "number",
           description:
-            'Seconds the finished turn took, inside the verb. Below 2 s the line says only "Trabalhou".',
+            'Seconds the finished turn took, inside the verb. Below 2 s the line says only "Worked".',
         },
         {
           name: "now",
@@ -88,7 +88,7 @@ export const guide: Guide = {
             {
               name: "error",
               description:
-                '"Não deu para carregar os detalhes." and a "Tentar de novo" button.',
+                '"The details couldn\'t load." and a "Try again" button.',
             },
             {
               name: "ready",
@@ -106,13 +106,13 @@ export const guide: Guide = {
           name: "onRetry",
           type: "() => void",
           description:
-            'Runs on "Tentar de novo" after a failure. Without it, the button calls `onLoad`.',
+            'Runs on "Try again" after a failure. Without it, the button calls `onLoad`.',
         },
         {
           name: "onLoadOlder",
           type: "() => unknown",
           description:
-            'Adds "Carregar atividade anterior" above the rows. A returned Promise keeps the button busy until it settles.',
+            'Adds "Load earlier activity" above the rows. A returned Promise keeps the button busy until it settles.',
         },
         {
           name: "open",
@@ -135,11 +135,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The line is a `button` with `aria-expanded`, named by the verb and the time in full, such as "Trabalhou por 1 minuto e 28 segundos". Enter or Space opens and closes it.',
-    'While the rows load, a skeleton with the name "Carregando os detalhes" stands in, and a polite live region says "Carregando os detalhes" and then "Detalhes carregados". It only speaks while the line is open, so the hover preload stays silent.',
-    'A failure is an alert, and it also describes the "Tentar de novo" button, so whoever tabs to it hears why.',
+    'The line is a `button` with `aria-expanded`, named by the verb and the time in full, such as "Worked for 1 minute and 28 seconds". Enter or Space opens and closes it.',
+    'While the rows load, a skeleton with the name "Loading the details" stands in, and a polite live region says "Loading the details" and then "Details loaded". It only speaks while the line is open, so the hover preload stays silent.',
+    'A failure is an alert, and it also describes the "Try again" button, so whoever tabs to it hears why.',
     "When the skeleton or the retry button goes away with the focus on it, the focus moves to what replaced it, never to the page.",
-    'While the older activity loads, "Carregar atividade anterior" keeps the focus, is marked busy and disabled, and says "Buscando a atividade anterior" after a second.',
+    'While the older activity loads, "Load earlier activity" keeps the focus, is marked busy and disabled, and says "Fetching earlier activity" after a second.',
     "The shine stops and the rows open without animation when the system asks for reduced motion.",
   ],
 }

@@ -17,40 +17,40 @@ const suggestions: EmptyConversationSuggestion[] = [
   {
     id: "yesterday",
     icon: IconChartBar,
-    title: "Como foram os anúncios ontem",
-    hint: "Gasto, cliques e custo por compra",
+    title: "How did the ads do yesterday",
+    hint: "Spend, clicks and cost per purchase",
     prompt:
-      "Como foram os anúncios ontem? Quero o gasto, os cliques e o custo por compra de cada campanha.",
+      "How did the ads do yesterday? I want the spend, clicks and cost per purchase of each campaign.",
     requires: "Meta Ads",
   },
   {
     id: "budget",
     icon: IconCoin,
-    title: "Redistribuir a verba da semana",
-    hint: "Entre as 3 campanhas ativas",
+    title: "Redistribute the week's budget",
+    hint: "Across the 3 active campaigns",
     prompt:
-      "Redistribua a verba da semana entre as 3 campanhas ativas, priorizando a de menor custo por compra.",
+      "Redistribute the week's budget across the 3 active campaigns, prioritizing the one with the lowest cost per purchase.",
     requires: "Meta Ads",
   },
   {
     id: "audiences",
     icon: IconUsers,
-    title: "Públicos para o Natal",
-    hint: "Interesses e semelhantes",
+    title: "Holiday audiences",
+    hint: "Interests and lookalikes",
     prompt:
-      "Sugira públicos para os anúncios de Natal: interesses e semelhantes de quem já comprou.",
+      "Suggest audiences for the holiday ads: interests and lookalikes of people who have already bought.",
   },
   {
     id: "ad-copy",
     icon: IconPencil,
-    title: "Escrever um anúncio",
-    hint: "3 títulos e 3 textos",
-    prompt: "Escreva um anúncio do Kit Natal com 3 títulos e 3 textos curtos.",
+    title: "Write an ad",
+    hint: "3 headlines and 3 texts",
+    prompt: "Write a Holiday Kit ad with 3 headlines and 3 short texts.",
   },
 ]
 
 const metaAds: ConnectedAccount = {
-  label: "Meta Ads da Lumi",
+  label: "Lumi's Meta Ads",
   platform: "Meta Ads",
 }
 
@@ -72,20 +72,20 @@ export default function EmptyStateConnectFirst() {
   return (
     <div className="flex w-full max-w-160 rounded-xl bg-background ring-1 ring-border">
       <EmptyConversation
-        name="Mídia paga"
-        description="Cuida dos anúncios da Lumi no Meta Ads."
-        hue="mare"
+        name="Paid media"
+        description="Takes care of Lumi's ads on Meta Ads."
+        hue="tide"
         suggestions={suggestions}
         accounts={accounts}
         loading={connecting}
-        connectHint="Meta Ads ou Google Ads"
+        connectHint="Meta Ads or Google Ads"
         onConnect={() => setConnecting(true)}
         typing={draft.trim() !== ""}
         composer={
           <Textarea
             ref={field}
-            aria-label="Mensagem para Mídia paga"
-            placeholder="Peça algo à Mídia paga…"
+            aria-label="Message to Paid media"
+            placeholder="Ask Paid media for something…"
             value={draft}
             onValueChange={setDraft}
           />

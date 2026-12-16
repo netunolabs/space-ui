@@ -5,58 +5,58 @@ import {
   MultiAgentFlow,
 } from "@/components/ui/ai-chat/multi-agent-flow"
 
-const research = { name: "Pesquisa de pauta", hue: "saturno" } as const
-const writer = { name: "Community manager", hue: "urano" } as const
-const reviewer = { name: "Revisor de textos", hue: "aurora" } as const
-const paidMedia = { name: "Mídia paga", hue: "mare" } as const
+const research = { name: "Topic research", hue: "saturn" } as const
+const writer = { name: "Community manager", hue: "uranus" } as const
+const reviewer = { name: "Copy editor", hue: "aurora" } as const
+const paidMedia = { name: "Paid media", hue: "tide" } as const
 
 function launchPhases(captionsStartedAt: number): FlowPhase[] {
   return [
     {
-      id: "pesquisa",
-      title: "Pesquisa",
+      id: "search",
+      title: "Research",
       tasks: [
         {
           agent: research,
-          text: "levantou o público do Sérum C",
+          text: "mapped the Serum C audience",
           status: "done",
           duration: 38,
         },
         {
           agent: research,
-          text: "comparou 3 lançamentos de concorrentes",
+          text: "compared 3 competitor launches",
           status: "done",
           duration: 41,
         },
       ],
     },
     {
-      id: "textos",
-      title: "Textos",
+      id: "copy",
+      title: "Copy",
       tasks: [
         {
           agent: writer,
-          text: "escreveu o roteiro do Reels",
+          text: "wrote the Reels script",
           status: "done",
           duration: 54,
         },
         {
           agent: reviewer,
-          text: "escrevendo 4 legendas",
+          text: "writing 4 captions",
           status: "running",
           startedAt: captionsStartedAt,
         },
-        { agent: reviewer, text: "revisar os anúncios", status: "queued" },
+        { agent: reviewer, text: "review the ads", status: "queued" },
       ],
     },
     {
-      id: "midia",
-      title: "Mídia",
+      id: "media",
+      title: "Media",
       tasks: [
-        { agent: paidMedia, text: "montar 3 conjuntos", status: "queued" },
+        { agent: paidMedia, text: "build 3 ad sets", status: "queued" },
         {
           agent: paidMedia,
-          text: "dividir R$ 9.000,00 entre os conjuntos",
+          text: "split $9,000.00 across the ad sets",
           status: "queued",
         },
       ],
@@ -71,7 +71,7 @@ export default function MultiAgentFlowDemo() {
   return (
     <MultiAgentFlow
       className="w-full max-w-xl"
-      name="Lançamento Sérum C"
+      name="Serum C launch"
       status="running"
       startedAt={startedAt}
       phases={phases}

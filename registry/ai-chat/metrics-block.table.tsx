@@ -15,7 +15,7 @@ import { type MetricKind, precise } from "./metrics-block.stats"
 type MetricsColumn = {
   id: string
   label: string
-  /** Com tipo, a coluna é numérica: alinha à direita e ordena pelo número. */
+  /** With a kind, the column is numeric: it aligns right and sorts by number. */
   kind?: MetricKind | "integer"
 }
 
@@ -24,7 +24,7 @@ type MetricsRow = { id: string; cells: Record<string, string | number> }
 type MetricsSort = { column: string; direction: "ascending" | "descending" }
 
 type MetricsTableProps = {
-  /** Lida antes da ordem: "Conjuntos de anúncios da Campanha Natal 2026, últimos 7 dias". */
+  /** Read before the order: "Ad sets of the Holiday 2026 campaign, last 7 days". */
   caption: string
   columns: MetricsColumn[]
   rows: MetricsRow[]
@@ -49,10 +49,10 @@ function cellText(value: Cell, kind?: MetricsColumn["kind"]) {
 function compare(a: string | number, b: string | number) {
   return typeof a === "number" && typeof b === "number"
     ? a - b
-    : String(a).localeCompare(String(b), "pt-BR")
+    : String(a).localeCompare(String(b), "en-US")
 }
 
-/* A linha sem a célula da coluna fica no fim nas duas direções. */
+/* A row without the column's cell stays last in both directions. */
 function sortRows(rows: MetricsRow[], order?: MetricsSort | null) {
   if (!order) return rows
   const sign = order.direction === "ascending" ? 1 : -1
@@ -64,7 +64,7 @@ function sortRows(rows: MetricsRow[], order?: MetricsSort | null) {
   })
 }
 
-/* O primeiro clique põe número do maior para o menor e texto de A a Z; o segundo inverte. */
+/* The first click sorts numbers highest to lowest and text A to Z; the second reverses it. */
 function nextSort(
   order: MetricsSort | null | undefined,
   column: MetricsColumn,
@@ -82,8 +82,8 @@ function nextSort(
 
 function orderText(column: MetricsColumn, order: MetricsSort) {
   const up = order.direction === "ascending"
-  if (column.kind) return up ? "do menor para o maior" : "do maior para o menor"
-  return up ? "de A a Z" : "de Z a A"
+  if (column.kind) return up ? "lowest to highest" : "highest to lowest"
+  return up ? "A to Z" : "Z to A"
 }
 
 function MetricsTable({
@@ -109,7 +109,7 @@ function MetricsTable({
     >
       <caption className="sr-only">
         {active && order
-          ? `${caption}, ordenados por ${active.label}, ${orderText(active, order)}`
+          ? `${caption}, sorted by ${active.label}, ${orderText(active, order)}`
           : caption}
       </caption>
       <thead>

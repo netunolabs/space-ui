@@ -16,7 +16,7 @@ const Popover = PopoverPrimitive
 const PopoverTrigger = PopoverTriggerPrimitive
 const PopoverClose = PopoverClosePrimitive
 
-/* `m-0` desfaz a margem automática que o navegador dá a elementos `[popover]`. */
+/* `m-0` undoes the automatic margin that the browser gives to `[popover]` elements. */
 function PopoverContent<Payload = unknown>({
   className,
   sideOffset = 6,

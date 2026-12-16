@@ -11,22 +11,22 @@ type Conversation = {
 const conversations: Conversation[] = [
   {
     id: "budget",
-    title: "Orçamento do Kit Natal",
-    status: { tone: "warning", text: "Aguardando sua aprovação" },
+    title: "Holiday Kit budget",
+    status: { tone: "warning", text: "Waiting for your approval" },
   },
   {
     id: "replies",
-    title: "Respostas aos comentários",
-    status: { tone: "info", text: "Agente trabalhando", pulse: true },
+    title: "Replies to comments",
+    status: { tone: "info", text: "Agent working", pulse: true },
   },
-  { id: "report", title: "Relatório de novembro" },
+  { id: "report", title: "November report" },
 ]
 
 export default function StatusDotSidebar() {
   const [current, setCurrent] = useState("report")
 
   return (
-    <nav aria-label="Conversas" className="w-full max-w-64 text-sm">
+    <nav aria-label="Conversations" className="w-full max-w-64 text-sm">
       <ul className="grid gap-0.5">
         {conversations.map((conversation) => (
           <li key={conversation.id}>

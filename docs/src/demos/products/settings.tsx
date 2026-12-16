@@ -51,7 +51,7 @@ function BrandSection() {
       <FieldGroup>
         <Field>
           <FieldLabel>Brand name</FieldLabel>
-          <Input defaultValue="Lumi Cosméticos" />
+          <Input defaultValue="Lumi Cosmetics" />
         </Field>
         <Field>
           <FieldLabel>Voice</FieldLabel>
@@ -111,7 +111,7 @@ function DisconnectDialog() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4">
       <div className="text-sm">
-        <p className="font-medium">Instagram @lumicosmeticos</p>
+        <p className="font-medium">Instagram @lumicosmetics</p>
         <p className="text-muted-foreground">
           {connected ? "Connected" : "Disconnected"}
         </p>
@@ -160,7 +160,7 @@ export default function SettingsProduct() {
         <div className="min-w-0">
           <h2 className="font-medium">Workspace settings</h2>
           <p className="truncate text-sm text-muted-foreground">
-            Lumi Cosméticos
+            Lumi Cosmetics
           </p>
         </div>
         <div className="flex shrink-0 gap-2">

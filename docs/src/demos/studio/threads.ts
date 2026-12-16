@@ -6,7 +6,7 @@ import type { WorkVerb } from "@/components/ui/ai-chat/work-row"
 
 export type Step = { icon: Icon; verb: WorkVerb; object: string; ms: number }
 
-/* `elapsed` conta do fim do texto: o resultado aparece e avança com o mesmo relógio do turno. */
+/* `elapsed` counts from the end of the text: the result shows and advances on the same clock as the turn. */
 export type ResultProps = { elapsed: number; onSend: (text: string) => void }
 
 export type Scenario = {
@@ -30,14 +30,12 @@ type Waiting = QueuedMessage & { scenario: Scenario }
 export type Thread = {
   turns: Turn[]
   queue: Waiting[]
-  unread: boolean
   lastId: number
 }
 
 export const emptyThread: Thread = {
   turns: [],
   queue: [],
-  unread: false,
   lastId: 0,
 }
 
@@ -70,8 +68,7 @@ export type ThreadAction = { at: number } & (
   | { type: "send-queued"; id: string }
   | { type: "drop-queued"; id: string }
   | { type: "stop" }
-  | { type: "tick"; watching: boolean }
-  | { type: "read" }
+  | { type: "tick" }
   | { type: "reset" }
 )
 
@@ -97,7 +94,7 @@ function startNext(thread: Thread, at: number): Thread {
 function send(thread: Thread, message: Message, at: number): Thread {
   if (!isWorking(thread, at)) return start(thread, message, at)
   const lastId = thread.lastId + 1
-  const waiting = { ...message, id: `fila-${lastId}` }
+  const waiting = { ...message, id: `queue-${lastId}` }
   return { ...thread, queue: [...thread.queue, waiting], lastId }
 }
 
@@ -124,9 +121,7 @@ export function threadReducer(thread: Thread, action: ThreadAction): Thread {
       return startNext(stopLast(thread, at), at)
     case "tick":
       if (isWorking(thread, at)) return thread
-      return startNext({ ...thread, unread: !action.watching }, at)
-    case "read":
-      return { ...thread, unread: false }
+      return startNext(thread, at)
     case "reset":
       return emptyThread
   }

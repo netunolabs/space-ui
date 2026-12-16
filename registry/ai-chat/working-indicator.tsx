@@ -15,27 +15,27 @@ type WorkingIndicatorProps = Omit<
   React.ComponentProps<"div">,
   "ref" | "children"
 > & {
-  /** Mostra a linha. Esconda enquanto a conversa está parada, um pedido espera ou a última linha já mostra o verbo. */
+  /** Shows the line. Hide it while the conversation is stopped, a request waits or the last row already shows the verb. */
   visible?: boolean
-  /** "Trabalhando…" por padrão; ou o que o agente espera: "Esperando o Meta Ads responder…". */
+  /** "Working…" by default; or what the agent waits for: "Waiting for Meta Ads to respond…". */
   label?: string
-  /** Depois de "Parar", até o agente confirmar. */
+  /** After "Stop", until the agent confirms. */
   stopping?: boolean
-  /** O raciocínio que está chegando: a linha vira "Pensando…", que abre. */
+  /** The reasoning that is arriving: the line becomes "Thinking…", which opens. */
   reasoning?: React.ReactNode
-  /** Início do raciocínio: o tempo de "Pensando…" aparece a partir de 2 s. */
+  /** Start of the reasoning: the time of "Thinking…" shows from 2 s on. */
   reasoningStartedAt?: DateInput
   reasoningOpen?: boolean
   onReasoningOpenChange?: (open: boolean) => void
-  /** Espera antes de aparecer, como os 1,5 s numa conversa vazia. */
+  /** Wait before showing, such as the 1.5 s in an empty conversation. */
   delay?: number
-  /** O que o leitor de tela ouve ao aparecer: "Mídia paga está trabalhando". Cada texto toca uma vez por `turnId`. */
+  /** What screen readers hear when it shows: "Paid media is working". Each text plays once per `turnId`. */
   announcement?: string
-  /** Muda a cada turno: o mesmo anúncio volta a tocar no turno seguinte. */
+  /** Changes each turn: the same announcement plays again in the next turn. */
   turnId?: string | number
 }
 
-/* Esconder e mostrar no mesmo turno não repete a frase; escondido, `announce("")` esvazia a região na hora. */
+/* Hiding and showing in the same turn doesn't repeat the sentence; hidden, `announce("")` empties the region at once. */
 function useAnnounceOnce(
   shown: boolean,
   text: string | undefined,
@@ -59,17 +59,17 @@ function useAnnounceOnce(
   return region
 }
 
-/* Entra com altura e opacidade em 180 ms; ao sair, apaga e a altura cai de uma vez. */
+/* Enters with height and opacity in 180 ms; on leaving, it fades and the height drops at once. */
 const enter =
   "mt-3 grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity,margin-top] duration-180 ease-[cubic-bezier(0.16,1,0.3,1)] starting:mt-0 starting:grid-rows-[0fr] starting:opacity-0"
 
 const leave =
   "mt-0 grid-rows-[0fr] opacity-0 [transition:opacity_120ms_ease-out,grid-template-rows_0s_120ms,margin-top_0s_120ms]"
 
-/* A linha do fim da conversa enquanto o agente trabalha e nenhuma outra mostra isso. Sem giro, só o brilho. */
+/* The line at the end of the conversation while the agent works and no other shows it. No spinner, only the shine. */
 function WorkingIndicator({
   visible = true,
-  label = "Trabalhando…",
+  label = "Working…",
   stopping = false,
   reasoning,
   reasoningStartedAt,
@@ -116,7 +116,7 @@ function WorkingIndicator({
                 />
               )}
               <ShineText active={shown}>
-                {stopping ? "Parada pedida" : label}
+                {stopping ? "Stop requested" : label}
               </ShineText>
             </p>
           )}

@@ -32,16 +32,16 @@ import { textLink } from "./chat-prose"
 
 type CreditUsage = {
   id: string
-  /** O nome da linha: "Imagens". */
+  /** The name of the row: "Images". */
   label: string
-  /** O que o crédito compra, no singular: "imagem" vira "Créditos de imagem". */
+  /** What the credit buys, in the singular: "image" becomes "You ran out of image credits." */
   unit: string
   used: number
   total: number
 }
 
 type BlockedAction = {
-  /** O que a pessoa tentou: "Gerar 4 imagens". */
+  /** What the person tried: "Generate 4 images". */
   label: string
   credits: number
   icon?: Icon
@@ -49,15 +49,15 @@ type BlockedAction = {
 
 type CreditsMeterProps = {
   usage: CreditUsage[]
-  /** Sai por extenso na nota: "Renova em 1º de janeiro." */
+  /** Written out in the note: "Renews on January 1." */
   renewsOn?: DateInput
-  /** A frase do esgotado, com o ponto final, no lugar da genérica: "As imagens acabaram." */
+  /** The sentence for running out, with the period, in place of the generic one: "You're out of images." */
   exhaustedNote?: string
-  /** Esgotado: a ação que ficou sem crédito, com o custo, desabilitada acima do aumentar o plano. */
+  /** Used up: the action that ran out of credit, with its cost, disabled above the upgrade button. */
   blockedAction?: BlockedAction
-  /** Sem permissão, o pedido vai ao administrador em vez de aumentar o plano. */
+  /** Without permission, the request goes to the admin instead of upgrading the plan. */
   canManageBilling?: boolean
-  /** Abaixo disto (em %), o medidor some. */
+  /** Below this (in %), the meter disappears. */
   threshold?: number
   planHref?: string
   onUpgrade?: () => void
@@ -65,7 +65,7 @@ type CreditsMeterProps = {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Para onde vai o foco quando o medidor some com ele dentro; sem ele, o controle anterior ao anel. */
+  /** Where focus goes when the meter disappears with focus inside; without it, the control before the ring. */
   finalFocus?: React.RefObject<HTMLElement | null>
   className?: string
 }
@@ -118,7 +118,7 @@ function UsageRow({ item }: { item: CreditUsage }) {
       value={item.used}
       max={item.total}
       format={(value) =>
-        `${formatNumber(value)} de ${formatNumber(item.total)}`
+        `${formatNumber(value)} of ${formatNumber(item.total)}`
       }
       className="gap-x-2 gap-y-1.5"
     >
@@ -138,26 +138,26 @@ type Situation = { exhausted: CreditUsage | undefined; canManage: boolean }
 type NoteTexts = { renews: string; exhaustedNote?: string }
 
 function noteFor({ exhausted, canManage }: Situation, texts: NoteTexts) {
-  const renews = texts.renews && ` Renova em ${texts.renews}.`
+  const renews = texts.renews && ` Renews on ${texts.renews}.`
   const own = texts.exhaustedNote?.trim()
   if (!canManage) {
-    const lead = exhausted ? own || "Acabou." : "Quase no fim."
-    return `${lead} Só quem administra a conta pode aumentar o plano.${renews}`
+    const lead = exhausted ? own || "You ran out." : "Almost out."
+    return `${lead} Only an account admin can upgrade the plan.${renews}`
   }
   if (exhausted)
-    return `${own || `Os créditos de ${exhausted.unit} acabaram.`}${renews}`
+    return `${own || `You ran out of ${exhausted.unit} credits.`}${renews}`
   return renews.trim()
 }
 
 const button = "h-8 w-full text-[0.8125rem]"
 
-/* Desabilitado de verdade (fora do Tab): o foco ao abrir vai para o aumentar o plano. */
+/* Disabled for real (out of the Tab order): on open, focus goes to the upgrade button. */
 function BlockedButton({ action }: { action: BlockedAction }) {
   const Glyph = action.icon
   return (
     <Button variant="raised" disabled className={button}>
       {Glyph && <Glyph aria-hidden="true" stroke={1.75} className="size-3.5" />}
-      {action.label} · {formatCount(action.credits, "crédito", "créditos")}
+      {action.label} · {formatCount(action.credits, "credit", "credits")}
     </Button>
   )
 }
@@ -178,7 +178,7 @@ function Actions({
     return onRequestUpgrade ? (
       <Button variant="raised" className={button} onClick={onRequestUpgrade}>
         <IconSend aria-hidden="true" stroke={1.75} className="size-3.5" />
-        Pedir ao administrador
+        Ask the admin
       </Button>
     ) : null
   if (situation.exhausted)
@@ -187,7 +187,7 @@ function Actions({
         {blockedAction && <BlockedButton action={blockedAction} />}
         {onUpgrade && (
           <Button className={button} onClick={onUpgrade}>
-            Aumentar o plano
+            Upgrade the plan
           </Button>
         )}
       </>
@@ -197,7 +197,7 @@ function Actions({
       href={planHref}
       className={cn(textLink, "self-start text-[0.8125rem] font-medium")}
     >
-      Ver plano
+      View plan
     </a>
   ) : null
 }
@@ -217,7 +217,7 @@ function controlBefore(trigger: HTMLElement) {
   return controls[controls.indexOf(trigger) - 1]
 }
 
-/* O uso pode cair com o foco no anel ou no popover (o `onUpgrade` aumentou o plano): o foco não cai no `body`. */
+/* Usage can drop with focus on the ring or in the popover (`onUpgrade` upgraded the plan): focus doesn't fall to the `body`. */
 function useFocusOnLeave(
   trigger: React.RefObject<HTMLElement | null>,
   popup: React.RefObject<HTMLElement | null>,
@@ -283,7 +283,7 @@ function MeterPopover({
     <Popover
       open={open}
       onOpenChange={(next) => {
-        /* O foco que sai ao sumir fecharia de novo: quem avisa o `false` é o CreditsMeter, uma vez só. */
+        /* The focus that leaves on disappearing would close it again: CreditsMeter is the one that reports `false`, only once. */
         if (!leaving.current) onOpenChange(next)
       }}
     >
@@ -295,7 +295,7 @@ function MeterPopover({
             size="icon-xs"
             data-slot="credits-meter"
             data-tone={tone}
-            aria-label={`Créditos de ${top.unit}: ${percent >= 100 ? "esgotados" : `${formatPercent(percent, { fractionDigits: 0 })} usados`}`}
+            aria-label={`Credits for ${top.unit}: ${percent >= 100 ? "used up" : `${formatPercent(percent, { fractionDigits: 0 })} used`}`}
             className={cn(
               "rounded-full hover:bg-accent aria-expanded:bg-state-active",
               tone === "danger"
@@ -315,7 +315,7 @@ function MeterPopover({
         className="w-64 gap-2.5 border-0 p-3 text-[0.8125rem] shadow-popover"
       >
         <PopoverTitle className="text-[0.8125rem] leading-5 font-semibold">
-          Créditos do plano
+          Plan credits
         </PopoverTitle>
         {usage.map((item) => (
           <UsageRow key={item.id} item={item} />
@@ -337,7 +337,7 @@ function MeterPopover({
   )
 }
 
-/* Some abaixo do limite, e fechado: ao voltar, não reabre sozinho. O anel mostra a cota mais gasta e o popover detalha todas. */
+/* Disappears below the threshold, closed, and doesn't reopen on its own. The ring shows the most used quota; the popover details them all. */
 function CreditsMeter({
   usage,
   threshold = 70,

@@ -5,7 +5,7 @@ export const messages: ChatEntry[] = [
     slug: "user-message",
     name: "User message",
     imports: ["UserMessage", "UserMessageActions"],
-    catalogId: "mensagem-da-pessoa",
+    catalogId: "user-message",
     registry: "user-message",
     priority: "essential",
     description:
@@ -22,13 +22,13 @@ export const messages: ChatEntry[] = [
       "hover with actions",
     ],
     example:
-      "'Create 3 caption options for the @lumicosmeticos Christmas Kit carousel, light tone, up to 150 characters, with #presentedenatal.' with two photos attached.",
+      "'Create 3 caption options for the @lumicosmetics Holiday Kit carousel, light tone, up to 150 characters, with #holidaygift.' with two photos attached.",
   },
   {
     slug: "agent-message",
     name: "Agent message",
     imports: ["AgentMessage", "AgentMessageActions"],
-    catalogId: "mensagem-do-agente",
+    catalogId: "agent-message",
     registry: "agent-message",
     priority: "essential",
     description:
@@ -49,7 +49,7 @@ export const messages: ChatEntry[] = [
     slug: "message-markdown",
     name: "Message markdown",
     imports: ["ChatProse", "ChatProseLink", "ChatProsePre", "ChatProseTable"],
-    catalogId: "tipografia-das-respostas",
+    catalogId: "reply-typography",
     registry: "chat-prose",
     priority: "essential",
     description:
@@ -77,7 +77,7 @@ export const messages: ChatEntry[] = [
       "MessageMoreMenu",
       "MessageMenuCopyItem",
     ],
-    catalogId: "barra-de-acoes-da-mensagem",
+    catalogId: "message-action-bar",
     registry: "message-actions",
     priority: "essential",
     description:
@@ -97,7 +97,7 @@ export const messages: ChatEntry[] = [
     slug: "copy-block",
     name: "Copy block",
     imports: ["CopyBlock"],
-    catalogId: "bloco-para-copiar",
+    catalogId: "copy-block",
     registry: "copy-block",
     priority: "important",
     description:
@@ -111,13 +111,13 @@ export const messages: ChatEntry[] = [
       "with character counter",
     ],
     example:
-      "A 'Caption' block with 'A gift that cares for the people you love. The Lumi Christmas Kit arrives in up to 2 business days. #presentedenatal #skincare' and the counter 98/2,200.",
+      "A 'Caption' block with 'A gift that cares for the people you love. The Lumi Holiday Kit arrives in up to 2 business days. #holidaygift #skincare' and the counter 98/2,200.",
   },
   {
     slug: "long-message",
     name: "Long message",
     imports: ["LongMessage"],
-    catalogId: "mensagem-longa",
+    catalogId: "long-message",
     registry: "long-message",
     priority: "important",
     description:
@@ -128,13 +128,13 @@ export const messages: ChatEntry[] = [
       "expanded with 'Show less'",
     ],
     example:
-      "The person pastes the full Christmas campaign brief (40 lines), and it appears collapsed to 15 lines with 'Show more'.",
+      "The person pastes the full Holiday campaign brief (40 lines), and it appears collapsed to 15 lines with 'Show more'.",
   },
   {
     slug: "inline-message-editor",
     name: "Inline message editor",
     imports: ["MessageEditor"],
-    catalogId: "editar-mensagem",
+    catalogId: "edit-message",
     registry: "message-editor",
     priority: "important",
     description:
@@ -153,7 +153,7 @@ export const messages: ChatEntry[] = [
     slug: "retry-and-versions",
     name: "Retry and versions",
     imports: ["RetryAction", "VersionSwitcher"],
-    catalogId: "tentar-de-novo-e-versoes",
+    catalogId: "try-again-and-versions",
     registry: "message-versions",
     priority: "important",
     description:
@@ -167,13 +167,13 @@ export const messages: ChatEntry[] = [
       "locked (the reply already published)",
     ],
     example:
-      "A caption from the 'Text reviewer', version 2/3 'Shorter': 'Lumi Christmas Kit: a gift that cares, delivered in 2 days.'",
+      "A caption from the 'Text reviewer', version 2/3 'Shorter': 'Lumi Holiday Kit: a gift that cares, delivered in 2 days.'",
   },
   {
     slug: "response-feedback",
     name: "Response feedback",
     imports: ["ResponseFeedback", "FeedbackThumbs", "FeedbackPanel"],
-    catalogId: "avaliacao-da-resposta",
+    catalogId: "reply-rating",
     registry: "response-feedback",
     priority: "important",
     description:
@@ -192,11 +192,11 @@ export const messages: ChatEntry[] = [
     slug: "mention-pill",
     name: "Mention pill",
     imports: ["MentionPill", "copyCleanText", "clipboardText"],
-    catalogId: "pilula-de-mencao",
+    catalogId: "mention-pill",
     registry: "mention-pill",
     priority: "important",
     description:
-      "References an agent, campaign, post, file, person or conversation inside the text and takes you to it. In an editor, onRemove deletes the selected pill with Backspace or Delete. copyCleanText, as an onCopy, copies the selection as plain text with each mention serialized ('@campanha:Natal 2026'); clipboardText does the same for any Range.",
+      "References an agent, campaign, post, file, person or conversation inside the text and takes you to it. In an editor, onRemove deletes the selected pill with Backspace or Delete. copyCleanText, as an onCopy, copies the selection as plain text with each mention serialized ('@campaign:Holiday 2026'); clipboardText does the same for any Range.",
     states: [
       "agent",
       "campaign (with status dot)",
@@ -208,13 +208,13 @@ export const messages: ChatEntry[] = [
       "removed item",
     ],
     example:
-      "'Compare @Natal 2026 with @Black Friday 2026 and follow @guia-da-marca-2026.pdf.'",
+      "'Compare @Holiday 2026 with @Black Friday 2026 and follow @brand-guide-2026.pdf.'",
   },
   {
     slug: "next-step-suggestions",
     name: "Next step suggestions",
     imports: ["NextStepSuggestions"],
-    catalogId: "sugestoes-de-proximo-passo",
+    catalogId: "next-step-suggestions",
     registry: "next-step-suggestions",
     priority: "important",
     description:
@@ -227,13 +227,13 @@ export const messages: ChatEntry[] = [
       "dismissed",
     ],
     example:
-      "Three chips: 'Generate 3 variations of the image', 'Schedule for Friday at 6 PM' and 'See results by audience'.",
+      "Three chips: 'Generate 3 variations of the image', 'Schedule for Friday at 18:00' and 'See results by audience'.",
   },
   {
     slug: "source-citations",
     name: "Sources and citations",
     imports: ["Citations", "CitationMarker", "CitationList"],
-    catalogId: "fontes-e-citacoes",
+    catalogId: "sources-and-citations",
     registry: "citations",
     priority: "important",
     description:
@@ -253,7 +253,7 @@ export const messages: ChatEntry[] = [
     slug: "generated-conversation-message",
     name: "Agent or routine message",
     imports: ["PeerAgentMessage"],
-    catalogId: "mensagem-de-outro-agente",
+    catalogId: "message-from-another-agent",
     registry: "peer-agent-message",
     priority: "important",
     description:
@@ -269,13 +269,13 @@ export const messages: ChatEntry[] = [
       "no text",
     ],
     example:
-      "'Message from Budget control': 'The December limit is at 82%. I can release another R$ 2,000 if you approve.'",
+      "'Message from Budget control': 'The December limit is at 82%. I can release another $2,000 if you approve.'",
   },
   {
     slug: "text-selection-menu",
     name: "Text selection menu",
     imports: ["SelectionMenu"],
-    catalogId: "menu-do-texto-selecionado",
+    catalogId: "selected-text-menu",
     registry: "selection-menu",
     priority: "later",
     description:

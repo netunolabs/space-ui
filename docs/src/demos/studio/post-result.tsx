@@ -16,24 +16,24 @@ import type { ResultProps } from "./threads"
 
 const photos = [
   {
-    id: "mar",
+    id: "sea",
     src: "/scenery/calm-sea.jpg",
-    alt: "Mar calmo no fim da tarde, com um veleiro ao longe",
+    alt: "Calm sea in the late afternoon, with a sailboat in the distance",
   },
   {
-    id: "arco",
+    id: "arch",
     src: "/scenery/natural-arch.jpg",
-    alt: "Arco de pedra sobre a água azul",
+    alt: "Rock arch over blue water",
   },
   {
-    id: "terracos",
+    id: "terraces",
     src: "/scenery/white-terraces.jpg",
-    alt: "Terraços claros descendo até um lago",
+    alt: "Pale terraces stepping down to a lake",
   },
   {
-    id: "noite",
+    id: "night",
     src: "/scenery/twilight.jpg",
-    alt: "Céu vermelho refletido na água depois do pôr do sol",
+    alt: "Red sky reflected in the water after sunset",
   },
 ]
 
@@ -58,7 +58,7 @@ export function PostResult({ elapsed }: ResultProps) {
         images={images}
         status={ready ? "ready" : "generating"}
         ratio="4:5"
-        prompt="Festa no deque à beira-mar, luz de fim de tarde"
+        prompt="Party on a deck by the sea, late afternoon light"
         onUse={chosen.length > 0 ? undefined : setChosen}
       />
       {chosen.length > 0 && <ScheduleRequest chosen={chosen} />}
@@ -85,23 +85,23 @@ function ScheduleRequest({ chosen }: { chosen: string[] }) {
     <ActionApproval
       status={status}
       choice="approve"
-      summary="Agendar o post do Réveillon"
-      title="Agendar no Instagram para terça, às 18h30"
-      audience="Visível para 12,4 mil seguidores"
-      approveLabel="Agendar post"
-      denyLabel="Agora não"
+      summary="Schedule the New Year's Eve post"
+      title="Schedule on Instagram for Tuesday at 18:30"
+      audience="Visible to 12.4K followers"
+      approveLabel="Schedule post"
+      denyLabel="Not now"
       onApprove={() => answer("approved")}
       onDeny={decline}
-      announcement={approved ? "Post agendado." : undefined}
+      announcement={approved ? "Post scheduled." : undefined}
       resolution={
         <>
           <ApprovalRecord
             status={approved ? "approved" : "rejected"}
-            action="agendar o post"
+            action="schedule the post"
           />
           {approved && (
             <ActionReceipt>
-              Agendado no Instagram para ter, 29 dez, 18:30
+              Scheduled on Instagram for Tue, Dec 29, 18:30
             </ActionReceipt>
           )}
         </>
@@ -110,8 +110,8 @@ function ScheduleRequest({ chosen }: { chosen: string[] }) {
       <ApprovalPost
         images={photos.filter((photo) => chosen.includes(photo.id))}
         icon={IconBrandInstagram}
-        meta="@pousadamarealta · Feed"
-        caption="A virada mais bonita da ilha é vista do nosso deque. Restam 3 quartos: reserve pelo link da bio."
+        meta="@hightideinn · Feed"
+        caption="The most beautiful New Year's Eve on the island is seen from our deck. 3 rooms left: book through the link in bio."
       />
     </ActionApproval>
   )

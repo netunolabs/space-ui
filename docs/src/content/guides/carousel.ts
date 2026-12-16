@@ -31,7 +31,7 @@ export const guide: Guide = {
           name: "aria-label",
           type: "string",
           description:
-            'Always pass it: what the slides are, such as "Product photos". Screen readers say it with "carrossel", the kit\'s Portuguese role description.',
+            'Always pass it: what the slides are, such as "Product photos". Screen readers say it with "carousel", the kit\'s role description.',
         },
         {
           name: "page",
@@ -175,7 +175,7 @@ export const guide: Guide = {
         {
           name: "aria-label",
           type: "string",
-          default: '"N de M"',
+          default: '"N of M"',
           description:
             "The slide's name, such as Photo 1 of 5. Without it or `aria-labelledby`, the name is its position, and it follows when slides are added, removed or replaced.",
         },
@@ -184,12 +184,12 @@ export const guide: Guide = {
     {
       component: "CarouselPrevious",
       description:
-        'A round outline button with a chevron, named "Slide anterior". At the first page it gets `aria-disabled` and stays focusable. It has no position: place it in your layout.',
+        'A round outline button with a chevron, named "Previous slide". At the first page it gets `aria-disabled` and stays focusable. It has no position: place it in your layout.',
       props: [
         {
           name: "aria-label",
           type: "string",
-          default: '"Slide anterior"',
+          default: '"Previous slide"',
           description: "The button's name, such as Previous photo.",
         },
         {
@@ -203,12 +203,12 @@ export const guide: Guide = {
     {
       component: "CarouselNext",
       description:
-        'The same button with the other chevron, named "Próximo slide", disabled at the last page unless `loop` is on.',
+        'The same button with the other chevron, named "Next slide", disabled at the last page unless `loop` is on.',
       props: [
         {
           name: "aria-label",
           type: "string",
-          default: '"Próximo slide"',
+          default: '"Next slide"',
           description: "The button's name, such as Next photo.",
         },
         {
@@ -234,7 +234,7 @@ export const guide: Guide = {
     {
       component: "CarouselIndicator",
       description:
-        'One dot, on a 24px target, filled on the current page. Without children it is named "Página N".',
+        'One dot, on a 24px target, filled on the current page. Without children it is named "Page N".',
       props: [
         {
           name: "page",
@@ -247,7 +247,7 @@ export const guide: Guide = {
     {
       component: "CarouselPlayToggle",
       description:
-        'A round button that pauses and resumes rotation. Its icon and its name say what a press does: "Pausar a rotação" while it rotates, "Girar os slides" while it is stopped.',
+        'A round button that pauses and resumes rotation. Its icon and its name say what a press does: "Pause the rotation" while it rotates, "Rotate the slides" while it is stopped.',
       props: [
         {
           name: "controller",
@@ -258,11 +258,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Follows the WAI-ARIA carousel pattern: the root is a region with `aria-roledescription="carrossel"`, and each slide a group described as "slide" and named by its position.',
+    'Follows the WAI-ARIA carousel pattern: the root is a region with `aria-roledescription="carousel"`, and each slide a group described as "slide" and named by its position.',
     "Slides less than half in view are `inert`, so Tab and screen readers reach only what shows.",
     "With focus on the viewport, the arrow keys page and Home and End go to the ends. The indicators are one Tab stop: the arrow keys move between them and show their page.",
     "Previous and Next stay in the tab order at the ends, with `aria-disabled`, so focus never drops to the page.",
     "Rotation stops when keyboard focus moves in and pauses on hover; it does not start on its own with reduced motion, and screen readers hear new slides only while it is not rotating.",
-    'The default names are Portuguese like the rest of the kit: "Slide anterior", "Próximo slide", "Página N" and the play toggle\'s. Slides default to "1 de 5". Pass `aria-label` to change any of them.',
+    'The default names are English like the rest of the kit: "Previous slide", "Next slide", "Page N" and the play toggle\'s. Slides default to "1 of 5". Pass `aria-label` to change any of them.',
   ],
 }

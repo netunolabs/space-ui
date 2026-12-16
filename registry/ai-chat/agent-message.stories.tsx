@@ -34,11 +34,11 @@ import { TurnSummary } from "./turn-summary"
 import { WorkRow, WorkRowPill } from "./work-row"
 
 const meta = {
-  title: "AI Chat/Mensagens/Mensagem do agente",
+  title: "AI Chat/Messages/Agent message",
   component: AgentMessage,
   tags: ["autodocs"],
   args: { agentName: "Community manager", children: null },
-  /* A avaliação da barra liga os polegares ao painel, que abre embaixo da mensagem. */
+  /* The bar's feedback ties the thumbs to the panel, which opens below the message. */
   decorators: [
     (Story) => (
       <div className="w-[min(760px,calc(100vw-2rem))]">
@@ -58,15 +58,15 @@ const NOW = "2026-12-10T14:40:00-03:00"
 const SENT = "2026-12-10T14:32:00-03:00"
 
 const OPTIONS = [
-  "Presente que cuida de quem você ama. O Kit Natal Lumi chega pronto para presentear. #presentedenatal",
-  "Frete grátis no Kit Natal até 20/12, e o seu presente chega em até 2 dias úteis. #presentedenatal",
-  "Os kits com brinde estão acabando. Garanta o seu antes do dia 20. #presentedenatal",
+  "A gift that cares for the ones you love. The Lumi Holiday Kit arrives ready to gift. #holidaygift",
+  "Free shipping on the Holiday Kit until Dec 20, and your gift arrives in up to 2 business days. #holidaygift",
+  "The kits with a free gift are running out. Get yours before the 20th. #holidaygift",
 ]
 const INTRO =
-  "Fiz três opções. A primeira puxa pelo presente, a segunda pelo frete e a terceira pela urgência:"
-const OUTRO =
-  "As três têm menos de 150 caracteres. Quer que eu monte o carrossel com a primeira?"
-const PLAIN = [INTRO, ...OPTIONS.map((o, i) => `${i + 1}. ${o}`), OUTRO].join(
+  "I made three options. The first leans on the gift, the second on shipping and the third on urgency:"
+const OTHER =
+  "All three are under 150 characters. Do you want me to build the carousel with the first one?"
+const PLAIN = [INTRO, ...OPTIONS.map((o, i) => `${i + 1}. ${o}`), OTHER].join(
   "\n",
 )
 
@@ -86,7 +86,7 @@ function Actions({
       onRetry={() => {}}
       onRetryWith={() => {}}
       feedback={<FeedbackThumbs />}
-      link="https://example.com/c/kit-natal#m-42"
+      link="https://example.com/c/holiday-kit#m-42"
       onQuote={() => {}}
       plainText={text}
     />
@@ -102,7 +102,7 @@ function Options() {
           <li key={option}>{option}</li>
         ))}
       </ol>
-      <p>{OUTRO}</p>
+      <p>{OTHER}</p>
     </>
   )
 }
@@ -111,53 +111,53 @@ const [, , , peak] = sampleImages
 
 const stats: MetricStat[] = [
   {
-    label: "Alcance",
+    label: "Reach",
     value: 48_200,
     previous: 43_036,
     kind: "compact",
     better: "up",
-    unit: "pessoas",
+    unit: "people",
   },
   {
-    label: "Cliques no link",
+    label: "Link clicks",
     value: 1284,
     previous: 1189,
     kind: "number",
     better: "up",
   },
   { label: "CTR", value: 2.4, previous: 2.7, kind: "percent", better: "up" },
-  { label: "Investido", value: 1234.56, kind: "currency-cents" },
+  { label: "Spent", value: 1234.56, kind: "currency-cents" },
 ]
 
-/* A prévia compacta do post dentro da resposta, como no protótipo: a de feed (PostPreview) tem 400px de largura e não cabe aqui. */
+/* The compact post preview inside the reply: the feed one (PostPreview) is 400px wide and doesn't fit here. */
 function PostCard() {
   return (
     <ChatCard data-testid="post-card">
       <div className="flex min-w-0 gap-3 p-3">
         <img
           src={peak.src}
-          alt="Capa do carrossel do Kit Natal"
+          alt="Cover of the Holiday Kit carousel"
           className="h-32.5 w-26 shrink-0 rounded-lg object-cover"
         />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex min-w-0 items-center gap-1.5 text-[13px]">
             <IconBox icon={IconBrandInstagram} />
-            <span className="font-medium text-foreground">@lumicosmeticos</span>
+            <span className="font-medium text-foreground">@lumicosmetics</span>
             <span className="truncate text-muted-foreground">
-              · Carrossel, 3 imagens
+              · Carousel, 3 images
             </span>
             <StatusLabel status="draft" className="ml-auto" />
           </div>
           <p className="line-clamp-3 text-sm leading-[22px]">{OPTIONS[0]}</p>
           <div className="mt-auto flex items-center gap-1.5">
             <Button variant="raised" size="compact">
-              Abrir
+              Open
             </Button>
             <Button variant="quiet" size="compact">
-              Agendar
+              Schedule
             </Button>
             <span className="truncate text-[13px] text-muted-foreground">
-              Sugestão: sex, 11 dez, 18:00
+              Suggestion: Fri, Dec 11, 18:00
             </span>
           </div>
         </div>
@@ -169,28 +169,26 @@ function PostCard() {
 function Blocks() {
   return (
     <>
-      <p>O carrossel está pronto para revisar. Ficou assim no feed:</p>
+      <p>The carousel is ready to review. This is how it looks in the feed:</p>
       <PostCard />
-      <p>
-        E os números da campanha até agora, para comparar depois de publicar:
-      </p>
+      <p>And the campaign numbers so far, to compare after publishing:</p>
       <MetricsBlock
-        title="Kit Natal"
+        title="Holiday Kit"
         stats={stats}
         now={NOW}
         updatedAt="2026-12-10T14:30:00-03:00"
         link={{
-          label: "Abrir no Meta Ads",
+          label: "Open in Meta Ads",
           href: "https://adsmanager.facebook.com/",
         }}
       />
-      <p>Se estiver tudo certo, é só aprovar:</p>
+      <p>If everything looks right, just approve:</p>
       <ActionApproval
-        summary="Publicar no Instagram @lumicosmeticos"
-        title="Publicar o carrossel no Instagram @lumicosmeticos agora"
-        audience="Visível para 12,4 mil seguidores"
-        approveLabel="Publicar 1 post"
-        denyLabel="Não publicar"
+        summary="Publish to Instagram @lumicosmetics"
+        title="Publish the carousel to Instagram @lumicosmetics now"
+        audience="Visible to 12.4K followers"
+        approveLabel="Publish 1 post"
+        denyLabel="Don't publish"
         onApprove={() => {}}
         onDeny={() => {}}
       />
@@ -201,27 +199,27 @@ function Blocks() {
 const sources: CitationSource[] = [
   {
     site: "trends.google.com",
-    title: "Buscas por kit presente skincare",
+    title: "Searches for skincare gift set",
     href: "https://trends.google.com/",
     icon: IconBrandGoogle,
   },
   {
     kind: "social",
-    site: "@belezaemcasa",
-    origin: "Instagram · @belezaemcasa",
-    title: "Unboxing do kit de Natal",
-    href: "https://www.instagram.com/belezaemcasa/",
+    site: "@beautyathome",
+    origin: "Instagram · @beautyathome",
+    title: "Holiday kit unboxing",
+    href: "https://www.instagram.com/beautyathome/",
     icon: IconBrandInstagram,
   },
   {
     kind: "internal",
     site: "Meta Ads",
-    title: "Campanha Natal 2026",
+    title: "Holiday 2026 campaign",
   },
   {
-    site: "revista.example.com",
-    title: "Kits de beleza lideram a lista de presentes",
-    href: "https://revista.example.com/presentes",
+    site: "magazine.example.com",
+    title: "Beauty kits top the gift list",
+    href: "https://magazine.example.com/gifts",
   },
 ]
 
@@ -230,9 +228,9 @@ const opacityOf = (root: HTMLElement) =>
     root.querySelector("[data-slot=message-actions]") as HTMLElement,
   ).opacity
 
-/* Sem balão nem fundo: texto corrido na largura da coluna; as ações aparecem no hover ou no foco. */
+/* No bubble or background: running text at the column's width; the actions show on hover or focus. */
 export const Ready: Story = {
-  name: "Pronta",
+  name: "Ready",
   render: () => (
     <AgentMessage agentName="Community manager" actions={<Actions />}>
       <Options />
@@ -242,7 +240,7 @@ export const Ready: Story = {
     await expect(
       canvas.getByRole("heading", {
         level: 4,
-        name: "Community manager disse",
+        name: "Community manager said",
       }),
     ).toHaveClass("sr-only")
     await expect(canvas.getAllByRole("listitem")).toHaveLength(3)
@@ -257,14 +255,14 @@ export const Ready: Story = {
   },
 }
 
-/* Escrevendo: `aria-busy`, o texto selecionável e a faixa das ações reservada, vazia. */
+/* Writing: `aria-busy`, selectable text and the action strip reserved, empty. */
 export const Streaming: Story = {
-  name: "Escrevendo",
+  name: "Writing",
   render: () => (
     <AgentMessage agentName="Community manager" streaming actions={<Actions />}>
       <p>{INTRO}</p>
       <ol>
-        <li>Presente que cuida de quem você ama. O Kit Natal</li>
+        <li>A gift that cares for the ones you love. The Lumi Holiday Kit</li>
       </ol>
     </AgentMessage>
   ),
@@ -279,15 +277,15 @@ export const Streaming: Story = {
     await expect(getComputedStyle(intro).userSelect).not.toBe("none")
     await userEvent.tripleClick(intro)
     await expect(document.getSelection()?.toString()).toContain(
-      "Fiz três opções",
+      "I made three options",
     )
     document.getSelection()?.removeAllRanges()
   },
 }
 
-/* Os blocos ricos ficam no fluxo, na largura da coluna, com 12px acima e abaixo. */
+/* Rich blocks stay in the flow, at the column's width, with 12px above and below. */
 export const WithBlocks: Story = {
-  name: "Com blocos (post, métricas, aprovação)",
+  name: "With blocks (post, metrics, approval)",
   render: () => (
     <AgentMessage agentName="Community manager" actions={<Actions />}>
       <Blocks />
@@ -311,7 +309,7 @@ export const WithBlocks: Story = {
       )
     }
     await expect(
-      canvas.getByRole("button", { name: "Publicar 1 post" }),
+      canvas.getByRole("button", { name: "Publish 1 post" }),
     ).toBeVisible()
     await expect(approval.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       window.innerHeight,
@@ -320,24 +318,24 @@ export const WithBlocks: Story = {
   },
 }
 
-/* As fontes entram entre o texto e a barra. */
+/* The sources go between the text and the bar. */
 export const WithSources: Story = {
-  name: "Com fontes",
+  name: "With sources",
   render: () => (
     <Citations sources={sources}>
       <AgentMessage
-        agentName="Pesquisa de pauta"
+        agentName="Topic research"
         actions={<Actions />}
         sources={<CitationList className="m-0" />}
       >
         <p>
-          Buscas por “kit presente skincare” subiram 340% na última semana
-          <CitationMarker number={1} />. Um Reels de unboxing de kit de Natal
-          passou de 1,2 mi de visualizações
-          <CitationMarker number={2} />, e o CTR da sua campanha Natal 2026 está
-          em 2,4%, acima da média da conta
-          <CitationMarker number={3} />. Uma matéria sobre presentes de beleza
-          aponta a mesma tendência
+          Searches for “skincare gift set” rose 340% in the last week
+          <CitationMarker number={1} />. A holiday kit unboxing Reel passed 1.2M
+          views
+          <CitationMarker number={2} />, and the CTR of your Holiday 2026
+          campaign is 2.4%, above the account average
+          <CitationMarker number={3} />. An article on beauty gifts points to
+          the same trend
           <CitationMarker number={4} />.
         </p>
       </AgentMessage>
@@ -345,12 +343,12 @@ export const WithSources: Story = {
   ),
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("heading", { name: "Pesquisa de pauta disse" }),
+      canvas.getByRole("heading", { name: "Topic research said" }),
     ).toBeInTheDocument()
     await expect(
-      canvas.getByRole("link", { name: /^Fonte 1: trends\.google\.com/ }),
+      canvas.getByRole("link", { name: /^Source 1: trends\.google\.com/ }),
     ).toBeVisible()
-    const toggle = canvas.getByRole("button", { name: "Fontes (4)" })
+    const toggle = canvas.getByRole("button", { name: "Sources (4)" })
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
     await expect(canvas.getAllByRole("listitem")).toHaveLength(4)
@@ -378,38 +376,38 @@ function copySelection(node: Node) {
   return clipboard
 }
 
-/* Cmd+C numa resposta com fontes leva só o texto: sem o U+2060 nem os números grudados nas palavras. */
+/* Cmd+C on a reply with sources takes only the text: no U+2060 and no numbers stuck to the words. */
 export const CopyWithSources: Story = {
   ...WithSources,
-  name: "Copiar uma resposta com fontes",
+  name: "Copy a reply with sources",
   play: async ({ canvasElement }) => {
     const text = canvasElement.querySelector(
       '[data-slot="agent-message"] p',
     ) as HTMLElement
     const copied = copySelection(text).getData("text/plain")
     await expect(copied).not.toContain("\u2060")
-    await expect(copied).toContain("na última semana.")
-    await expect(copied).toContain("visualizações, e o CTR")
+    await expect(copied).toContain("in the last week.")
+    await expect(copied).toContain("views, and the CTR")
   },
 }
 
-/* Colar num editor rico mantém o link, o negrito e a lista, também com só a palavra do link selecionada. */
+/* Pasting into a rich editor keeps the link, the bold and the list, even with only the link's word selected. */
 export const CopyRichText: Story = {
-  name: "Copiar uma resposta com link e lista",
+  name: "Copy a reply with a link and a list",
   render: () => (
     <Citations sources={sources}>
-      <AgentMessage agentName="Pesquisa de pauta">
+      <AgentMessage agentName="Topic research">
         <p>
-          Veja o{" "}
-          <ChatProseLink href="https://exemplo.com/relatorio">
-            relatório
+          See the{" "}
+          <ChatProseLink href="https://example.com/report">
+            report
           </ChatProseLink>{" "}
-          da <strong>semana</strong>
+          for the <strong>week</strong>
           <CitationMarker number={1} />.
         </p>
         <ul>
-          <li>Reels de unboxing</li>
-          <li>Kits de Natal</li>
+          <li>Unboxing Reel</li>
+          <li>Holiday kits</li>
         </ul>
       </AgentMessage>
     </Citations>
@@ -419,22 +417,22 @@ export const CopyRichText: Story = {
       "[data-slot=chat-prose]",
     ) as HTMLElement
     const copied = copySelection(prose)
-    await expect(copied.getData("text/plain")).toContain("- Kits de Natal")
+    await expect(copied.getData("text/plain")).toContain("- Holiday kits")
     const html = copied.getData("text/html")
-    await expect(html).toContain('href="https://exemplo.com/relatorio"')
-    await expect(html).toContain("<strong>semana</strong>")
-    await expect(html).toContain("<li>Kits de Natal</li>")
-    await expect(html).not.toMatch(/\u2060|data-citation|<svg|abre numa aba/)
-    const word = canvas.getByText("relatório").firstChild as Node
+    await expect(html).toContain('href="https://example.com/report"')
+    await expect(html).toContain("<strong>week</strong>")
+    await expect(html).toContain("<li>Holiday kits</li>")
+    await expect(html).not.toMatch(/⁠|data-citation|<svg|opens in a new tab/)
+    const word = canvas.getByText("report").firstChild as Node
     await expect(copySelection(word).getData("text/html")).toMatch(
-      /^<a [^>]*href="https:\/\/exemplo\.com\/relatorio"[^>]*>relatório<\/a>$/,
+      /^<a [^>]*href="https:\/\/example\.com\/report"[^>]*>report<\/a>$/,
     )
   },
 }
 
-/* Na última resposta a barra fica sempre à vista; copiar leva o texto inteiro. */
+/* On the last reply the bar is always in view; copying takes the whole text. */
 export const HoverWithActions: Story = {
-  name: "Hover com ações",
+  name: "Hover with actions",
   render: () => (
     <AgentMessage
       agentName="Community manager"
@@ -452,46 +450,46 @@ export const HoverWithActions: Story = {
       .getAllByRole("button")
       .map((button) => button.getAttribute("aria-label"))
     await expect(names).toEqual([
-      "Copiar",
-      "Tentar de novo",
-      "Tentar de novo com ajuste",
-      "Gostei",
-      "Não gostei",
-      "Mais ações",
+      "Copy",
+      "Try again",
+      "Try again with a change",
+      "Good reply",
+      "Bad reply",
+      "More actions",
     ])
     await expect(bar.lastElementChild).toHaveTextContent("14:32")
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
-    const copy = canvas.getByRole("button", { name: "Copiar" })
+    const copy = canvas.getByRole("button", { name: "Copy" })
     await userEvent.click(copy)
     await expect(write).toHaveBeenCalledWith(PLAIN)
     write.mockRestore()
     await userEvent.unhover(copy)
     copy.blur()
-    await expect(copy).toHaveAccessibleName("Copiado")
-    await waitFor(() => expect(copy).toHaveAccessibleName("Copiar"), {
+    await expect(copy).toHaveAccessibleName("Copied")
+    await waitFor(() => expect(copy).toHaveAccessibleName("Copy"), {
       timeout: 3000,
     })
   },
 }
 
-/* Dentro de um turno recolhido a mensagem não tem barra; a do fim do turno tem. */
+/* Inside a collapsed turn the message has no bar; the one at the end of the turn does. */
 export const InsideTurn: Story = {
-  name: "Dentro de um turno recolhido (sem ações)",
+  name: "Inside a collapsed turn (no actions)",
   render: () => (
     <div className="flex flex-col gap-1">
       <TurnSummary duration={88} defaultOpen>
         <WorkRow
           icon={IconMessageCircle}
-          verb="Leu"
-          object="48 comentários do último post"
+          verb="Read"
+          object="48 comments on the last post"
         />
         <AgentMessage agentName="Community manager" className="my-1">
           <p>
-            Os comentários pedem opções de presente até R$ 150,00. Vou usar isso
-            nas legendas.
+            The comments ask for gift options up to $150.00. I'll use that in
+            the captions.
           </p>
         </AgentMessage>
-        <WorkRow icon={IconPencil} verb="Escreveu" object="3 legendas" />
+        <WorkRow icon={IconPencil} verb="Wrote" object="3 captions" />
       </TurnSummary>
       <AgentMessage
         agentName="Community manager"
@@ -499,8 +497,8 @@ export const InsideTurn: Story = {
         actions={<Actions reveal="always" />}
       >
         <p>
-          Pronto: as 3 legendas estão no rascunho do carrossel, com o frete
-          grátis na segunda.
+          Done: the 3 captions are in the carousel draft, with free shipping in
+          the second one.
         </p>
       </AgentMessage>
     </div>
@@ -508,7 +506,7 @@ export const InsideTurn: Story = {
   play: async ({ canvas, canvasElement }) => {
     await expect(
       canvas.getByRole("button", {
-        name: "Trabalhou por 1 minuto e 28 segundos",
+        name: "Worked for 1 minute and 28 seconds",
       }),
     ).toHaveAttribute("aria-expanded", "true")
     const [inner, last] = canvasElement.querySelectorAll<HTMLElement>(
@@ -522,38 +520,38 @@ export const InsideTurn: Story = {
   },
 }
 
-/* Depois de uma delegação, quem fala mudou: avatar, nome e hora acima do texto. */
+/* After a delegation, the speaker changed: avatar, name and time above the text. */
 export const WithSpeaker: Story = {
-  name: "Com nome do agente (quem fala mudou)",
+  name: "With the agent's name (the speaker changed)",
   render: () => (
     <div className="flex flex-col gap-4">
       <WorkRow
         icon={IconSend}
-        verb="Pediu revisão ao"
+        verb="Asked for a review from"
         object={
           <WorkRowPill>
             <AgentAvatar hue="aurora" size={14} />
-            Revisor de textos
+            Copy editor
           </WorkRowPill>
         }
       />
       <AgentMessage
-        agentName="Revisor de textos"
+        agentName="Copy editor"
         hue="aurora"
         showSpeaker
         time="2026-12-10T14:35:00-03:00"
         actions={<Actions />}
       >
         <p>
-          Revisei as três legendas. Troquei “pronto para presentear” por
-          “embrulhado para presente” na primeira, que soa mais natural.
+          I reviewed the three captions. I changed “ready to gift” to
+          “gift-wrapped” in the first one, which sounds more natural.
         </p>
       </AgentMessage>
     </div>
   ),
   play: async ({ canvas }) => {
     const speaker = canvas.getByRole("heading", {
-      name: "Revisor de textos disse",
+      name: "Copy editor said",
     })
     await expect(speaker).toBeVisible()
     await expect(speaker.querySelector("time")).toBeNull()
@@ -564,21 +562,21 @@ export const WithSpeaker: Story = {
   },
 }
 
-/* O título entra no nível que a página do app pede, escondido ou com o nome à mostra. */
+/* The heading takes the level the app page asks for, hidden or with the name in view. */
 export const HeadingLevel: Story = {
-  name: "Título no nível da página",
+  name: "Heading at the page's level",
   render: () => (
     <div className="flex flex-col gap-4">
       <AgentMessage agentName="Community manager" headingLevel={3}>
-        <p>Deixei as três legendas prontas para você escolher.</p>
+        <p>I left the three captions ready for you to choose.</p>
       </AgentMessage>
       <AgentMessage
-        agentName="Revisor de textos"
+        agentName="Copy editor"
         hue="aurora"
         showSpeaker
         headingLevel={3}
       >
-        <p>Revisei as três e troquei uma palavra na primeira.</p>
+        <p>I reviewed all three and changed one word in the first.</p>
       </AgentMessage>
     </div>
   ),
@@ -586,13 +584,13 @@ export const HeadingLevel: Story = {
     await expect(
       canvas.getByRole("heading", {
         level: 3,
-        name: "Community manager disse",
+        name: "Community manager said",
       }),
     ).toHaveClass("sr-only")
     await expect(
       canvas.getByRole("heading", {
         level: 3,
-        name: "Revisor de textos disse",
+        name: "Copy editor said",
       }),
     ).toBeVisible()
     await expect(canvas.queryByRole("heading", { level: 4 })).toBeNull()

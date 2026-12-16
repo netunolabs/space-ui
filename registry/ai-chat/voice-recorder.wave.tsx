@@ -9,7 +9,7 @@ const PITCH = 5
 const CAPACITY = 180
 const SILENT = 0.06
 
-/* O caminho das barras: espelhadas no centro, a mais nova à direita, até 95% da altura. */
+/* The path of the bars: mirrored at the center, newest on the right, up to 95% of the height. */
 function wavePath(levels: number[], height: number) {
   const recent = levels.slice(-CAPACITY)
   const start = CAPACITY - recent.length
@@ -34,16 +34,16 @@ const frozenShine = cn(
 )
 
 type WaveformProps = {
-  /** Os níveis de 0 a 1, o mais novo por último; o app os lê do microfone. Vazio é silêncio. */
+  /** Levels from 0 to 1, newest last; the app reads them from the microphone. Empty is silence. */
   levels: number[]
-  /** Congelada sob o brilho enquanto transcreve. */
+  /** Frozen under the shine while it transcribes. */
   frozen?: boolean
-  /** Em px: 28 na barra de gravação, 36 no teste do microfone. */
+  /** In px: 28 in the recording bar, 36 in the microphone test. */
   height?: number
   className?: string
 }
 
-/* Barras de 3px a cada 5px que ocupam a largura da caixa, com a esquerda esmaecida. */
+/* 3px bars every 5px that fill the width of the box, with the left side faded. */
 function Waveform({
   levels,
   frozen = false,

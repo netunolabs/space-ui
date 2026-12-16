@@ -27,50 +27,52 @@ export type Agent = {
 }
 
 const instagram: ConnectedAccount = {
-  label: "@pousadamarealta no Instagram",
+  label: "@hightideinn on Instagram",
   platform: "Instagram",
 }
 
 const postIdea: EmptyConversationSuggestion = {
   id: "post",
   icon: IconPhoto,
-  title: "Post do Réveillon",
-  hint: "4 fotos e a legenda prontas",
-  prompt: "Crie o post do Réveillon no deque, com foto e legenda",
+  title: "New Year's Eve post",
+  hint: "4 photos and the caption, ready",
+  prompt:
+    "Create the New Year's Eve post on the deck, with a photo and caption",
 }
 
 const weekIdea: EmptyConversationSuggestion = {
   id: "week",
   icon: IconCalendarWeek,
-  title: "Calendário da semana",
-  hint: "Arraste e aprove de uma vez",
-  prompt: "Monte o calendário de posts da semana do Réveillon",
+  title: "Calendar for the week",
+  hint: "Drag and approve all at once",
+  prompt: "Build the post calendar for New Year's week",
 }
 
 const adsIdea: EmptyConversationSuggestion = {
   id: "ads",
   icon: IconChartBar,
-  title: "Anúncios da semana",
-  hint: "Investido, reservas e custo",
-  prompt: "Como foram os anúncios desta semana?",
+  title: "The week's ads",
+  hint: "Spend, bookings and cost",
+  prompt: "How did this week's ads do?",
 }
 
 const commentsIdea: EmptyConversationSuggestion = {
   id: "comments",
   icon: IconMessageCircle,
-  title: "Comentários novos",
-  hint: "3 esperando resposta",
-  prompt: "Responda os comentários novos do Instagram",
+  title: "New comments",
+  hint: "3 waiting for a reply",
+  prompt: "Reply to the new Instagram comments",
 }
 
 export const agents: Agent[] = [
   {
     id: "social",
-    title: "Posts do Réveillon",
+    title: "New Year's Eve posts",
     profile: {
       name: "Social media",
-      hue: "saturno",
-      description: "Cria, agenda e mede os posts da Pousada Maré Alta.",
+      hue: "saturn",
+      description:
+        "Creates, schedules and measures the posts for High Tide Inn.",
     },
     suggestions: [postIdea, weekIdea],
     accounts: [instagram],
@@ -79,11 +81,11 @@ export const agents: Agent[] = [
   },
   {
     id: "ads",
-    title: "Campanha de verão",
+    title: "Summer campaign",
     profile: {
-      name: "Mídia paga",
-      hue: "mare",
-      description: "Cuida da verba e dos anúncios no Meta Ads.",
+      name: "Paid media",
+      hue: "tide",
+      description: "Looks after the budget and the ads in Meta Ads.",
     },
     suggestions: [
       adsIdea,
@@ -91,9 +93,9 @@ export const agents: Agent[] = [
         ...adsIdea,
         id: "compare",
         icon: IconRepeat,
-        title: "Comparar com a anterior",
-        hint: "O que mudou no custo",
-        prompt: "Compare os anúncios com a semana anterior",
+        title: "Compare with the previous one",
+        hint: "What changed in the cost",
+        prompt: "Compare the ads with the previous week",
       },
     ],
     accounts: [{ label: "Meta Ads", platform: "Meta Ads" }],
@@ -102,11 +104,11 @@ export const agents: Agent[] = [
   },
   {
     id: "care",
-    title: "Comentários do Instagram",
+    title: "Instagram comments",
     profile: {
-      name: "Atendimento",
+      name: "Support",
       hue: "aurora",
-      description: "Lê os comentários e deixa a resposta pronta para o seu ok.",
+      description: "Reads the comments and leaves the reply ready for your OK.",
     },
     suggestions: [
       commentsIdea,
@@ -114,9 +116,9 @@ export const agents: Agent[] = [
         ...commentsIdea,
         id: "thanks",
         icon: IconHeartHandshake,
-        title: "Agradecer os elogios",
-        hint: "Uma resposta para cada um",
-        prompt: "Agradeça os comentários com elogio",
+        title: "Say thanks for the compliments",
+        hint: "One reply for each",
+        prompt: "Thank the people who left nice comments",
       },
     ],
     accounts: [instagram],
@@ -129,12 +131,12 @@ export const models: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Para planejar e escrever com calma",
+    description: "For careful planning and writing",
   },
   {
     value: "haiku-5.5",
     name: "Haiku 5.5",
-    description: "Respostas rápidas do dia a dia",
+    description: "Quick everyday answers",
   },
 ]
 

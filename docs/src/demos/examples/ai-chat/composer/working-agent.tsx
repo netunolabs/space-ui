@@ -51,17 +51,17 @@ export default function ComposerWorkingAgent() {
       {queued.length > 0 && (
         <ol className="flex flex-col gap-1 rounded-lg bg-surface-recessed px-3 py-2 text-[13px] text-muted-foreground">
           {queued.map((message) => (
-            <li key={message.id}>Na fila: {message.text}</li>
+            <li key={message.id}>Queued: {message.text}</li>
           ))}
         </ol>
       )}
       <Composer
-        label="Mensagem para Community manager"
+        label="Message to Community manager"
         shortcut={null}
         placeholder={
           working
-            ? "Mande mais instruções ou espere terminar"
-            : "Peça algo ao Community manager"
+            ? "Send more instructions or wait for it to finish"
+            : "Ask Community manager for something"
         }
         value={draft}
         onValueChange={setDraft}
@@ -71,7 +71,7 @@ export default function ComposerWorkingAgent() {
           <SendButton
             hasDraft={draft.trim() !== ""}
             working={working}
-            stopHint="Parar o Community manager"
+            stopHint="Stop Community manager"
             onStop={stop}
             onSend={() => submit(draft.trim(), { now: false })}
             onOption={(option) => {

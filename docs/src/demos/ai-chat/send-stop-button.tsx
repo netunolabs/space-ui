@@ -4,7 +4,7 @@ import { Composer } from "@/components/ui/ai-chat/composer"
 import { SendButton } from "@/components/ui/ai-chat/send-button"
 
 export default function SendStopButtonDemo() {
-  const [draft, setDraft] = useState("Usa a foto 2, não a 1")
+  const [draft, setDraft] = useState("Use photo 2, not 1")
   const [working, setWorking] = useState(true)
 
   const deliver = () => {
@@ -15,11 +15,11 @@ export default function SendStopButtonDemo() {
   return (
     <div className="w-full max-w-2xl pt-24">
       <Composer
-        label="Mensagem para Mídia paga"
+        label="Message to Paid media"
         placeholder={
           working
-            ? "Mande mais instruções ou espere terminar"
-            : "Peça algo à Mídia paga"
+            ? "Send more instructions or wait for it to finish"
+            : "Ask Paid media for something"
         }
         value={draft}
         onValueChange={setDraft}
@@ -28,7 +28,7 @@ export default function SendStopButtonDemo() {
           <SendButton
             hasDraft={draft.trim() !== ""}
             working={working}
-            stopHint="Parar a Mídia paga"
+            stopHint="Stop Paid media"
             onSend={deliver}
             onStop={() => setWorking(false)}
             onOption={(option) => {

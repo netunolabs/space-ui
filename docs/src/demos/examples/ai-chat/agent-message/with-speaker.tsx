@@ -9,23 +9,23 @@ export default function AgentMessageWithSpeaker() {
     <div className="flex w-full max-w-xl flex-col gap-4">
       <WorkRow
         icon={IconSend}
-        verb="Passou o orçamento para a"
+        verb="Handed the budget to"
         object={
           <WorkRowPill>
-            <AgentAvatar hue="mare" size={14} />
-            Mídia paga
+            <AgentAvatar hue="tide" size={14} />
+            Paid media
           </WorkRowPill>
         }
       />
       <AgentMessage
-        agentName="Mídia paga"
-        hue="mare"
+        agentName="Paid media"
+        hue="tide"
         showSpeaker
         time="2026-12-10T10:05:00-03:00"
       >
         <p>
-          Assumo daqui. Com R$ 1.200 por semana, dá para manter o remarketing de
-          carrinho e testar um público novo de quem procura presentes.
+          I'll take it from here. With $1,200 a week, we can keep cart
+          remarketing and test a new audience of people looking for gifts.
         </p>
       </AgentMessage>
     </div>

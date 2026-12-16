@@ -8,8 +8,8 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* Com `name`, o form recebe o texto serializado pelo codec do ui-sdk
-   (`[@label](type:value)` por padrão). */
+/* With `name`, the form gets the text serialized by the ui-sdk codec
+   (`[@label](type:value)` by default). */
 
 function TokenInput({
   renderToken = defaultToken,
@@ -85,10 +85,10 @@ function TokenInputTokenRemove({
   )
 }
 
-/* O popup de sugestões, já estilizado. Vai DENTRO do TokenInput. */
+/* The suggestions popup, already styled. It goes INSIDE TokenInput. */
 function TokenInputSuggestions({
   triggers,
-  emptyText = "Nada encontrado.",
+  emptyText = "Nothing found.",
   ...props
 }: Omit<TM.TriggerMenuProps, "children"> & { emptyText?: string }) {
   return (
@@ -102,7 +102,7 @@ function TokenInputSuggestions({
             state.loading ? (
               <span
                 role="status"
-                aria-label="Carregando sugestões"
+                aria-label="Loading suggestions"
                 className="block h-4 w-24 animate-pulse rounded-sm bg-muted motion-reduce:animate-none"
               />
             ) : (
@@ -129,10 +129,8 @@ function TokenInputSuggestions({
   )
 }
 
-/*
-  Um gatilho `#` que sugere as hashtags conhecidas e, se o que foi digitado
-  não existe, oferece criar a hashtag nova.
-*/
+/* A `#` trigger that suggests the known hashtags and, if what was typed
+   doesn't exist, offers to create the new one. */
 function hashtagTrigger(known: readonly string[]): TM.TriggerDefinition {
   return {
     char: "#",
@@ -147,7 +145,7 @@ function hashtagTrigger(known: readonly string[]): TM.TriggerDefinition {
         label: `#${tag}`,
       }))
       if (q && !known.some((tag) => tag.toLowerCase() === q)) {
-        items.push({ value: query, label: `#${query}`, keywords: ["nova"] })
+        items.push({ value: query, label: `#${query}`, keywords: ["new"] })
       }
       return items
     },

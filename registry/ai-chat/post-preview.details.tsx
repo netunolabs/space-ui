@@ -49,7 +49,7 @@ type PostStatus =
   | "failed"
 type PostMetric = { label: string; value: number }
 
-/* Os que viram botão de estado: o Promise devolvido deixa o botão pendente até acabar. */
+/* The ones that become a state button: the returned Promise keeps the button pending until it ends. */
 type PostHandlers = {
   onApprove?: () => unknown
   onSchedule?: () => unknown
@@ -72,30 +72,30 @@ type ActionSpec = {
 
 const plans: Record<PostStatus, (input: PlanInput) => ActionSpec[]> = {
   draft: (h) => [
-    { label: "Aprovar", look: "primary", run: h.onApprove },
+    { label: "Approve", look: "primary", run: h.onApprove },
     {
-      label: "Agendar",
+      label: "Schedule",
       look: "raised",
       icon: IconCalendarTime,
       run: h.onSchedule,
     },
   ],
   pending: (h) => [
-    { label: "Aprovar e publicar", look: "primary", run: h.onApprove },
-    { label: "Pedir ajuste", look: "ghost", run: h.onRequestChanges },
+    { label: "Approve and publish", look: "primary", run: h.onApprove },
+    { label: "Request changes", look: "ghost", run: h.onRequestChanges },
   ],
   approved: (h) => [
     {
-      label: "Agendar",
+      label: "Schedule",
       look: "raised",
       icon: IconCalendarTime,
       run: h.onSchedule,
     },
-    { label: "Publicar agora", look: "ghost", run: h.onPublishNow },
+    { label: "Publish now", look: "ghost", run: h.onPublishNow },
   ],
   scheduled: (h) => [
     {
-      label: "Mudar horário",
+      label: "Change time",
       look: "raised",
       icon: IconCalendarTime,
       run: h.onSchedule,
@@ -103,8 +103,8 @@ const plans: Record<PostStatus, (input: PlanInput) => ActionSpec[]> = {
   ],
   published: () => [],
   failed: (h) => [
-    { label: h.retryLabel ?? "Tentar de novo", look: "raised", run: h.onRetry },
-    { label: "Ver detalhes", look: "ghost", run: h.onShowDetails },
+    { label: h.retryLabel ?? "Try again", look: "raised", run: h.onRetry },
+    { label: "View details", look: "ghost", run: h.onShowDetails },
   ],
 }
 
@@ -124,7 +124,7 @@ const COPYABLE = new Set<PostStatus>([
 
 type PostMenuProps = PostHandlers & { buttons: string[] }
 
-/* O menu só tem o que tem handler e ainda não virou botão no estado atual. */
+/* The menu only has what has a handler and isn't already a button in the current state. */
 function PostMenu({
   onDownloadMedia,
   onRequestChanges,
@@ -132,9 +132,9 @@ function PostMenu({
   buttons,
 }: PostMenuProps) {
   const items: [string, Icon, (() => void) | undefined][] = [
-    ["Baixar mídia", IconDownload, onDownloadMedia],
-    ["Pedir ajuste", IconMessageCircle, onRequestChanges],
-    ["Abrir no painel", IconLayoutSidebarRight, onOpenPanel],
+    ["Download media", IconDownload, onDownloadMedia],
+    ["Request changes", IconMessageCircle, onRequestChanges],
+    ["Open in the panel", IconLayoutSidebarRight, onOpenPanel],
   ]
   const shown = items.filter(
     ([label, , run]) => run && !buttons.includes(label),
@@ -143,7 +143,7 @@ function PostMenu({
   return (
     <Menu>
       <MenuTrigger
-        aria-label="Mais ações do post"
+        aria-label="More post actions"
         render={
           <Button variant="quiet" size="icon-sm" className="ml-auto size-7" />
         }
@@ -164,15 +164,15 @@ function PostMenu({
   )
 }
 
-/* Como o ChatProseLink: a aba nova vem do host do link, e não do estado do post. */
+/* Like ChatProseLink: the new tab comes from the link's host, not from the post's status. */
 function PostLink({ href, network }: { href: string; network: string }) {
   const external = isExternalHref(href)
   const tab = external ? { target: "_blank", rel: "noopener noreferrer" } : {}
   return (
     <Button size="compact" variant="raised" render={<a href={href} {...tab} />}>
       {external && <IconExternalLink aria-hidden="true" stroke={1.75} />}
-      Ver no {network}
-      {external && <span className="sr-only">(abre numa aba nova)</span>}
+      View on {network}
+      {external && <span className="sr-only">(opens in a new tab)</span>}
     </Button>
   )
 }
@@ -192,7 +192,7 @@ function PostActions(props: PostDetailsProps & { reasonId?: string }) {
           disabled={look === "primary" && !!reasonId}
           focusableWhenDisabled
           aria-describedby={look === "primary" ? reasonId : undefined}
-          pendingAnnouncement="Processando"
+          pendingAnnouncement="Processing"
           onClick={() => {
             onAction()
             return run?.()
@@ -207,14 +207,14 @@ function PostActions(props: PostDetailsProps & { reasonId?: string }) {
       )}
       {EDITABLE.has(status) && (
         <Button ref={editRef} size="compact" variant="quiet" onClick={onEdit}>
-          Editar legenda
+          Edit caption
         </Button>
       )}
       {COPYABLE.has(status) && (
         <CopyAction
           text={caption}
-          label="Copiar legenda"
-          copiedLabel="Legenda copiada"
+          label="Copy caption"
+          copiedLabel="Caption copied"
           size="sm"
         />
       )}
@@ -233,12 +233,12 @@ function PostMeta({
   const over = caption.length > limit
   const details = [
     formatCount(countHashtags(caption), "hashtag", "hashtags"),
-    "texto alternativo ok",
-    bestTime && `melhor horário ${bestTime}`,
+    "alt text OK",
+    bestTime && `best time ${bestTime}`,
   ].filter(Boolean)
   const count = (
     <span className={cn(over && "text-status-danger-text")}>
-      {formatNumber(caption.length)}/{formatNumber(limit)} caracteres
+      {formatNumber(caption.length)}/{formatNumber(limit)} characters
     </span>
   )
   if (!missingAlt)
@@ -251,16 +251,16 @@ function PostMeta({
     <>
       {count}
       <StatusLabel tone="warning" mark={IconAlertTriangle}>
-        Sem texto alternativo
+        No alt text
       </StatusLabel>
       {onWriteAlt && (
         <button
           type="button"
-          aria-label="Escrever texto alternativo"
+          aria-label="Write alt text"
           onClick={onWriteAlt}
           className={textLink}
         >
-          Escrever
+          Write
         </button>
       )}
     </>
@@ -308,7 +308,7 @@ function PostNote({
 type PublishedMetaProps = {
   publishedAt?: DateInput
   updatedAt?: DateInput
-  /** Para "há 20 min"; sem ele, a hora do navegador. */
+  /** For "20 min ago"; without it, the browser's clock. */
   now?: DateInput
 }
 
@@ -318,7 +318,7 @@ function PublishedMeta({ publishedAt, updatedAt, now }: PublishedMetaProps) {
     <span>
       {publishedAt !== undefined && (
         <>
-          Publicado{" "}
+          Published{" "}
           <ChatTime
             date={publishedAt}
             format="relative"
@@ -330,7 +330,7 @@ function PublishedMeta({ publishedAt, updatedAt, now }: PublishedMetaProps) {
       {updatedAt !== undefined && (
         <span className="text-faint-foreground">
           {" "}
-          · atualizado{" "}
+          · updated{" "}
           <ChatTime
             date={updatedAt}
             format="relative"
@@ -363,7 +363,7 @@ type PostDetailsProps = PostHandlers &
     editRef: React.RefObject<HTMLButtonElement | null>
   }
 
-/* Tudo o que a edição esconde: a legenda, a linha de dados, os avisos, as métricas e as ações. */
+/* Everything that editing hides: the caption, the data line, the warnings, the metrics and the actions. */
 function PostDetails(props: PostDetailsProps) {
   const { handle, network, status, caption, limit, note, metrics } = props
   const over = caption.length > limit
@@ -381,9 +381,8 @@ function PostDetails(props: PostDetailsProps) {
       </div>
       {over && (
         <PostNote id={id} icon={IconAlertCircle} danger>
-          Passou{" "}
-          {formatCount(caption.length - limit, "caractere", "caracteres")} do
-          limite do {network}. Corte para poder aprovar.
+          Goes {formatCount(caption.length - limit, "character", "characters")}{" "}
+          over the limit for {network}. Trim it to approve.
         </PostNote>
       )}
       {note && (
@@ -405,7 +404,7 @@ function PostDetails(props: PostDetailsProps) {
       )}
       {props.mediaPending && !over && (
         <span id={id} className="sr-only">
-          Dá para aprovar quando a mídia terminar de carregar.
+          You can approve once the media finishes loading.
         </span>
       )}
       <PostActions {...props} reasonId={reasonId} />

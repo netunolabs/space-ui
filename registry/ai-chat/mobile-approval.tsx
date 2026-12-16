@@ -37,25 +37,25 @@ type MobileApprovalProps = {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Renderiza a folha neste elemento; sem valor, ela fica no lugar, na camada do topo. */
+  /** Renders the sheet into this element; without a value it stays in place, in the top layer. */
   container?: HTMLElement | null
   status?: MobileApprovalStatus
   agentName: string
   agentHue?: AgentHue
   requestedAt: DateInput
-  /** A referência do "há 5 min"; sem ela, o relógio anda sozinho. */
+  /** The reference for "5 min ago"; without it, the clock runs by itself. */
   now?: DateInput
   summary: string
-  /** O antes e o depois em linhas de rótulo e valor: Hoje, Proposto, Até. */
+  /** The before and after in label and value rows: Today, Proposed, Until. */
   details?: MobileApprovalDetail[]
-  /** O texto do resultado: o que muda, o que fica, por que expirou ou pede o computador. */
+  /** The result text: what changes, what stays, why it expired or needs the computer. */
   outcome?: string
-  /** Com texto, o Aprovar pede a digital e a dica explica por quê. */
+  /** With text, Approve asks for the fingerprint and the hint explains why. */
   biometricHint?: string
-  /** A posição entre os pendentes, como em "2 de 3 pendentes". */
+  /** The position among the pending ones, as in "2 of 3 pending". */
   position?: number
   total?: number
-  /** Aprovar e Recusar giram enquanto a Promise devolvida não termina. */
+  /** Approve and Decline spin until the returned Promise settles. */
   onAction?: (action: MobileApprovalAction) => unknown
   className?: string
 }
@@ -124,7 +124,7 @@ function PendingView({
       <div className="mt-4 grid gap-2">
         <Button
           className={tall}
-          pendingAnnouncement="Aprovando"
+          pendingAnnouncement="Approving"
           onClick={() => onAction?.("approve")}
         >
           <span data-show="pending">
@@ -138,23 +138,23 @@ function PendingView({
               className="size-[18px]"
             />
           )}
-          Aprovar
+          Approve
         </Button>
         <Button
           variant="raised"
           className={tall}
-          pendingAnnouncement="Recusando"
+          pendingAnnouncement="Declining"
           onClick={() => onAction?.("reject")}
         >
           <span data-show="pending">
             <Spinner className="size-3.5" />
           </span>
-          Recusar
+          Decline
         </Button>
         <Act
           def={{
             action: "open-conversation",
-            label: "Abrir conversa",
+            label: "Open conversation",
             kind: "ghost",
           }}
           onAction={onAction}
@@ -166,7 +166,7 @@ function PendingView({
   )
 }
 
-/* A folha que abre da notificação: aprovar ou recusar sem abrir a conversa; o resultado ganha o foco. */
+/* The sheet opened from the notification: approve or decline without opening the conversation; the result takes focus. */
 function MobileApproval({
   open: openProp,
   defaultOpen = true,

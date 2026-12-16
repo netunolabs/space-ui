@@ -219,9 +219,9 @@ export const guide: Guide = {
         {
           name: "aria-label",
           type: "string",
-          default: '"Redimensionar"',
+          default: '"Resize"',
           description:
-            "Its name, in Portuguese by default. Say what it resizes, in your app's language.",
+            'Its name, "Resize" by default. Say what it resizes, in your app\'s language.',
         },
         {
           name: "children",
@@ -281,7 +281,7 @@ export const guide: Guide = {
     'While it is modal it follows the WAI-ARIA modal dialog pattern: `aria-modal`, named by `DrawerTitle`, described by `DrawerDescription`, and the trigger has `aria-haspopup="dialog"`.',
     "Opening moves focus inside, Tab stays inside, and Escape closes it and returns focus to the trigger.",
     "Every drag has a keyboard way: Escape or a `DrawerClose` instead of a swipe, and `DrawerHandle` instead of dragging between snap points.",
-    "The grip bar of `showGrip` is hidden from screen readers. `DrawerHandle` is a real button, named “Redimensionar” unless you pass `aria-label`.",
+    "The grip bar of `showGrip` is hidden from screen readers. `DrawerHandle` is a real button, named “Resize” unless you pass `aria-label`.",
     "With reduced motion the sheet fades in and out instead of sliding.",
   ],
 }

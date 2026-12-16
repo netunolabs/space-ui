@@ -23,7 +23,7 @@ import { WorkRow } from "./work-row"
 
 const NOW = "2026-12-10T14:32:00-03:00"
 
-/* A captura sai depois do play: espera a camada terminar de entrar. */
+/* The screenshot comes after the play: it waits for the layer to finish entering. */
 const settle = (node: HTMLElement) =>
   waitFor(() => {
     expect(node).not.toHaveAttribute("data-starting-style")
@@ -34,25 +34,24 @@ const post = (
   <ApprovalPost
     images={[sampleImages[0], sampleImages[2], sampleImages[3]]}
     icon={IconBrandInstagram}
-    meta="@lumicosmeticos · Carrossel com 3 imagens"
-    caption="Presenteie quem você ama com o Kit Natal Lumi: sérum, hidratante e máscara facial numa nécessaire exclusiva. #KitNatalLumi #PresenteDeNatal"
-    previewHref="#previa-do-post"
+    meta="@lumicosmetics · Carousel with 3 images"
+    caption="Treat the ones you love to the Lumi Holiday Kit: serum, moisturizer and face mask in an exclusive pouch. #LumiHolidayKit #HolidayGift"
+    previewHref="#post-preview"
   />
 )
 
 const meta = {
-  title: "AI Chat/Pedidos/Aprovação de ação",
+  title: "AI Chat/Requests/Action approval",
   component: ActionApproval,
   tags: ["autodocs"],
   args: {
-    summary: "Publicar no Instagram @lumicosmeticos",
-    title: "Publicar no Instagram @lumicosmeticos agora",
-    audience: "Visível para 12,4 mil seguidores",
-    approveLabel: "Publicar 1 post",
-    denyLabel: "Não publicar",
-    reasonPrompt: "Não publicar. Quer dizer o motivo ao Community manager?",
-    reasonPlaceholder:
-      "Por exemplo: prefiro publicar depois do Reels de amanhã",
+    summary: "Publish to Instagram @lumicosmetics",
+    title: "Publish to Instagram @lumicosmetics now",
+    audience: "Visible to 12.4K followers",
+    approveLabel: "Publish 1 post",
+    denyLabel: "Don't publish",
+    reasonPrompt: "Don't publish. Want to tell the Community manager why?",
+    reasonPlaceholder: "For example: I'd rather publish after tomorrow's Reel",
     children: post,
     onApprove: fn(),
     onSchedule: fn(),
@@ -90,26 +89,26 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const delegates = [
-  { id: "ana", label: "Ana Ribeiro, da sua equipe", icon: IconUserShare },
-  { id: "cliente", label: "Cliente, por link", icon: IconLink },
+  { id: "ana", label: "Ana Ribeiro, from your team", icon: IconUserShare },
+  { id: "client", label: "Client, by link", icon: IconLink },
 ]
 
-/* O que fica na conversa: o registro do pedido e o recibo (de outros lotes) entram por `resolution`. */
+/* What stays in the conversation: the request record and the receipt come in through `resolution`. */
 const approvedRecord = (
   <>
-    <WorkRow icon={IconLock} verb="Aprovado por você: publicar no Instagram" />
+    <WorkRow icon={IconLock} verb="Approved by you: publish to Instagram" />
     <WorkRow
       icon={IconCircleCheck}
       iconTone="success"
       tone="strong"
-      verb="Publicado no Instagram às 14:33"
+      verb="Published to Instagram at 14:33"
     />
   </>
 )
 
 const declinedRecord = (reason?: string) => (
   <>
-    <WorkRow icon={IconLock} verb="Recusado: publicar no Instagram" />
+    <WorkRow icon={IconLock} verb="Declined: publish to Instagram" />
     {reason && (
       <p className="mr-2 mb-1 ml-[30px] border-l-2 border-border pl-2.5 text-[13px] leading-[18px] text-muted-foreground">
         {reason}
@@ -118,7 +117,7 @@ const declinedRecord = (reason?: string) => (
   </>
 )
 
-/* A conversa de verdade: o app troca o status quando a resposta volta. */
+/* The real conversation: the app changes the status when the answer comes back. */
 function Flow(args: ActionApprovalProps) {
   const [status, setStatus] = React.useState<ApprovalStatus>("pending")
   const [choice, setChoice] = React.useState<ApprovalChoice>()
@@ -147,57 +146,61 @@ function Flow(args: ActionApprovalProps) {
       }
       announcement={
         {
-          approved: "Aprovado. O post foi publicado no Instagram.",
-          declined: "Recusado. Nada foi publicado.",
+          approved: "Approved. The post was published to Instagram.",
+          declined: "Declined. Nothing was published.",
         }[status as "approved" | "declined"]
       }
     />
   )
 }
 
-/* O Tab começa na prévia; o ⋯ pede a outra pessoa, e o Esc fecha só o menu. */
+/* Tab starts at the preview; the ⋯ asks someone else, and Esc closes only the menu. */
 export const WaitingForYou: Story = {
-  name: "Aguardando você",
+  name: "Waiting for you",
   args: { delegates },
   play: async ({ canvas, args }) => {
-    const banner = canvas.getByRole("region", { name: "Aprovação necessária" })
+    const banner = canvas.getByRole("region", { name: "Approval needed" })
     await expect(banner).toHaveAttribute("data-open")
     banner.tabIndex = -1
     banner.focus()
     await userEvent.keyboard("aps{Enter}y")
     banner.removeAttribute("tabindex")
-    canvas.getByRole("button", { name: "Ocultar detalhes" }).focus()
+    canvas.getByRole("button", { name: "Hide details" }).focus()
     await userEvent.keyboard("aps")
     await expect(args.onApprove).not.toHaveBeenCalled()
     await expect(args.onSchedule).not.toHaveBeenCalled()
     await expect(args.onDeny).not.toHaveBeenCalled()
     await expect(banner).toHaveAttribute("data-open")
     await userEvent.tab()
-    await expect(canvas.getByRole("link", { name: "Ver prévia" })).toHaveFocus()
+    await expect(
+      canvas.getByRole("link", { name: "View preview" }),
+    ).toHaveFocus()
     await expect(
       canvas.getByRole("img", { name: sampleImages[0].alt }),
     ).toBeVisible()
 
-    await userEvent.click(canvas.getByRole("button", { name: "Mais opções" }))
+    await userEvent.click(canvas.getByRole("button", { name: "More options" }))
     const page = within(document.body)
     const menu = await page.findByRole("menu")
     await waitFor(() =>
-      expect(within(menu).getByText("Pedir aprovação a…")).toBeVisible(),
+      expect(within(menu).getByText("Ask for approval from…")).toBeVisible(),
     )
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(page.queryByRole("menu")).toBeNull())
     await expect(banner).toHaveAttribute("data-open")
 
-    await userEvent.click(canvas.getByRole("button", { name: "Mais opções" }))
+    await userEvent.click(canvas.getByRole("button", { name: "More options" }))
     await userEvent.click(
-      await page.findByRole("menuitem", { name: "Ana Ribeiro, da sua equipe" }),
+      await page.findByRole("menuitem", {
+        name: "Ana Ribeiro, from your team",
+      }),
     )
     await expect(args.onDelegate).toHaveBeenCalledWith("ana")
 
-    await userEvent.click(canvas.getByRole("button", { name: "Agendar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Schedule" }))
     await expect(args.onSchedule).toHaveBeenCalledOnce()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Publicar 1 post" }),
+      canvas.getByRole("button", { name: "Publish 1 post" }),
     )
     await expect(args.onApprove).toHaveBeenCalledOnce()
   },
@@ -209,66 +212,65 @@ const comment = (user: string, when: string, text: string, reply: string) => (
       {user} <span className="text-faint-foreground">· {when}</span>
     </p>
     <p className="text-muted-foreground">{text}</p>
-    <p className="border-l-2 border-urano pl-2.5 text-foreground">{reply}</p>
+    <p className="border-l-2 border-uranus pl-2.5 text-foreground">{reply}</p>
   </div>
 )
 
-/* Risco baixo: a pessoa pode deixar de ser perguntada nesta conversa. */
+/* Low risk: the person can stop being asked in this conversation. */
 export const LowRisk: Story = {
-  name: "Risco baixo, com não perguntar de novo",
+  name: "Low risk, with don't ask again",
   args: {
-    summary: "Responder 4 comentários no Instagram",
-    title: "Responder 4 comentários no Instagram",
-    audience: "Visível para quem abrir os comentários do post do Kit Natal",
-    approveLabel: "Responder 4 comentários",
-    denyLabel: "Não responder",
-    extraAction: { label: "Revisar um por um", onClick: fn() },
+    summary: "Reply to 4 comments on Instagram",
+    title: "Reply to 4 comments on Instagram",
+    audience:
+      "Visible to anyone who opens the comments of the Holiday Kit post",
+    approveLabel: "Reply to 4 comments",
+    denyLabel: "Don't reply",
+    extraAction: { label: "Review one by one", onClick: fn() },
     onSchedule: undefined,
     dontAskAgain: {
-      label:
-        "Não perguntar de novo para respostas a comentários nesta conversa",
+      label: "Don't ask again for replies to comments in this conversation",
       onCheckedChange: fn(),
     },
     children: (
       <>
         {comment(
           "@carol.lima",
-          "há 20 min",
-          "Quanto tá o kit? Vem com nécessaire?",
-          "Oi, Carol! O Kit Natal sai por R$ 189,90 e já vem com a nécessaire. O link está na bio.",
+          "20 min ago",
+          "How much is the kit? Does it come with the pouch?",
+          "Hi, Carol! The Holiday Kit is $189.90 and already comes with the pouch. The link is in the bio.",
         )}
         {comment(
-          "@joao.pedro",
-          "há 34 min",
-          "Vocês testam em animais?",
-          "Oi, João! Não testamos em animais, e todos os produtos Lumi são veganos.",
+          "@john.peter",
+          "34 min ago",
+          "Do you test on animals?",
+          "Hi, John! We don't test on animals, and all Lumi products are vegan.",
         )}
         <p className="border-t border-border-subtle px-3 py-2 text-[13px] text-muted-foreground">
-          e mais 2 respostas
+          and 2 more replies
         </p>
       </>
     ),
   },
   play: async ({ canvas, args }) => {
-    const box = canvas.getByRole("checkbox", { name: /Não perguntar de novo/ })
-    await userEvent.click(canvas.getByText(/Não perguntar de novo/))
+    const box = canvas.getByRole("checkbox", { name: /Don't ask again/ })
+    await userEvent.click(canvas.getByText(/Don't ask again/))
     await expect(box).toHaveAttribute("aria-checked", "true")
     await expect(box).toHaveAttribute("data-variant", "neutral")
     await expect(args.dontAskAgain?.onCheckedChange).toHaveBeenCalledWith(true)
     await userEvent.click(
-      canvas.getByRole("button", { name: "Revisar um por um" }),
+      canvas.getByRole("button", { name: "Review one by one" }),
     )
     await expect(args.extraAction?.onClick).toHaveBeenCalledOnce()
   },
 }
 
-/* Quem aprova é a Ana: lembrar troca o botão e não deixa lembrar duas vezes. */
+/* Ana is the one who approves: reminding her swaps the button and can't be done twice. */
 export const WaitingForSomeone: Story = {
-  name: "Aguardando outra pessoa",
+  name: "Waiting for someone else",
   args: {
     status: "waiting",
-    audience:
-      "Pedido enviado para Ana Ribeiro. Você recebe um aviso quando ela responder.",
+    audience: "Request sent to Ana Ribeiro. You get a notice when she answers.",
     waitingFor: {
       name: "Ana Ribeiro",
       sentAt: "2026-12-10T12:32:00-03:00",
@@ -290,28 +292,28 @@ export const WaitingForSomeone: Story = {
     )
   },
   play: async ({ canvas, canvasElement, args }) => {
-    const toggle = canvas.getByRole("button", { name: /Aguardando Ana/ })
-    await expect(toggle).toHaveTextContent("Aguardando Ana · enviado há 2 h")
+    const toggle = canvas.getByRole("button", { name: /Waiting for Ana/ })
+    await expect(toggle).toHaveTextContent("Waiting for Ana · sent 2 h ago")
     await expect(
-      canvas.getByRole("region", { name: "Aguardando Ana" }),
+      canvas.getByRole("region", { name: "Waiting for Ana" }),
     ).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Lembrar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Remind" }))
     await expect(args.onRemind).toHaveBeenCalledOnce()
-    const sent = canvas.getByRole("button", { name: "Lembrete enviado" })
+    const sent = canvas.getByRole("button", { name: "Reminder sent" })
     await expect(sent).toHaveAttribute("aria-disabled", "true")
     await expect(
       canvasElement.querySelector("[data-slot=request-live]"),
-    ).toHaveTextContent("Lembrete enviado para Ana.")
+    ).toHaveTextContent("Reminder sent to Ana.")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Cancelar pedido" }),
+      canvas.getByRole("button", { name: "Cancel request" }),
     )
     await expect(args.onCancelRequest).toHaveBeenCalledOnce()
   },
 }
 
-/* Pedir a outra pessoa e cancelar o pedido trocam os botões: o foco vai ao cabeçalho, que diz a etapa nova. */
+/* Asking someone else and canceling the request swap the buttons: the focus goes to the header, which names the new step. */
 export const StepKeepsFocus: Story = {
-  name: "Trocar de etapa leva o foco ao cabeçalho",
+  name: "Changing steps moves the focus to the header",
   args: { delegates, children: undefined },
   render: function Render(args) {
     const [status, setStatus] = React.useState<ApprovalStatus>("pending")
@@ -326,29 +328,31 @@ export const StepKeepsFocus: Story = {
     )
   },
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Mais opções" }))
+    await userEvent.click(canvas.getByRole("button", { name: "More options" }))
     const page = within(document.body)
     await userEvent.click(
-      await page.findByRole("menuitem", { name: "Ana Ribeiro, da sua equipe" }),
+      await page.findByRole("menuitem", {
+        name: "Ana Ribeiro, from your team",
+      }),
     )
     const waiting = await canvas.findByRole("button", {
-      name: /Aguardando Ana/,
+      name: /Waiting for Ana/,
     })
     await waitFor(() => expect(waiting).toHaveFocus())
 
-    canvas.getByRole("button", { name: "Cancelar pedido" }).focus()
+    canvas.getByRole("button", { name: "Cancel request" }).focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
       expect(
-        canvas.getByRole("button", { name: "Aprovação necessária" }),
+        canvas.getByRole("button", { name: "Approval needed" }),
       ).toHaveFocus(),
     )
   },
 }
 
-/* A volta fica no botão escolhido; os outros desligam, sem tirar o foco do lugar. */
+/* The spinner stays on the chosen button; the others turn off, without moving the focus. */
 export const Resolving: Story = {
-  name: "Resolvendo",
+  name: "Resolving",
   args: {
     status: "resolving",
     choice: "approve",
@@ -357,12 +361,12 @@ export const Resolving: Story = {
   },
   play: async ({ canvas, args }) => {
     await expect(
-      canvas.getByRole("region", { name: "Aprovação necessária" }),
+      canvas.getByRole("region", { name: "Approval needed" }),
     ).toHaveAttribute("aria-busy", "true")
-    const publish = canvas.getByRole("button", { name: "Publicar 1 post" })
+    const publish = canvas.getByRole("button", { name: "Publish 1 post" })
     await expect(publish).toHaveAttribute("data-busy")
     await expect(publish.querySelector("[data-slot=spinner]")).not.toBeNull()
-    for (const name of ["Não publicar", "Agendar", "Publicar 1 post"])
+    for (const name of ["Don't publish", "Schedule", "Publish 1 post"])
       await expect(canvas.getByRole("button", { name })).toHaveAttribute(
         "aria-disabled",
         "true",
@@ -374,47 +378,47 @@ export const Resolving: Story = {
   },
 }
 
-/* Aprovar troca a faixa pelo registro e pelo recibo, e o leitor de tela ouve o resultado. */
+/* Approving swaps the banner for the record and the receipt, and screen readers hear the result. */
 export const Approved: Story = {
-  name: "Aprovada",
+  name: "Approved",
   args: { children: undefined },
   render: (args) => <Flow {...args} />,
   play: async ({ canvas, args }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Publicar 1 post" }),
+      canvas.getByRole("button", { name: "Publish 1 post" }),
     )
     await expect(args.onApprove).toHaveBeenCalledOnce()
     await expect(
-      canvas.getByRole("button", { name: "Publicar 1 post" }),
+      canvas.getByRole("button", { name: "Publish 1 post" }),
     ).toHaveAttribute("data-busy")
-    const receipt = await canvas.findByText("Publicado no Instagram às 14:33")
+    const receipt = await canvas.findByText("Published to Instagram at 14:33")
     await expect(receipt).toBeVisible()
     await expect(
-      canvas.queryByRole("region", { name: "Aprovação necessária" }),
+      canvas.queryByRole("region", { name: "Approval needed" }),
     ).toBeNull()
     await waitFor(() =>
       expect(document.activeElement).toHaveAttribute("data-status", "approved"),
     )
     await expect(
       canvas
-        .getByText("Aprovado. O post foi publicado no Instagram.")
+        .getByText("Approved. The post was published to Instagram.")
         .closest("[data-slot=request-live]"),
     ).toHaveAttribute("aria-live", "polite")
   },
 }
 
-const reasonPrompt = "Não publicar. Quer dizer o motivo ao Community manager?"
-const reasonText = "Prefiro publicar depois do Reels de amanhã, às 18h."
+const reasonPrompt = "Don't publish. Want to tell the Community manager why?"
+const reasonText = "I'd rather publish after tomorrow's Reel, at 18:00."
 
-/* O campo do motivo leva o nome da pergunta e fica com o foco; o Alt+A dentro dele não pula para a faixa. */
+/* The reason field is named by the question and keeps the focus; Alt+A inside it doesn't jump to the banner. */
 export const WritingReason: Story = {
-  name: "Recusada: escrevendo o motivo",
+  name: "Declined: writing the reason",
   render: (args) => <Flow {...args} />,
   play: async ({ canvas, args }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Não publicar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Don't publish" }))
     const field = canvas.getByRole("textbox", { name: reasonPrompt })
     await waitFor(() => expect(field).toHaveFocus())
-    await expect(field).toHaveAccessibleDescription("Opcional")
+    await expect(field).toHaveAccessibleDescription("Optional")
     await userEvent.keyboard("{Alt>}a{/Alt}")
     await expect(field).toHaveFocus()
     await userEvent.clear(field)
@@ -423,38 +427,38 @@ export const WritingReason: Story = {
   },
 }
 
-/* Recusar abre o motivo, com o foco no campo; o motivo vai para o agente e fica citado no registro. */
+/* Declining opens the reason, with the focus on the field; the reason goes to the agent and is quoted in the record. */
 export const DeclinedWithNote: Story = {
-  name: "Recusada com nota",
+  name: "Declined with a note",
   render: (args) => <Flow {...args} />,
   play: async ({ canvas, args }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Não publicar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Don't publish" }))
     const field = canvas.getByRole("textbox", { name: reasonPrompt })
     await waitFor(() => expect(field).toHaveFocus())
     await userEvent.type(field, reasonText)
-    await userEvent.click(canvas.getByRole("button", { name: "Enviar motivo" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Send reason" }))
     await expect(args.onDeny).toHaveBeenCalledWith(reasonText)
     await expect(
-      canvas.getByRole("button", { name: "Enviar motivo" }),
+      canvas.getByRole("button", { name: "Send reason" }),
     ).toHaveAttribute("data-busy")
     await expect(
-      canvas.getByRole("button", { name: "Pular" }),
+      canvas.getByRole("button", { name: "Skip" }),
     ).not.toHaveAttribute("data-busy")
     await expect(
-      await canvas.findByText("Recusado: publicar no Instagram"),
+      await canvas.findByText("Declined: publish to Instagram"),
     ).toBeVisible()
     await expect(canvas.getByText(reasonText)).toBeVisible()
     await expect(
       canvas
-        .getByText("Recusado. Nada foi publicado.")
+        .getByText("Declined. Nothing was published.")
         .closest("[data-slot=request-live]"),
     ).toHaveAttribute("aria-live", "polite")
   },
 }
 
-/* O pedido muda por fora (expira, volta a pendente) com o motivo aberto: o cartão segue o status novo. */
+/* The request changes from outside (expires, goes back to pending) with the reason open: the card follows the new status. */
 export const ReasonThenExpired: Story = {
-  name: "Expira enquanto escreve o motivo",
+  name: "Expires while writing the reason",
   render: function Render(args) {
     const [status, setStatus] = React.useState<ApprovalStatus>("pending")
     return (
@@ -462,59 +466,59 @@ export const ReasonThenExpired: Story = {
         <ActionApproval {...args} status={status} />
         <div className="flex gap-2">
           <button type="button" onClick={() => setStatus("expired")}>
-            Expirar o pedido
+            Expire the request
           </button>
           <button type="button" onClick={() => setStatus("pending")}>
-            Reabrir o pedido
+            Reopen the request
           </button>
         </div>
       </div>
     )
   },
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Não publicar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Don't publish" }))
     await expect(
       canvas.getByRole("textbox", { name: reasonPrompt }),
     ).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Expirar o pedido" }),
+      canvas.getByRole("button", { name: "Expire the request" }),
     )
     await expect(canvas.queryByRole("textbox")).toBeNull()
     await expect(
-      canvas.getByRole("button", { name: "Escolher outro horário" }),
+      canvas.getByRole("button", { name: "Pick another time" }),
     ).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Reabrir o pedido" }),
+      canvas.getByRole("button", { name: "Reopen the request" }),
     )
     await expect(canvas.queryByRole("textbox")).toBeNull()
     await expect(
-      canvas.getByRole("button", { name: "Publicar 1 post" }),
+      canvas.getByRole("button", { name: "Publish 1 post" }),
     ).toBeVisible()
   },
 }
 
-/* Ver prévia rola a conversa até o bloco da prévia e leva o foco para ele, sem mexer no endereço da página. */
+/* View preview scrolls the conversation to the preview block and focuses it, without touching the page URL. */
 export const PreviewJump: Story = {
-  name: "Ver prévia leva ao bloco",
+  name: "View preview goes to the block",
   render: (args) => (
     <div className="h-[420px] overflow-auto">
       <ActionApproval {...args} />
       <div className="h-[640px]" />
       <div
-        id="previa-do-post"
+        id="post-preview"
         className="rounded-xl border border-border p-3 text-sm text-foreground"
       >
-        Prévia do carrossel do Kit Natal
+        Preview of the Holiday Kit carousel
       </div>
       <div className="h-[200px]" />
     </div>
   ),
   play: async ({ canvas }) => {
-    const target = canvas.getByText("Prévia do carrossel do Kit Natal")
+    const target = canvas.getByText("Preview of the Holiday Kit carousel")
     const scroller = target.parentElement as HTMLElement
     await expect(scroller.scrollTop).toBe(0)
     const hash = window.location.hash
-    await userEvent.click(canvas.getByRole("link", { name: "Ver prévia" }))
+    await userEvent.click(canvas.getByRole("link", { name: "View preview" }))
     await waitFor(() => {
       const box = target.getBoundingClientRect()
       const view = scroller.getBoundingClientRect()
@@ -527,17 +531,17 @@ export const PreviewJump: Story = {
   },
 }
 
-/* Um `%` solto no id não é escape válido: o link acha o bloco assim mesmo, e o tabindex sai quando o foco vai embora. */
+/* A lone `%` in the id is not a valid escape: the link still finds the block, and the tabindex goes away on blur. */
 export const PreviewJumpPercent: Story = {
-  name: "Ver prévia com % no id do bloco",
+  name: "View preview with % in the block id",
   args: {
     children: (
       <ApprovalPost
         images={[sampleImages[0]]}
         icon={IconBrandInstagram}
-        meta="@lumicosmeticos · Post único"
-        caption="Kit Natal com 50% na segunda unidade. #KitNatalLumi"
-        previewHref="#kit-natal-50%"
+        meta="@lumicosmetics · Single post"
+        caption="Holiday Kit with 50% off the second one. #LumiHolidayKit"
+        previewHref="#holiday-kit-50%"
       />
     ),
   },
@@ -545,17 +549,17 @@ export const PreviewJumpPercent: Story = {
     <div className="grid gap-3">
       <ActionApproval {...args} />
       <div
-        id="kit-natal-50%"
+        id="holiday-kit-50%"
         className="rounded-xl border border-border p-3 text-sm text-foreground"
       >
-        Prévia do post de 50%
+        Preview of the 50% post
       </div>
     </div>
   ),
   play: async ({ canvas }) => {
-    const target = canvas.getByText("Prévia do post de 50%")
+    const target = canvas.getByText("Preview of the 50% post")
     const hash = window.location.hash
-    await userEvent.click(canvas.getByRole("link", { name: "Ver prévia" }))
+    await userEvent.click(canvas.getByRole("link", { name: "View preview" }))
     await expect(target).toHaveFocus()
     await expect(window.location.hash).toBe(hash)
     target.blur()
@@ -563,119 +567,114 @@ export const PreviewJumpPercent: Story = {
   },
 }
 
-/* Expirada: nada saiu, e dá para escolher outro horário. */
+/* Expired: nothing went out, and another time can be picked. */
 export const Expired: Story = {
-  name: "Expirada",
+  name: "Expired",
   args: {
     status: "expired",
-    summary: "Publicar no Instagram às 12:00",
-    title: "Publicar no Instagram @lumicosmeticos às 12:00",
-    audience: "O horário passou sem resposta, então nada foi publicado.",
+    summary: "Publish to Instagram at 12:00",
+    title: "Publish to Instagram @lumicosmetics at 12:00",
+    audience: "The time passed without an answer, so nothing was published.",
     children: undefined,
   },
   play: async ({ canvas, args }) => {
     await expect(
-      canvas.getByRole("region", { name: "Aprovação expirada" }),
+      canvas.getByRole("region", { name: "Approval expired" }),
     ).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Escolher outro horário" }),
+      canvas.getByRole("button", { name: "Pick another time" }),
     )
     await expect(args.onSchedule).toHaveBeenCalledOnce()
-    await userEvent.click(canvas.getByRole("button", { name: "Dispensar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Dismiss" }))
     await expect(args.onDismiss).toHaveBeenCalledOnce()
   },
 }
 
-/* O erro fica na caixa da faixa, ligado ao cabeçalho, e o sim vira "Tentar de novo". */
+/* The error stays in the banner box, tied to the header, and the yes becomes "Try again". */
 export const ApplyError: Story = {
-  name: "Erro ao aplicar",
+  name: "Error while applying",
   args: {
     status: "error",
-    summary: "Pausar o Alcance amplo",
-    title: "Pausar a campanha Alcance amplo no Meta Ads agora",
-    audience: "Os anúncios param de aparecer. Dá para retomar quando quiser.",
-    approveLabel: "Pausar campanha",
-    denyLabel: "Não pausar",
+    summary: "Pause Broad reach",
+    title: "Pause the Broad reach campaign on Meta Ads now",
+    audience: "The ads stop showing. You can resume whenever you want.",
+    approveLabel: "Pause campaign",
+    denyLabel: "Don't pause",
     error:
-      "O Meta Ads não respondeu e nada foi pausado. Tente de novo em alguns minutos.",
+      "Meta Ads didn't respond and nothing was paused. Try again in a few minutes.",
     children: (
       <ApprovalFacts
         items={[
-          { label: "Campanha", value: "Alcance amplo · Natal 2026" },
-          { label: "Gasto hoje", value: "R$ 412,30 de R$ 600,00" },
-          { label: "Atualizado", value: "hoje, 14:20" },
+          { label: "Campaign", value: "Broad reach · Holiday 2026" },
+          { label: "Spent today", value: "$412.30 of $600.00" },
+          { label: "Updated", value: "today, 14:20" },
         ]}
       />
     ),
   },
   play: async ({ canvas, args }) => {
-    const error = canvas.getByText(/O Meta Ads não respondeu/)
+    const error = canvas.getByText(/Meta Ads didn't respond/)
     await expect(error.parentElement).toHaveAttribute("aria-live", "polite")
-    const toggle = canvas.getByRole("button", { name: "Aprovação necessária" })
+    const toggle = canvas.getByRole("button", { name: "Approval needed" })
     await expect(toggle).toHaveAttribute("aria-describedby", error.id)
-    await expect(canvas.queryByRole("button", { name: "Agendar" })).toBeNull()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await expect(canvas.queryByRole("button", { name: "Schedule" })).toBeNull()
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await expect(args.onRetry).toHaveBeenCalledOnce()
   },
 }
 
-/* Um `error` vazio (null, false) vindo do app não é falha: o sim e o Agendar continuam no lugar. */
+/* An empty `error` (null, false) from the app is not a failure: the yes and Schedule stay in place. */
 export const EmptyError: Story = {
-  name: "Sem erro (error vazio)",
+  name: "No error (empty error)",
   args: { error: null, children: undefined },
   play: async ({ canvas, args }) => {
-    await expect(
-      canvas.queryByRole("button", { name: "Tentar de novo" }),
-    ).toBeNull()
-    await expect(canvas.getByRole("button", { name: "Agendar" })).toBeVisible()
+    await expect(canvas.queryByRole("button", { name: "Try again" })).toBeNull()
+    await expect(canvas.getByRole("button", { name: "Schedule" })).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Publicar 1 post" }),
+      canvas.getByRole("button", { name: "Publish 1 post" }),
     )
     await expect(args.onApprove).toHaveBeenCalledOnce()
     await expect(args.onRetry).not.toHaveBeenCalled()
   },
 }
 
-/* Acima de um valor, o sim abre a confirmação que repete a mudança; só o confirmar responde. */
+/* Above a certain amount, the yes opens a confirmation that repeats the change; only confirming answers. */
 export const Confirmation: Story = {
-  name: "Confirmação acima do limite",
+  name: "Confirmation above the limit",
   args: {
-    summary: "Trocar a imagem do Kit Natal",
-    title: "Trocar a imagem dos 12 anúncios do Kit Natal",
-    audience: "Os anúncios voltam para a revisão do Meta Ads",
-    approveLabel: "Trocar em 12 anúncios",
-    denyLabel: "Não trocar",
+    summary: "Change the Holiday Kit image",
+    title: "Change the image of the 12 Holiday Kit ads",
+    audience: "The ads go back to Meta Ads review",
+    approveLabel: "Change in 12 ads",
+    denyLabel: "Don't change",
     onSchedule: undefined,
-    extraAction: { label: "Ver anúncios", icon: IconPhoto, onClick: fn() },
+    extraAction: { label: "View ads", icon: IconPhoto, onClick: fn() },
     children: undefined,
     confirmation: {
-      title: "Trocar a imagem em 12 anúncios?",
-      description:
-        "Vai alterar 12 anúncios no Meta Ads, que voltam para a revisão.",
-      confirmLabel: "Trocar imagem",
+      title: "Change the image in 12 ads?",
+      description: "This changes 12 ads on Meta Ads, which go back to review.",
+      confirmLabel: "Change image",
     },
   },
   play: async ({ canvas, args }) => {
     const approve = canvas.getByRole("button", {
-      name: "Trocar em 12 anúncios",
+      name: "Change in 12 ads",
     })
     const page = within(document.body)
     const findDialog = () =>
       page.findByRole("alertdialog", {
-        name: "Trocar a imagem em 12 anúncios?",
+        name: "Change the image in 12 ads?",
       })
     await userEvent.click(approve)
     await userEvent.click(
-      within(await findDialog()).getByRole("button", { name: "Voltar" }),
+      within(await findDialog()).getByRole("button", { name: "Back" }),
     )
     await waitFor(() => expect(page.queryByRole("alertdialog")).toBeNull())
     await expect(args.onApprove).not.toHaveBeenCalled()
 
     await userEvent.click(approve)
     await userEvent.click(
-      within(await findDialog()).getByRole("button", { name: "Trocar imagem" }),
+      within(await findDialog()).getByRole("button", { name: "Change image" }),
     )
     await waitFor(() => expect(args.onApprove).toHaveBeenCalledOnce())
     await waitFor(() => expect(page.queryByRole("alertdialog")).toBeNull())
@@ -689,37 +688,37 @@ const suggestions = [
   {
     date: "2026-12-11",
     time: "18:00",
-    reason: "seu público mais ativo",
+    reason: "your most active audience",
     activity: 1,
   },
   {
     date: "2026-12-12",
     time: "10:00",
-    reason: "bom alcance no fim de semana",
+    reason: "good reach on weekends",
     activity: 0.78,
   },
   {
     date: "2026-12-13",
     time: "19:30",
-    reason: "muitos salvamentos à noite",
+    reason: "lots of saves at night",
     activity: 0.64,
   },
 ]
 
-/* Com o seletor, o "Agendar" abre o popover de agendar-publicacao; escolher responde com o horário. */
+/* With the picker, "Schedule" opens the schedule-post popover; picking answers with the time. */
 export const ScheduleFromRequest: Story = {
-  name: "Agendar a partir do pedido",
+  name: "Schedule from the request",
   args: { schedulePicker: { now: NOW, suggestions } },
   play: async ({ canvas, args }) => {
-    const trigger = canvas.getByRole("button", { name: "Agendar" })
+    const trigger = canvas.getByRole("button", { name: "Schedule" })
     await userEvent.click(trigger)
     const page = within(document.body)
     const dialog = await page.findByRole("dialog", {
-      name: "Agendar publicação",
+      name: "Schedule post",
     })
     await userEvent.click(within(dialog).getAllByRole("radio")[0])
     await userEvent.click(
-      within(dialog).getByRole("button", { name: "Agendar" }),
+      within(dialog).getByRole("button", { name: "Schedule" }),
     )
     await expect(args.onSchedule).toHaveBeenCalledWith({
       date: "2026-12-11",
@@ -728,29 +727,27 @@ export const ScheduleFromRequest: Story = {
     await waitFor(() => expect(dialog).not.toBeInTheDocument())
     await expect(trigger).toHaveFocus()
     await userEvent.click(trigger)
-    await settle(
-      await page.findByRole("dialog", { name: "Agendar publicação" }),
-    )
+    await settle(await page.findByRole("dialog", { name: "Schedule post" }))
   },
 }
 
-/* O ⋯ abre "Pedir aprovação a…", com a equipe e o cliente por link. */
+/* The ⋯ opens "Ask for approval from…", with the team and the client by link. */
 export const DelegateMenuOpen: Story = {
-  name: "Pedir aprovação a outra pessoa",
+  name: "Ask someone else for approval",
   args: { delegates },
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Mais opções" }))
+    await userEvent.click(canvas.getByRole("button", { name: "More options" }))
     const menu = await within(document.body).findByRole("menu")
     await settle(menu)
     await expect(
-      within(menu).getByRole("menuitem", { name: "Cliente, por link" }),
+      within(menu).getByRole("menuitem", { name: "Client, by link" }),
     ).toBeVisible()
   },
 }
 
-/* Ao abrir uma conversa com pedidos já respondidos, o registro fica no lugar e não puxa o foco. */
+/* When a conversation opens with requests already answered, the record stays in place and doesn't pull the focus. */
 export const AlreadyApproved: Story = {
-  name: "Aprovada, ao abrir a conversa",
+  name: "Approved, on opening the conversation",
   args: {
     status: "approved",
     resolution: approvedRecord,
@@ -758,7 +755,7 @@ export const AlreadyApproved: Story = {
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(
-      canvas.getByText("Publicado no Instagram às 14:33"),
+      canvas.getByText("Published to Instagram at 14:33"),
     ).toBeVisible()
     const record = canvasElement.querySelector("[data-status=approved]")
     await new Promise((done) => window.setTimeout(done, 100))
@@ -766,9 +763,9 @@ export const AlreadyApproved: Story = {
   },
 }
 
-/* Num celular, os botões da direita quebram juntos e o primário fica à direita; o post mostra 1 imagem. */
+/* On a phone, the buttons on the right wrap together and the primary stays on the right; the post shows 1 image. */
 export const Phone: Story = {
-  name: "No celular (360px)",
+  name: "On a phone (360px)",
   args: { delegates },
   render: (args) => (
     <div className="w-[296px]">
@@ -776,9 +773,9 @@ export const Phone: Story = {
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const banner = canvas.getByRole("region", { name: "Aprovação necessária" })
+    const banner = canvas.getByRole("region", { name: "Approval needed" })
     await expect(banner.scrollWidth).toBeLessThanOrEqual(banner.clientWidth)
-    const publish = canvas.getByRole("button", { name: "Publicar 1 post" })
+    const publish = canvas.getByRole("button", { name: "Publish 1 post" })
     const footer = publish.closest(
       "[data-slot=chat-card-footer]",
     ) as HTMLElement
@@ -795,16 +792,16 @@ export const Phone: Story = {
 
 let consoleError: ReturnType<typeof spyOn> | undefined
 
-/* O carrossel pode repetir uma imagem: cada miniatura é uma, sem chave repetida para o React. */
+/* The carousel can repeat an image: each thumbnail is its own, with no repeated key for React. */
 export const RepeatedImage: Story = {
-  name: "Carrossel com imagem repetida",
+  name: "Carousel with a repeated image",
   args: {
     children: (
       <ApprovalPost
         images={[sampleImages[0], sampleImages[0], sampleImages[3]]}
         icon={IconBrandInstagram}
-        meta="@lumicosmeticos · Carrossel com 3 imagens"
-        caption="A capa volta no fim do carrossel. #KitNatalLumi"
+        meta="@lumicosmetics · Carousel with 3 images"
+        caption="The cover comes back at the end of the carousel. #LumiHolidayKit"
       />
     ),
   },
@@ -824,12 +821,12 @@ export const RepeatedImage: Story = {
   },
 }
 
-/* Um pedido que volta com a conversa passa `announce={false}` e não é lido de novo. */
+/* A request that comes back with the conversation passes `announce={false}` and is not read again. */
 export const Restored: Story = {
-  name: "Restaurado com a conversa",
+  name: "Restored with the conversation",
   args: { announce: false },
   play: async ({ canvas }) => {
-    const banner = canvas.getByRole("region", { name: "Aprovação necessária" })
+    const banner = canvas.getByRole("region", { name: "Approval needed" })
     await new Promise((resolve) => window.setTimeout(resolve, 400))
     await expect(
       banner.querySelector("[data-slot=request-banner-announcer]")?.textContent,

@@ -14,32 +14,32 @@ const log: { icon: Icon; tone: IconBoxTone; text: string }[] = [
   {
     icon: IconFileAnalytics,
     tone: "foreground",
-    text: "Relatório de novembro da @lumicosmeticos",
+    text: "November report for @lumicosmetics",
   },
   {
     icon: IconMessageCircle,
     tone: "default",
-    text: "Leu 24 comentários novos",
+    text: "Read 24 new comments",
   },
   {
     icon: IconPlayerSkipForward,
     tone: "faint",
-    text: "Pulou o Story de bastidores, que já saiu ontem",
+    text: "Skipped the behind-the-scenes Story, which already went out yesterday",
   },
   {
     icon: IconCircleCheck,
     tone: "success",
-    text: "Publicou o carrossel do Kit Natal",
+    text: "Published the Holiday Kit carousel",
   },
   {
     icon: IconHandStop,
     tone: "warning",
-    text: "Precisa da sua aprovação para gastar R$ 800",
+    text: "Needs your approval to spend $800",
   },
   {
     icon: IconAlertTriangle,
     tone: "danger",
-    text: "Não publicou o Reels: o vídeo passa de 90 s",
+    text: "Didn't publish the Reel: the video is longer than 90 s",
   },
 ]
 

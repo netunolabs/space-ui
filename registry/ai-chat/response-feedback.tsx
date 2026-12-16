@@ -27,7 +27,7 @@ type FeedbackRating = "up" | "down"
 type FeedbackReason = {
   value: string
   label: string
-  /** Escolhido, mostra o link para o guia da marca. */
+  /** When picked, shows the link to the brand guide. */
   brandGuide?: boolean
 }
 
@@ -36,12 +36,12 @@ type FeedbackSubmission = { reasons: string[]; comment: string }
 type FeedbackPhase = "closed" | "open" | "sending" | "failed" | "sent"
 
 const feedbackReasons: FeedbackReason[] = [
-  { value: "brand-tone", label: "Tom errado para a marca", brandGuide: true },
-  { value: "wrong-info", label: "Informação errada" },
-  { value: "ignored-request", label: "Não seguiu o pedido" },
-  { value: "outdated", label: "Dados desatualizados" },
-  { value: "too-long", label: "Muito longo" },
-  { value: "other", label: "Outro" },
+  { value: "brand-tone", label: "Wrong tone for the brand", brandGuide: true },
+  { value: "wrong-info", label: "Wrong information" },
+  { value: "ignored-request", label: "Didn't follow the request" },
+  { value: "outdated", label: "Outdated data" },
+  { value: "too-long", label: "Too long" },
+  { value: "other", label: "Other" },
 ]
 
 type FocusTarget = "chip" | "thumb" | "undo" | "retry" | null
@@ -50,7 +50,7 @@ type FeedbackContextValue = {
   id: string
   rating: FeedbackRating | null
   phase: FeedbackPhase
-  /** O último envio falhou: o aviso fica, também durante a nova tentativa. */
+  /** The last send failed: the notice stays, also during the new attempt. */
   failed: boolean
   picked: string[]
   comment: string
@@ -70,12 +70,12 @@ function useFeedback() {
   const context = React.useContext(FeedbackContext)
   if (!context)
     throw new Error(
-      "FeedbackThumbs e FeedbackPanel vão dentro de ResponseFeedback",
+      "FeedbackThumbs and FeedbackPanel go inside ResponseFeedback",
     )
   return context
 }
 
-/* O foco segue a ação depois do render; depois de um envio, só vai ao "Desfazer" ou ao "Tentar de novo" se ficou perdido. */
+/* The focus follows the action after the render; after a send, it only goes to "Undo" or "Try again" if it was lost. */
 function useFocusAfterRender(id: string) {
   const next = React.useRef<FocusTarget>(null)
   React.useEffect(() => {
@@ -100,8 +100,8 @@ type PanelFlowOptions = {
   say: (message: string) => void
 }
 
-/* Um envio por vez: Cmd+Enter, o clique e o "Tentar de novo" esperam o anterior. Fechar ou
-   trocar a avaliação invalida a resposta de um envio que ainda corre. */
+/* One send at a time: Cmd+Enter, the click and "Try again" wait for the previous one.
+   Closing or changing the rating voids a send still running. */
 function usePanelFlow({ onSubmit, focusNext, say }: PanelFlowOptions) {
   const [phase, setPhase] = React.useState<FeedbackPhase>("closed")
   const [failed, setFailed] = React.useState(false)
@@ -110,7 +110,7 @@ function usePanelFlow({ onSubmit, focusNext, say }: PanelFlowOptions) {
   const attempt = React.useRef(0)
   const busy = React.useRef(false)
 
-  /* Com `keep`, fecha sem perder os motivos nem o aviso de falha. */
+  /* With `keep`, closes without losing the reasons or the failure notice. */
   const reset = React.useCallback((next: FeedbackPhase, keep = false) => {
     attempt.current += 1
     busy.current = false
@@ -126,15 +126,15 @@ function usePanelFlow({ onSubmit, focusNext, say }: PanelFlowOptions) {
     setPhase(ok ? "sent" : "failed")
     setFailed(!ok)
     focusNext.current = ok ? "undo" : "retry"
-    say(ok ? "Feedback enviado" : "Não deu para enviar o feedback")
+    say(ok ? "Feedback sent" : "The feedback couldn't be sent")
   }
   const submit = () => {
     if (busy.current) return
     busy.current = true
     const mine = attempt.current
     setPhase("sending")
-    say("Enviando o feedback")
-    /* Um onSubmit que lança erro na hora vira falha, e não deixa o painel enviando para sempre. */
+    say("Sending the feedback")
+    /* An onSubmit that throws right away becomes a failure and doesn't leave the panel sending forever. */
     new Promise((resolve) =>
       resolve(onSubmit?.({ reasons: picked, comment: comment.trim() })),
     ).then(
@@ -158,17 +158,17 @@ type ResponseFeedbackProps = {
   value?: FeedbackRating | null
   defaultValue?: FeedbackRating | null
   onValueChange?: (rating: FeedbackRating | null) => void
-  /** Os motivos do "Não gostei". Uma Promise rejeitada mostra "Não deu para enviar". */
+  /** The reasons for "Bad reply". A rejected Promise shows "Couldn't send". */
   onSubmit?: (feedback: FeedbackSubmission) => unknown
   onUndo?: () => void
   reasons?: FeedbackReason[]
-  /** O link "Atualizar o guia da marca", quando um motivo de marca é escolhido. */
+  /** The "Update the brand guide" link, when a brand reason is picked. */
   brandGuideHref?: string
   children: React.ReactNode
 }
 
-/* O estado da avaliação. `FeedbackThumbs` vai na barra de ações e `FeedbackPanel` abaixo da
-   mensagem: no DOM eles ficam longe, por isso se ligam por contexto. */
+/* The rating state. `FeedbackThumbs` goes in the action bar and `FeedbackPanel` below the
+   message: they sit far apart in the DOM, so context links them. */
 function ResponseFeedback({
   value,
   defaultValue = null,
@@ -212,8 +212,8 @@ function ResponseFeedback({
       if (on && next === "down") focusNext.current = "chip"
       say(
         on
-          ? `Marcada como ${next === "up" ? "útil" : "não útil"}`
-          : "Avaliação removida",
+          ? `Marked as ${next === "up" ? "helpful" : "not helpful"}`
+          : "Rating removed",
       )
     },
     toggleReason: (reason) =>
@@ -231,7 +231,7 @@ function ResponseFeedback({
       reset("closed")
       onUndo?.()
       focusNext.current = "thumb"
-      say("Feedback desfeito")
+      say("Feedback undone")
     },
   }
 
@@ -244,16 +244,21 @@ function ResponseFeedback({
 }
 
 const thumbs = [
-  { value: "up", label: "Gostei", icon: IconThumbUp, on: IconThumbUpFilled },
+  {
+    value: "up",
+    label: "Good reply",
+    icon: IconThumbUp,
+    on: IconThumbUpFilled,
+  },
   {
     value: "down",
-    label: "Não gostei",
+    label: "Bad reply",
     icon: IconThumbDown,
     on: IconThumbDownFilled,
   },
 ] as const
 
-/* Marcado, o polegar fica cheio na cor do texto, sem fundo: a cor não é o único sinal. */
+/* When pressed, the thumb is filled in the text color, with no background: color isn't the only cue. */
 function FeedbackThumbs() {
   const { id, rating, rate } = useFeedback()
   return thumbs.map(({ value, label, icon, on }) => (
@@ -272,13 +277,13 @@ function FeedbackThumbs() {
   ))
 }
 
-/* O link de texto no tom da frase (cinza ou vermelho): o sublinhado segue a cor do texto. */
+/* The text link in the tone of the sentence (gray or red): the underline follows the text color. */
 const textButton = cn(
   textLink,
   "font-medium text-current decoration-current/35 aria-disabled:cursor-progress aria-disabled:opacity-50",
 )
 
-/* O painel fica dentro da mensagem: os botões têm 28px, menores que os 32px dos pedidos. */
+/* The panel sits inside the message: the buttons are 28px, smaller than the 32px of the requests. */
 const footButton = "px-2 text-sm has-[>svg]:px-2"
 
 function SentNote({ className }: { className?: string }) {
@@ -291,14 +296,14 @@ function SentNote({ className }: { className?: string }) {
         className,
       )}
     >
-      Feedback enviado ·{" "}
+      Feedback sent ·{" "}
       <button
         id={`${id}-undo`}
         type="button"
         className={textButton}
         onClick={undo}
       >
-        Desfazer
+        Undo
       </button>
     </p>
   )
@@ -309,7 +314,7 @@ function FailedNote() {
   return (
     <p className="mr-auto flex items-center gap-1 text-xs leading-4 text-status-danger-text">
       <IconAlertCircle aria-hidden="true" stroke={1.75} className="size-3" />
-      Não deu para enviar ·{" "}
+      Couldn't send ·{" "}
       <button
         id={`${id}-retry`}
         type="button"
@@ -317,7 +322,7 @@ function FailedNote() {
         className={textButton}
         onClick={submit}
       >
-        Tentar de novo
+        Try again
       </button>
     </p>
   )
@@ -325,7 +330,7 @@ function FailedNote() {
 
 type FeedbackPanelProps = Omit<React.ComponentProps<"section">, "children">
 
-/* Abre embaixo da mensagem, não num modal. Esc fecha e mantém o "Não gostei"; Cmd+Enter envia. */
+/* Opens below the message, not in a modal. Esc closes it and keeps "Bad reply"; Cmd+Enter sends. */
 function FeedbackPanel({ className, onKeyDown, ...props }: FeedbackPanelProps) {
   const feedback = useFeedback()
   const { id, phase, picked, reasons, brandGuideHref } = feedback
@@ -338,7 +343,7 @@ function FeedbackPanel({ className, onKeyDown, ...props }: FeedbackPanelProps) {
   return (
     <section
       id={`${id}-panel`}
-      aria-label="Por que esta resposta não ajudou?"
+      aria-label="Why didn't this reply help?"
       data-slot="feedback-panel"
       data-phase={phase}
       className={cn("mt-2 rounded-xl border border-border p-3", className)}
@@ -353,7 +358,7 @@ function FeedbackPanel({ className, onKeyDown, ...props }: FeedbackPanelProps) {
       }}
       {...props}
     >
-      <p className="mb-2 text-sm leading-5 font-medium">O que não funcionou?</p>
+      <p className="mb-2 text-sm leading-5 font-medium">What didn't work?</p>
       <div className="flex flex-wrap gap-1.5">
         {reasons.map((reason) => (
           <Chip
@@ -374,13 +379,13 @@ function FeedbackPanel({ className, onKeyDown, ...props }: FeedbackPanelProps) {
           )}
         >
           <IconBox icon={IconArrowRight} className="[&>svg]:size-3.5" />
-          Atualizar o guia da marca
+          Update the brand guide
         </a>
       )}
       <Textarea
         rows={2}
-        aria-label="Conte mais, se quiser"
-        placeholder="Conte mais, se quiser"
+        aria-label="Tell us more, if you like"
+        placeholder="Tell us more, if you like"
         value={feedback.comment}
         onValueChange={feedback.setComment}
         className="mt-2.5 min-h-0 resize-none px-2.5 py-[7px] text-sm leading-5 placeholder:text-faint-foreground md:text-sm"
@@ -393,7 +398,7 @@ function FeedbackPanel({ className, onKeyDown, ...props }: FeedbackPanelProps) {
           className={footButton}
           onClick={feedback.close}
         >
-          Cancelar
+          Cancel
         </Button>
         <Button
           variant="raised"
@@ -406,7 +411,7 @@ function FeedbackPanel({ className, onKeyDown, ...props }: FeedbackPanelProps) {
           onClick={() => feedback.submit()}
         >
           {sending && <Spinner className="size-3.5" />}
-          Enviar
+          Send
         </Button>
       </div>
     </section>

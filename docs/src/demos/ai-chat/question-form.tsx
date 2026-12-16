@@ -18,59 +18,60 @@ import {
 
 const goals = [
   {
-    value: "vendas",
-    label: "Vendas no site",
-    description: "Otimiza para compras na loja on-line da Lumi",
+    value: "sales",
+    label: "Website sales",
+    description: "Optimizes for purchases in Lumi's online store",
   },
   {
     value: "whatsapp",
-    label: "Mensagens no WhatsApp",
-    description: "Leva as pessoas a conversar com a loja antes de comprar",
+    label: "WhatsApp messages",
+    description: "Gets people talking to the store before they buy",
   },
   {
-    value: "alcance",
-    label: "Alcance",
-    description: "Mostra o Kit Natal para o máximo de pessoas da região",
+    value: "reach",
+    label: "Reach",
+    description:
+      "Shows the Holiday Kit to as many people as possible in the region",
   },
 ]
 
 const questions: ChoiceQuestionItem[] = [
   {
-    id: "objetivo",
-    title: "Objetivo",
-    prompt: "Qual o objetivo da campanha de Natal?",
+    id: "goal",
+    title: "Goal",
+    prompt: "What's the goal of the holiday campaign?",
     options: goals,
-    other: { inputLabel: "Outro objetivo" },
+    other: { inputLabel: "Other goal" },
   },
   {
-    id: "orcamento",
-    title: "Orçamento",
-    prompt: "Qual o orçamento diário?",
+    id: "budget",
+    title: "Budget",
+    prompt: "What's the daily budget?",
     kind: "fields",
     fields: [
       {
-        id: "diario",
-        label: "Orçamento diário",
+        id: "daily",
+        label: "Daily budget",
         type: "money",
-        description: "A Mídia paga divide entre os 3 conjuntos de anúncios.",
+        description: "Paid media splits it across the 3 ad sets.",
         validate: (value) =>
           parseAmount(value) < 6
-            ? "O Meta Ads pede pelo menos R$ 6,00 por dia"
+            ? "Meta Ads requires at least $6.00 a day"
             : undefined,
       },
     ],
   },
   {
-    id: "prazo",
-    title: "Prazo",
-    prompt: "Até quando a campanha fica no ar?",
+    id: "deadline",
+    title: "Deadline",
+    prompt: "How long will the campaign run?",
     kind: "fields",
     fields: [
       {
-        id: "fim",
+        id: "end",
         label: "Data final",
         type: "date",
-        description: "A sugestão é a véspera de Natal.",
+        description: "The suggestion is Christmas Eve.",
         min: "2026-12-11",
       },
     ],
@@ -78,9 +79,9 @@ const questions: ChoiceQuestionItem[] = [
 ]
 
 function summarize(answers: ChoiceAnswers): QuestionAnswer[] {
-  const goal = answers.objetivo
-  const budget = answers.orcamento?.fields?.diario
-  const end = answers.prazo?.fields?.fim
+  const goal = answers.goal
+  const budget = answers.budget?.fields?.daily
+  const end = answers.deadline?.fields?.end
   return [
     {
       question: questions[0].prompt,
@@ -106,7 +107,7 @@ export default function QuestionFormDemo() {
 
   const finish = (value: ChoiceAnswers) => {
     window.clearTimeout(timer.current)
-    // A pergunta sai do DOM: o registro só pega o foco se ele estava nela.
+    // The question leaves the DOM: the record only takes the focus if it was there.
     handoff.current = root.current?.contains(document.activeElement) ?? false
     setAnswers(summarize(value))
   }
@@ -123,7 +124,7 @@ export default function QuestionFormDemo() {
         <RequestResolution focusFrom={handoff}>
           <QuestionRecord
             status="answered"
-            summary="3 perguntas do briefing"
+            summary="3 questions from the briefing"
             answers={answers}
             defaultOpen
           />
@@ -131,8 +132,8 @@ export default function QuestionFormDemo() {
       ) : (
         <ChoiceQuestion
           questions={questions}
-          summary="Briefing da campanha de Natal"
-          defaultValue={{ prazo: { fields: { fim: "2026-12-24" } } }}
+          summary="Holiday campaign briefing"
+          defaultValue={{ deadline: { fields: { end: "2026-12-24" } } }}
           status={sending ? "sending" : "open"}
           onSubmit={submit}
           onCancel={() => finish({})}

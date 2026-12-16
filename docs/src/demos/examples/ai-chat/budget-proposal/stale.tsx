@@ -10,14 +10,14 @@ import { ApprovalRecord } from "@/components/ui/ai-chat/request-record"
 const outdated: BudgetLine[] = [
   {
     id: "lookalike",
-    name: "Semelhantes a compradores",
+    name: "Buyer lookalikes",
     current: 480,
     previous: 400,
     proposed: 600,
   },
   {
-    id: "interesses",
-    name: "Interesses em beleza",
+    id: "interests",
+    name: "Beauty interests",
     current: 500,
     proposed: 300,
   },
@@ -26,13 +26,13 @@ const outdated: BudgetLine[] = [
 const refreshed: BudgetLine[] = [
   {
     id: "lookalike",
-    name: "Semelhantes a compradores",
+    name: "Buyer lookalikes",
     current: 480,
     proposed: 600,
   },
   {
-    id: "interesses",
-    name: "Interesses em beleza",
+    id: "interests",
+    name: "Beauty interests",
     current: 500,
     proposed: 380,
   },
@@ -47,14 +47,14 @@ export default function BudgetProposalStale() {
     <div className="w-full max-w-2xl">
       <BudgetProposal
         status={status}
-        summary="Reforçar os Semelhantes a compradores"
+        summary="Boost Buyer lookalikes"
         title={
           stale
-            ? "Levar R$ 200/dia dos Interesses para os Semelhantes a compradores"
-            : "Levar R$ 120/dia dos Interesses para os Semelhantes a compradores"
+            ? "Move $200/day from Interests to Buyer lookalikes"
+            : "Move $120/day from Interests to Buyer lookalikes"
         }
         lines={lines}
-        stale={stale ? "Bruno mudou os Semelhantes às 11:05." : undefined}
+        stale={stale ? "Bruno changed Lookalikes at 11:05." : undefined}
         onRefresh={() => setLines(refreshed)}
         limit={{ monthly: 25000, usedPercent: 64 }}
         onApprove={() => setStatus("applied")}
@@ -62,7 +62,7 @@ export default function BudgetProposalStale() {
         resolution={
           <ApprovalRecord
             status={status === "applied" ? "approved" : "rejected"}
-            action="reforçar os Semelhantes a compradores"
+            action="boost Buyer lookalikes"
           />
         }
       />

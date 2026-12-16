@@ -20,32 +20,32 @@ export default function MentionPillCopyAsText() {
     try {
       await navigator.clipboard.writeText(clipboardText(range))
     } catch {
-      // Sem acesso à área de transferência, a lista ainda sai limpa com Cmd + C.
+      // With no access to the clipboard, the list still copies clean with Cmd + C.
     }
   }
 
   return (
     <div className="flex w-full max-w-lg flex-col gap-3">
       <ChatProse ref={checklist} onCopy={copyCleanText}>
-        <p>Antes de publicar o Reels de sexta:</p>
+        <p>Before publishing Friday's Reel:</p>
         <ol>
           <li>
-            Confirme o preço com a{" "}
+            Confirm the price with{" "}
             <MentionPill kind="person" label="Ana Lima" href="#ana" />.
           </li>
           <li>
-            Use a capa de{" "}
-            <MentionPill kind="file" label="capa-reels.jpg" href="#capa" />.
+            Use the cover from{" "}
+            <MentionPill kind="file" label="reels-cover.jpg" href="#cover" />.
           </li>
           <li>
-            Peça ao{" "}
+            Ask the{" "}
             <MentionPill
               kind="agent"
-              label="Revisor de textos"
-              hue="saturno"
-              href="#revisor"
+              label="Copy editor"
+              hue="saturn"
+              href="#reviewer"
             />{" "}
-            a versão curta da legenda.
+            for the short version of the caption.
           </li>
         </ol>
       </ChatProse>
@@ -55,12 +55,12 @@ export default function MentionPillCopyAsText() {
         className="self-start"
         onClick={copyChecklist}
       >
-        Copiar a lista
+        Copy the list
       </Button>
       <Textarea
         rows={5}
-        aria-label="Área para colar"
-        placeholder="Copie um trecho ou a lista e cole aqui"
+        aria-label="Paste area"
+        placeholder="Copy an excerpt or the list and paste it here"
         value={pasted}
         onValueChange={setPasted}
       />

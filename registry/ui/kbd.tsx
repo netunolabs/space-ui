@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import type * as React from "react"
 
-/* `inverse` é para superfícies em `--foreground`, como o conteúdo do Tooltip. */
+/* `inverse` is for surfaces in `--foreground`, such as the Tooltip content. */
 const kbdVariants = cva(
   "inline-flex h-5 min-w-5 shrink-0 items-center justify-center gap-0.5 rounded-sm px-1 font-sans text-xs leading-none font-normal whitespace-nowrap ring-1 ring-inset select-none [&_svg]:size-3 [&_svg]:shrink-0",
   {

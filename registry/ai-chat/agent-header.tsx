@@ -37,7 +37,7 @@ import { SidePanelToggle, useOptionalSidePanel } from "./side-panel"
 
 const FOLD_BELOW = 480
 
-/* Os botões do topo entram no ⋯ abaixo de 480px do próprio topo ou com a `ChatScreen` no celular. */
+/* The top buttons move into the ⋯ below 480px of the top's own width or with `ChatScreen` on a phone. */
 function useFolded(ref: React.RefObject<HTMLElement | null>, forced?: boolean) {
   const { mobile } = useChatScreenLayout()
   const [measured, setMeasured] = React.useState(false)
@@ -59,10 +59,10 @@ type HeaderAction = {
   icon: Icon
   iconClassName?: string
   strokeWidth?: number
-  /** Com valor, o botão alterna e anuncia `aria-pressed`. */
+  /** With a value, the button toggles and announces `aria-pressed`. */
   pressed?: boolean
   onPress: () => void
-  /** Ligado a um `SidePanelLayout`: o botão é o `SidePanelToggle`, e `notify` só avisa a troca. */
+  /** Tied to a `SidePanelLayout`: the button is the `SidePanelToggle`, and `notify` only reports the change. */
   linked?: { notify?: (open: boolean) => void }
 }
 
@@ -71,16 +71,16 @@ type MoreMenuProps = {
   actions: HeaderAction[]
   onAbout: () => void
   onRename?: () => void
-  /** Dobrado, o ⋯ recebe o foco que voltaria ao botão do painel. */
+  /** When folded, the ⋯ gets the focus that would return to the panel button. */
   triggerRef?: React.Ref<HTMLButtonElement>
   children?: React.ReactNode
 }
 
-/* O primeiro span do item é o indicador do kit: o check vai para a direita e o ícone fica alinhado. */
+/* The item's first span is the kit's indicator: the check goes to the right and the icon stays aligned. */
 const toggleItemClass =
   "pr-8 pl-2 [&>span:first-child]:right-2 [&>span:first-child]:left-auto"
 
-/* "Sobre" e "Renomear" esperam o menu fechar: senão a volta do foco ao ⋯ fecha o popover. */
+/* "About" and "Rename" wait for the menu to close: otherwise the focus returning to the ⋯ closes the popover. */
 function MoreMenu({
   folded,
   actions,
@@ -134,7 +134,7 @@ function MoreMenu({
         render={
           <IconAction
             ref={triggerRef}
-            label="Mais opções"
+            label="More options"
             icon={IconDotsVertical}
             side="bottom"
             iconClassName="size-3.5"
@@ -146,11 +146,11 @@ function MoreMenu({
       <MenuContent align="end" className="w-58">
         {folded && actions.map(action)}
         {folded && actions.length > 0 && <MenuSeparator />}
-        {item("about", "Sobre este agente", IconInfoCircle, () => {
+        {item("about", "About this agent", IconInfoCircle, () => {
           afterClose.current = onAbout
         })}
         {onRename &&
-          item("rename", "Renomear conversa", IconPencil, () => {
+          item("rename", "Rename conversation", IconPencil, () => {
             afterClose.current = onRename
           })}
         {children}
@@ -164,7 +164,7 @@ type SidePanelState = ReturnType<typeof useOptionalSidePanel>
 type PanelHandlers = {
   panelOpen: boolean
   onPanelOpenChange?: (open: boolean) => void
-  /** O `SidePanelLayout` em volta: manda no estado e liga o botão ao painel. */
+  /** The `SidePanelLayout` around it: owns the state and ties the button to the panel. */
   layout: SidePanelState
 }
 
@@ -177,7 +177,7 @@ function panelAction({
   const shown = layout ? layout.open : panelOpen
   return {
     key: "panel",
-    label: "Painel lateral",
+    label: "Side panel",
     icon: IconLayoutSidebarRight,
     pressed: shown,
     linked: layout ? { notify: onPanelOpenChange } : undefined,
@@ -190,7 +190,7 @@ function panelAction({
 
 type ActionHandlers = PanelHandlers & {
   onNewConversation?: () => void
-  /** Sem efeito quando o histórico vem pelo slot `history`. */
+  /** No effect when the history comes through the `history` slot. */
   onOpenHistory?: () => void
   favorite?: boolean
   defaultFavorite?: boolean
@@ -213,14 +213,14 @@ function useHeaderActions(handlers: ActionHandlers) {
   if (onNewConversation)
     actions.push({
       key: "new",
-      label: "Nova conversa",
+      label: "New conversation",
       icon: IconMessagePlus,
       onPress: onNewConversation,
     })
   if (onOpenHistory)
     actions.push({
       key: "history",
-      label: "Conversas anteriores",
+      label: "Past conversations",
       icon: IconHistory,
       onPress: onOpenHistory,
     })
@@ -229,7 +229,7 @@ function useHeaderActions(handlers: ActionHandlers) {
   if (starrable)
     actions.push({
       key: "favorite",
-      label: "Favoritar",
+      label: "Favorite",
       icon: starred ? IconStarFilled : IconStar,
       iconClassName: "size-3.5",
       strokeWidth: 2,
@@ -246,7 +246,7 @@ type HeaderActionsProps = {
   children: React.ReactNode
 }
 
-/* O histórico do slot fica no lugar do botão, logo depois de "Nova conversa"; dobrado, fica ao lado do ⋯, porque um popover não entra no menu. */
+/* The slot's history takes the button's place, after "New conversation"; folded, it sits beside the ⋯, as a popover can't go in the menu. */
 function HeaderActions({
   folded,
   actions,
@@ -292,30 +292,30 @@ function HeaderActions({
 type AgentHeaderProps = Omit<React.ComponentProps<"header">, "title"> & {
   agent: AgentProfile
   status?: AgentStatus
-  /** O título da conversa. Renomeia com `onTitleChange` ou `defaultTitle`. */
+  /** The conversation title. Renames with `onTitleChange` or `defaultTitle`. */
   title?: string
   defaultTitle?: string
   onTitleChange?: (title: string) => void
   aboutOpen?: boolean
   defaultAboutOpen?: boolean
   onAboutOpenChange?: (open: boolean) => void
-  /** Com um dos três, aparece a estrela. */
+  /** With any of the three, the star shows up. */
   favorite?: boolean
   defaultFavorite?: boolean
   onFavoriteChange?: (favorite: boolean) => void
   onNewConversation?: () => void
   onOpenHistory?: () => void
-  /** O histórico (`ConversationHistory`), com o próprio botão, no lugar do botão de `onOpenHistory`. */
+  /** The history (`ConversationHistory`), with its own button, in place of the `onOpenHistory` button. */
   history?: React.ReactNode
-  /** Com `onPanelOpenChange`, ou dentro de um `SidePanelLayout`, aparece o botão do painel lateral. */
+  /** With `onPanelOpenChange`, or inside a `SidePanelLayout`, the side panel button shows up. */
   panelOpen?: boolean
   onPanelOpenChange?: (open: boolean) => void
   onOpenSettings?: () => void
-  /** Antes do agente, como o botão que abre a sidebar no celular. */
+  /** Before the agent, such as the button that opens the sidebar on a phone. */
   leading?: React.ReactNode
-  /** Itens a mais no menu ⋯ (`MenuItem` do kit). */
+  /** Extra items in the ⋯ menu (the kit's `MenuItem`). */
   menu?: React.ReactNode
-  /** Força as ações dentro do menu ⋯; sem ele, a largura do topo decide. */
+  /** Forces the actions into the ⋯ menu; without it, the width of the top decides. */
   folded?: boolean
 }
 

@@ -8,7 +8,7 @@ export default function PersonAvatarDemo() {
         <p className="min-w-0">
           <span className="font-medium">Ana Ribeiro</span>{" "}
           <span className="text-muted-foreground">
-            pediu para aprovar o orçamento do Kit Natal
+            asked to approve the Holiday Kit budget
           </span>
         </p>
       </li>
@@ -17,23 +17,23 @@ export default function PersonAvatarDemo() {
         <p className="min-w-0">
           <span className="font-medium">Marcos</span>{" "}
           <span className="text-muted-foreground">
-            comentou no carrossel do Kit Natal
+            commented on the Holiday Kit carousel
           </span>
         </p>
       </li>
       <li className="flex items-center gap-2.5">
         <PersonAvatar
-          name="@lumicosmeticos"
-          hue="marte"
+          name="@lumicosmetics"
+          hue="mars"
           tone="brand"
           shape="square"
           initials={1}
           size={24}
         />
         <p className="min-w-0">
-          <span className="font-medium">@lumicosmeticos</span>{" "}
+          <span className="font-medium">@lumicosmetics</span>{" "}
           <span className="text-muted-foreground">
-            conta do Instagram conectada
+            Instagram account connected
           </span>
         </p>
       </li>

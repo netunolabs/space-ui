@@ -6,7 +6,7 @@ import {
   ContentCalendar,
 } from "@/components/ui/ai-chat/content-calendar"
 
-const planner = { name: "Planejamento", hue: "nebulosa" as const }
+const planner = { name: "Planning", hue: "nebula" as const }
 
 const thinWeek: CalendarPost[] = [
   {
@@ -19,19 +19,19 @@ const thinWeek: CalendarPost[] = [
     agent: planner,
   },
   {
-    id: "metas",
+    id: "goals",
     date: "2026-12-01",
     time: "18:00",
     platform: "linkedin",
-    title: "Metas de dezembro",
+    title: "December goals",
     status: "existing",
   },
   {
-    id: "resenha",
+    id: "review",
     date: "2026-12-03",
     time: "19:30",
     platform: "tiktok",
-    title: "Resenha do protetor",
+    title: "Sunscreen review",
     agent: planner,
   },
 ]
@@ -47,7 +47,7 @@ export default function ContentCalendarAddPosts() {
         date,
         time: "12:00",
         platform: "instagram",
-        title: "Post a definir",
+        title: "Post to be defined",
         agent: planner,
       },
     ])

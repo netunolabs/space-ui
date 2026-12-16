@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "failed-send",
       title: "A reply that fails to send",
       description:
-        "Both replies are already approved, so Enviar 2 aprovadas is ready. The app sends them: one becomes `sent` with a link to the post, the other `failed` with the reason in `note`. A failed item offers Tentar de novo, the platform's `directLabel` and Descartar, and the screen reader hears the batch summed up by status.",
+        "Both replies are already approved, so Send 2 approved is ready. The app sends them: one becomes `sent` with a link to the post, the other `failed` with the reason in `note`. A failed item offers Try again, the platform's `directLabel` and Discard, and the screen reader hears the batch summed up by status.",
     },
     {
       id: "one-by-one",
       title: "Sending one at a time",
       description:
-        "Without `title`, `filters` and `onSendApproved`, the queue is just the items. Here Enviar publishes at once, and `actions` keeps each item to Enviar, Editar and Pular. Focus an item and press Enter, E or S; Editar saves through `onReplyChange`.",
+        "Without `title`, `filters` and `onSendApproved`, the queue is just the items. Here Send publishes at once, and `actions` keeps each item to Send, Edit and Skip. Focus an item and press Enter, E or S; Edit saves through `onReplyChange`.",
     },
   ],
   api: [
@@ -36,25 +36,25 @@ export const guide: Guide = {
             {
               name: "send",
               description:
-                "Enviar, or Enter: queue it for the batch, or publish at once.",
+                "Send, or Enter: queue it for the batch, or publish at once.",
             },
-            { name: "skip", description: "Pular, or S: no reply." },
+            { name: "skip", description: "Skip, or S: no reply." },
             {
               name: "hide",
-              description: "Ocultar: hide the comment when the queue is sent.",
+              description: "Hide: hide the comment when the queue is sent.",
             },
             {
               name: "forward",
               description:
-                "Encaminhar ao atendimento: hand it to someone on the team.",
+                "Hand over to support: hand it to someone on the team.",
             },
             {
               name: "undo",
-              description: "Desfazer, on the status line: back to `suggested`.",
+              description: "Undo, on the status line: back to `suggested`.",
             },
             {
               name: "retry",
-              description: "Tentar de novo, on a `failed` item.",
+              description: "Try again, on a `failed` item.",
             },
             {
               name: "direct",
@@ -63,32 +63,32 @@ export const guide: Guide = {
             },
             {
               name: "discard",
-              description: "Descartar, on a `failed` item.",
+              description: "Discard, on a `failed` item.",
             },
           ],
         },
         {
           name: "onReplyChange",
           type: "(id: string, reply: string) => void",
-          description: "Salvar in the editor. Put the new `reply` on the item.",
+          description: "Save in the editor. Put the new `reply` on the item.",
         },
         {
           name: "label",
           type: "string",
-          default: '"Fila de respostas"',
+          default: '"Reply queue"',
           description: "Names the region for screen readers.",
         },
         {
           name: "title",
           type: "string",
           description:
-            'The header, such as "32 comentários novos". Without it and without filters, there is no header.',
+            'The header, such as "32 new comments". Without it and without filters, there is no header.',
         },
         {
           name: "summary",
           type: "string",
           description:
-            'Follows the title in a fainter ink, such as "5 precisam de atenção".',
+            'Follows the title in a fainter ink, such as "5 need attention".',
         },
         {
           name: "filters",
@@ -134,7 +134,7 @@ export const guide: Guide = {
           name: "onSendApproved",
           type: "() => unknown",
           description:
-            "Adds the footer with Enviar N aprovadas. Return a Promise to keep the button spinning until the batch is done.",
+            "Adds the footer with Send N approved. Return a Promise to keep the button spinning until the batch is done.",
         },
         {
           name: "approvedCount",
@@ -146,7 +146,7 @@ export const guide: Guide = {
           name: "onApproveAll",
           type: "(checked: boolean) => void",
           description:
-            "Adds Aprovar todas as sugeridas to the footer. Set every suggested item with a reply to `queued`, or back.",
+            "Adds Approve all suggested to the footer. Set every suggested item with a reply to `queued`, or back.",
         },
         {
           name: "sensitiveHint",
@@ -156,15 +156,15 @@ export const guide: Guide = {
         },
         {
           name: "agentHue",
-          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
-          default: '"urano"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
+          default: '"uranus"',
           description: "The color of the line beside each suggested reply.",
         },
         {
           name: "now",
           type: "string | number | Date",
           description:
-            'The time "há 12 min" counts from. Without it, the clock runs; pass it when rendering on the server.',
+            'The time "12 min ago" counts from. Without it, the clock runs; pass it when rendering on the server.',
         },
       ],
     },
@@ -183,7 +183,7 @@ export const guide: Guide = {
           type: "{ name: string; icon: Icon; directLabel?: string }",
           required: true,
           description:
-            'Where the comment came from. `directLabel`, such as "Mandar no direct", adds the private answer to a failed item.',
+            'Where the comment came from. `directLabel`, such as "Send a DM", adds the private answer to a failed item.',
         },
         {
           name: "author",
@@ -196,14 +196,14 @@ export const guide: Guide = {
           name: "postedAt",
           type: "string | number | Date",
           required: true,
-          description: 'When it was written, shown as "há 12 min".',
+          description: 'When it was written, shown as "12 min ago".',
         },
         {
           name: "intent",
           type: "string",
           required: true,
           description:
-            'What the agent read in it, as a tag: "dúvida de preço", "reclamação".',
+            'What the agent read in it, as a tag: "price question", "complaint".',
         },
         {
           name: "intentTone",
@@ -220,14 +220,14 @@ export const guide: Guide = {
           name: "reply",
           type: "string",
           description:
-            "The suggested reply. Without it the item is sensitive: it gets a Precisa de humano tag and only Encaminhar ao atendimento, Escrever resposta and Pular.",
+            "The suggested reply. Without it the item is sensitive: it gets a Needs a person tag and only Hand over to support, Write a reply and Skip.",
         },
         {
           name: "status",
           type: '"suggested" | "queued" | "sent" | "skipped" | "hidden" | "forwarded" | "failed"',
           default: '"suggested"',
           description:
-            "Where the reply is. Only `suggested` and `failed` show actions; the others show a status line, with Desfazer except on `sent`.",
+            "Where the reply is. Only `suggested` and `failed` show actions; the others show a status line, with Undo except on `sent`.",
           values: [
             { name: "suggested", description: "Waiting for the person." },
             {
@@ -281,11 +281,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Each item is an `article` in the Tab order, named by author, intent and status, such as "@carol.lima, dúvida de preço, na fila para enviar".',
+    'Each item is an `article` in the Tab order, named by author, intent and status, such as "@carol.lima, price question, queued to send".',
     "J and K move between items from anywhere inside one, except while typing. With the focus on the item itself, Enter sends, E edits and S skips, only on a suggested item and only if `actions` allows it.",
-    "The editor takes the focus when it opens and is named after the author. Escape cancels and Salvar saves, and both return the focus to the item.",
-    'Every status change your app makes is announced in a polite live region, one item by name or a batch summed up, such as "1 resposta enviada, 1 resposta não foi enviada." When it came from an action on that item and the focus fell to the page, the focus returns to the item.',
+    "The editor takes the focus when it opens and is named after the author. Escape cancels and Save saves, and both return the focus to the item.",
+    'Every status change your app makes is announced in a polite live region, one item by name or a batch summed up, such as "1 reply sent, 1 reply was not sent." When it came from an action on that item and the focus fell to the page, the focus returns to the item.',
     "A failed item shows its reason in a `status` role. The platform name, shown only as an icon, is in hidden text.",
-    'The send button stays focusable while nothing is approved, named "Nada aprovado para enviar". If the batch takes more than a second, it announces "Enviando as respostas".',
+    'The send button stays focusable while nothing is approved, named "Nothing approved to send". If the batch takes more than a second, it announces "Sending the replies".',
   ],
 }

@@ -11,12 +11,12 @@ import {
 import { ChoiceQuestion } from "@/components/ui/ai-chat/choice-question"
 
 const reserve = {
-  id: "reserva",
-  prompt: "Posso usar a reserva de dezembro (R$ 2.000) no remarketing?",
+  id: "reserve",
+  prompt: "Can I use the December reserve ($2,000) for remarketing?",
   options: [
-    { value: "toda", label: "Sim, toda a reserva" },
-    { value: "metade", label: "Só metade, R$ 1.000" },
-    { value: "nao", label: "Não, guarde para janeiro" },
+    { value: "all", label: "Yes, the whole reserve" },
+    { value: "half", label: "Only half, $1,000" },
+    { value: "no", label: "No, save it for January" },
   ],
 }
 
@@ -40,16 +40,16 @@ export default function QuestionFormCompact() {
     timer.current = window.setTimeout(() => {
       setSending(false)
       if (tries.current === 1)
-        setError("Não deu para enviar ao Controle de verba. Tente de novo.")
+        setError("Couldn't send to Budget control. Try again.")
       else setAnswered(true)
     }, 800)
   }
 
   return (
     <ChatCard variant="attention" className="w-full max-w-md">
-      <ChatCardHeader leading={<AgentAvatar hue="saturno" size={16} />}>
-        <ChatCardTitle>Controle de verba</ChatCardTitle>
-        <ChatCardMeta>1 de 3 agentes</ChatCardMeta>
+      <ChatCardHeader leading={<AgentAvatar hue="saturn" size={16} />}>
+        <ChatCardTitle>Budget control</ChatCardTitle>
+        <ChatCardMeta>1 of 3 agents</ChatCardMeta>
       </ChatCardHeader>
       <ChatCardBody className="pt-0">
         <p className="text-[13px] leading-[18px] text-foreground">
@@ -61,7 +61,7 @@ export default function QuestionFormCompact() {
             tabIndex={-1}
             className="mt-2 text-[13px] leading-[18px] text-muted-foreground outline-none"
           >
-            Resposta enviada. O Controle de verba continua o trabalho.
+            Answer sent. Budget control continues the work.
           </p>
         ) : (
           <ChoiceQuestion

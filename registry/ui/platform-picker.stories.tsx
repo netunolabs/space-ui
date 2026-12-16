@@ -11,19 +11,19 @@ import { expect } from "storybook/test"
 import { Button } from "./button"
 import { PlatformPicker, PlatformPickerItem } from "./platform-picker"
 
-const redes = [
+const networks = [
   { value: "instagram", label: "Instagram", Icon: IconBrandInstagram },
   { value: "facebook", label: "Facebook", Icon: IconBrandFacebook },
   { value: "tiktok", label: "TikTok", Icon: IconBrandTiktok },
   { value: "linkedin", label: "LinkedIn", Icon: IconBrandLinkedin },
 ]
 
-function Chips({ semLinkedin = false }: { semLinkedin?: boolean }) {
-  return redes.map(({ value, label, Icon }) => (
+function Chips({ noLinkedin = false }: { noLinkedin?: boolean }) {
+  return networks.map(({ value, label, Icon }) => (
     <PlatformPickerItem
       key={value}
       value={value}
-      disabled={semLinkedin && value === "linkedin"}
+      disabled={noLinkedin && value === "linkedin"}
     >
       <Icon aria-hidden="true" />
       {label}
@@ -32,16 +32,16 @@ function Chips({ semLinkedin = false }: { semLinkedin?: boolean }) {
 }
 
 const meta = {
-  title: "Componentes/PlatformPicker",
+  title: "Components/PlatformPicker",
   component: PlatformPicker,
   tags: ["autodocs"],
-  args: { "aria-label": "Redes onde publicar" },
+  args: { "aria-label": "Networks to publish on" },
 } satisfies Meta<typeof PlatformPicker>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Tab entra no grupo; ← → movem; Espaço alterna; Ctrl/⌘+A alterna todas. */
+/* Tab enters the group; ← → move; Space toggles; Ctrl/⌘+A toggles all. */
 export const Default: Story = {
   args: { defaultValue: ["instagram"] },
   render: (args) => (
@@ -51,28 +51,28 @@ export const Default: Story = {
   ),
 }
 
-/* LinkedIn indisponível: o foco ainda chega nele, mas não dá para escolher. */
-export const ItemIndisponivel: Story = {
+/* LinkedIn unavailable: focus still reaches it, but it can't be selected. */
+export const UnavailableItem: Story = {
   args: { defaultValue: ["instagram", "facebook"] },
   render: (args) => (
     <PlatformPicker {...args}>
-      <Chips semLinkedin />
+      <Chips noLinkedin />
     </PlatformPicker>
   ),
 }
 
-export const Controlado: Story = {
+export const Controlled: Story = {
   render: (args) => {
-    const [valor, setValor] = React.useState<string[]>(["tiktok"])
-    const [ultimo, setUltimo] = React.useState("")
+    const [value, setValue] = React.useState<string[]>(["tiktok"])
+    const [last, setLast] = React.useState("")
     return (
       <div className="flex flex-col gap-3">
         <PlatformPicker
           {...args}
-          value={valor}
+          value={value}
           onValueChange={(next, details) => {
-            setValor(next)
-            setUltimo(`${details.reason} via ${details.source}`)
+            setValue(next)
+            setLast(`${details.reason} via ${details.source}`)
           }}
         >
           <Chips />
@@ -81,45 +81,47 @@ export const Controlado: Story = {
           <Button
             size="sm"
             variant="outline"
-            onClick={() => setValor(redes.map((r) => r.value))}
+            onClick={() => setValue(networks.map((r) => r.value))}
           >
-            Todas
+            All
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => setValor([])}>
-            Nenhuma
+          <Button size="sm" variant="ghost" onClick={() => setValue([])}>
+            None
           </Button>
         </div>
         <p className="font-mono text-xs text-muted-foreground">
-          value: {JSON.stringify(valor)} {ultimo && `(${ultimo})`}
+          value: {JSON.stringify(value)} {last && `(${last})`}
         </p>
       </div>
     )
   },
 }
 
-/* Com `name`, cada rede escolhida vira um campo do FormData. */
-export const NoFormulario: Story = {
+/* With `name`, each selected network becomes a FormData field. */
+export const InForm: Story = {
   render: (args) => {
-    const [enviado, setEnviado] = React.useState<string | null>(null)
+    const [submitted, setSubmitted] = React.useState<string | null>(null)
     return (
       <form
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          setEnviado(
-            JSON.stringify(new FormData(event.currentTarget).getAll("redes")),
+          setSubmitted(
+            JSON.stringify(
+              new FormData(event.currentTarget).getAll("networks"),
+            ),
           )
         }}
       >
-        <PlatformPicker {...args} name="redes" defaultValue={["instagram"]}>
+        <PlatformPicker {...args} name="networks" defaultValue={["instagram"]}>
           <Chips />
         </PlatformPicker>
         <Button type="submit" className="self-start">
-          Salvar
+          Save
         </Button>
-        {enviado && (
+        {submitted && (
           <output className="font-mono text-xs text-muted-foreground">
-            FormData.redes: {enviado}
+            FormData.networks: {submitted}
           </output>
         )}
       </form>
@@ -127,8 +129,8 @@ export const NoFormulario: Story = {
   },
 }
 
-/* Só os chips esmaecem: o grupo inteiro a 50% por cima deles daria 25%. */
-export const Desabilitado: Story = {
+/* Only the chips fade: the whole group at 50% on top of them would give 25%. */
+export const Disabled: Story = {
   args: { disabled: true, defaultValue: ["facebook"] },
   render: (args) => (
     <PlatformPicker {...args}>
@@ -136,7 +138,9 @@ export const Desabilitado: Story = {
     </PlatformPicker>
   ),
   play: async ({ canvas }) => {
-    const group = canvas.getByRole("listbox", { name: "Redes onde publicar" })
+    const group = canvas.getByRole("listbox", {
+      name: "Networks to publish on",
+    })
     await expect(getComputedStyle(group).opacity).toBe("1")
     const chip = canvas.getByRole("option", { name: "Facebook" })
     await expect(getComputedStyle(chip).opacity).toBe("0.5")

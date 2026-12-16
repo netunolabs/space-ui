@@ -8,14 +8,14 @@ import {
 
 const affordable: GeneratedImage[] = [
   {
-    id: "vitrine-1",
+    id: "window-1",
     src: "/scenery/pink-terraces.jpg",
-    alt: "Terraços rosados com vapor sobre um lago",
+    alt: "Pink terraces with steam over a lake",
   },
   {
-    id: "vitrine-2",
+    id: "window-2",
     src: "/scenery/white-terraces.jpg",
-    alt: "Terraços brancos refletidos na água",
+    alt: "White terraces reflected in the water",
   },
 ]
 
@@ -40,15 +40,15 @@ export default function GeneratedImagesOutOfCredits() {
       <GeneratedImages
         status={status}
         images={imagesFor(status)}
-        prompt="Vitrine de verão com a linha Lumi Termas"
-        reason="Este pedido usa 4 créditos e restam 2. Os créditos renovam em 1º de janeiro."
+        prompt="Summer window display with the Lumi Termas line"
+        reason="This request uses 4 credits and 2 are left. Credits renew on January 1."
         affordable={2}
         credits={{ used: 2, left: 0 }}
         onGenerateAffordable={() => setStatus("generating")}
         onSeePlans={() => setPlansOpened(true)}
       />
       <p role="status" className="text-[13px] text-muted-foreground">
-        {plansOpened && status === "no-credits" && "Abrindo os planos…"}
+        {plansOpened && status === "no-credits" && "Opening the plans…"}
       </p>
     </div>
   )

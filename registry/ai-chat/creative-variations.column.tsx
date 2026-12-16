@@ -31,13 +31,13 @@ type CreativeVariation = {
   id: string
   /** "A", "B", "C". */
   label: string
-  /** "emoção" vira "Ângulo: emoção". */
+  /** "emotion" becomes "Angle: emotion". */
   angle?: string
   image?: { src: string; alt: string }
   headline: string
   text: string
   cta?: string
-  /** Os trechos que mudam entre as variações: o Comparar acende cada um. */
+  /** The excerpts that change between variations: Compare lights up each one. */
   changes?: string[]
   generating?: boolean
   inTest?: boolean
@@ -98,11 +98,11 @@ function Headline({
     )
   return (
     <textarea
-      // biome-ignore lint/a11y/noAutofocus: o campo só existe depois do clique em Editar título
+      // biome-ignore lint/a11y/noAutofocus: the field only exists after the click on Edit headline
       autoFocus
       rows={1}
       value={draft}
-      aria-label={`Título da variação ${variation.label}`}
+      aria-label={`Variation ${variation.label} headline`}
       className="field-sizing-content w-full resize-none rounded-xs bg-transparent text-sm leading-5 font-medium outline-2 outline-offset-2 outline-ring"
       onChange={(event) => onDraft(event.target.value)}
       onBlur={() => onDone(true, false)}
@@ -128,12 +128,12 @@ function Counts({
   return (
     <p className="text-[11px] leading-[14px] text-faint-foreground tabular-nums">
       <span className={cn(over && "text-status-danger-text")}>
-        Título {headline}/{limits.headline}
-        {over && <span className="sr-only">, acima do limite</span>}
+        Headline {headline}/{limits.headline}
+        {over && <span className="sr-only">, over the limit</span>}
       </span>
       {" · "}
       <span className={cn(text > limits.text && "text-status-danger-text")}>
-        Texto {text}/{limits.text}
+        Text {text}/{limits.text}
       </span>
     </p>
   )
@@ -158,7 +158,7 @@ function ColumnTools({
   const { label } = variation
   return (
     <div className="mt-auto -mr-1 -mb-1 -ml-0.5 flex items-center gap-0.5">
-      {/* biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox do ui-sdk é o controle */}
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox is the control */}
       <label className="inline-flex h-7 items-center gap-1.5 pr-1.5 pl-0.5 text-[13px] text-muted-foreground">
         <Checkbox
           ref={checkboxRef}
@@ -172,14 +172,14 @@ function ColumnTools({
             onMove(step)
           }}
         />
-        Selecionar<span className="sr-only"> a variação {label}</span>
+        Select<span className="sr-only"> variation {label}</span>
       </label>
       <Menu onAction={(value) => onRedo?.(value as CreativeRedo)}>
         <MenuTrigger
           render={
             <IconAction
-              label={`Refazer a variação ${label}`}
-              tooltip="Refazer esta"
+              label={`Redo variation ${label}`}
+              tooltip="Redo this one"
               icon={IconRefresh}
               className="ml-auto"
             />
@@ -190,20 +190,20 @@ function ColumnTools({
             <MenuItemIcon>
               <IconTextSize />
             </MenuItemIcon>
-            Mais curto
+            Shorter
           </MenuItem>
           <MenuItem value="angle">
             <MenuItemIcon>
               <IconBulb />
             </MenuItemIcon>
-            Outro ângulo
+            Another angle
           </MenuItem>
         </MenuContent>
       </Menu>
       <IconAction
         ref={editRef}
-        label={`Editar o título da variação ${label}`}
-        tooltip="Editar título"
+        label={`Edit the headline of variation ${label}`}
+        tooltip="Edit headline"
         icon={IconPencil}
         onClick={onEdit}
       />
@@ -225,7 +225,7 @@ function ColumnTop({
       </span>
       {variation.angle && (
         <span className="truncate text-xs text-muted-foreground">
-          Ângulo: {variation.angle}
+          Angle: {variation.angle}
         </span>
       )}
       {variation.inTest && (
@@ -234,7 +234,7 @@ function ColumnTop({
           mark={IconFlask}
           className="ml-auto px-[7px] text-xs font-normal"
         >
-          No teste
+          In the test
         </StatusLabel>
       )}
     </div>
@@ -251,16 +251,16 @@ function CreativeVariationColumn({
   const [draft, setDraft] = React.useState<string | null>(null)
   const editRef = React.useRef<HTMLButtonElement>(null)
   const { label, generating } = variation
-  /* Refazer some com o menu enquanto gera: o foco vai para a própria coluna. */
+  /* Redo leaves with the menu while it generates: focus goes to the column itself. */
   const box = React.useRef<HTMLFieldSetElement>(null)
   const armRedo = useRetryFocus(Boolean(generating), { container: box })
-  const state = generating ? ", gerando" : selected ? ", selecionada" : ""
+  const state = generating ? ", generating" : selected ? ", selected" : ""
   const editing = React.useRef(false)
   const edit = () => {
     editing.current = true
     setDraft(variation.headline)
   }
-  /* Enter e Esc devolvem o foco ao lápis, e o blur que isso causa não pode salvar de novo. */
+  /* Enter and Esc return focus to the pencil, and the blur this causes must not save again. */
   const done = (commit: boolean, restoreFocus: boolean) => {
     if (!editing.current) return
     editing.current = false
@@ -273,7 +273,7 @@ function CreativeVariationColumn({
     <fieldset
       ref={box}
       tabIndex={-1}
-      aria-label={`Variação ${label}${state}`}
+      aria-label={`Variation ${label}${state}`}
       aria-busy={generating || undefined}
       data-selected={(selected && !generating) || undefined}
       className="flex min-w-0 flex-col gap-2 p-3 outline-none transition-colors data-selected:bg-foreground/3 reduced-motion:transition-none"

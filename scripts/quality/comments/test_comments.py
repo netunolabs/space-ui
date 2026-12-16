@@ -80,7 +80,7 @@ def verify_after(change) -> tuple:
 
 class Rules(unittest.TestCase):
     def test_a_short_timeless_comment_passes(self):
-        self.assertEqual(rules_of("a.py", "# O par de escopo deixa a linha de outro workspace de fora.\nx = 1\n"), [])
+        self.assertEqual(rules_of("a.py", "# The scope pair leaves the other workspace's row out.\nx = 1\n"), [])
 
     def test_two_lines_pass(self):
         self.assertEqual(rules_of("a.ts", "// a\n// b\nconst x = 1\n"), [])
@@ -96,50 +96,49 @@ class Rules(unittest.TestCase):
         self.assertEqual(rules_of("a.sh", "# " + "a" * 161 + "\ntrue\n"), ["max-chars"])
 
     def test_a_date_is_history(self):
-        self.assertIn("no-history", rules_of("a.py", "# Mudou para cá em 04/11/2026.\nx = 1\n"))
+        self.assertIn("no-history", rules_of("a.py", "# It moved here on 04/11/2026.\nx = 1\n"))
 
     def test_history_words(self):
         self.assertIn("no-history", rules_of("a.sql", "-- This column is no longer read.\nselect 1;\n"))
-        self.assertIn("no-history", rules_of("a.sql", "-- Antes era uma tabela só.\nselect 1;\n"))
-        self.assertIn("no-history", rules_of("a.ts", "// Já foi tentado com um cache.\nf()\n"))
+        self.assertIn("no-history", rules_of("a.sql", "-- It used to be a single table.\nselect 1;\n"))
+        self.assertIn("no-history", rules_of("a.ts", "// A cache was tried here.\nf()\n"))
 
-    def test_saiu_em_is_history_only_with_a_month_or_a_date(self):
-        self.assertEqual(rules_of("a.ts", "// A pessoa saiu em outra aba: a sessão cai.\nf()\n"), [])
-        self.assertIn("no-history", rules_of("a.ts", "// O campo saiu em março.\nf()\n"))
-        self.assertIn("no-history", rules_of("a.ts", "// O campo saiu em 3 de março.\nf()\n"))
-        self.assertIn("no-history", rules_of("a.sh", "# A pasta saiu em outubro.\ntrue\n"))
-        self.assertIn("no-history", rules_of("a.ts", "// As rotas saíram em 04/11.\nf()\n"))
+    def test_removed_in_is_history_only_with_a_month_or_a_date(self):
+        self.assertEqual(rules_of("a.ts", "// A row removed in another tab ends the session.\nf()\n"), [])
+        self.assertIn("no-history", rules_of("a.ts", "// The field was dropped in March.\nf()\n"))
+        self.assertIn("no-history", rules_of("a.sh", "# The folder was renamed in October.\ntrue\n"))
+        self.assertIn("no-history", rules_of("a.ts", "// The routes were moved in 04/11.\nf()\n"))
+        self.assertIn("no-history", rules_of("a.ts", "// The limit was added in 2026.\nf()\n"))
 
     def test_rounds_are_history(self):
-        self.assertIn("no-history", rules_of("a.ts", "// O limite entrou no Round 2.\nf()\n"))
-        self.assertIn("no-history", rules_of("a.ts", "// O NODE_ENV da API (Round 2) quebraria o build.\nf()\n"))
-        self.assertIn("no-history", rules_of("a.sh", "# Fica para a próxima rodada.\ntrue\n"))
+        self.assertIn("no-history", rules_of("a.ts", "// The limit came with Round 2.\nf()\n"))
+        self.assertIn("no-history", rules_of("a.ts", "// The API's NODE_ENV (Round 2) would break the build.\nf()\n"))
 
     def test_before_as_order_is_fine(self):
-        self.assertEqual(rules_of("a.py", "# Trava antes do update: dois escritores disputam a linha.\nx = 1\n"), [])
+        self.assertEqual(rules_of("a.py", "# Lock before the update: two writers compete for the row.\nx = 1\n"), [])
 
     def test_separator(self):
         self.assertIn("no-separator", rules_of("a.py", "# ---------------------------\nx = 1\n"))
-        self.assertIn("no-separator", rules_of("justfile", "# --- rodar ------------------\nx:\n    true\n"))
+        self.assertIn("no-separator", rules_of("justfile", "# --- run --------------------\nx:\n    true\n"))
 
     def test_caps_headline(self):
         self.assertIn("no-caps-headline", rules_of("a.py", "# THE KEY NAMES THE ROW: one per signature.\nx = 1\n"))
         self.assertEqual(rules_of("a.py", "# JSON API URL is built here.\nx = 1\n"), [])
 
     def test_caps_headline_that_starts_with_a_one_letter_word(self):
-        self.assertIn("no-caps-headline", rules_of("a.ts", "// O QUE RESPONDE SEM SESSÃO, em duas listas.\nf()\n"))
-        self.assertIn("no-caps-headline", rules_of("a.ts", "// A API FALSA: todo o catálogo.\nf()\n"))
-        self.assertIn("no-caps-headline", rules_of("a.ts", "// É SÓ AQUI que o env é lido.\nf()\n"))
+        self.assertIn("no-caps-headline", rules_of("a.ts", "// I ANSWER WITHOUT A SESSION, in two lists.\nf()\n"))
+        self.assertIn("no-caps-headline", rules_of("a.ts", "// A FAKE API: the whole catalog.\nf()\n"))
+        self.assertIn("no-caps-headline", rules_of("a.ts", "// A SINGLE PLACE reads the env.\nf()\n"))
 
     def test_acronyms_and_codes_are_not_a_headline(self):
-        self.assertEqual(rules_of("a.ts", "// A API HTTP responde 404.\nf()\n"), [])
-        self.assertEqual(rules_of("a.ts", "// A UI E A API mostram o mesmo.\nf()\n"), [])
-        self.assertEqual(rules_of("a.ts", "// O E2E CSRF falha sem a origem.\nf()\n"), [])
-        self.assertEqual(rules_of("a.ts", "// O TS6189 TS1308 aparece sem o flag.\nf()\n"), [])
+        self.assertEqual(rules_of("a.ts", "// HTTP API URL: it answers 404.\nf()\n"), [])
+        self.assertEqual(rules_of("a.ts", "// UI AND API show the same.\nf()\n"), [])
+        self.assertEqual(rules_of("a.ts", "// E2E CSRF OK only with the origin.\nf()\n"), [])
+        self.assertEqual(rules_of("a.ts", "// TS6189 TS1308 CI: they appear without the flag.\nf()\n"), [])
 
     def test_todo_needs_a_ref(self):
-        self.assertIn("todo-ref", rules_of("a.py", "# TODO: tirar isto\nx = 1\n"))
-        self.assertEqual(rules_of("a.py", "# TODO(#123): tirar isto\nx = 1\n"), [])
+        self.assertIn("todo-ref", rules_of("a.py", "# TODO: remove this\nx = 1\n"))
+        self.assertEqual(rules_of("a.py", "# TODO(#123): remove this\nx = 1\n"), [])
 
     def test_dead_code(self):
         self.assertIn("no-dead-code", rules_of("a.ts", "// const x = 1;\nf()\n"))
@@ -173,16 +172,16 @@ class Stacks(unittest.TestCase):
         self.assertEqual(rules_of("a.tsx", "<div>\n  <b />{/* a */}\n  {/* b */}\n  {/* c */}\n</div>\n"), [])
 
     def test_a_block_directive_stays_alone(self):
-        self.assertEqual(rules_of("a.ts", "/* biome-ignore lint/x: o motivo. */\n/* a */\n/* b */\nf()\n"), [])
-        tsx = "<div>\n  {/* biome-ignore lint/x: o motivo. */}\n  {/* a */}\n  {/* b */}\n</div>\n"
+        self.assertEqual(rules_of("a.ts", "/* biome-ignore lint/x: the reason. */\n/* a */\n/* b */\nf()\n"), [])
+        tsx = "<div>\n  {/* biome-ignore lint/x: the reason. */}\n  {/* a */}\n  {/* b */}\n</div>\n"
         self.assertEqual(rules_of("a.tsx", tsx), [])
 
 
 class HashComments(unittest.TestCase):
     def test_a_trailing_comment_is_checked(self):
         self.assertEqual(rules_of("a.yml", "a: 1 # " + "x" * 161 + "\n"), ["max-chars"])
-        self.assertEqual(rules_of("a.sh", "true # entrou no Round 2\n"), ["no-history"])
-        self.assertEqual(rules_of(".env.example", "PORT= # A porta da API.\nX=1  # A outra.\n"), [])
+        self.assertEqual(rules_of("a.sh", "true # it came with Round 2\n"), ["no-history"])
+        self.assertEqual(rules_of(".env.example", "PORT= # The API port.\nX=1  # The other one.\n"), [])
 
     def test_a_hash_inside_code_is_not_a_comment(self):
         for line in (
@@ -203,13 +202,13 @@ class HashComments(unittest.TestCase):
         self.assertEqual(C.hash_comments(".dockerignore", "foo #bar\n"), [])
 
     def test_a_block_scalar_on_a_list_item_ends_at_the_key_column(self):
-        yml = "steps:\n  - name: |\n      texto\n    # a\n    # b\n    # c\n    run: true\n"
+        yml = "steps:\n  - name: |\n      text\n    # a\n    # b\n    # c\n    run: true\n"
         self.assertEqual(rules_of("a.yml", yml), ["max-lines"])
         yml = "steps:\n  - name: |\n      # a\n      # b\n      # c\n    run: true\n"
         self.assertEqual(rules_of("a.yml", yml), [])
 
     def test_a_trailing_comment_on_a_block_scalar_header(self):
-        yml = "a:\n  b: | # " + "x" * 161 + "\n    # dentro do texto\n"
+        yml = "a:\n  b: | # " + "x" * 161 + "\n    # inside the text\n"
         self.assertEqual(rules_of("a.yml", yml), ["max-chars"])
 
 
@@ -220,7 +219,7 @@ class Directives(unittest.TestCase):
             ("a.ts", f"// biome-ignore lint/style/noNonNullAssertion: {long}\nf()\n"),
             ("a.ts", f"// oxlint-disable-next-line max-lines-per-function -- {long}\nf()\n"),
             ("a.ts", f"/* oxlint-disable max-lines -- {long} */\nf()\n"),
-            ("a.ts", f"// @ts-expect-error: o tipo do SDK está errado {long}\nf()\n"),
+            ("a.ts", f"// @ts-expect-error: the SDK type is wrong {long}\nf()\n"),
             ("a.ts", f"// ast-grep-ignore: no-raw-fetch {long}\nf()\n"),
             ("a.ts", f"// jscpd:ignore-start {long}\nf()\n// jscpd:ignore-end\n"),
             ("a.sh", f"# shellcheck disable=SC2086 {long}\ntrue\n"),
@@ -242,15 +241,15 @@ class Directives(unittest.TestCase):
 
     def test_prose_is_not_a_directive(self):
         for first in (
-            "Global state fica no store.",
-            "Webpack junta os módulos.",
-            "Pragma é o que vale aqui.",
-            "Region do cluster.",
+            "Global state lives in the store.",
+            "Webpack joins the modules.",
+            "Pragma is what counts here.",
+            "Region of the cluster.",
             "V8 ignores the hint.",
-            "Istanbul é a cidade.",
-            "ESLint reclama disto.",
-            "Shellcheck reclama disto.",
-            "Type: ignore o resto.",
+            "Istanbul is the city.",
+            "ESLint complains about this.",
+            "Shellcheck complains about this.",
+            "Type: ignores the rest.",
         ):
             with self.subTest(first=first):
                 self.assertEqual(rules_of("a.ts", f"// {first}\n// a\n// b\nf()\n"), ["max-lines"])
@@ -264,13 +263,13 @@ class Directives(unittest.TestCase):
         self.assertEqual(rules_of("a.py", 'def f():\n    """a\n    noqa\n    b\n    """\n'), ["max-lines"])
 
     def test_a_directive_does_not_join_its_neighbours(self):
-        ts = "// Os dois pedidos dividem a sessão.\n// biome-ignore lint/x: o motivo.\n// a\n// b\nf()\n"
+        ts = "// Both requests share the session.\n// biome-ignore lint/x: the reason.\n// a\n// b\nf()\n"
         self.assertEqual(rules_of("a.ts", ts), [])
-        ts = "// biome-ignore lint/x: o motivo.\n// a\n// b\n// c\nf()\n"
+        ts = "// biome-ignore lint/x: the reason.\n// a\n// b\n// c\nf()\n"
         self.assertEqual(rules_of("a.ts", ts), ["max-lines"])
 
     def test_drizzle_statement_breakpoint_is_exempt(self):
-        sql = "create table t (id int);--> statement-breakpoint\n--> statement-breakpoint\n-- Só leitura.\n-- Um grant.\ngrant select on t to app_api;\n"
+        sql = "create table t (id int);--> statement-breakpoint\n--> statement-breakpoint\n-- Read only.\n-- One grant.\ngrant select on t to app_api;\n"
         self.assertEqual(rules_of("a.sql", sql), [])
         sql = "select 1;\n--> statement-breakpoint\n-- a\n-- b\n-- c\nselect 2;\n"
         self.assertEqual(rules_of("a.sql", sql), ["max-lines"])
@@ -317,7 +316,7 @@ class Files(unittest.TestCase):
 
     def test_a_missing_file_is_an_error(self):
         with redirect_stderr(io.StringIO()):
-            self.assertEqual(C.main(["registry/ui/nao-existe.ts"]), 2)
+            self.assertEqual(C.main(["registry/ui/missing.ts"]), 2)
 
     def test_the_hook_ignores_excluded_and_outside_files(self):
         self.assertEqual(hook(C.ROOT / "registry/dist/index.js"), 0)
@@ -362,7 +361,7 @@ class Toolchain(unittest.TestCase):
 
 class Extract(unittest.TestCase):
     def test_screen_text_is_not_a_comment(self):
-        tsx = "const e = (\n  <p>\n    <code>// x</code> e <code>/* y */</code>\n    {/* z */}\n  </p>\n)\n"
+        tsx = "const e = (\n  <p>\n    <code>// x</code> and <code>/* y */</code>\n    {/* z */}\n  </p>\n)\n"
         [comments] = ts_files([tsx], ".tsx", strip=False)
         self.assertEqual([tsx[s:e] for s, e in comments], ["/* z */"])
 
@@ -382,10 +381,10 @@ class Extract(unittest.TestCase):
         self.assertTrue(same_ts_code("const e = <p>\n    a\n  b  \n</p>\n", "const e = <p>\n  a\n  b\n</p>\n", ".tsx"))
 
     def test_a_removed_jsx_comment_is_only_a_comment(self):
-        self.assertTrue(same_ts_code("const e = <p>\n  {/* c */}\n  Texto\n</p>\n", "const e = <p>\n  Texto\n</p>\n", ".tsx"))
+        self.assertTrue(same_ts_code("const e = <p>\n  {/* c */}\n  Text\n</p>\n", "const e = <p>\n  Text\n</p>\n", ".tsx"))
         self.assertTrue(same_ts_code("const e = <p>foo {/* c */} bar</p>\n", "const e = <p>foo  bar</p>\n", ".tsx"))
-        a = "const e = <p>\n  Texto\n  {/* c */}\n  mais\n</p>\n"
-        self.assertFalse(same_ts_code(a, "const e = <p>\n  Texto\n  mais\n</p>\n", ".tsx"))
+        a = "const e = <p>\n  Text\n  {/* c */}\n  more\n</p>\n"
+        self.assertFalse(same_ts_code(a, "const e = <p>\n  Text\n  more\n</p>\n", ".tsx"))
 
 
 class Verify(unittest.TestCase):
@@ -442,11 +441,11 @@ class Verify(unittest.TestCase):
             (repo / "d.sh").symlink_to("a.sh")
 
         changes = {
-            "arquivo novo": lambda repo: ((repo / "e.sh").write_text("true\n"), git(repo, "add", "e.sh")),
-            "arquivo apagado": lambda repo: (repo / "d.sh").unlink(),
-            "arquivo renomeado": lambda repo: git(repo, "mv", "d.sh", "f.sh"),
-            "o tipo do arquivo mudou": symlink,
-            "não conhece a linguagem": lambda repo: (repo / "b.json").write_text('{"a": 1}\n'),
+            "new file": lambda repo: ((repo / "e.sh").write_text("true\n"), git(repo, "add", "e.sh")),
+            "deleted file": lambda repo: (repo / "d.sh").unlink(),
+            "renamed file": lambda repo: git(repo, "mv", "d.sh", "f.sh"),
+            "the file type changed": symlink,
+            "does not know the language": lambda repo: (repo / "b.json").write_text('{"a": 1}\n'),
         }
         for message, change in changes.items():
             with self.subTest(message=message):

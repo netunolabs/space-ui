@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 const LIMIT_MINUTES = 5
 const LIMIT = LIMIT_MINUTES * 60
 const meeting = {
-  name: "reuniao-de-briefing.m4a",
+  name: "briefing-meeting-audio.m4a",
   duration: 754,
   peaks: [
     0.5, 0.6, 0.4, 0.7, 0.5, 0.6, 0.8, 0.5, 0.4, 0.6, 0.5, 0.7, 0.4, 0.6, 0.5,
@@ -27,7 +27,7 @@ export default function AudioAttachmentOverLimit() {
 
   const send = () => {
     if (duration === null) return
-    setSent(`Enviado: ${meeting.name}, ${formatClock(duration)}`)
+    setSent(`Sent: ${meeting.name}, ${formatClock(duration)}`)
     setDuration(null)
   }
 
@@ -45,9 +45,9 @@ export default function AudioAttachmentOverLimit() {
     <div className="flex w-full max-w-lg flex-col gap-2 rounded-xl border bg-background p-2.5">
       {duration === null ? (
         <div className="flex items-center gap-2 px-1 text-sm text-muted-foreground">
-          <span role="status">{sent || "Nenhum áudio anexado"}</span>
+          <span role="status">{sent || "No audio attached"}</span>
           <Button size="compact" variant="quiet" onClick={attachAgain}>
-            Anexar de novo
+            Attach again
           </Button>
         </div>
       ) : (
@@ -73,7 +73,7 @@ export default function AudioAttachmentOverLimit() {
             className="self-start"
             onClick={() => changeAudio(LIMIT)}
           >
-            Manter só os {LIMIT_MINUTES} primeiros minutos
+            Keep only the first {LIMIT_MINUTES} minutes
           </Button>
         </>
       )}
@@ -86,7 +86,7 @@ export default function AudioAttachmentOverLimit() {
         aria-describedby={tooLong ? noticeId : undefined}
         onClick={send}
       >
-        Enviar
+        Send
       </Button>
     </div>
   )

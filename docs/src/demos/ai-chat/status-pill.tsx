@@ -24,59 +24,59 @@ type Post = {
 const initialPosts: Post[] = [
   {
     id: "carousel",
-    title: "Carrossel do Kit Natal",
-    meta: `Instagram · 5 imagens · ${formatDay("2026-12-10")}`,
+    title: "Holiday Kit carousel",
+    meta: `Instagram · 5 images · ${formatDay("2026-12-10")}`,
     image: "kanab-canyon",
     status: "needs-you",
     scheduledAt: "2026-12-10T19:00:00-03:00",
   },
   {
     id: "reels",
-    title: "Reels Kit Natal, 15 s",
-    meta: "Instagram · vídeo vertical",
+    title: "Holiday Kit Reels, 15 s",
+    meta: "Instagram · vertical video",
     image: "calm-sea",
     status: "scheduled",
     scheduledAt: "2026-12-11T18:00:00-03:00",
   },
   {
     id: "warm-audience",
-    title: "Anúncio Kit Natal, público quente",
-    meta: `Meta Ads · ${formatCurrency(800)}/dia · CTR ${formatPercent(2.4)}`,
+    title: "Holiday Kit ad, warm audience",
+    meta: `Meta Ads · ${formatCurrency(800)}/day · CTR ${formatPercent(2.4)}`,
     image: "white-terraces",
     status: "live",
   },
   {
     id: "packaging",
-    title: "Bastidores da embalagem",
-    meta: `Instagram · ${formatDay("2026-12-09")} · ${formatCompact(48_200)} de alcance`,
+    title: "Behind the scenes of the packaging",
+    meta: `Instagram · ${formatDay("2026-12-09")} · ${formatCompact(48_200)} reach`,
     image: "twilight",
     status: "published",
   },
   {
     id: "countdown",
-    title: "Story contagem regressiva",
+    title: "Countdown Story",
     meta: `Instagram · ${formatDay("2026-12-12")}`,
     image: "sierra-nevada",
     status: "draft",
   },
   {
     id: "black-friday",
-    title: "Anúncio Black Friday",
-    meta: `Meta Ads · ${formatCurrency(1234.56)} gastos`,
+    title: "Black Friday ad",
+    meta: `Meta Ads · ${formatCurrency(1234.56)} spent`,
     image: "pink-terraces",
     status: "paused",
   },
   {
     id: "testimonial",
-    title: "Story com depoimento",
-    meta: "Instagram · imagem acima de 30 MB",
+    title: "Testimonial Story",
+    meta: "Instagram · image over 30 MB",
     image: "zoroaster-peak",
     status: "failed",
   },
   {
     id: "replies",
-    title: "Respostas para 32 comentários",
-    meta: "Instagram · esperando a conexão voltar",
+    title: "Replies to 32 comments",
+    meta: "Instagram · waiting for the connection to come back",
     image: "natural-arch",
     status: "queued",
   },
@@ -85,10 +85,10 @@ const initialPosts: Post[] = [
 const nextStep: Partial<
   Record<PublishStatus, { label: string; status: PublishStatus }>
 > = {
-  "needs-you": { label: "Aprovar", status: "scheduled" },
-  live: { label: "Pausar", status: "paused" },
-  paused: { label: "Retomar", status: "live" },
-  failed: { label: "Tentar de novo", status: "queued" },
+  "needs-you": { label: "Approve", status: "scheduled" },
+  live: { label: "Pause", status: "paused" },
+  paused: { label: "Resume", status: "live" },
+  failed: { label: "Try again", status: "queued" },
 }
 
 export default function StatusPillDemo() {
@@ -100,7 +100,7 @@ export default function StatusPillDemo() {
     rowToFocus.current = null
   }, [posts])
 
-  // Sem próximo passo, o botão sai do DOM: o foco vai para a linha, que já mostra o estado novo.
+  // With no next step, the button leaves the DOM: the focus goes to the row, which already shows the new state.
   const move = (row: HTMLElement | null, id: string, status: PublishStatus) => {
     if (!nextStep[status]) rowToFocus.current = row
     setPosts((all) =>

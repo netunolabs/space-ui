@@ -6,19 +6,19 @@ export const guide: Guide = {
       id: "choose-account",
       title: "Several accounts to choose from",
       description:
-        "`ConnectAccountPicker` goes in the children, controlled by `value` and `onValueChange`. The action reads the choice, and the row that replaces the card shows it through `account`. `dismissLabel={null}` drops Agora não, since one of the accounts has to be picked.",
+        "`ConnectAccountPicker` goes in the children, controlled by `value` and `onValueChange`. The action reads the choice, and the row that replaces the card shows it through `account`. `dismissLabel={null}` drops Not now, since one of the accounts has to be picked.",
     },
     {
       id: "missing-permission",
       title: "A missing permission",
       description:
-        "`ConnectAccountPermissions` marks each scope with `state`: `granted` gets a check, `missing` an amber X. Dar permissão waits on the platform with `waitingLabel`, then the card becomes the connected row; Agora não leaves the `dismissedLabel` row instead.",
+        "`ConnectAccountPermissions` marks each scope with `state`: `granted` gets a check, `missing` an amber X. Grant permission waits on the platform with `waitingLabel`, then the card becomes the connected row; Not now leaves the `dismissedLabel` row instead.",
     },
     {
       id: "api-token",
       title: "A platform with an API token",
       description:
-        "For a platform without a login window, `ConnectAccountToken` takes the token in a hidden field. `actionDisabled` keeps Salvar token off while the field is empty, and `description` says why. The app checks the token and goes back to `idle` with the reason in `description` when it fails. Here any token that starts with `rd_` followed by at least 16 letters or digits passes.",
+        "For a platform without a login window, `ConnectAccountToken` takes the token in a hidden field. `actionDisabled` keeps Save token off while the field is empty, and `description` says why. The app checks the token and goes back to `idle` with the reason in `description` when it fails. Here any token that starts with `rd_` followed by at least 16 letters or digits passes.",
     },
     {
       id: "blocking-banner",
@@ -60,7 +60,7 @@ export const guide: Guide = {
             {
               name: "connected",
               description:
-                'The card becomes a row, such as "Meta Ads conectado · Lumi Cosméticos".',
+                'The card becomes a row, such as "Meta Ads connected · Lumi Cosmetics".',
             },
             {
               name: "dismissed",
@@ -74,7 +74,7 @@ export const guide: Guide = {
           type: "ReactNode",
           required: true,
           description:
-            'What the agent needs, such as "Preciso acessar o Meta Ads para ver suas campanhas".',
+            'What the agent needs, such as "I need access to Meta Ads to see your campaigns".',
         },
         {
           name: "description",
@@ -93,7 +93,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The main button, such as "Conectar Meta Ads", "Reconectar" or "Usar esta conta".',
+            'The main button, such as "Connect Meta Ads", "Reconnect" or "Use this account".',
         },
         {
           name: "actionIcon",
@@ -122,7 +122,7 @@ export const guide: Guide = {
         {
           name: "dismissLabel",
           type: "string | null",
-          default: '"Agora não"',
+          default: '"Not now"',
           description:
             "The second button. `null` removes it, for a request the agent cannot go on without.",
         },
@@ -136,7 +136,7 @@ export const guide: Guide = {
           name: "waitingLabel",
           type: "string",
           description:
-            'Shown next to the buttons while `connecting` and announced, such as "Aguardando o Facebook…".',
+            'Shown next to the buttons while `connecting` and announced, such as "Waiting for Facebook…".',
         },
         {
           name: "account",
@@ -148,13 +148,13 @@ export const guide: Guide = {
           name: "announcement",
           type: "string",
           description:
-            'What screen readers hear on connecting. Without it, "Meta Ads conectado."',
+            'What screen readers hear on connecting. Without it, "Meta Ads connected."',
         },
         {
           name: "dismissedLabel",
           type: "ReactNode",
           description:
-            'The row after Agora não. Without it, "Seguindo sem o Meta Ads".',
+            'The row after Not now. Without it, "Continuing without Meta Ads".',
         },
       ],
     },
@@ -168,7 +168,7 @@ export const guide: Guide = {
           type: '{ label: string; state?: "granted" | "missing"; note?: string }[]',
           required: true,
           description:
-            'Each permission. `note` follows the label in a fainter ink, such as "já tem".',
+            'Each permission. `note` follows the label in a fainter ink, such as "already granted".',
         },
       ],
     },
@@ -182,14 +182,14 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'Names the group for screen readers, such as "Contas de anúncios".',
+            'Names the group for screen readers, such as "Ad accounts".',
         },
         {
           name: "options",
           type: "{ value: string; label: string; detail?: string }[]",
           required: true,
           description:
-            'The accounts. `detail` sits at the end of the row, such as "3 campanhas ativas".',
+            'The accounts. `detail` sits at the end of the row, such as "3 active campaigns".',
         },
         {
           name: "value",
@@ -222,7 +222,7 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           required: true,
-          description: 'Names the field, such as "Token da API".',
+          description: 'Names the field, such as "API token".',
         },
         {
           name: "value",
@@ -242,7 +242,7 @@ export const guide: Guide = {
         {
           name: "revealLabel",
           type: "string",
-          default: '"Mostrar token"',
+          default: '"Show token"',
           description:
             "The name of the button that shows the token. It stays the same; `aria-pressed` says whether the token is shown.",
         },
@@ -262,12 +262,12 @@ export const guide: Guide = {
           name: "children",
           type: "ReactNode",
           description:
-            'The message, such as "Conecte o Instagram para usar o Community manager".',
+            'The message, such as "Connect Instagram to use Community manager".',
         },
         {
           name: "actionLabel",
           type: "string",
-          default: '"Conectar"',
+          default: '"Connect"',
           description: "The label of its button.",
         },
         {
@@ -280,12 +280,12 @@ export const guide: Guide = {
   ],
   accessibility: [
     "While `connecting`, the card body is `aria-busy` and both buttons stay in the Tab order with `aria-disabled`, so focus does not drop to the page.",
-    'Changes of `status` are announced in a polite live region: `waitingLabel` on connecting, `announcement` on connected and "Seguindo sem o …" on dismissed.',
+    'Changes of `status` are announced in a polite live region: `waitingLabel` on connecting, `announcement` on connected and "Continuing without …" on dismissed.',
     "Connected or dismissed, focus moves to the row that replaces the card. When the platform's window closes and `status` goes from `connecting` back to `idle`, focus returns to the card.",
     "With `actionDisabled`, the main button stays in the Tab order with `aria-disabled`; the card's `title` or `description` should say what is missing, since the button alone cannot.",
-    'With `actionHref`, the action is a link, and screen readers hear "(abre numa aba nova)" after its label.',
-    'In `ConnectAccountPermissions` the icons are hidden; a permission with `state` and no `note` adds a hidden "(já tem)" or "(falta)", so the difference is not only color.',
+    'With `actionHref`, the action is a link, and screen readers hear "(opens in a new tab)" after its label.',
+    'In `ConnectAccountPermissions` the icons are hidden; a permission with `state` and no `note` adds a hidden "(already granted)" or "(missing)", so the difference is not only color.',
     "`ConnectAccountPicker` is a radio group named by `label`: the arrow keys change the account, and Tab enters and leaves it in one stop.",
-    '`ConnectAccountBanner` is a region named "Conta necessária". The token field of `ConnectAccountToken` is named by `label`, and its show button keeps its name while `aria-pressed` changes.',
+    '`ConnectAccountBanner` is a region named "Account required". The token field of `ConnectAccountToken` is named by `label`, and its show button keeps its name while `aria-pressed` changes.',
   ],
 }

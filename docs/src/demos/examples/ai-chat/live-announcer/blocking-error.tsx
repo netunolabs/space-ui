@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button"
 
 const lostAccess =
-  "O acesso ao Meta Ads expirou. Reconecte a conta para eu continuar"
+  "Access to Meta Ads expired. Reconnect the account so I can continue"
 
 export default function LiveAnnouncerBlockingError() {
   const [status, setStatus] = useState<AgentStatus>("idle")
@@ -28,7 +28,7 @@ export default function LiveAnnouncerBlockingError() {
 
   return (
     <LiveAnnouncer
-      agentName="Mídia paga"
+      agentName="Paid media"
       status={status}
       error={status === "error" ? lostAccess : undefined}
       stillWorkingInterval={3000}
@@ -39,7 +39,7 @@ export default function LiveAnnouncerBlockingError() {
         {status === "working" && (
           <p className="flex items-center gap-2 text-muted-foreground">
             <ShineIcon icon={IconSpeakerphone} />
-            <ShineText>Revisando as 12 campanhas ativas</ShineText>
+            <ShineText>Reviewing the 12 active campaigns</ShineText>
           </p>
         )}
         {status === "error" && (
@@ -57,15 +57,15 @@ export default function LiveAnnouncerBlockingError() {
           onClick={review}
         >
           {status === "error"
-            ? "Reconectar e tentar de novo"
-            : "Revisar as campanhas"}
+            ? "Reconnect and try again"
+            : "Review the campaigns"}
         </Button>
       </div>
       <AnnouncementLog
         entries={heard}
         since={heard[0]?.at}
-        title="Leitor de tela"
-        empty="Peça a revisão e espere uns 7 segundos."
+        title="Screen reader"
+        empty="Ask for the review and wait about 7 seconds."
         className="border-t border-border-subtle bg-surface-raised p-4 sm:border-t-0 sm:border-l"
       />
     </LiveAnnouncer>

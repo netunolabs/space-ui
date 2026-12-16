@@ -34,7 +34,7 @@ type MicDevice = {
   id: string
   label: string
   kind?: "system" | "headset" | "microphone"
-  /** O preferido que não está conectado fica na lista, sem poder ser escolhido. */
+  /** A preferred device that is not connected stays in the list but cannot be picked. */
   available?: boolean
 }
 
@@ -51,14 +51,14 @@ type MicPreferencesProps = {
   defaultValue?: string
   onValueChange?: (id: string) => void
   status: MicTestStatus
-  /** O volume recente de 0 a 1, o mais novo no fim. */
+  /** The recent volume from 0 to 1, newest last. */
   levels?: number[]
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** `sheet` sobe do pé da tela; `auto` faz isso em tela pequena de toque. */
+  /** `sheet` rises from the bottom of the screen; `auto` does so on small touch screens. */
   presentation?: "popover" | "sheet" | "auto"
-  /** O botão do microfone: o clique direito ou Shift+F10 nele abre as preferências. */
+  /** The microphone button: a right-click or Shift+F10 on it opens the preferences. */
   children: React.ReactNode
   className?: string
 }
@@ -70,21 +70,24 @@ const kinds: Record<NonNullable<MicDevice["kind"]>, Icon> = {
 }
 
 const statusLook: Record<MicTestStatus, { text: string; tone: string }> = {
-  connecting: { text: "Abrindo o microfone…", tone: "text-muted-foreground" },
+  connecting: {
+    text: "Opening the microphone…",
+    tone: "text-muted-foreground",
+  },
   listening: {
-    text: "Fale para testar o microfone",
+    text: "Speak to test the microphone",
     tone: "text-muted-foreground",
   },
   silent: {
-    text: "Não ouvimos nada. Tente outro microfone",
+    text: "We didn't hear anything. Try another microphone",
     tone: "text-status-warning-text",
   },
   denied: {
-    text: "Permita o microfone nas configurações do navegador",
+    text: "Allow the microphone in your browser settings",
     tone: "text-status-danger-text",
   },
   "device-error": {
-    text: "Não deu para abrir este microfone",
+    text: "This microphone couldn't open",
     tone: "text-status-danger-text",
   },
 }
@@ -123,7 +126,7 @@ function DeviceRow({ device }: { device: MicDevice }) {
       <IconBox icon={Glyph} />
       <span className="min-w-0 flex-1 truncate">
         {device.label}
-        {!available && " (indisponível)"}
+        {!available && " (unavailable)"}
       </span>
       <ListboxItemIndicator className="ml-auto">
         <IconCheck aria-hidden="true" stroke={1.75} className="size-4" />
@@ -145,9 +148,9 @@ function LiveTest({
   return (
     <div className="grid gap-2 rounded-lg border border-border bg-surface-recessed p-3">
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="text-muted-foreground">Teste ao vivo</span>
+        <span className="text-muted-foreground">Live test</span>
         <span className="truncate font-medium text-foreground">
-          {status === "denied" ? "Sem acesso" : device?.label}
+          {status === "denied" ? "No access" : device?.label}
         </span>
       </div>
       <Wave status={status} levels={levels} />
@@ -164,7 +167,7 @@ function LiveTest({
   )
 }
 
-/* O botão é de quem chama: as teclas e o clique direito chegam por borbulha no invólucro. */
+/* The button belongs to the caller: the keys and the right-click bubble up to the wrapper. */
 function useContextMenuOpen(
   anchor: HTMLElement | null,
   setOpen: (open: boolean) => void,
@@ -191,7 +194,7 @@ function useContextMenuOpen(
   }, [anchor, setOpen])
 }
 
-/* Ao abrir, o foco vai ao aparelho escolhido, como num seletor; sem escolha, ao primeiro disponível. */
+/* On open, focus goes to the chosen device, as in a select; with no choice, to the first available one. */
 function focusTarget(listId: string) {
   const list = document.getElementById(listId)
   return (
@@ -202,7 +205,7 @@ function focusTarget(listId: string) {
   )
 }
 
-/* Abre por clique direito ou Shift+F10 no botão do microfone; ao fechar, o foco volta a ele. */
+/* Opens with a right-click or Shift+F10 on the microphone button; on close, focus returns to it. */
 function MicPreferences({
   devices,
   value,
@@ -236,7 +239,7 @@ function MicPreferences({
   const device = devices.find((item) => item.id === current)
   return (
     <>
-      {/* O VoiceButton lê o `data-open` do invólucro para não abrir a dica por cima do painel. */}
+      {/* The VoiceButton reads `data-open` on the wrapper so that its tooltip does not open over the panel. */}
       <span
         ref={setAnchor}
         data-slot="mic-preferences-anchor"
@@ -268,10 +271,10 @@ function MicPreferences({
           />
           <div className="flex items-center justify-between gap-2">
             <PopoverTitle className="text-sm leading-5 font-semibold in-data-[presentation=sheet]:text-base">
-              Microfone
+              Microphone
             </PopoverTitle>
             <PopoverClose
-              render={<IconAction size="xs" label="Fechar" icon={IconX} />}
+              render={<IconAction size="xs" label="Close" icon={IconX} />}
             />
           </div>
           <LiveTest status={status} device={device} levels={levels} />
@@ -279,7 +282,7 @@ function MicPreferences({
             id={labelId}
             className="text-xs font-medium text-muted-foreground"
           >
-            Entrada
+            Input
           </span>
           <Listbox
             id={listId}

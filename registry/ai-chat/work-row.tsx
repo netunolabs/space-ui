@@ -46,9 +46,9 @@ function toneOf(status: WorkRowStatus): WorkRowTone {
 
 type WorkRowRootProps = Omit<React.ComponentProps<"div">, "ref"> & {
   status?: WorkRowStatus
-  /** A tinta; sai do `status`. `strong` nunca apaga (recibos, avisos); `live` num resumo com erro. */
+  /** The ink; it comes from `status`. `strong` never dims (receipts, notices); `live` in a summary with an error. */
   tone?: WorkRowTone
-  /** Com detalhe: o cabeçalho vira o botão que abre o `WorkRowPanel`. */
+  /** With detail: the header becomes the button that opens the `WorkRowPanel`. */
   collapsible?: boolean
   open?: boolean
   defaultOpen?: boolean
@@ -56,7 +56,7 @@ type WorkRowRootProps = Omit<React.ComponentProps<"div">, "ref"> & {
   "data-slot"?: string
 }
 
-/* O ui-sdk põe o data-slot da parte por cima das props: o de quem usa (um registro, por exemplo) vai no elemento do `render`. */
+/* ui-sdk puts the part's data-slot over the props: a custom one (a record, for example) goes on the `render` element. */
 function WorkRowRoot({
   status = "done",
   tone: toneProp,
@@ -100,7 +100,7 @@ function WorkRowRoot({
   )
 }
 
-/* `--wr-*` dão a tinta de cada parte; o tom e o hover só trocam as variáveis. */
+/* `--wr-*` give each part its ink; tone and hover only change the variables. */
 const header = cn(
   "group/wr inline-flex h-7 max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 text-left align-top text-sm leading-5 font-normal text-(--wr-verb) outline-none",
   "[--wr-icon:var(--icon)] [--wr-meta:var(--faint-foreground)] [--wr-obj:color-mix(in_oklab,var(--foreground)_80%,transparent)] [--wr-verb:var(--muted-foreground)]",
@@ -119,7 +119,7 @@ const interactive = cn(
 
 type WorkRowHeaderProps = Omit<React.HTMLAttributes<HTMLElement>, "color">
 
-/* Num `collapsible` é um <button>: link e botão no título não cabem nele, essa linha é estática. */
+/* In a `collapsible` this is a <button>: a link or button can't go in the title, so that row is static. */
 function WorkRowHeader({ className, children, ...props }: WorkRowHeaderProps) {
   const { tone, collapsible } = useWorkRow()
   if (!collapsible)
@@ -151,7 +151,7 @@ function WorkRowHeader({ className, children, ...props }: WorkRowHeaderProps) {
   )
 }
 
-/* Sem `tone`, segue a linha: apaga quando termina e fica âmbar enquanto espera. */
+/* Without `tone`, it follows the row: dims when it ends and stays amber while it waits. */
 function WorkRowIcon({ tone, className, ...props }: IconBoxProps) {
   const { status } = useWorkRow()
   const resolved = tone ?? (status === "waiting" ? "warning" : "inherit")
@@ -168,8 +168,7 @@ function WorkRowIcon({ tone, className, ...props }: IconBoxProps) {
   )
 }
 
-/* Brilha enquanto a linha corre; `active={false}` para vírgula e parênteses no tom do verbo.
-   Num título que brilha inteiro, fica quieto: a faixa já passa por ele. */
+/* Shines while the row runs; `active={false}` for commas and parentheses in the verb's tone. Quiet in a title that shines whole. */
 function WorkRowVerb({ active, className, ...props }: ShineTextProps) {
   const { status } = useWorkRow()
   const titleShines = React.useContext(TitleShineContext)
@@ -184,13 +183,13 @@ function WorkRowVerb({ active, className, ...props }: ShineTextProps) {
 }
 
 type WorkRowDurationProps = {
-  /** Segundos da etapa terminada. Some em 1 s ou menos. */
+  /** Seconds of the finished step. Hidden at 1 s or less. */
   seconds?: number
-  /** Início da etapa em andamento: o tempo corre a cada segundo. */
+  /** Start of the running step: the time ticks every second. */
   startedAt?: DateInput
-  /** Relógio injetado para o tempo que corre (story, teste). */
+  /** Injected clock for the running time (story, test). */
   now?: DateInput
-  /** Na tinta do objeto, como o tempo do resumo do turno. */
+  /** In the object's ink, like the time in the turn summary. */
   strong?: boolean
   className?: string
 }
@@ -227,7 +226,7 @@ type WorkRowStatusTextProps = React.ComponentProps<"span"> & {
   tone?: WorkRowStatusTone
 }
 
-/* A palavra do estado: "falhou", "interrompido", "recusou", "(1 falhou)". */
+/* The status word: "failed", "interrupted", "declined", "(1 failed)". */
 function WorkRowStatusText({
   tone = "neutral",
   className,
@@ -252,7 +251,7 @@ type WorkRowPanelProps = Omit<
   "className" | "children"
 > & { className?: string; children?: React.ReactNode; "data-slot"?: string }
 
-/* Fechado, o painel sai do DOM: o Tab passa direto. O `className` vai no recuo de dentro. */
+/* Closed, the panel leaves the DOM: Tab goes straight past. `className` goes on the inner indent. */
 function WorkRowPanel({
   className,
   children,
@@ -282,7 +281,7 @@ const nestedVariants = cva("relative min-w-0", {
 })
 
 type WorkRowNestedProps = React.ComponentProps<"div"> & {
-  /** `line` com a linha de 1px; `deep` recua até o texto; `flush` alinha linhas filhas sem linha. */
+  /** `line` has the 1px line; `deep` indents up to the text; `flush` aligns child rows with no line. */
   variant?: "line" | "deep" | "flush"
 }
 
@@ -301,12 +300,12 @@ function WorkRowNested({
   )
 }
 
-/* O verbo nos tempos da linha: "Consultando", "Consultou" e, no erro, "Consultar". */
+/* The verb in the row's tenses: "Checking", "Checked" and, on error, "Check". */
 type WorkVerb = string | { running: string; done: string; failed?: string }
 
 const STATUS_WORDS: Partial<Record<WorkRowStatus, string>> = {
-  error: "falhou",
-  stopped: "interrompido",
+  error: "failed",
+  stopped: "interrupted",
 }
 
 function verbFor(verb: WorkVerb, status: WorkRowStatus) {
@@ -323,17 +322,17 @@ type WorkRowProps = Omit<WorkRowRootProps, "collapsible" | "title"> & {
   duration?: number
   startedAt?: DateInput
   now?: DateInput
-  /** Troca "falhou" e "interrompido". */
+  /** Replaces "failed" and "interrupted". */
   statusText?: React.ReactNode
   statusTone?: WorkRowStatusTone
-  /** O texto inteiro do `title`. Por padrão, verbo, objeto e estado quando são texto. */
+  /** The full text of the `title`. By default, verb, object and status when they are text. */
   title?: string
   iconTone?: IconBoxTone
-  /** `true` faz o verbo brilhar (também em `waiting`); `"title"`, o título inteiro. Sem ele, o verbo brilha em `running`. */
+  /** `true` makes the verb shine (also in `waiting`); `"title"`, the whole title. Without it, the verb shines in `running`. */
   shine?: boolean | "title"
-  /** O recuo do detalhe; `false` põe os filhos direto no painel. */
+  /** The indent of the detail; `false` puts the children right in the panel. */
   nested?: WorkRowNestedProps["variant"] | false
-  /** Uma contagem ou troca à direita do título, que corta antes dele: "+2 hashtags", "R$ 1.200 → R$ 1.600/dia". */
+  /** A count or change to the right of the title, which is cut before it: "+2 hashtags", "$1,200 → $1,600/day". */
   tally?: React.ReactNode
 }
 
@@ -352,7 +351,7 @@ function WorkRowDetail({
   )
 }
 
-/* O atalho de uma etapa comum, montado com as partes. Com filhos, o detalhe abre na linha aninhada. */
+/* The shortcut for a common step, built from the parts. With children, the detail opens in the nested line. */
 function WorkRow({
   icon,
   verb,

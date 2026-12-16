@@ -29,8 +29,8 @@ export const guide: Guide = {
       props: [
         {
           name: "hue",
-          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
-          default: '"urano"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
+          default: '"uranus"',
           description:
             "The agent's color. The light side, the shade and the craters all come from it.",
         },
@@ -73,7 +73,7 @@ export const guide: Guide = {
       props: [
         {
           name: "hue",
-          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           required: true,
           description: "The agent whose color the element takes.",
         },

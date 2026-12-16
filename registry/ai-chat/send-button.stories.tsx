@@ -13,14 +13,14 @@ import {
 import { SendButton } from "./send-button"
 
 const meta = {
-  title: "AI Chat/Composer/Botão enviar e parar",
+  title: "AI Chat/Composer/Send and stop button",
   component: SendButton,
   tags: ["autodocs"],
   args: {
     onSend: fn(),
     onStop: fn(),
     onOption: fn(),
-    stopHint: "Parar a Mídia paga",
+    stopHint: "Stop Paid media",
   },
   decorators: [
     (Story) => (
@@ -34,7 +34,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const sendButton = (name: string | RegExp = "Enviar") =>
+const sendButton = (name: string | RegExp = "Send") =>
   screen.getByRole("button", { name })
 
 const tooltip = async (name: string | RegExp) => {
@@ -43,36 +43,36 @@ const tooltip = async (name: string | RegExp) => {
   return tip
 }
 
-/* Sem rascunho o botão fica a 50%, mas continua no Tab para a dica dizer o que falta. */
+/* Without a draft the button is at 50%, but stays in the Tab order so the tooltip says what is missing. */
 export const Empty: Story = {
-  name: "Desabilitado (vazio)",
+  name: "Disabled (empty)",
   args: { hasDraft: false },
   play: async ({ args }) => {
     await userEvent.tab()
     const button = sendButton()
     await expect(button).toHaveFocus()
     await expect(button).toHaveAttribute("aria-disabled", "true")
-    await tooltip("Escreva uma mensagem")
+    await tooltip("Write a message")
     await userEvent.click(button)
     await expect(args.onSend).not.toHaveBeenCalled()
     await expect(
       screen.getByRole("button", {
-        name: "Mais opções de envio",
+        name: "More send options",
         hidden: true,
       }),
     ).toHaveAttribute("inert")
   },
 }
 
-/* Com texto, o segmento das opções cresce à direita e o clique envia. */
+/* With text, the options segment grows on the right and a click sends. */
 export const Ready: Story = {
-  name: "Pronto",
+  name: "Ready",
   args: { hasDraft: true },
   play: async ({ args }) => {
     const button = sendButton()
     await expect(button).not.toHaveAttribute("aria-disabled")
     await expect(button).toHaveAttribute("aria-keyshortcuts", "Enter")
-    const options = screen.getByRole("button", { name: "Mais opções de envio" })
+    const options = screen.getByRole("button", { name: "More send options" })
     await expect(options).toHaveAttribute("data-slot", "send-options")
     await waitFor(() => expect(options.getBoundingClientRect().width).toBe(20))
     await userEvent.click(button)
@@ -85,16 +85,16 @@ export const Hover: Story = {
   args: { hasDraft: true },
   play: async () => {
     await userEvent.hover(sendButton())
-    await tooltip("Enviar (Enter)")
+    await tooltip("Send (Enter)")
   },
 }
 
-/* Enviando, o spinner gira e o botão avisa que está ocupado; outro clique não envia de novo. */
+/* While sending, the spinner turns and the button says it is busy; another click doesn't send again. */
 export const Sending: Story = {
-  name: "Enviando (spinner)",
+  name: "Sending (spinner)",
   args: { hasDraft: true, sending: true },
   play: async ({ args }) => {
-    const button = sendButton("Enviando")
+    const button = sendButton("Sending")
     await expect(button).toHaveAttribute("aria-busy", "true")
     await userEvent.click(button)
     await expect(args.onSend).not.toHaveBeenCalled()
@@ -102,39 +102,39 @@ export const Sending: Story = {
 }
 
 export const WaitingAttachments: Story = {
-  name: "Esperando anexos (desabilitado com dica)",
+  name: "Waiting for attachments (disabled with a tooltip)",
   args: { hasDraft: true, uploading: true },
   play: async ({ args }) => {
-    const button = sendButton("Enviar. Esperando os anexos")
+    const button = sendButton("Send. Waiting for the attachments")
     await expect(button).toHaveAttribute("aria-disabled", "true")
     await userEvent.hover(button)
-    await tooltip("Enviando anexos…")
+    await tooltip("Sending attachments…")
     await userEvent.click(button)
     await expect(args.onSend).not.toHaveBeenCalled()
   },
 }
 
-/* O agente trabalha e o rascunho está vazio: o botão elevado para o trabalho. */
+/* The agent works and the draft is empty: the raised button stops the work. */
 export const Stop: Story = {
-  name: "Parar (agente trabalhando, rascunho vazio)",
+  name: "Stop (agent working, empty draft)",
   args: { working: true, hasDraft: false },
   play: async ({ args }) => {
-    const button = sendButton("Parar")
+    const button = sendButton("Stop")
     await userEvent.click(button)
     await expect(args.onStop).toHaveBeenCalledOnce()
     await expect(args.onSend).not.toHaveBeenCalled()
     await userEvent.unhover(button)
     await userEvent.hover(button)
-    await tooltip("Parar a Mídia paga")
+    await tooltip("Stop Paid media")
   },
 }
 
-/* Com texto durante o trabalho, Enter põe na fila e ⌘↩ manda para o trabalho em curso. */
+/* With text during the work, Enter queues it and ⌘↩ sends it into the running work. */
 export const Queue: Story = {
-  name: "Enfileirar ou mandar agora (agente trabalhando, com texto)",
+  name: "Queue or send now (agent working, with text)",
   args: { working: true, hasDraft: true },
   play: async ({ args }) => {
-    const button = sendButton("Enviar quando terminar")
+    const button = sendButton("Send when it finishes")
     await expect(button.getAttribute("aria-keyshortcuts")).toMatch(
       /^Enter (Meta|Control)\+Enter$/,
     )
@@ -142,13 +142,13 @@ export const Queue: Story = {
     await expect(args.onSend).toHaveBeenCalledOnce()
     await userEvent.unhover(button)
     await userEvent.hover(button)
-    await tooltip(/^Enviar quando terminar \(Enter\) · .+ para mandar agora$/)
+    await tooltip(/^Send when it finishes \(Enter\) · .+ to send now$/)
   },
 }
 
-/* O chevron abre as opções acima, alinhadas à direita; as setas andam, Enter escolhe e o foco volta. */
+/* The chevron opens the options above, aligned right; arrows move, Enter picks and the focus returns. */
 export const MenuOpen: Story = {
-  name: "Menu de envio aberto",
+  name: "Send menu open",
   args: { working: true, hasDraft: true },
   decorators: [
     (Story) => (
@@ -158,15 +158,15 @@ export const MenuOpen: Story = {
     ),
   ],
   play: async ({ args }) => {
-    const options = screen.getByRole("button", { name: "Mais opções de envio" })
+    const options = screen.getByRole("button", { name: "More send options" })
     options.focus()
     await userEvent.keyboard("{Enter}")
     const menu = await screen.findByRole("menu")
     const items = within(menu).getAllByRole("menuitem")
     await expect(items.map((item) => item.textContent)).toEqual([
-      expect.stringContaining("Mandar agora para o trabalho"),
-      "Enviar depois…",
-      "Salvar como rascunho",
+      expect.stringContaining("Send now to the running work"),
+      "Send later…",
+      "Save as draft",
     ])
     await waitFor(() => expect(items[0]).toHaveFocus())
     await userEvent.keyboard("{ArrowDown}")
@@ -183,32 +183,32 @@ export const MenuOpen: Story = {
   },
 }
 
-/* Sem trabalho em curso não há o que mandar agora: só agendar e guardar. */
+/* With no work running there is nothing to send now: only schedule and save. */
 export const MenuIdle: Story = {
-  name: "Menu de envio sem trabalho em curso",
+  name: "Send menu with no work running",
   args: { hasDraft: true },
   play: async ({ args }) => {
-    const options = screen.getByRole("button", { name: "Mais opções de envio" })
+    const options = screen.getByRole("button", { name: "More send options" })
     await waitFor(() => expect(options.getBoundingClientRect().width).toBe(20))
     await userEvent.click(options)
     const menu = await screen.findByRole("menu")
     await expect(within(menu).getAllByRole("menuitem")).toHaveLength(2)
     await userEvent.click(
-      within(menu).getByRole("menuitem", { name: "Salvar como rascunho" }),
+      within(menu).getByRole("menuitem", { name: "Save as draft" }),
     )
     await expect(args.onOption).toHaveBeenCalledWith("draft")
   },
 }
 
-/* No celular o botão tem 40px, o segmento das opções some e um toque curto envia. */
+/* On a phone the button is 40px, the options segment goes away and a short tap sends. */
 export const Touch: Story = {
-  name: "No celular",
+  name: "On a phone",
   args: { hasDraft: true, touch: true },
   play: async ({ args }) => {
     const button = sendButton()
     await expect(button.getBoundingClientRect().height).toBe(40)
     const options = screen.getByRole("button", {
-      name: "Mais opções de envio",
+      name: "More send options",
       hidden: true,
     })
     await expect(options).toHaveAttribute("inert")
@@ -218,12 +218,12 @@ export const Touch: Story = {
   },
 }
 
-/* Segurar o enviar abre as opções numa folha; o toque que termina o gesto não envia. */
+/* Holding send opens the options in a sheet; the touch that ends the gesture doesn't send. */
 export const TouchHold: Story = {
-  name: "Segurar no celular",
+  name: "Hold on a phone",
   args: { hasDraft: true, touch: true, working: true },
   play: async ({ args }) => {
-    const button = sendButton("Enviar quando terminar")
+    const button = sendButton("Send when it finishes")
     fireEvent.pointerDown(button, { clientX: 8, clientY: 8 })
     const sheet = await screen.findByRole("menu")
     await expect(sheet).toHaveAttribute("data-presentation", "sheet")
@@ -234,7 +234,7 @@ export const TouchHold: Story = {
       expect(sheet.getAnimations({ subtree: true })).toHaveLength(0),
     )
     await userEvent.click(
-      within(sheet).getByRole("menuitem", { name: "Salvar como rascunho" }),
+      within(sheet).getByRole("menuitem", { name: "Save as draft" }),
     )
     await expect(args.onOption).toHaveBeenCalledWith("draft")
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
@@ -248,9 +248,9 @@ export const TouchHold: Story = {
   },
 }
 
-/* Um segurar que não termina em clique não engole o Enter seguinte nem o toque no parar depois de guardar. */
+/* A hold that doesn't end in a click swallows neither the next Enter nor the tap on stop after saving. */
 export const HoldWithoutClick: Story = {
-  name: "Segurar sem o clique do fim",
+  name: "Hold without the final click",
   args: { touch: true, working: true },
   render: function Render(args) {
     const [hasDraft, setHasDraft] = React.useState(true)
@@ -267,7 +267,7 @@ export const HoldWithoutClick: Story = {
   },
   play: async ({ args }) => {
     const hold = async () => {
-      const button = sendButton("Enviar quando terminar")
+      const button = sendButton("Send when it finishes")
       fireEvent.pointerDown(button, { clientX: 8, clientY: 8 })
       const sheet = await screen.findByRole("menu")
       fireEvent.pointerUp(button)
@@ -279,15 +279,15 @@ export const HoldWithoutClick: Story = {
     await hold()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
-    sendButton("Enviar quando terminar").focus()
+    sendButton("Send when it finishes").focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onSend).toHaveBeenCalledOnce()
     const sheet = await hold()
     await userEvent.click(
-      within(sheet).getByRole("menuitem", { name: "Salvar como rascunho" }),
+      within(sheet).getByRole("menuitem", { name: "Save as draft" }),
     )
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
-    const stop = sendButton("Parar")
+    const stop = sendButton("Stop")
     fireEvent.pointerDown(stop, { clientX: 8, clientY: 8 })
     fireEvent.pointerUp(stop)
     fireEvent.click(stop)
@@ -296,9 +296,9 @@ export const HoldWithoutClick: Story = {
   },
 }
 
-/* Dois dedos que tocam e soltam não deixam um segurar pendente: as opções não abrem depois do envio. */
+/* Two fingers that touch and lift leave no pending hold: the options don't open after sending. */
 export const TwoFingerTap: Story = {
-  name: "Toque com dois dedos",
+  name: "Two-finger tap",
   args: { hasDraft: true, touch: true },
   play: async ({ args }) => {
     const button = sendButton()
@@ -312,15 +312,15 @@ export const TwoFingerTap: Story = {
   },
 }
 
-/* O clique no enviar não tira o cursor do editor: o mousedown não rouba o foco e dá para seguir digitando. */
+/* Clicking send keeps the cursor in the editor: the mousedown doesn't steal the focus, so typing goes on. */
 export const KeepsEditorFocus: Story = {
-  name: "Clique mantém o foco no editor",
+  name: "Click keeps the focus in the editor",
   args: { hasDraft: true },
   render: (args) => (
     <div className="flex w-full flex-col gap-2">
       <textarea
-        aria-label="Mensagem"
-        defaultValue="Pausa o remarketing"
+        aria-label="Message"
+        defaultValue="Pause remarketing"
         className="h-16 resize-none rounded-md border border-input bg-transparent px-2 py-1 text-sm"
       />
       <div className="flex justify-end">
@@ -329,12 +329,12 @@ export const KeepsEditorFocus: Story = {
     </div>
   ),
   play: async ({ args }) => {
-    const editor = screen.getByRole("textbox", { name: "Mensagem" })
+    const editor = screen.getByRole("textbox", { name: "Message" })
     await userEvent.click(editor)
     await userEvent.click(sendButton())
     await expect(args.onSend).toHaveBeenCalledOnce()
     await expect(editor).toHaveFocus()
-    await userEvent.keyboard(" agora")
-    await expect(editor).toHaveValue("Pausa o remarketing agora")
+    await userEvent.keyboard(" now")
+    await expect(editor).toHaveValue("Pause remarketing now")
   },
 }

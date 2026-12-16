@@ -8,8 +8,6 @@ type SceneAgent = {
   id: string
   name: string
   hue: AgentHue
-  /** O artigo do nome, para o composer: "o Community manager", "a Mídia paga". */
-  article: "o" | "a"
   status: SidebarAgentStatus
   description: string
 }
@@ -18,56 +16,50 @@ const AGENTS: SceneAgent[] = [
   {
     id: "community",
     name: "Community manager",
-    hue: "urano",
-    article: "o",
+    hue: "uranus",
     status: "waiting",
     description:
-      "Respondo comentários e mensagens, escrevo legendas e monto o calendário de posts da Lumi Cosméticos. Nada sai daqui sem a sua aprovação.",
+      "I reply to comments and messages, write captions and build the post calendar for Lumi Cosmetics. Nothing goes out without your approval.",
   },
   {
-    id: "midia",
-    name: "Mídia paga",
-    hue: "mare",
-    article: "a",
+    id: "media",
+    name: "Paid media",
+    hue: "tide",
     status: "working",
     description:
-      "Acompanho as campanhas no Meta Ads e no Google Ads e digo onde a verba rende mais.",
+      "I follow the campaigns in Meta Ads and Google Ads and tell you where the budget goes furthest.",
   },
   {
-    id: "verba",
-    name: "Controle de verba",
-    hue: "nebulosa",
-    article: "o",
+    id: "budget",
+    name: "Budget control",
+    hue: "nebula",
     status: "waiting",
     description:
-      "Cuido do teto de gasto de cada campanha e peço aprovação antes de mexer nele.",
+      "I look after each campaign's spending cap and ask for approval before I change it.",
   },
   {
-    id: "pauta",
-    name: "Pesquisa de pauta",
-    hue: "saturno",
-    article: "a",
+    id: "idea",
+    name: "Topic research",
+    hue: "saturn",
     status: "unread",
     description:
-      "Olho as buscas e os comentários todo dia e trago pautas para a semana.",
+      "I check searches and comments every day and bring ideas for the week.",
   },
   {
-    id: "revisor",
-    name: "Revisor de textos",
+    id: "editor",
+    name: "Copy editor",
     hue: "aurora",
-    article: "o",
     status: "idle",
     description:
-      "Reviso legendas, e-mails e anúncios: ortografia, tom de voz e as regras da marca.",
+      "I review captions, emails and ads: spelling, tone of voice and the brand rules.",
   },
   {
-    id: "exportacao",
-    name: "Exportação de dados",
-    hue: "marte",
-    article: "a",
+    id: "export",
+    name: "Data export",
+    hue: "mars",
     status: "failed",
     description:
-      "Junto as métricas das contas em planilhas e relatórios para baixar.",
+      "I put the metrics from your accounts into spreadsheets and reports to download.",
   },
 ]
 
@@ -79,41 +71,41 @@ const headerStatus: Record<SidebarAgentStatus, AgentStatus> = {
   failed: "failed",
 }
 
-const composerCopy = ({ name, article }: SceneAgent) => ({
-  label: `Mensagem para ${article} ${name}`,
-  placeholder: `Peça algo ${article === "o" ? "ao" : "à"} ${name}…`,
-  agentName: `${article} ${name}`,
+const composerCopy = ({ name }: SceneAgent) => ({
+  label: `Message to ${name}`,
+  placeholder: `Ask ${name} for something…`,
+  agentName: name,
 })
 
 const NOW = "2026-12-10T14:40:00-03:00"
 
 const EARLIER = {
   at: "2026-12-09T18:40:00-03:00",
-  question: "Como foram os comentários do post de ontem?",
+  question: "How were the comments on yesterday's post?",
   answer:
-    "Bem positivos: 41 elogios ao kit e 7 perguntas sobre prazo de entrega. Deixei as respostas prontas para quando você quiser.",
+    "Very positive: 41 compliments on the kit and 7 questions about delivery time. I left the replies ready for whenever you want.",
 }
 
 const REQUEST =
-  "Cria 3 legendas pro carrossel do Kit Natal. Usa o que o pessoal comentou."
+  "Write 3 captions for the Holiday Kit carousel. Use what people commented."
 
 const REASONING =
-  "Ela quer 3 opções para o carrossel. Dos 48 comentários, 7 perguntam se chega antes do dia 24 e 5 se já vai embalado: a legenda precisa responder as duas. O guia da marca evita a palavra “barato” e pede no máximo 3 hashtags."
+  "She wants 3 options for the carousel. Of the 48 comments, 7 ask whether it arrives before the 24th and 5 whether it comes wrapped: the caption has to answer both. The brand guide avoids the word “cheap” and asks for 3 hashtags at most."
 
 const QUERY_PARAMS = [
-  { label: "Conta", value: "@lumicosmeticos" },
+  { label: "Account", value: "@lumicosmetics" },
   {
-    label: "Período",
+    label: "Period",
     value: formatDateRange("2026-11-10", "2026-12-09", { now: NOW }),
   },
-  { label: "Campos", value: "alcance, salvamentos e comentários" },
+  { label: "Fields", value: "reach, saves and comments" },
 ]
 
 const TOP_POSTS = [
-  ["Carrossel Rotina de verão", "Carrossel", 48_200, 1932],
-  ["Reels Presente em 3 passos", "Reels", 41_300, 880],
-  ["Carrossel Bastidores da embalagem", "Carrossel", 30_100, 1240],
-  ["Foto do sérum", "Foto", 12_900, 214],
+  ["Summer routine carousel", "Carousel", 48_200, 1932],
+  ["Gift in 3 steps Reel", "Reels", 41_300, 880],
+  ["Behind the packaging carousel", "Carousel", 30_100, 1240],
+  ["Serum photo", "Photo", 12_900, 214],
 ] as const
 
 const QUERY_ROWS = TOP_POSTS.map(([post, format, reach, saves]) => ({
@@ -126,35 +118,35 @@ const QUERY_ROWS = TOP_POSTS.map(([post, format, reach, saves]) => ({
 
 const QUERY_COLUMNS = [
   { key: "post", label: "Post" },
-  { key: "format", label: "Formato" },
-  { key: "reach", label: "Alcance", align: "end" as const },
-  { key: "saves", label: "Salvamentos", align: "end" as const },
+  { key: "format", label: "Format" },
+  { key: "reach", label: "Reach", align: "end" as const },
+  { key: "saves", label: "Saves", align: "end" as const },
 ]
 
 const WEB_QUERIES = [
-  "kit presente skincare natal 2026",
-  "prazo de entrega correios natal 2026",
+  "holiday skincare gift kit 2026",
+  "postal delivery times holidays 2026",
 ]
 
-const WEB_PAGE = "https://noticias.example.com/economia/varejo-natal"
+const WEB_PAGE = "https://news.example.com/economy/holiday-retail"
 
 const CAROUSEL_STATS: MetricStat[] = [
   {
-    label: "Alcance",
+    label: "Reach",
     value: 48_200,
     previous: 40_850,
     kind: "compact",
     better: "up",
   },
   {
-    label: "Salvamentos",
+    label: "Saves",
     value: 1932,
     previous: 1410,
     kind: "number",
     better: "up",
   },
   {
-    label: "Engajamento",
+    label: "Engagement",
     value: 4.8,
     previous: 4.1,
     kind: "percent",
@@ -162,7 +154,7 @@ const CAROUSEL_STATS: MetricStat[] = [
     change: "absolute",
   },
   {
-    label: "Comentários",
+    label: "Comments",
     value: 312,
     previous: 268,
     kind: "number",
@@ -172,23 +164,23 @@ const CAROUSEL_STATS: MetricStat[] = [
 
 const REPLY = {
   intro:
-    "Os comentários pedem duas coisas: saber se chega antes do Natal e se já vai embalado para presente. E o carrossel foi o formato que mais rendeu no último mês:",
-  post: "Montei o carrossel com a legenda que responde as duas perguntas. As outras duas opções:",
+    "The comments ask for two things: whether it arrives before the holidays and whether it comes gift-wrapped. And the carousel was the format that did best last month:",
+  post: "I built the carousel with the caption that answers both questions. The other two options:",
   options: [
-    "Natal sem fila: o Kit Natal Lumi chega em até 3 dias úteis, embrulhado e com cartão. #KitNatal #PresenteDeNatal",
-    "Quem ama cuida, e quem esqueceu ainda dá tempo: Kit Natal Lumi, embalado para presente e na sua casa em 3 dias. #KitNatal",
+    "Holidays without the lines: the Lumi Holiday Kit arrives in up to 3 business days, wrapped and with a card. #HolidayKit #HolidayGift",
+    "If you love them, take care of them, and if you forgot, there's still time: Lumi Holiday Kit, gift-wrapped and at your door in 3 days. #HolidayKit",
   ],
   close:
-    "Hoje às 18h é o melhor horário da conta. Posso publicar o carrossel com a primeira legenda?",
+    "Today at 18:00 is the account's best time. Can I publish the carousel with the first caption?",
 }
 
 const APPROVAL = {
-  summary: "Publicar no Instagram @lumicosmeticos",
-  title: "Publicar o carrossel do Kit Natal no Instagram @lumicosmeticos agora",
-  audience: "Visível para 12,4 mil seguidores",
-  action: "publicar no Instagram",
+  summary: "Publish to Instagram @lumicosmetics",
+  title: "Publish the Holiday Kit carousel on Instagram @lumicosmetics now",
+  audience: "Visible to 12.4K followers",
+  action: "publish to Instagram",
   caption:
-    "Presente pronto e sem correria: o Kit Natal Lumi chega em até 3 dias úteis e já vai embalado. Garanta o seu pelo link da bio. #KitNatal #PresenteDeNatal",
+    "Ready-made gift, no rush: the Lumi Holiday Kit arrives in up to 3 business days, already wrapped. Get yours through the link in bio. #HolidayKit #HolidayGift",
 }
 
 export type { SceneAgent }

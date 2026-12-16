@@ -6,33 +6,33 @@ export const guide: Guide = {
       id: "long-plan",
       title: "A long plan",
       description:
-        "The plan scrolls inside its card, named by `planLabel`, and `impact` stays under it. `title`, `approveLabel` and `adjustLabel` fit the words to a content calendar. With no composer to receive the focus, Mudar o calendário collapses the banner, moves the focus to its chevron and leaves esperando seu ajuste as the summary.",
+        "The plan scrolls inside its card, named by `planLabel`, and `impact` stays under it. `title`, `approveLabel` and `adjustLabel` fit the words to a content calendar. With no composer to receive the focus, the Change the calendar button collapses the banner, moves the focus to its chevron and leaves waiting for your change as the summary.",
     },
     {
       id: "send-error",
       title: "When the answer does not go",
       description:
-        'Approving fails the first time: `status="error"` shows "Não deu para enviar a resposta ao plano." and the approve button becomes Tentar de novo, which calls `onRetry`. The second try goes through and `announcement` reads the result.',
+        'Approving fails the first time: `status="error"` shows "The answer to the plan couldn\'t be sent." and the approve button becomes Try again, which calls `onRetry`. The second try goes through and `announcement` reads the result.',
     },
     {
       id: "confirmation",
       title: "A second yes for a big plan",
       description:
-        "`confirmation` repeats the amount in an alert dialog before `onApprove`; Revisar de novo, its `cancelLabel`, backs out with nothing done. Once approved, the `resolution` shows the work that starts.",
+        "`confirmation` repeats the amount in an alert dialog before `onApprove`; Review again, its `cancelLabel`, backs out with nothing done. Once approved, the `resolution` shows the work that starts.",
     },
   ],
   api: [
     {
       component: "PlanReview",
       description:
-        'A request banner, "Plano para aprovar", that asks for a yes to a whole plan before the agent carries it out. Adjusting does not answer: it hands the turn to the composer.',
+        'A request banner, "Plan to approve", that asks for a yes to a whole plan before the agent carries it out. Adjusting does not answer: it hands the turn to the composer.',
       props: [
         {
           name: "summary",
           type: "string",
           required: true,
           description:
-            'The subject in the collapsed header, such as "Campanha Natal 2026, 3 conjuntos".',
+            'The subject in the collapsed header, such as "Holiday 2026 campaign, 3 ad sets".',
         },
         {
           name: "children",
@@ -44,20 +44,20 @@ export const guide: Guide = {
         {
           name: "title",
           type: "ReactNode",
-          default: '"Posso seguir com este plano?"',
+          default: '"Can I go ahead with this plan?"',
           description: "The agent's question above the plan.",
         },
         {
           name: "planLabel",
           type: "string",
-          default: '"Plano"',
+          default: '"Plan"',
           description: "The name of the plan's area for screen readers.",
         },
         {
           name: "impact",
           type: "ReactNode",
           description:
-            'What the plan changes, under it: "Vai criar 3 conjuntos de anúncios e usar até R$ 1.200/dia".',
+            'What the plan changes, under it: "Will create 3 ad sets and use up to $1,200/day".',
         },
         {
           name: "status",
@@ -74,7 +74,7 @@ export const guide: Guide = {
             {
               name: "adjusting",
               description:
-                "The person is writing changes in the composer: the summary reads esperando seu ajuste, and a banner mounted in this state starts collapsed.",
+                "The person is writing changes in the composer: the summary reads waiting for your change, and a banner mounted in this state starts collapsed.",
             },
             {
               name: "approved",
@@ -83,7 +83,7 @@ export const guide: Guide = {
             {
               name: "error",
               description:
-                'The answer did not go: the banner shows `error`, or "Não deu para enviar a resposta ao plano.", and the yes becomes Tentar de novo.',
+                'The answer did not go: the banner shows `error`, or "The answer to the plan couldn\'t be sent.", and the yes becomes Try again.',
             },
           ],
         },
@@ -97,37 +97,37 @@ export const guide: Guide = {
           name: "onAdjust",
           type: "() => void",
           description:
-            'Runs on the adjust button, as the banner collapses. Your app moves the focus to the composer with something like "Mude no plano: "; without that, the focus goes to the chevron.',
+            'Runs on the adjust button, as the banner collapses. Your app moves the focus to the composer with something like "Change in the plan: "; without that, the focus goes to the chevron.',
         },
         {
           name: "approveLabel",
           type: "string",
-          default: '"Aprovar plano"',
+          default: '"Approve plan"',
           description: "The text of the yes.",
         },
         {
           name: "adjustLabel",
           type: "string",
-          default: '"Ajustar o plano"',
+          default: '"Adjust the plan"',
           description: "The text of the button on the left.",
         },
         {
           name: "error",
           type: "ReactNode",
           description:
-            "What went wrong, in the banner's error box. It also turns the yes into Tentar de novo.",
+            "What went wrong, in the banner's error box. It also turns the yes into Try again.",
         },
         {
           name: "onRetry",
           type: "() => void",
           description:
-            "Runs on Tentar de novo. Without it, Tentar de novo approves again, with the `confirmation` if there is one.",
+            "Runs on Try again. Without it, Try again approves again, with the `confirmation` if there is one.",
         },
         {
           name: "confirmation",
           type: "{ title: string; description?: ReactNode; confirmLabel: string; cancelLabel?: string }",
           description:
-            'Asks for a second yes in an alert dialog before `onApprove`, such as above an amount. `cancelLabel` defaults to "Voltar".',
+            'Asks for a second yes in an alert dialog before `onApprove`, such as above an amount. `cancelLabel` defaults to "Back".',
         },
         {
           name: "resolution",
@@ -139,7 +139,7 @@ export const guide: Guide = {
           name: "announcement",
           type: "string",
           description:
-            'What screen readers hear when it changes, such as "Plano aprovado. A Mídia paga começou a criar os conjuntos."',
+            'What screen readers hear when it changes, such as "Plan approved. Paid media started creating the ad sets."',
         },
         {
           name: "announce",
@@ -175,7 +175,7 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'It is a request banner named "Plano para aprovar", read when it shows up. Inside a `ChatScreen`, Alt+A reaches it from the composer.',
+    'It is a request banner named "Plan to approve", read when it shows up. Inside a `ChatScreen`, Alt+A reaches it from the composer.',
     "The plan sits in a `section` named by `planLabel` that takes the focus, so the keyboard can scroll a long plan before reaching the buttons.",
     "Adjusting collapses the banner; when the focus was inside, it moves to the chevron, and your `onAdjust` can take it on to the composer.",
     "While `resolving`, both buttons stay in the Tab order with `aria-disabled`, the yes shows a spinner, and the banner has `aria-busy`.",

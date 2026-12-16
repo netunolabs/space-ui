@@ -29,14 +29,14 @@ export default function TurnSummaryRunning() {
       >
         <WorkRow
           icon={IconChartBar}
-          verb="Consultou"
-          object="o alcance dos 12 posts de novembro"
+          verb="Checked"
+          object="the reach of the 12 November posts"
           duration={9}
         />
         <WorkRow
           icon={IconFileText}
-          verb="Escreveu"
-          object="o rascunho do relatório do mês"
+          verb="Wrote"
+          object="the draft of the monthly report"
           duration={14}
         />
       </TurnSummary>
@@ -45,7 +45,7 @@ export default function TurnSummaryRunning() {
         variant="outline"
         onClick={running ? finish : () => setTurn({ startedAt: Date.now() })}
       >
-        {running ? "Terminar o turno" : "Começar outro turno"}
+        {running ? "End the turn" : "Start another turn"}
       </Button>
     </div>
   )

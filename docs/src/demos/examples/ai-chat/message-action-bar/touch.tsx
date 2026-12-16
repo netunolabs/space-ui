@@ -10,20 +10,20 @@ import {
 import { toast } from "@/components/ui/toast"
 
 const tip =
-  "Para o Reels de amanhã, grave na vertical com luz da janela e deixe os 2 primeiros segundos só com o kit fechado."
+  "For tomorrow's Reel, shoot vertically with window light and keep the first 2 seconds on the closed kit only."
 
 export default function MessageActionBarTouch() {
   return (
     <AgentMessage
-      agentName="Diretor de criação"
+      agentName="Creative director"
       className="w-[360px] max-w-full"
       actions={
         <MessageActions touch time="2026-12-14T07:30:00-03:00">
           <CopyAction size="xs" side="bottom" text={tip} />
           <MessageAction
-            label="Enviar para a equipe"
+            label="Send to the team"
             icon={IconShare}
-            onClick={() => toast("Enviado para a equipe")}
+            onClick={() => toast("Sent to the team")}
           />
           <MessageMoreMenu plainText={tip} />
         </MessageActions>

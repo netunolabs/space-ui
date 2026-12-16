@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "restored",
       title: "Restored with the conversation",
       description:
-        'A request that was already waiting when the conversation loads passes `announce={false}`, so it is not read again. `leading` swaps the dot for the agent that asks, `meta` keeps how long ago, and the "Depois" button only collapses it through `open`: the request keeps waiting in one line.',
+        'A request that was already waiting when the conversation loads passes `announce={false}`, so it is not read again. `leading` swaps the dot for the agent that asks, `meta` keeps how long ago, and the "Later" button only collapses it through `open`: the request keeps waiting in one line.',
     },
   ],
   api: [
@@ -32,7 +32,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The request in a few words, such as "Aprovação necessária" or "3 perguntas". It starts the header and names the `section`.',
+            'The request in a few words, such as "Approval needed" or "3 questions". It starts the header and names the `section`.',
         },
         {
           name: "summary",
@@ -50,7 +50,7 @@ export const guide: Guide = {
           name: "meta",
           type: "ReactNode",
           description:
-            'Muted text after the label that stays open or collapsed, such as "há 3 h".',
+            'Muted text after the label that stays open or collapsed, such as "3 h ago".',
         },
         {
           name: "leading",
@@ -62,13 +62,13 @@ export const guide: Guide = {
           name: "note",
           type: "ReactNode",
           description:
-            'A small mark before the chevron, such as "Rascunho salvo, 1 de 3".',
+            'A small mark before the chevron, such as "Draft saved, 1 of 3".',
         },
         {
           name: "error",
           type: "ReactNode",
           description:
-            'Shows an error box under the body and turns the dot red. Collapsed, the header adds "com erro" and the box stays only for screen readers.',
+            'Shows an error box under the body and turns the dot red. Collapsed, the header adds "has an error" and the box stays only for screen readers.',
         },
         {
           name: "errorPoliteness",
@@ -123,10 +123,10 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Each banner is a `section` named by `label`. The header is a button with `aria-expanded` and `aria-controls` pointing at the body, and the chevron next to it, "Mostrar detalhes" or "Ocultar detalhes", does the same.',
+    'Each banner is a `section` named by `label`. The header is a button with `aria-expanded` and `aria-controls` pointing at the body, and the chevron next to it, "Show details" or "Hide details", does the same.',
     "Escape inside an open banner collapses it and moves the focus to the chevron. Collapsing it in any other way while the focus is in the body does the same, so the focus never stays in hidden content.",
     "When it shows up, the banner reads its label and summary in a polite live region without taking the focus. The banner has no shortcut of its own: inside a `ChatScreen`, Alt+A moves the focus to it from the screen and announces the key with `aria-keyshortcuts`, so a search field or a second chat keeps the key.",
-    'When the body has to scroll, it becomes a focusable `region` named after the label, such as "Aprovação necessária: detalhes, com rolagem", so the keyboard can scroll it.',
+    'When the body has to scroll, it becomes a focusable `region` named after the label, such as "Approval needed: details, scrollable", so the keyboard can scroll it.',
     "`error` is read in its own live region and describes the header button. `busy` sets `aria-busy` on the section.",
     "The banner does not move the focus after an answer, since it does not know what replaces it: send it to the composer or to a `RequestResolution`, as the examples do, or use `RequestFrame`, which does it for you.",
     "The chevron's turn has no transition when the person prefers reduced motion.",

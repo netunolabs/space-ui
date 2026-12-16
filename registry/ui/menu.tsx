@@ -29,8 +29,8 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* `data-highlighted` existe (está no tipo `MenuItemState` do ui-sdk), mas a
-   página do Menu não o lista. */
+/* `data-highlighted` exists (it is in the ui-sdk `MenuItemState` type), but the
+   Menu page doesn't list it. */
 
 const panel =
   "m-0 max-h-(--available-height) min-w-40 overflow-y-auto overscroll-contain rounded-xl border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none"
@@ -63,13 +63,13 @@ type MenuContentChildren<Payload> = React.ComponentProps<
 >["children"]
 
 type GrabberProps = {
-  /** Mostra o puxador no topo quando o menu vira folha no celular. */
+  /** Shows the grabber at the top when the menu becomes a sheet on phones. */
   grabber?: boolean
 }
 
 const grabberPanel = cn(panel, "data-[presentation=sheet]:pt-2")
 
-/* O puxador só desenha: arrastar a folha para baixo já fecha em qualquer ponto dela. */
+/* The grabber is only drawn: dragging the sheet down already closes it from any point. */
 function withGrabber<Payload>(
   children: MenuContentChildren<Payload>,
   grabber: boolean | undefined,
@@ -125,7 +125,7 @@ function MenuSubContent({
 
 type MenuItemProps = React.ComponentProps<typeof MenuItemPrimitive> & {
   variant?: "default" | "destructive"
-  /** Recua o texto para alinhar com itens que têm ícone ou indicador. */
+  /** Indents the text to align with items that have an icon or indicator. */
   inset?: boolean
 }
 

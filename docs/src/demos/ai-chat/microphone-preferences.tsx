@@ -9,12 +9,12 @@ import { SendButton } from "@/components/ui/ai-chat/send-button"
 import { VoiceButton } from "@/components/ui/ai-chat/voice-recorder"
 
 const devices: MicDevice[] = [
-  { id: "default", label: "Padrão do sistema", kind: "system" },
-  { id: "macbook", label: "Microfone do MacBook", kind: "microphone" },
-  { id: "airpods", label: "AirPods da Ana", kind: "headset" },
+  { id: "default", label: "System default", kind: "system" },
+  { id: "macbook", label: "MacBook microphone", kind: "microphone" },
+  { id: "airpods", label: "Ana's AirPods", kind: "headset" },
 ]
 
-/* O volume que o teste ouve; no app ele vem do aparelho escolhido. */
+/* The volume the test hears; in the app it comes from the chosen device. */
 const levels = Array.from({ length: 52 }, (_, index) =>
   Math.min(
     1,
@@ -29,8 +29,8 @@ export default function MicrophonePreferencesDemo() {
   return (
     <div className="w-full max-w-2xl pt-44">
       <Composer
-        label="Mensagem para Mídia paga"
-        placeholder="Peça algo à Mídia paga"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something"
         end={
           <>
             <MicPreferences

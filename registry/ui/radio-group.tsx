@@ -11,7 +11,7 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* `neutral` é o visual do chat: o círculo marcado em `--foreground`, com o check no lugar do ponto. */
+/* `neutral` is the chat look: the selected circle in `--foreground`, with a check in place of the dot. */
 type RadioVariant = "default" | "neutral"
 
 const radioBase =
@@ -90,11 +90,11 @@ const markChecked: Record<RadioVariant, string> = {
 }
 
 type RadioOptionProps = RadioProps & {
-  /** Mostra o círculo antes do conteúdo. Padrão: sim. */
+  /** Shows the circle before the content. Default: yes. */
   indicator?: boolean
 }
 
-/* A linha inteira é o rádio: o conteúdo vira o nome dele, e o círculo é só visual. */
+/* The whole row is the radio: the content becomes its name, and the circle is only visual. */
 function RadioOption({
   className,
   children,

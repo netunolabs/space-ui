@@ -5,7 +5,7 @@ export const media: ChatEntry[] = [
     slug: "message-attachments",
     name: "Message attachments",
     imports: ["MessageAttachments"],
-    catalogId: "imagens-e-anexos-na-mensagem",
+    catalogId: "images-and-attachments-in-the-message",
     registry: "message-attachments",
     priority: "essential",
     description:
@@ -20,13 +20,13 @@ export const media: ChatEntry[] = [
       "image unavailable",
     ],
     example:
-      "The person sends 'foto-kit-natal-1.jpg', 'foto-kit-natal-2.jpg', and 'briefing-natal.pdf · 240 KB', and the agent replies with the carousel image.",
+      "The person sends 'holiday-kit-photo-1.jpg', 'holiday-kit-photo-2.jpg', and 'holiday-briefing.pdf · 240 KB', and the agent replies with the carousel image.",
   },
   {
     slug: "image-lightbox",
     name: "Image lightbox",
     imports: ["ImageViewer"],
-    catalogId: "visualizador-de-imagens",
+    catalogId: "image-viewer",
     registry: "image-viewer",
     priority: "important",
     description:
@@ -40,13 +40,13 @@ export const media: ChatEntry[] = [
       "mobile",
     ],
     example:
-      "A gallery at '2 / 4' of the images generated for the Kit Natal carousel, with the caption 'Kit Natal on a wooden table, warm light'.",
+      "A gallery at '2 / 4' of the images generated for the Holiday Kit carousel, with the caption 'Holiday Kit on a wooden table, warm light'.",
   },
   {
     slug: "post-preview",
     name: "Post preview",
     imports: ["PostPreview"],
-    catalogId: "previa-de-post",
+    catalogId: "post-preview",
     registry: "post-preview",
     priority: "important",
     description:
@@ -64,13 +64,13 @@ export const media: ChatEntry[] = [
       "media loading",
     ],
     example:
-      "@lumicosmeticos, a 4:5 carousel with 3 photos of the Kit Natal, caption 'A gift that cares for the ones you love. Kit Natal Lumi delivered in 2 business days. #presentedenatal #skincare', 98/2,200, 'Scheduled · Fri, Dec 11, 18:00'.",
+      "@lumicosmetics, a 4:5 carousel with 3 photos of the Holiday Kit, caption 'A gift that cares for the ones you love. Lumi Holiday Kit delivered in 2 business days. #holidaygift #skincare', 98/2,200, 'Scheduled · Fri, Dec 11, 18:00'.",
   },
   {
     slug: "generated-image-grid",
     name: "Generated image grid",
     imports: ["GeneratedImages"],
-    catalogId: "grade-de-imagens-geradas",
+    catalogId: "generated-image-grid",
     registry: "generated-images",
     priority: "important",
     description:
@@ -87,13 +87,13 @@ export const media: ChatEntry[] = [
       "out of credits",
     ],
     example:
-      "Four Kit Natal images in 4:5, and the person selects images 2 and 4 and clicks 'Use 2 in carousel'.",
+      "Four Holiday Kit images in 4:5, and the person selects images 2 and 4 and clicks 'Use 2 in the carousel'.",
   },
   {
     slug: "metrics-block",
     name: "Metrics block",
     imports: ["MetricsBlock"],
-    catalogId: "bloco-de-metricas",
+    catalogId: "metrics-block",
     registry: "metrics-block",
     priority: "important",
     description:
@@ -107,13 +107,13 @@ export const media: ChatEntry[] = [
       "sorted table",
     ],
     example:
-      "Campaign Natal 2026, last 7 days against the previous 7: Spend R$ 8,420 (+18%), Reach 412K (+9%), CPA R$ 23.40 (+12%, worse), ROAS 3.1 (−0.4).",
+      "Campaign Holiday 2026, last 7 days against the previous 7: Spend $8,420 (+18%), Reach 412K (+9%), CPA $23.40 (+12%, worse), ROAS 3.1 (−0.4).",
   },
   {
     slug: "creative-variants",
     name: "Creative variants",
     imports: ["CreativeVariations"],
-    catalogId: "variacoes-de-criativo",
+    catalogId: "creative-variations",
     registry: "creative-variations",
     priority: "later",
     description:
@@ -128,13 +128,13 @@ export const media: ChatEntry[] = [
       "sent to A/B test",
     ],
     example:
-      "A: 'A gift that cares' (emotion angle), B: 'Kit Natal 20% off' (price angle), C: 'Arrives before Christmas' (urgency angle).",
+      "A: 'A gift that cares' (emotion angle), B: 'Holiday Kit 20% off' (price angle), C: 'Arrives before the holidays' (urgency angle).",
   },
   {
     slug: "content-calendar",
     name: "Content calendar",
     imports: ["ContentCalendar"],
-    catalogId: "calendario-de-conteudo",
+    catalogId: "content-calendar",
     registry: "content-calendar",
     priority: "later",
     description:
@@ -149,13 +149,13 @@ export const media: ChatEntry[] = [
       "list on mobile",
     ],
     example:
-      "'Thu 17 · 18:00 · Instagram · Kit Natal carousel' and 'Fri 18 · 12:30 · TikTok · Kit unboxing'.",
+      "'Thu 17 · 18:00 · Instagram · Holiday Kit carousel' and 'Fri 18 · 12:30 · TikTok · Kit unboxing'.",
   },
   {
     slug: "suggested-topics",
     name: "Suggested topics",
     imports: ["ContentIdeas"],
-    catalogId: "pautas-sugeridas",
+    catalogId: "suggested-ideas",
     registry: "content-ideas",
     priority: "later",
     description:
@@ -174,7 +174,7 @@ export const media: ChatEntry[] = [
     slug: "file-preview",
     name: "File preview",
     imports: ["FilePreview"],
-    catalogId: "previa-de-arquivo",
+    catalogId: "file-preview",
     registry: "file-preview",
     priority: "later",
     description:
@@ -190,13 +190,13 @@ export const media: ChatEntry[] = [
       "error",
     ],
     example:
-      "'relatorio-novembro.xlsx', from 'Data export', opened as a table with Campaign, Spend, and Conversions columns.",
+      "'november-report.xlsx', from 'Data export', opened as a table with Campaign, Spend, and Conversions columns.",
   },
   {
     slug: "audio-attachment",
     name: "Audio attachment",
     imports: ["AudioAttachment"],
-    catalogId: "anexo-de-audio",
+    catalogId: "audio-attachment",
     registry: "audio-attachment",
     priority: "later",
     description:
@@ -210,6 +210,6 @@ export const media: ChatEntry[] = [
       "too long",
     ],
     example:
-      "'audio-cliente-natal.m4a · 0:42', with the transcript 'I'd like the post to mention free shipping on orders over R$ 150.'",
+      "'holiday-client-audio.m4a · 0:42', with the transcript 'I'd like the post to mention free shipping on orders over $150.'",
   },
 ]

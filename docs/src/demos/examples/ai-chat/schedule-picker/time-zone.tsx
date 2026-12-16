@@ -6,8 +6,8 @@ import {
 } from "@/components/ui/ai-chat/schedule-post"
 
 const booked = [
-  { date: "2026-12-11", time: "19:00", label: "Carrossel da loja do Chiado" },
-  { date: "2026-12-12", time: "12:00", label: "Reels do brunch de Natal" },
+  { date: "2026-12-11", time: "19:00", label: "Chiado store carousel" },
+  { date: "2026-12-12", time: "12:00", label: "Holiday brunch Reel" },
 ]
 
 export default function SchedulePickerTimeZone() {
@@ -22,12 +22,12 @@ export default function SchedulePickerTimeZone() {
       <SchedulePicker
         now="2026-12-10T17:32:00Z"
         timeZone="Europe/Lisbon"
-        timeZoneLabel="Horário de Lisboa"
+        timeZoneLabel="Lisbon time"
         suggestions={[
           {
             date: "2026-12-11",
             time: "13:00",
-            reason: "almoço em Lisboa",
+            reason: "lunchtime in Lisbon",
             activity: 0.74,
           },
         ]}
@@ -35,9 +35,7 @@ export default function SchedulePickerTimeZone() {
         value={value}
         onValueChange={setValue}
         onSchedule={(slot) =>
-          setDone(
-            `Post da loja de Lisboa marcado para ${slot.time}, hora local.`,
-          )
+          setDone(`Lisbon store post set for ${slot.time}, local time.`)
         }
       />
       <p role="status" className="text-[13px] text-muted-foreground">

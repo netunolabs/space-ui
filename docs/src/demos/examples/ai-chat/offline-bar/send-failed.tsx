@@ -11,14 +11,14 @@ export default function OfflineBarSendFailed() {
   const [messages, setMessages] = useState<Sent[]>([
     {
       id: 1,
-      text: "Responde a @carol.ramos com o cupom NATAL10",
+      text: "Reply to @carol.ramos with the HOLIDAY10 coupon",
       failed: true,
     },
   ])
   const composer = useRef<ComposerApi>(null)
   const lastId = useRef(1)
 
-  // O "Tentar de novo" sai do DOM com o foco: ele vai para o composer.
+  // "Try again" leaves the DOM with the focus: it goes to the composer.
   const resend = (id: number) => {
     setMessages((all) =>
       all.map((message) =>
@@ -36,8 +36,8 @@ export default function OfflineBarSendFailed() {
     <div className="grid w-full max-w-xl gap-3.5 rounded-xl bg-background p-4 ring-1 ring-border">
       <AgentMessage agentName="Community manager">
         <p>
-          Sobraram 3 comentários no post do Kit Natal. Quer que eu responda com
-          algum cupom?
+          There are 3 comments left on the Holiday Kit post. Want me to reply
+          with a coupon?
         </p>
       </AgentMessage>
       {messages.map((message) =>
@@ -55,8 +55,8 @@ export default function OfflineBarSendFailed() {
       )}
       <Composer
         apiRef={composer}
-        label="Mensagem para o Community manager"
-        placeholder="Peça algo ao Community manager…"
+        label="Message to the Community manager"
+        placeholder="Ask the Community manager for something…"
         shortcut={null}
         onSubmit={send}
       />

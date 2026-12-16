@@ -10,7 +10,7 @@ import { scrollParent, useControllableState, useMergedRef } from "./chat-hooks"
 const sizeWatchers = new Map<Element, () => void>()
 let sizeObserver: ResizeObserver | undefined
 
-/* Um ResizeObserver só para todas as mensagens longas da conversa. */
+/* A single ResizeObserver for every long message in the conversation. */
 function watchSize(target: Element, onResize: () => void) {
   sizeObserver ??= new ResizeObserver((changes) => {
     for (const change of changes) sizeWatchers.get(change.target)?.()
@@ -23,7 +23,7 @@ function watchSize(target: Element, onResize: () => void) {
   }
 }
 
-/* Compara com a altura das linhas, não com a caixa: aberta, ainda sabe que precisa do botão. */
+/* Compares with the height of the lines, not the box: when open, it still knows it needs the button. */
 function useTooTall(body: HTMLElement | null, lines: number) {
   const [tooTall, setTooTall] = React.useState(false)
   React.useEffect(() => {
@@ -47,7 +47,7 @@ function scrollerOf(node: HTMLElement) {
   return document.scrollingElement ?? document.documentElement
 }
 
-/* Recolher uma mensagem cujo topo já saiu da tela segura o fim dela no lugar. */
+/* Folding a message whose top is already off screen keeps its end in place. */
 function useKeepBottom(row: HTMLElement | null, expanded: boolean) {
   const anchor = React.useRef<{ scroller: Element; bottom: number } | null>(
     null,
@@ -72,7 +72,7 @@ function useKeepBottom(row: HTMLElement | null, expanded: boolean) {
 
 const FADE = 40
 
-/* Recolhida, o foco num link escondido abre a mensagem: o clamp não rola por baixo do esmaecido. */
+/* When folded, focus on a hidden link opens the message: the clamp doesn't scroll under the fade. */
 function useOpenOnFocus(
   body: HTMLElement | null,
   collapsed: boolean,
@@ -99,7 +99,7 @@ function useOpenOnFocus(
   }, [collapsed])
 }
 
-/* Corta por caractere (não parte um emoji) e volta até o último espaço. */
+/* Cuts by character (doesn't split an emoji) and goes back to the last space. */
 function previewOf(text: string, length: number) {
   const characters = Array.from(text)
   if (characters.length <= length) return text
@@ -110,23 +110,23 @@ function previewOf(text: string, length: number) {
 
 type LongMessageProps = Omit<React.ComponentProps<"div">, "children"> & {
   children: React.ReactNode
-  /** O lado do botão: `end` na mensagem da pessoa, `start` na do agente. */
+  /** The side of the button: `end` on the person's message, `start` on the agent's. */
   side?: "start" | "end"
-  /** Quantas linhas aparecem recolhida, na altura de linha herdada (`lh`): o `leading` vem no `bodyClassName`. */
+  /** How many lines show when folded, at the inherited line height (`lh`): `leading` comes in `bodyClassName`. */
   lines?: number
   expanded?: boolean
   defaultExpanded?: boolean
   onExpandedChange?: (expanded: boolean) => void
-  /** A caixa em volta do texto, como o balão; o botão fica fora dela. */
+  /** The box around the text, such as the bubble; the button stays outside it. */
   bodyClassName?: string
-  /** Um texto maior que isso, recolhido, mostra só o começo. */
+  /** A text longer than this, when folded, shows only its start. */
   previewLength?: number
 }
 
 const fade =
   "[mask-image:linear-gradient(to_bottom,var(--foreground)_calc(100%-40px),transparent)]"
 
-/* Recolhida, o texto continua inteiro na árvore de acessibilidade: só a tela corta. Acima de `previewLength`, fica só a prévia. */
+/* Folded, the text stays whole in the accessibility tree: only the screen cuts it. Above `previewLength`, only the preview stays. */
 function LongMessage({
   children,
   side = "start",
@@ -162,7 +162,7 @@ function LongMessage({
     typeof children === "string" && children.length > previewLength
       ? previewOf(children, previewLength)
       : children
-  /* A prévia cortada pode caber nas linhas: o botão vem do corte também, senão o resto fica inalcançável. */
+  /* The cut preview may fit the lines: the button depends on the cut too, or the rest would be unreachable. */
   const toggles = tooTall || cut !== children
   return (
     <div
@@ -196,7 +196,7 @@ function LongMessage({
           className="mt-1 px-1.5 text-muted-foreground hover:text-foreground"
           onClick={toggle}
         >
-          {open ? "Mostrar menos" : "Mostrar mais"}
+          {open ? "Show less" : "Show more"}
         </Button>
       )}
     </div>

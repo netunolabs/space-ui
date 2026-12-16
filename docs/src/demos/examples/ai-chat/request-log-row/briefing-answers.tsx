@@ -5,24 +5,27 @@ import {
 
 const briefing: QuestionAnswer[] = [
   {
-    question: "Qual produto a campanha de Ano-Novo deve destacar?",
-    answer: "Sérum Vitamina C",
+    question: "Which product should the New Year campaign feature?",
+    answer: "Vitamin C serum",
   },
   {
-    question: "Em quais redes os anúncios aparecem?",
+    question: "Which networks do the ads appear on?",
     answer: ["Instagram", "Facebook", "Audience Network"],
   },
-  { question: "Qual o orçamento total até 31/12?", answer: "R$ 9.000" },
-  { question: "Tem algum criativo que não pode ser usado?" },
+  { question: "What is the total budget until Dec 31?", answer: "$9,000" },
+  { question: "Is there any creative that can't be used?" },
 ]
 
 export default function RequestLogRowBriefingAnswers() {
   return (
     <div className="grid w-full max-w-md gap-0.5">
-      <QuestionRecord status="waiting" question="Qual o tom das legendas?" />
+      <QuestionRecord
+        status="waiting"
+        question="What tone should the captions have?"
+      />
       <QuestionRecord
         status="answered"
-        summary="o briefing de Ano-Novo"
+        summary="the New Year briefing"
         answers={briefing}
         defaultOpen
       />

@@ -3,7 +3,7 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* Ligado, o polegar é branco nos dois temas para contrastar com a Aurora. */
+/* When on, the thumb is white in both themes to contrast with Aurora. */
 
 const switchBase =
   "peer inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none motion-reduce:transition-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-checked:bg-primary data-unchecked:bg-input data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:ring-[3px] data-invalid:ring-destructive/30 dark:data-unchecked:bg-input/80"

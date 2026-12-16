@@ -8,12 +8,12 @@ import { WorkRow } from "@/components/ui/ai-chat/work-row"
 import { Button } from "@/components/ui/button"
 
 const findings = [
-  "Instagram: o alcance subiu 18% na semana, puxado pelos Reels de bastidores.",
-  "Os Stories com enquete tiveram o dobro de respostas dos Stories com link.",
-  "TikTok: o vídeo do Kit Natal passou de 40 mil views, e 60% vieram do Para Você.",
-  "Os comentários pedindo o preço caíram depois que o link entrou na bio.",
-  "O melhor horário mudou: as 19h passaram as 12h em salvamentos e compartilhamentos.",
-  "Resumo: mais Reels de bastidores e uma enquete por dia até o Natal.",
+  "Instagram: reach went up 18% this week, driven by the behind-the-scenes Reels.",
+  "Stories with a poll got twice as many replies as Stories with a link.",
+  "TikTok: the Holiday Kit video passed 40K views, and 60% came from For You.",
+  "Comments asking for the price dropped after the link went in the bio.",
+  "The best time changed: 19:00 passed 12:00 in saves and shares.",
+  "Summary: more behind-the-scenes Reels and one poll a day until the holidays.",
 ]
 
 export default function ConversationColumnFollowReplies() {
@@ -30,26 +30,26 @@ export default function ConversationColumnFollowReplies() {
           disabled={!working}
           onClick={() => setCount((shown) => shown + 1)}
         >
-          Chegar a próxima parte
+          Bring in the next part
         </Button>
         <span className="text-xs text-muted-foreground">
-          {pinned ? "Seguindo o fim" : "Solta: você subiu"}
+          {pinned ? "Following the end" : "Detached: you scrolled up"}
         </span>
       </div>
       <div className="flex h-56 flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
         <ConversationColumn
-          label="Conversa com Relatórios"
+          label="Conversation with Reports"
           working={working}
           onPinnedChange={setPinned}
         >
-          <UserMessage text="Como foi a semana nas redes?" />
+          <UserMessage text="How was the week on social?" />
           <WorkRow
             icon={IconChartLine}
-            verb="Leu"
-            object="as métricas de Instagram e TikTok"
+            verb="Read"
+            object="the Instagram and TikTok metrics"
           />
           {findings.slice(0, count).map((finding) => (
-            <AgentMessage key={finding} agentName="Relatórios">
+            <AgentMessage key={finding} agentName="Reports">
               <p>{finding}</p>
             </AgentMessage>
           ))}

@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "transcribing",
       title: "Transcribing into the draft or straight to send",
       description:
-        '`state` follows your transcription. "Parar e pôr no rascunho" sets `"transcribing"` and the text lands in the draft; the arrow sets `"sending"` and the message goes out without stopping in the field. Either way the text joins what was already typed, read when the transcription comes back. Cancelling mid-way drops the late result.',
+        '`state` follows your transcription. "Stop and put in the draft" sets `"transcribing"` and the text lands in the draft; the arrow sets `"sending"` and the message goes out without stopping in the field. Either way the text joins what was already typed, read when the transcription comes back. Canceling midway drops the late result.',
     },
     {
       id: "transcription-failed",
@@ -49,7 +49,8 @@ export const guide: Guide = {
         {
           name: "warning",
           type: "string",
-          default: '"Não ouvimos nada no último ditado. Confira o microfone"',
+          default:
+            '"We heard nothing in the last dictation. Check the microphone"',
           description: 'The tooltip of the `"warning"` status.',
         },
         {
@@ -127,7 +128,7 @@ export const guide: Guide = {
           name: "onStop",
           type: "() => void",
           description:
-            'Stop and put the text in the draft. Under one second, a toast says "Gravação curta demais (mínimo 1 s)" and `onCancel` runs instead.',
+            'Stop and put the text in the draft. Under one second, a toast says "Recording too short (minimum 1 s)" and `onCancel` runs instead.',
         },
         {
           name: "onSend",
@@ -152,28 +153,29 @@ export const guide: Guide = {
     {
       component: "TranscriptionError",
       description:
-        'An alert above the editor that reads "Não deu para transcrever", with the recording kept. Pass it to the composer\'s `notice`; each action shows only when you pass its handler.',
+        "An alert above the editor that reads \"Couldn't transcribe\", with the recording kept. Pass it to the composer's `notice`; each action shows only when you pass its handler.",
       props: [
         {
           name: "reason",
           type: "string",
           description:
-            'Why it failed, after the message, such as "rede instável".',
+            'Why it failed, after the message, such as "unstable network".',
         },
         {
           name: "onRetry",
           type: "() => void",
-          description: 'Adds "Tentar de novo".',
+          description: 'Adds "Try again".',
         },
         {
           name: "onDownload",
           type: "() => void",
-          description: 'Adds "Baixar o áudio", so the recording is not lost.',
+          description:
+            'Adds "Download the audio", so the recording is not lost.',
         },
         {
           name: "onDiscard",
           type: "() => void",
-          description: 'Adds "Descartar a gravação".',
+          description: 'Adds "Discard the recording".',
         },
         {
           name: "className",
@@ -216,11 +218,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The microphone is a button named "Ditar". Unsupported, it keeps its place in the Tab order with `aria-disabled`, and its tooltip says why.',
+    'The microphone is a button named "Dictate". Unsupported, it keeps its place in the Tab order with `aria-disabled`, and its tooltip says why.',
     "A right click or Shift+F10 on it calls `onPreferences`, as a context menu would, and closes its tooltip. Inside `MicPreferences`, the tooltip does not open while the panel is open.",
-    'The `RecordingBar` is a group named "Gravação". It mounts with the focus on "Parar e pôr no rascunho", and when it starts transcribing with the focus inside, the focus moves to cancel.',
+    'The `RecordingBar` is a group named "Recording". It mounts with the focus on "Stop and put in the draft", and when it starts transcribing with the focus inside, the focus moves to cancel.',
     "Escape anywhere in the composer cancels the recording, even with the focus in the editor. When the bar leaves with the focus inside, the focus returns to the editor.",
-    '"Gravando" and "Transcrevendo" are said in the composer\'s live region; outside a composer, the bar has a region of its own.',
+    '"Recording" and "Transcribing" are said in the composer\'s live region; outside a composer, the bar has a region of its own.',
     "While transcribing, the busy button sets `aria-busy` and the other one `aria-disabled`. The waveform is hidden from screen readers, and with reduced motion the bar does not rise and the shine stops.",
     "`TranscriptionError` is an alert, so the failure is said as soon as it shows.",
   ],

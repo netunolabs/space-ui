@@ -28,7 +28,7 @@ export default function FieldFieldSet() {
         <FieldGroup>
           <Field name="company">
             <FieldLabel>Company name</FieldLabel>
-            <Input placeholder="Mar Studio Ltda." />
+            <Input placeholder="Mar Studio LLC" />
           </Field>
           <Field name="tax-id">
             <FieldLabel>CNPJ</FieldLabel>

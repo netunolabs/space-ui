@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "stacked",
       title: "Several cards at once",
       description:
-        '`stacked` folds the cards into the first one, with the edges of the others behind it and a +2 pill. A click on it opens the stack and `onStackedChange` reports it, so the "Empilhar os cartões" toggle stays in step. A `StackCard` without children only informs, and `count` puts a number at its end. Dismissing the model notice takes it out of the stack and hands focus to the toggle.',
+        '`stacked` folds the cards into the first one, with the edges of the others behind it and a +2 pill. A click on it opens the stack and `onStackedChange` reports it, so the "Stack the cards" toggle stays in step. A `StackCard` without children only informs, and `count` puts a number at its end. Dismissing the model notice takes it out of the stack and hands focus to the toggle.',
     },
     {
       id: "custom-card",
       title: "A card of your own",
       description:
-        '`StackCard` is the frame of the ready cards: `icon`, `title`, `summary`, an `action` at the end of the header and a body in the children. `shine` makes the icon shine while the work runs. Without any card, the stack renders nothing, as after canceling here; the cancel hands focus to "Gerar as imagens de novo", since the card leaves.',
+        '`StackCard` is the frame of the ready cards: `icon`, `title`, `summary`, an `action` at the end of the header and a body in the children. `shine` makes the icon shine while the work runs. Without any card, the stack renders nothing, as after canceling here; the cancel hands focus to "Generate the images again", since the card leaves.',
     },
   ],
   api: [
@@ -56,7 +56,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The name of the card for screen readers: "Tarefas da Pesquisa de pauta".',
+            'The name of the card for screen readers: "Topic research tasks".',
         },
         {
           name: "title",
@@ -132,14 +132,14 @@ export const guide: Guide = {
           name: "collapseLabel",
           type: "string",
           description:
-            'The name of the row that closes the body. By default, "Recolher" and the `label`.',
+            'The name of the row that closes the body. By default, "Collapse" and the `label`.',
         },
       ],
     },
     {
       component: "TasksCard",
       description:
-        'The agent\'s tasks: "Tarefas · 2/5 concluídas", running first, then pending, then done. It takes the `StackCard` props except `title`, `summary`, `icon` and `children`.',
+        'The agent\'s tasks: "Tasks · 2/5 done", running first, then pending, then done. It takes the `StackCard` props except `title`, `summary`, `icon` and `children`.',
       props: [
         {
           name: "tasks",
@@ -152,7 +152,7 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           required: true,
-          description: 'The name of the card: "Tarefas da Mídia paga".',
+          description: 'The name of the card: "Paid media tasks".',
         },
       ],
     },
@@ -165,18 +165,18 @@ export const guide: Guide = {
           name: "onExit",
           type: "() => void",
           description:
-            'Adds the "Sair do modo planejamento" button at the end of the card.',
+            'Adds the "Leave plan mode" button at the end of the card.',
         },
         {
           name: "summary",
           type: "ReactNode",
-          default: '"Propõe o plano e espera o seu ok antes de agir"',
+          default: '"Proposes the plan and waits for your OK before it acts"',
           description: "What plan mode means for this agent.",
         },
         {
           name: "label",
           type: "string",
-          default: '"Modo planejamento"',
+          default: '"Plan mode"',
           description: "The name of the card for screen readers.",
         },
       ],
@@ -202,21 +202,21 @@ export const guide: Guide = {
           name: "summary",
           type: "ReactNode",
           description:
-            'Replaces "O Opus 5.5 está sobrecarregado, então usei o Sonnet 4.6 neste pedido".',
+            'Replaces "Opus 5.5 is overloaded, so this request used Sonnet 4.6".',
         },
         {
           name: "onDismiss",
           type: "() => void",
-          description: 'Adds the "Dispensar" button; remove the card in it.',
+          description: 'Adds the "Dismiss" button; remove the card in it.',
         },
       ],
     },
   ],
   accessibility: [
-    'Each card is a region named by its `label`. Folded, the first one adds the rest to its name: "Aprovações pendentes e mais 2 cartões".',
+    'Each card is a region named by its `label`. Folded, the first one adds the rest to its name: "Pending approvals and 2 more cards".',
     "The header of the folded stack is a button with `aria-expanded` and `aria-controls` pointing at the hidden cards. Opening the stack moves focus to the header of the first card.",
     "A header with a body is a disclosure button. Opening it moves focus to the collapse row at the end of the body, and that row closes it again.",
-    'Task states are read as text, such as "Separar 3 pautas para a semana do Natal, em andamento". A task list that scrolls becomes a focusable region, so the keyboard can scroll it.',
+    'Task states are read as text, such as "Pick 3 ideas for the holiday week, in progress". A task list that scrolls becomes a focusable region, so the keyboard can scroll it.',
     "`ModelFallbackCard` is a `status` region, read without moving focus.",
     "The body opens without animation when reduced motion is on.",
   ],

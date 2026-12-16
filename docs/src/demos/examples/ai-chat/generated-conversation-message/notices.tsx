@@ -6,26 +6,26 @@ export default function GeneratedConversationMessageNotices() {
       <PeerAgentMessage
         kind="finished"
         agent={{ label: "Designer", hue: "aurora", href: "#designer" }}
-        preview="As 6 artes do carrossel de janeiro estão na pasta da campanha."
+        preview="The 6 images for the January carousel are in the campaign folder."
       />
       <PeerAgentMessage
         kind="failed"
-        agent={{ label: "Agendador", hue: "mare", href: "#agendador" }}
-        preview="Não publiquei o Reels das 18h: a conexão com o Instagram expirou."
+        agent={{ label: "Scheduler", hue: "tide", href: "#scheduler" }}
+        preview="I didn't publish the 18:00 Reel: the Instagram connection expired."
       >
         <p>
-          Não publiquei o Reels das 18h: a conexão com o Instagram expirou às
-          17h40.
+          I didn't publish the 18:00 Reel: the Instagram connection expired at
+          17:40.
         </p>
         <p>
-          Reconecte a conta em Configurações e eu tento de novo no próximo
-          horário livre, às 20h.
+          Reconnect the account in Settings and I'll try again at the next free
+          time, at 20:00.
         </p>
       </PeerAgentMessage>
       <PeerAgentMessage
         kind="needs-you"
-        agent={{ label: "Gestor de anúncios", hue: "urano", href: "#gestor" }}
-        preview="Quer que eu suba o lance do Remarketing de R$ 1,20 para R$ 1,50?"
+        agent={{ label: "Ads manager", hue: "uranus", href: "#ads-manager" }}
+        preview="Do you want me to raise the Remarketing bid from $1.20 to $1.50?"
       />
     </div>
   )

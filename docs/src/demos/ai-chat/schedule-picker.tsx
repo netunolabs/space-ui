@@ -13,25 +13,25 @@ const suggestions = [
   {
     date: "2026-12-11",
     time: "18:00",
-    reason: "seu público mais ativo",
+    reason: "your most active audience",
     activity: 1,
   },
   {
     date: "2026-12-12",
     time: "10:00",
-    reason: "bom alcance no fim de semana",
+    reason: "good reach on weekends",
     activity: 0.78,
   },
   {
     date: "2026-12-13",
     time: "19:30",
-    reason: "muitos salvamentos à noite",
+    reason: "lots of saves at night",
     activity: 0.64,
   },
 ]
 
 const conflicts = [
-  { date: "2026-12-11", time: "18:30", label: "Reels do Kit Natal" },
+  { date: "2026-12-11", time: "18:30", label: "Holiday Kit Reels" },
 ]
 
 export default function SchedulePickerDemo() {
@@ -40,7 +40,7 @@ export default function SchedulePickerDemo() {
   const shown = useRef<HTMLDivElement>(null)
   const moveFocus = useRef(false)
 
-  // O seletor e o cartão se trocam com o foco dentro: ele vai para o que entrou.
+  // The picker and the card swap with the focus inside: it goes to the one that came in.
   useEffect(() => {
     if (moveFocus.current) shown.current?.focus()
     moveFocus.current = false
@@ -57,11 +57,11 @@ export default function SchedulePickerDemo() {
         ref={shown}
         tabIndex={-1}
         value={value}
-        title="Carrossel do Kit Natal"
+        title="Holiday Kit carousel"
         icon={IconBrandInstagram}
         image={{
           src: "/scenery/kanab-canyon.jpg",
-          alt: "Cânion de pedra vermelha ao entardecer",
+          alt: "Red rock canyon at sunset",
         }}
         onEdit={() => show(false)}
         onCancel={() => {

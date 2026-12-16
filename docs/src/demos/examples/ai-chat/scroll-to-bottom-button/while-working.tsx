@@ -11,7 +11,7 @@ export default function ScrollToBottomWhileWorking() {
   const [atEnd, setAtEnd] = useState(false)
   const conversation = useRef<HTMLDivElement>(null)
 
-  // O botão some com o foco: ele passa para a conversa, onde a leitura continua.
+  // The button disappears with the focus: it moves to the conversation, where the reading goes on.
   const goToEnd = () => {
     setAtEnd(true)
     setArrived(0)
@@ -27,7 +27,7 @@ export default function ScrollToBottomWhileWorking() {
             checked={working}
             onCheckedChange={setWorking}
           />
-          Agente trabalhando
+          Agent working
         </label>
         <Button
           size="compact"
@@ -37,20 +37,20 @@ export default function ScrollToBottomWhileWorking() {
             setAtEnd(false)
           }}
         >
-          Chegar uma linha
+          Add a row
         </Button>
       </div>
       <div className="relative h-36 overflow-hidden rounded-xl bg-surface-recessed">
         <div
           ref={conversation}
           role="log"
-          aria-label="Conversa com Mídia paga"
+          aria-label="Conversation with Paid media"
           tabIndex={-1}
           className="h-full p-4 text-muted-foreground outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring"
         >
           {atEnd
-            ? "No fim da conversa: o botão some."
-            : "A pessoa subiu para reler o briefing do Kit Natal."}
+            ? "At the end of the conversation: the button disappears."
+            : "The person scrolled up to reread the Holiday Kit brief."}
         </div>
         <ScrollToBottom
           visible={!atEnd}

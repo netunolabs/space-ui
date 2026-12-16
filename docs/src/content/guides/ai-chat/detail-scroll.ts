@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "load-on-open",
       title: "Loading the detail when the row opens",
       description:
-        'The row asks for the detail only on its first open, through `onOpenChange`. `status="loading"` holds the place with a skeleton, and `error` shows the message with "Tentar de novo", which calls `onRetry`. The first request here fails on purpose.',
+        'The row asks for the detail only on its first open, through `onOpenChange`. `status="loading"` holds the place with a skeleton, and `error` shows the message with "Try again", which calls `onRetry`. The first request here fails on purpose.',
     },
   ],
   api: [
@@ -71,7 +71,7 @@ export const guide: Guide = {
             {
               name: "error",
               description:
-                'Shows `errorMessage` in red and, with `onRetry`, the "Tentar de novo" button.',
+                'Shows `errorMessage` in red and, with `onRetry`, the "Try again" button.',
             },
           ],
         },
@@ -99,14 +99,14 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Detalhes"',
+          default: '"Details"',
           description:
-            'The name of the scroll area for screen readers when it scrolls, such as "Comentários lidos".',
+            'The name of the scroll area for screen readers when it scrolls, such as "Comments read".',
         },
         {
           name: "loadingLabel",
           type: "string",
-          default: '"Carregando"',
+          default: '"Loading"',
           description: "The name of the skeleton for screen readers.",
         },
         {
@@ -119,13 +119,13 @@ export const guide: Guide = {
         {
           name: "errorMessage",
           type: "ReactNode",
-          default: '"Não deu para carregar os detalhes."',
+          default: '"The details couldn\'t load."',
           description: "What went wrong, in the `error` status.",
         },
         {
           name: "retryLabel",
           type: "string",
-          default: '"Tentar de novo"',
+          default: '"Try again"',
           description: "The text of the retry button.",
         },
         {
@@ -211,7 +211,7 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Carregando"',
+          default: '"Loading"',
           description: "The name for screen readers.",
         },
         {
@@ -237,13 +237,13 @@ export const guide: Guide = {
         {
           name: "message",
           type: "ReactNode",
-          default: '"Não deu para carregar os detalhes."',
+          default: '"The details couldn\'t load."',
           description: "What went wrong.",
         },
         {
           name: "retryLabel",
           type: "string",
-          default: '"Tentar de novo"',
+          default: '"Try again"',
           description: "The text of the button.",
         },
         {
@@ -291,7 +291,7 @@ export const guide: Guide = {
   accessibility: [
     "When the content scrolls, the area becomes a `region` named by `label` and a Tab stop, so it can be scrolled with the keyboard. When it fits, it is neither.",
     "The fades are `aria-hidden` and let clicks through.",
-    'The skeleton is a `status` named "Carregando", or by `loadingLabel`, and the screen shows no loading text.',
+    'The skeleton is a `status` named "Loading", or by `loadingLabel`, and the screen shows no loading text.',
     "The error message is an `alert` and describes the retry button, so the person who Tabs to it hears why to try again.",
     "On retry, the focus moves to the box, so it is not lost when the button goes away.",
     "The fades and the skeleton fade in without motion when reduced motion is on.",

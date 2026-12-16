@@ -7,18 +7,18 @@ import { PlanChecklist, type PlanItem, PlanItemList } from "./plan-checklist"
 const frame = (width: string) => `${width} rounded-xl p-3 ring-1 ring-border`
 
 const weekPlan: PlanItem[] = [
-  { id: "ler", text: "Ler as métricas da semana", status: "done" },
-  { id: "escolher", text: "Escolher os 3 melhores posts", status: "active" },
-  { id: "resumo", text: "Escrever o resumo", status: "pending" },
+  { id: "read", text: "Read the week's metrics", status: "done" },
+  { id: "pick", text: "Pick the 3 best posts", status: "active" },
+  { id: "summary", text: "Write the summary", status: "pending" },
   {
-    id: "pautas",
-    text: "Sugerir pautas para a semana que vem",
+    id: "ideas",
+    text: "Suggest ideas for the coming week",
     status: "pending",
   },
 ]
 
 const meta = {
-  title: "AI Chat/Trabalho/Checklist do plano",
+  title: "AI Chat/Work/Plan checklist",
   component: PlanChecklist,
   tags: ["autodocs"],
   args: { items: weekPlan, status: "running" },
@@ -52,16 +52,16 @@ const item = (root: HTMLElement, status: string) =>
 const glyphColor = (row: HTMLElement) =>
   getComputedStyle(row.querySelector("svg") as SVGElement).color
 
-/* O verbo brilha, o item ativo vem no título e em destaque na lista; o corpo já abre. */
+/* The verb shines, the active item shows in the title and stands out in the list; the body starts open. */
 export const Updating: Story = {
-  name: "Atualizando o plano (brilho)",
+  name: "Updating the plan (shine)",
   args: {
     explanation:
-      "Escolho pelos salvamentos, não pelas curtidas: é o que mais vendeu em novembro.",
+      "I pick by saves, not likes: that's what sold the most in November.",
   },
   play: async ({ canvas }) => {
     const button = canvas.getByRole("button", {
-      name: "Atualizando o plano Escolher os 3 melhores posts",
+      name: "Updating the plan Pick the 3 best posts",
     })
     await expect(button).toHaveAttribute("aria-expanded", "true")
     await expect(button).toHaveAttribute("data-tone", "live")
@@ -80,25 +80,25 @@ export const Updating: Story = {
   },
 }
 
-/* Terminado, apaga e troca o item pela contagem; recolhido, a lista sai do DOM. */
+/* When finished, it dims and swaps the item for the count; collapsed, the list leaves the DOM. */
 export const Updated: Story = {
-  name: "Plano atualizado (apagado)",
+  name: "Plan updated (dimmed)",
   args: {
     status: "done",
     items: [
-      { id: "ler", text: "Ler as métricas da semana", status: "done" },
-      { id: "escolher", text: "Escolher os 3 melhores posts", status: "done" },
-      { id: "resumo", text: "Escrever o resumo", status: "active" },
+      { id: "read", text: "Read the week's metrics", status: "done" },
+      { id: "pick", text: "Pick the 3 best posts", status: "done" },
+      { id: "summary", text: "Write the summary", status: "active" },
       {
-        id: "pautas",
-        text: "Sugerir pautas para a semana que vem",
+        id: "ideas",
+        text: "Suggest ideas for the coming week",
         status: "pending",
       },
     ],
   },
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole("button", {
-      name: "Atualizou o plano 2 de 4 feitos",
+      name: "Updated the plan 2 of 4 done",
     })
     await expect(button).toHaveAttribute("aria-expanded", "false")
     await expect(button).toHaveAttribute("data-tone", "finished")
@@ -110,7 +110,7 @@ export const Updated: Story = {
     ).toBeNull()
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
-    ).toHaveAttribute("title", "Atualizou o plano: 2 de 4 feitos")
+    ).toHaveAttribute("title", "Updated the plan: 2 of 4 done")
     await userEvent.click(button)
     await expect(button).toHaveAttribute("aria-expanded", "true")
     await waitFor(() => expect(canvas.getByRole("list")).toBeVisible())
@@ -121,21 +121,21 @@ export const Updated: Story = {
   },
 }
 
-/* Um item sozinho: o quadrado vazio e apagado, e a palavra para o leitor de tela. */
+/* An item alone: the empty, dimmed square, and the word for the screen reader. */
 export const ItemPending: Story = {
-  name: "Item pendente",
+  name: "Pending item",
   render: () => (
     <PlanItemList
-      aria-label="Plano"
-      items={[{ text: "Escrever o resumo", status: "pending" }]}
+      aria-label="Plan"
+      items={[{ text: "Write the summary", status: "pending" }]}
     />
   ),
   play: async ({ canvas, canvasElement }) => {
     const row = item(canvasElement, "pending")
     await expect(canvas.getByRole("listitem")).toHaveTextContent(
-      "Escrever o resumo, pendente",
+      "Write the summary, pending",
     )
-    await expect(canvas.getByText(", pendente")).toHaveClass("sr-only")
+    await expect(canvas.getByText(", pending")).toHaveClass("sr-only")
     await expect(row).toHaveClass("text-muted-foreground")
     await expect(getComputedStyle(row).paddingTop).toBe("2px")
     await expect(row.querySelector("svg")?.getBoundingClientRect().width).toBe(
@@ -144,19 +144,19 @@ export const ItemPending: Story = {
   },
 }
 
-/* Em destaque: fundo da página com a sombra de controle, texto 500 com brilho. */
+/* Highlighted: the page background with the control shadow, 500 weight text with shine. */
 export const ItemActive: Story = {
-  name: "Item em andamento",
+  name: "Item in progress",
   render: () => (
     <PlanItemList
-      aria-label="Plano"
-      items={[{ text: "Escolher os 3 melhores posts", status: "active" }]}
+      aria-label="Plan"
+      items={[{ text: "Pick the 3 best posts", status: "active" }]}
     />
   ),
   play: async ({ canvas, canvasElement }) => {
     const row = item(canvasElement, "active")
     await expect(canvas.getByRole("listitem")).toHaveTextContent(
-      "Escolher os 3 melhores posts, em andamento",
+      "Pick the 3 best posts, in progress",
     )
     await expect(row.querySelector("[data-slot=shine-text]")).toHaveAttribute(
       "data-active",
@@ -167,22 +167,22 @@ export const ItemActive: Story = {
   },
 }
 
-/* Feito: o quadrado marcado em verde e o texto riscado e apagado. */
+/* Done: the square checked in green and the text struck through and dimmed. */
 export const ItemDone: Story = {
-  name: "Item feito",
+  name: "Done item",
   render: () => (
     <PlanItemList
-      aria-label="Plano"
-      items={[{ text: "Ler as métricas da semana", status: "done" }]}
+      aria-label="Plan"
+      items={[{ text: "Read the week's metrics", status: "done" }]}
     />
   ),
   play: async ({ canvas, canvasElement }) => {
     const row = item(canvasElement, "done")
     await expect(canvas.getByRole("listitem")).toHaveTextContent(
-      "Ler as métricas da semana, feito",
+      "Read the week's metrics, done",
     )
     await expect(
-      getComputedStyle(canvas.getByText("Ler as métricas da semana"))
+      getComputedStyle(canvas.getByText("Read the week's metrics"))
         .textDecorationLine,
     ).toBe("line-through")
     await expect(row).toHaveClass("text-faint-foreground")
@@ -190,35 +190,35 @@ export const ItemDone: Story = {
   },
 }
 
-/* Uma etapa que falhou tinge a linha de vermelho e o cabeçalho conta a falha. */
+/* A failed step tints the row red and the header counts the failure. */
 export const ItemFailed: Story = {
-  name: "Item falhou",
+  name: "Failed item",
   args: {
     status: "done",
     defaultOpen: true,
     items: [
       {
-        text: "Ler as métricas da semana no Instagram",
+        text: "Read the week's metrics on Instagram",
         status: "done",
       },
-      { text: "Ler as métricas da semana no Meta Ads", status: "done" },
+      { text: "Read the week's metrics on Meta Ads", status: "done" },
       {
-        text: "Ler as métricas do TikTok: a conta pediu login de novo",
+        text: "Read the TikTok metrics: the account asked to log in again",
         status: "failed",
       },
-      { text: "Escolher os 3 melhores posts", status: "active" },
-      { text: "Escrever o resumo", status: "pending" },
+      { text: "Pick the 3 best posts", status: "active" },
+      { text: "Write the summary", status: "pending" },
     ],
   },
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole("button", {
-      name: "Atualizou o plano 2 de 5 feitos 1 falhou",
+      name: "Updated the plan 2 of 5 done 1 failed",
     })
     await expect(button).toHaveAttribute("aria-expanded", "true")
-    const word = canvas.getByText("1 falhou")
+    const word = canvas.getByText("1 failed")
     await expect(word).toHaveClass("text-status-danger-text")
     const row = item(canvasElement, "failed")
-    await expect(row).toHaveTextContent(/pediu login de novo, falhou$/)
+    await expect(row).toHaveTextContent(/asked to log in again, failed$/)
     await expect(row).toHaveClass("text-status-danger-text")
     await expect(getComputedStyle(row).backgroundColor).not.toBe(
       "rgba(0, 0, 0, 0)",
@@ -226,28 +226,28 @@ export const ItemFailed: Story = {
   },
 }
 
-/* Em 360px o cabeçalho usa o resumo curto; o item longo trunca e o `title` guarda o inteiro. */
+/* At 360px the header uses the short summary; the long item truncates and the `title` keeps the whole text. */
 export const Mobile: Story = {
-  name: "No celular",
+  name: "On a phone",
   parameters: { narrow: true },
   args: {
     items: [
       {
-        text: "Ler as métricas da semana no Instagram e no Meta Ads",
+        text: "Read the week's metrics on Instagram and Meta Ads",
         status: "done",
       },
       {
-        text: "Escrever o resumo com os 3 melhores posts e o que eles têm em comum",
-        summary: "Escrever o resumo",
+        text: "Write the summary with the 3 best posts and what they have in common",
+        summary: "Write the summary",
         status: "active",
       },
-      { text: "Sugerir pautas", status: "pending" },
+      { text: "Suggest ideas", status: "pending" },
     ],
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(
       canvas.getByRole("button", {
-        name: "Atualizando o plano Escrever o resumo",
+        name: "Updating the plan Write the summary",
       }),
     ).toHaveAttribute("aria-expanded", "true")
     const heading = canvasElement.querySelector(
@@ -260,7 +260,7 @@ export const Mobile: Story = {
     await expect(text.scrollWidth).toBeGreaterThan(text.clientWidth)
     await expect(text).toHaveAttribute(
       "title",
-      "Escrever o resumo com os 3 melhores posts e o que eles têm em comum",
+      "Write the summary with the 3 best posts and what they have in common",
     )
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(
       canvasElement.clientWidth + 1,
@@ -268,7 +268,7 @@ export const Mobile: Story = {
   },
 }
 
-/* O plano que termina recolhe sozinho; o que volta a rodar abre de novo. */
+/* A plan that ends collapses by itself; one that runs again opens back up. */
 function FinishingPlan(props: React.ComponentProps<typeof PlanChecklist>) {
   const [running, setRunning] = React.useState(true)
   React.useEffect(() => {
@@ -284,15 +284,15 @@ function FinishingPlan(props: React.ComponentProps<typeof PlanChecklist>) {
 }
 
 export const FinishesAndCollapses: Story = {
-  name: "Termina e recolhe sozinho",
+  name: "Ends and collapses by itself",
   render: (args) => <FinishingPlan {...args} />,
   play: async ({ canvas }) => {
     const [first, second] = canvas.getAllByRole("button")
     await expect(first).toHaveAttribute("aria-expanded", "true")
     await expect(second).toHaveAttribute("aria-expanded", "false")
     await waitFor(() => expect(first).toHaveAttribute("aria-expanded", "false"))
-    await expect(first).toHaveAccessibleName(/^Atualizou o plano/)
+    await expect(first).toHaveAccessibleName(/^Updated the plan/)
     await expect(second).toHaveAttribute("aria-expanded", "true")
-    await expect(second).toHaveAccessibleName(/^Atualizando o plano/)
+    await expect(second).toHaveAccessibleName(/^Updating the plan/)
   },
 }

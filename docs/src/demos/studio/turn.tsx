@@ -20,7 +20,7 @@ type TurnViewProps = {
   onSend: (text: string) => void
 }
 
-/* As linhas são irmãs na coluna: a rolagem da conversa olha só os filhos diretos da lista. */
+/* The rows are siblings in the column: the conversation scroll only looks at the list's direct children. */
 export function TurnView({ turn, now, agent, onSend }: TurnViewProps) {
   const { scenario, stoppedAt, prompt } = turn
   const { profile } = agent
@@ -49,7 +49,7 @@ export function TurnView({ turn, now, agent, onSend }: TurnViewProps) {
       )}
       {stopped && (
         <p role="status" className="px-2 text-sm text-muted-foreground">
-          Você parou a resposta.
+          You stopped the reply.
         </p>
       )}
     </>

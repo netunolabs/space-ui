@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "routine",
       title: "Scheduled routines",
       description:
-        '`lead` replaces the header words with when the routine runs, and `defaultOpen` starts the report open. A routine with no `preview` and no children says "Rodou uma rotina" and has nothing to open; with no `href` or `onOpen`, its agent is plain text.',
+        '`lead` replaces the header words with when the routine runs, and `defaultOpen` starts the report open. A routine with no `preview` and no children says "Ran a routine" and has nothing to open; with no `href` or `onOpen`, its agent is plain text.',
     },
     {
       id: "expand-all",
@@ -35,29 +35,29 @@ export const guide: Guide = {
           values: [
             {
               name: "received",
-              description: '"Mensagem de" and the agent: a message from it.',
+              description: '"Message from" and the agent: a message from it.',
             },
             {
               name: "sent",
-              description: '"Enviada para" and the agent: a message to it.',
+              description: '"Sent to" and the agent: a message to it.',
             },
             {
               name: "routine",
               description:
-                '"Rotina" and the agent, for scheduled work. Say when it runs in `lead`.',
+                '"Routine" and the agent, for scheduled work. Say when it runs in `lead`.',
             },
             {
               name: "finished",
-              description: 'The agent and "terminou", with a green check.',
+              description: 'The agent and "finished", with a green check.',
             },
             {
               name: "failed",
-              description: 'The agent and "falhou", with a red X.',
+              description: 'The agent and "failed", with a red X.',
             },
             {
               name: "needs-you",
               description:
-                'The agent and "precisa de você", with a warning triangle, when it waits on a decision.',
+                'The agent and "needs you", with a warning triangle, when it waits on a decision.',
             },
           ],
         },
@@ -72,7 +72,7 @@ export const guide: Guide = {
           name: "lead",
           type: "ReactNode",
           description:
-            'Replaces the header words, such as "Rotina semanal · seg, 09:00".',
+            'Replaces the header words, such as "Weekly routine · Mon, 09:00".',
         },
         {
           name: "preview",
@@ -84,7 +84,7 @@ export const guide: Guide = {
           name: "children",
           type: "ReactNode",
           description:
-            'The full message, such as markdown or attachments, shown when open. With children and no `preview`, the collapsed row says what arrived, such as "Enviou uma mensagem", and opens on click.',
+            'The full message, such as markdown or attachments, shown when open. With children and no `preview`, the collapsed row says what arrived, such as "Sent a message", and opens on click.',
         },
         {
           name: "open",
@@ -107,10 +107,10 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The button at the end of the header is named "Mostrar a mensagem inteira", with `aria-expanded` and `aria-controls` pointing to the message. It is faded out until hover, and shows on keyboard focus, while the message is open and on touch screens.',
+    'The button at the end of the header is named "Show the full message", with `aria-expanded` and `aria-controls` pointing to the message. It is faded out until hover, and shows on keyboard focus, while the message is open and on touch screens.',
     "The collapsed preview is a button too, named by its text, with the same `aria-expanded`. Opening from it moves focus to the header button, since the preview goes away.",
     "A click anywhere on the header also opens or collapses the message, as a shortcut for the mouse; the agent's pill keeps its own link.",
-    'The icons are hidden from screen readers: the header words, such as "falhou", carry the state.',
+    'The icons are hidden from screen readers: the header words, such as "failed", carry the state.',
     "The height animation and the chevron's turn are off under reduced motion.",
   ],
 }

@@ -13,16 +13,16 @@ import {
 
 type ChoiceQuestionItem = {
   id: string
-  /** O nome curto da aba, com várias perguntas: "Objetivo". */
+  /** The short tab name when there are several questions: "Goal". */
   title?: string
   prompt: string
   kind?: "single" | "multiple" | "text" | "fields"
-  /** Por padrão obrigatória; opcional ganha a marca "Opcional". */
+  /** Required by default; an optional one gets the "Optional" mark. */
   required?: boolean
   options?: ChoiceOption[]
-  /** Liga o "Outra…", que abre um texto livre. */
+  /** Turns on "Other…", which opens a free text field. */
   other?: { label?: string; inputLabel: string; placeholder?: string }
-  /** O nome do texto livre para o leitor de tela. */
+  /** The free text's name for screen readers. */
   textLabel?: string
   placeholder?: string
   fields?: QuestionField[]
@@ -30,7 +30,7 @@ type ChoiceQuestionItem = {
 
 type ChoiceAnswers = Record<string, QuestionAnswer>
 
-/* A forma de função lê a resposta mais nova: dois toques no mesmo tique não se perdem. */
+/* The function form reads the newest answer: two taps in the same tick are not lost. */
 type AnswerPatch = QuestionAnswer | ((answer: QuestionAnswer) => QuestionAnswer)
 
 type FlowOptions = {
@@ -63,7 +63,7 @@ function isAnswered(question: ChoiceQuestionItem, answer?: QuestionAnswer) {
   return chosen(answer)
 }
 
-/* Opcional passa em branco, mas não com um campo errado ou um "Outra…" vazio. */
+/* Optional can be left blank, but not with a wrong field or an empty "Other…". */
 function canContinue(question: ChoiceQuestionItem, answer?: QuestionAnswer) {
   if (isAnswered(question, answer)) return true
   if (question.required !== false) return false
@@ -75,9 +75,9 @@ function canContinue(question: ChoiceQuestionItem, answer?: QuestionAnswer) {
 }
 
 const tabName = (question: ChoiceQuestionItem, index: number) =>
-  question.title ?? `Pergunta ${index + 1}`
+  question.title ?? `Question ${index + 1}`
 
-/* O valor e o número saem sempre no mesmo formato, com Enter ou com clique. */
+/* Amount and number always come out in the same format, with Enter or with a click. */
 function normalized(questions: ChoiceQuestionItem[], answers: ChoiceAnswers) {
   const next = { ...answers }
   for (const question of questions) {
@@ -95,7 +95,7 @@ function normalized(questions: ChoiceQuestionItem[], answers: ChoiceAnswers) {
 const idsUpTo = (questions: ChoiceQuestionItem[], index: number) =>
   questions.slice(0, index + 1).map((item) => item.id)
 
-/* A aba e o visto seguem o id, não a posição. Se a da vez sai, fica a posição (ou a última), e a que entra ali conta como vista. */
+/* Tab and check mark follow the id, not the position. If the current one leaves, the position (or the last) stays and its new tab counts as seen. */
 function usePicked(questions: ChoiceQuestionItem[], defaultIndex = 0) {
   const [picked, setPicked] = React.useState(() => ({
     id: questions[defaultIndex]?.id,
@@ -130,7 +130,7 @@ function useQuestionFlow(props: FlowOptions) {
   const panel = React.useRef<HTMLFieldSetElement>(null)
   const question = questions[index]
   const answer = answers[question.id] ?? {}
-  /* O useControllableState roda o atualizador na hora: `opened` já vale depois dele. */
+  /* useControllableState runs the updater right away: `opened` is already valid after it. */
   const update = (patch: AnswerPatch) => {
     const id = question.id
     let opened = false
@@ -183,7 +183,7 @@ const isTextField = (target: EventTarget) =>
   target instanceof HTMLElement &&
   target.matches("textarea, input, [contenteditable=true]")
 
-/* As teclas: 1 a 9 escolhem fora de um campo de texto; Enter num campo avança (Shift+Enter quebra a linha). */
+/* Keys: 1 to 9 choose outside a text field; Enter in a field moves forward (Shift+Enter breaks the line). */
 function useKeys(flow: QuestionFlow) {
   return (event: React.KeyboardEvent<HTMLElement>) => {
     const plain = !event.altKey && !event.ctrlKey && !event.metaKey

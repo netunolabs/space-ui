@@ -7,17 +7,17 @@ import {
 } from "@/components/ui/ai-chat/streaming-text"
 import { Button } from "@/components/ui/button"
 
-const reply = `Separei as 3 legendas:
+const reply = `Here are the 3 captions:
 
-1. **Afetiva:** Natal é cuidar de quem a gente ama.
-2. **Direta:** Kit Natal Lumi: 3 produtos, 1 presente pronto.
-3. **Divertida:** Amigo secreto resolvido em 1 clique.`
+1. **Warm:** The holidays are about caring for the people we love.
+2. **Direct:** Lumi Holiday Kit: 3 products, 1 present ready to give.
+3. **Playful:** Secret Santa solved in 1 click.`
 
 type Status = "streaming" | "stopped" | "done"
 
 type SavedReply = { text: string; status: Status }
 
-const cut = "**Direta:"
+const cut = "**Direct:"
 
 const saved: SavedReply = {
   text: reply.slice(0, reply.indexOf(cut) + cut.length),
@@ -26,7 +26,7 @@ const saved: SavedReply = {
 
 const BOLD = /(\*\*[^*\n]+\*\*)/
 
-// No app, `renderMarkdown` é o react-markdown, que também só deixa em negrito o par fechado.
+// In the app, `renderMarkdown` is react-markdown, which also only bolds a closed pair.
 const renderMarkdown: RenderMarkdown = (markdown) => (
   <div className="whitespace-pre-wrap">
     {markdown
@@ -70,7 +70,7 @@ export default function StreamingMarkdownStoppedReply() {
   return (
     <div className="grid w-full max-w-xl gap-5">
       <div className="grid gap-2">
-        <p className="text-xs text-muted-foreground">Agora</p>
+        <p className="text-xs text-muted-foreground">Now</p>
         <ChatProse>
           <StreamingText
             text={live.text}
@@ -86,7 +86,7 @@ export default function StreamingMarkdownStoppedReply() {
             className="w-fit"
             onClick={live.stop}
           >
-            Parar
+            Stop
           </Button>
         ) : (
           <Button
@@ -95,12 +95,14 @@ export default function StreamingMarkdownStoppedReply() {
             className="w-fit"
             onClick={live.restart}
           >
-            Gerar de novo
+            Generate again
           </Button>
         )}
       </div>
       <div className="grid gap-2">
-        <p className="text-xs text-muted-foreground">Reaberta do histórico</p>
+        <p className="text-xs text-muted-foreground">
+          Reopened from the history
+        </p>
         <ChatProse>
           <StreamingText
             text={saved.text}

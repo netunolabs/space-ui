@@ -3,18 +3,18 @@ import { ChatTime } from "@/components/ui/ai-chat/chat-time"
 const now = "2026-12-10T15:00:00-03:00"
 
 const history = [
-  { title: "Legendas do Kit Natal", at: "2026-12-10T14:59:30-03:00" },
-  { title: "Respostas aos comentários", at: "2026-12-10T14:48:00-03:00" },
-  { title: "Orçamento de dezembro", at: "2026-12-10T11:20:00-03:00" },
-  { title: "Relatório de novembro", at: "2026-12-09T18:40:00-03:00" },
-  { title: "Pauta de dezembro", at: "2026-12-07T10:00:00-03:00" },
-  { title: "Campanha de Black Friday", at: "2025-11-28T09:00:00-03:00" },
+  { title: "Holiday Kit captions", at: "2026-12-10T14:59:30-03:00" },
+  { title: "Replies to comments", at: "2026-12-10T14:48:00-03:00" },
+  { title: "December budget", at: "2026-12-10T11:20:00-03:00" },
+  { title: "November report", at: "2026-12-09T18:40:00-03:00" },
+  { title: "December ideas", at: "2026-12-07T10:00:00-03:00" },
+  { title: "Black Friday campaign", at: "2025-11-28T09:00:00-03:00" },
 ]
 
 export default function ChatTimeRelative() {
   return (
     <ul
-      aria-label="Conversas recentes"
+      aria-label="Recent conversations"
       className="grid w-full max-w-sm text-sm"
     >
       {history.map((item) => (

@@ -4,7 +4,7 @@ import { Pager } from "~/ui/pager"
 import { hashId } from "./hash"
 import { Toc } from "./toc"
 
-// Uma página que carrega o guia monta depois da navegação: o `#` do endereço só acha o título agora.
+// A page that loads its guide mounts after the navigation: the `#` in the address only finds the heading now.
 function useScrollToHash() {
   useEffect(() => {
     const { hash } = window.location

@@ -20,10 +20,10 @@ const widths = {
 }
 
 const meta = {
-  title: "AI Chat/Trabalho/Tarefa em segundo plano",
+  title: "AI Chat/Work/Background task",
   component: BackgroundTask,
   tags: ["autodocs"],
-  args: { verb: "Gerando", object: "o vídeo do Reels de Natal" },
+  args: { verb: "Generating", object: "the holiday Reels video" },
   argTypes: {
     status: {
       control: "select",
@@ -55,29 +55,29 @@ const mark = (root: HTMLElement) =>
 const live = (root: HTMLElement) =>
   root.querySelector<HTMLElement>("[aria-live=polite]") as HTMLElement
 
-/* Cancelar troca a linha na hora; o app passa a tarefa para `cancelled`. */
+/* Canceling switches the line right away; the app moves the task to `cancelled`. */
 function CancellableVideo() {
   const [cancelled, setCancelled] = React.useState(false)
   if (cancelled)
     return (
       <BackgroundTask
         status="cancelled"
-        verb="Gerar"
-        object="o vídeo do Reels de Natal"
+        verb="Generate"
+        object="the holiday Reels video"
       />
     )
   return (
     <BackgroundTask
-      verb="Gerando"
-      object="o vídeo do Reels de Natal"
-      meta="cerca de 3 min · etapa 2 de 3: legendas"
+      verb="Generating"
+      object="the holiday Reels video"
+      meta="about 3 min · step 2 of 3: captions"
       progress={{ value: 2, max: 3 }}
       onCancel={() => setCancelled(true)}
     />
   )
 }
 
-/* Termina sozinha depois de montar: o aviso vem na troca, não na montagem. */
+/* Finishes by itself after mounting: the announcement comes on the change, not on mount. */
 function FinishingVideo() {
   const [ready, setReady] = React.useState(false)
   React.useEffect(() => {
@@ -87,41 +87,41 @@ function FinishingVideo() {
   if (!ready)
     return (
       <BackgroundTask
-        verb="Gerando"
-        object="o vídeo do Reels de Natal"
+        verb="Generating"
+        object="the holiday Reels video"
         progress={{ value: 3, max: 3 }}
       />
     )
   return (
     <BackgroundTask
       status="ready"
-      object="Vídeo do Reels de Natal pronto"
+      object="Holiday Reels video ready"
       meta="15 s · 1080 × 1920"
-      href="#reels-natal"
+      href="#holiday-reels"
     />
   )
 }
 
-/* Na fila: o relógio, o motivo da espera e o Cancelar no fim. */
+/* Queued: the clock, the reason for the wait and Cancel at the end. */
 export const Queued: Story = {
-  name: "Na fila",
+  name: "Queued",
   args: {
     status: "queued",
-    verb: "Na fila:",
-    object: "vídeo do Reels de Natal",
-    meta: "começa depois do vídeo do Sérum C",
+    verb: "Queued:",
+    object: "holiday Reels video",
+    meta: "starts after the Serum C video",
     onCancel: fn(),
   },
   play: async ({ args, canvas, canvasElement }) => {
     await expect(task(canvasElement)).toHaveAttribute("data-status", "queued")
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
-    ).toHaveAttribute("title", "Na fila: vídeo do Reels de Natal")
+    ).toHaveAttribute("title", "Queued: holiday Reels video")
     await expect(canvasElement.querySelector("[role=progressbar]")).toBeNull()
     await expect(
-      canvas.getByText("começa depois do vídeo do Sérum C"),
-    ).toHaveAttribute("title", "começa depois do vídeo do Sérum C")
-    const cancel = canvas.getByRole("button", { name: "Cancelar" })
+      canvas.getByText("starts after the Serum C video"),
+    ).toHaveAttribute("title", "starts after the Serum C video")
+    const cancel = canvas.getByRole("button", { name: "Cancel" })
     await userEvent.tab()
     await expect(cancel).toHaveFocus()
     await userEvent.keyboard("{Enter}")
@@ -130,27 +130,27 @@ export const Queued: Story = {
   },
 }
 
-/* A barra conta as etapas para o leitor de tela; o sino liga e desliga o aviso. */
+/* The bar tells screen readers the steps; the bell turns the notice on and off. */
 export const Running: Story = {
-  name: "Rodando com previsão",
+  name: "Running with an estimate",
   args: {
-    meta: "cerca de 3 min · etapa 2 de 3: legendas",
+    meta: "about 3 min · step 2 of 3: captions",
     progress: { value: 2, max: 3 },
     onCancel: fn(),
     onNotifyChange: fn(),
   },
   play: async ({ args, canvas, canvasElement }) => {
     const bar = canvas.getByRole("progressbar", {
-      name: "Gerando o vídeo do Reels de Natal",
+      name: "Generating the holiday Reels video",
     })
     await expect(bar).toHaveAttribute("aria-valuenow", "2")
-    await expect(bar).toHaveAttribute("aria-valuetext", "etapa 2 de 3")
-    await expect(canvas.getByText("Gerando")).toHaveAttribute("data-active")
+    await expect(bar).toHaveAttribute("aria-valuetext", "step 2 of 3")
+    await expect(canvas.getByText("Generating")).toHaveAttribute("data-active")
     await expect(
       canvasElement.querySelector("[data-slot=spinner]"),
     ).toBeInTheDocument()
     const bell = canvas.getByRole("button", {
-      name: "Me avise quando ficar pronto",
+      name: "Notify me when it's ready",
     })
     await expect(bell).toHaveAttribute("aria-pressed", "false")
     await userEvent.click(bell)
@@ -164,28 +164,28 @@ export const Running: Story = {
     await expect(bell).toHaveAttribute("aria-pressed", "false")
     await expect(args.onNotifyChange).toHaveBeenLastCalledWith(false)
     await userEvent.tab()
-    await expect(canvas.getByRole("button", { name: "Cancelar" })).toHaveFocus()
+    await expect(canvas.getByRole("button", { name: "Cancel" })).toHaveFocus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onCancel).toHaveBeenCalledOnce()
-    canvas.getByRole("button", { name: "Cancelar" }).blur()
+    canvas.getByRole("button", { name: "Cancel" }).blur()
   },
 }
 
-/* Espera um horário: o relógio, a frase inteira no tom do verbo e o link ao lado. */
+/* Waits for a set time: the clock, the whole sentence in the verb's tone and the link beside it. */
 export const Waiting: Story = {
-  name: "Esperando até um horário",
+  name: "Waiting until a set time",
   args: {
     status: "waiting",
-    verb: "Vou conferir o CPA amanhã às 9h, depois de 24 h de dados",
+    verb: "I'll check the CPA tomorrow at 9:00, after 24 h of data",
     object: undefined,
-    link: { href: "#agendadas", label: "Ver agendadas" },
+    link: { href: "#scheduled", label: "View scheduled" },
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(task(canvasElement)).toHaveAttribute("data-status", "waiting")
-    const link = canvas.getByRole("link", { name: "Ver agendadas" })
+    const link = canvas.getByRole("link", { name: "View scheduled" })
     await expect(link).not.toHaveAttribute("target")
     await expect(canvas.queryByRole("button")).toBeNull()
-    await expect(canvas.getByText(/^Vou conferir o CPA/)).not.toHaveAttribute(
+    await expect(canvas.getByText(/^I'll check the CPA/)).not.toHaveAttribute(
       "data-active",
     )
     await userEvent.tab()
@@ -194,23 +194,23 @@ export const Waiting: Story = {
   },
 }
 
-/* Pronta: a linha inteira vira o link do resultado e o leitor de tela ouve a troca. */
+/* Ready: the whole line becomes the link to the result and screen readers hear the change. */
 export const Ready: Story = {
-  name: "Pronta (vira link)",
+  name: "Ready (becomes a link)",
   render: () => <FinishingVideo />,
   play: async ({ canvas, canvasElement }) => {
     await expect(live(canvasElement)).toHaveTextContent("")
     const link = await canvas.findByRole(
       "link",
-      { name: "Vídeo do Reels de Natal pronto" },
+      { name: "Holiday Reels video ready" },
       { timeout: 2000 },
     )
-    await expect(link).toHaveAttribute("href", "#reels-natal")
+    await expect(link).toHaveAttribute("href", "#holiday-reels")
     await expect(mark(canvasElement)).toHaveAttribute("data-tone", "success")
     await expect(canvasElement.querySelector("[role=progressbar]")).toBeNull()
     await waitFor(() =>
       expect(live(canvasElement)).toHaveTextContent(
-        "Vídeo do Reels de Natal pronto",
+        "Holiday Reels video ready",
       ),
     )
     await userEvent.tab()
@@ -219,13 +219,13 @@ export const Ready: Story = {
   },
 }
 
-/* Cancelar troca a linha, deixa o foco nela e avisa o leitor de tela. */
+/* Canceling switches the line, keeps the focus on it and tells screen readers. */
 export const Cancelled: Story = {
-  name: "Cancelada",
+  name: "Canceled",
   render: () => <CancellableVideo />,
   play: async ({ canvas, canvasElement }) => {
     await expect(live(canvasElement)).toHaveTextContent("")
-    await userEvent.click(canvas.getByRole("button", { name: "Cancelar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }))
     await waitFor(() =>
       expect(task(canvasElement)).toHaveAttribute("data-status", "cancelled"),
     )
@@ -235,17 +235,17 @@ export const Cancelled: Story = {
     await expect(
       canvasElement.querySelector("[data-slot=work-row-header]"),
     ).toHaveAttribute("data-tone", "finished")
-    await expect(canvas.getByText("cancelado")).toBeVisible()
+    await expect(canvas.getByText("canceled")).toBeVisible()
     await waitFor(() =>
       expect(live(canvasElement)).toHaveTextContent(
-        "Gerar o vídeo do Reels de Natal, cancelado",
+        "Generate the holiday Reels video, canceled",
       ),
     )
     task(canvasElement).blur()
   },
 }
 
-/* Tentar de novo volta a tarefa para a fila; o foco fica na linha e não se perde com o botão. */
+/* Try again puts the task back in the queue; the focus stays on the line and isn't lost with the button. */
 function RetryingVideo(props: React.ComponentProps<typeof BackgroundTask>) {
   const [retried, setRetried] = React.useState(false)
   if (retried)
@@ -253,8 +253,8 @@ function RetryingVideo(props: React.ComponentProps<typeof BackgroundTask>) {
       <BackgroundTask
         ref={props.ref}
         status="queued"
-        verb="Na fila:"
-        object="vídeo do Reels de Natal"
+        verb="Queued:"
+        object="holiday Reels video"
       />
     )
   return (
@@ -270,21 +270,21 @@ function RetryingVideo(props: React.ComponentProps<typeof BackgroundTask>) {
 
 const failedArgs = {
   status: "failed",
-  verb: "Gerar",
-  meta: "a música escolhida não tem licença para anúncios",
+  verb: "Generate",
+  meta: "the chosen song has no license for ads",
 } as const
 
-/* Falhou: o X e a palavra em vermelho, o motivo e o Tentar de novo. */
+/* Failed: the X and the word in red, the reason and Try again. */
 export const Failed: Story = {
-  name: "Falhou",
+  name: "Failed",
   args: { ...failedArgs, onRetry: fn(), onCancel: fn() },
   play: async ({ args, canvas, canvasElement }) => {
     await expect(mark(canvasElement)).toHaveAttribute("data-tone", "danger")
-    await expect(canvas.getByText("falhou")).toHaveClass(
+    await expect(canvas.getByText("failed")).toHaveClass(
       "text-status-danger-text",
     )
-    await expect(canvas.queryByRole("button", { name: "Cancelar" })).toBeNull()
-    const retry = canvas.getByRole("button", { name: "Tentar de novo" })
+    await expect(canvas.queryByRole("button", { name: "Cancel" })).toBeNull()
+    const retry = canvas.getByRole("button", { name: "Try again" })
     await expect(retry.getBoundingClientRect().height).toBe(24)
     await userEvent.tab()
     await expect(retry).toHaveFocus()
@@ -295,13 +295,11 @@ export const Failed: Story = {
 }
 
 export const RetryKeepsFocus: Story = {
-  name: "Tentar de novo volta para a fila",
+  name: "Try again goes back to the queue",
   args: { ...failedArgs, onRetry: fn() },
   render: (args) => <RetryingVideo {...args} />,
   play: async ({ args, canvas, canvasElement }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await expect(args.onRetry).toHaveBeenCalledOnce()
     await waitFor(() =>
       expect(task(canvasElement)).toHaveAttribute("data-status", "queued"),
@@ -314,16 +312,14 @@ export const RetryKeepsFocus: Story = {
 
 const appRef = React.createRef<HTMLDivElement>()
 
-/* Um `ref` do app vai junto com o da tarefa: o foco ainda volta para a linha depois do Tentar de novo. */
+/* An app `ref` goes along with the task's own: the focus still returns to the line after Try again. */
 export const RetryWithAppRef: Story = {
-  name: "Tentar de novo com ref do app",
+  name: "Try again with an app ref",
   args: { ...failedArgs, onRetry: fn() },
   render: (args) => <RetryingVideo {...args} ref={appRef} />,
   play: async ({ canvas, canvasElement }) => {
     await expect(appRef.current).toBe(task(canvasElement))
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await waitFor(() =>
       expect(task(canvasElement)).toHaveAttribute("data-status", "queued"),
     )
@@ -337,16 +333,16 @@ const indicatorOf = (bar: HTMLElement) =>
     "[data-slot=progress-indicator]",
   ) as HTMLElement
 
-/* Sem a etapa, a barra corre indeterminada, de um lado a outro em 1,5 s, e o leitor ouve "em andamento". */
+/* Without the step, the bar runs indeterminate, side to side in 1.5 s, and screen readers hear "in progress". */
 export const RunningIndeterminate: Story = {
-  name: "Rodando sem previsão",
+  name: "Running without an estimate",
   args: { progress: {} },
   play: async ({ canvas }) => {
     const bar = canvas.getByRole("progressbar", {
-      name: "Gerando o vídeo do Reels de Natal",
+      name: "Generating the holiday Reels video",
     })
     await expect(bar).not.toHaveAttribute("aria-valuenow")
-    await expect(bar).toHaveAttribute("aria-valuetext", "em andamento")
+    await expect(bar).toHaveAttribute("aria-valuetext", "in progress")
     const sweep = getComputedStyle(indicatorOf(bar))
     await expect(sweep.animationName).toBe("sweep")
     await expect(sweep.animationDuration).toBe("1.5s")
@@ -354,9 +350,9 @@ export const RunningIndeterminate: Story = {
   },
 }
 
-/* Com movimento reduzido a varredura para: a barra fica parada na metade, e a ARIA continua a mesma. */
+/* With reduced motion the sweep stops: the bar sits still at half, and the ARIA stays the same. */
 export const RunningIndeterminateReduced: Story = {
-  name: "Rodando sem previsão, com movimento reduzido",
+  name: "Running without an estimate, with reduced motion",
   args: { progress: {} },
   decorators: [
     (Story) => (
@@ -367,9 +363,9 @@ export const RunningIndeterminateReduced: Story = {
   ],
   play: async ({ canvas }) => {
     const bar = canvas.getByRole("progressbar", {
-      name: "Gerando o vídeo do Reels de Natal",
+      name: "Generating the holiday Reels video",
     })
-    await expect(bar).toHaveAttribute("aria-valuetext", "em andamento")
+    await expect(bar).toHaveAttribute("aria-valuetext", "in progress")
     const fill = indicatorOf(bar)
     await expect(getComputedStyle(fill).animationName).toBe("none")
     const track = fill.parentElement as HTMLElement
@@ -377,31 +373,31 @@ export const RunningIndeterminateReduced: Story = {
       track.getBoundingClientRect().width / 2,
       0,
     )
-    await expect(canvas.getByText("Gerando")).toHaveAttribute("data-active")
+    await expect(canvas.getByText("Generating")).toHaveAttribute("data-active")
     await expect(
-      getComputedStyle(canvas.getByText("Gerando")).animationName,
+      getComputedStyle(canvas.getByText("Generating")).animationName,
     ).toBe("none")
   },
 }
 
 const channels = [
   { value: "app", label: "No app" },
-  { value: "celular", label: "No celular" },
-  { value: "email", label: "Por e-mail" },
+  { value: "phone", label: "On a phone" },
+  { value: "email", label: "By email" },
 ]
 
-/* Com canais, o sino abre um menu marcável; com algum canal, o sino toca. */
+/* With channels, the bell opens a checkbox menu; with any channel on, the bell rings. */
 export const NotifyChannels: Story = {
-  name: "Me avise, com canais",
+  name: "Notify me, with channels",
   args: {
-    meta: "cerca de 3 min · etapa 2 de 3: legendas",
+    meta: "about 3 min · step 2 of 3: captions",
     progress: { value: 2, max: 3 },
     onCancel: fn(),
     notifyMenu: { channels, defaultValue: ["app"], onValueChange: fn() },
   },
   play: async ({ args, canvas, canvasElement }) => {
     const bell = canvas.getByRole("button", {
-      name: "Me avise quando ficar pronto",
+      name: "Notify me when it's ready",
     })
     await expect(bell).not.toHaveAttribute("aria-pressed")
     await expect(
@@ -410,7 +406,7 @@ export const NotifyChannels: Story = {
     await userEvent.click(bell)
     const page = within(canvasElement.ownerDocument.body)
     const phone = await page.findByRole("menuitemcheckbox", {
-      name: "No celular",
+      name: "On a phone",
     })
     await expect(
       page.getByRole("menuitemcheckbox", { name: "No app" }),
@@ -418,21 +414,21 @@ export const NotifyChannels: Story = {
     await userEvent.click(phone)
     await expect(args.notifyMenu?.onValueChange).toHaveBeenLastCalledWith([
       "app",
-      "celular",
+      "phone",
     ])
     await expect(phone).toHaveAttribute("aria-checked", "true")
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(bell).toHaveFocus())
     await userEvent.keyboard("{Enter}")
     await expect(
-      await page.findByRole("menuitemcheckbox", { name: "Por e-mail" }),
+      await page.findByRole("menuitemcheckbox", { name: "By email" }),
     ).toHaveAttribute("aria-checked", "false")
   },
 }
 
-/* No cartão acima do composer, cada tarefa tem o tempo e o Parar com o nome dela. */
+/* In the card above the composer, each task has its time and a Stop with its name. */
 export const Card: Story = {
-  name: "No cartão acima do composer",
+  name: "In the card above the composer",
   parameters: { width: "card" },
   render: () => (
     <BackgroundTasksCard
@@ -440,14 +436,14 @@ export const Card: Story = {
       tasks={[
         {
           id: "reels",
-          text: "Gerando o vídeo do Reels de Natal",
+          text: "Generating the holiday Reels video",
           startedAt: secondsAgo(114),
           onStop: stopReels,
         },
         {
           id: "export",
-          text: "Exportação de dados: relatório de novembro em planilha",
-          agent: { hue: "marte" },
+          text: "Data export: November report as a spreadsheet",
+          agent: { hue: "mars" },
           startedAt: secondsAgo(56),
           onStop: stopExport,
         },
@@ -460,25 +456,25 @@ export const Card: Story = {
     const card = canvasElement.querySelector(
       "[data-slot=background-tasks-card]",
     ) as HTMLElement
-    await expect(card).toHaveTextContent(/^Em segundo plano2/)
+    await expect(card).toHaveTextContent(/^In the background2/)
     const rows = within(card).getAllByRole("listitem")
     await expect(rows).toHaveLength(2)
     await expect(rows[0]).toHaveTextContent(/1\smin\s54\ss/)
     await expect(rows[1]).toHaveTextContent(/56\ss/)
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Parar: Gerando o vídeo do Reels de Natal",
+        name: "Stop: Generating the holiday Reels video",
       }),
     )
     await expect(stopReels).toHaveBeenCalledOnce()
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Parar: Exportação de dados: relatório de novembro em planilha",
+        name: "Stop: Data export: November report as a spreadsheet",
       }),
     )
     await expect(stopExport).toHaveBeenCalledOnce()
     const stop = canvas.getByRole("button", {
-      name: "Parar: Gerando o vídeo do Reels de Natal",
+      name: "Stop: Generating the holiday Reels video",
     })
     await expect(getComputedStyle(stop).fontSize).toBe("12px")
     await expect(getComputedStyle(stop).textDecorationLine).toBe("none")
@@ -488,9 +484,9 @@ export const Card: Story = {
   },
 }
 
-/* Em 360px o texto da tarefa trunca e o tempo e o Parar ficam inteiros. */
+/* At 360px the task text truncates and the time and Stop stay whole. */
 export const CardMobile: Story = {
-  name: "Cartão no celular",
+  name: "Card on a phone",
   parameters: { width: "phone" },
   render: () => (
     <BackgroundTasksCard
@@ -498,14 +494,14 @@ export const CardMobile: Story = {
       tasks={[
         {
           id: "reels",
-          text: "Gerando o vídeo do Reels de Natal",
+          text: "Generating the holiday Reels video",
           startedAt: secondsAgo(114),
           onStop: fn(),
         },
         {
           id: "export",
-          text: "Exportação de dados: relatório de novembro em planilha",
-          agent: { hue: "marte" },
+          text: "Data export: November report as a spreadsheet",
+          agent: { hue: "mars" },
           startedAt: secondsAgo(56),
           onStop: fn(),
         },
@@ -517,7 +513,7 @@ export const CardMobile: Story = {
     for (const row of rows) {
       await expect(row.scrollWidth).toBeLessThanOrEqual(row.clientWidth)
     }
-    const stops = canvas.getAllByRole("button", { name: /^Parar: / })
+    const stops = canvas.getAllByRole("button", { name: /^Stop: / })
     await expect(stops).toHaveLength(2)
     for (const stop of stops) {
       await expect(stop.getBoundingClientRect().height).toBe(24)
@@ -531,19 +527,19 @@ export const CardMobile: Story = {
 const STOPPABLE = [
   {
     id: "reels",
-    text: "Gerando o vídeo do Reels de Natal",
+    text: "Generating the holiday Reels video",
     startedAt: secondsAgo(114),
   },
   {
     id: "export",
-    text: "Exportação de dados: relatório de novembro em planilha",
-    agent: { hue: "marte" as const },
+    text: "Data export: November report as a spreadsheet",
+    agent: { hue: "mars" as const },
     startedAt: secondsAgo(56),
   },
   {
     id: "replies",
-    text: "Community manager: respondendo 18 perguntas da caixinha",
-    agent: { hue: "urano" as const },
+    text: "Community manager: answering 18 questions from the question box",
+    agent: { hue: "uranus" as const },
     startedAt: secondsAgo(12),
   },
 ]
@@ -566,18 +562,18 @@ function StoppableCard({ moveFocus }: { moveFocus?: boolean }) {
       />
       <input
         ref={composer}
-        aria-label="Mensagem"
+        aria-label="Message"
         className="h-9 rounded-md px-2 ring-1 ring-border"
       />
     </div>
   )
 }
 
-const stopOf = (text: string) => ({ name: `Parar: ${text}` })
+const stopOf = (text: string) => ({ name: `Stop: ${text}` })
 
-/* A linha que sai com o foco passa o foco ao Parar seguinte e, na última, ao anterior. */
+/* A row that leaves with the focus hands it to the next Stop and, on the last one, to the previous. */
 export const CardStopFocus: Story = {
-  name: "Cartão: o Parar leva o foco à linha vizinha",
+  name: "Card: Stop moves the focus to the neighboring row",
   parameters: { width: "card" },
   render: () => <StoppableCard />,
   play: async ({ canvas }) => {
@@ -600,20 +596,18 @@ export const CardStopFocus: Story = {
   },
 }
 
-/* A app que move o foco depois que a linha sai manda nele: o cartão só age com o foco no body. */
+/* An app that moves the focus after the row leaves is in charge of it: the card only acts with the focus on the body. */
 export const CardStopFocusByApp: Story = {
-  name: "Cartão: o foco que a app move fica onde ela pôs",
+  name: "Card: focus moved by the app stays where it was put",
   parameters: { width: "card" },
   render: () => <StoppableCard moveFocus />,
   play: async ({ canvas }) => {
     canvas.getByRole("button", stopOf(STOPPABLE[0].text)).focus()
     await userEvent.keyboard("{Enter}")
     await expect(canvas.getAllByRole("listitem")).toHaveLength(2)
-    /* O cartão decide num microtask agendado no commit; este entra na fila depois dele. */
+    /* The card decides in a microtask scheduled on commit; this one joins the queue after it. */
     await new Promise<void>((resolve) => queueMicrotask(resolve))
-    await expect(
-      canvas.getByRole("textbox", { name: "Mensagem" }),
-    ).toHaveFocus()
+    await expect(canvas.getByRole("textbox", { name: "Message" })).toHaveFocus()
     ;(document.activeElement as HTMLElement).blur()
   },
 }

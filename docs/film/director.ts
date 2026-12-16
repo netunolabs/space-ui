@@ -46,7 +46,7 @@ const toScreen = ({ x, y }: Point): Point => ({
   y: (y - camera.y) * camera.zoom + FRAME.height / 2,
 })
 
-/* Segue o alvo com atraso curto: a página rola e muda de altura embaixo da câmera. */
+/* Follows the target with a short delay: the page scrolls and changes height under the camera. */
 class Follower {
   private point: Point | null = null
 
@@ -70,7 +70,7 @@ const lens = new Follower()
 let shotIndex = -1
 let shotFrom: View = camera
 
-/* O centro anda conforme a largura da vista, não o zoom: aproximar e andar ao mesmo tempo vira uma reta. */
+/* The center moves with the width of the view, not the zoom: moving in while panning becomes a straight line. */
 function between(from: View, to: View, u: number): View {
   const zoom = from.zoom * (to.zoom / from.zoom) ** u
   const span = 1 / to.zoom - 1 / from.zoom
@@ -134,7 +134,7 @@ function moveCursor(t: number, dt: number): Point {
 
 const scrolled = { top: 0, offset: 0 }
 
-/* A conversa pula para o fim quando cresce; aqui o pulo vira deslize, sem mexer na rolagem dela. */
+/* The conversation jumps to the end as it grows; here the jump becomes a glide, without touching its scroll. */
 function smoothScroll(dt: number) {
   const view = document.querySelector('[data-slot="conversation-viewport"]')
   const list = document.querySelector<HTMLElement>(
@@ -149,7 +149,7 @@ function smoothScroll(dt: number) {
 
 const clocks = new WeakMap<Animation, number>()
 
-/* As animações do CSS andam com o relógio do filme, não com o do navegador. */
+/* CSS animations run on the film's clock, not the browser's. */
 function stepAnimations(dt: number) {
   for (const animation of document.getAnimations()) {
     const known = clocks.get(animation)
@@ -169,7 +169,7 @@ function frame(t: number, dt: number): Point {
   return moveCursor(t, dt)
 }
 
-/* O gravador (`record.mjs`) chama `frame` a cada quadro e lê os atos do roteiro. */
+/* The recorder (`record.mjs`) calls `frame` on every frame and reads the acts from the script. */
 export function direct() {
   const scrollTo = Element.prototype.scrollTo
   Element.prototype.scrollTo = function (this: Element, ...args: unknown[]) {

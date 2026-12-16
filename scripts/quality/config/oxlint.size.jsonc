@@ -1,4 +1,4 @@
-// Tamanho e aninhamento (passo 2): o oxlint conta as linhas dentro do JSX, que o Biome pula.
+// Size and nesting (step 2): oxlint counts the lines inside JSX, which Biome skips.
 {
   "$schema": "../../../node_modules/oxlint/configuration_schema.json",
   "plugins": ["react"],

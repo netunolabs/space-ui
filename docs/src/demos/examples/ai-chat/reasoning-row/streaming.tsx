@@ -4,11 +4,11 @@ import { ReasoningRow } from "@/components/ui/ai-chat/reasoning-row"
 import { Button } from "@/components/ui/button"
 
 const thoughts = [
-  "A pessoa pediu três ideias de Reels para a semana do Natal.",
-  "O público da Lumi salva mais vídeos de rotina do que de produto parado.",
-  "Um tutorial de embrulho com o Kit Natal junta as duas coisas.",
-  "O segundo pode mostrar a pele antes e depois do sérum, em 15 segundos.",
-  "O terceiro, os bastidores da fábrica separando os pedidos de dezembro.",
+  "The person asked for three Reel ideas for the holiday week.",
+  "Lumi's audience saves more routine videos than still product videos.",
+  "A gift-wrapping tutorial with the Holiday Kit brings the two together.",
+  "The second can show skin before and after the serum, in 15 seconds.",
+  "The third, behind the scenes at the factory as the December orders are packed.",
 ]
 
 type Thinking = { startedAt: number; arrived: number; seconds?: number }
@@ -54,7 +54,7 @@ export default function ReasoningRowStreaming() {
         focusableWhenDisabled
         onClick={() => setThinking(start())}
       >
-        Pensar de novo
+        Think again
       </Button>
     </div>
   )

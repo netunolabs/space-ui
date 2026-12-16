@@ -34,25 +34,25 @@ type VoiceButtonStatus = "idle" | "unsupported" | "warning"
 
 type VoiceButtonProps = {
   status?: VoiceButtonStatus
-  /** O aviso do último ditado, mostrado no selo e na dica. */
+  /** The notice about the last dictation, shown in the badge and the tooltip. */
   warning?: string
-  /** No celular, com o rascunho vazio, o microfone é o botão principal (Aurora, 40px). */
+  /** On mobile, with an empty draft, the microphone is the main button (Aurora, 40px). */
   primary?: boolean
   touch?: boolean
   onStart?: () => void
-  /** Botão direito ou Shift+F10: as preferências do microfone. */
+  /** Right-click or Shift+F10: the microphone preferences. */
   onPreferences?: () => void
   className?: string
 }
 
 function voiceHint(status: VoiceButtonStatus, warning: string, menu: boolean) {
   if (status === "unsupported")
-    return "O navegador não deixa usar o microfone aqui"
+    return "The browser doesn't allow the microphone here"
   if (status === "warning") return warning
-  return menu ? "Ditar · botão direito para escolher o microfone" : "Ditar"
+  return menu ? "Dictate · right-click to choose the microphone" : "Dictate"
 }
 
-/* O MicPreferences marca `data-open` no invólucro: com o painel aberto, a dica não abre por cima dele. */
+/* MicPreferences sets `data-open` on the wrapper: with the panel open, the tooltip doesn't open over it. */
 function useHintBesidePanel() {
   const button = React.useRef<HTMLButtonElement>(null)
   const [open, setOpen] = React.useState(false)
@@ -68,7 +68,7 @@ function useHintBesidePanel() {
 
 function VoiceButton({
   status = "idle",
-  warning = "Não ouvimos nada no último ditado. Confira o microfone",
+  warning = "We heard nothing in the last dictation. Check the microphone",
   primary,
   touch,
   onStart,
@@ -94,7 +94,7 @@ function VoiceButton({
             data-slot="voice-button"
           />
         }
-        aria-label="Ditar"
+        aria-label="Dictate"
         aria-disabled={unsupported || undefined}
         data-status={status}
         onMouseDown={keepEditorFocus}
@@ -191,23 +191,23 @@ function BarButton({
 type RecordingState = "recording" | "transcribing" | "sending"
 
 type RecordingBarProps = {
-  /** Gravando, transcrevendo para o rascunho, ou transcrevendo para enviar direto. */
+  /** Recording, transcribing to the draft, or transcribing to send right away. */
   state?: RecordingState
   levels: number[]
-  /** Segundos desde o começo da gravação. */
+  /** Seconds since the recording started. */
   elapsed: number
   onCancel?: () => void
-  /** Para e põe o texto no rascunho. */
+  /** Stops and puts the text in the draft. */
   onStop?: () => void
   onSend?: () => void
-  /** Leva o foco ao parar quando a barra monta. `false` deixa o foco onde está: a barra que já nasce gravando (estado restaurado, demo). */
+  /** Moves focus to stop when the bar mounts. `false` leaves it alone: a bar that mounts already recording (restored state, demo). */
   autoFocus?: boolean
   className?: string
 }
 
 const MIN_SECONDS = 1
 
-/* Dentro do Composer, a região viva dele fala; sozinha, a barra tem a sua, que já nasce vazia. */
+/* Inside the Composer, its live region speaks; on its own, the bar has one, which starts empty. */
 function useRecordingStatus(text: string) {
   const composer = useComposer()
   const own = useAnnouncer()
@@ -218,7 +218,7 @@ function useRecordingStatus(text: string) {
   return composer ? null : own.region
 }
 
-/* Cobre a linha de ações (o pai é `relative`). Monta com o foco no parar; ao transcrever, o foco que está na barra passa ao cancelar. */
+/* Covers the action row (the parent is `relative`). Mounts with focus on stop; when transcribing, focus inside the bar moves to cancel. */
 function RecordingBar({
   state = "recording",
   levels,
@@ -234,7 +234,7 @@ function RecordingBar({
   const cancelRef = React.useRef<HTMLButtonElement>(null)
   const recording = state === "recording"
   useComposerEscape(bar, onCancel)
-  const region = useRecordingStatus(recording ? "Gravando" : "Transcrevendo")
+  const region = useRecordingStatus(recording ? "Recording" : "Transcribing")
   const focusFor = (live: boolean) =>
     (live ? stopRef : cancelRef).current?.focus()
   const focusOnMount = React.useEffectEvent(() => {
@@ -246,13 +246,13 @@ function RecordingBar({
   })
   const finish = (next?: () => void) => () => {
     if (elapsed >= MIN_SECONDS) return next?.()
-    toast("Gravação curta demais (mínimo 1 s)")
+    toast("Recording too short (minimum 1 s)")
     onCancel?.()
   }
   return (
     <fieldset
       ref={bar}
-      aria-label="Gravação"
+      aria-label="Recording"
       data-slot="recording-bar"
       data-state={state}
       className={cn(
@@ -262,7 +262,7 @@ function RecordingBar({
     >
       <IconAction
         ref={cancelRef}
-        label={recording ? "Cancelar gravação" : "Cancelar transcrição"}
+        label={recording ? "Cancel recording" : "Cancel transcription"}
         icon={IconX}
         shortcut="Escape"
         side="top"
@@ -282,10 +282,10 @@ function RecordingBar({
         tone="raised"
         label={
           state === "transcribing"
-            ? "Transcrevendo para o rascunho"
-            : "Parar e pôr no rascunho"
+            ? "Transcribing to the draft"
+            : "Stop and put in the draft"
         }
-        hint="Pôr no rascunho"
+        hint="Put in the draft"
         busy={state === "transcribing"}
         disabled={state === "sending"}
         onPress={finish(onStop)}
@@ -294,8 +294,8 @@ function RecordingBar({
       </BarButton>
       <BarButton
         tone="primary"
-        label={state === "sending" ? "Transcrevendo para enviar" : "Enviar"}
-        hint="Enviar"
+        label={state === "sending" ? "Transcribing to send" : "Send"}
+        hint="Send"
         busy={state === "sending"}
         disabled={state === "transcribing"}
         onPress={finish(onSend)}
@@ -307,7 +307,7 @@ function RecordingBar({
 }
 
 type TranscriptionErrorProps = {
-  /** Por que falhou, depois do "Não deu para transcrever": "rede instável". */
+  /** Why it failed, after "Couldn't transcribe": "unstable network". */
   reason?: string
   onRetry?: () => void
   onDownload?: () => void
@@ -315,7 +315,7 @@ type TranscriptionErrorProps = {
   className?: string
 }
 
-/* Fica acima do editor com a gravação guardada: tentar de novo, baixar o áudio ou descartar. */
+/* Sits above the editor with the recording kept: try again, download the audio or discard. */
 function TranscriptionError({
   reason,
   onRetry,
@@ -334,24 +334,24 @@ function TranscriptionError({
     >
       <IconMicrophone aria-hidden="true" className="size-3.5 shrink-0" />
       <span className="min-w-0 flex-1 truncate">
-        Não deu para transcrever{reason ? ` · ${reason}` : ""}
+        Couldn't transcribe{reason ? ` · ${reason}` : ""}
       </span>
       {onRetry && (
         <Button variant="raised" size="compact" onClick={onRetry}>
           <IconRefresh aria-hidden="true" />
-          Tentar de novo
+          Try again
         </Button>
       )}
       {onDownload && (
         <IconAction
-          label="Baixar o áudio"
+          label="Download the audio"
           icon={IconDownload}
           onClick={onDownload}
         />
       )}
       {onDiscard && (
         <IconAction
-          label="Descartar a gravação"
+          label="Discard the recording"
           icon={IconX}
           onClick={onDiscard}
           className="-ml-1"

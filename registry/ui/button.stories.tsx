@@ -17,10 +17,10 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
 
 const meta = {
-  title: "Componentes/Button",
+  title: "Components/Button",
   component: Button,
   tags: ["autodocs"],
-  args: { children: "Publicar post" },
+  args: { children: "Publish post" },
   argTypes: {
     variant: {
       control: "select",
@@ -60,12 +60,12 @@ export const Default: Story = {}
 export const Variants: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
-      <Button>Publicar post</Button>
-      <Button variant="secondary">Salvar rascunho</Button>
-      <Button variant="outline">Pré-visualizar</Button>
-      <Button variant="ghost">Cancelar</Button>
-      <Button variant="link">Ver campanha</Button>
-      <Button variant="destructive">Excluir anúncio</Button>
+      <Button>Publish post</Button>
+      <Button variant="secondary">Save draft</Button>
+      <Button variant="outline">Preview</Button>
+      <Button variant="ghost">Cancel</Button>
+      <Button variant="link">View campaign</Button>
+      <Button variant="destructive">Delete ad</Button>
     </div>
   ),
 }
@@ -85,13 +85,13 @@ export const WithIcon: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
       <Button>
-        <IconPlus /> Nova campanha
+        <IconPlus /> New campaign
       </Button>
       <Button variant="outline">
-        Próximo passo <IconArrowRight />
+        Next step <IconArrowRight />
       </Button>
       <Button variant="destructive">
-        <IconTrash /> Excluir
+        <IconTrash /> Delete
       </Button>
     </div>
   ),
@@ -100,13 +100,13 @@ export const WithIcon: Story = {
 export const IconOnly: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
-      <Button size="icon-sm" variant="outline" aria-label="Adicionar">
+      <Button size="icon-sm" variant="outline" aria-label="Add">
         <IconPlus />
       </Button>
-      <Button size="icon" aria-label="Adicionar">
+      <Button size="icon" aria-label="Add">
         <IconPlus />
       </Button>
-      <Button size="icon-lg" variant="secondary" aria-label="Adicionar">
+      <Button size="icon-lg" variant="secondary" aria-label="Add">
         <IconPlus />
       </Button>
     </div>
@@ -119,21 +119,21 @@ export const Disabled: Story = {
 
 export const AsLink: Story = {
   render: () => (
-    <Button render={<a href="#campanhas" />} variant="outline">
-      Abrir campanhas
+    <Button render={<a href="#campaigns" />} variant="outline">
+      Open campaigns
     </Button>
   ),
 }
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-/* Novo com o ui-sdk: um onClick que devolve Promise deixa o botão pendente. */
+/* From the ui-sdk: an onClick that returns a Promise leaves the button pending. */
 export const Pending: Story = {
   render: () => (
-    <Button onClick={() => wait(2000)} pendingAnnouncement="Publicando">
+    <Button onClick={() => wait(2000)} pendingAnnouncement="Publishing">
       <IconSend data-show="idle" />
       <IconLoader2 data-show="pending" className="animate-spin" />
-      Publicar post
+      Publish post
     </Button>
   ),
 }
@@ -141,11 +141,11 @@ export const Pending: Story = {
 export const FocusableWhenDisabled: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-2">
-      <Button disabled focusableWhenDisabled aria-describedby="hint-publicar">
-        Publicar post
+      <Button disabled focusableWhenDisabled aria-describedby="hint-publish">
+        Publish post
       </Button>
-      <p id="hint-publicar" className="text-sm text-muted-foreground">
-        Adicione uma legenda para publicar.
+      <p id="hint-publish" className="text-sm text-muted-foreground">
+        Add a caption to publish.
       </p>
     </div>
   ),
@@ -166,9 +166,9 @@ const onPublish = fn()
 const variantHoverClasses = (button: HTMLElement) =>
   [...button.classList].filter((name) => name.startsWith("hover:"))
 
-/* Desligado com `hoverableWhenDisabled`, o botão segue no Tab e recebe o ponteiro, sem o hover da variante: o Tooltip diz o motivo. */
+/* Disabled with `hoverableWhenDisabled`, the button stays in the Tab order and gets the pointer, without the variant's hover: the Tooltip says why. */
 export const HoverableWhenDisabled: Story = {
-  name: "Desligado com motivo no tooltip",
+  name: "Disabled, with the reason in a tooltip",
   render: function Render() {
     const [caption, setCaption] = React.useState(false)
     return (
@@ -184,14 +184,14 @@ export const HoverableWhenDisabled: Story = {
                 />
               }
             >
-              Publicar post
+              Publish post
             </TooltipTrigger>
             <TooltipContent side="right">
-              Adicione uma legenda para publicar
+              Add a caption to publish
             </TooltipContent>
           </Tooltip>
           <Button variant="outline" onClick={() => setCaption(true)}>
-            Adicionar legenda
+            Add caption
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -211,7 +211,7 @@ export const HoverableWhenDisabled: Story = {
   },
   play: async ({ canvas }) => {
     onPublish.mockClear()
-    const publish = canvas.getByRole("button", { name: "Publicar post" })
+    const publish = canvas.getByRole("button", { name: "Publish post" })
     await expect(publish).not.toBeDisabled()
     await expect(publish).toHaveAttribute("aria-disabled", "true")
     await expect(getComputedStyle(publish).pointerEvents).toBe("auto")
@@ -224,15 +224,11 @@ export const HoverableWhenDisabled: Story = {
     await userEvent.hover(publish)
     const tooltip = await screen.findByRole("tooltip")
     await waitFor(() => expect(tooltip).toBeVisible())
-    await expect(tooltip).toHaveTextContent(
-      "Adicione uma legenda para publicar",
-    )
+    await expect(tooltip).toHaveTextContent("Add a caption to publish")
     await userEvent.click(publish)
     await expect(onPublish).not.toHaveBeenCalled()
     await userEvent.unhover(publish)
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Adicionar legenda" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Add caption" }))
     await waitFor(() => expect(publish).not.toHaveAttribute("aria-disabled"))
     await expect(publish).toHaveClass("hover:bg-primary/90")
     await userEvent.click(publish)
@@ -241,20 +237,20 @@ export const HoverableWhenDisabled: Story = {
   },
 }
 
-/* O elevado dos pedidos do chat: sem borda, com o fundo e a sombra de controle (`--control`, `--control-shadow`). */
+/* The raised button of chat requests: no border, with the control background and shadow (`--control`, `--control-shadow`). */
 export const Raised: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
       <Button variant="raised" size="sm">
-        Ajustar valores
+        Adjust values
       </Button>
       <Button variant="raised" size="sm" disabled>
-        Recusar
+        Decline
       </Button>
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const adjust = canvas.getByRole("button", { name: "Ajustar valores" })
+    const adjust = canvas.getByRole("button", { name: "Adjust values" })
     await expect(adjust).toHaveAttribute("data-variant", "raised")
     const probe = document.createElement("div")
     probe.className = "bg-control shadow-control"
@@ -272,9 +268,9 @@ export const Raised: Story = {
   },
 }
 
-/* O data-slot do autor vence o `button` do ui-sdk, com `render` e como gatilho; no `render`, objeto ou função, o do elemento vence o do Button. */
+/* The author's data-slot beats the ui-sdk `button`, with `render` and as a trigger; in `render`, object or function, the element's beats Button's. */
 export const AuthorSlot: Story = {
-  name: "data-slot do autor",
+  name: "Author's data-slot",
   render: function Render() {
     const [sent, setSent] = React.useState(false)
     return (
@@ -286,71 +282,71 @@ export const AuthorSlot: Story = {
         }}
       >
         <Button type="submit" data-slot="composer-send">
-          {sent ? "Enviado" : "Enviar"}
+          {sent ? "Sent" : "Send"}
         </Button>
         <Button
           variant="raised"
           data-slot="queue-link"
-          render={<a href="#fila" />}
+          render={<a href="#queue" />}
         >
-          Ver fila
+          View queue
         </Button>
         <Button
           variant="raised"
           data-slot="queue-link"
-          render={(props) => <a {...props} href="#fila" />}
+          render={(props) => <a {...props} href="#queue" />}
         >
-          Abrir fila
+          Open queue
         </Button>
         <Button
           variant="raised"
           data-slot="queue-link"
-          render={<a href="#fila" data-slot="queue-anchor" />}
+          render={<a href="#queue" data-slot="queue-anchor" />}
         >
-          Fila anterior
+          Previous queue
         </Button>
         <Button
           variant="raised"
           data-slot="queue-link"
           render={(props) => (
-            <a data-slot="queue-anchor" href="#fila" {...props} />
+            <a data-slot="queue-anchor" href="#queue" {...props} />
           )}
         >
-          Próxima fila
+          Next queue
         </Button>
         <Tooltip>
           <TooltipTrigger
             render={<Button variant="outline" data-slot="history-toggle" />}
           >
-            Histórico
+            History
           </TooltipTrigger>
-          <TooltipContent>Conversas anteriores</TooltipContent>
+          <TooltipContent>Past conversations</TooltipContent>
         </Tooltip>
-        <Button variant="ghost">Cancelar</Button>
+        <Button variant="ghost">Cancel</Button>
       </form>
     )
   },
   play: async ({ canvas }) => {
-    const send = canvas.getByRole("button", { name: "Enviar" })
+    const send = canvas.getByRole("button", { name: "Send" })
     await expect(send).toHaveAttribute("data-slot", "composer-send")
     await expect(send).toHaveAttribute("type", "submit")
     await userEvent.click(send)
-    await expect(send).toHaveTextContent("Enviado")
+    await expect(send).toHaveTextContent("Sent")
     for (const [name, slot] of [
-      ["Ver fila", "queue-link"],
-      ["Abrir fila", "queue-link"],
-      ["Fila anterior", "queue-anchor"],
-      ["Próxima fila", "queue-anchor"],
+      ["View queue", "queue-link"],
+      ["Open queue", "queue-link"],
+      ["Previous queue", "queue-anchor"],
+      ["Next queue", "queue-anchor"],
     ])
       await expect(canvas.getByRole("link", { name })).toHaveAttribute(
         "data-slot",
         slot,
       )
     await expect(
-      canvas.getByRole("button", { name: /Histórico/ }),
+      canvas.getByRole("button", { name: /History/ }),
     ).toHaveAttribute("data-slot", "history-toggle")
     await expect(
-      canvas.getByRole("button", { name: "Cancelar" }),
+      canvas.getByRole("button", { name: "Cancel" }),
     ).toHaveAttribute("data-slot", "button")
     send.blur()
   },
@@ -366,24 +362,24 @@ const tokenStyle = (root: HTMLElement, className: string) => {
   return read
 }
 
-/* 28px, 13px e o ícone de 14px: os botões das barras e dos cartões do chat, com qualquer variante. */
+/* 28px, 13px and a 14px icon: the buttons of chat bars and cards, with any variant. */
 export const Compact: Story = {
-  name: "Compacto (28px)",
+  name: "Compact (28px)",
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
       <Button variant="raised" size="compact">
-        Revisar de novo
+        Review again
       </Button>
-      <Button size="compact">Publicar 1 post</Button>
+      <Button size="compact">Publish 1 post</Button>
       <Button variant="quiet" size="compact">
-        <IconRefresh /> Tentar de novo
+        <IconRefresh /> Try again
       </Button>
     </div>
   ),
   play: async ({ canvas }) => {
-    const raised = canvas.getByRole("button", { name: "Revisar de novo" })
-    const primary = canvas.getByRole("button", { name: "Publicar 1 post" })
-    const withIcon = canvas.getByRole("button", { name: "Tentar de novo" })
+    const raised = canvas.getByRole("button", { name: "Review again" })
+    const primary = canvas.getByRole("button", { name: "Publish 1 post" })
+    const withIcon = canvas.getByRole("button", { name: "Try again" })
     for (const button of [raised, primary, withIcon]) {
       await expect(button).toHaveAttribute("data-size", "compact")
       await expect(button.getBoundingClientRect().height).toBe(28)
@@ -396,21 +392,21 @@ export const Compact: Story = {
   },
 }
 
-/* O fantasma das ações secundárias do chat: o texto no tom de ícone, que vai à cor do texto no hover. */
+/* The ghost of secondary chat actions: text in the icon tone that goes to the text color on hover. */
 export const Quiet: Story = {
-  name: "Quieto",
+  name: "Quiet",
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
       <Button variant="quiet" size="compact">
-        Ver detalhes
+        View details
       </Button>
-      <Button variant="quiet" size="icon-sm" aria-label="Mais ações">
+      <Button variant="quiet" size="icon-sm" aria-label="More actions">
         <IconDots />
       </Button>
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const details = canvas.getByRole("button", { name: "Ver detalhes" })
+    const details = canvas.getByRole("button", { name: "View details" })
     await expect(details).toHaveAttribute("data-variant", "quiet")
     const icon = tokenStyle(canvasElement, "text-icon").color
     const foreground = tokenStyle(canvasElement, "text-foreground").color
@@ -428,9 +424,9 @@ export const Quiet: Story = {
   },
 }
 
-/* A parte do ui-sdk põe o data-slot dela por cima das props: o do autor vai no elemento do `render`, e o posto no gatilho se perde. */
+/* The ui-sdk part puts its data-slot over the props: the author's goes on the `render` element, and one set on the trigger is lost. */
 export const TriggerSlot: Story = {
-  name: "data-slot em gatilhos",
+  name: "data-slot on triggers",
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
       <Menu>
@@ -439,10 +435,10 @@ export const TriggerSlot: Story = {
             <Button variant="raised" size="compact" data-slot="send-options" />
           }
         >
-          Opções de envio
+          Send options
         </MenuTrigger>
         <MenuContent>
-          <MenuItem value="agendar">Agendar envio</MenuItem>
+          <MenuItem value="schedule">Schedule send</MenuItem>
         </MenuContent>
       </Menu>
       <Popover>
@@ -455,18 +451,18 @@ export const TriggerSlot: Story = {
             />
           }
         >
-          Sumário
+          Outline
         </PopoverTrigger>
-        <PopoverContent aria-label="Sumário da conversa">
-          Três pedidos nesta conversa.
+        <PopoverContent aria-label="Conversation outline">
+          Three requests in this conversation.
         </PopoverContent>
       </Popover>
       <Menu>
         <MenuTrigger
-          aria-label="Adicionar ao pedido"
+          aria-label="Add to the request"
           render={
             <TipButton
-              tip="Adicionar ao pedido"
+              tip="Add to the request"
               variant="quiet"
               size="icon-sm"
               data-slot="composer-menu"
@@ -476,7 +472,7 @@ export const TriggerSlot: Story = {
           <IconPlus />
         </MenuTrigger>
         <MenuContent>
-          <MenuItem value="arquivo">Arquivo</MenuItem>
+          <MenuItem value="file">File</MenuItem>
         </MenuContent>
       </Menu>
       <Popover>
@@ -490,10 +486,10 @@ export const TriggerSlot: Story = {
             />
           )}
         >
-          Modelo
+          Model
         </PopoverTrigger>
-        <PopoverContent aria-label="Modelo e raciocínio">
-          Órbita 2
+        <PopoverContent aria-label="Model and reasoning">
+          Orbit 2
         </PopoverContent>
       </Popover>
       <Tooltip>
@@ -501,25 +497,26 @@ export const TriggerSlot: Story = {
           data-slot="history-toggle"
           render={<Button variant="quiet" size="compact" />}
         >
-          Histórico
+          History
         </TooltipTrigger>
-        <TooltipContent>Conversas anteriores</TooltipContent>
+        <TooltipContent>Past conversations</TooltipContent>
       </Tooltip>
     </div>
   ),
   play: async ({ canvas }) => {
-    const send = canvas.getByRole("button", { name: "Opções de envio" })
+    const send = canvas.getByRole("button", { name: "Send options" })
     await expect(send).toHaveAttribute("data-slot", "send-options")
     await expect(
-      canvas.getByRole("button", { name: "Sumário" }),
+      canvas.getByRole("button", { name: "Outline" }),
     ).toHaveAttribute("data-slot", "conversation-outline")
-    const add = canvas.getByRole("button", { name: "Adicionar ao pedido" })
+    const add = canvas.getByRole("button", { name: "Add to the request" })
     await expect(add).toHaveAttribute("data-slot", "composer-menu")
+    await expect(canvas.getByRole("button", { name: "Model" })).toHaveAttribute(
+      "data-slot",
+      "model-picker",
+    )
     await expect(
-      canvas.getByRole("button", { name: "Modelo" }),
-    ).toHaveAttribute("data-slot", "model-picker")
-    await expect(
-      canvas.getByRole("button", { name: /Histórico/ }),
+      canvas.getByRole("button", { name: /History/ }),
     ).toHaveAttribute("data-slot", "tooltip-trigger")
     await userEvent.click(send)
     await waitFor(() => expect(screen.getByRole("menu")).toBeVisible())
@@ -537,7 +534,7 @@ export const TriggerSlot: Story = {
   },
 }
 
-/* Um gatilho que é de dois, como o IconAction num MenuTrigger: as props do Menu, com o data-slot do autor, descem até o Button. */
+/* A trigger shared by two, like IconAction in a MenuTrigger: the Menu props, with the author's data-slot, reach the Button. */
 function TipButton({ tip, ...props }: ButtonProps & { tip: string }) {
   return (
     <Tooltip>

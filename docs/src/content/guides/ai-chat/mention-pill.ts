@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "copy-as-text",
       title: "Copying text with mentions",
       description:
-        "`onCopy={copyCleanText}` makes Cmd + C copy plain text, with each mention as `@pessoa:Ana Lima` and the list numbers kept. The button copies the whole list the same way with `clipboardText`. Paste in the field to see the result.",
+        "`onCopy={copyCleanText}` makes Cmd + C copy plain text, with each mention as `@person:Ana Lima` and the list numbers kept. The button copies the whole list the same way with `clipboardText`. Paste in the field to see the result.",
     },
   ],
   api: [
@@ -32,7 +32,7 @@ export const guide: Guide = {
           type: '"agent" | "campaign" | "post" | "file" | "person" | "conversation"',
           required: true,
           description:
-            "What it points to. It sets the glyph, the tooltip and the text form, such as `@campanha:Natal 2026`.",
+            "What it points to. It sets the glyph, the tooltip and the text form, such as `@campaign:Holiday 2026`.",
           values: [
             {
               name: "agent",
@@ -89,7 +89,7 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "For an agent: the color of its avatar.",
         },
         {
@@ -120,13 +120,13 @@ export const guide: Guide = {
           name: "removed",
           type: "boolean",
           description:
-            'The item was deleted: the name is struck through, the pill leads nowhere and the tooltip says "Não existe mais".',
+            'The item was deleted: the name is struck through, the pill leads nowhere and the tooltip says "No longer exists".',
         },
         {
           name: "title",
           type: "string",
           description:
-            'Replaces the tooltip, which by default describes the item, such as "Campanha: Natal 2026 · ativa".',
+            'Replaces the tooltip, which by default describes the item, such as "Campaign: Holiday 2026 · active".',
         },
       ],
     },
@@ -161,8 +161,8 @@ export const guide: Guide = {
   ],
   accessibility: [
     "With `href` the pill is a link and with `onOpen` a button, so Tab reaches it and Enter opens it; a link also follows Space. With neither, it is plain text, out of the tab order.",
-    'The visible text is the name, and the tooltip, such as "Campanha: Natal 2026 · ativa", is its `title`.',
-    'A pill that is not a link or a button repeats the campaign state, or "não existe mais", in visually hidden text, since a `title` there does not reach screen readers.',
+    'The visible text is the name, and the tooltip, such as "Campaign: Holiday 2026 · active", is its `title`.',
+    'A pill that is not a link or a button repeats the campaign state, or "no longer exists", in visually hidden text, since a `title` there does not reach screen readers.',
     "The glyph, the avatar and the status dot are hidden from screen readers, and the dot is never the only place the state shows.",
     "Keyboard focus on a link or button pill draws a 2px ring outside it. The color transition is off under reduced motion.",
     "With `onRemove`, the pill takes focus only from your editor, and Backspace or Delete acts only while it is `selected`.",

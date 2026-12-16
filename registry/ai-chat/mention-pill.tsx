@@ -33,12 +33,12 @@ type CampaignStatus = "active" | "problem" | "paused" | "ended"
 type PostPlatform = "instagram" | "tiktok" | "linkedin" | "facebook" | "youtube"
 
 const kinds: Record<MentionKind, { name: string; token: string }> = {
-  agent: { name: "Agente", token: "agente" },
-  campaign: { name: "Campanha", token: "campanha" },
+  agent: { name: "Agent", token: "agent" },
+  campaign: { name: "Campaign", token: "campaign" },
   post: { name: "Post", token: "post" },
-  file: { name: "Arquivo da marca", token: "arquivo" },
-  person: { name: "Pessoa", token: "pessoa" },
-  conversation: { name: "Conversa", token: "conversa" },
+  file: { name: "Brand file", token: "file" },
+  person: { name: "Person", token: "person" },
+  conversation: { name: "Conversation", token: "conversation" },
 }
 
 const platforms: Record<PostPlatform, { name: string; icon: Icon }> = {
@@ -53,15 +53,15 @@ const campaignStatuses: Record<
   CampaignStatus,
   { word: string; tone?: StatusTone }
 > = {
-  active: { word: "ativa", tone: "success" },
-  problem: { word: "com problema", tone: "danger" },
-  paused: { word: "pausada" },
-  ended: { word: "encerrada" },
+  active: { word: "active", tone: "success" },
+  problem: { word: "has a problem", tone: "danger" },
+  paused: { word: "paused" },
+  ended: { word: "ended" },
 }
 
 const IMAGE_FILE = /\.(avif|gif|heic|jpe?g|png|svg|webp)$/i
 
-/* A forma que vai para o texto copiado e para o prompt: "@campanha:Natal 2026". */
+/* The form that goes into the copied text and the prompt: "@campaign:Holiday 2026". */
 function serializeMention(kind: MentionKind, label: string) {
   return `@${kinds[kind].token}:${label}`
 }
@@ -73,17 +73,17 @@ type MentionTarget = {
   status?: CampaignStatus
 }
 
-/* "Campanha: Natal 2026 · ativa", "Post no Instagram: Carrossel Kit Natal". */
+/* "Campaign: Holiday 2026 · active", "Post on Instagram: Holiday Kit carousel". */
 function describeMention({ kind, label, platform, status }: MentionTarget) {
   if (kind === "post" && platform)
-    return `Post no ${platforms[platform].name}: ${label}`
+    return `Post on ${platforms[platform].name}: ${label}`
   const word = kind === "campaign" && status && campaignStatuses[status].word
   return `${kinds[kind].name}: ${label}${word ? ` · ${word}` : ""}`
 }
 
-/* Na pílula sem link o `title` não chega ao leitor de tela: o estado vai também em texto. */
+/* In a pill without a link the `title` doesn't reach screen readers: the state also goes in as text. */
 function spokenState({ kind, status }: MentionTarget, removed?: boolean) {
-  if (removed) return " (não existe mais)"
+  if (removed) return " (no longer exists)"
   return kind === "campaign" && status
     ? ` · ${campaignStatuses[status].word}`
     : ""
@@ -130,7 +130,7 @@ const pill = cn(
 const interactive =
   "cursor-pointer outline-ring hover:bg-state-active focus-visible:outline-2 focus-visible:outline-offset-2"
 
-/* O editor põe o foco na pílula selecionada (tabIndex -1): a tecla chega nela, e não no texto. */
+/* The editor puts focus on the selected pill (tabIndex -1): the key reaches it, and not the text. */
 function removal(
   selected: boolean | undefined,
   onRemove: (() => void) | undefined,
@@ -155,21 +155,21 @@ type MentionPillProps = Omit<
 > &
   MentionTarget & {
     hue?: AgentHue
-    /** Com `href`, a pílula é um link: leva até o item. */
+    /** With `href`, the pill is a link: it leads to the item. */
     href?: string
-    /** Sem `href`, abre o item (no painel lateral, por exemplo) e vira um botão. */
+    /** Without `href`, it opens the item (in the side panel, for example) and becomes a button. */
     onOpen?: () => void
-    /** No composer: a menção sob o cursor, que o Backspace apaga inteira. */
+    /** In the composer: the mention under the cursor, which Backspace deletes whole. */
     selected?: boolean
-    /** No editor: com a pílula selecionada e com o foco, Backspace ou Delete apagam a menção inteira. */
+    /** In the editor: with the pill selected and focused, Backspace or Delete removes the whole mention. */
     onRemove?: () => void
-    /** O item foi apagado: risca o nome e para de levar a algum lugar. */
+    /** The item was deleted: strikes the name and stops leading anywhere. */
     removed?: boolean
     title?: string
   }
 
-/* O nome é o texto, e o `title` ("Campanha: Natal 2026 · ativa") vira a descrição.
-   Copiar mantém a forma serializada (`data-mention`), com `copyCleanText`. */
+/* The name is the text, and the `title` ("Campaign: Holiday 2026 · active") becomes the description.
+   Copying keeps the serialized form, with `copyCleanText`. */
 function MentionPill({
   kind,
   label,
@@ -188,7 +188,7 @@ function MentionPill({
 }: MentionPillProps) {
   const target = { kind, label, platform, status }
   const description =
-    title ?? (removed ? "Não existe mais" : describeMention(target))
+    title ?? (removed ? "No longer exists" : describeMention(target))
   const tone = kind === "campaign" && status && campaignStatuses[status].tone
   const inert = removed || (href === undefined && !onOpen)
   const spoken = inert ? spokenState(target, removed) : ""
@@ -254,11 +254,11 @@ function MentionPill({
 const BLOCK =
   /^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|DD|DETAILS|DIV|DL|DT|FIELDSET|FIGCAPTION|FIGURE|FOOTER|FORM|H[1-6]|HEADER|HR|LI|MAIN|NAV|OL|P|PRE|SECTION|SUMMARY|TABLE|TBODY|TFOOT|THEAD|TR|UL)$/
 
-/* Fica fora da cópia: o que pede (`data-clipboard-ignore`), o texto só do leitor de tela, o escondido e os botões. */
+/* Left out of the copy: what asks for it (`data-clipboard-ignore`), screen reader only text, hidden content and buttons. */
 const IGNORED =
   "[data-clipboard-ignore], .sr-only, [hidden], button:not([data-mention]), [role=toolbar]"
 
-/* Conta na lista da página, e não num clone: selecionar do item 2 em diante copia "2.". */
+/* Counts in the page's list, not in a clone: selecting from item 2 onward copies "2.". */
 function listMark(item: Element) {
   const list = item.parentElement
   if (list?.tagName !== "OL") return "- "
@@ -278,9 +278,9 @@ function selectedText(node: Text, range: Range) {
   return node.data.slice(start, end)
 }
 
-/* A menção entra inteira, mesmo cortada pela seleção. */
+/* The mention goes in whole, even when the selection cuts it. */
 function atomText(element: Element) {
-  if (element.tagName === "BR") return "\n"
+  if (element.tagName === "US") return "\n"
   return element.getAttribute("data-mention")
 }
 
@@ -288,7 +288,7 @@ type Flow = "block" | "inline" | "item" | "contents" | "skip"
 
 const CELL = /^T[DH]$/
 
-/* Na página vale o `display` calculado (o filho de flex vira bloco); num clone fora dela, a tag. */
+/* On the page the computed `display` counts (a flex child becomes a block); in a clone outside it, the tag. */
 function flowOf(element: Element, inline: boolean): Flow {
   if (!element.isConnected) {
     if (BLOCK.test(element.tagName)) return "block"
@@ -301,7 +301,7 @@ function flowOf(element: Element, inline: boolean): Flow {
   return inline || display === "table-cell" ? "item" : "block"
 }
 
-/* Texto limpo para a área de transferência: menção serializada e um bloco por parágrafo, com o texto solto entre eles. */
+/* Clean text for the clipboard: serialized mentions and one block per paragraph, with the loose text between them. */
 function clipboardText(range: Range) {
   const blocks: string[] = []
   let line = ""
@@ -324,7 +324,7 @@ function clipboardText(range: Range) {
     flush()
     if (own) mark = ""
   }
-  /* Dentro de um elemento em linha (a pílula de status, um chip), o que seria bloco vira um espaço. */
+  /* Inside an inline element (the status pill, a chip), what would be a block becomes a space. */
   const visitElement = (element: Element, inline: boolean) => {
     const flow = flowOf(element, inline)
     if (flow === "block") return visitBlock(element)
@@ -346,7 +346,7 @@ function clipboardText(range: Range) {
   return blocks.join("\n\n")
 }
 
-/* Para o `onCopy` de quem mostra texto com menções: o Cmd+C leva o texto limpo. Sem texto, fica a cópia nativa. */
+/* For the `onCopy` of whatever shows text with mentions: Cmd+C takes the clean text. With no text, the native copy stays. */
 function copyCleanText(event: React.ClipboardEvent) {
   const selection = document.getSelection()
   if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return

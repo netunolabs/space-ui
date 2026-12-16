@@ -39,7 +39,7 @@ import {
 } from "./work-row"
 import { useKeepFocus } from "./work-row.helpers"
 
-/* A linha de recibo e de tarefa: só o cabeçalho trunca, o resto fica inteiro ao lado. */
+/* The receipt and task line: only the header truncates, the rest stays whole beside it. */
 function ReceiptLine({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -65,7 +65,7 @@ function ReceiptMeta({ className, ...props }: React.ComponentProps<"span">) {
 
 type ReceiptLinkProps = React.ComponentProps<typeof ChatProseLink>
 
-/* Um link http(s) abre numa aba nova com o ícone, pelo link da prosa. */
+/* An http(s) link opens in a new tab with the icon, through the prose link. */
 function ReceiptLink({ className, ...props }: ReceiptLinkProps) {
   return (
     <ChatProseLink
@@ -80,7 +80,7 @@ function ReceiptLink({ className, ...props }: ReceiptLinkProps) {
   )
 }
 
-/* Botão de 24px no fim da linha: desfazer, excluir, reconectar. */
+/* 24px button at the end of the line: undo, delete, reconnect. */
 function ReceiptAction({
   className,
   ...props
@@ -96,9 +96,9 @@ function ReceiptAction({
   )
 }
 
-/* Botão só de texto, 12px: "Tentar de novo"; com `stop`, "Cancelar" e "Parar". */
+/* Text-only button, 12px: "Try again"; with `stop`, "Cancel" and "Stop". */
 type ReceiptTextButtonProps = React.ComponentProps<"button"> & {
-  /** `stop` fica vermelho e sublinhado no hover: Cancelar, Parar. */
+  /** `stop` turns red and underlined on hover: Cancel, Stop. */
   intent?: "stop" | "plain"
 }
 
@@ -126,7 +126,7 @@ function ReceiptTextButton({
 type NotifyChannel = { value: string; label: string }
 
 type NotifyMenuOptions = {
-  /** "no app", "no celular", "por e-mail". */
+  /** "in the app", "on the phone", "by email". */
   channels: NotifyChannel[]
   value?: string[]
   defaultValue?: string[]
@@ -138,7 +138,7 @@ type NotifyProps = {
   defaultNotify?: boolean
   onNotifyChange?: (notify: boolean) => void
   notifyLabel?: string
-  /** Com canais, o sino abre um menu marcável em vez de ligar e desligar. */
+  /** With channels, the bell opens a checkbox menu instead of toggling. */
   notifyMenu?: NotifyMenuOptions
 }
 
@@ -179,7 +179,7 @@ function NotifyMenu({
       />
       <MenuContent align="end" className="min-w-44">
         <MenuGroup>
-          <MenuGroupLabel>Me avise</MenuGroupLabel>
+          <MenuGroupLabel>Notify me</MenuGroupLabel>
           {menu.channels.map((channel) => (
             <MenuCheckboxItem
               key={channel.value}
@@ -196,12 +196,12 @@ function NotifyMenu({
   )
 }
 
-/* O sino da tarefa: sem canais, liga e desliga (aria-pressed); ligado, só o ícone muda, sem fundo. */
+/* The task bell: without channels, it toggles (aria-pressed); when on, only the icon changes, with no background. */
 function NotifyBell({
   notify,
   defaultNotify = false,
   onNotifyChange,
-  notifyLabel = "Me avise quando ficar pronto",
+  notifyLabel = "Notify me when it's ready",
   notifyMenu,
 }: NotifyProps) {
   const [on, setOn] = useControllableState({
@@ -223,7 +223,7 @@ function NotifyBell({
   )
 }
 
-/* Os minutos que faltam para desfazer; sem prazo, zero. Sem `now`, o servidor e a hidratação não sabem a hora: `undefined`. */
+/* Minutes left to undo; zero without a deadline. Without `now`, server and hydration don't know the time: `undefined`. */
 function useMinutesLeft(until?: DateInput, now?: DateInput) {
   const hydrated = useHydrated()
   const clock = useNow(5000, until !== undefined && now === undefined)
@@ -259,27 +259,27 @@ type ActionReceiptProps = Omit<
   "children" | "title"
 > & {
   status?: ActionReceiptStatus
-  /** O que saiu do app, numa frase: "Publicado no Instagram às 18:02". */
+  /** What left the app, in one sentence: "Published to Instagram at 18:02". */
   children: React.ReactNode
-  /** O texto do `title` e do anúncio quando a frase não é texto puro. */
+  /** The text for the `title` and the announcement when the sentence is not plain text. */
   title?: string
   link?: { href: string; label: string }
-  /** "Aprovado por você", o motivo da falha, "esperando o Instagram confirmar". */
+  /** "Approved by you", the reason of the failure, "waiting for Instagram to confirm". */
   meta?: React.ReactNode
-  /** Até quando dá para desfazer: o botão conta os minutos e some no fim. */
+  /** Until when it can be undone: the button counts the minutes and goes away at the end. */
   undoUntil?: DateInput
   onUndo?: () => void
-  /** Quando foi desfeito: vira "Desfeito às 10:15". */
+  /** When it was undone: becomes "Undone at 10:15". */
   undoneAt?: DateInput
   now?: DateInput
-  /** A ação contrária quando não dá para desfazer: "Excluir post", "Reconectar conta". */
+  /** The opposite action when it can't be undone: "Delete post", "Reconnect account". */
   action?: { label: string; onClick: () => void }
-  /** Antes e depois e os IDs da plataforma, abertos pela seta. */
+  /** Before and after and the platform IDs, opened by the arrow. */
   details?: DetailItem[]
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Avisa o leitor de tela quando aparece e a cada troca de estado. */
+  /** Tells screen readers when it shows up and on every status change. */
   announce?: boolean
 }
 
@@ -290,7 +290,7 @@ function noteOf({
 }: Pick<ActionReceiptProps, "meta" | "status" | "undoneAt">) {
   if (meta !== undefined) return meta
   if (status === "undone" && undoneAt !== undefined)
-    return `Desfeito às ${formatTime(undoneAt)}`
+    return `Undone at ${formatTime(undoneAt)}`
   return undefined
 }
 
@@ -300,19 +300,14 @@ type TrailingProps = Pick<ActionReceiptProps, "action"> & {
   keep: React.RefCallback<HTMLElement>
 }
 
-/* Os minutos que faltam vão no nome, por extenso; o botão some quando o prazo acaba. */
+/* The minutes left go in the name, spelled out; the button goes away when the deadline ends. */
 function Trailing({ undoLeft, onUndo, action, keep }: TrailingProps) {
   if (undoLeft === undefined) return null
   if (undoLeft > 0 && onUndo) {
-    const spoken =
-      undoLeft === 1 ? "falta 1 minuto" : `faltam ${undoLeft} minutos`
+    const spoken = undoLeft === 1 ? "1 minute left" : `${undoLeft} minutes left`
     return (
-      <ReceiptAction
-        ref={keep}
-        aria-label={`Desfazer, ${spoken}`}
-        onClick={onUndo}
-      >
-        Desfazer ({undoLeft} min)
+      <ReceiptAction ref={keep} aria-label={`Undo, ${spoken}`} onClick={onUndo}>
+        Undo ({undoLeft} min)
       </ReceiptAction>
     )
   }
@@ -324,7 +319,7 @@ function Trailing({ undoLeft, onUndo, action, keep }: TrailingProps) {
   )
 }
 
-/* Nunca apaga. Desfazer roda na hora, sem confirmação: o app troca o recibo para `undone`. */
+/* Never deletes. Undo runs right away, without confirmation: the app switches the receipt to `undone`. */
 function ActionReceipt({
   status = "done",
   children,
@@ -358,7 +353,7 @@ function ActionReceipt({
   const spoken = [text, typeof note === "string" ? note : undefined]
     .filter(Boolean)
     .join(", ")
-  /* O `status` entra nas dependências: virar `undone` com o mesmo texto também anuncia. */
+  /* `status` is in the dependencies: turning `undone` with the same text is announced too. */
   React.useEffect(() => {
     if (!announce && !undid.current) return
     undid.current = false

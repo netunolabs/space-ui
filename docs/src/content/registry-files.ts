@@ -1,4 +1,4 @@
-// O scripts/docs/check-content.mjs importa este arquivo no Node: sem import, e só com tipos que o Node apaga.
+// scripts/docs/check-content.mjs imports this file in Node: no imports, and only types that Node strips.
 type RegistryFile = { path: string; target?: string }
 
 type RegistryItem = { name: string; files: RegistryFile[] }

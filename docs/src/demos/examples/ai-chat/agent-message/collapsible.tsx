@@ -2,28 +2,28 @@ import { AgentMessage } from "@/components/ui/ai-chat/agent-message"
 
 const weeks = [
   {
-    title: "1 a 7 de novembro",
-    text: "O alcance ficou estável, e os Reels de rotina de skincare seguraram a média de salvamentos. O post do sérum novo teve o melhor CTR do mês.",
+    title: "November 1 to 7",
+    text: "Reach held steady, and the skincare routine Reels kept the average number of saves up. The post about the new serum had the best CTR of the month.",
   },
   {
-    title: "8 a 14 de novembro",
-    text: "Os comentários pedindo o preço do Kit Natal triplicaram. Respondi 212 deles e encaminhei 9 dúvidas de troca para o atendimento.",
+    title: "November 8 to 14",
+    text: "Comments asking for the Holiday Kit price tripled. I replied to 212 of them and passed 9 exchange questions on to support.",
   },
   {
-    title: "15 a 21 de novembro",
-    text: "A semana da Black Friday puxou o investimento para cima. O custo por compra subiu 12%, mas o ticket médio compensou.",
+    title: "November 15 to 21",
+    text: "Black Friday week pushed spend up. Cost per purchase rose 12%, but the average order value made up for it.",
   },
   {
-    title: "22 a 30 de novembro",
-    text: "Com o frete grátis, o remarketing de carrinho vendeu mais que o alcance amplo pela primeira vez. Vale manter a verba nele em dezembro.",
+    title: "November 22 to 30",
+    text: "With free shipping, cart remarketing sold more than broad reach for the first time. It's worth keeping the budget there in December.",
   },
 ]
 
 const plans = [
-  "Manter 60% da verba no remarketing de carrinho até o dia 24.",
-  "Gravar três Reels de presentes com o Kit Natal, um por semana.",
-  "Responder os comentários de preço em até uma hora, com o link da loja.",
-  "Pausar o alcance amplo entre o Natal e o Ano-Novo.",
+  "Keep 60% of the budget on cart remarketing until the 24th.",
+  "Record three gift Reels with the Holiday Kit, one a week.",
+  "Reply to price comments within an hour, with the store link.",
+  "Pause broad reach between the holidays and New Year's Eve.",
 ]
 
 export default function AgentMessageCollapsible() {
@@ -33,15 +33,15 @@ export default function AgentMessageCollapsible() {
       collapsible
       className="w-full max-w-xl"
     >
-      <p>Fechei o relatório de novembro. O resumo de cada semana:</p>
+      <p>I closed the November report. The summary of each week:</p>
       {weeks.map((week) => (
         <p key={week.title}>
           <strong>{week.title}.</strong> {week.text}
         </p>
       ))}
       <p>
-        No total, foram 48 posts, 1,2 mil comentários respondidos e R$ 8.420 em
-        anúncios. Para dezembro, proponho:
+        In total, there were 48 posts, 1.2K comments answered and $8,420 in ads.
+        For December, I propose:
       </p>
       <ul>
         {plans.map((plan) => (

@@ -4,14 +4,14 @@ import {
 } from "@tabler/icons-react"
 import { useEffect, useRef, useState } from "react"
 
-/* O navegador pode recusar o play; o botão segue o `onPlay` e o `onPause`. */
+/* The browser can refuse to play; the button follows `onPlay` and `onPause`. */
 const start = (player: HTMLVideoElement | null) => {
   player?.play().catch(() => {})
 }
 
 const REDUCED = "(prefers-reduced-motion: reduce)"
 
-/* Sem `autoPlay`: com o movimento reduzido, o vídeo espera o clique e mostra o pôster. */
+/* No `autoPlay`: with reduced motion, the video waits for a click and shows the poster. */
 export function HomeVideo() {
   const video = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
@@ -29,7 +29,7 @@ export function HomeVideo() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-rule bg-white">
+    <div className="relative overflow-hidden rounded-xl border border-rule bg-background">
       <video
         ref={video}
         src="/home/space-ui.mp4"

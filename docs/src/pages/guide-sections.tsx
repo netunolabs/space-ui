@@ -86,7 +86,7 @@ function apiLead(guide: Guide) {
   return "The props each part adds. Unless its entry says otherwise, a part also takes the attributes of the element it renders, such as className."
 }
 
-/* Um nome em minúscula é uma função ou um hook: a tabela lista argumentos e campos, não props. */
+/* A lowercase name is a function or a hook: the table lists arguments and fields, not props. */
 const isFunction = (name: string) => /^[a-z]/.test(name)
 
 const anchorOf = (name: string) =>

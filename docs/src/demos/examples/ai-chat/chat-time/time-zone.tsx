@@ -8,8 +8,8 @@ import {
 
 const zones = [
   { value: "America/Sao_Paulo", label: "Brasília" },
-  { value: "Europe/Lisbon", label: "Lisboa" },
-  { value: "America/New_York", label: "Nova York" },
+  { value: "Europe/Lisbon", label: "Lisbon" },
+  { value: "America/New_York", label: "New York" },
 ]
 
 export default function ChatTimeTimeZone() {
@@ -18,7 +18,7 @@ export default function ChatTimeTimeZone() {
   return (
     <div className="grid w-full max-w-md gap-4 text-sm">
       <SegmentedControl
-        aria-label="Fuso horário"
+        aria-label="Time zone"
         size="compact"
         value={timeZone}
         onValueChange={(next) => next && setTimeZone(next)}
@@ -31,7 +31,7 @@ export default function ChatTimeTimeZone() {
         ))}
       </SegmentedControl>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-        <dt className="text-muted-foreground">Post do Kit Natal</dt>
+        <dt className="text-muted-foreground">Holiday Kit post</dt>
         <dd>
           <ChatTime
             date="2026-12-11T21:00:00Z"
@@ -40,7 +40,7 @@ export default function ChatTimeTimeZone() {
             className="text-sm text-foreground"
           />
         </dd>
-        <dt className="text-muted-foreground">Fim do cupom NATAL10</dt>
+        <dt className="text-muted-foreground">End of the HOLIDAY10 coupon</dt>
         <dd>
           <ChatTime
             date="2026-12-24"

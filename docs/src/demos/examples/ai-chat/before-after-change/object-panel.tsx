@@ -14,16 +14,15 @@ import {
 
 const posts = {
   guide: {
-    name: "Carrossel Guia de presentes",
-    when: "Publicado seg, 15 dez, 18:00",
+    name: "Gift guide carousel",
+    when: "Published Mon, Dec 15, 18:00",
     caption:
-      "Cinco presentes para cada estilo de pele, do sérum ao kit completo. Qual é o seu?",
+      "Five gifts for every skin type, from the serum to the full kit. Which one is yours?",
   },
   wrap: {
-    name: "Reels Embrulho em 1 minuto",
-    when: "Publicado qua, 17 dez, 19:00",
-    caption:
-      "Embrulho de presente em 1 minuto, com papel kraft e um ramo de pinheiro.",
+    name: "One-minute wrapping Reel",
+    when: "Published Wed, Dec 17, 19:00",
+    caption: "Gift wrapping in 1 minute, with kraft paper and a sprig of pine.",
   },
 }
 
@@ -42,19 +41,19 @@ export default function ChangeDiffObjectPanel() {
   return (
     <div className="grid w-full max-w-xl">
       <ChangeDiff
-        verb="Encurtou a legenda do"
+        verb="Shortened the caption of the"
         object={posts.guide.name}
-        tally="−38 caracteres"
+        tally="−38 characters"
         duration={3}
         onObjectClick={() => show("guide")}
       />
       <ChangeDiff
-        verb="Alterar a capa do"
+        verb="Change the cover of the"
         object={posts.wrap.name}
         status="error"
         duration={5}
         onObjectClick={() => show("wrap")}
-        reason="O Instagram não deixa trocar a capa de um Reels já publicado."
+        reason="Instagram doesn't let you change the cover of a Reel that is already published."
       />
       <Drawer side="right" open={open} onOpenChange={setOpen}>
         <DrawerContent>
@@ -65,7 +64,7 @@ export default function ChangeDiffObjectPanel() {
           <p className="text-sm">{post.caption}</p>
           <DrawerFooter>
             <DrawerClose className={buttonVariants({ variant: "outline" })}>
-              Fechar
+              Close
             </DrawerClose>
           </DrawerFooter>
         </DrawerContent>

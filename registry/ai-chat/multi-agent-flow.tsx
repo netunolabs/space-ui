@@ -61,7 +61,7 @@ const segmentTones: Record<Segment, string> = {
   upcoming: "bg-accent",
 }
 
-/* Um segmento por fase; decorativo, porque o rótulo do cartão diz em que etapa está. */
+/* One segment per phase; decorative, because the card's label says which step it is on. */
 function FlowStrip({
   phases,
   status,
@@ -94,10 +94,10 @@ function FlowStrip({
 
 const finals: Partial<Record<FlowStatus, { tone: StatusTone; text: string }>> =
   {
-    queued: { tone: "neutral", text: "Na fila" },
-    done: { tone: "success", text: "Concluído" },
-    failed: { tone: "danger", text: "Falhou" },
-    stopped: { tone: "neutral", text: "Cancelado" },
+    queued: { tone: "neutral", text: "Queued" },
+    done: { tone: "success", text: "Done" },
+    failed: { tone: "danger", text: "Failed" },
+    stopped: { tone: "neutral", text: "Canceled" },
   }
 
 function tally(phases: PlanPhase[]) {
@@ -114,16 +114,16 @@ const stalled = (phase: PlanPhase) =>
 
 function progressText(status: FlowStatus, phases: PlanPhase[]) {
   const { total, done, failedAt } = tally(phases)
-  if (status === "done") return `concluído, ${total} de ${total} etapas`
-  if (status === "failed") return `falhou na etapa ${failedAt} de ${total}`
-  if (status === "stopped") return `cancelado na etapa ${done + 1} de ${total}`
+  if (status === "done") return `done, ${total} of ${total} steps`
+  if (status === "failed") return `failed at step ${failedAt} of ${total}`
+  if (status === "stopped") return `canceled at step ${done + 1} of ${total}`
   if (status === "queued")
-    return `na fila, ${formatCount(total, "etapa", "etapas")}`
-  return `${done} de ${total} etapas`
+    return `queued, ${formatCount(total, "step", "steps")}`
+  return `${done} of ${total} steps`
 }
 
 type FlowData = {
-  /** O nome do fluxo: "Lançamento Sérum C". */
+  /** The workflow name: "Serum C launch". */
   name: string
   status?: FlowStatus
   phases: PlanPhase[]
@@ -147,7 +147,7 @@ function FlowHead({ flow, more }: FlowHeadProps) {
       </span>
       {more > 0 && (
         <span className="inline-grid h-[18px] shrink-0 place-items-center rounded-md bg-accent px-[5px] text-[11px] font-medium text-muted-foreground tabular-nums">
-          +{formatCount(more, "fluxo", "fluxos")}
+          +{formatCount(more, "workflow", "workflows")}
         </span>
       )}
       <span className="flex-1" />
@@ -170,11 +170,11 @@ function FlowHead({ flow, more }: FlowHeadProps) {
 type MultiAgentFlowCardProps = Omit<React.ComponentProps<"div">, "children"> &
   FlowData &
   WorkOpenProps & {
-    /** Quantos outros fluxos estão atrás deste, na pilha. */
+    /** How many other workflows are behind this one in the stack. */
     more?: number
-    /** O nome do cartão para o leitor de tela; a pilha põe aqui a contagem. */
+    /** The card's name for the screen reader; the stack puts the count here. */
     label?: string
-    /** Na pilha, o cartão vira o botão que mostra todos os fluxos. */
+    /** In the stack, the card becomes the button that shows all workflows. */
     onShowAll?: () => void
   }
 
@@ -202,7 +202,7 @@ function StaticHead({
 const flowSummary = ({ name, status = "running", phases }: FlowData) =>
   `${name}, ${progressText(status, phases)}`
 
-/* O cartão acima do composer. Rodando, abre as fases; com falha, abre só a fase que travou. */
+/* The card above the composer. While running, it opens the phases; on failure, only the phase that got stuck. */
 function MultiAgentFlowCard({
   name,
   status = "running",
@@ -228,7 +228,9 @@ function MultiAgentFlowCard({
   const flow = { name, status, phases, duration, startedAt, now }
   const head = (
     <>
-      <span className="sr-only">{label ?? `Fluxo: ${flowSummary(flow)}`}</span>
+      <span className="sr-only">
+        {label ?? `Workflow: ${flowSummary(flow)}`}
+      </span>
       <span aria-hidden="true" className="flex min-w-0 flex-1">
         <FlowHead flow={flow} more={more} />
       </span>
@@ -280,14 +282,14 @@ type MultiAgentFlowStackProps = Omit<
   "children"
 > & {
   flows: MultiAgentFlowCardProps[]
-  /** O caminho até os fluxos de trás: abre a lista com todos. */
+  /** The way to the workflows behind: opens the list with all of them. */
   onShowAll?: () => void
 }
 
 const peek =
   "pointer-events-none absolute h-6 rounded-t-xl bg-surface-raised ring-1 ring-border"
 
-/* Dois ou mais: o primeiro na frente, estático e com a contagem, e duas bordas atrás. */
+/* Two or more: the first in front, static and with the count, and two edges behind. */
 function MultiAgentFlowStack({
   flows,
   onShowAll,
@@ -300,8 +302,8 @@ function MultiAgentFlowStack({
   const running = flows.filter(
     (flow) => (flow.status ?? "running") === "running",
   )
-  const count = formatCount(flows.length, "fluxo", "fluxos")
-  const lead = running.length === flows.length ? `${count} rodando` : count
+  const count = formatCount(flows.length, "workflow", "workflows")
+  const lead = running.length === flows.length ? `${count} running` : count
   return (
     <div
       data-slot="multi-agent-flow-stack"
@@ -320,9 +322,7 @@ function MultiAgentFlowStack({
       <MultiAgentFlowCard
         {...front}
         more={rest.length}
-        label={
-          stacked ? `${lead}. Na frente: ${flowSummary(front)}` : undefined
-        }
+        label={stacked ? `${lead}. In front: ${flowSummary(front)}` : undefined}
         onShowAll={onShowAll}
       />
     </div>
@@ -332,9 +332,9 @@ function MultiAgentFlowStack({
 type FlowVerb = WorkVerb
 
 const defaultVerb = {
-  running: "Rodando o fluxo",
-  done: "Rodou o fluxo",
-  failed: "Rodar o fluxo",
+  running: "Running the workflow",
+  done: "Ran the workflow",
+  failed: "Run the workflow",
 }
 
 const rowStatus: Record<FlowStatus, WorkRowStatus> = {
@@ -351,7 +351,7 @@ type MultiAgentFlowProps = Omit<
 > &
   FlowData & { verb?: FlowVerb }
 
-/* A linha na conversa: abre sozinha enquanto roda, com as fases na linha aninhada. */
+/* The row in the conversation: opens by itself while running, with the phases in the nested row. */
 function MultiAgentFlow({
   name,
   verb = defaultVerb,
@@ -373,9 +373,9 @@ function MultiAgentFlow({
   })
   const { total, done } = tally(phases)
   const queued = status === "queued"
-  const verbText = queued ? "Na fila:" : verbFor(verb, rowStatus[status])
+  const verbText = queued ? "Queued:" : verbFor(verb, rowStatus[status])
   const summary = queued
-    ? formatCount(total, "etapa", "etapas")
+    ? formatCount(total, "step", "steps")
     : progressText(status, phases)
   const word = STATUS_WORDS[rowStatus[status]]
   return (
@@ -397,10 +397,10 @@ function MultiAgentFlow({
           aria-hidden="true"
           className="shrink-0 text-(--wr-meta) tabular-nums"
         >
-          ({done}/{total} etapas)
+          ({done}/{total} steps)
         </span>
         <span className="sr-only">
-          , {done} de {total} etapas
+          , {done} of {total} steps
         </span>
         <WorkRowDuration
           seconds={duration}
@@ -414,7 +414,7 @@ function MultiAgentFlow({
         )}
       </WorkRowHeader>
       <WorkRowPanel>
-        <DetailBox size="delegation" nested label={`Fases de ${name}`}>
+        <DetailBox size="delegation" nested label={`Phases of ${name}`}>
           <PlanPhases phases={phases} now={now} className="pt-0.5" />
         </DetailBox>
       </WorkRowPanel>

@@ -14,7 +14,7 @@ import { AgentAvatar, type AgentHue, agentHueStyle } from "./agent-avatar"
 import { StatusDot, type StatusTone } from "./status-dot"
 
 const meta = {
-  title: "AI Chat/Tela/Tokens do chat",
+  title: "AI Chat/Screen/Chat tokens",
   tags: ["autodocs"],
   parameters: { layout: "padded" },
 } satisfies Meta
@@ -22,7 +22,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* A razão é medida na página: a cor calculada de cada amostra sobre o fundo de verdade. */
+/* The ratio is measured on the page: the computed color of each sample over the real background. */
 type RGBA = [number, number, number, number]
 let context: CanvasRenderingContext2D | null = null
 
@@ -73,17 +73,17 @@ function contrast(color: string, under: string[]) {
 }
 
 const ratioText = (ratio: number) =>
-  `${(Math.floor(ratio * 10) / 10).toFixed(1).replace(".", ",")}:1`
+  `${(Math.floor(ratio * 10) / 10).toFixed(1)}:1`
 
 function verdict(ratio: number, kind: "text" | "mark") {
-  if (kind === "mark") return ratio >= 3 ? "passa 3:1" : "abaixo de 3:1"
-  if (ratio >= 4.5) return "passa AA"
-  return ratio >= 3 ? "só texto grande" : "só apoio"
+  if (kind === "mark") return ratio >= 3 ? "passes 3:1" : "below 3:1"
+  if (ratio >= 4.5) return "passes AA"
+  return ratio >= 3 ? "large text only" : "support only"
 }
 
 type Kind = "text" | "mark"
 
-/* Mede a amostra que casa com `selector`; `mark` lê o fundo (ponto), não o texto. */
+/* Measures the sample that matches `selector`; `mark` reads the background (dot), not the text. */
 function useContrast(
   box: React.RefObject<HTMLElement | null>,
   kind: Kind,
@@ -159,7 +159,7 @@ function Token({ name, use }: { name: string; use: string }) {
   )
 }
 
-/* Cada amostra nos dois temas, lado a lado: o `data-theme` vale para o trecho. */
+/* Each sample in both themes, side by side: `data-theme` applies to the fragment. */
 function Pair({
   caption,
   children,
@@ -180,7 +180,7 @@ function Pair({
             className="min-w-0 rounded-xl bg-background px-4 pt-3.5 pb-4 text-sm text-foreground ring-1 ring-border"
           >
             <p className="mb-1.5 text-xs text-muted-foreground">
-              {theme === "light" ? "Claro" : "Escuro"}
+              {theme === "light" ? "Light" : "Dark"}
             </p>
             {children}
           </div>
@@ -196,29 +196,31 @@ const row =
 const tiers = [
   {
     token: "--foreground",
-    use: "Texto corrido, títulos e nomes",
-    sample: <span className="font-medium">Mídia paga</span>,
+    use: "Body text, titles and names",
+    sample: <span className="font-medium">Paid media</span>,
   },
   {
     token: "--muted-foreground",
-    use: "Linhas de trabalho e texto secundário",
+    use: "Work rows and secondary text",
     sample: (
-      <span className="text-muted-foreground">Leu 3 campanhas no Meta Ads</span>
+      <span className="text-muted-foreground">
+        Read 3 campaigns on Meta Ads
+      </span>
     ),
   },
   {
     token: "--faint-foreground",
-    use: "Trabalho terminado, hora e teclas. Nunca o único sinal de nada",
-    sample: <span className="text-faint-foreground">Pensou por 4 s</span>,
+    use: "Finished work, time and keys. Never the only sign of anything",
+    sample: <span className="text-faint-foreground">Thought for 4 s</span>,
   },
 ]
 
 const info = {
   token: "--status-info",
-  use: "Links e destaque",
+  use: "Links and highlights",
   sample: (
     <span className="w-fit text-status-info underline decoration-status-info/40 underline-offset-3">
-      Ver a campanha no Meta Ads
+      View the campaign on Meta Ads
     </span>
   ),
 }
@@ -253,7 +255,7 @@ function TextTiers() {
             <IconHistory aria-hidden="true" stroke={1.75} className="size-4" />
           </span>
         </Measured>
-        <Token name="--icon" use="Ícones, um pouco mais leves que o texto" />
+        <Token name="--icon" use="Icons, a little lighter than the text" />
       </div>
       <Tier tier={info} />
     </>
@@ -261,9 +263,9 @@ function TextTiers() {
 }
 
 export const TextLevels: Story = {
-  name: "Níveis de texto",
+  name: "Text levels",
   render: () => (
-    <Pair caption="Níveis de texto, nos dois temas. A razão de contraste é medida na própria página, sobre o fundo.">
+    <Pair caption="Text levels, in both themes. The contrast ratio is measured on the page itself, over the background.">
       <TextTiers />
     </Pair>
   ),
@@ -279,51 +281,51 @@ const ring = "ring-1 ring-border ring-inset"
 const surfaces = [
   {
     token: "--background",
-    use: "Fundo de tudo, sem área tingida",
+    use: "Background of everything, with no tinted area",
     bg: cn("bg-background", ring),
-    text: "Aqui estão as opções",
+    text: "Here are the options",
   },
   {
     token: "--surface-recessed",
-    use: "Balão, bloco para copiar, miniaturas",
+    use: "Bubble, copy block, thumbnails",
     bg: "bg-surface-recessed",
-    text: "Cria 3 legendas",
+    text: "Create 3 captions",
   },
   {
     token: "--surface-raised",
-    use: "Faixas e cartões acima do composer",
+    use: "Banners and cards above the composer",
     bg: cn("bg-surface-raised font-medium", ring),
-    text: "Aprovar verba",
+    text: "Approve budget",
   },
   {
     token: "--accent",
-    use: "Hover em linhas, botões e itens",
+    use: "Hover on rows, buttons and items",
     bg: "bg-accent font-medium",
-    text: "Copiar",
+    text: "Copy",
   },
   {
     token: "--state-active",
-    use: "Aberto, pressionado, escolhido",
+    use: "Open, pressed, chosen",
     bg: "bg-state-active font-medium",
-    text: "Legendas de Natal",
+    text: "Holiday captions",
   },
   {
     token: "--sidebar",
-    use: "Sidebar e painel lateral",
+    use: "Sidebar and side panel",
     bg: cn("bg-sidebar font-medium", ring),
-    text: "Pesquisa de pauta",
+    text: "Topic research",
   },
   {
     token: "--popover",
-    use: "Menus e popovers, com sombra",
+    use: "Menus and popovers, with a shadow",
     bg: "bg-popover font-medium shadow-popover",
-    text: "Nova conversa",
+    text: "New conversation",
   },
   {
-    token: "muted sobre recuado",
-    use: "Pior caso do texto secundário",
+    token: "muted on recessed",
+    use: "Worst case of secondary text",
     bg: "bg-surface-recessed text-muted-foreground",
-    text: "Leu 48 comentários",
+    text: "Read 48 comments",
   },
 ]
 
@@ -353,7 +355,7 @@ function Surfaces() {
         </div>
         <Token
           name="--border · --border-subtle · --input"
-          use="Linhas, linhas dentro de cartões, campos"
+          use="Lines, lines inside cards, fields"
         />
       </div>
     </div>
@@ -361,9 +363,9 @@ function Surfaces() {
 }
 
 export const SurfaceLevels: Story = {
-  name: "Superfícies",
+  name: "Surfaces",
   render: () => (
-    <Pair caption="Superfícies: fundo, recuado, elevado, hover e ativo. Embaixo de cada uma, o texto principal sobre ela.">
+    <Pair caption="Surfaces: background, recessed, raised, hover and active. Below each one, the main text on it.">
       <Surfaces />
     </Pair>
   ),
@@ -383,29 +385,29 @@ const statuses: {
 }[] = [
   {
     tone: "info",
-    text: "Trabalhando agora",
-    tint: "Consultando o Meta Ads",
+    text: "Working now",
+    tint: "Checking Meta Ads",
     textClass: "text-status-info-text",
     tintClass: "bg-status-info/12 text-status-info-text",
   },
   {
     tone: "success",
-    text: "+R$ 400/dia",
-    tint: "Publicado",
+    text: "+$400/day",
+    tint: "Published",
     textClass: "text-status-success-text",
     tintClass: "bg-status-success/12 text-status-success-text",
   },
   {
     tone: "warning",
-    text: "Aguardando sua aprovação",
-    tint: "Aprovação necessária",
+    text: "Waiting for your approval",
+    tint: "Approval needed",
     textClass: "text-status-warning-text",
     tintClass: "bg-status-warning/12 text-status-warning-text",
   },
   {
     tone: "danger",
-    text: "Falhou",
-    tint: "Acesso expirado",
+    text: "Failed",
+    tint: "Access expired",
     textClass: "text-status-danger-text",
     tintClass: "bg-status-danger/12 text-status-danger-text",
   },
@@ -437,8 +439,8 @@ function StatusLine({ status }: { status: (typeof statuses)[number] }) {
         </span>
       </span>
       <span className="text-[11px] leading-4 text-muted-foreground">
-        <Ratio ratio={mark} kind="mark" label="ponto" /> ·{" "}
-        <Ratio ratio={text} kind="text" label="texto" />
+        <Ratio ratio={mark} kind="mark" label="dot" /> ·{" "}
+        <Ratio ratio={text} kind="text" label="text" />
       </span>
     </div>
   )
@@ -471,9 +473,9 @@ function Statuses() {
 }
 
 export const StatusLevels: Story = {
-  name: "Status em ponto, texto e fundo de 12%",
+  name: "Status as a dot, text and 12% background",
   render: () => (
-    <Pair caption="Status em ponto, texto e fundo de 12%. O texto usa os tokens que passam 4,5:1; o ponto precisa de 3:1.">
+    <Pair caption="Status as a dot, text and 12% background. The text uses the tokens that pass 4.5:1; the dot needs 3:1.">
       <Statuses />
     </Pair>
   ),
@@ -488,38 +490,38 @@ export const StatusLevels: Story = {
 }
 
 const agents: { hue: AgentHue; name: string }[] = [
-  { hue: "urano", name: "Community manager" },
-  { hue: "mare", name: "Mídia paga" },
-  { hue: "nebulosa", name: "Controle de verba" },
-  { hue: "saturno", name: "Pesquisa de pauta" },
-  { hue: "aurora", name: "Revisor de textos" },
-  { hue: "marte", name: "Exportação de dados" },
+  { hue: "uranus", name: "Community manager" },
+  { hue: "tide", name: "Paid media" },
+  { hue: "nebula", name: "Budget control" },
+  { hue: "saturn", name: "Topic research" },
+  { hue: "aurora", name: "Copy editor" },
+  { hue: "mars", name: "Data export" },
 ]
 
 const radii = [
-  { size: "6px", use: "Pílulas, código, teclas", className: "rounded-sm" },
-  { size: "8px", use: "Botões elevados", className: "rounded-md" },
-  { size: "10px", use: "Linhas, miniaturas", className: "rounded-lg" },
-  { size: "14px", use: "Composer, balão, menus", className: "rounded-xl" },
+  { size: "6px", use: "Pills, code, keys", className: "rounded-sm" },
+  { size: "8px", use: "Raised buttons", className: "rounded-md" },
+  { size: "10px", use: "Rows, thumbnails", className: "rounded-lg" },
+  { size: "14px", use: "Composer, bubble, menus", className: "rounded-xl" },
 ]
 
 const shadows = [
   {
     token: "--control-shadow",
-    use: "Botões elevados",
-    label: "Copiar",
+    use: "Raised buttons",
+    label: "Copy",
     className: "rounded-md shadow-control",
   },
   {
     token: "--popover-shadow",
-    use: "Menus e popovers",
+    use: "Menus and popovers",
     label: "Menu",
     className: "rounded-xl bg-popover shadow-popover",
   },
   {
     token: "--composer-shadow",
-    use: "O composer, preso embaixo",
-    label: "Peça algo…",
+    use: "The composer, pinned at the bottom",
+    label: "Ask for something…",
     className: "rounded-xl shadow-composer",
   },
 ]
@@ -575,9 +577,9 @@ function Shapes() {
 }
 
 export const AgentsRadiiShadows: Story = {
-  name: "Cor do agente, raios e sombras",
+  name: "Agent color, radii and shadows",
   render: () => (
-    <Pair caption="Cor do agente (só no planeta, em linhas de 2px e em fundos de 12%, nunca no texto), raios e sombras.">
+    <Pair caption="Agent color (only on the planet, in 2px lines and in 12% backgrounds, never in text), radii and shadows.">
       <Shapes />
     </Pair>
   ),

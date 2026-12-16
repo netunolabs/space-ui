@@ -12,19 +12,19 @@ export const guide: Guide = {
       id: "failed-or-refused",
       title: "When the call does not work out",
       description:
-        '`failed` says "falhou" in red, and a click opens it to the `reason`. `refused` says "recusou" in amber, and the `answer` gives the other agent\'s reason in its own words; here it starts open with `defaultOpen`.',
+        '`failed` says "failed" in red, and a click opens it to the `reason`. `refused` says "declined" in amber, and the `answer` gives the other agent\'s reason in its own words; here it starts open with `defaultOpen`.',
     },
     {
       id: "handoff",
       title: "Passing the conversation to another agent",
       description:
-        '`AgentHandoff` is the divider for when the speaker changes, not a step inside a reply. `details` adds "O que foi passado", which opens what the first agent handed over. `kind="return"` marks the way back.',
+        '`AgentHandoff` is the divider for when the speaker changes, not a step inside a reply. `details` adds "What was handed over", which opens what the first agent passed on. `kind="return"` marks the way back.',
     },
     {
       id: "person-handoff",
       title: "When the person calls an agent",
       description:
-        "Without `from`, the divider says \"Você chamou\". While the called agent leads, `handoffPlaceholder` gives the composer's placeholder and `AgentReturnLink` goes in the header's `leading`. Its click is yours: switch the speaker and move the focus to the composer. `announce` tells screen readers who came back.",
+        "Without `from`, the divider says \"You called in\". While the called agent leads, `handoffPlaceholder` gives the composer's placeholder and `AgentReturnLink` goes in the header's `leading`. Its click is yours: switch the speaker and move the focus to the composer. `announce` tells screen readers who came back.",
     },
   ],
   api: [
@@ -44,7 +44,7 @@ export const guide: Guide = {
           name: "task",
           type: "string",
           description:
-            'What was asked, between parentheses after the name, such as "verificar o limite".',
+            'What was asked, between parentheses after the name, such as "check the limit".',
         },
         {
           name: "status",
@@ -55,27 +55,27 @@ export const guide: Guide = {
             {
               name: "calling",
               description:
-                '"Chamando", with shine and the time running. The line does not open yet.',
+                '"Calling in", with shine and the time running. The line does not open yet.',
             },
             {
               name: "working",
               description:
-                '"Esperando", with shine. Opens by itself to the called agent\'s rows.',
+                '"Waiting", with shine. Opens by itself to the called agent\'s rows.',
             },
             {
               name: "returned",
               description:
-                '"Chamou", dimmed, with the `answer` under the rows. Stays as it was, open or closed.',
+                '"Called in", dimmed, with the `answer` under the rows. Stays as it was, open or closed.',
             },
             {
               name: "failed",
               description:
-                '"Chamar" with "falhou" in red. Its body holds the `reason`.',
+                '"Call in" with "failed" in red. Its body holds the `reason`.',
             },
             {
               name: "refused",
               description:
-                '"Chamou" with "recusou" in amber. The `answer` says why.',
+                '"Called in" with "declined" in amber. The `answer` says why.',
             },
           ],
         },
@@ -118,7 +118,7 @@ export const guide: Guide = {
           name: "verbs",
           type: "Partial<Record<AgentDelegationStatus, string>>",
           description:
-            'Other verbs for some statuses, such as `{ returned: "Consultou" }`.',
+            'Other verbs for some statuses, such as `{ returned: "Checked with" }`.',
         },
         {
           name: "open",
@@ -159,7 +159,7 @@ export const guide: Guide = {
           name: "from",
           type: "DelegatedAgent",
           description:
-            'Who passed the conversation. Without it, the person did: "Você chamou" or "Você voltou para".',
+            'Who passed the conversation. Without it, the person did: "You called in" or "You went back to".',
         },
         {
           name: "kind",
@@ -169,12 +169,12 @@ export const guide: Guide = {
           values: [
             {
               name: "call",
-              description: '"chamou": a new agent comes in.',
+              description: '"called in": a new agent comes in.',
             },
             {
               name: "return",
               description:
-                '"devolveu para": the conversation goes back to who called.',
+                '"handed back to": the conversation goes back to who called.',
             },
           ],
         },
@@ -193,7 +193,7 @@ export const guide: Guide = {
         {
           name: "detailsLabel",
           type: "string",
-          default: '"O que foi passado"',
+          default: '"What was handed over"',
           description: "The text of the button that opens `details`.",
         },
         {
@@ -216,7 +216,7 @@ export const guide: Guide = {
           type: "boolean",
           default: "false",
           description:
-            'Tells screen readers that the agent came in, or came back, when the divider appears: "Relatórios entrou na conversa". Use it on dividers that appear live, not on history.',
+            'Tells screen readers that the agent came in, or came back, when the divider appears: "Reports joined the conversation". Use it on dividers that appear live, not on history.',
         },
         {
           name: "renderName",
@@ -235,7 +235,7 @@ export const guide: Guide = {
     {
       component: "AgentReturnLink",
       description:
-        'The "Voltar para …" link-styled button for the header, while the agent the person called leads the conversation.',
+        'The "Back to …" link-styled button for the header, while the agent the person called leads the conversation.',
       props: [
         {
           name: "to",
@@ -260,7 +260,7 @@ export const guide: Guide = {
     {
       component: "handoffPlaceholder",
       description:
-        'A function, not a component: it returns the composer\'s placeholder while the called agent leads, "Falando com Relatórios".',
+        'A function, not a component: it returns the composer\'s placeholder while the called agent leads, "Talking to Reports".',
       props: [
         {
           name: "agent",
@@ -282,7 +282,7 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           required: true,
           description: "The color of the agent's avatar.",
         },
@@ -291,8 +291,8 @@ export const guide: Guide = {
   ],
   accessibility: [
     "Once it has a body, the row's header is a button with `aria-expanded`, opened by Enter and Space. While `calling`, it is static text.",
-    'When the body scrolls, it is a region named "Trabalho de" plus the agent\'s name, which Tab reaches to scroll by keyboard.',
-    'The states "falhou" and "recusou" are words, not only colors, and the full sentence stays in the `title` of the header.',
+    'When the body scrolls, it is a region named "Research agent\'s work", after the agent, which Tab reaches to scroll by keyboard.',
+    'The states "failed" and "declined" are words, not only colors, and the full sentence stays in the `title` of the header.',
     "`AgentHandoff` is a `note`, and its details button has `aria-expanded`. With `announce`, a polite live region says who came in or came back.",
     "`AgentReturnLink` is a real `button`. It goes away once clicked, so your click handler moves the focus, as to the composer.",
     "The shine of a running verb stops with reduced motion.",

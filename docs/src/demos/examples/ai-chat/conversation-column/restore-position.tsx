@@ -19,44 +19,44 @@ type Thread = {
 
 const threads: Thread[] = [
   {
-    id: "vitrine",
-    title: "Vitrine de Natal",
+    id: "window-display",
+    title: "Holiday window",
     turns: [
       {
-        ask: "Quais produtos entram na vitrine de Natal?",
+        ask: "Which products go in the holiday window?",
         answer:
-          "O Kit Natal abre a vitrine, porque é o mais buscado da loja desde novembro. Depois vêm o sérum de vitamina C e o hidratante de 50 ml.",
+          "The Holiday Kit opens the window because it has been the store's most searched item since November. Then come the vitamin C serum and the 50 ml moisturizer.",
       },
       {
-        ask: "Por que o sérum e não o protetor?",
+        ask: "Why the serum and not the sunscreen?",
         answer:
-          "O sérum sai junto com o kit em 1 de cada 3 pedidos. O protetor vende mais em janeiro, então guardei para a vitrine de verão.",
+          "The serum goes out with the kit in 1 of every 3 orders. Sunscreen sells more in January, so I saved it for the summer window.",
       },
       {
-        ask: "Tem estoque para tudo isso?",
+        ask: "Is there stock for all of this?",
         answer:
-          "O kit tem 420 unidades e o sérum 180. No ritmo de dezembro, o sérum acaba antes do dia 20: vale pedir mais.",
+          "There are 420 units of the kit and 180 of the serum. At December's pace, the serum runs out before the 20th: it's worth ordering more.",
       },
     ],
   },
   {
-    id: "trocas",
-    title: "Política de trocas",
+    id: "exchanges",
+    title: "Exchange policy",
     turns: [
       {
-        ask: "Resume a política de trocas para os Stories",
+        ask: "Summarize the exchange policy for Stories",
         answer:
-          "Troca em até 30 dias depois da entrega, com a nota fiscal. Produto aberto só troca com defeito de fabricação.",
+          "Exchanges within 30 days of delivery, with the receipt. Opened products can only be exchanged for a manufacturing defect.",
       },
       {
-        ask: "E os presentes de Natal?",
+        ask: "And holiday gifts?",
         answer:
-          "Presentes comprados em dezembro podem ser trocados até 31 de janeiro, mesmo depois dos 30 dias.",
+          "Gifts bought in December can be exchanged until January 31, even after the 30 days.",
       },
       {
-        ask: "Quem paga o frete da troca?",
+        ask: "Who pays shipping for the exchange?",
         answer:
-          "A loja paga o frete da primeira troca. Cabe tudo em três Stories: prazo, presentes e frete.",
+          "The store pays shipping for the first exchange. It all fits in three Stories: deadline, gifts and shipping.",
       },
     ],
   },
@@ -78,7 +78,7 @@ export default function ConversationColumnRestorePosition() {
     <div className="grid w-full max-w-xl gap-2">
       <div className="flex items-center justify-between gap-3">
         <SegmentedControl
-          aria-label="Conversa aberta"
+          aria-label="Open conversation"
           size="compact"
           value={openId}
           onValueChange={(next) => next && setOpenId(next)}
@@ -90,20 +90,22 @@ export default function ConversationColumnRestorePosition() {
           ))}
         </SegmentedControl>
         <span className="text-xs text-muted-foreground tabular-nums">
-          {position === undefined ? "Abre no fim" : `Volta a ${position}px`}
+          {position === undefined
+            ? "Opens at the end"
+            : `Returns to ${position}px`}
         </span>
       </div>
       <div className="flex h-52 flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
         <ConversationColumn
           key={thread.id}
-          label={`Conversa sobre ${thread.title}`}
+          label={`Conversation about ${thread.title}`}
           initialScroll={position ?? "end"}
           onScrollSettle={remember}
         >
           {thread.turns.map((turn) => (
             <Fragment key={turn.ask}>
               <UserMessage text={turn.ask} />
-              <AgentMessage agentName="Loja virtual">
+              <AgentMessage agentName="Online store">
                 <p>{turn.answer}</p>
               </AgentMessage>
             </Fragment>

@@ -28,13 +28,13 @@ const statusDotVariants = cva("inline-block size-2 shrink-0 rounded-full", {
 
 type StatusDotProps = Omit<React.ComponentProps<"span">, "children" | "ref"> & {
   tone?: StatusTone
-  /** Pulsa enquanto algo acontece; para fora da tela e com movimento reduzido. */
+  /** Pulses while something is going on; stops off screen and with reduced motion. */
   pulse?: boolean
-  /** Um anel de 3px no tom do ponto, para o que pede atenção. */
+  /** A 3px ring in the dot's tone, for what needs attention. */
   halo?: boolean
 }
 
-/* Só a cor: o sentido vem em texto ao lado (rótulo, título ou `sr-only`). */
+/* Only color: the meaning comes in text beside it (label, title or `sr-only`). */
 function StatusDot({
   tone = "info",
   pulse = false,

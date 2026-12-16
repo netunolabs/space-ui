@@ -24,40 +24,40 @@ import {
 } from "@/components/ui/ai-chat/mention-menu"
 
 const daily = (amount: number) =>
-  `${formatCurrency(amount, { cents: false })}/dia`
+  `${formatCurrency(amount, { cents: false })}/day`
 
 const everything: MentionGroup[] = [
   {
     id: "agents",
-    label: "Agentes",
+    label: "Agents",
     items: [
       {
-        value: "pesquisa-de-pauta",
-        label: "Pesquisa de pauta",
-        context: "trabalhando",
-        kind: "Agente",
+        value: "topic-research",
+        label: "Topic research",
+        context: "working",
+        kind: "Agent",
         avatar: "agent",
-        hue: "saturno",
+        hue: "saturn",
       },
     ],
   },
   {
     id: "campaigns",
-    label: "Campanhas",
+    label: "Campaigns",
     items: [
       {
-        value: "natal-2026",
-        label: "Natal 2026",
-        context: `ativa · ${daily(1200)}`,
-        kind: "Campanha",
+        value: "holiday-2026",
+        label: "Holiday 2026",
+        context: `active · ${daily(1200)}`,
+        kind: "Campaign",
         icon: IconSpeakerphone,
         status: "success",
       },
       {
-        value: "kit-natal-remarketing",
-        label: "Kit Natal: remarketing",
-        context: `pausada · ${daily(300)}`,
-        kind: "Campanha",
+        value: "holiday-kit-remarketing",
+        label: "Holiday Kit: remarketing",
+        context: `paused · ${daily(300)}`,
+        kind: "Campaign",
         icon: IconSpeakerphone,
         status: "warning",
       },
@@ -68,15 +68,15 @@ const everything: MentionGroup[] = [
     label: "Posts",
     items: [
       {
-        value: "carrossel-kit-natal",
-        label: "Carrossel Kit Natal",
+        value: "holiday-kit-carousel",
+        label: "Holiday Kit carousel",
         context: formatDay("2026-12-03"),
         kind: "Post",
         image: "/scenery/natural-arch.jpg",
       },
       {
-        value: "reels-kit-natal",
-        label: "Reels: abrindo o Kit Natal",
+        value: "holiday-kit-reels",
+        label: "Reels: opening the Holiday Kit",
         context: formatDay("2026-12-05"),
         kind: "Post",
         image: "/scenery/twilight.jpg",
@@ -85,26 +85,26 @@ const everything: MentionGroup[] = [
   },
   {
     id: "files",
-    label: "Arquivos da marca",
+    label: "Brand files",
     items: [
       {
-        value: "natal-moodboard",
-        label: "natal-moodboard.pdf",
+        value: "holiday-moodboard",
+        label: "holiday-moodboard.pdf",
         context: formatBytes(2_516_582),
-        kind: "Arquivo",
+        kind: "File",
         icon: IconFileTypePdf,
       },
     ],
   },
   {
     id: "people",
-    label: "Pessoas",
+    label: "People",
     items: [
       {
-        value: "natalia-souza",
-        label: "Natália Souza",
+        value: "nicholas-souza",
+        label: "Nicholas Souza",
         context: "social media",
-        kind: "Pessoa",
+        kind: "Person",
         avatar: "person",
       },
     ],
@@ -115,19 +115,19 @@ const commands: MentionItem[] = [
   {
     value: "briefing",
     label: "briefing",
-    context: "Começa um briefing de campanha",
+    context: "Starts a campaign briefing",
     icon: IconClipboardList,
   },
   {
-    value: "plano",
-    label: "plano",
-    context: "Pede um plano antes de executar",
+    value: "plan",
+    label: "plan",
+    context: "Asks for a plan before acting",
     icon: IconListCheck,
   },
   {
-    value: "resumo-da-semana",
-    label: "resumo da semana",
-    context: "Os números dos últimos 7 dias",
+    value: "weekly-summary",
+    label: "weekly summary",
+    context: "The numbers for the last 7 days",
     icon: IconCalendarTime,
   },
 ]
@@ -138,7 +138,7 @@ const plain = (text: string) =>
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
 
-/* A busca é do app, numa API; aqui ela filtra a lista local pelo que vem depois do @. */
+/* The search belongs to the app, in an API; here it filters the local list by what comes after the @. */
 function search(query: string): MentionGroup[] {
   if (!query) return []
   return everything.map((group) => ({
@@ -169,8 +169,8 @@ export default function MentionMenuDemo() {
         <Composer
           ref={setFrame}
           editorRef={connect}
-          label="Mensagem para Mídia paga"
-          placeholder="Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+          label="Message to Paid media"
+          placeholder="Ask Paid media for something. Use @ to mention campaigns and posts"
         />
       </MentionMenu>
     </div>

@@ -1,4 +1,4 @@
-// Grava os quadros do filme: node docs/film/record.mjs <url> <pasta> [fps] [parte] [partes]
+// Records the film frames: node docs/film/record.mjs <url> <folder> [fps] [part] [parts]
 import { mkdirSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { join } from "node:path"
@@ -42,7 +42,7 @@ const inputs = acts
   )
   .sort((a, b) => a.at - b.at)
 
-// O React agenda com MessageChannel, que o relógio falso não controla: a ida e volta espera o que está na fila.
+// React schedules with MessageChannel, which the fake clock doesn't control: the round trip waits for what is in the queue.
 const settle = () =>
   page.evaluate(
     () =>

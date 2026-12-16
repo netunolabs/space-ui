@@ -12,7 +12,7 @@ type Note = { id: number; text: string }
 export default function SendButtonPendingRequest() {
   const composer = useRef<ComposerApi>(null)
   const [answered, setAnswered] = useState(false)
-  const [note, setNote] = useState("Usa a foto 2 na capa, não a 1")
+  const [note, setNote] = useState("Use photo 2 on the cover, not photo 1")
   const [waiting, setWaiting] = useState<Note[]>([])
   const [delivered, setDelivered] = useState<Note[]>([])
 
@@ -37,7 +37,7 @@ export default function SendButtonPendingRequest() {
       ))}
       {!answered && (
         <section
-          aria-label="Pergunta da Mídia paga"
+          aria-label="Question from Paid media"
           className="flex items-center gap-2 rounded-xl bg-surface-raised px-3 py-2 text-[13px] shadow-composer"
         >
           <IconMessageQuestion
@@ -45,18 +45,18 @@ export default function SendButtonPendingRequest() {
             className="size-4 shrink-0 text-icon"
           />
           <span className="min-w-0 flex-1">
-            Subo o orçamento do Natal para R$ 1.500 por dia?
+            Should I raise the holiday budget to $1,500 a day?
           </span>
           <Button size="compact" onClick={approve}>
-            Aprovar
+            Approve
           </Button>
         </section>
       )}
       <Composer
         apiRef={composer}
-        label="Mensagem para Mídia paga"
+        label="Message to Paid media"
         shortcut={null}
-        placeholder="Peça algo à Mídia paga"
+        placeholder="Ask Paid media for something"
         value={note}
         onValueChange={setNote}
         onSubmit={send}
@@ -70,8 +70,12 @@ export default function SendButtonPendingRequest() {
       />
       {waiting.length > 0 && (
         <p className="px-1 text-xs text-muted-foreground">
-          {formatCount(waiting.length, "mensagem espera", "mensagens esperam")}{" "}
-          a sua resposta
+          {formatCount(
+            waiting.length,
+            "message is waiting",
+            "messages are waiting",
+          )}{" "}
+          for your answer
         </p>
       )}
     </div>

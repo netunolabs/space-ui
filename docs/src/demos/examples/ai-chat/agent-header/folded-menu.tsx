@@ -7,40 +7,42 @@ import { MenuItem, MenuItemIcon } from "@/components/ui/menu"
 
 export default function AgentHeaderFoldedMenu() {
   const [panelOpen, setPanelOpen] = useState(false)
-  const [lastAction, setLastAction] = useState("nenhuma")
+  const [lastAction, setLastAction] = useState("none")
 
   return (
     <div className="grid w-full max-w-sm gap-2">
       <div className="overflow-hidden rounded-xl ring-1 ring-border">
         <AgentHeader
-          agent={{ name: "Community manager", hue: "urano" }}
-          defaultTitle="Respostas da semana"
+          agent={{ name: "Community manager", hue: "uranus" }}
+          defaultTitle="Replies this week"
           folded
           leading={
             <IconAction
-              label="Abrir a lista de agentes"
+              label="Open the agent list"
               icon={IconLayoutSidebar}
               side="bottom"
-              onClick={() => setLastAction("abriu a lista de agentes")}
+              onClick={() => setLastAction("opened the agent list")}
             />
           }
-          onNewConversation={() => setLastAction("nova conversa")}
-          onOpenHistory={() => setLastAction("conversas anteriores")}
+          onNewConversation={() => setLastAction("new conversation")}
+          onOpenHistory={() => setLastAction("past conversations")}
           panelOpen={panelOpen}
           onPanelOpenChange={setPanelOpen}
           menu={
-            <MenuItem onSelect={() => setLastAction("exportou a conversa")}>
+            <MenuItem
+              onSelect={() => setLastAction("exported the conversation")}
+            >
               <MenuItemIcon>
                 <IconFileExport stroke={1.75} />
               </MenuItemIcon>
-              Exportar conversa
+              Export conversation
             </MenuItem>
           }
           className="border-b-0"
         />
       </div>
       <p className="text-xs text-muted-foreground">
-        Painel {panelOpen ? "aberto" : "fechado"} · Última ação: {lastAction}
+        Panel {panelOpen ? "open" : "closed"} · Last action: {lastAction}
       </p>
     </div>
   )

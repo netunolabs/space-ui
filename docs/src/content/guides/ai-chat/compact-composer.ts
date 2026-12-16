@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "collapse-with-footer",
       title: "Collapsed by the person",
       description:
-        'Pass `collapse` to the composer\'s `onCollapse` and it shows "Recolher". Here the state is controlled, so the `ComposerFooter` folds with it through `collapsed`, and `auto={false}` leaves the choice to the person. A new `conversation` opens the composer again; the draft lives in your app, so Nova conversa clears it too.',
+        'Pass `collapse` to the composer\'s `onCollapse` and it shows "Collapse". Here the state is controlled, so the `ComposerFooter` folds with it through `collapsed`, and `auto={false}` leaves the choice to the person. A new `conversation` opens the composer again; the draft lives in your app, so New conversation clears it too.',
     },
     {
       id: "narrow-column",
@@ -26,13 +26,13 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The name of the field for screen readers: "Mensagem para Mídia paga". Use the same one as the full composer.',
+            'The name of the field for screen readers: "Message to Paid media". Use the same one as the full composer.',
         },
         {
           name: "placeholder",
           type: "string",
           description:
-            'A shorter hint than the full composer\'s: "Pergunte algo à Mídia paga".',
+            'A shorter hint than the full composer\'s: "Ask Paid media a question".',
         },
         {
           name: "value",
@@ -86,7 +86,7 @@ export const guide: Guide = {
           type: "(controls: { collapse: () => void }) => ReactNode",
           required: true,
           description:
-            'Renders the full composer. Pass `collapse` to its `onCollapse` to offer the "Recolher" button.',
+            'Renders the full composer. Pass `collapse` to its `onCollapse` to offer the "Collapse" button.',
         },
         {
           name: "compact",
@@ -138,7 +138,7 @@ export const guide: Guide = {
   accessibility: [
     "The compact field is a text input named by `label`, so screen readers announce the same field in both modes.",
     "Focusing it opens the full composer and moves focus to the text area with the caret at the end; nothing is lost between the two.",
-    '"Recolher" moves focus to the compact field without opening the composer again.',
+    '"Collapse" moves focus to the compact field without opening the composer again.',
     "With an `overlay`, the field and the buttons under it become `inert`, out of the Tab order. When the overlay leaves with focus inside it, focus goes back to the field without opening the composer.",
     "The change of height between the two modes is not animated when reduced motion is on.",
   ],

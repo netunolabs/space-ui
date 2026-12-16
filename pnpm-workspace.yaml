@@ -1,10 +1,10 @@
-# A doc lê o código do kit pelos `paths` do tsconfig; com um lockfile só, o React dos dois é o mesmo arquivo.
+# The docs read the kit's code through the tsconfig `paths`; with a single lockfile, both use the same React file.
 packages:
   - registry
   - docs
 
-# As versões que os projetos compartilham ficam no catálogo, para que
-# nunca divirjam (duas versões do React são "Invalid hook call").
+# The versions the projects share live in the catalog, so that they never
+# diverge (two versions of React mean "Invalid hook call").
 catalog:
   react: 19.3.1
   react-dom: 19.3.1
@@ -18,15 +18,15 @@ catalog:
   "@tailwindcss/vite": 4.3.5
   "@types/node": 24.19.2
   "@fontsource-variable/geist": 5.3.0
-  # O setup do registry declara estas versões exatas; o kit e a doc usam as mesmas.
+  # The registry's setup item declares these exact versions; the kit and the docs use the same ones.
   "@ui-sdk/core": 0.1.0-beta.24
   "@ui-sdk/react": 0.1.0-beta.24
   class-variance-authority: 0.7.1
   cn: 0.5.2
 
-# Pacotes autorizados a rodar script de instalação (o pnpm bloqueia o resto).
+# Packages allowed to run an install script (pnpm blocks the rest).
 allowBuilds:
-  # O postinstall põe o binário da plataforma no lugar do shim.
+  # The postinstall puts the platform's binary in place of the shim.
   "@ast-grep/cli": true
   esbuild: true
   sharp: true

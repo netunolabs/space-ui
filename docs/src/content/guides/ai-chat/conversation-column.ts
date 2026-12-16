@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "follow-replies",
       title: "Following the reply",
       description:
-        'Pinned to the end, the column follows each new part. Scroll up and it lets go: `onPinnedChange` reports it, the button at the bottom counts what arrives below ("1 nova") and its arrow shines while `working`. The button, or End with the focus in the conversation, pins it again.',
+        'Pinned to the end, the column follows each new part. Scroll up and it lets go: `onPinnedChange` reports it, the button at the bottom counts what arrives below ("1 new") and its arrow shines while `working`. The button, or End with the focus in the conversation, pins it again.',
     },
     {
       id: "load-older",
@@ -32,7 +32,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The name of the log for screen readers, such as "Conversa com Mídia paga".',
+            'The name of the log for screen readers, such as "Conversation with Paid media".',
         },
         {
           name: "children",
@@ -95,7 +95,7 @@ export const guide: Guide = {
         {
           name: "olderLabel",
           type: "string",
-          default: '"Carregando mensagens anteriores"',
+          default: '"Loading earlier messages"',
           description: "What screen readers hear while older messages load.",
         },
         {

@@ -9,7 +9,7 @@ type Announcement = {
   id: number
   text: string
   priority: AnnouncePriority
-  /** Quando foi dito, em ms (`Date.now()`). */
+  /** When it was said, in ms (`Date.now()`). */
   at: number
 }
 
@@ -19,7 +19,7 @@ type Lane = { queued: Line[]; shown: Line[]; timer?: number }
 
 const CLEAR_MS = 5000
 
-/* Sai o que ainda espera ou o que está sozinho na região: trocar só parte do texto faria o leitor ler o resto de novo. */
+/* Removes what is still waiting or alone in the region: replacing only part of the text would make the reader read the rest again. */
 function retract(region: HTMLElement, lane: Lane, line: Line) {
   if (lane.queued.includes(line)) {
     lane.queued = lane.queued.filter((item) => item !== line)
@@ -36,8 +36,8 @@ const emptyLanes = (): Record<AnnouncePriority, Lane> => ({
   assertive: { queued: [], shown: [] },
 })
 
-/* Esvazia e escreve 100 ms depois, para repetir a mesma frase; o que chega no meio vai junto.
-   Some em 5 s, para o cursor virtual não achar um aviso velho. */
+/* Clears and writes 100 ms later, to repeat the same sentence; what arrives meanwhile goes along.
+   Gone in 5 s, so the virtual cursor finds no old notice. */
 function useLiveRegions(onAnnounce?: (announcement: Announcement) => void) {
   const polite = React.useRef<HTMLDivElement>(null)
   const assertive = React.useRef<HTMLDivElement>(null)

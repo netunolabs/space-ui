@@ -9,8 +9,8 @@ import {
 } from "@/components/ui/ai-chat/response-feedback"
 
 const savedLabel: Record<FeedbackRating, string> = {
-  up: "útil",
-  down: "não útil",
+  up: "helpful",
+  down: "not helpful",
 }
 
 export default function ResponseFeedbackSavedRating() {
@@ -21,14 +21,14 @@ export default function ResponseFeedbackSavedRating() {
       <ResponseFeedback value={rating} onValueChange={setRating}>
         <ChatProse>
           <p>
-            Resumo da semana: o alcance subiu 12% e os Reels responderam por 7
-            dos 10 posts mais salvos.
+            Weekly summary: reach went up 12% and Reels made up 7 of the 10 most
+            saved posts.
           </p>
         </ChatProse>
         <div className="mt-3 flex items-center gap-1">
           <FeedbackThumbs />
           <span className="ml-2 text-xs text-muted-foreground">
-            No histórico: {rating ? savedLabel[rating] : "sem avaliação"}
+            In the history: {rating ? savedLabel[rating] : "no rating"}
           </span>
         </div>
         <FeedbackPanel />

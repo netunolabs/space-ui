@@ -15,8 +15,8 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* Sem Portal: o conteúdo abre na top layer do navegador, por isso o painel é
-   `fixed inset-0 m-auto h-fit` e não precisa de z-index. */
+/* No Portal: the content opens in the browser's top layer, so the panel is
+   `fixed inset-0 m-auto h-fit` and needs no z-index. */
 
 const Dialog = DialogPrimitive
 const DialogTrigger = DialogTriggerPrimitive
@@ -40,9 +40,9 @@ function DialogBackdrop({
 type DialogContentProps<Payload = unknown> = React.ComponentProps<
   typeof DialogContentPrimitive<Payload>
 > & {
-  /** Mostra o X no canto. Padrão: sim. */
+  /** Shows the X in the corner. Default: yes. */
   showCloseButton?: boolean
-  /** Coloca o `DialogBackdrop` junto. Padrão: sim. */
+  /** Includes the `DialogBackdrop`. Default: yes. */
   showBackdrop?: boolean
 }
 
@@ -68,7 +68,7 @@ function DialogContent<Payload = unknown>({
             {typeof children === "function" ? children(state) : children}
             {showCloseButton && (
               <DialogClosePrimitive
-                aria-label="Fechar"
+                aria-label="Close"
                 className="absolute top-4 right-4 inline-flex size-7 items-center justify-center rounded-md text-muted-foreground opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring [&_svg]:size-4"
               >
                 <IconX aria-hidden="true" />

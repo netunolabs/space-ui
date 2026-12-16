@@ -4,9 +4,9 @@ import { useEffect, useState } from "react"
 import { Chip } from "@/components/ui/ai-chat/chip"
 
 const suggestions = [
-  "Agendar para sexta às 18h",
-  "Ver o resultado por público",
-  "Gerar 3 variações da imagem",
+  "Schedule for Friday at 18:00",
+  "See the result by audience",
+  "Generate 3 variations of the image",
 ]
 
 export default function ChipDemo() {
@@ -21,10 +21,10 @@ export default function ChipDemo() {
   return (
     <div className="w-full max-w-lg text-sm">
       <p>
-        O Kit Natal fechou a semana com 48,2 mil pessoas alcançadas e CTR de
-        2,4%, acima da meta da campanha.
+        The Holiday Kit closed the week with 48.2K people reached and a CTR of
+        2.4%, above the campaign target.
       </p>
-      <ul aria-label="Próximos passos" className="mt-3 flex flex-wrap gap-1.5">
+      <ul aria-label="Next steps" className="mt-3 flex flex-wrap gap-1.5">
         {suggestions.map((text) => (
           <li key={text}>
             <Chip

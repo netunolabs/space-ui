@@ -31,7 +31,7 @@ export const priorityLabel: Record<Priority, string> = {
   later: "Later",
 }
 
-// O guia carrega com a página: o sumário e o `#` do endereço já encontram todas as seções.
+// The guide loads with the page: the table of contents and the `#` in the address already find every section.
 function GuideBoundary({ children }: { children: ReactNode }) {
   return (
     <Suspense

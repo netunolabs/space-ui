@@ -5,39 +5,39 @@ import {
   ContentCalendar,
 } from "@/components/ui/ai-chat/content-calendar"
 
-const community = { name: "Community manager", hue: "saturno" as const }
+const community = { name: "Community manager", hue: "saturn" as const }
 
 const christmasWeek: CalendarPost[] = [
   {
-    id: "contagem",
+    id: "countdown",
     date: "2026-12-21",
     time: "08:30",
     platform: "instagram",
-    title: "Stories Faltam 3 dias",
+    title: "3 days left Stories",
     agent: community,
   },
   {
-    id: "embrulho",
+    id: "wrapping",
     date: "2026-12-22",
     time: "19:00",
     platform: "tiktok",
-    title: "Embrulho em 30 segundos",
+    title: "Gift wrapping in 30 seconds",
     agent: community,
   },
   {
-    id: "equipe",
+    id: "team",
     date: "2026-12-23",
     time: "11:00",
     platform: "linkedin",
-    title: "Recado da equipe",
+    title: "A note from the team",
     status: "existing",
   },
   {
-    id: "feliz-natal",
+    id: "happy-holidays",
     date: "2026-12-24",
     time: "20:00",
     platform: "instagram",
-    title: "Feliz Natal da Lumi",
+    title: "Happy holidays from Lumi",
     agent: community,
   },
 ]

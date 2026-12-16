@@ -12,15 +12,15 @@ const sentAt = "2026-12-10T14:31:00-03:00"
 const photos = [
   {
     src: "/scenery/pink-terraces.jpg",
-    alt: "Terraços rosados descendo até um lago entre montanhas",
-    name: "kit-natal-1.jpg",
+    alt: "Pink terraces stepping down to a lake between mountains",
+    name: "holiday-kit-1.jpg",
     width: 800,
     height: 498,
   },
   {
     src: "/scenery/natural-arch.jpg",
-    alt: "Arco de rocha à beira de um mar azul",
-    name: "kit-natal-2.jpg",
+    alt: "Rock arch beside a blue sea",
+    name: "holiday-kit-2.jpg",
     width: 800,
     height: 622,
   },
@@ -28,7 +28,7 @@ const photos = [
 
 export default function UserMessageDemo() {
   const [text, setText] = useState(
-    "Cria 3 opções de legenda para o carrossel do Kit Natal da @lumicosmeticos, tom leve, até 150 caracteres, com #presentedenatal.",
+    "Create 3 options for the @lumicosmetics Holiday Kit carousel caption, warm tone, up to 150 characters, with #holidaygift.",
   )
   const [editing, setEditing] = useState(false)
 

@@ -17,23 +17,23 @@ type QueueOrderOptions = {
     value: string[],
     details: ChangeDetails<ReorderReason>,
   ) => void
-  /** O texto de cada mensagem, para o que o leitor de tela ouve. */
+  /** The text of each message, for what the screen reader says. */
   labels?: Record<string, string>
 }
 
 type QueueItemProps = { value: string }
 
 function spokenStep(message: ReorderMessage) {
-  const place = `posição ${message.position} de ${message.total}`
+  const place = `position ${message.position} of ${message.total}`
   if (message.type === "grab")
-    return `Movendo “${message.label}”, ${place}. Setas movem, Espaço solta, Esc cancela.`
+    return `Moving “${message.label}”, ${place}. Arrow keys move it, Space drops it, Esc cancels.`
   if (message.type === "move")
     return `${place[0].toUpperCase()}${place.slice(1)}.`
-  if (message.type === "drop") return `“${message.label}” ficou na ${place}.`
-  return `“${message.label}” voltou para a ${place}.`
+  if (message.type === "drop") return `“${message.label}” dropped at ${place}.`
+  return `“${message.label}” went back to ${place}.`
 }
 
-/* A ordem é a lista de ids; o puxador leva as teclas e o arraste, a linha só entra na lista. */
+/* The order is the list of ids; the handle takes the keys and the drag, the row only joins the list. */
 const queueOrder = definePrimitive({
   name: "message-queue",
   options: { value: "list", onValueChange: "callback", labels: "value" },

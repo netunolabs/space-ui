@@ -63,7 +63,7 @@ export default function CarouselPostPreview() {
         <CarouselNext aria-label="Next photo" className={`${arrow} right-2`} />
       </Carousel>
       <figcaption className="px-3 py-2 text-sm">
-        <span className="font-medium">casa.mare</span> Three places we want to
+        <span className="font-medium">tide.home</span> Three places we want to
         paint this summer.
       </figcaption>
     </figure>

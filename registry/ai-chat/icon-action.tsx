@@ -37,22 +37,22 @@ type IconActionProps = Omit<
   ButtonProps,
   "children" | "size" | "variant" | "aria-label" | "aria-pressed" | "data-slot"
 > & {
-  /** O nome do botão: vira o `aria-label` e, sem `tooltip`, o texto do tooltip. */
+  /** The button's name: becomes the `aria-label` and, without `tooltip`, the tooltip text. */
   label: string
-  /** O texto curto do tooltip, quando o nome é mais longo: "Mais" para "Mais ações da mensagem". */
+  /** The short tooltip text, when the name is longer: "More" for "More message actions". */
   tooltip?: string
   icon: Icon
   size?: IconActionSize
-  /** Atalho mostrado no tooltip, como "mod+c". Não registra a tecla. */
+  /** Shortcut shown in the tooltip, such as "mod+c". Doesn't register the key. */
   shortcut?: string
-  /** Com valor, o botão alterna e anuncia `aria-pressed`. */
+  /** With a value, the button toggles and announces `aria-pressed`. */
   pressed?: boolean
   onPressedChange?: (pressed: boolean) => void
-  /** `icon` não pinta o fundo: só o ícone vai para `--foreground`. */
+  /** `icon` doesn't fill the background: only the icon goes to `--foreground`. */
   pressedStyle?: IconActionPressedStyle
-  /** Desliga com `aria-disabled`: o botão fica no Tab e o tooltip diz o motivo como descrição. */
+  /** Disables with `aria-disabled`: the button stays in the Tab order and the tooltip gives the reason as a description. */
   disabledReason?: string
-  /** Em ms, até o tooltip abrir no hover. */
+  /** In ms, until the tooltip opens on hover. */
   delay?: number
   strokeWidth?: number
   side?: React.ComponentProps<typeof TooltipContent>["side"]
@@ -73,7 +73,7 @@ function withToggle(
   }
 }
 
-/* Um tooltip "label" nomeia pelo aria-labelledby, que vence o aria-label: com `tooltip`, o botão aponta para si e o nome fica o `label`. */
+/* A "label" tooltip names through aria-labelledby, which beats aria-label: with `tooltip`, the button points to itself and keeps `label`. */
 function useOwnName(tooltip: string | undefined, id: string | undefined) {
   const own = React.useId()
   if (tooltip === undefined) return {}
@@ -81,7 +81,7 @@ function useOwnName(tooltip: string | undefined, id: string | undefined) {
   return { id: resolved, "aria-labelledby": resolved }
 }
 
-/* O data-slot vem depois do spread: a parte que renderiza o IconAction, como um MenuTrigger, manda o dela pelas props. */
+/* The data-slot comes after the spread: the part that renders IconAction, such as a MenuTrigger, sends its own through the props. */
 function IconAction({
   label,
   tooltip,
@@ -157,9 +157,9 @@ function IconAction({
 type CopyState = "idle" | "copied" | "failed"
 
 type UseCopyOptions = {
-  /** O texto copiado, ou uma função que o lê na hora do clique. */
+  /** The copied text, or a function that reads it at click time. */
   text: string | (() => string)
-  /** O que o leitor de tela ouve depois de copiar, como "Legenda copiada". */
+  /** What the screen reader hears after copying, such as "Caption copied". */
   announcement?: string
   errorAnnouncement?: string
   onCopy?: (text: string) => void
@@ -167,11 +167,11 @@ type UseCopyOptions = {
 
 const SETTLE_MS = 2000
 
-/* A cópia de qualquer botão: o estado dura 2 s, e `announcer` é a região do useAnnouncer (null dentro do AnnouncerContext). */
+/* Copying for any button: the state lasts 2 s, and `announcer` is the useAnnouncer region (null inside AnnouncerContext). */
 function useCopy({
   text,
-  announcement = "Copiado",
-  errorAnnouncement = "Não deu para copiar",
+  announcement = "Copied",
+  errorAnnouncement = "Couldn't copy",
   onCopy,
 }: UseCopyOptions) {
   const [state, setState] = React.useState<CopyState>("idle")
@@ -219,14 +219,14 @@ type CopyActionProps = Omit<
     icon?: Icon
   }
 
-/* A falha também se vê: o ícone de alerta e o nome trocam por 2 s, como no sucesso. */
+/* Failure is visible too: the alert icon and the name swap for 2 s, as on success. */
 function CopyAction({
   text,
-  label = "Copiar",
+  label = "Copy",
   tooltip,
-  copiedLabel = "Copiado",
+  copiedLabel = "Copied",
   announcement,
-  errorAnnouncement = "Não deu para copiar",
+  errorAnnouncement = "Couldn't copy",
   icon = IconCopy,
   onCopy,
   iconClassName,

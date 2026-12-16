@@ -23,30 +23,32 @@ export default function RequestBannerRestored() {
 
   return reserveOk === undefined ? (
     <RequestBanner
-      label="Controle de verba"
-      summary="Posso usar a reserva de dezembro?"
-      meta="há 3 h"
-      leading={<AgentAvatar hue="saturno" size={16} />}
+      label="Budget control"
+      summary="Can I use the December reserve?"
+      meta="3 h ago"
+      leading={<AgentAvatar hue="saturn" size={16} />}
       announce={false}
       open={open}
       onOpenChange={setOpen}
       className="w-full max-w-xl"
     >
-      <RequestTitle>Posso usar a reserva de dezembro (R$ 2.000)?</RequestTitle>
+      <RequestTitle>Can I use the December reserve ($2,000)?</RequestTitle>
       <RequestDescription>
-        O Remarketing de carrinho gasta a verba do dia antes das 18h, quando
-        mais gente compra.
+        Cart remarketing spends the day's budget before 18:00, when most people
+        buy.
       </RequestDescription>
       <RequestActions
         start={
           <RequestButton look="ghost" onClick={() => setOpen(false)}>
-            Depois
+            After
           </RequestButton>
         }
       >
-        <RequestButton onClick={() => answer(false)}>Não usar</RequestButton>
+        <RequestButton onClick={() => answer(false)}>
+          Don't use it
+        </RequestButton>
         <RequestButton look="primary" onClick={() => answer(true)}>
-          Usar a reserva
+          Use the reserve
         </RequestButton>
       </RequestActions>
     </RequestBanner>
@@ -54,7 +56,7 @@ export default function RequestBannerRestored() {
     <RequestResolution focusFrom={answeredHere} className="w-full max-w-xl">
       <ApprovalRecord
         status={reserveOk ? "approved" : "rejected"}
-        action="usar a reserva de dezembro"
+        action="use the December reserve"
       />
     </RequestResolution>
   )

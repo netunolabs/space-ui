@@ -1,4 +1,4 @@
-/* O roteiro: onde a câmera olha, por onde o cursor passa e o que ele faz. Os tempos são em segundos. */
+/* The script: where the camera looks, where the cursor goes and what it does. Times are in seconds. */
 
 export type Target = { find: string; text?: string; at?: [number, number] }
 
@@ -6,7 +6,7 @@ export type Shot = {
   at: number
   move: number
   look: Target
-  /** Pixels do vídeo por pixel da interface, no começo e no fim do plano. */
+  /** Video pixels per interface pixel, at the start and the end of the shot. */
   zoom: [number, number]
 }
 
@@ -48,7 +48,7 @@ export const shots: Shot[] = [
   {
     at: 12.5,
     move: 1.3,
-    look: { find: '[aria-label^="Imagem 2 de 4"]', at: [0, 0.62] },
+    look: { find: '[aria-label^="Image 2 of 4"]', at: [0, 0.62] },
     zoom: [2.7, 2.9],
   },
   {
@@ -89,34 +89,38 @@ export const glides: Glide[] = [
   {
     at: 12.5,
     move: 1.1,
-    to: { find: 'button[aria-label="Selecionar imagem 1"]' },
+    to: { find: 'button[aria-label="Select image 1"]' },
   },
   {
     at: 13.9,
     move: 0.55,
-    to: { find: 'button[aria-label="Selecionar imagem 2"]' },
+    to: { find: 'button[aria-label="Select image 2"]' },
   },
-  { at: 14.8, move: 0.6, to: { find: "button", text: "Usar 2 no carrossel" } },
-  { at: 16.3, move: 1, to: { find: "button", text: "Agendar post" } },
+  {
+    at: 14.8,
+    move: 0.6,
+    to: { find: "button", text: "Use 2 in the carousel" },
+  },
+  { at: 16.3, move: 1, to: { find: "button", text: "Schedule post" } },
   { at: 18, move: 1, to: { find: "#window", at: [0.86, 0.62] } },
   { at: 20.1, move: 0.8, to: { find: "form textarea", at: [0.2, 0.5] } },
   { at: 21.2, move: 0.5, to: { find: "form", at: [0.6, 1] } },
   { at: 21.9, move: 0.5, to: SEND },
   { at: 22.8, move: 1.2, to: { find: "#world", at: [0.93, 0.86] } },
-  { at: 26, move: 1.2, to: { find: "button", text: "Aprovar todos" } },
+  { at: 26, move: 1.2, to: { find: "button", text: "Approve all" } },
   { at: 28, move: 1.4, to: { find: "#window", at: [0.84, 0.82] } },
 ]
 
 export const acts: Act[] = [
   { at: 1.7, do: "click" },
-  { at: 1.95, do: "type", text: "Crie o post do Réveillon no deque" },
+  { at: 1.95, do: "type", text: "Create the New Year's Eve post on the deck" },
   { at: 4.65, do: "click" },
   { at: 13.65, do: "click" },
   { at: 14.5, do: "click" },
   { at: 15.45, do: "click" },
   { at: 17.4, do: "click" },
   { at: 20.95, do: "click" },
-  { at: 21.1, do: "type", text: "E o calendário da semana" },
+  { at: 21.1, do: "type", text: "And the week's calendar" },
   { at: 22.45, do: "click" },
   { at: 27.35, do: "click" },
 ]

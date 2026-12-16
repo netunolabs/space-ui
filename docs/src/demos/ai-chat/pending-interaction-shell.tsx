@@ -32,37 +32,37 @@ interface PendingRequest {
 const requests: PendingRequest[] = [
   {
     id: "publish",
-    label: "Aprovação necessária",
-    summary: "Publicar no Instagram @lumicosmeticos",
-    title: "Publicar no Instagram @lumicosmeticos agora",
-    description: "Visível para 12,4 mil seguidores",
+    label: "Approval needed",
+    summary: "Publish to Instagram @lumicosmetics",
+    title: "Publish to Instagram @lumicosmetics now",
+    description: "Visible to 12.4K followers",
     card: (
       <ApprovalPost
         images={[
           {
             src: "/scenery/white-terraces.jpg",
-            alt: "Terraços brancos de calcário à beira de um lago",
+            alt: "White limestone terraces at the edge of a lake",
           },
         ]}
         icon={IconBrandInstagram}
-        meta="@lumicosmeticos · Post com 1 imagem"
-        caption="Últimos dias para o Kit Natal chegar antes da ceia: pedidos até 20/12 vão com frete expresso. Link na bio. #KitNatalLumi"
+        meta="@lumicosmetics · Post with 1 image"
+        caption="Last days for the Holiday Kit to arrive in time for dinner: orders by Dec 20 ship express. Link in bio. #LumiHolidayKit"
       />
     ),
-    reject: "Não publicar",
-    approve: "Publicar 1 post",
-    record: "publicar no Instagram",
+    reject: "Don't publish",
+    approve: "Publish 1 post",
+    record: "publish to Instagram",
   },
   {
     id: "budget",
-    label: "Proposta de orçamento",
-    summary: "Mover R$ 400/dia para o Remarketing de carrinho",
-    title: "Mover R$ 400/dia do Alcance amplo para o Remarketing de carrinho",
+    label: "Budget proposal",
+    summary: "Move $400/day to Cart remarketing",
+    title: "Move $400/day from Broad reach to Cart remarketing",
     description:
-      "Nos últimos 7 dias, o remarketing vendeu com CPA de R$ 18,40, contra R$ 52,10 no alcance amplo.",
-    reject: "Recusar",
-    approve: "Mover a verba",
-    record: "mover a verba ao remarketing",
+      "In the last 7 days, remarketing sold at a CPA of $18.40, against $52.10 for broad reach.",
+    reject: "Decline",
+    approve: "Move the budget",
+    record: "move the budget to remarketing",
   },
 ]
 
@@ -119,7 +119,7 @@ export default function PendingInteractionShellDemo() {
   const settled = useRef<HTMLDivElement>(null)
   const moveFocus = useRef(false)
 
-  // A faixa respondida sai com o foco: ele vai à próxima faixa ou, sem ela, ao registro da decisão.
+  // The answered banner leaves with the focus: it goes to the next banner or, without one, to the decision record.
   useEffect(() => {
     if (!moveFocus.current) return
     moveFocus.current = false

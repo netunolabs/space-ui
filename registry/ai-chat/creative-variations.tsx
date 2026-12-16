@@ -30,23 +30,23 @@ type CreativeVariationsProps = Omit<React.ComponentProps<"div">, "children"> & {
   compare?: boolean
   defaultCompare?: boolean
   onCompareChange?: (compare: boolean) => void
-  /** Os limites do Meta Ads: 40 no título e 125 no texto. */
+  /** The Meta Ads limits: 40 in the headline and 125 in the text. */
   headlineLimit?: number
   textLimit?: number
   onRedo?: (variation: CreativeVariation, redo: CreativeRedo) => void
   onRedoAll?: () => void
   onHeadlineChange?: (variation: CreativeVariation, headline: string) => void
   onCreateTest?: (ids: string[]) => void
-  /** Depois do envio, o rodapé vira o resumo do teste. */
+  /** After sending, the footer becomes the test summary. */
   test?: CreativeTest
 }
 
 const none: string[] = []
 
 function selectHint(count: number) {
-  if (count <= 2) return "Selecione as 2 para testar"
-  if (count === 3) return "Selecione 2 ou 3 para testar"
-  return `Selecione de 2 a ${count} para testar`
+  if (count <= 2) return "Select both to test"
+  if (count === 3) return "Select 2 or 3 to test"
+  return `Select 2 to ${count} to test`
 }
 
 const busyIds = (variations: CreativeVariation[]) =>
@@ -61,7 +61,7 @@ function useReadyAnnouncement(variations: CreativeVariation[]) {
       (v) => generating.current.has(v.id) && !busy.has(v.id),
     )
     if (ready.length)
-      announce(ready.map((v) => `Variação ${v.label} pronta`).join(". "))
+      announce(ready.map((v) => `Variation ${v.label} ready`).join(". "))
     generating.current = busy
   }, [variations, announce])
   return region
@@ -79,7 +79,7 @@ function TestSummary({ summary, actionLabel, onAction }: CreativeTest) {
           className="ml-auto font-normal"
           onClick={onAction}
         >
-          {actionLabel ?? "Ver o teste"}
+          {actionLabel ?? "View the test"}
         </Button>
       )}
     </div>
@@ -110,7 +110,7 @@ function Footer({
         onClick={() => onCreateTest?.(selected)}
       >
         {ready
-          ? `${formatCount(selected.length, "selecionada", "selecionadas")} · Criar teste A/B`
+          ? `${formatCount(selected.length, "selected", "selected")} · Create A/B test`
           : selectHint(count)}
       </Button>
       <Button
@@ -119,7 +119,7 @@ function Footer({
         className="font-normal"
         onClick={onRedoAll}
       >
-        Refazer todas
+        Redo all
       </Button>
       <Button
         variant="quiet"
@@ -129,7 +129,7 @@ function Footer({
         onClick={onCompare}
       >
         <IconArrowsDiff aria-hidden="true" stroke={1.75} />
-        Comparar
+        Compare
       </Button>
     </div>
   )
@@ -164,7 +164,7 @@ function useSelection(
   return { select, move, register }
 }
 
-/* Lado a lado a partir de 640px do contêiner; abaixo disso, uma coluna embaixo da outra. */
+/* Side by side from a 640px container up; below that, one column under the other. */
 function CreativeVariations({
   variations,
   selected: selectedProp,

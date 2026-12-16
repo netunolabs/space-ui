@@ -9,12 +9,12 @@ import {
 
 const files = [
   {
-    name: "tabela-de-precos-dezembro.pdf",
+    name: "december-price-list.pdf",
     size: 860 * 1024,
     type: "application/pdf",
   },
   {
-    name: "fotos-do-kit.zip",
+    name: "kit-photos.zip",
     size: 18 * 1024 * 1024,
     type: "application/zip",
   },
@@ -22,7 +22,7 @@ const files = [
 
 export default function InlineMessageEditorWithAttachments() {
   const [text, setText] = useState(
-    "Usa a tabela de preços e as fotos para montar o anúncio do catálogo.",
+    "Use the price list and the photos to put together the catalog ad.",
   )
   const [editing, setEditing] = useState(false)
   const attached = <MessageAttachments files={files} />

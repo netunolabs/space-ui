@@ -6,47 +6,47 @@ import { CopyBlock } from "./copy-block"
 import { clipboardText } from "./mention-pill"
 
 const CAPTION =
-  "Presente que cuida de quem você ama. O Kit Natal Lumi chega em até 2 dias úteis. #presentedenatal #skincare"
+  "A gift that cares for those you love. Get the Lumi Holiday Kit in two business days. #holidaygift #skincare"
 const HASHTAGS =
-  "#presentedenatal #skincare #kitnatal #lumicosmeticos #autocuidado #presentesdenatal"
+  "#holidaygift #skincare #holidaykit #lumicosmetics #selfcare #holidaygifts"
 const UTM =
-  "https://example.com/kit-natal?utm_source=instagram&utm_medium=bio&utm_campaign=kit_natal_2026&utm_content=carrossel_1"
-const SCRIPT = `Cena 1 (0 a 3 s)
-Mãos abrem a caixa do Kit Natal sobre uma mesa clara.
-Texto na tela: “O presente que cuida”
+  "https://example.com/holiday-kit?utm_source=instagram&utm_medium=bio&utm_campaign=holiday_kit_2026&utm_content=carousel_1"
+const SCRIPT = `Scene 1 (0 to 3 s)
+Hands open the Holiday Kit box on a light table.
+On-screen text: “The gift that cares”
 
-Cena 2 (3 a 7 s)
-Close no sérum, no hidratante e na necessaire bordada.
-Narração: “Três cuidados num kit só.”
+Scene 2 (3 to 7 s)
+Close-up on the serum, the moisturizer and the embroidered pouch.
+Voice-over: “Three kinds of care in a single kit.”
 
-Cena 3 (7 a 12 s)
-Uma pessoa entrega o kit embrulhado para a mãe.
-Narração: “Para quem cuida de você o ano inteiro.”
+Scene 3 (7 to 12 s)
+Someone hands the wrapped kit to their mother.
+Voice-over: “For the one who cares for you all year long.”
 
-Cena 4 (12 a 16 s)
-Tela com preço e prazo.
-Texto na tela: “R$ 149,00 · frete grátis acima de R$ 150,00 até 20/12”
+Scene 4 (12 to 16 s)
+Screen with price and delivery time.
+On-screen text: “$149.00 · free shipping over $150.00 until Dec 20”
 
-Cena 5 (16 a 20 s)
-Logo da Lumi e chamada.
-Narração: “Kit Natal Lumi. Chega em até 2 dias úteis.”
-Texto na tela: “Link na bio”
+Scene 5 (16 to 20 s)
+Lumi logo and call to action.
+Voice-over: “Lumi Holiday Kit. Arrives in up to 2 business days.”
+On-screen text: “Link in bio”
 
-Áudio
-Trilha leve, sem letra, volume baixo durante a narração.
+Audio
+Light music, no lyrics, low volume during the voice-over.
 
-Legenda do Reels
-Presente que cuida de quem você ama. #presentedenatal`
+Reels caption
+A gift that cares for those you love. #holidaygift`
 
 const meta = {
-  title: "AI Chat/Mensagens/Bloco para copiar",
+  title: "AI Chat/Messages/Copy block",
   component: CopyBlock,
   tags: ["autodocs"],
   args: {
     text: CAPTION,
-    label: "Legenda",
+    label: "Caption",
     limit: 2200,
-    announcement: "Legenda copiada",
+    announcement: "Caption copied",
     onCopy: fn(),
   },
   argTypes: { variant: { control: "select", options: ["prose", "code"] } },
@@ -67,29 +67,29 @@ type Story = StoryObj<typeof meta>
 const blockOf = (root: HTMLElement) =>
   root.querySelector("[data-slot=copy-block]") as HTMLElement
 
-/* O rótulo vem da cerca do markdown; o contador é o limite da plataforma. */
+/* The label comes from the markdown fence; the counter is the platform's limit. */
 export const WithLabel: Story = {
-  name: "Com rótulo",
+  name: "With label",
   play: async ({ canvas, canvasElement }) => {
     const block = blockOf(canvasElement)
     await expect(getComputedStyle(block).borderTopLeftRadius).toBe("10px")
     const header = block.firstElementChild as HTMLElement
     await expect(header.getBoundingClientRect().height).toBe(32)
     await expect(header).toHaveClass("select-none")
-    await expect(canvas.getByText("Legenda")).toHaveClass("font-medium")
-    await expect(canvas.getByText("107/2.200")).toBeVisible()
-    await expect(canvas.getByText("107 de 2.200 caracteres")).toHaveClass(
+    await expect(canvas.getByText("Caption")).toHaveClass("font-medium")
+    await expect(canvas.getByText("107/2,200")).toBeVisible()
+    await expect(canvas.getByText("107 of 2,200 characters")).toHaveClass(
       "sr-only",
     )
   },
 }
 
-/* Sem rótulo, o botão flutua no canto e o texto deixa espaço para ele. */
+/* Without a label, the button floats in the corner and the text leaves room for it. */
 export const NoLabel: Story = {
-  name: "Sem rótulo",
+  name: "Without label",
   args: { text: HASHTAGS, label: undefined, limit: undefined },
   play: async ({ canvas }) => {
-    const copy = canvas.getByRole("button", { name: "Copiar" })
+    const copy = canvas.getByRole("button", { name: "Copy" })
     const text = canvas.getByText(HASHTAGS)
     await expect(copy.getBoundingClientRect().top).toBeLessThan(
       text.getBoundingClientRect().top + 8,
@@ -98,21 +98,21 @@ export const NoLabel: Story = {
   },
 }
 
-/* Link e código usam a mono e não quebram: o bloco rola na horizontal e entra no Tab. */
+/* Links and code use mono and don't wrap: the block scrolls sideways and joins the Tab order. */
 export const CodeNoWrap: Story = {
-  name: "Link com UTM, sem quebra",
+  name: "UTM link, no wrapping",
   args: {
     text: UTM,
-    label: "Link com UTM",
+    label: "UTM link",
     variant: "code",
     limit: undefined,
-    announcement: "Link copiado",
+    announcement: "Link copied",
   },
   play: async ({ canvas }) => {
-    const wrap = canvas.getByRole("button", { name: "Quebrar linhas" })
+    const wrap = canvas.getByRole("button", { name: "Wrap lines" })
     await expect(wrap).toHaveAttribute("aria-pressed", "false")
     const region = await canvas.findByRole("region", {
-      name: "Link com UTM, role para ler",
+      name: "UTM link, scroll to read",
     })
     await expect(region).toHaveAttribute("tabindex", "0")
     await expect(region.scrollWidth).toBeGreaterThan(region.clientWidth)
@@ -122,18 +122,18 @@ export const CodeNoWrap: Story = {
   },
 }
 
-/* Ligada, a quebra cabe o link na largura e o botão fica pressionado. */
+/* When on, wrapping fits the link to the width and the button stays pressed. */
 export const Wrapped: Story = {
-  name: "Quebra de linha ligada",
+  name: "Line wrapping on",
   args: {
     text: UTM,
-    label: "Link com UTM",
+    label: "UTM link",
     variant: "code",
     limit: undefined,
-    announcement: "Link copiado",
+    announcement: "Link copied",
   },
   play: async ({ canvas, canvasElement }) => {
-    const wrap = canvas.getByRole("button", { name: "Quebrar linhas" })
+    const wrap = canvas.getByRole("button", { name: "Wrap lines" })
     await userEvent.click(wrap)
     await expect(wrap).toHaveAttribute("aria-pressed", "true")
     await expect(blockOf(canvasElement)).toHaveAttribute("data-wrap", "true")
@@ -143,36 +143,36 @@ export const Wrapped: Story = {
   },
 }
 
-/* Copiar troca o ícone pelo check por 2 s e o leitor de tela ouve "Legenda copiada". */
+/* Copying swaps the icon for the check for 2 s and the screen reader hears "Caption copied". */
 export const Copied: Story = {
-  name: "Copiado",
+  name: "Copied",
   play: async ({ args, canvas, canvasElement }) => {
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
-    const copy = canvas.getByRole("button", { name: "Copiar" })
+    const copy = canvas.getByRole("button", { name: "Copy" })
     await userEvent.click(copy)
     await expect(write).toHaveBeenCalledWith(CAPTION)
-    await waitFor(() => expect(copy).toHaveAccessibleName("Copiado"))
+    await waitFor(() => expect(copy).toHaveAccessibleName("Copied"))
     await expect(args.onCopy).toHaveBeenCalledWith(CAPTION)
     await expect(
       canvasElement.querySelector("[data-slot=copy-announcer]"),
-    ).toHaveTextContent("Legenda copiada")
+    ).toHaveTextContent("Caption copied")
     write.mockRestore()
     copy.blur()
   },
 }
 
-/* Até 360px, com rolagem e o fim esmaecido; no fim da rolagem o esmaecido some. */
+/* Up to 360px, with scrolling and a faded end; at the end of the scroll the fade disappears. */
 export const LongScroll: Story = {
-  name: "Longo com rolagem",
+  name: "Long with scrolling",
   args: {
     text: SCRIPT,
-    label: "Roteiro",
+    label: "Script",
     limit: undefined,
-    announcement: "Roteiro copiado",
+    announcement: "Script copied",
   },
   play: async ({ canvas, canvasElement }) => {
     const region = await canvas.findByRole("region", {
-      name: "Roteiro, role para ler",
+      name: "Script, scroll to read",
     })
     await expect(region.getBoundingClientRect().height).toBe(360)
     const fade = region.querySelector("[aria-hidden=true]") as HTMLElement
@@ -185,21 +185,21 @@ export const LongScroll: Story = {
   },
 }
 
-/* O roteiro ainda chegando: ao crescer no lugar, o bloco vira região rolável e o fim volta a esmaecer. */
+/* The script still arriving: as it grows in place, the block becomes a scrollable region and the end fades again. */
 export const Growing: Story = {
-  name: "Texto que cresce",
+  name: "Text that grows",
   args: {
     text: SCRIPT.split("\n\n").slice(0, 2).join("\n\n"),
-    label: "Roteiro",
+    label: "Script",
     limit: undefined,
-    announcement: "Roteiro copiado",
+    announcement: "Script copied",
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("region")).toBeNull()
-    const text = canvas.getByText(/Cena 1/)
+    const text = canvas.getByText(/Scene 1/)
     ;(text.firstChild as Text).data = SCRIPT
     const region = await canvas.findByRole("region", {
-      name: "Roteiro, role para ler",
+      name: "Script, scroll to read",
     })
     await expect(region.getBoundingClientRect().height).toBe(360)
     const fadeOf = () => region.querySelector("[aria-hidden=true]")
@@ -209,17 +209,17 @@ export const Growing: Story = {
   },
 }
 
-/* Passou do limite: o contador fica vermelho e diz quanto passou. */
+/* Over the limit: the counter turns red and says by how much. */
 export const OverLimit: Story = {
-  name: "Com contador de caracteres",
+  name: "With character counter",
   args: {
-    text: "Kit Natal Lumi com frete grátis e brinde exclusivo",
-    label: "Título do anúncio",
+    text: "Lumi Holiday Kit with free shipping and bonus gift",
+    label: "Ad headline",
     limit: 40,
-    announcement: "Título copiado",
+    announcement: "Headline copied",
   },
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("50/40 · passou 10")).toBeVisible()
+    await expect(canvas.getByText("50/40 · over by 10")).toBeVisible()
     const counter = canvasElement.querySelector(
       "[data-slot=copy-block-counter]",
     )
@@ -228,12 +228,12 @@ export const OverLimit: Story = {
   },
 }
 
-/* Uma seleção que pega o bloco leva só o texto também na cópia limpa: o rótulo e o contador ficam de fora, como na nativa. */
+/* A selection over the block takes only the text in the clean copy too: the label and the counter stay out, as in the native one. */
 export const SelectedWithHeader: Story = {
-  name: "Selecionado junto com o cabeçalho",
+  name: "Selected along with the header",
   render: (args) => (
     <>
-      <p data-testid="intro">Fiz a legenda do carrossel:</p>
+      <p data-testid="intro">I wrote the carousel caption:</p>
       <CopyBlock {...args} />
     </>
   ),
@@ -242,7 +242,7 @@ export const SelectedWithHeader: Story = {
     range.setStartBefore(canvas.getByTestId("intro"))
     range.setEndAfter(blockOf(canvasElement))
     await expect(clipboardText(range)).toBe(
-      `Fiz a legenda do carrossel:\n\n${CAPTION}`,
+      `I wrote the carousel caption:\n\n${CAPTION}`,
     )
   },
 }

@@ -14,50 +14,50 @@ const repliedAt = "2026-12-10T14:32:00-03:00"
 
 const earlier: Version[] = [
   {
-    title: "Legenda revisada:",
+    title: "Revised caption:",
     caption:
-      "Kit Natal Lumi: presente que cuida de quem você ama, com frete grátis e entrega em até 2 dias úteis. #presentedenatal",
+      "Lumi Holiday Kit: a gift that takes care of the people you love, with free shipping and delivery within 2 business days. #holidaygift",
   },
   {
-    title: "Versão mais curta:",
-    caption: "Kit Natal Lumi: presente que cuida, entrega em 2 dias.",
+    title: "Shorter version:",
+    caption: "Lumi Holiday Kit: a gift that cares, delivered in 2 days.",
   },
   {
-    title: "Versão mais descontraída:",
+    title: "More casual version:",
     caption:
-      "Bateu a dúvida do presente? O Kit Natal Lumi resolve e ainda chega em 2 dias. #presentedenatal",
+      "Stuck on what to give? The Lumi Holiday Kit has you covered and still arrives in 2 days. #holidaygift",
   },
 ]
 
 const rewrites: Record<string, Version> = {
   again: {
-    title: "Outra versão:",
+    title: "Another version:",
     caption:
-      "O presente que cuida de quem você ama: Kit Natal Lumi, com entrega em até 2 dias úteis. #presentedenatal",
+      "The gift that cares for those you love: Lumi Holiday Kit, delivered within 2 business days. #holidaygift",
   },
   shorter: {
-    title: "Versão mais curta:",
-    caption: "Kit Natal Lumi: cuidado de presente, em 2 dias.",
+    title: "Shorter version:",
+    caption: "Lumi Holiday Kit: care as a gift, in 2 days.",
   },
   longer: {
-    title: "Versão mais longa:",
+    title: "Longer version:",
     caption:
-      "Sérum, hidratante e uma necessaire bordada numa caixa pronta para presentear. O Kit Natal Lumi chega em até 2 dias úteis, com frete grátis até 20/12. #presentedenatal",
+      "Serum, moisturizer and an embroidered pouch in a box ready to give. The Lumi Holiday Kit arrives within 2 business days, with free shipping until Dec 20. #holidaygift",
   },
   formal: {
-    title: "Versão mais formal:",
+    title: "More formal version:",
     caption:
-      "Kit Natal Lumi: uma seleção de cuidados para presentear, com entrega em até 2 dias úteis. #presentedenatal",
+      "Lumi Holiday Kit: a selection of skincare to give as a gift, delivered within 2 business days. #holidaygift",
   },
   casual: {
-    title: "Versão mais descontraída:",
+    title: "More casual version:",
     caption:
-      "Presente resolvido em 2 dias? Tem sim: Kit Natal Lumi, com frete grátis até 20/12. #presentedenatal",
+      "A gift sorted in 2 days? Yes, please: Lumi Holiday Kit, with free shipping until Dec 20. #holidaygift",
   },
   different: {
-    title: "Outra abordagem:",
+    title: "Another approach:",
     caption:
-      "Quem cuida de você o ano inteiro merece um Natal com cuidado também. Kit Natal Lumi. #presentedenatal",
+      "Whoever takes care of you all year deserves some care for the holidays too. Lumi Holiday Kit. #holidaygift",
   },
 }
 
@@ -80,7 +80,7 @@ export default function RetryAndVersionsDemo() {
 
   return (
     <AgentMessage
-      agentName="Revisor de textos"
+      agentName="Copy editor"
       className="w-full max-w-xl"
       dimmed={generating}
       actions={
@@ -95,7 +95,9 @@ export default function RetryAndVersionsDemo() {
           <RetryAction
             onRetry={() => setRequest("again")}
             onRetryWith={setRequest}
-            disabledReason={generating ? "Gerando outra versão" : undefined}
+            disabledReason={
+              generating ? "Generating another version" : undefined
+            }
           />
         </MessageActions>
       }

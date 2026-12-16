@@ -8,26 +8,26 @@ export default function ChangeDiffDemo() {
       className="w-full max-w-xl"
       kind="text"
       verb={{
-        running: "Alterando a legenda do",
-        done: "Alterou a legenda do",
-        failed: "Alterar a legenda do",
+        running: "Changing the caption of the",
+        done: "Changed the caption of the",
+        failed: "Change the caption of the",
       }}
-      object="Carrossel Kit Natal"
+      object="Holiday Kit carousel"
       objectIcon={IconPhoto}
       tally={
         <>
           <span className="text-status-success-text">+2</span> hashtags
         </>
       }
-      title="Alterou a legenda do Carrossel Kit Natal, mais 2 hashtags"
+      title="Changed the caption of the Holiday Kit carousel, plus 2 hashtags"
       defaultOpen
       text={{
-        before: ["Presente ", { removed: "perfeito para" }, " quem você ama."],
+        before: ["A gift ", { removed: "perfect for" }, " the ones you love."],
         after: [
-          "Presente ",
-          { added: "que cuida de" },
-          " quem você ama. ",
-          { added: "#presentedenatal #lumicosmeticos" },
+          "A gift ",
+          { added: "that cares for" },
+          " the ones you love. ",
+          { added: "#holidaygift #lumicosmetics" },
         ],
       }}
     />

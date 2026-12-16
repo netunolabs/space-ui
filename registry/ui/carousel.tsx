@@ -17,17 +17,16 @@ import {
   Carousel as CarouselPrimitive,
   CarouselViewport as CarouselViewportPrimitive,
 } from "@ui-sdk/react/carousel"
-import { mergeProps, renderElement } from "@ui-sdk/react/primitive"
 import { cn } from "cn"
-import * as React from "react"
+import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
 import { buttonVariants } from "./button"
 
-/* Os botões não têm posição: quem monta põe em linha com o viewport ou por cima dele, com `absolute`. */
+/* The buttons have no position: place them in line with the viewport or over it, with `absolute`. */
 
-/* O ui-sdk descreve a região como "carousel", em inglês, e só o elemento do `render` passa por cima; "slide" vale em pt-BR. */
+/* The ui-sdk describes the region as "carousel" and each slide as "slide"; only the `render` element can override it. */
 function Carousel({
   className,
   render,
@@ -37,10 +36,8 @@ function Carousel({
     <CarouselPrimitive
       render={
         render ?? (
-          // biome-ignore lint/a11y/useAriaPropsSupportedByRole: o ui-sdk põe role="region" nesta raiz quando ativa
-          <div
-            aria-roledescription={props.disabled ? undefined : "carrossel"}
-          />
+          // biome-ignore lint/a11y/useAriaPropsSupportedByRole: the ui-sdk sets role="region" on this root when active
+          <div aria-roledescription={props.disabled ? undefined : "carousel"} />
         )
       }
       className={partClass("group/carousel relative", className)}
@@ -64,82 +61,29 @@ function CarouselViewport({
   )
 }
 
-const SlideCount = React.createContext<{
-  total: number
-  add: () => () => void
-} | null>(null)
-
-/* O espaço entre slides é o `gap` daqui: com mais de um por vez, desconte-o da largura do slide. */
+/* The space between slides is the `gap` here: with more than one at a time, subtract it from the slide width. */
 function CarouselContent({
   className,
   ...props
 }: React.ComponentProps<typeof CarouselContentPrimitive>) {
-  const [total, setTotal] = React.useState(0)
-  const add = React.useCallback(() => {
-    setTotal((count) => count + 1)
-    return () => setTotal((count) => count - 1)
-  }, [])
-  const count = React.useMemo(() => ({ total, add }), [total, add])
   return (
-    <SlideCount value={count}>
-      <CarouselContentPrimitive
-        className={partClass(
-          "gap-4 data-[orientation=vertical]:h-full",
-          className,
-        )}
-        {...props}
-      />
-    </SlideCount>
+    <CarouselContentPrimitive
+      className={partClass(
+        "gap-4 data-[orientation=vertical]:h-full",
+        className,
+      )}
+      {...props}
+    />
   )
 }
 
-const sdkSlideName = /^\d+ of \d+$/
-const ownSlideName = /^\d+ de \d+$/
-
-/* O ui-sdk reescreve "N of M" quando a ordem muda se o slide montou sem `aria-label`; o observer devolve o "N de M" que estava antes. */
-function keepName(el: HTMLElement | null) {
-  if (!el) return
-  const observer = new MutationObserver((records) => {
-    const current = el.getAttribute("aria-label")
-    if (!current || !sdkSlideName.test(current)) return
-    const before = records
-      .map((record) => record.oldValue)
-      .reverse()
-      .find((value) => value && ownSlideName.test(value))
-    if (before) el.setAttribute("aria-label", before)
-  })
-  observer.observe(el, {
-    attributeFilter: ["aria-label"],
-    attributeOldValue: true,
-  })
-  return () => observer.disconnect()
-}
-
-/* Sem nome, o slide se chama "N de M": a posição vem do ui-sdk e o total, da contagem do `CarouselContent`. */
+/* Unnamed, a slide is called "N of M". */
 function CarouselItem({
   className,
-  render,
   ...props
 }: React.ComponentProps<typeof CarouselItemPrimitive>) {
-  const count = React.use(SlideCount)
-  const add = count?.add
-  React.useLayoutEffect(() => add?.(), [add])
-  const total = count?.total ?? 0
-  const named =
-    props["aria-label"] !== undefined || props["aria-labelledby"] !== undefined
-  const withName: typeof render = (itemProps, state) => {
-    const label =
-      itemProps.role && state.index >= 0 && state.index < total
-        ? `${state.index + 1} de ${total}`
-        : undefined
-    const next = mergeProps(itemProps, { "aria-label": label, ref: keepName })
-    return typeof render === "function"
-      ? render(next, state)
-      : renderElement("div", next, render, state)
-  }
   return (
     <CarouselItemPrimitive
-      render={named || !count ? render : withName}
       className={partClass("min-w-0 basis-full", className)}
       {...props}
     />
@@ -159,7 +103,7 @@ const stepButton = cn(
 function CarouselPrevious({
   className,
   children,
-  "aria-label": label = "Slide anterior",
+  "aria-label": label = "Previous slide",
   ...props
 }: React.ComponentProps<typeof CarouselPreviousPrimitive>) {
   return (
@@ -176,7 +120,7 @@ function CarouselPrevious({
 function CarouselNext({
   className,
   children,
-  "aria-label": label = "Próximo slide",
+  "aria-label": label = "Next slide",
   ...props
 }: React.ComponentProps<typeof CarouselNextPrimitive>) {
   return (
@@ -205,7 +149,7 @@ function CarouselIndicatorGroup({
   )
 }
 
-/* O ponto é o `::after` de um botão de 24px, o alvo mínimo de toque; sem nome, ele se chama "Página N". */
+/* The dot is the `::after` of a 24px button, the minimum touch target; unnamed, it is called "Page N". */
 function CarouselIndicator({
   className,
   children,
@@ -220,12 +164,12 @@ function CarouselIndicator({
       {...props}
     >
       {children ??
-        ((state) => <span className="sr-only">Página {state.page || ""}</span>)}
+        ((state) => <span className="sr-only">Page {state.page || ""}</span>)}
     </CarouselIndicatorPrimitive>
   )
 }
 
-/* O nome diz o que o clique faz: pausar enquanto gira, girar enquanto parado. */
+/* The name says what the click does: pause while rotating, rotate while stopped. */
 function CarouselPlayToggle({
   className,
   children,
@@ -241,12 +185,12 @@ function CarouselPlayToggle({
           state.playing ? (
             <>
               <IconPlayerPauseFilled aria-hidden="true" />
-              <span className="sr-only">Pausar a rotação</span>
+              <span className="sr-only">Pause the rotation</span>
             </>
           ) : (
             <>
               <IconPlayerPlayFilled aria-hidden="true" />
-              <span className="sr-only">Girar os slides</span>
+              <span className="sr-only">Rotate the slides</span>
             </>
           ))}
     </CarouselPlayTogglePrimitive>

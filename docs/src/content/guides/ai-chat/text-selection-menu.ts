@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "while-working",
       title: "While the agent works",
       description:
-        '`disabledActions` turns an action off and gives the reason, shown on hover. Here "Pedir ajuste" waits for the agent to finish, while "Citar na conversa" and "Copiar" still work. Turn the switch off and select again to ask for an adjustment.',
+        '`disabledActions` turns an action off and gives the reason, shown on hover. Here "Request changes" waits for the agent to finish, while "Quote in the conversation" and "Copy" still work. Turn the switch off and select again to ask for a change.',
     },
     {
       id: "touch",
       title: "On touch screens",
       description:
-        '`touch` opens the menu 24px below the last selected line, away from the system\'s handles, with 36px buttons and "Citar" for short. Without it, the menu follows the last pointer used in the area. `onCopy` gets the text "Copiar" put on the clipboard.',
+        '`touch` opens the menu 24px below the last selected line, away from the system\'s handles, with 36px buttons and "Quote" for short. Without it, the menu follows the last pointer used in the area. `onCopy` gets the text "Copy" put on the clipboard.',
     },
   ],
   api: [
@@ -31,25 +31,25 @@ export const guide: Guide = {
           name: "onQuote",
           type: "(text: string) => void",
           description:
-            '"Citar na conversa": gets the passage as plain text, for the app to quote it in the composer.',
+            '"Quote in the conversation": gets the passage as plain text, for the app to quote it in the composer.',
         },
         {
           name: "onAdjust",
           type: "(text: string) => void",
           description:
-            '"Pedir ajuste": gets the passage, for the app to quote it in the composer with a request such as "Ajuste este trecho: ".',
+            '"Request changes": gets the passage, for the app to quote it in the composer with a request such as "Change this excerpt: ".',
         },
         {
           name: "onCopy",
           type: "(text: string) => void",
           description:
-            '"Copiar" puts the passage on the clipboard by itself; this runs after it worked.',
+            '"Copy" puts the passage on the clipboard by itself; this runs after it worked.',
         },
         {
           name: "disabledActions",
           type: 'Partial<Record<"quote" | "adjust" | "copy", string>>',
           description:
-            'Actions to turn off, each with the reason shown on hover, such as `{ adjust: "Espere o agente terminar" }`.',
+            'Actions to turn off, each with the reason shown on hover, such as `{ adjust: "Wait for the agent to finish" }`.',
         },
         {
           name: "touch",
@@ -66,10 +66,10 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The menu is a toolbar named "Ações do trecho": one Tab stop, after the text, with the arrow keys moving between its buttons. Opening it does not take focus from where it is.',
+    'The menu is a toolbar named "Excerpt actions": one Tab stop, after the text, with the arrow keys moving between its buttons. Opening it does not take focus from where it is.',
     "A turned-off action stays focusable with `aria-disabled` and does nothing when pressed; its reason is in the `title`.",
     "Escape closes the menu and clears the selection. If focus was in the menu, it goes back to where it was before, or to the reply area.",
-    'After an action the menu closes, and a polite live region says "Trecho citado", "Trecho citado com pedido de ajuste" or "Trecho copiado".',
+    'After an action the menu closes, and a polite live region says "Excerpt quoted", "Excerpt quoted with a change request" or "Excerpt copied".',
     "Pressing a menu button with the mouse keeps the selection, and the menu also closes on a click outside or when the passage scrolls out of view.",
     "The menu's fade and scale are off under reduced motion.",
   ],

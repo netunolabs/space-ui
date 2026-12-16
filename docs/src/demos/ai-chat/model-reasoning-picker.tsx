@@ -11,27 +11,27 @@ const models: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Melhor para estratégia e textos longos",
+    description: "Best for strategy and long texts",
   },
   {
     value: "sonnet-4.6",
     name: "Sonnet 4.6",
-    description: "Equilíbrio entre qualidade e velocidade",
+    description: "Balance between quality and speed",
   },
-  { value: "haiku-4.5", name: "Haiku 4.5", description: "Respostas rápidas" },
+  { value: "haiku-4.5", name: "Haiku 4.5", description: "Quick replies" },
 ]
 
 const moreModels: ModelOption[] = [
   {
     value: "opus-4.6",
     name: "Opus 4.6",
-    description: "A versão anterior do Opus",
+    description: "The previous Opus version",
   },
   {
     value: "opus-5.5-max",
     name: "Opus 5.5 Max",
-    description: "Contexto maior para relatórios do ano",
-    disabledReason: "Disponível no plano Pro",
+    description: "Larger context for yearly reports",
+    disabledReason: "Available on the Pro plan",
   },
 ]
 
@@ -42,8 +42,8 @@ export default function ModelReasoningPickerDemo() {
   return (
     <div className="w-full max-w-2xl pt-56">
       <Composer
-        label="Mensagem para Mídia paga"
-        placeholder="Peça algo à Mídia paga"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something"
         start={
           <ModelPicker
             models={models}

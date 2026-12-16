@@ -11,11 +11,11 @@ import {
 import { Button } from "@/components/ui/button"
 
 const report = [
-  "Relatório de dezembro do Instagram da Lumi, até o dia 14.",
-  "O alcance somou 182 mil contas, 23% acima de novembro. Os Reels do Kit Natal responderam por quase metade disso, com destaque para o tutorial de embrulho.",
-  "Os salvamentos subiram mais que o alcance: 4,1 mil, contra 2,6 mil no mês passado. Os carrosséis de presente por faixa de preço são o formato mais salvo.",
-  "Os comentários pedindo preço e prazo de entrega dobraram. Respondi 318 deles, e 12 dúvidas de troca foram para o atendimento.",
-  "Para a segunda quinzena, sugiro repetir o carrossel de presentes até o dia 20 e trocar para conteúdo de ano-novo depois do Natal.",
+  "December report for Lumi's Instagram, up to the 14th.",
+  "Reach added up to 182K accounts, 23% above November. The Holiday Kit Reels made up almost half of that, led by the gift wrapping tutorial.",
+  "Saves rose more than reach: 4.1K, against 2.6K last month. The gift carousels by price range are the most saved format.",
+  "Comments asking about price and delivery time doubled. I replied to 318 of them, and 12 exchange questions went to support.",
+  "For the second half of the month, I suggest repeating the gift carousel until the 20th and switching to New Year content after the holidays.",
 ].join("\n\n")
 
 const asParagraph = (markdown: string) => <p>{markdown}</p>
@@ -46,9 +46,9 @@ export default function StreamingMarkdownFollowEnd() {
       <div className="relative w-full">
         <section
           ref={viewportRef}
-          aria-label="Prévia do relatório de dezembro"
+          aria-label="Preview of the December report"
           aria-busy={streaming}
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: a prévia rola pelo teclado, e o botão devolve o foco a ela
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: the preview scrolls by keyboard, and the button returns the focus to it
           tabIndex={0}
           className="h-56 overflow-y-auto rounded-xl bg-background p-4 ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
@@ -77,7 +77,7 @@ export default function StreamingMarkdownFollowEnd() {
         }}
       >
         <IconRefresh aria-hidden="true" />
-        Gerar de novo
+        Generate again
       </Button>
     </div>
   )

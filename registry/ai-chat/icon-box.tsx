@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import type * as React from "react"
 
-/* O glifo tem 16px e ocupa 14px na linha: o ícone fica do tamanho da caixa-alta do texto. */
+/* The glyph is 16px and takes 14px in the line: the icon matches the cap height of the text. */
 const iconBoxVariants = cva(
   "inline-grid size-3.5 shrink-0 place-items-center [&>svg]:size-4 [&>svg]:shrink-0",
   {
@@ -25,10 +25,10 @@ const iconBoxVariants = cva(
 type IconBoxTone = NonNullable<VariantProps<typeof iconBoxVariants>["tone"]>
 
 type IconBoxProps = React.ComponentProps<"span"> & {
-  /** Um ícone do Tabler. Sem ele, o filho ocupa a caixa (ShineIcon, Spinner, AgentAvatar). */
+  /** A Tabler icon. Without it, the child fills the box (ShineIcon, Spinner, AgentAvatar). */
   icon?: Icon
   tone?: IconBoxTone
-  /** Por padrão 1,75, o traço dos ícones do chat. */
+  /** Defaults to 1.75, the stroke of the chat icons. */
   stroke?: number
 }
 

@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "thinking",
       title: "While the model thinks",
       description:
-        'Pass the reasoning that is arriving in `reasoning` and the line becomes "Pensando…", which the person can open. It stays closed until they do. When the thinking ends, add a `ReasoningRow` for it to the conversation and drop `reasoning`: the line goes back to "Trabalhando…".',
+        'Pass the reasoning that is arriving in `reasoning` and the line becomes "Thinking…", which the person can open. It stays closed until they do. When the thinking ends, add a `ReasoningRow` for it to the conversation and drop `reasoning`: the line goes back to "Working…".',
     },
     {
       id: "visibility",
       title: "Only when nothing else shows the work",
       description:
-        'Hide it with `visible={false}` while the last row already shows the verb, and when the answer arrives. `label` says what the agent waits for, such as "Esperando o Meta Ads confirmar…". `announcement` is heard once per `turnId`, not at every step.',
+        'Hide it with `visible={false}` while the last row already shows the verb, and when the answer arrives. `label` says what the agent waits for, such as "Waiting for Meta Ads to confirm…". `announcement` is heard once per `turnId`, not at every step.',
     },
     {
       id: "delayed",
@@ -37,28 +37,28 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Trabalhando…"',
+          default: '"Working…"',
           description:
-            'What the line says, such as what the agent is waiting for: "Esperando o Meta Ads responder…".',
+            'What the line says, such as what the agent is waiting for: "Waiting for Meta Ads to respond…".',
         },
         {
           name: "stopping",
           type: "boolean",
           default: "false",
           description:
-            'After the person asks to stop, until the agent confirms: "Parada pedida" with a stop icon. It takes over `label` and `reasoning`.',
+            'After the person asks to stop, until the agent confirms: "Stop requested" with a stop icon. It takes over `label` and `reasoning`.',
         },
         {
           name: "reasoning",
           type: "ReactNode",
           description:
-            'The reasoning that is arriving. The line becomes a "Pensando…" row that opens to it.',
+            'The reasoning that is arriving. The line becomes a "Thinking…" row that opens to it.',
         },
         {
           name: "reasoningStartedAt",
           type: "string | number | Date",
           description:
-            'When the reasoning started. The time of "Pensando…" shows from 2 s.',
+            'When the reasoning started. The time of "Thinking…" shows from 2 s.',
         },
         {
           name: "reasoningOpen",
@@ -82,7 +82,7 @@ export const guide: Guide = {
           name: "announcement",
           type: "string",
           description:
-            'What screen readers hear when the line shows, such as "Mídia paga está trabalhando". Each text is heard once per `turnId`.',
+            'What screen readers hear when the line shows, such as "Paid media is working". Each text is heard once per `turnId`.',
         },
         {
           name: "turnId",
@@ -97,7 +97,7 @@ export const guide: Guide = {
     "The line is text with a shine, never a spinner. With reduced motion the shine stops and the line shows and hides without animation.",
     "Hidden, it has `aria-hidden` and `inert` and no height, so it is out of the accessibility tree and the Tab order.",
     "`announcement` goes through a polite `status` region once per `turnId`. Hiding the line empties the region, and showing it again in the same turn does not repeat it.",
-    'With `reasoning`, the line is a "Pensando…" `button` with `aria-expanded`, and Enter or Space opens and closes it.',
-    'While stopping, the stop icon is hidden from screen readers and the words "Parada pedida" say it.',
+    'With `reasoning`, the line is a "Thinking…" `button` with `aria-expanded`, and Enter or Space opens and closes it.',
+    'While stopping, the stop icon is hidden from screen readers and the words "Stop requested" say it.',
   ],
 }

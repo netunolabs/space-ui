@@ -4,8 +4,8 @@ import { type Icon, IconLoader2, type TablerIcon } from "@tabler/icons-react"
 import { cn } from "cn"
 import * as React from "react"
 
-/* `reduced-motion:` (space-ui.css) para tudo com o `prefers-reduced-motion` ou com
-   `data-motion="reduce"` num ancestral. `data-paused` congela fora da tela. */
+/* `reduced-motion:` (space-ui.css) covers `prefers-reduced-motion` and an ancestor with
+   `data-motion="reduce"`. `data-paused` freezes it off screen. */
 
 type Listener = (visible: boolean) => void
 const listeners = new Map<Element, Listener>()
@@ -24,7 +24,7 @@ function observe(node: Element, listener: Listener) {
   }
 }
 
-/* Pausa fora da tela ou com a aba escondida; desligado, não observa nada. */
+/* Pauses off screen or when the tab is hidden; turned off, it observes nothing. */
 function useMotionPause<T extends Element>(enabled = true) {
   const [node, setNode] = React.useState<T | null>(null)
   const [paused, setPaused] = React.useState(false)
@@ -48,7 +48,7 @@ function useMotionPause<T extends Element>(enabled = true) {
   return [setNode, paused || undefined] as const
 }
 
-/* As classes de quem pausa: a própria animação ou a de um filho. */
+/* The classes of whoever pauses: its own animation or a child's. */
 const pausable =
   "data-paused:[animation-play-state:paused] in-data-paused:[animation-play-state:paused]"
 
@@ -59,7 +59,7 @@ const shineText = cn(
 )
 
 type ShineTextProps = Omit<React.ComponentProps<"span">, "ref"> & {
-  /** Desligado, é um texto comum: a linha que terminou para de brilhar. */
+  /** Turned off, it is plain text: a finished row stops shining. */
   active?: boolean
 }
 
@@ -127,11 +127,11 @@ function Spinner({ stroke = 1.75, className }: GlyphProps) {
 }
 
 type SweepBarProps = Omit<React.ComponentProps<"div">, "ref" | "children"> & {
-  /** O que está acontecendo, para o leitor de tela: "Enviando 3 imagens". */
+  /** What is happening, for screen readers: "Sending 3 images". */
   label: string
 }
 
-/* Sem `aria-valuenow`: o progressbar é indeterminado. */
+/* No `aria-valuenow`: the progressbar is indeterminate. */
 function SweepBar({ label, className, ...props }: SweepBarProps) {
   const [ref, paused] = useMotionPause<HTMLDivElement>()
   return (
@@ -159,11 +159,11 @@ function SweepBar({ label, className, ...props }: SweepBarProps) {
 }
 
 type SkeletonProps = Omit<React.ComponentProps<"span">, "ref" | "children"> & {
-  /** `pulse` para linhas de texto; `shimmer`, a faixa que passa sobre o recuado, para mídia e cartões. */
+  /** `pulse` for text lines; `shimmer`, the band that sweeps over the recessed surface, for media and cards. */
   variant?: "pulse" | "shimmer"
 }
 
-/* O esqueleto é mudo: quem o usa dá o `aria-label` ao conjunto. */
+/* The skeleton is silent: whoever uses it gives the set an `aria-label`. */
 function Skeleton({ variant = "pulse", className, ...props }: SkeletonProps) {
   const [ref, paused] = useMotionPause<HTMLSpanElement>()
   const shimmer = variant === "shimmer"

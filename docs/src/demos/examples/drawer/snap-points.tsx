@@ -11,9 +11,9 @@ import {
 
 const comments = [
   { author: "@marina.f", text: "Is the linen dress available in green?" },
-  { author: "@joao_p", text: "Do you ship to Portugal?" },
+  { author: "@john_p", text: "Do you ship to Portugal?" },
   { author: "@lu.costa", text: "Loved the second photo!" },
-  { author: "@ateliecasa", text: "What’s the fabric weight?" },
+  { author: "@homestudio", text: "What’s the fabric weight?" },
   { author: "@rafa.mendes", text: "Any discount for two pieces?" },
   { author: "@bia_s", text: "When does the sale end?" },
   { author: "@carol.art", text: "Can I pick it up at the store?" },

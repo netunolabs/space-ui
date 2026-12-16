@@ -15,60 +15,60 @@ import {
 
 const topics: ContentIdea[] = [
   {
-    id: "ultima-hora",
-    title: "Presentes de última hora",
+    id: "last-minute",
+    title: "Last-minute gifts",
     reason:
-      "Buscas por “presente de última hora” sobem toda semana antes do Natal, e a Lumi entrega em 2 dias úteis.",
+      "Searches for “last-minute gift” go up every week before the holidays, and Lumi delivers in 2 business days.",
     evidence: [
-      { icon: IconTrendingUp, label: "buscas +340% em 7 dias", source: 1 },
-      { icon: IconUsers, label: "12 concorrentes postaram", source: 2 },
+      { icon: IconTrendingUp, label: "searches +340% in 7 days", source: 1 },
+      { icon: IconUsers, label: "12 competitors posted", source: 2 },
     ],
     fit: "high",
     saved: false,
     discarded: false,
   },
   {
-    id: "amigo-secreto",
-    title: "Amigo secreto até R$ 100",
+    id: "secret-santa",
+    title: "Secret Santa up to $100",
     reason:
-      "O Kit Natal Mini custa R$ 89,90 e cabe no limite mais comum dos amigos secretos.",
+      "The Holiday Kit Mini costs $89.90 and fits the most common secret Santa limit.",
     evidence: [
-      { icon: IconSearch, label: "“amigo secreto até 100” +120%", source: 1 },
-      { icon: IconMessageCircle, label: "38 perguntas no direct", source: 2 },
+      { icon: IconSearch, label: "“secret santa under 100” +120%", source: 1 },
+      { icon: IconMessageCircle, label: "38 questions in DMs", source: 2 },
     ],
     fit: "high",
     saved: true,
     discarded: false,
   },
   {
-    id: "skincare-calor",
-    title: "Ritual de skincare para o calor",
+    id: "skincare-heat",
+    title: "Skincare ritual for the heat",
     reason:
-      "Dezembro com 34 °C em São Paulo: a rotina leve vira assunto e o hidratante sem óleo aparece.",
+      "December at 34 °C in São Paulo: a light routine becomes a topic and the oil-free moisturizer shows up.",
     evidence: [
-      { icon: IconSun, label: "onda de calor até dom, 20", source: 1 },
-      { icon: IconTrendingUp, label: "“skincare verão” +85%", source: 2 },
+      { icon: IconSun, label: "heat wave until Sun 20", source: 1 },
+      { icon: IconTrendingUp, label: "“summer skincare” +85%", source: 2 },
     ],
     fit: "medium",
     saved: false,
     discarded: false,
   },
   {
-    id: "grwm-reveillon",
-    title: "Get ready with me de Réveillon",
+    id: "grwm-new-year",
+    title: "New Year's Eve get ready with me",
     reason:
-      "Vídeos de preparação para a virada crescem no TikTok, mas o pico já passou.",
+      "Videos of people getting ready for New Year's Eve are growing on TikTok, but the peak has passed.",
     evidence: [
-      { icon: IconBrandTiktok, label: "4,1 mi de views na tag", source: 1 },
+      { icon: IconBrandTiktok, label: "4.1M views on the tag", source: 1 },
     ],
     fit: "medium",
-    cooling: "Em queda desde ontem: buscas caíram 28%",
+    cooling: "Falling since yesterday: searches down 28%",
     saved: false,
     discarded: false,
   },
   {
-    id: "embalagem",
-    title: "Embalagem de presente sustentável",
+    id: "packaging",
+    title: "Sustainable gift packaging",
     fit: "low",
     saved: false,
     discarded: true,

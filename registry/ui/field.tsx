@@ -13,10 +13,10 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* O ui-sdk liga rótulo, descrição e erro ao controle de dentro; o erro vem da
-   validação nativa e só aparece depois de um envio que falha. */
+/* The ui-sdk links label, description and error to the control inside; the error comes from
+   native validation and only shows after a failed submit. */
 
-/* Um Checkbox, Switch ou Radio filho direto fica na linha do rótulo, e a descrição começa sob o texto dele. */
+/* A Checkbox, Switch or Radio as a direct child sits on the label's line, and the description starts under its text. */
 const fieldBase = cn(
   "group/field flex w-full flex-col gap-2 data-disabled:opacity-60",
   "has-[>[data-slot=checkbox]]:flex-row has-[>[data-slot=checkbox]]:flex-wrap has-[>[data-slot=checkbox]]:items-center has-[>[data-slot=checkbox]]:*:data-[slot=field-description]:basis-full has-[>[data-slot=checkbox]]:*:data-[slot=field-description]:ps-6",
@@ -75,8 +75,8 @@ function FieldError({
   )
 }
 
-/* Para um controle que o ui-sdk não tem (um `<select>` nativo, por exemplo).
-   Um agente não consegue preencher um FieldControl: prefira os nossos. */
+/* For a control the ui-sdk doesn't have (a native `<select>`, for example).
+   An agent can't fill a FieldControl: prefer ours. */
 function FieldControl({
   className,
   ...props

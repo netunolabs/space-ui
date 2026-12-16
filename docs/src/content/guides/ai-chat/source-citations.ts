@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "account-data",
       title: "The account's own data",
       description:
-        '`kind: "internal"` marks data from the account, which has no public link. With `onOpenSource`, its row in the list becomes a button and its card gets "Abrir no painel", and both call the app; here they fill a panel under the message, which takes the focus and gives it back to the button that opened it on close. `defaultOpen` starts the list open.',
+        '`kind: "internal"` marks data from the account, which has no public link. With `onOpenSource`, its row in the list becomes a button and its card gets "Open in the panel", and both call the app; here they fill a panel under the message, which takes the focus and gives it back to the button that opened it on close. `defaultOpen` starts the list open.',
     },
     {
       id: "offline-source",
       title: "A link that went down",
       description:
-        '`offline` strikes the title and stops linking out. The card says the excerpt was read on the `readAt` date, the row says "Link fora do ar", and the number points to the row instead of the page.',
+        '`offline` strikes the title and stops linking out. The card says the excerpt was read on the `readAt` date, the row says "Link offline", and the number points to the row instead of the page.',
     },
     {
       id: "copy-with-sources",
@@ -57,7 +57,7 @@ export const guide: Guide = {
           name: "onOpenSource",
           type: "(source: CitationSource, number: number) => void",
           description:
-            'Opens an `internal` source in the app, such as a side panel. Without it, an internal source opens only through its `href`, as "Abrir".',
+            'Opens an `internal` source in the app, such as a side panel. Without it, an internal source opens only through its `href`, as "Open".',
         },
         {
           name: "children",
@@ -91,7 +91,7 @@ export const guide: Guide = {
       component: "CitationList",
       attributes: false,
       description:
-        'The "Fontes (n)" button at the end of the message, which opens the numbered list, one row per source. Pass it to the `sources` of `AgentMessage`.',
+        'The "Sources (n)" button at the end of the message, which opens the numbered list, one row per source. Pass it to the `sources` of `AgentMessage`.',
       props: [
         {
           name: "open",
@@ -140,7 +140,7 @@ export const guide: Guide = {
             {
               name: "internal",
               description:
-                'Data from the account, with a database glyph and "dados da conta" in its name. It opens through `onOpenSource`.',
+                'Data from the account, with a database glyph and "account data" in its name. It opens through `onOpenSource`.',
             },
           ],
         },
@@ -149,13 +149,13 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            "The domain, profile or tool, as in the list: `trends.google.com`, `@belezaemcasa`.",
+            "The domain, profile or tool, as in the list: `trends.google.com`, `@beautyathome`.",
         },
         {
           name: "origin",
           type: "string",
           description:
-            "The card's header when it differs from `site`, such as `Instagram · @belezaemcasa`.",
+            "The card's header when it differs from `site`, such as `Instagram · @beautyathome`.",
         },
         {
           name: "title",
@@ -173,7 +173,7 @@ export const guide: Guide = {
         {
           name: "metric",
           type: "string",
-          description: "A reach number, such as `1,2 mi visualizações`.",
+          description: "A reach number, such as `1.2M views`.",
         },
         {
           name: "excerpt",
@@ -201,7 +201,7 @@ export const guide: Guide = {
           name: "openLabel",
           type: "string",
           description:
-            'The text of the card\'s link, such as "Abrir no Instagram". By default "Abrir", or "Abrir no painel" for an internal source opened by `onOpenSource`.',
+            'The text of the card\'s link, such as "Open on Instagram". By default "Open", or "Open in the panel" for an internal source opened by `onOpenSource`.',
         },
         {
           name: "offline",
@@ -238,10 +238,10 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Each number is a link named after its source, such as "Fonte 1: trends.google.com, Buscas por kit presente skincare", with "link fora do ar" when it went down.',
-    'Keyboard focus opens the card like hover does, after 300 ms. Enter pins it, and a polite live region says "Fonte fixada".',
-    'The card is a group named "Fonte 1". Pinned, it has a "Fechar a fonte" button that returns focus to the number; Escape or a click outside also closes it.',
-    '"Fontes (n)" is a disclosure button with `aria-expanded`, and the sources are an ordered list. Links to other sites say "(abre numa aba nova)" to screen readers.',
+    'Each number is a link named after its source, such as "Source 1: trends.google.com, Searches for skincare gift set", with "link offline" when it went down.',
+    'Keyboard focus opens the card like hover does, after 300 ms. Enter pins it, and a polite live region says "Pinned source".',
+    'The card is a group named "Source 1". Pinned, it has a "Close the source" button that returns focus to the number; Escape or a click outside also closes it.',
+    '"Sources (n)" is a disclosure button with `aria-expanded`, and the sources are an ordered list. Links to other sites say "(opens in a new tab)" to screen readers.',
     "The card's fade and the chevron's turn are off under reduced motion.",
   ],
 }

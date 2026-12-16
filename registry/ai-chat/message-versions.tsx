@@ -33,49 +33,49 @@ type RetryModifier = {
   value: string
   label: string
   icon: Icon
-  /** O que o leitor de tela ouve ao escolher, como "Gerando uma versão mais curta". */
+  /** What the screen reader says after a pick, such as "Generating a shorter version". */
   announcement: string
 }
 
 const retryModifiers: RetryModifier[] = [
   {
     value: "shorter",
-    label: "Mais curto",
+    label: "Shorter",
     icon: IconTextDecrease,
-    announcement: "Gerando uma versão mais curta",
+    announcement: "Generating a shorter version",
   },
   {
     value: "longer",
-    label: "Mais longo",
+    label: "Longer",
     icon: IconTextIncrease,
-    announcement: "Gerando uma versão mais longa",
+    announcement: "Generating a longer version",
   },
   {
     value: "formal",
-    label: "Mais formal",
+    label: "More formal",
     icon: IconTie,
-    announcement: "Gerando uma versão mais formal",
+    announcement: "Generating a more formal version",
   },
   {
     value: "casual",
-    label: "Mais descontraído",
+    label: "More casual",
     icon: IconMoodSmile,
-    announcement: "Gerando uma versão mais descontraída",
+    announcement: "Generating a more casual version",
   },
   {
     value: "different",
-    label: "Outra abordagem",
+    label: "Another approach",
     icon: IconArrowsShuffle,
-    announcement: "Gerando outra abordagem",
+    announcement: "Generating another approach",
   },
 ]
 
 type RetryActionProps = {
   onRetry?: () => void
-  /** Tentar de novo com um ajuste: recebe o `value` do item ("shorter", "formal"…). Sem ele, não há a seta dos ajustes. */
+  /** Retry with a change: gets the item's `value` ("shorter", "formal"…). Without it, there is no arrow for changes. */
   onRetryWith?: (modifier: string) => void
   modifiers?: RetryModifier[]
-  /** Bloqueia os dois botões com o motivo no tooltip: "Espere o agente terminar". */
+  /** Blocks both buttons, with the reason in the tooltip: "Wait for the agent to finish". */
   disabledReason?: string
   menuOpen?: boolean
   defaultMenuOpen?: boolean
@@ -83,7 +83,7 @@ type RetryActionProps = {
   className?: string
 }
 
-/* Os dois segmentos acendem juntos no hover do par; o que está sob o cursor fica mais forte. */
+/* Both segments light up together when the pair is hovered; the one under the pointer is stronger. */
 const segment =
   "group-hover/split:not-aria-disabled:bg-accent group-hover/split:not-aria-disabled:text-foreground hover:not-aria-disabled:bg-state-active aria-expanded:bg-accent aria-expanded:text-foreground"
 
@@ -109,14 +109,14 @@ function RetryAction({
       className={cn("group/split inline-flex items-center", className)}
     >
       <MessageAction
-        label="Tentar de novo"
+        label="Try again"
         icon={IconRefresh}
         disabledReason={disabledReason}
         disabled={!onRetry}
         className={cn(onRetryWith && "rounded-r-none", segment)}
         onClick={() => {
           if (!onRetry) return
-          announce("Gerando outra versão")
+          announce("Generating another version")
           onRetry()
         }}
       />
@@ -132,8 +132,8 @@ function RetryAction({
             focusableWhenDisabled
             render={
               <MessageAction
-                label="Tentar de novo com ajuste"
-                tooltip="Ajustes"
+                label="Try again with a change"
+                tooltip="Changes"
                 icon={IconChevronDown}
                 disabledReason={disabledReason}
                 data-split="menu"
@@ -163,12 +163,12 @@ function RetryAction({
 }
 
 type VersionSwitcherProps = Omit<React.ComponentProps<"span">, "children"> & {
-  /** A versão à vista, contando de 0. */
+  /** The version in view, counting from 0. */
   value: number
   count: number
-  /** Sem ele, o seletor só mostra a versão: as setas ficam desligadas. */
+  /** Without it, the switcher only shows the version: the arrows are off. */
   onValueChange?: (value: number) => void
-  /** Uma versão nova está chegando: o contador gira e as setas param. */
+  /** A new version is on its way: the counter spins and the arrows stop. */
   generating?: boolean
 }
 
@@ -179,8 +179,8 @@ function isPlainAlt(event: KeyboardEvent) {
   return event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
 }
 
-/* Alt + ← → troca a versão com o foco na mensagem (o `article`); num campo, é andar por palavra.
-   Na ponta, a tecla para aqui: no Windows, é Voltar. */
+/* Alt + ← → switches versions with focus on the message (the `article`); in a field it moves by word.
+   At the end the key stops here: on Windows it means Back. */
 function useAltArrows(node: HTMLElement | null, step: (delta: number) => void) {
   React.useEffect(() => {
     const message = node?.closest("article")
@@ -215,7 +215,7 @@ function VersionSwitcher({
       const next = value + delta
       if (!onValueChange || generating || next < 0 || next >= count) return
       onValueChange(next)
-      announce(`Mostrando a versão ${next + 1} de ${count}`)
+      announce(`Showing version ${next + 1} of ${count}`)
     },
     [value, count, generating, onValueChange, announce],
   )
@@ -236,7 +236,7 @@ function VersionSwitcher({
       <IconAction
         size="xs"
         side="bottom"
-        label="Versão anterior"
+        label="Previous version"
         icon={IconChevronLeft}
         disabled={locked || value === 0}
         focusableWhenDisabled
@@ -254,12 +254,12 @@ function VersionSwitcher({
         {value + 1}/{count}
       </span>
       <span className="sr-only">
-        Versão {value + 1} de {count}
+        Version {value + 1} of {count}
       </span>
       <IconAction
         size="xs"
         side="bottom"
-        label="Próxima versão"
+        label="Next version"
         icon={IconChevronRight}
         disabled={locked || value === count - 1}
         focusableWhenDisabled

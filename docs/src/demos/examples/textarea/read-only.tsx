@@ -22,7 +22,7 @@ export default function TextareaReadOnly() {
           autoResize
           readOnly={locked}
           controller={caption}
-          defaultValue="Our summer drop is here: linen shirts in five colors, made in Ceará. Tap the link in bio before Sunday."
+          defaultValue="Our summer drop is here: linen shirts in five colors, made in Ceara. Tap the link in bio before Sunday."
         />
         <FieldDescription>
           {locked

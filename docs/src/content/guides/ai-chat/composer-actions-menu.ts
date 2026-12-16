@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "brand-library",
       title: "Your own picker for the brand library",
       description:
-        "`onSelect` gets the action, and \"Do banco da marca\" is yours to handle: here it opens a dialog, outside the composer's form, the chosen file joins the tray and the dialog's `finalFocus` puts the focus back in the editor. `actions` keeps only the items this agent uses.",
+        "`onSelect` gets the action, and \"From the brand library\" is yours to handle: here it opens a dialog, outside the composer's form, the chosen file joins the tray and the dialog's `finalFocus` puts the focus back in the editor. `actions` keeps only the items this agent uses.",
     },
     {
       id: "attachment-limit",
@@ -18,51 +18,51 @@ export const guide: Guide = {
       id: "start-a-plan",
       title: "Commands at the start of the request",
       description:
-        'Inside a `Composer`, "Começar um briefing" and "Pedir um plano antes" put their command at the start of the draft, replacing the one already there, and "Citar uma campanha ou post" types an @ at the caret, with a space after it when a word follows.',
+        'Inside a `Composer`, "Start a briefing" and "Ask for a plan first" put their command at the start of the draft, replacing the one already there, and "Mention a campaign or post" types an @ at the caret, with a space after it when a word follows.',
     },
   ],
   api: [
     {
       component: "ComposerMenu",
       description:
-        'The "+" at the start of the action row: attaching files, citing and starting a request in a mode. Inside a `Composer` it reaches the editor and `onFiles` by itself.',
+        'The "+" at the start of the action row: attaching files, mentioning and starting a request in a mode. Inside a `Composer` it reaches the editor and `onFiles` by itself.',
       props: [
         {
           name: "actions",
           type: "ComposerMenuAction[]",
           default: '["file", "media", "brand", "mention", "briefing", "plan"]',
           description:
-            "Which items show. They keep the catalog order, in two groups: attaching, then citing and modes.",
+            "Which items show. They keep the catalog order, in two groups: attaching, then mentioning and modes.",
           values: [
             {
               name: "file",
               description:
-                "Anexar arquivo: opens the system file picker; the files go to `onFiles`.",
+                "Attach file: opens the system file picker; the files go to `onFiles`.",
             },
             {
               name: "media",
               description:
-                "Foto ou vídeo: the same picker, limited to images and videos.",
+                "Photo or video: the same picker, limited to images and videos.",
             },
             {
               name: "brand",
               description:
-                "Do banco da marca: only calls `onSelect`, so your app opens its library.",
+                "From the brand library: only calls `onSelect`, so your app opens its library.",
             },
             {
               name: "mention",
               description:
-                "Citar uma campanha ou post: types an @ at the caret, with a space before it and after it when needed. A `MentionMenu` around the composer opens right away with its hint.",
+                "Mention a campaign or post: types an @ at the caret, with a space before it and after it when needed. A `MentionMenu` around the composer opens right away with its hint.",
             },
             {
               name: "briefing",
               description:
-                "Começar um briefing: starts the request with `/briefing `.",
+                "Start a briefing: starts the request with `/briefing `.",
             },
             {
               name: "plan",
               description:
-                "Pedir um plano antes: starts the request with `/plano `.",
+                "Ask for a plan first: starts the request with `/plan `.",
             },
           ],
         },
@@ -70,7 +70,7 @@ export const guide: Guide = {
           name: "disabledReasons",
           type: "Partial<Record<ComposerMenuAction, string>>",
           description:
-            'Blocks the items listed and says why, such as `{ media: "Limite de 10 anexos por mensagem" }`.',
+            'Blocks the items listed and says why, such as `{ media: "Limit of 10 attachments per message" }`.',
         },
         {
           name: "onSelect",
@@ -109,7 +109,7 @@ export const guide: Guide = {
             {
               name: "sheet",
               description:
-                'From the bottom of the screen, titled "Adicionar", with 44px items. Use it with `touch` on a phone.',
+                'From the bottom of the screen, titled "Add", with 44px items. Use it with `touch` on a phone.',
             },
             {
               name: "auto",
@@ -131,7 +131,7 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The + is a button named "Adicionar ao pedido" that opens a menu. The arrow keys move through the items, Enter chooses, and a separator splits attaching from citing and modes.',
+    'The + is a button named "Add to the request" that opens a menu. The arrow keys move through the items, Enter chooses, and a separator splits attaching from mentioning and modes.',
     "After a choice the focus goes back to the editor; Escape closes the menu and gives it back to the +.",
     "A blocked item stays in reach of the arrow keys with `aria-disabled`. Its reason is part of its accessible name and shows in a tooltip.",
     "File and media open the system picker in the same press, the gesture browsers require. The file inputs are hidden.",

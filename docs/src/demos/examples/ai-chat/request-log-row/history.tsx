@@ -14,15 +14,15 @@ const yesterday: PastRequest[] = [
   {
     id: "r1",
     status: "approved-session",
-    action: "responder as dúvidas de preço",
+    action: "reply to the price questions",
   },
-  { id: "r2", status: "approved", action: "agendar o Reels do Kit Natal" },
-  { id: "r3", status: "rejected", action: "pausar o conjunto Alcance amplo" },
+  { id: "r2", status: "approved", action: "schedule the Holiday Kit Reel" },
+  { id: "r3", status: "rejected", action: "pause the Broad reach ad set" },
   {
     id: "r4",
     status: "stopped",
-    action: "subir o lance do remarketing",
-    reason: "campanha pausada",
+    action: "raise the remarketing bid",
+    reason: "campaign paused",
   },
 ]
 

@@ -38,7 +38,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The name screen readers give the editor, such as "Mensagem para Mídia paga". The placeholder does not name it.',
+            'The name screen readers give the editor, such as "Message to Paid media". The placeholder does not name it.',
         },
         {
           name: "placeholder",
@@ -87,7 +87,7 @@ export const guide: Guide = {
           name: "onFiles",
           type: "(files: File[]) => void",
           description:
-            "Gets the files dropped, pasted or picked in the `ComposerMenu`. A pasted text of 5,000 characters or more arrives as the file `Texto colado.txt`. Without it, dropping and pasting files are off.",
+            "Gets the files dropped, pasted or picked in the `ComposerMenu`. A pasted text of 5,000 characters or more arrives as the file `Pasted text.txt`. Without it, dropping and pasting files are off.",
         },
         {
           name: "disabled",
@@ -141,7 +141,7 @@ export const guide: Guide = {
           name: "onCollapse",
           type: "() => void",
           description:
-            'Shows the "Recolher" button in the top corner, for your app to switch to the compact composer.',
+            'Shows the "Collapse" button in the top corner, for your app to switch to the compact composer.',
         },
         {
           name: "shortcut",
@@ -184,7 +184,7 @@ export const guide: Guide = {
           name: "insert",
           type: '(text: string, at?: "caret" | "start") => void',
           description:
-            'Types text into the draft as if typed, so ⌘Z undoes it, and focuses the editor. `"caret"`, the default, inserts at the caret with a space before when needed and one after when a word follows and the text does not end in one, leaving the caret right after the text, so a `MentionMenu` opens on an @; `"start"` puts it at the beginning, replacing a command already there, so `/briefing ` becomes `/plano `.',
+            'Types text into the draft as if typed, so ⌘Z undoes it, and focuses the editor. `"caret"`, the default, inserts at the caret with a space before when needed and one after when a word follows and the text does not end in one, leaving the caret right after the text, so a `MentionMenu` opens on an @; `"start"` puts it at the beginning, replacing a command already there, so `/briefing ` becomes `/plan `.',
         },
         {
           name: "editor",
@@ -212,6 +212,6 @@ export const guide: Guide = {
     "`shortcut` focuses the editor from anywhere and is set in `aria-keyshortcuts`. Holding ⌘ or Ctrl with the focus elsewhere shows the key in the corner.",
     "The action row has a polite live region the parts speak through: the send button turning into stop, the recording, an attachment ready or removed.",
     "While `overlay` covers the actions they are `inert`. When it leaves with the focus inside, the focus returns to the editor.",
-    'The drop area that reads "Solte para anexar" is hidden from screen readers; the same files also arrive by paste and by the "+" menu.',
+    'The drop area that reads "Drop to attach" is hidden from screen readers; the same files also arrive by paste and by the "+" menu.',
   ],
 }

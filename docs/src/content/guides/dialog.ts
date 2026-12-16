@@ -110,7 +110,7 @@ export const guide: Guide = {
           type: "boolean",
           default: "true",
           description:
-            'Shows the X in the corner. Its accessible name is "Fechar".',
+            'Shows the X in the corner. Its accessible name is "Close".',
         },
         {
           name: "showBackdrop",
@@ -194,7 +194,7 @@ export const guide: Guide = {
     'Opening moves focus to the first control, or to the panel with `initialFocus="content"`. Closing returns it to the trigger.',
     "Tab and Shift+Tab stay inside while it is modal, and the rest of the page is inert.",
     "Escape closes the topmost layer only, so a popover or menu inside closes before the dialog.",
-    'The close button in the corner is named "Fechar", in Portuguese like the rest of the kit: change it in `dialog.tsx` if your app speaks another language.',
+    'The close button in the corner is named "Close", in English like the rest of the kit: change it in `dialog.tsx` if your app speaks another language.',
     "While a `DialogClose` action runs, screen readers hear `pendingAnnouncement` after a second, and nothing but your code closes the dialog.",
     "The open and close animations turn off with reduced motion.",
   ],

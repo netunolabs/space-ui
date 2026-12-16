@@ -1,4 +1,4 @@
-// Junta os quadros num mp4 H.264: swift docs/film/encode.swift <pasta> <saida.mp4> <fps> <kbps>
+// Joins the frames into an H.264 mp4: swift docs/film/encode.swift <folder> <output.mp4> <fps> <kbps>
 import AVFoundation
 import CoreGraphics
 import ImageIO
@@ -10,7 +10,7 @@ func fail(_ message: String) -> Never {
 
 let args = CommandLine.arguments
 guard args.count == 5, let fps = Int32(args[3]), let kbps = Int(args[4]) else {
-  fail("uso: encode <pasta> <saida.mp4> <fps> <kbps>")
+  fail("usage: encode <folder> <output.mp4> <fps> <kbps>")
 }
 let folder = URL(fileURLWithPath: args[1])
 let output = URL(fileURLWithPath: args[2])
@@ -23,7 +23,7 @@ let frames = try FileManager.default
   .contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
   .filter { $0.pathExtension == "jpg" }
   .sorted { $0.lastPathComponent < $1.lastPathComponent }
-guard !frames.isEmpty else { fail("sem quadros em \(folder.path)") }
+guard !frames.isEmpty else { fail("no frames in \(folder.path)") }
 
 try? FileManager.default.removeItem(at: output)
 let writer = try AVAssetWriter(outputURL: output, fileType: .mp4)
@@ -61,7 +61,7 @@ writer.add(input)
 guard writer.startWriting() else { fail("\(writer.error!)") }
 writer.startSession(atSourceTime: .zero)
 
-// O navegador mostra BT.709 sem converter a curva: em sRGB, o verde sai igual ao da página.
+// The browser shows BT.709 without converting the curve: in sRGB, the green matches the page.
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 let layout = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
 
@@ -70,7 +70,7 @@ func load(_ url: URL) -> CGImage {
   return CGImageSourceCreateImageAtIndex(source, 0, nil)!
 }
 
-// O fim se dissolve no primeiro quadro: o vídeo recomeça sem corte.
+// The end dissolves into the first frame: the video loops without a cut.
 let opening = load(frames[0])
 let bounds = CGRect(x: 0, y: 0, width: width, height: height)
 
@@ -103,4 +103,4 @@ let done = DispatchSemaphore(value: 0)
 writer.finishWriting { done.signal() }
 done.wait()
 if writer.status != .completed { fail("\(writer.error!)") }
-print("\(frames.count) quadros em \(output.lastPathComponent)")
+print("\(frames.count) frames in \(output.lastPathComponent)")

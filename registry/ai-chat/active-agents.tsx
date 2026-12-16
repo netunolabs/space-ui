@@ -22,16 +22,16 @@ type ActiveAgentsProps = Omit<
   "ref" | "children"
 > & {
   agents: ActiveAgent[]
-  /** As perguntas que esperam resposta, em ordem. A respondida sai da lista. */
+  /** The questions waiting for an answer, in order. An answered one leaves the list. */
   questions?: AgentQuestion[]
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** A pergunta aberta no cartão; `null` mostra a lista dos agentes. */
+  /** The question open in the card; `null` shows the list of agents. */
   question?: string | null
   defaultQuestion?: string | null
   onQuestionChange?: (id: string | null) => void
-  /** As opções e o botão de responder da pergunta, em densidade compacta. */
+  /** The options and the answer button of the question, in compact density. */
   renderQuestion?: (question: AgentQuestion) => React.ReactNode
 }
 
@@ -81,7 +81,7 @@ function useActiveAgents(options: StateOptions) {
       : Math.min(gone, questions.length - 1)
   const shown = index >= 0 ? questions[index] : undefined
   const nameOf = (id: string) =>
-    agents.find((agent) => agent.id === id)?.name ?? "o agente"
+    agents.find((agent) => agent.id === id)?.name ?? "the agent"
 
   React.useEffect(() => {
     const target = focus.current
@@ -106,10 +106,10 @@ function useActiveAgents(options: StateOptions) {
     )
     if (fresh) {
       if (!open) setOpen(true)
-      announce(`${nameOf(fresh.agentId)} precisa de você.`)
+      announce(`${nameOf(fresh.agentId)} needs you.`)
     }
     if (!answered) return
-    announce(`Resposta enviada para ${nameOf(answered.agentId)}.`)
+    announce(`Answer sent to ${nameOf(answered.agentId)}.`)
     setCurrent(shown?.id ?? null)
     focus.current = shown ? "form" : "trigger"
   })
@@ -135,7 +135,7 @@ function useActiveAgents(options: StateOptions) {
   }
 }
 
-/* Os agentes que este chamou e as perguntas deles; uma pergunta nova abre o cartão. */
+/* The agents this one called in and their questions; a new question opens the card. */
 function ActiveAgents({
   agents,
   questions,

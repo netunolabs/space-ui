@@ -6,13 +6,13 @@ import * as React from "react"
 import { IconAction } from "./icon-action"
 
 type CopySuggestion = {
-  /** Único no texto: as decisões, o foco e a chave do React usam o id. */
+  /** Unique in the text: the decisions, the focus and the React key use the id. */
   id: string
-  /** O trecho que sai. */
+  /** The excerpt that goes out. */
   remove: string
-  /** O trecho que entra no lugar. */
+  /** The excerpt that takes its place. */
   insert: string
-  /** O motivo, como "Concordância" ou "Termo proibido: grátis". */
+  /** The reason, such as "Agreement" or "Banned term: free". */
   reason: string
 }
 
@@ -29,7 +29,7 @@ const suggestionsOf = (segments: CopySegment[]) =>
     (segment): segment is CopySuggestion => typeof segment !== "string",
   )
 
-/* O texto como fica: a sugestão pendente entra, como em "Texto final". */
+/* The text as it will be: the pending suggestion goes in, as in "Final text". */
 function resolveCopy(segments: CopySegment[], decisions: CopyDecisions) {
   return segments
     .map((segment) => {
@@ -67,14 +67,14 @@ function Change({
     )
   const open = () => onOpen(suggestion.id)
   return (
-    // biome-ignore lint/a11y/useSemanticElements: o <button> vira bloco e não quebra a linha no meio do texto
+    // biome-ignore lint/a11y/useSemanticElements: the <button> becomes a block and doesn't break the line mid-text
     <span
       ref={ref}
       data-slot="copy-change"
       data-active={active || undefined}
       role="button"
       tabIndex={0}
-      aria-description={`Sugestão: ${suggestion.reason}`}
+      aria-description={`Suggestion: ${suggestion.reason}`}
       onClick={open}
       onFocus={open}
       onKeyDown={(event) => {
@@ -87,7 +87,7 @@ function Change({
       <del className="mr-[3px] text-status-danger-text line-through">
         {suggestion.remove}
       </del>
-      <span className="sr-only">, trocar por </span>
+      <span className="sr-only">, replace with </span>
       <ins className="rounded-[3px] bg-status-success/12 px-px text-status-success-text underline decoration-1 underline-offset-3">
         {suggestion.insert}
       </ins>
@@ -102,7 +102,7 @@ type ChangeToolbarProps = {
   onDecide: (decision: CopyDecision) => void
 }
 
-/* Fica no DOM logo depois da mudança: o Tab vai dela para Aceitar e Recusar. */
+/* Sits in the DOM right after the change: Tab goes from it to Accept and Decline. */
 function ChangeToolbar({
   reason,
   anchor,
@@ -130,11 +130,11 @@ function ChangeToolbar({
     return () => window.removeEventListener("resize", place)
   }, [anchor, frame])
   return (
-    // biome-ignore lint/a11y/useSemanticElements: um <fieldset> é bloco e não cabe dentro do texto
+    // biome-ignore lint/a11y/useSemanticElements: a <fieldset> is a block and doesn't fit inside the text
     <span
       ref={ref}
       role="group"
-      aria-label="Sugestão"
+      aria-label="Suggestion"
       data-slot="copy-change-toolbar"
       style={spot}
       className="absolute z-10 flex items-center gap-0.5 rounded-lg bg-popover py-1 pr-1 pl-1.5 text-xs leading-5 shadow-popover"
@@ -144,7 +144,7 @@ function ChangeToolbar({
       </span>
       <IconAction
         size="xs"
-        label="Aceitar"
+        label="Accept"
         icon={IconCheck}
         shortcut="a"
         side="bottom"
@@ -152,7 +152,7 @@ function ChangeToolbar({
       />
       <IconAction
         size="xs"
-        label="Recusar"
+        label="Decline"
         icon={IconX}
         shortcut="r"
         side="bottom"

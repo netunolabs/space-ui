@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "attention",
       title: "A card that needs an answer",
       description:
-        '`variant="attention"` swaps the header icon for an amber dot with a halo. Press publish: the first try fails, `attentionTone="danger"` turns the dot red and a polite live region reads the error. The retry works: the card goes back to `default` with its icon, the same region confirms it, and Recomeçar brings the request back.',
+        '`variant="attention"` swaps the header icon for an amber dot with a halo. Press publish: the first try fails, `attentionTone="danger"` turns the dot red and a polite live region reads the error. The retry works: the card goes back to `default` with its icon, the same region confirms it, and Start over brings the request back.',
     },
     {
       id: "above-composer",
@@ -137,7 +137,7 @@ export const guide: Guide = {
   ],
   accessibility: [
     "The card has no role of its own; the title is plain text unless you put a heading inside `ChatCardTitle`.",
-    "The header icon and the `attention` dot are hidden from screen readers, so the title has to say what the card needs, such as “Aprovação necessária”.",
+    "The header icon and the `attention` dot are hidden from screen readers, so the title has to say what the card needs, such as “Approval needed”.",
     "A tone change says nothing on its own: put the error, and the confirmation when it works, in a polite live region that stays mounted, as in the example, so each one is read when it shows up. A new label on the focused button is not always read.",
     "Buttons that change state should stay mounted, as the publish button in the example does, so the focus is not lost.",
   ],

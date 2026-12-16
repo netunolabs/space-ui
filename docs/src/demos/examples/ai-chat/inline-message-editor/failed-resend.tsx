@@ -10,12 +10,12 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 async function saveEdit(attempt: number) {
   await wait(1200)
-  if (attempt === 1) throw new Error("A conexão caiu")
+  if (attempt === 1) throw new Error("The connection dropped")
 }
 
 export default function InlineMessageEditorFailedResend() {
   const [text, setText] = useState(
-    "Agenda os stories do Kit Natal para amanhã às 10h, 13h e 19h.",
+    "Schedule the Holiday Kit stories for tomorrow at 10:00, 13:00 and 19:00.",
   )
   const [editing, setEditing] = useState(false)
   const attempts = useRef(0)

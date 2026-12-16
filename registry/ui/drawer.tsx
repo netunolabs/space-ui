@@ -15,7 +15,7 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* A posição e o `translate` da folha e a opacidade do fundo são do ui-sdk: aqui só tamanho, superfície e cantos. */
+/* The sheet's position and `translate` and the backdrop's opacity come from the ui-sdk: here only size, surface and corners. */
 
 const Drawer = DrawerPrimitive
 const DrawerTrigger = DrawerTriggerPrimitive
@@ -43,9 +43,9 @@ const contentBase =
 type DrawerContentProps<Payload = unknown> = React.ComponentProps<
   typeof DrawerContentPrimitive<Payload>
 > & {
-  /** Coloca o `DrawerBackdrop` junto. Padrão: sim. */
+  /** Includes the `DrawerBackdrop`. Default: yes. */
   showBackdrop?: boolean
-  /** A barrinha no topo da folha de baixo, só visual. Com pontos de parada, use o `DrawerHandle` no lugar. */
+  /** The small bar at the top of the bottom sheet, visual only. With snap points, use `DrawerHandle` instead. */
   showGrip?: boolean
 }
 
@@ -82,11 +82,11 @@ function DrawerContent<Payload = unknown>({
   )
 }
 
-/* O botão da barrinha: o clique passa ao próximo ponto de parada, as setas, Home e End escolhem um. */
+/* The small bar's button: a click moves to the next snap point, and the arrows, Home and End pick one. */
 function DrawerHandle({
   className,
   children,
-  "aria-label": label = "Redimensionar",
+  "aria-label": label = "Resize",
   ...props
 }: React.ComponentProps<typeof DrawerHandlePrimitive>) {
   return (

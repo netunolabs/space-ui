@@ -183,7 +183,7 @@ export const guide: Guide = {
         {
           name: "emptyText",
           type: "string",
-          default: '"Nada encontrado."',
+          default: '"Nothing found."',
           description: "What the popup says when no suggestion matches.",
         },
         {
@@ -245,6 +245,6 @@ export const guide: Guide = {
     "Each token reads as its label followed by its description, such as its type, and inserting or removing one is announced.",
     "ArrowLeft and ArrowRight jump over a token in one press, and Backspace or Delete remove it as `tokenDeletion` says. Command or Ctrl + Z undoes, a whole token at a time.",
     "While the suggestions are open, the arrow keys move the highlight, Enter or Tab picks it and Escape closes the list; focus stays in the editor the whole time.",
-    'The remove × is hidden from screen readers, since Backspace does the same from the keyboard. The loading skeleton is a status named "Carregando sugestões", in Portuguese like the rest of the kit.',
+    'The remove × is hidden from screen readers, since Backspace does the same from the keyboard. The loading skeleton is a status named "Loading suggestions".',
   ],
 }

@@ -8,23 +8,23 @@ import {
 import { Button } from "@/components/ui/button"
 
 const firstDraft: CopySegment[] = [
-  "O sérum Vitamina C ",
+  "The Vitamin C serum ",
   {
-    id: "promessa",
-    remove: "acaba com as manchas",
-    insert: "ajuda a uniformizar o tom da pele",
-    reason: "Promessa de resultado proibida",
+    id: "promise",
+    remove: "gets rid of dark spots",
+    insert: "helps even out skin tone",
+    reason: "Banned promise of results",
   },
-  " em 4 semanas. Garanta o seu no link da bio.",
+  " in 4 weeks. Get yours through the link in bio.",
 ]
 
 const secondDraft: CopySegment[] = [
-  "O sérum Vitamina C ajuda a uniformizar o tom da pele em 4 semanas. ",
+  "The Vitamin C serum helps even out skin tone in 4 weeks. ",
   {
-    id: "chamada",
-    remove: "Clica no link!",
-    insert: "Garanta o seu no link da bio.",
-    reason: "Tom da marca",
+    id: "call-to-action",
+    remove: "Click the link!",
+    insert: "Get yours through the link in bio.",
+    reason: "Brand voice",
   },
 ]
 
@@ -44,7 +44,7 @@ export default function TextReviewPostChanged() {
   return (
     <div className="grid w-full max-w-2xl justify-items-start gap-2">
       <CopyReview
-        label="Revisão da legenda do sérum Vitamina C"
+        label="Review of the Vitamin C serum caption"
         segments={drafts[draft]}
         value={decisions}
         onValueChange={setDecisions}
@@ -53,7 +53,7 @@ export default function TextReviewPostChanged() {
         className="w-full"
       />
       <Button size="compact" variant="outline" onClick={() => setStale(true)}>
-        Editar a legenda do post
+        Edit the post caption
       </Button>
     </div>
   )

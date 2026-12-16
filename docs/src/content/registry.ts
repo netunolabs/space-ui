@@ -1,7 +1,7 @@
 import registry from "../../../registry.json"
 import { importPath, importStatement, moduleFile } from "./registry-files"
 
-// O selo "Ready" e o comando de instalação saem do registry.json gerado: a doc nunca anuncia um `shadcn add` que não existe.
+// The "Ready" badge and the install command come from the generated registry.json: the docs never show a `shadcn add` that doesn't exist.
 const items = new Map(registry.items.map((item) => [item.name, item]))
 
 export const inRegistry = (name: string | undefined): name is string =>

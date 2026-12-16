@@ -28,13 +28,13 @@ type Story = StoryObj<typeof meta>
 const surface =
   "grid w-[min(420px,calc(100vw-2rem))] gap-3 rounded-xl p-3 text-sm ring-1 ring-border"
 
-const SHORT = "Kit Natal: 48,2 mil de alcance"
+const SHORT = "Holiday Kit: 48.2K reach"
 const LONG =
-  "Kit Natal: 48,2 mil de alcance, CPA de R$ 12,40 e R$ 1.234,56 gastos em 3 campanhas do Meta Ads"
+  "Holiday Kit: 48.2K reach, CPA of $12.40 and $1,234.56 spent across 3 Meta Ads campaigns"
 
-/* O texto troca no mesmo nó: nem a caixa nem um filho mudam de tamanho, e só o MutationObserver percebe. */
+/* The text changes in the same node: neither the box nor a child changes size, and only the MutationObserver notices. */
 export const OverflowTextSwap: Story = {
-  name: "useOverflow com texto trocado no lugar",
+  name: "useOverflow with text swapped in place",
   render: function Render() {
     const [long, setLong] = React.useState(false)
     const [box, setBox] = React.useState<HTMLParagraphElement | null>(null)
@@ -49,8 +49,8 @@ export const OverflowTextSwap: Story = {
         >
           {long ? LONG : SHORT}
         </p>
-        <output aria-label="Medição" className="text-muted-foreground">
-          {overflows ? "Cortado" : "Cabe"}
+        <output aria-label="Measurement" className="text-muted-foreground">
+          {overflows ? "Cut off" : "Fits"}
         </output>
         <Button
           variant="raised"
@@ -58,30 +58,30 @@ export const OverflowTextSwap: Story = {
           className="justify-self-start"
           onClick={() => setLong((value) => !value)}
         >
-          Trocar o texto
+          Change the text
         </Button>
       </div>
     )
   },
   play: async ({ canvas }) => {
     const line = canvas.getByTestId("line")
-    const status = canvas.getByRole("status", { name: "Medição" })
-    const swap = canvas.getByRole("button", { name: "Trocar o texto" })
+    const status = canvas.getByRole("status", { name: "Measurement" })
+    const swap = canvas.getByRole("button", { name: "Change the text" })
     const node = line.firstChild
-    await expect(status).toHaveTextContent("Cabe")
+    await expect(status).toHaveTextContent("Fits")
     await userEvent.click(swap)
     await expect(line.firstChild).toBe(node)
-    await waitFor(() => expect(status).toHaveTextContent("Cortado"))
+    await waitFor(() => expect(status).toHaveTextContent("Cut off"))
     await expect(line).toHaveAttribute("data-overflow")
     await userEvent.click(swap)
-    await waitFor(() => expect(status).toHaveTextContent("Cabe"))
+    await waitFor(() => expect(status).toHaveTextContent("Fits"))
     swap.blur()
   },
 }
 
-const STEPS = ["rascunho", "agendado", "publicado"] as const
+const STEPS = ["draft", "scheduled", "published"] as const
 
-/* Roda depois do render em que o valor mudou, com o valor de antes; a montagem e um render sem troca ficam calados. */
+/* Runs after the render in which the value changed, with the previous value; mounting and a render without a change stay silent. */
 export const Change: Story = {
   name: "useChange",
   render: function Render() {
@@ -93,24 +93,24 @@ export const Change: Story = {
     )
     return (
       <div className={surface}>
-        <p className="text-foreground">Post do Kit Natal: {STEPS[step]}</p>
+        <p className="text-foreground">Holiday Kit post: {STEPS[step]}</p>
         <div className="flex gap-2">
           <Button
             variant="raised"
             size="compact"
             onClick={() => setStep((value) => Math.min(value + 1, 2))}
           >
-            Avançar
+            Advance
           </Button>
           <Button
             variant="quiet"
             size="compact"
             onClick={() => setRenders((count) => count + 1)}
           >
-            Renderizar de novo
+            Render again
           </Button>
         </div>
-        <ul aria-label="Trocas" className="grid gap-1 text-muted-foreground">
+        <ul aria-label="Changes" className="grid gap-1 text-muted-foreground">
           {log.map((line) => (
             <li key={line}>{line}</li>
           ))}
@@ -119,23 +119,21 @@ export const Change: Story = {
     )
   },
   play: async ({ canvas }) => {
-    const list = canvas.getByRole("list", { name: "Trocas" })
+    const list = canvas.getByRole("list", { name: "Changes" })
     await expect(list.children).toHaveLength(0)
-    await userEvent.click(canvas.getByRole("button", { name: "Avançar" }))
-    await expect(list).toHaveTextContent("rascunho → agendado")
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Renderizar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Advance" }))
+    await expect(list).toHaveTextContent("draft → scheduled")
+    await userEvent.click(canvas.getByRole("button", { name: "Render again" }))
     await expect(list.children).toHaveLength(1)
-    await userEvent.click(canvas.getByRole("button", { name: "Avançar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Advance" }))
     await expect(list.children).toHaveLength(2)
-    await expect(list.children[1]).toHaveTextContent("agendado → publicado")
+    await expect(list.children[1]).toHaveTextContent("scheduled → published")
   },
 }
 
 type Attempt = "failed" | "loading" | "ready"
 
-/* O botão some no clique e o foco cairia no body: ele vai à prévia enquanto carrega e volta ao botão se falhar de novo. */
+/* The button disappears on click and focus would fall to the body: it goes to the preview while loading and back if it fails again. */
 export const RetryFocus: Story = {
   name: "useRetryFocus",
   render: function Render() {
@@ -159,13 +157,13 @@ export const RetryFocus: Story = {
       <section
         ref={section}
         tabIndex={-1}
-        aria-label="Prévia de relatorio-dezembro.pdf"
+        aria-label="Preview of december-report.pdf"
         data-state={state}
         className={`${surface} outline-none focus-visible:ring-2 focus-visible:ring-ring`}
       >
         {state === "failed" && (
           <>
-            <p className="text-status-danger-text">Não deu para abrir.</p>
+            <p className="text-status-danger-text">Couldn't open it.</p>
             <Button
               ref={retry}
               variant="raised"
@@ -173,42 +171,36 @@ export const RetryFocus: Story = {
               className="justify-self-start"
               onClick={tryAgain}
             >
-              Tentar de novo
+              Try again
             </Button>
           </>
         )}
         {state === "loading" && (
-          <p className="text-muted-foreground">Abrindo o arquivo</p>
+          <p className="text-muted-foreground">Opening the file</p>
         )}
         {state === "ready" && (
-          <p className="text-foreground">Relatório de dezembro, 12 páginas.</p>
+          <p className="text-foreground">December report, 12 pages.</p>
         )}
       </section>
     )
   },
   play: async ({ canvas }) => {
     const section = canvas.getByRole("region", {
-      name: "Prévia de relatorio-dezembro.pdf",
+      name: "Preview of december-report.pdf",
     })
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await waitFor(() => expect(section).toHaveFocus())
     await waitFor(() =>
-      expect(
-        canvas.getByRole("button", { name: "Tentar de novo" }),
-      ).toHaveFocus(),
+      expect(canvas.getByRole("button", { name: "Try again" })).toHaveFocus(),
     )
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await waitFor(() => expect(section).toHaveAttribute("data-state", "ready"))
     await expect(section).toHaveFocus()
     section.blur()
   },
 }
 
-/* O ancestral que rola na vertical, pulando quem só corta (overflow-hidden); fora de uma caixa que rola, é a página. */
+/* The ancestor that scrolls vertically, skipping those that only clip (overflow-hidden); outside a scrolling box, it is the page. */
 export const ScrollParent: Story = {
   name: "scrollParent",
   render: function Render() {
@@ -217,39 +209,41 @@ export const ScrollParent: Story = {
     const [found, setFound] = React.useState({ inner: "", loose: "" })
     React.useLayoutEffect(() => {
       const name = (node: Element | null) =>
-        scrollParent(node)?.dataset.name ?? "a página"
+        scrollParent(node)?.dataset.name ?? "the page"
       setFound({ inner: name(inner.current), loose: name(loose.current) })
     }, [])
     return (
       <div className={surface}>
         <section
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: a caixa que rola precisa do foco para rolar pelo teclado.
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: the scroll box needs the focus to scroll by keyboard.
           tabIndex={0}
-          aria-label="Conversa com rolagem"
-          data-name="a conversa"
+          aria-label="Conversation with scrolling"
+          data-name="the conversation"
           className="h-24 overflow-y-auto rounded-lg p-2 ring-1 ring-border ring-inset"
         >
           <div className="overflow-hidden">
             <p className="h-40 text-muted-foreground">
-              <span ref={inner}>Divisor de novas mensagens</span>
+              <span ref={inner}>New messages divider</span>
             </p>
           </div>
         </section>
         <span ref={loose} className="text-muted-foreground">
-          Rodapé fora da conversa
+          Footer outside the conversation
         </span>
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 text-muted-foreground">
-          <dt>Divisor</dt>
+          <dt>Divider</dt>
           <dd data-testid="inner">{found.inner}</dd>
-          <dt>Rodapé</dt>
+          <dt>Footer</dt>
           <dd data-testid="loose">{found.loose}</dd>
         </dl>
       </div>
     )
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByTestId("inner")).toHaveTextContent("a conversa")
-    await expect(canvas.getByTestId("loose")).toHaveTextContent("a página")
+    await expect(canvas.getByTestId("inner")).toHaveTextContent(
+      "the conversation",
+    )
+    await expect(canvas.getByTestId("loose")).toHaveTextContent("the page")
     await expect(scrollParent(null)).toBeNull()
   },
 }
@@ -257,13 +251,13 @@ export const ScrollParent: Story = {
 type Post = { id: string; caption: string; date: string }
 
 const START: Post[] = [
-  { id: "kit", caption: "Kit Natal", date: "qui, 10 dez" },
-  { id: "serum", caption: "Sérum C", date: "sex, 11 dez" },
+  { id: "kit", caption: "Holiday Kit", date: "Thu, Dec 10" },
+  { id: "serum", caption: "Serum C", date: "Fri, Dec 11" },
 ]
 
 const NO_REMOVALS: string[] = []
 
-/* Com `key`, a cópia local só volta à prop quando a chave muda: trocar a legenda mantém o que se tirou, mudar o dia desfaz. */
+/* With `key`, the local copy only returns to the prop when the key changes: new captions keep removals, a new day undoes them. */
 function PlannedPosts({ posts }: { posts: Post[] }) {
   const signature = posts.map((post) => `${post.id} ${post.date}`).join("|")
   const [removed, setRemoved] = useSyncedState(NO_REMOVALS, {
@@ -271,7 +265,7 @@ function PlannedPosts({ posts }: { posts: Post[] }) {
   })
   const shown = posts.filter((post) => !removed.includes(post.id))
   return (
-    <ul aria-label="Posts planejados" className="grid gap-1">
+    <ul aria-label="Planned posts" className="grid gap-1">
       {shown.map((post) => (
         <li key={post.id} className="flex items-center gap-2 text-foreground">
           {post.caption} · {post.date}
@@ -281,7 +275,7 @@ function PlannedPosts({ posts }: { posts: Post[] }) {
             className="ml-auto"
             onClick={() => setRemoved((ids) => [...ids, post.id])}
           >
-            Tirar {post.caption}
+            Remove {post.caption}
           </Button>
         </li>
       ))}
@@ -290,7 +284,7 @@ function PlannedPosts({ posts }: { posts: Post[] }) {
 }
 
 export const SyncedStateKey: Story = {
-  name: "useSyncedState com key",
+  name: "useSyncedState with a key",
   render: function Render() {
     const [posts, setPosts] = React.useState(START)
     return (
@@ -306,7 +300,7 @@ export const SyncedStateKey: Story = {
               )
             }
           >
-            Trocar as legendas
+            Change the captions
           </Button>
           <Button
             variant="raised"
@@ -314,40 +308,40 @@ export const SyncedStateKey: Story = {
             onClick={() =>
               setPosts((list) =>
                 list.map((post) =>
-                  post.id === "serum" ? { ...post, date: "sáb, 12 dez" } : post,
+                  post.id === "serum" ? { ...post, date: "Sat, Dec 12" } : post,
                 ),
               )
             }
           >
-            Mudar o dia do Sérum
+            Change the Serum's day
           </Button>
         </div>
       </div>
     )
   },
   play: async ({ canvas }) => {
-    const list = canvas.getByRole("list", { name: "Posts planejados" })
+    const list = canvas.getByRole("list", { name: "Planned posts" })
     await userEvent.click(
-      canvas.getByRole("button", { name: "Tirar Kit Natal" }),
+      canvas.getByRole("button", { name: "Remove Holiday Kit" }),
     )
     await expect(list.children).toHaveLength(1)
     await userEvent.click(
-      canvas.getByRole("button", { name: "Trocar as legendas" }),
+      canvas.getByRole("button", { name: "Change the captions" }),
     )
     await expect(list.children).toHaveLength(1)
-    await expect(list).toHaveTextContent("Sérum C!")
+    await expect(list).toHaveTextContent("Serum C!")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Mudar o dia do Sérum" }),
+      canvas.getByRole("button", { name: "Change the Serum's day" }),
     )
     await expect(list.children).toHaveLength(2)
-    await expect(list).toHaveTextContent("Kit Natal!")
-    await expect(list).toHaveTextContent("sáb, 12 dez")
+    await expect(list).toHaveTextContent("Holiday Kit!")
+    await expect(list).toHaveTextContent("Sat, Dec 12")
   },
 }
 
 type CreativesProps = { value?: number; onChange?: (next: number) => void }
 
-/* O "+2" são duas atualizações em função no mesmo clique, como dois toques que chegam juntos. */
+/* The "+2" is two function updates in the same click, like two taps that arrive together. */
 function Creatives({ value, onChange }: CreativesProps) {
   const [count, setCount] = useControllableState({
     value,
@@ -361,8 +355,8 @@ function Creatives({ value, onChange }: CreativesProps) {
   return (
     <div className={surface}>
       <p className="text-foreground">
-        Criativos por conjunto:{" "}
-        <output aria-label="Criativos" className="tabular-nums">
+        Creatives per ad set:{" "}
+        <output aria-label="Creatives" className="tabular-nums">
           {count}
         </output>
       </p>
@@ -372,27 +366,27 @@ function Creatives({ value, onChange }: CreativesProps) {
         className="justify-self-start"
         onClick={addTwo}
       >
-        Somar 2 criativos
+        Add 2 creatives
       </Button>
     </div>
   )
 }
 
-/* Controlado, a segunda atualização do mesmo tique lê o valor que a primeira pediu, e o app recebe 2 e depois 3. */
+/* When controlled, the second update in the same tick reads the value the first one requested, and the app gets 2 and then 3. */
 export const ControllableSameTick: Story = {
-  name: "useControllableState controlado, duas mudanças no mesmo tique",
+  name: "useControllableState, controlled, two changes in the same tick",
   render: function Render() {
     const [count, setCount] = React.useState(1)
     return <Creatives value={count} onChange={setCount} />
   },
   play: async ({ canvas }) => {
-    const output = canvas.getByRole("status", { name: "Criativos" })
+    const output = canvas.getByRole("status", { name: "Creatives" })
     await userEvent.click(
-      canvas.getByRole("button", { name: "Somar 2 criativos" }),
+      canvas.getByRole("button", { name: "Add 2 creatives" }),
     )
     await expect(output).toHaveTextContent("3")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Somar 2 criativos" }),
+      canvas.getByRole("button", { name: "Add 2 creatives" }),
     )
     await expect(output).toHaveTextContent("5")
   },
@@ -400,14 +394,14 @@ export const ControllableSameTick: Story = {
 
 const refused = fn()
 
-/* O app recusa e nem renderiza de novo: no clique seguinte, a conta parte outra vez do valor que ele mostra, não do recusado. */
+/* The app refuses and doesn't even render again: on the next click, the count starts from the value it shows, not the refused one. */
 export const ControllableRefused: Story = {
-  name: "useControllableState com o valor recusado pelo app",
+  name: "useControllableState with the value refused by the app",
   render: () => <Creatives value={1} onChange={refused} />,
   play: async ({ canvas }) => {
     refused.mockClear()
-    const output = canvas.getByRole("status", { name: "Criativos" })
-    const add = canvas.getByRole("button", { name: "Somar 2 criativos" })
+    const output = canvas.getByRole("status", { name: "Creatives" })
+    const add = canvas.getByRole("button", { name: "Add 2 creatives" })
     await userEvent.click(add)
     await expect(refused.mock.calls).toEqual([[2], [3]])
     await userEvent.click(add)
@@ -417,33 +411,31 @@ export const ControllableRefused: Story = {
 }
 
 function Where({ testId }: { testId?: string }) {
-  return (
-    <span data-testid={testId}>{useHydrated() ? "cliente" : "servidor"}</span>
-  )
+  return <span data-testid={testId}>{useHydrated() ? "client" : "server"}</span>
 }
 
-/* `false` no HTML do servidor e no render da hidratação, sem divergir; depois de montar, e num render só do cliente, `true`. */
+/* `false` in the server HTML and in the hydration render, with no mismatch; after mounting, and in a client-only render, `true`. */
 export const Hydrated: Story = {
   name: "useHydrated",
   render: () => (
     <div className={surface}>
       <p className="text-foreground">
-        Montado no cliente: <Where testId="client" />
+        Mounted on the client: <Where testId="client" />
       </p>
       <p data-testid="ssr" className="text-muted-foreground" />
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByTestId("client")).toHaveTextContent("cliente")
+    await expect(canvas.getByTestId("client")).toHaveTextContent("client")
     const host = canvas.getByTestId("ssr")
     host.innerHTML = renderToString(<Where />)
-    await expect(host).toHaveTextContent("servidor")
+    await expect(host).toHaveTextContent("server")
     const errors: unknown[] = []
     const root = hydrateRoot(host, <Where />, {
       onRecoverableError: (error) => errors.push(error),
     })
     try {
-      await waitFor(() => expect(host).toHaveTextContent("cliente"))
+      await waitFor(() => expect(host).toHaveTextContent("client"))
       await expect(errors).toEqual([])
     } finally {
       root.unmount()

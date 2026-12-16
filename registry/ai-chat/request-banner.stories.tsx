@@ -20,16 +20,16 @@ import {
   RequestTitle,
 } from "./request-frame"
 
-/* O composer de verdade, com o rodapé da marca, logo abaixo da faixa. */
+/* The real composer, with the brand footer, right below the banner. */
 const composer = (
   <SceneComposer
-    label="Mensagem para o Community manager"
-    placeholder="Peça algo ao Community manager…"
-    agentName="o Community manager"
+    label="Message to the Community manager"
+    placeholder="Ask the Community manager for something…"
+    agentName="Community manager"
   />
 )
 
-const COMPOSER = "Mensagem para o Community manager"
+const COMPOSER = "Message to the Community manager"
 
 function Stack({ children }: React.PropsWithChildren) {
   return <div className="flex flex-col gap-2">{children}</div>
@@ -39,16 +39,16 @@ const post = (
   <ApprovalPost
     images={[sampleImages[0], sampleImages[2], sampleImages[3]]}
     icon={IconBrandInstagram}
-    meta="@lumicosmeticos · Carrossel com 3 imagens"
-    caption="Presenteie quem você ama com o Kit Natal Lumi: sérum, hidratante e máscara facial numa nécessaire exclusiva. #KitNatalLumi #PresenteDeNatal"
-    previewHref="#previa-do-post"
+    meta="@lumicosmetics · Carousel with 3 images"
+    caption="Treat the ones you love to the Lumi Holiday Kit: serum, moisturizer and face mask in an exclusive pouch. #LumiHolidayKit #HolidayGift"
+    previewHref="#post-preview"
   />
 )
 
 const approvalBody = (actions: React.ReactNode, withPost = true) => (
   <>
-    <RequestTitle>Publicar no Instagram @lumicosmeticos agora</RequestTitle>
-    <RequestDescription>Visível para 12,4 mil seguidores</RequestDescription>
+    <RequestTitle>Publish to Instagram @lumicosmetics now</RequestTitle>
+    <RequestDescription>Visible to 12.4K followers</RequestDescription>
     {withPost && <RequestCard>{post}</RequestCard>}
     <ChatCardFooter variant="inline">{actions}</ChatCardFooter>
   </>
@@ -56,21 +56,21 @@ const approvalBody = (actions: React.ReactNode, withPost = true) => (
 
 const publishActions = (
   <>
-    <RequestButton look="ghost">Não publicar</RequestButton>
+    <RequestButton look="ghost">Don't publish</RequestButton>
     <RequestButton look="raised" icon={IconCalendarClock} className="ml-auto">
-      Agendar
+      Schedule
     </RequestButton>
-    <RequestButton look="primary">Publicar 1 post</RequestButton>
+    <RequestButton look="primary">Publish 1 post</RequestButton>
   </>
 )
 
 const meta = {
-  title: "AI Chat/Pedidos/Faixa de pedido",
+  title: "AI Chat/Requests/Request banner",
   component: RequestBanner,
   tags: ["autodocs"],
   args: {
-    label: "Aprovação necessária",
-    summary: "Publicar no Instagram @lumicosmeticos",
+    label: "Approval needed",
+    summary: "Publish to Instagram @lumicosmetics",
     onOpenChange: fn(),
     children: approvalBody(publishActions),
   },
@@ -92,9 +92,9 @@ const toggleOf = (canvasElement: HTMLElement, name: string) =>
     { expanded: true },
   )[0] as HTMLElement
 
-/* A primeira faixa abre logo acima do composer, que continua usável. */
+/* The first banner opens right above the composer, which stays usable. */
 export const Open: Story = {
-  name: "Aberta (primeiro pedido)",
+  name: "Open (first request)",
   render: (args) => (
     <Stack>
       <RequestBanner {...args} />
@@ -102,8 +102,8 @@ export const Open: Story = {
     </Stack>
   ),
   play: async ({ canvas, canvasElement, args }) => {
-    const banner = canvas.getByRole("region", { name: "Aprovação necessária" })
-    const toggle = toggleOf(canvasElement, "Aprovação necessária")
+    const banner = canvas.getByRole("region", { name: "Approval needed" })
+    const toggle = toggleOf(canvasElement, "Approval needed")
     const body = canvasElement.querySelector(
       `#${CSS.escape(toggle.getAttribute("aria-controls") ?? "")}`,
     )
@@ -112,57 +112,55 @@ export const Open: Story = {
       expect(
         banner.querySelector("[data-slot=request-banner-announcer]"),
       ).toHaveTextContent(
-        "Aprovação necessária: Publicar no Instagram @lumicosmeticos",
+        "Approval needed: Publish to Instagram @lumicosmetics",
       ),
     )
 
     await expect(toggle).not.toHaveAttribute("aria-keyshortcuts")
 
-    canvas.getByRole("button", { name: "Agendar" }).focus()
+    canvas.getByRole("button", { name: "Schedule" }).focus()
     await userEvent.keyboard("{Escape}")
     await expect(toggle).toHaveAttribute("aria-expanded", "false")
     await expect(body).not.toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: "Mostrar detalhes" }),
+      canvas.getByRole("button", { name: "Show details" }),
     ).toHaveFocus()
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
 
     await userEvent.keyboard("{Enter}")
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
     await expect(
-      canvas.getByRole("button", { name: "Ocultar detalhes" }),
+      canvas.getByRole("button", { name: "Hide details" }),
     ).toHaveFocus()
     await expect(body).toBeVisible()
   },
 }
 
-/* Os pedidos seguintes chegam recolhidos; o corpo fica montado, escondido. */
+/* The next requests arrive collapsed; the body stays mounted, hidden. */
 export const Collapsed: Story = {
-  name: "Recolhida em uma linha",
+  name: "Collapsed to one line",
   args: { defaultOpen: false },
   play: async ({ canvas, canvasElement, args }) => {
     const toggle = canvas.getByRole("button", {
       expanded: false,
-      name: /Aprovação necessária/,
+      name: /Approval needed/,
     })
     await expect(toggle).toHaveTextContent(
-      "Aprovação necessária · Publicar no Instagram @lumicosmeticos",
+      "Approval needed · Publish to Instagram @lumicosmetics",
     )
     const body = canvasElement.querySelector("[data-slot=request-banner-body]")
     await expect(body).toBeInTheDocument()
     await expect(body).not.toBeVisible()
     await expect(
-      canvas.queryByRole("button", { name: "Publicar 1 post" }),
+      canvas.queryByRole("button", { name: "Publish 1 post" }),
     ).not.toBeInTheDocument()
 
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Mostrar detalhes" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Show details" }))
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
-    await expect(toggle).toHaveTextContent(/^Aprovação necessária$/)
+    await expect(toggle).toHaveTextContent(/^Approval needed$/)
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(true)
     await expect(
-      canvas.getByRole("button", { name: "Publicar 1 post" }),
+      canvas.getByRole("button", { name: "Publish 1 post" }),
     ).toBeVisible()
 
     await userEvent.click(toggle)
@@ -175,20 +173,20 @@ export const Collapsed: Story = {
 
 const onRetry = fn()
 
-/* O erro fica embaixo, ligado ao rótulo, e é falado sem tirar o foco; recolhida, o cabeçalho diz "com erro". */
+/* The error sits at the bottom, linked to the label, and is read without taking the focus; collapsed, the header says "has an error". */
 export const WithError: Story = {
-  name: "Com erro",
+  name: "With an error",
   args: {
     error:
-      "Não deu para publicar: o Instagram recusou a imagem 3, que passa de 8 MB. Troque a imagem ou tente de novo.",
+      "Couldn't publish: Instagram rejected image 3, which is over 8 MB. Change the image or try again.",
     children: approvalBody(
       <>
-        <RequestButton look="ghost">Não publicar</RequestButton>
+        <RequestButton look="ghost">Don't publish</RequestButton>
         <RequestButton look="raised" icon={IconPhoto} className="ml-auto">
-          Trocar imagem
+          Change image
         </RequestButton>
         <RequestButton look="primary" onClick={onRetry}>
-          Tentar de novo
+          Try again
         </RequestButton>
       </>,
       false,
@@ -196,65 +194,63 @@ export const WithError: Story = {
   },
   play: async ({ canvas, canvasElement }) => {
     onRetry.mockClear()
-    const banner = canvas.getByRole("region", { name: "Aprovação necessária" })
+    const banner = canvas.getByRole("region", { name: "Approval needed" })
     await expect(
       banner.querySelector("[data-slot=status-dot]"),
     ).toHaveAttribute("data-tone", "danger")
-    const toggle = toggleOf(canvasElement, "Aprovação necessária")
+    const toggle = toggleOf(canvasElement, "Approval needed")
     await expect(toggle).toHaveAccessibleDescription(
-      /o Instagram recusou a imagem 3/,
+      /Instagram rejected image 3/,
     )
     await expect(
       banner.querySelector("[data-slot=request-banner-error]"),
     ).toHaveAttribute("aria-live", "polite")
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await expect(onRetry).toHaveBeenCalledOnce()
 
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute("aria-expanded", "false")
     await expect(toggle).toHaveTextContent(
-      "Aprovação necessária · com erro · Publicar no Instagram @lumicosmeticos",
+      "Approval needed · has an error · Publish to Instagram @lumicosmetics",
     )
     await expect(toggle).toHaveAccessibleDescription(
-      /o Instagram recusou a imagem 3/,
+      /Instagram rejected image 3/,
     )
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
   },
 }
 
-/* A resposta está indo para o agente: a faixa fica ocupada e trava as opções. */
+/* The answer is on its way to the agent: the banner is busy and locks the options. */
 export const Resolving: Story = {
-  name: "Resolvendo",
+  name: "Resolving",
   render: () => (
     <ChoiceQuestion
       questions={[
         {
-          id: "objetivo",
-          prompt: "Qual o objetivo da campanha de Natal?",
+          id: "goal",
+          prompt: "What's the goal of the holiday campaign?",
           options: [
-            { value: "vendas", label: "Vendas no site" },
-            { value: "whatsapp", label: "Mensagens no WhatsApp" },
-            { value: "alcance", label: "Alcance" },
+            { value: "sales", label: "Website sales" },
+            { value: "whatsapp", label: "WhatsApp messages" },
+            { value: "reach", label: "Reach" },
           ],
         },
       ]}
       status="sending"
-      defaultValue={{ objetivo: { choices: ["vendas"] } }}
+      defaultValue={{ goal: { choices: ["sales"] } }}
       onSubmit={fn()}
     />
   ),
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("region", { name: "Pergunta" }),
+      canvas.getByRole("region", { name: "Question" }),
     ).toHaveAttribute("aria-busy", "true")
     await expect(
-      canvas.getByRole("button", { name: /Vendas no site/ }),
+      canvas.getByRole("button", { name: /Website sales/ }),
     ).toBeDisabled()
     await expect(
-      canvas.getByRole("button", { name: "Responder" }),
+      canvas.getByRole("button", { name: "Answer" }),
     ).toHaveAttribute("data-busy")
   },
 }
@@ -262,38 +258,39 @@ export const Resolving: Story = {
 const comments = [
   {
     author: "@carol.lima",
-    when: "há 20 min",
-    question: "Quanto tá o kit? Vem com nécessaire?",
+    when: "20 min ago",
+    question: "How much is the kit? Does it come with the pouch?",
     reply:
-      "Oi, Carol! O Kit Natal sai por R$ 189,90 e já vem com a nécessaire. O link está na bio.",
+      "Hi, Carol! The Holiday Kit is $189.90 and already comes with the pouch. The link is in the bio.",
   },
   {
-    author: "@joao.pedro",
-    when: "há 34 min",
-    question: "Vocês testam em animais?",
+    author: "@john.peter",
+    when: "34 min ago",
+    question: "Do you test on animals?",
     reply:
-      "Oi, João! Não testamos em animais, e todos os produtos Lumi são veganos.",
+      "Hi, John! We don't test on animals, and all Lumi products are vegan.",
   },
   {
     author: "@bia.santos",
-    when: "há 1 h",
-    question: "Entrega em Curitiba até o Natal?",
-    reply: "Oi, Bia! Pedidos até 18/12 chegam a Curitiba antes do Natal.",
+    when: "1 h ago",
+    question: "Delivery to Curitiba before the holidays?",
+    reply:
+      "Hi, Bia! Orders placed by Dec 18 reach Curitiba before the holidays.",
   },
   {
     author: "@marina.f",
-    when: "há 2 h",
-    question: "Tem para pele oleosa?",
+    when: "2 h ago",
+    question: "Do you have anything for oily skin?",
     reply:
-      "Oi, Marina! O sérum do kit é oil-free e funciona bem em pele oleosa.",
+      "Hi, Marina! The kit's serum is oil-free and works well on oily skin.",
   },
 ]
 
 const repliesBody = (
   <>
-    <RequestTitle>Responder 6 comentários no Instagram</RequestTitle>
+    <RequestTitle>Reply to 6 comments on Instagram</RequestTitle>
     <RequestDescription>
-      Visível para quem abrir os comentários do post do Kit Natal
+      Visible to anyone who opens the comments on the Holiday Kit post
     </RequestDescription>
     <RequestCard className="divide-y divide-border-subtle">
       {comments.map((comment) => (
@@ -306,25 +303,27 @@ const repliesBody = (
             <span className="text-muted-foreground"> · {comment.when}</span>
           </p>
           <p className="mt-0.5 text-muted-foreground">{comment.question}</p>
-          <p className="mt-1 border-l-2 border-urano pl-2.5">{comment.reply}</p>
+          <p className="mt-1 border-l-2 border-uranus pl-2.5">
+            {comment.reply}
+          </p>
         </div>
       ))}
     </RequestCard>
     <ChatCardFooter variant="inline">
-      <RequestButton look="ghost">Não responder</RequestButton>
+      <RequestButton look="ghost">Don't reply</RequestButton>
       <RequestButton look="primary" className="ml-auto">
-        Responder 6 comentários
+        Reply to 6 comments
       </RequestButton>
     </ChatCardFooter>
   </>
 )
 
-/* Janela baixa: o app passa o espaço que sobra acima do composer, e o corpo rola. */
+/* Short window: the app passes the space left above the composer, and the body scrolls. */
 export const LimitedHeight: Story = {
-  name: "Altura limitada com rolagem",
+  name: "Limited height with scroll",
   args: {
     style: { "--request-banner-max-height": "228px" } as React.CSSProperties,
-    summary: "Responder 6 comentários no Instagram",
+    summary: "Reply to 6 comments on Instagram",
     children: repliesBody,
   },
   render: (args) => (
@@ -335,59 +334,57 @@ export const LimitedHeight: Story = {
   ),
   play: async ({ canvas }) => {
     const scroller = await canvas.findByRole("region", {
-      name: "Aprovação necessária: detalhes, com rolagem",
+      name: "Approval needed: details, scrollable",
     })
     await expect(scroller).toHaveAttribute("tabindex", "0")
     await expect(scroller.clientHeight).toBeLessThanOrEqual(228)
     await expect(scroller.scrollHeight).toBeGreaterThan(scroller.clientHeight)
-    canvas.getByRole("button", { name: "Ocultar detalhes" }).focus()
+    canvas.getByRole("button", { name: "Hide details" }).focus()
     await userEvent.tab()
     await expect(scroller).toHaveFocus()
   },
 }
 
-/* Só o primeiro pedido abre; os outros esperam numa linha cada. Sem a `ChatScreen`, o Alt+A não tira o foco do composer. */
+/* Only the first request opens; the others wait on one line each. Without `ChatScreen`, Alt+A doesn't take the focus from the composer. */
 export const Stacked: Story = {
-  name: "Vários empilhados",
+  name: "Several stacked",
   render: () => (
     <Stack>
       <RequestBanner
-        label="Aprovação necessária"
-        summary="Ativar a campanha Natal 2026"
+        label="Approval needed"
+        summary="Activate the Holiday 2026 campaign"
       >
         <RequestTitle>
-          Ativar a campanha Natal 2026 no Meta Ads amanhã às 8h
+          Activate the Holiday 2026 campaign in Meta Ads tomorrow at 8:00
         </RequestTitle>
         <RequestDescription>
-          Até R$ 1.200 por dia, para 3 públicos, até 24/12
+          Up to $1,200 a day, for 3 audiences, until Dec 24
         </RequestDescription>
         <ChatCardFooter variant="inline">
-          <RequestButton look="ghost">Não ativar</RequestButton>
+          <RequestButton look="ghost">Don't activate</RequestButton>
           <RequestButton look="primary" className="ml-auto">
-            Ativar campanha
+            Activate campaign
           </RequestButton>
         </ChatCardFooter>
       </RequestBanner>
       <RequestBanner
-        label="Pergunta"
-        summary="Qual o objetivo da campanha de Natal?"
+        label="Question"
+        summary="What's the goal of the holiday campaign?"
         defaultOpen={false}
       >
-        <RequestTitle>Qual o objetivo da campanha de Natal?</RequestTitle>
+        <RequestTitle>What is the goal of the holiday campaign?</RequestTitle>
       </RequestBanner>
       <RequestBanner
-        label="Proposta de orçamento"
-        summary="Mover R$ 400/dia para o Remarketing de carrinho"
+        label="Budget proposal"
+        summary="Move $400/day to Cart remarketing"
         defaultOpen={false}
       >
-        <RequestTitle>
-          Mover R$ 400/dia para o Remarketing de carrinho
-        </RequestTitle>
+        <RequestTitle>Move $400/day to Cart remarketing</RequestTitle>
       </RequestBanner>
       <SceneComposer
-        label="Mensagem para a Mídia paga"
-        placeholder="Peça algo à Mídia paga…"
-        agentName="a Mídia paga"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something…"
+        agentName="Paid media"
       />
     </Stack>
   ),
@@ -399,10 +396,10 @@ export const Stacked: Story = {
       toggles.map((button) => button.getAttribute("aria-expanded")),
     ).toEqual(["true", "false", "false"])
     await expect(toggles[2]).toHaveTextContent(
-      "Proposta de orçamento · Mover R$ 400/dia para o Remarketing de carrinho",
+      "Budget proposal · Move $400/day to Cart remarketing",
     )
     const field = canvas.getByRole("textbox", {
-      name: "Mensagem para a Mídia paga",
+      name: "Message to Paid media",
     })
     await userEvent.click(field)
     await userEvent.keyboard("{Alt>}a{/Alt}")
@@ -417,12 +414,12 @@ export const Stacked: Story = {
   },
 }
 
-/* O app pode passar menos espaço do que cabe: o corpo nunca fica abaixo de 160px. */
+/* The app can pass less space than fits: the body never goes below 160px. */
 export const MinimumHeight: Story = {
-  name: "Altura mínima de 160px",
+  name: "Minimum height of 160px",
   args: {
     style: { "--request-banner-max-height": "80px" } as React.CSSProperties,
-    summary: "Responder 6 comentários no Instagram",
+    summary: "Reply to 6 comments on Instagram",
     children: repliesBody,
   },
   render: (args) => (
@@ -440,7 +437,7 @@ export const MinimumHeight: Story = {
   },
 }
 
-/* O pedido chega com a pessoa digitando: a faixa abre e se anuncia, mas o foco e o texto ficam no composer. */
+/* The request arrives while the person types: the banner opens and is announced, but the focus and the text stay in the composer. */
 function ArrivesWhileTyping(args: React.ComponentProps<typeof RequestBanner>) {
   const [arrived, setArrived] = React.useState(false)
   React.useEffect(() => {
@@ -456,23 +453,23 @@ function ArrivesWhileTyping(args: React.ComponentProps<typeof RequestBanner>) {
 }
 
 export const ArrivesMidTyping: Story = {
-  name: "Chega no meio da digitação",
+  name: "Arrives while typing",
   render: (args) => <ArrivesWhileTyping {...args} />,
   play: async ({ canvas }) => {
     const field = canvas.getByRole("textbox", { name: COMPOSER })
     await userEvent.click(field)
-    await userEvent.keyboard("Pode publicar")
+    await userEvent.keyboard("Go ahead and publish")
     const banner = await canvas.findByRole("region", {
-      name: "Aprovação necessária",
+      name: "Approval needed",
     })
     await waitFor(() =>
       expect(
         banner.querySelector("[data-slot=request-banner-announcer]"),
-      ).toHaveTextContent("Aprovação necessária"),
+      ).toHaveTextContent("Approval needed"),
     )
     await expect(field).toHaveFocus()
-    await userEvent.keyboard(" amanhã")
-    await expect(field).toHaveValue("Pode publicar amanhã")
+    await userEvent.keyboard(" tomorrow")
+    await expect(field).toHaveValue("Go ahead and publish tomorrow")
     field.blur()
   },
 }

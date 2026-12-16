@@ -11,8 +11,8 @@ import * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* Hoje ganha um ponto Aurora e o número não muda de cor: Aurora sobre branco não
-   passa em contraste de texto. */
+/* Today gets an Aurora dot and the number keeps its color: Aurora on white doesn't
+   pass text contrast. */
 
 type Picked = {
   value: DP.DatePickerValue
@@ -34,19 +34,19 @@ function spoken(date: string, locale: string) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString(locale, longDate)
 }
 
-/* O nome padrão do ui-sdk é em inglês ("Choose date"): aqui ele é em pt-BR e segue dizendo a data escolhida. */
+/* The ui-sdk default name is only "Choose date": here it also says the picked date. */
 function triggerLabel(picked: Picked | null) {
   const range = picked?.mode === "range"
-  const label = range ? "Escolher datas" : "Escolher data"
+  const label = range ? "Choose dates" : "Choose date"
   const value = picked?.value
   if (!picked || value == null) return label
   if (Array.isArray(value))
-    return `${label}, ${spoken(value[0], picked.locale)} a ${spoken(value[1], picked.locale)}`
+    return `${label}, ${spoken(value[0], picked.locale)} to ${spoken(value[1], picked.locale)}`
   return `${label}, ${spoken(value, picked.locale)}`
 }
 
 function DatePicker({
-  locale = "pt-BR",
+  locale = "en-US",
   value,
   defaultValue,
   onValueChange,
@@ -75,7 +75,7 @@ function DatePicker({
   )
 }
 
-/* A caixa que junta o(s) input(s) e o botão do calendário. */
+/* The box that joins the input(s) and the calendar button. */
 function DatePickerField({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -149,7 +149,7 @@ function DatePickerContent({
   const picked = React.useContext(PickedContext)
   return (
     <DP.DatePickerContent
-      aria-label={picked?.mode === "range" ? "Escolher datas" : "Escolher data"}
+      aria-label={picked?.mode === "range" ? "Choose dates" : "Choose date"}
       sideOffset={sideOffset}
       align={align}
       className={partClass(
@@ -163,7 +163,7 @@ function DatePickerContent({
   )
 }
 
-/* `compact` cabe num popover de 300px com outras peças; `neutral` tira a Aurora: escolhido em `--foreground`, o dia atual com anel. */
+/* `compact` fits a 300px popover with other pieces; `neutral` drops Aurora: the selected day in `--foreground`, today with a ring. */
 type CalendarSize = "default" | "compact"
 type CalendarVariant = "default" | "neutral"
 
@@ -187,7 +187,7 @@ const dayBase = cn(
   "data-range-middle:data-selected:bg-accent data-range-middle:data-selected:text-accent-foreground",
 )
 
-/* No compacto as colunas têm folga, então cada dia de um intervalo é uma pílula, sem a faixa contínua. */
+/* In compact the columns have gaps, so each day of a range is a pill, without the continuous band. */
 const daySize: Record<CalendarSize, string> = {
   default: cn(
     "size-9 rounded-md text-sm",
@@ -248,7 +248,7 @@ function CalendarHeader({ size }: { size: CalendarSize }) {
   const step = cn(stepBase, stepSize[size])
   const stroke = compact ? 1.75 : undefined
   const previous = (
-    <DP.CalendarPrevious className={step} aria-label="Mês anterior">
+    <DP.CalendarPrevious className={step} aria-label="Previous month">
       <IconChevronLeft
         aria-hidden="true"
         stroke={stroke}
@@ -257,7 +257,7 @@ function CalendarHeader({ size }: { size: CalendarSize }) {
     </DP.CalendarPrevious>
   )
   const next = (
-    <DP.CalendarNext className={step} aria-label="Próximo mês">
+    <DP.CalendarNext className={step} aria-label="Next month">
       <IconChevronRight
         aria-hidden="true"
         stroke={stroke}
@@ -268,7 +268,6 @@ function CalendarHeader({ size }: { size: CalendarSize }) {
   if (compact)
     return (
       <div className="flex items-center gap-1 px-1.5 pt-1 pb-0.5">
-        {/* Em minúscula, como o mês se escreve em português: o compacto não tem título. */}
         <DP.CalendarHeading className="flex-1 text-[13px] leading-5 font-normal" />
         {previous}
         {next}
@@ -277,7 +276,7 @@ function CalendarHeader({ size }: { size: CalendarSize }) {
   return (
     <div className="flex items-center justify-between gap-2">
       {previous}
-      {/* Só a primeira letra: `capitalize` daria "Novembro De 2026". */}
+      {/* Only the first letter: `capitalize` breaks languages that write the month in lowercase. */}
       <DP.CalendarHeading className="text-sm font-medium first-letter:uppercase" />
       {next}
     </div>
@@ -285,8 +284,8 @@ function CalendarHeader({ size }: { size: CalendarSize }) {
 }
 
 /*
-  O calendário estilizado. `months` precisa bater com o `months` do
-  DatePicker: cada mês é uma grade, e a segunda grade usa `offset={1}`.
+  The styled calendar. `months` must match the DatePicker's: each month is a grid,
+  and the second one uses `offset={1}`.
 */
 function DatePickerCalendar({
   months = 1,

@@ -9,9 +9,13 @@ import {
 } from "@/components/ui/ai-chat/connect-account"
 
 const scopes: ConnectPermission[] = [
-  { label: "Ler métricas e campanhas", state: "granted", note: "já tem" },
-  { label: "Ver os públicos salvos", state: "granted" },
-  { label: "Gerenciar anúncios e orçamentos", state: "missing", note: "falta" },
+  {
+    label: "Read metrics and campaigns",
+    state: "granted",
+    note: "already granted",
+  },
+  { label: "See saved audiences", state: "granted" },
+  { label: "Manage ads and budgets", state: "missing", note: "missing" },
 ]
 
 export default function ConnectAccountMissingPermission() {
@@ -30,14 +34,14 @@ export default function ConnectAccountMissingPermission() {
       className="w-full max-w-md"
       platform={{ name: "Meta Ads", icon: IconBrandMeta, brand: "meta" }}
       status={status}
-      title="Falta uma permissão no Meta Ads"
-      description="Para mover verba entre as campanhas de Natal, a Mídia paga precisa de:"
-      actionLabel="Dar permissão"
+      title="A Meta Ads permission is missing"
+      description="To move budget between the holiday campaigns, Paid media needs:"
+      actionLabel="Grant permission"
       actionIcon={IconShieldCheck}
-      waitingLabel="Aguardando o Facebook…"
-      account="Lumi Cosméticos"
-      announcement="Permissão concedida. A Mídia paga já pode mudar orçamentos."
-      dismissedLabel="Sem a permissão: a Mídia paga só vai sugerir as mudanças de verba"
+      waitingLabel="Waiting for Facebook…"
+      account="Lumi Cosmetics"
+      announcement="Permission granted. Paid media can now change budgets."
+      dismissedLabel="Without the permission: Paid media will only suggest the budget changes"
       onAction={askForPermission}
       onDismiss={() => setStatus("dismissed")}
     >

@@ -4,12 +4,12 @@ import {
 } from "@/components/ui/ai-chat/plan-checklist"
 
 const plan: PlanItem[] = [
-  { id: "metricas", text: "Ler as métricas da semana", status: "done" },
-  { id: "melhores", text: "Escolher os 3 melhores posts", status: "active" },
-  { id: "resumo", text: "Escrever o resumo", status: "pending" },
+  { id: "metrics", text: "Read the week's metrics", status: "done" },
+  { id: "best", text: "Pick the 3 best posts", status: "active" },
+  { id: "summary", text: "Write the summary", status: "pending" },
   {
-    id: "pautas",
-    text: "Sugerir pautas para a próxima semana",
+    id: "ideas",
+    text: "Suggest ideas for next week",
     status: "pending",
   },
 ]
@@ -20,7 +20,7 @@ export default function PlanChecklistDemo() {
       className="w-full max-w-xl"
       status="running"
       items={plan}
-      explanation="Escolho pelos salvamentos, não pelas curtidas: foi o que mais vendeu o Kit Natal em novembro."
+      explanation="I pick by saves, not likes: that's what sold the Holiday Kit the most in November."
     />
   )
 }

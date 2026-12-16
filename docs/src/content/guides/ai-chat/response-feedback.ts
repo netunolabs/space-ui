@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "send-failure",
       title: "When sending fails",
       description:
-        'A rejected Promise from `onSubmit` keeps the panel open, with the reasons still picked, and shows "Não deu para enviar · Tentar de novo". Here only the first send fails: the retry, and any send after it, goes through.',
+        'A rejected Promise from `onSubmit` keeps the panel open, with the reasons still picked, and shows "Couldn\'t send · Try again". Here only the first send fails: the retry, and any send after it, goes through.',
     },
     {
       id: "saved-rating",
@@ -56,20 +56,20 @@ export const guide: Guide = {
           name: "onUndo",
           type: "() => void",
           description:
-            'Runs when the person presses "Desfazer" after a send, once the rating is cleared, so the app can delete what it saved.',
+            'Runs when the person presses "Undo" after a send, once the rating is cleared, so the app can delete what it saved.',
         },
         {
           name: "reasons",
           type: "{ value: string; label: string; brandGuide?: boolean }[]",
           default: "feedbackReasons",
           description:
-            'The chips of the panel, in order. The default list, exported as `feedbackReasons`, has six, from "Tom errado para a marca" to "Outro".',
+            'The chips of the panel, in order. The default list, exported as `feedbackReasons`, has six, from "Wrong tone for the brand" to "Other".',
         },
         {
           name: "brandGuideHref",
           type: "string",
           description:
-            'Where "Atualizar o guia da marca" leads. The link shows only when a reason with `brandGuide` is picked.',
+            'Where "Update the brand guide" leads. The link shows only when a reason with `brandGuide` is picked.',
         },
         {
           name: "children",
@@ -83,14 +83,14 @@ export const guide: Guide = {
     {
       component: "FeedbackThumbs",
       description:
-        'The two 24px toggle buttons, "Gostei" and "Não gostei", for the `feedback` slot of `AgentMessageActions`. Pressing the pressed one again clears the rating. It must go inside `ResponseFeedback`.',
+        'The two 24px toggle buttons, "Good reply" and "Bad reply", for the `feedback` slot of `AgentMessageActions`. Pressing the pressed one again clears the rating. It must go inside `ResponseFeedback`.',
       attributes: false,
       props: [],
     },
     {
       component: "FeedbackPanel",
       description:
-        'Renders nothing until "Não gostei" is pressed. Then it shows the reasons, a comment field and "Cancelar" and "Enviar"; after a send it becomes the line "Feedback enviado · Desfazer". Put it right under the message, inside `ResponseFeedback`.',
+        'Renders nothing until "Bad reply" is pressed. Then it shows the reasons, a comment field and "Cancel" and "Send"; after a send it becomes the line "Feedback sent · Undo". Put it right under the message, inside `ResponseFeedback`.',
       props: [
         {
           name: "onKeyDown",
@@ -102,11 +102,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The thumbs are toggle buttons named "Gostei" and "Não gostei" with `aria-pressed`. The pressed one turns into a filled icon, so color is not the only cue.',
-    'Pressing "Não gostei" opens the panel, a region named "Por que esta resposta não ajudou?", and moves focus to the first reason. Each reason is a toggle button with `aria-pressed` and a check.',
-    'The comment field is labeled "Conte mais, se quiser". Cmd or Ctrl + Enter sends from anywhere in the panel.',
-    'Escape or "Cancelar" closes the panel, keeps the dislike and returns focus to the "Não gostei" thumb.',
-    '"Enviar" stays focusable with `aria-disabled` and `aria-busy` while the send runs. When a send ends with focus in the panel, focus moves to "Desfazer"; if the person moved on, it stays where it is.',
-    'A polite live region announces each step: "Marcada como útil" or "não útil", "Avaliação removida", "Enviando o feedback", "Feedback enviado", "Não deu para enviar o feedback" and "Feedback desfeito".',
+    'The thumbs are toggle buttons named "Good reply" and "Bad reply" with `aria-pressed`. The pressed one turns into a filled icon, so color is not the only cue.',
+    'Pressing "Bad reply" opens the panel, a region named "Why didn\'t this reply help?", and moves focus to the first reason. Each reason is a toggle button with `aria-pressed` and a check.',
+    'The comment field is labeled "Tell us more, if you like". Cmd or Ctrl + Enter sends from anywhere in the panel.',
+    'Escape or "Cancel" closes the panel, keeps the dislike and returns focus to the "Bad reply" thumb.',
+    '"Send" stays focusable with `aria-disabled` and `aria-busy` while the send runs. When a send ends with focus in the panel, focus moves to "Undo"; if the person moved on, it stays where it is.',
+    'A polite live region announces each step: "Marked as helpful" or "not helpful", "Rating removed", "Sending the feedback", "Feedback sent", "The feedback couldn\'t be sent" and "Feedback undone".',
   ],
 }

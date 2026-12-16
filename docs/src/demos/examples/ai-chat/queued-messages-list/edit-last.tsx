@@ -8,8 +8,8 @@ import {
 
 export default function QueuedMessagesListEditLast() {
   const [queue, setQueue] = useState<QueuedMessage[]>([
-    { id: "q1", text: "Troca a música do Reels por algo mais calmo" },
-    { id: "q2", text: "Usa o depoimento da Bia no fim do vídeo" },
+    { id: "q1", text: "Swap the Reel's music for something calmer" },
+    { id: "q2", text: "Use Bia's testimonial at the end of the video" },
   ])
   const [open, setOpen] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -26,7 +26,7 @@ export default function QueuedMessagesListEditLast() {
     <div className="w-full max-w-xl">
       <MessageQueue
         messages={queue}
-        agentName="a Edição de vídeo"
+        agentName="Video editing"
         open={open}
         onOpenChange={setOpen}
         editingId={editingId}
@@ -43,8 +43,8 @@ export default function QueuedMessagesListEditLast() {
         }
       />
       <Composer
-        label="Mensagem para Edição de vídeo"
-        placeholder="Aperte ↑ para editar a última da fila"
+        label="Message to Video editing"
+        placeholder="Press ↑ to edit the last one in the queue"
         shortcut={null}
         editorProps={{ onKeyDown: editLast }}
         onSubmit={(text) =>

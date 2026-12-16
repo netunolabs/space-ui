@@ -36,14 +36,14 @@ export default function WebSearchLive() {
     <div className="flex w-full max-w-xl flex-col items-start gap-3">
       <div className="flex w-full flex-col">
         <WebSearch
-          query="quanto o brasileiro gasta com presente de natal"
+          query="how much Brazilians spend on holiday gifts"
           status={statusOf(search)}
           startedAt={search.startedAt}
           duration={search.duration}
         />
         {page && (
           <WebSearch
-            url="https://negocios.example.com/economia/gasto-medio-presentes-natal"
+            url="https://business.example.com/economy/average-holiday-gift-spend"
             status={statusOf(page)}
             startedAt={page.startedAt}
             duration={page.duration}
@@ -51,7 +51,7 @@ export default function WebSearchLive() {
         )}
       </div>
       <Button size="compact" variant="outline" onClick={advance}>
-        {finished ? "Pesquisar de novo" : "Próxima etapa"}
+        {finished ? "Search again" : "Next step"}
       </Button>
     </div>
   )

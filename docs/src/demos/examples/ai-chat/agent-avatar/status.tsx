@@ -7,11 +7,11 @@ import { Button } from "@/components/ui/button"
 type Moment = { tone: StatusTone; text: string; working?: boolean }
 
 const moments: Moment[] = [
-  { tone: "neutral", text: "Sem tarefas desde ontem" },
-  { tone: "info", text: "Lendo os comentários do Reels", working: true },
-  { tone: "warning", text: "Espera você aprovar 12 respostas" },
-  { tone: "success", text: "Respondeu 38 comentários" },
-  { tone: "danger", text: "Perdeu o acesso ao Instagram" },
+  { tone: "neutral", text: "No tasks since yesterday" },
+  { tone: "info", text: "Reading the comments on the Reel", working: true },
+  { tone: "warning", text: "Waiting for you to approve 12 replies" },
+  { tone: "success", text: "Replied to 38 comments" },
+  { tone: "danger", text: "Lost access to Instagram" },
 ]
 
 export default function AgentAvatarStatus() {
@@ -35,7 +35,7 @@ export default function AgentAvatarStatus() {
         variant="outline"
         onClick={() => setIndex((current) => (current + 1) % moments.length)}
       >
-        Próximo estado
+        Next status
       </Button>
     </div>
   )

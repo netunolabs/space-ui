@@ -14,7 +14,7 @@ type EntryBase = {
   slug: string
   name: string
   description: string
-  /** O que a página mostra no `import`, conferido contra o arquivo do item pelo `just check-docs`. */
+  /** What the page shows in the `import`, checked against the item's file by `just check-docs`. */
   imports: string[]
   media?: Media
 }
@@ -22,12 +22,12 @@ type EntryBase = {
 export type GeneralEntry = EntryBase
 
 export type ChatEntry = EntryBase & {
-  /** O id da entrada no catálogo do AI Chat; as peças da base não têm. */
+  /** The id of the entry in the AI Chat catalog; the base pieces have none. */
   catalogId?: string
   priority: Priority
   states: string[]
   example: string
-  /** O nome no `shadcn add`. Sem ele, ou fora do registry.json, a página mostra o componente como em construção. */
+  /** The name in `shadcn add`. Without it, or outside registry.json, the page shows the component as under construction. */
   registry?: string
 }
 
@@ -41,7 +41,7 @@ export type ChatSection = {
 export type Kit = "general" | "ai-chat"
 
 export type GuideExample = {
-  /** O nome do arquivo em `docs/src/demos/examples/<slug>/<id>.tsx`. */
+  /** The file name in `docs/src/demos/examples/<slug>/<id>.tsx`. */
   id: string
   title: string
   description: string
@@ -53,16 +53,16 @@ export type GuideProp = {
   default?: string
   required?: boolean
   description: string
-  /** Os valores de uma prop de escolha, como as variantes, com quando usar cada um. */
+  /** The values of a choice prop, such as variants, with when to use each one. */
   values?: { name: string; description: string }[]
 }
 
 export type GuideComponent = {
   component: string
   description?: string
-  /** `tokens`: um grupo de variáveis do CSS do setup, cada uma conferida no arquivo; `name` vira a variável e `type`, a utility. */
+  /** `tokens`: a group of CSS variables from the setup, each checked in the file; `name` is the variable and `type`, the utility. */
   kind?: "tokens"
-  /** `false` quando a parte não repassa atributos a um elemento: renderiza um conjunto pronto ou nada. */
+  /** `false` when the part doesn't pass attributes to an element: it renders a ready-made set or nothing. */
   attributes?: false
   props: GuideProp[]
 }

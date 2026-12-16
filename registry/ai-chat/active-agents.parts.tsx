@@ -21,22 +21,22 @@ type ActiveAgent = {
   id: string
   name: string
   hue?: AgentHue
-  /** O que faz agora, em minúscula: "conferindo a reserva de dezembro". */
+  /** What it is doing now, in lowercase: "checking the December reserve". */
   activity: string
 }
 
 type AgentQuestion = {
   id: string
-  /** O `id` do agente que pergunta. */
+  /** The `id` of the agent that asks. */
   agentId: string
   text: string
 }
 
 function regionLabel(agents: number, questions: number) {
-  const working = `${formatCount(agents, "agente trabalhando", "agentes trabalhando")}`
+  const working = `${formatCount(agents, "agent working", "agents working")}`
   if (!questions) return working
-  if (questions === 1) return `${working}, 1 precisa de você`
-  return `${working}, ${formatCount(questions, "pergunta", "perguntas")} para você`
+  if (questions === 1) return `${working}, 1 needs you`
+  return `${working}, ${formatCount(questions, "question", "questions")} for you`
 }
 
 type AvatarsProps = { agents: ActiveAgent[]; asking?: string }
@@ -80,7 +80,7 @@ function Header({ agents, first, triggerRef }: HeaderProps) {
           <span className="text-muted-foreground">{first.text}</span>
         </span>
       ) : (
-        <ShineText className="min-w-0 truncate">Agentes trabalhando</ShineText>
+        <ShineText className="min-w-0 truncate">Agents working</ShineText>
       )}
       <span
         aria-hidden="true"
@@ -145,7 +145,7 @@ function AgentList({ agents, questions, rows, onOpenQuestion }: ListProps) {
               </span>{" "}
               <span className="min-w-0 truncate">{ask.text}</span>{" "}
               <span className="ml-auto shrink-0 text-xs text-status-warning-text">
-                Responder
+                Answer
               </span>
             </button>
           </li>
@@ -179,7 +179,7 @@ function QuestionView({
   children,
 }: QuestionViewProps) {
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: o Esc sobe de qualquer controle de dentro da pergunta
+    // biome-ignore lint/a11y/noStaticElementInteractions: Esc bubbles up from any control inside the question
     <div
       data-slot="active-agents-question"
       className="px-3 pt-1 pb-3"
@@ -198,24 +198,24 @@ function QuestionView({
           onClick={onBack}
         >
           <IconChevronLeft aria-hidden="true" stroke={1.75} />
-          Agentes trabalhando
+          Agents working
         </Button>
         {total > 1 && (
           <div className="ml-auto flex items-center gap-0.5 text-xs text-muted-foreground tabular-nums">
             <IconAction
               size="xs"
-              label="Pergunta anterior"
+              label="Previous question"
               icon={IconChevronLeft}
               disabled={index === 0}
               focusableWhenDisabled
               onClick={() => onStep(-1)}
             />
             <span aria-live="polite">
-              {index + 1} de {total}
+              {index + 1} of {total}
             </span>
             <IconAction
               size="xs"
-              label="Próxima pergunta"
+              label="Next question"
               icon={IconChevronRight}
               disabled={index === total - 1}
               focusableWhenDisabled
@@ -228,7 +228,7 @@ function QuestionView({
         <legend className="mt-1 flex items-start gap-2 text-[13px] leading-[18px] text-foreground">
           <AgentAvatar hue={agent?.hue} size={14} className="mt-0.5" />
           <span>
-            {agent?.name ?? "Agente"}: {question.text}
+            {agent?.name ?? "Agent"}: {question.text}
           </span>
         </legend>
         <div ref={formRef} className="min-w-0">

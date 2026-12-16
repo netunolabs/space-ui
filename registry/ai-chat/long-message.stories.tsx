@@ -7,7 +7,7 @@ import { LongMessage } from "./long-message"
 import { UserMessage } from "./user-message"
 
 const meta = {
-  title: "AI Chat/Mensagens/Mensagem longa",
+  title: "AI Chat/Messages/Long message",
   component: LongMessage,
   tags: ["autodocs"],
   args: { children: "" },
@@ -24,48 +24,48 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const FITS =
-  "Ajusta o calendário: o lançamento passa para 9 de dezembro, e o frete grátis vai até 21/12. Mantém o resto como está."
-const BRIEFING = `Briefing: campanha de Natal 2026, Lumi Cosméticos
+  "Adjust the calendar: the launch moves to December 9, and free shipping runs until 12/21. Keep the rest as it is."
+const BRIEFING = `Briefing: Holiday 2026 campaign, Lumi Cosmetics
 
-Objetivo
-Vender 1.200 Kits Natal entre 1 e 24 de dezembro.
-Meta de faturamento: R$ 178.800,00.
+Goal
+Sell 1,200 Holiday Kits between December 1 and 24.
+Revenue goal: $178,800.00.
 
-Produto
-Kit Natal Lumi: sérum facial, hidratante e necessaire bordada.
-Preço: R$ 149,00. Frete grátis acima de R$ 150,00 até 20/12.
-Brinde para as primeiras 500 compras: mini protetor labial.
+Product
+Lumi Holiday Kit: face serum, moisturizer and embroidered pouch.
+Price: $149.00. Free shipping over $150.00 until 12/20.
+Gift for the first 500 purchases: mini lip balm with SPF.
 
-Público
-Mulheres de 25 a 44 anos, capitais do Sudeste e do Sul.
-Quem comprou na Lumi nos últimos 12 meses.
-Quem segue perfis de skincare e de presentes.
+Audience
+Women aged 25 to 44, state capitals in the Southeast and South.
+People who bought from Lumi in the last 12 months.
+People who follow skincare and gift profiles.
 
-Tom
-Leve e acolhedor, sem exagero de emoji.
-Falar de cuidado e de presente, não de desconto.
-Evitar “imperdível” e “corre”.
+Tone
+Light and welcoming, without too many emojis.
+Talk about care and gifts, not discounts.
+Avoid “unmissable” and “hurry”.
 
-Canais
-Instagram: feed, Reels e stories.
-Meta Ads: campanha de conversão com catálogo.
-TikTok: dois vídeos de unboxing com criadoras.
+Channels
+Instagram: feed, Reels and stories.
+Meta Ads: conversion campaign with catalog.
+TikTok: two unboxing videos with creators.
 
-Calendário
-1 a 7 dez: aquecimento e bastidores da produção.
-8 a 15 dez: lançamento do kit e depoimentos.
-16 a 20 dez: frete grátis e prazo de entrega.
-21 a 24 dez: última chamada e retirada na loja.
+Calendar
+Dec 1 – 7: warm-up and behind the scenes of production.
+Dec 8 – 15: kit launch and testimonials.
+Dec 16 – 20: free shipping and delivery times.
+Dec 21 – 24: last call and in-store pickup.
 
-Orçamento
-Meta Ads: R$ 12.000,00 no mês.
-TikTok: R$ 3.500,00 para as criadoras.
-Reserva: R$ 1.500,00 para impulsionar o que funcionar.
+Budget
+Meta Ads: $12,000.00 for the month.
+TikTok: $3,500.00 for the creators.
+Reserve: $1,500.00 to boost what works.
 
-Peças
-3 carrosséis, 6 Reels, 12 stories e 4 anúncios.
-Fotos do kit na pasta Natal 2026 do banco da marca.
-Tudo passa pela Marina antes de publicar.`
+Assets
+3 carousels, 6 Reels, 12 stories and 4 ads.
+Kit photos in the Holiday 2026 folder of the brand library.
+Everything goes through Marina before publishing.`
 
 const LINES = 15
 const LINE = 22
@@ -73,9 +73,9 @@ const LINE = 22
 const clampOf = (root: HTMLElement) =>
   root.querySelector("[data-slot=long-message] [id]") as HTMLElement
 
-/* Até 15 linhas não há botão nem esmaecido. */
+/* Up to 15 lines there is no button and no fade. */
 export const Fits: Story = {
-  name: "Cabe (sem botão)",
+  name: "Fits (no button)",
   render: () => <UserMessage text={FITS} />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
@@ -85,17 +85,17 @@ export const Fits: Story = {
   },
 }
 
-/* Recolhida em 15 linhas com o fim esmaecido; o texto inteiro continua para o leitor de tela. */
+/* Folded at 15 lines with a faded end; the whole text stays available to screen readers. */
 export const Collapsed: Story = {
-  name: "Recolhida com esmaecido e “Mostrar mais”",
+  name: "Folded with a fade and “Show more”",
   render: () => <UserMessage text={BRIEFING} />,
   play: async ({ canvas, canvasElement }) => {
     const clamp = clampOf(canvasElement)
     await expect(clamp.getBoundingClientRect().height).toBe(LINES * LINE)
     await expect(clamp).toHaveAttribute("data-collapsed", "true")
     await expect(getComputedStyle(clamp).maskImage).toMatch(/linear-gradient/)
-    await expect(clamp).toHaveTextContent("Tudo passa pela Marina")
-    const more = canvas.getByRole("button", { name: "Mostrar mais" })
+    await expect(clamp).toHaveTextContent("Everything goes through Marina")
+    const more = canvas.getByRole("button", { name: "Show more" })
     await expect(more).toHaveAttribute("aria-expanded", "false")
     await expect(more).toHaveAttribute("aria-controls", clamp.id)
     const bubble = clamp.parentElement as HTMLElement
@@ -108,19 +108,19 @@ export const Collapsed: Story = {
   },
 }
 
-/* O começo do briefing: passa das 15 linhas e, aberto, cabe inteiro na tela. */
+/* The start of the briefing: it goes past 15 lines and, when open, fits whole on the screen. */
 const BRIEF_START = BRIEFING.split("\n").slice(0, 25).join("\n")
 
-/* Aberta, mostra tudo e o botão vira "Mostrar menos". */
+/* When open, it shows everything and the button becomes "Show less". */
 export const Expanded: Story = {
-  name: "Expandida com “Mostrar menos”",
+  name: "Expanded with “Show less”",
   parameters: { layout: "padded" },
   render: () => <UserMessage text={BRIEF_START} />,
   play: async ({ canvas, canvasElement }) => {
     const clamp = clampOf(canvasElement)
     const top = clamp.getBoundingClientRect().top
-    await userEvent.click(canvas.getByRole("button", { name: "Mostrar mais" }))
-    const less = canvas.getByRole("button", { name: "Mostrar menos" })
+    await userEvent.click(canvas.getByRole("button", { name: "Show more" }))
+    const less = canvas.getByRole("button", { name: "Show less" })
     await expect(less).toHaveAttribute("aria-expanded", "true")
     await expect(clamp.getBoundingClientRect().height).toBeGreaterThan(
       LINES * LINE,
@@ -135,9 +135,9 @@ export const Expanded: Story = {
   },
 }
 
-/* Recolher com o topo fora da tela segura o fim no lugar: o botão não foge do dedo. */
+/* Folding with the top off screen keeps the end in place: the button doesn't slip away from the finger. */
 export const KeepsBottom: Story = {
-  name: "Recolher com o topo fora da tela",
+  name: "Fold with the top off screen",
   render: () => (
     <div
       data-testid="scroller"
@@ -153,9 +153,9 @@ export const KeepsBottom: Story = {
 
 const rowRef = React.createRef<HTMLDivElement>()
 
-/* Com o ref do app na mensagem, recolher ainda segura o fim no lugar. */
+/* With the app's ref on the message, folding still keeps the end in place. */
 export const KeepsBottomWithRef: Story = {
-  name: "Recolher com o topo fora da tela, com o ref do app",
+  name: "Fold with the top off screen, with the app's ref",
   render: () => (
     <div
       data-testid="scroller"
@@ -183,9 +183,9 @@ export const KeepsBottomWithRef: Story = {
 async function keepsBottom(canvasElement: HTMLElement) {
   const canvas = within(canvasElement)
   const scroller = canvas.getByTestId("scroller")
-  await userEvent.click(canvas.getByRole("button", { name: "Mostrar mais" }))
-  const less = canvas.getByRole("button", { name: "Mostrar menos" })
-  const clamp = canvas.getByText(/Briefing: campanha/)
+  await userEvent.click(canvas.getByRole("button", { name: "Show more" }))
+  const less = canvas.getByRole("button", { name: "Show less" })
+  const clamp = canvas.getByText(/Briefing: Holiday/)
   const end = () => scroller.getBoundingClientRect().bottom - 40
   scroller.scrollTop += less.getBoundingClientRect().bottom - end()
   await waitFor(() =>
@@ -198,7 +198,7 @@ async function keepsBottom(canvasElement: HTMLElement) {
   )
   const before = less.getBoundingClientRect().top
   await userEvent.click(less)
-  const after = canvas.getByRole("button", { name: "Mostrar mais" })
+  const after = canvas.getByRole("button", { name: "Show more" })
   await expect(Math.round(after.getBoundingClientRect().top)).toBe(
     Math.round(before),
   )
@@ -208,11 +208,11 @@ async function keepsBottom(canvasElement: HTMLElement) {
   after.blur()
 }
 
-/* Na resposta do agente o botão fica à esquerda. */
+/* On the agent's reply the button sits on the left. */
 export const AgentSide: Story = {
-  name: "Na resposta do agente",
+  name: "On the agent's reply",
   render: () => (
-    <AgentMessage agentName="Planejamento" collapsible>
+    <AgentMessage agentName="Planning" collapsible>
       {BRIEFING.split("\n\n").map((block) => (
         <p key={block} className="whitespace-pre-line">
           {block}
@@ -221,7 +221,7 @@ export const AgentSide: Story = {
     </AgentMessage>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const more = canvas.getByRole("button", { name: "Mostrar mais" })
+    const more = canvas.getByRole("button", { name: "Show more" })
     const article = canvasElement.querySelector("article") as HTMLElement
     await expect(clampOf(canvasElement).getBoundingClientRect().height).toBe(
       LINES * LINE,
@@ -232,19 +232,18 @@ export const AgentSide: Story = {
   },
 }
 
-/* Recolhida, o Tab num link depois da linha 15 abre a mensagem em vez de rolar por baixo do esmaecido. */
+/* When folded, Tab on a link past line 15 opens the message instead of scrolling under the fade. */
 export const FocusOpens: Story = {
-  name: "Foco num link escondido abre a mensagem",
+  name: "Focus on a hidden link opens the message",
   render: () => (
-    <AgentMessage agentName="Planejamento" collapsible>
+    <AgentMessage agentName="Planning" collapsible>
       {BRIEFING.split("\n\n").map((block) => (
         <p key={block} className="whitespace-pre-line">
           {block}
         </p>
       ))}
       <p>
-        O calendário inteiro está em{" "}
-        <a href="#calendario">Calendário de dezembro</a>.
+        The whole calendar is in <a href="#calendar">December calendar</a>.
       </p>
     </AgentMessage>
   ),
@@ -252,12 +251,13 @@ export const FocusOpens: Story = {
     const clamp = clampOf(canvasElement)
     await expect(clamp).toHaveAttribute("data-collapsed", "true")
     await userEvent.tab()
-    const link = canvas.getByRole("link", { name: "Calendário de dezembro" })
+    const link = canvas.getByRole("link", { name: "December calendar" })
     await expect(link).toHaveFocus()
     await waitFor(() =>
-      expect(
-        canvas.getByRole("button", { name: "Mostrar menos" }),
-      ).toHaveAttribute("aria-expanded", "true"),
+      expect(canvas.getByRole("button", { name: "Show less" })).toHaveAttribute(
+        "aria-expanded",
+        "true",
+      ),
     )
     await expect(clamp.scrollTop).toBe(0)
     await expect(clamp).not.toHaveAttribute("data-collapsed")
@@ -265,9 +265,9 @@ export const FocusOpens: Story = {
   },
 }
 
-/* Acima de 4.000 caracteres, recolhida mostra só o começo, cortado num espaço; aberta, o texto todo. */
+/* Above 4,000 characters, when folded it shows only the start, cut at a space; when open, all the text. */
 export const HugePreview: Story = {
-  name: "Texto enorme (só o começo recolhido)",
+  name: "Huge text (only the start when folded)",
   render: () => (
     <LongMessage
       side="end"
@@ -284,17 +284,17 @@ export const HugePreview: Story = {
     await expect(shown.length).toBeGreaterThan(3900)
     await expect(shown).toMatch(/\S…$/)
     await expect(BRIEFING.repeat(6)[shown.length - 1]).toMatch(/\s/)
-    await userEvent.click(canvas.getByRole("button", { name: "Mostrar mais" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Show more" }))
     await expect(clamp.textContent?.length).toBe(BRIEFING.length * 6)
-    await userEvent.click(canvas.getByRole("button", { name: "Mostrar menos" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Show less" }))
   },
 }
 
 const MEDIUM = BRIEFING.slice(0, 400)
 
-/* Uma prévia curta que cabe nas linhas ainda ganha o botão: sem ele, o resto do texto ficaria inalcançável. */
+/* A short preview that fits the lines still gets the button: without it, the rest of the text would be unreachable. */
 export const ShortPreview: Story = {
-  name: "Prévia curta que cabe nas linhas",
+  name: "Short preview that fits the lines",
   render: () => (
     <LongMessage
       side="end"
@@ -308,12 +308,12 @@ export const ShortPreview: Story = {
     const clamp = clampOf(canvasElement)
     await expect(clamp.textContent?.length).toBeLessThanOrEqual(201)
     await expect(clamp).not.toHaveAttribute("data-collapsed")
-    const more = canvas.getByRole("button", { name: "Mostrar mais" })
+    const more = canvas.getByRole("button", { name: "Show more" })
     await expect(more).toHaveAttribute("aria-expanded", "false")
     await userEvent.click(more)
     await expect(clamp.textContent).toBe(MEDIUM)
-    await userEvent.click(canvas.getByRole("button", { name: "Mostrar menos" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Show less" }))
     await expect(clamp.textContent?.length).toBeLessThanOrEqual(201)
-    canvas.getByRole("button", { name: "Mostrar mais" }).blur()
+    canvas.getByRole("button", { name: "Show more" }).blur()
   },
 }

@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "date-groups",
       title: "Grouped by date",
       description:
-        'The list goes from the newest to the oldest, in "Hoje", "Ontem", "Esta semana", "Semana passada" and then month groups, counted from `now` in `timeZone`; another year shows with the month. `attention` lights the amber dot. Open it and type "pedido" to search, or something that is not there.',
+        'The list goes from the newest to the oldest, in "Today", "Yesterday", "This week", "Last week" and then month groups, counted from `now` in `timeZone`; another year shows with the month. `attention` lights the amber dot. Open it and type "order" to search, or something that is not there.',
     },
     {
       id: "controlled-open",
@@ -19,7 +19,7 @@ export const guide: Guide = {
     {
       component: "ConversationHistory",
       description:
-        'The history button and its popover: a search field, the conversations grouped by date and "Nova conversa" at the bottom. `groupConversations(conversations, now, { timeZone })` gives the same groups for a list of your own.',
+        'The history button and its popover: a search field, the conversations grouped by date and "New conversation" at the bottom. `groupConversations(conversations, now, { timeZone })` gives the same groups for a list of your own.',
       props: [
         {
           name: "conversations",
@@ -37,7 +37,7 @@ export const guide: Guide = {
           name: "agentName",
           type: "string",
           description:
-            'Names the list for screen readers: "Conversas com SAC do Instagram".',
+            'Names the list for screen readers: "Conversations with Instagram support".',
         },
         {
           name: "now",
@@ -77,7 +77,7 @@ export const guide: Guide = {
         {
           name: "onNewConversation",
           type: "() => void",
-          description: 'Called by "Nova conversa"; the popover closes.',
+          description: 'Called by "New conversation"; the popover closes.',
         },
         {
           name: "align",
@@ -119,21 +119,21 @@ export const guide: Guide = {
           type: "string | number | Date",
           required: true,
           description:
-            'When the conversation last moved: it decides the group and the time on the row. An invalid date goes to "Sem data", at the end.',
+            'When the conversation last moved: it decides the group and the time on the row. An invalid date goes to "No date", at the end.',
         },
         {
           name: "attention",
           type: "string",
           description:
-            'What the conversation waits on from the person, such as "Aguardando sua resposta". It lights the amber dot and shows as a hint on the highlighted row.',
+            'What the conversation waits on from the person, such as "Waiting for your reply". It lights the amber dot and shows as a hint on the highlighted row.',
         },
       ],
     },
   ],
   accessibility: [
-    'The button is named "Conversas anteriores", and the popover carries the same name.',
-    'The focus stays in "Buscar conversas" while ↑ and ↓ move the highlight, Enter opens the highlighted conversation, and Esc clears the search before it closes the popover.',
-    'The list is named after the agent. After typing pauses, screen readers hear how many conversations match, such as "2 conversas", and with none, "Nenhuma conversa com esse nome" shows in a `status`.',
+    'The button is named "Past conversations", and the popover carries the same name.',
+    'The focus stays in "Search conversations" while ↑ and ↓ move the highlight, Enter opens the highlighted conversation, and Esc clears the search before it closes the popover.',
+    'The list is named after the agent. After typing pauses, screen readers hear how many conversations match, such as "2 conversations", and with none, "No conversation with that name" shows in a `status`.',
     "The open conversation has `aria-current`, and a conversation with `attention` is described by that text, so the amber dot is never the only signal.",
     "Choosing a conversation or starting a new one closes the popover and returns the focus to the history button.",
   ],

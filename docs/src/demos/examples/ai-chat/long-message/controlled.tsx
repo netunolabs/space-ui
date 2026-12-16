@@ -5,25 +5,25 @@ import { Button } from "@/components/ui/button"
 
 const pasted = [
   {
-    id: "reuniao",
-    text: `Notas da reunião com a Marina (segunda, 9h)
-Aprovado: carrossel de presentes na quarta e Reels de embrulho na sexta.
-Trocar a foto 3 do carrossel, o fundo ficou escuro demais.
-Os anúncios de frete grátis param no dia 20, à meia-noite.
-Depois do dia 20, só retirada na loja da Rua XV.
-Ela quer ver o texto dos stories antes de agendar.
-Próxima conversa: quinta, 14h, para ver os números da semana.`,
+    id: "meeting",
+    text: `Notes from the meeting with Marina (Monday, 9:00)
+Approved: gift carousel on Wednesday and wrapping Reel on Friday.
+Replace photo 3 of the carousel, the background came out too dark.
+The free shipping ads stop on the 20th, at midnight.
+After the 20th, only pickup at the Rua XV store.
+She wants to see the stories copy before scheduling.
+Next conversation: Thursday, 14:00, to look at the week's numbers.`,
   },
   {
-    id: "fornecedor",
-    text: `E-mail da gráfica sobre as caixas
-As 800 caixas vermelhas saem da gráfica na terça.
-O laço dourado atrasou e chega só na quinta.
-Eles sugerem mandar as caixas sem laço e o laço depois, à parte.
-O frete de duas entregas fica R$ 180 a mais.
-A outra opção é esperar e receber tudo junto na sexta.
-Precisam da resposta até amanhã, 12h.
-Contato: Rogério, pelo WhatsApp da gráfica.`,
+    id: "supplier",
+    text: `Email from the print shop about the boxes
+The 800 red boxes leave the print shop on Tuesday.
+The gold ribbon is late and only arrives on Thursday.
+They suggest sending the boxes without ribbon and the ribbon later, separately.
+Shipping for two deliveries costs $180 more.
+The other option is to wait and get everything together on Friday.
+They need an answer by tomorrow, 12:00.
+Contact: Rogerio, on the print shop's WhatsApp.`,
   },
 ]
 
@@ -42,7 +42,7 @@ export default function LongMessageControlled() {
         className="self-start"
         onClick={() => setAll(!allOpen)}
       >
-        {allOpen ? "Recolher todas" : "Abrir todas"}
+        {allOpen ? "Collapse all" : "Open all"}
       </Button>
       {pasted.map((item) => (
         <LongMessage

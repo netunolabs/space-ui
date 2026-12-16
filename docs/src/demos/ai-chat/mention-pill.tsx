@@ -5,48 +5,48 @@ import { UserMessage } from "@/components/ui/ai-chat/user-message"
 export default function MentionPillDemo() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-5">
-      <UserMessage text="Compare @campanha:Natal 2026 com @campanha:Black Friday 2026 e siga o @arquivo:guia-da-marca-2026.pdf.">
+      <UserMessage text="Compare @campaign:Holiday 2026 with @campaign:Black Friday 2026 and follow @file:brand-guide-2026.pdf.">
         Compare{" "}
         <MentionPill
           kind="campaign"
-          label="Natal 2026"
+          label="Holiday 2026"
           status="active"
-          href="#campanha-natal-2026"
+          href="#campaign-holiday-2026"
         />{" "}
-        com{" "}
+        with{" "}
         <MentionPill
           kind="campaign"
           label="Black Friday 2026"
           status="ended"
-          href="#campanha-black-friday-2026"
+          href="#black-friday-2026-campaign"
         />{" "}
-        e siga o{" "}
+        and follow{" "}
         <span className="whitespace-nowrap">
           <MentionPill
             kind="file"
-            label="guia-da-marca-2026.pdf"
-            href="#guia-da-marca-2026"
+            label="brand-guide-2026.pdf"
+            href="#brand-guide-2026"
           />
           .
         </span>
       </UserMessage>
-      <AgentMessage agentName="Analista de dados">
+      <AgentMessage agentName="Data analyst">
         <p>
-          O{" "}
+          The{" "}
           <MentionPill
             kind="post"
             platform="instagram"
-            label="Carrossel Kit Natal"
-            href="#post-carrossel-kit-natal"
+            label="Holiday Kit carousel"
+            href="#post-holiday-kit-carousel"
           />{" "}
-          já passou o melhor post da Black Friday em salvamentos. Pedi ao{" "}
+          already beat the best Black Friday post on saves. I asked the{" "}
           <MentionPill
             kind="agent"
-            label="Revisor de textos"
+            label="Copy editor"
             hue="aurora"
-            href="#agente-revisor-de-textos"
+            href="#agent-copy-editor"
           />{" "}
-          que confira as legendas com o guia.
+          to check the captions against the guide.
         </p>
       </AgentMessage>
     </div>

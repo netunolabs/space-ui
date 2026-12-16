@@ -14,58 +14,58 @@ import {
 const sources: CitationSource[] = [
   {
     site: "trends.google.com",
-    title: "Buscas por kit presente skincare",
+    title: "Searches for skincare gift set",
     date: "2026-12-08",
     href: "https://trends.google.com/",
     icon: IconBrandGoogle,
     excerpt: (
       <>
-        Interesse de busca por <mark>kit presente skincare</mark> no Brasil nos
-        últimos 7 dias, com alta de 340% sobre a semana anterior.
+        Search interest in <mark>skincare gift set</mark> in Brazil in the last
+        7 days, up 340% from the previous week.
       </>
     ),
   },
   {
     kind: "social",
-    site: "@belezaemcasa",
-    origin: "Instagram · @belezaemcasa",
-    title: "Unboxing do kit de Natal",
-    metric: "1,2 mi visualizações",
+    site: "@beautyathome",
+    origin: "Instagram · @beautyathome",
+    title: "Holiday kit unboxing",
+    metric: "1.2M views",
     date: "2026-12-05",
-    href: "https://www.instagram.com/belezaemcasa/",
+    href: "https://www.instagram.com/beautyathome/",
     icon: IconBrandInstagram,
-    openLabel: "Abrir no Instagram",
+    openLabel: "Open on Instagram",
     excerpt: (
       <>
-        Reels de 24 s abrindo um kit de skincare.{" "}
-        <mark>Passou de 1,2 mi de visualizações</mark> em 3 dias.
+        24 s Reel opening a skincare kit. <mark>Passed 1.2M views</mark> in 3
+        days.
       </>
     ),
   },
   {
     kind: "internal",
     site: "Meta Ads",
-    origin: "Meta Ads · Campanha Natal 2026",
-    title: "CTR de 2,4%, com média da conta em 1,8%",
-    summary: "Campanha Natal 2026 · CTR e cliques",
+    origin: "Meta Ads · Holiday 2026 campaign",
+    title: "CTR of 2.4%, with an account average of 1.8%",
+    summary: "Holiday 2026 campaign · CTR and clicks",
     date: "2026-12-03",
     excerpt: (
       <>
-        CTR do link nos últimos 7 dias: <mark>2,4%</mark>, com 1.284 cliques e
-        53,5 mil impressões.
+        Link CTR in the last 7 days: <mark>2.4%</mark>, with 1,284 clicks and
+        53.5K impressions.
       </>
     ),
   },
 ]
 
 const answer =
-  "Buscas por “kit presente skincare” subiram 340% na última semana [1]. Um Reels de unboxing de kit de Natal passou de 1,2 mi de visualizações [2], e o CTR da sua campanha Natal 2026 está em 2,4%, acima da média da conta [3]."
+  "Searches for “skincare gift set” rose 340% in the last week [1]. A holiday kit unboxing Reel passed 1.2M views [2], and the CTR of your Holiday 2026 campaign is at 2.4%, above the account average [3]."
 
 export default function SourceCitationsDemo() {
   return (
     <Citations sources={sources}>
       <AgentMessage
-        agentName="Pesquisa de pauta"
+        agentName="Topic research"
         className="w-full max-w-xl"
         sources={<CitationList className="m-0" />}
         actions={
@@ -77,11 +77,11 @@ export default function SourceCitationsDemo() {
         }
       >
         <p>
-          Buscas por “kit presente skincare” subiram 340% na última semana
-          <CitationMarker number={1} />. Um Reels de unboxing de kit de Natal
-          passou de 1,2 mi de visualizações
-          <CitationMarker number={2} />, e o CTR da sua campanha Natal 2026 está
-          em 2,4%, acima da média da conta
+          Searches for “skincare gift set” rose 340% in the last week
+          <CitationMarker number={1} />. A holiday kit unboxing Reel passed 1.2M
+          views
+          <CitationMarker number={2} />, and the CTR of your Holiday 2026
+          campaign is 2.4%, above the account average
           <CitationMarker number={3} />.
         </p>
       </AgentMessage>

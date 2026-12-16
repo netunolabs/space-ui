@@ -43,45 +43,45 @@ type ComposerMenuAction =
 type ActionInfo = { label: string; icon: Icon; group: "attach" | "insert" }
 
 const catalog: Record<ComposerMenuAction, ActionInfo> = {
-  file: { label: "Anexar arquivo", icon: IconPaperclip, group: "attach" },
-  media: { label: "Foto ou vídeo", icon: IconPhoto, group: "attach" },
-  brand: { label: "Do banco da marca", icon: IconFolder, group: "attach" },
+  file: { label: "Attach file", icon: IconPaperclip, group: "attach" },
+  media: { label: "Photo or video", icon: IconPhoto, group: "attach" },
+  brand: { label: "From the brand library", icon: IconFolder, group: "attach" },
   mention: {
-    label: "Citar uma campanha ou post",
+    label: "Mention a campaign or post",
     icon: IconAt,
     group: "insert",
   },
   briefing: {
-    label: "Começar um briefing",
+    label: "Start a briefing",
     icon: IconClipboardList,
     group: "insert",
   },
-  plan: { label: "Pedir um plano antes", icon: IconListCheck, group: "insert" },
+  plan: { label: "Ask for a plan first", icon: IconListCheck, group: "insert" },
 }
 
 const allActions = Object.keys(catalog) as ComposerMenuAction[]
 
-/* O que cada ação põe no editor quando o menu está dentro de um Composer. */
+/* What each action puts in the editor when the menu is inside a Composer. */
 const snippets: Partial<
   Record<ComposerMenuAction, [string, "caret" | "start"]>
 > = {
   mention: ["@", "caret"],
   briefing: ["/briefing ", "start"],
-  plan: ["/plano ", "start"],
+  plan: ["/plan ", "start"],
 }
 
 type ComposerMenuProps = {
-  /** Quais ações aparecem, na ordem do catálogo. */
+  /** Which actions show, in catalog order. */
   actions?: ComposerMenuAction[]
-  /** O motivo de cada ação indisponível ("Limite de 10 anexos por mensagem"). */
+  /** The reason for each unavailable action ("Limit of 10 attachments per message"). */
   disabledReasons?: Partial<Record<ComposerMenuAction, string>>
   onSelect?: (action: ComposerMenuAction) => void
-  /** Os arquivos escolhidos no seletor do sistema. Dentro de um Composer, vão para o `onFiles` dele. */
+  /** The files chosen in the system picker. Inside a Composer, they go to its `onFiles`. */
   onFiles?: (files: File[]) => void
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** No celular vira uma folha que sobe de baixo. */
+  /** On phones it becomes a sheet that rises from the bottom. */
   presentation?: React.ComponentProps<typeof Menu>["presentation"]
   touch?: boolean
   className?: string
@@ -137,7 +137,7 @@ function ActionList({ actions, disabledReasons, tip }: ActionListProps) {
   ))
 }
 
-/* Os seletores do sistema: abrem no mesmo clique do item, que é o gesto que o navegador exige. */
+/* The system pickers: they open on the same click as the item, the gesture the browser requires. */
 function useFilePickers(onFiles: (files: File[]) => void) {
   const file = React.useRef<HTMLInputElement>(null)
   const media = React.useRef<HTMLInputElement>(null)
@@ -166,7 +166,7 @@ function useFilePickers(onFiles: (files: File[]) => void) {
   }
 }
 
-/* O "+" do composer: anexar e começar pedidos. Escolher devolve o foco ao editor; Esc, ao "+". */
+/* The composer's "+": attach and start requests. Choosing returns focus to the editor; Esc, to the "+". */
 function ComposerMenu({
   actions = allActions,
   disabledReasons,
@@ -214,7 +214,7 @@ function ComposerMenu({
               data-slot="composer-menu"
             />
           }
-          aria-label="Adicionar ao pedido"
+          aria-label="Add to the request"
           onMouseDown={keepEditorFocus}
           className={cn(
             "-ml-0.5 rounded-lg data-open:bg-state-active data-open:text-foreground",
@@ -239,7 +239,7 @@ function ComposerMenu({
             aria-hidden="true"
             className="hidden px-3 pt-1 pb-2 text-base font-semibold in-data-[presentation=sheet]:block"
           >
-            Adicionar
+            Add
           </div>
           <ActionList
             actions={actions}

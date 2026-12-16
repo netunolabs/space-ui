@@ -5,9 +5,9 @@ import { useAnnouncer } from "@/components/ui/ai-chat/announcer"
 import { IconAction } from "@/components/ui/ai-chat/icon-action"
 
 const ideas = [
-  "Bastidores da embalagem do Kit Natal",
-  "Três presentes até R$ 150",
-  "Rotina de skincare para o verão",
+  "Behind the scenes of the Holiday Kit packaging",
+  "Three gifts under $150",
+  "Skincare routine for summer",
 ]
 
 export default function AnnouncerOwnRegion() {
@@ -18,20 +18,20 @@ export default function AnnouncerOwnRegion() {
     setSaved((current) =>
       on ? [...current, idea] : current.filter((item) => item !== idea),
     )
-    announce(on ? "Ideia salva" : "Ideia removida das salvas")
+    announce(on ? "Idea saved" : "Idea removed from saved")
   }
 
   return (
     <div className="w-full max-w-md text-sm">
-      <ul aria-label="Ideias de post" className="grid gap-1">
+      <ul aria-label="Post ideas" className="grid gap-1">
         {ideas.map((idea) => {
           const on = saved.includes(idea)
           return (
             <li key={idea} className="flex items-center justify-between gap-3">
               {idea}
               <IconAction
-                label={`Salvar a ideia: ${idea}`}
-                tooltip={on ? "Salva" : "Salvar"}
+                label={`Save the idea: ${idea}`}
+                tooltip={on ? "Saved" : "Save"}
                 icon={IconBookmark}
                 pressed={on}
                 onPressedChange={(next) => save(idea, next)}

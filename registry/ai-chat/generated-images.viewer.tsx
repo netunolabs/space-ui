@@ -31,7 +31,7 @@ import type { useViewerState } from "./image-viewer.state"
 
 type EditHandlers = {
   onVersionChange?: (id: string, version: number) => void
-  /** Numa imagem com versões, `version` diz a qual o texto pertence: as outras guardam o delas. */
+  /** In an image with versions, `version` says which one the text belongs to: the others keep their own. */
   onAltChange?: (id: string, alt: string, version?: number) => void
 }
 
@@ -49,7 +49,7 @@ const altSignature = (image: GeneratedImage) =>
     "\t",
   )
 
-/* A versão escolhida cai quando chega uma versão nova; o texto editado, quando o app troca algum alt. */
+/* The chosen version drops when a new version arrives; the edited text, when the app changes any alt. */
 function useImageEdits(images: GeneratedImage[], handlers: EditHandlers) {
   const [chosen, setChosen] = useSyncedState(NONE, {
     key: images.map((image) => image.versions?.length ?? 0).join(),
@@ -91,15 +91,15 @@ type Version = ReturnType<ImageEdits["versionOf"]>
 function VersionPager({ at, count, onChange }: Version) {
   const go = (step: number) => onChange((at + step + count) % count)
   return (
-    // biome-ignore lint/a11y/useSemanticElements: o grupo só junta as setas da versão sob um nome, não há campos de formulário.
+    // biome-ignore lint/a11y/useSemanticElements: the group only puts the version arrows under one name, there are no form fields.
     <div
       role="group"
-      aria-label={`Versão ${at + 1} de ${count}`}
+      aria-label={`Version ${at + 1} of ${count}`}
       data-slot="generated-image-versions"
       className="flex h-11 items-center rounded-full bg-media-control text-sm text-white tabular-nums"
     >
       <ImageViewerAction
-        label="Versão anterior"
+        label="Previous version"
         icon={IconChevronLeft}
         className="bg-transparent"
         onClick={() => go(-1)}
@@ -108,7 +108,7 @@ function VersionPager({ at, count, onChange }: Version) {
         {at + 1}/{count}
       </span>
       <ImageViewerAction
-        label="Próxima versão"
+        label="Next version"
         icon={IconChevronRight}
         className="bg-transparent"
         onClick={() => go(1)}
@@ -135,14 +135,12 @@ function AltEditor({
       }}
     >
       <PopoverTrigger
-        render={
-          <ImageViewerAction label="Editar texto alternativo" icon={IconAlt} />
-        }
+        render={<ImageViewerAction label="Edit alt text" icon={IconAlt} />}
       />
       <PopoverContent side="bottom" align="end" className="w-80">
-        <PopoverTitle>Texto alternativo</PopoverTitle>
+        <PopoverTitle>Alt text</PopoverTitle>
         <PopoverDescription>
-          Descreve a imagem para quem usa leitor de tela.
+          Describes the image for people who use a screen reader.
         </PopoverDescription>
         <form
           className="grid gap-2"
@@ -153,7 +151,7 @@ function AltEditor({
           }}
         >
           <Textarea
-            aria-label="Texto alternativo"
+            aria-label="Alt text"
             value={draft}
             onValueChange={setDraft}
             autoResize
@@ -161,7 +159,7 @@ function AltEditor({
           />
           <div className="flex justify-end gap-2">
             <PopoverClose render={<Button variant="quiet" size="compact" />}>
-              Cancelar
+              Cancel
             </PopoverClose>
             <Button
               type="submit"
@@ -169,7 +167,7 @@ function AltEditor({
               size="compact"
               disabled={!draft.trim()}
             >
-              Salvar
+              Save
             </Button>
           </div>
         </form>
@@ -186,7 +184,7 @@ type ViewerActionsProps = TileHandlers & {
   onAltChange?: (alt: string) => void
 }
 
-/* As ações do quadro, no visualizador: a imagem que ainda amplia só se seleciona. */
+/* The tile actions, in the viewer: an image still upscaling can only be selected. */
 function GeneratedViewerActions({
   image,
   selected,
@@ -198,14 +196,14 @@ function GeneratedViewerActions({
   const { announce, region } = useAnnouncer()
   const ready = (image.state ?? "ready") === "ready"
   const actions: [string, Icon, ((id: string) => void) | undefined][] = [
-    ["Refazer", IconRefresh, handlers.onRedo],
-    ["Variações", IconWand, handlers.onVariations],
-    ["Ampliar 2x", IconArrowsMaximize, handlers.onUpscale],
+    ["Redo", IconRefresh, handlers.onRedo],
+    ["Variations", IconWand, handlers.onVariations],
+    ["Upscale 2x", IconArrowsMaximize, handlers.onUpscale],
   ]
   return (
     <>
       <ImageViewerAction
-        label="Selecionar"
+        label="Select"
         icon={IconCheck}
         aria-pressed={selected}
         onClick={onToggle}
@@ -227,7 +225,7 @@ function GeneratedViewerActions({
           alt={image.alt}
           onSave={(alt) => {
             onAltChange(alt)
-            announce("Texto alternativo salvo")
+            announce("Alt text saved")
           }}
         />
       )}
@@ -236,7 +234,7 @@ function GeneratedViewerActions({
           {...version}
           onChange={(at) => {
             version.onChange(at)
-            announce(`Versão ${at + 1} de ${version.count}`)
+            announce(`Version ${at + 1} of ${version.count}`)
           }}
         />
       )}
@@ -246,7 +244,7 @@ function GeneratedViewerActions({
 }
 
 type GeneratedViewerProps = TileHandlers & {
-  /** Só as que dá para ver, já com a versão escolhida. */
+  /** Only the ones that can be viewed, already with the chosen version. */
   images: GeneratedImage[]
   chosen: string[]
   toggle: (id: string) => void
@@ -268,7 +266,7 @@ function GeneratedViewer({
   return (
     <ImageViewer
       items={images}
-      title="Imagens geradas"
+      title="Generated images"
       onDownload={onDownload && ((_, index) => onDownload(images[index].id))}
       actions={(_, index) => {
         const image = images[index]

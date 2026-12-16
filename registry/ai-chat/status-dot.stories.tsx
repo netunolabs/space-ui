@@ -4,7 +4,7 @@ import { expect } from "storybook/test"
 import { StatusDot } from "./status-dot"
 
 const meta = {
-  title: "AI Chat/Base/Ponto de status",
+  title: "AI Chat/Base/Status dot",
   component: StatusDot,
   tags: ["autodocs"],
   args: { tone: "info" },
@@ -23,9 +23,9 @@ const dotsIn = (root: HTMLElement) => [
   ...root.querySelectorAll<HTMLElement>("[data-slot=status-dot]"),
 ]
 
-/* Some do leitor de tela: o sentido está sempre no texto ao lado. */
+/* Hidden from screen readers: the meaning is always in the text beside it. */
 export const Default: Story = {
-  name: "Padrão",
+  name: "Default",
   play: async ({ canvasElement }) => {
     const [dot] = dotsIn(canvasElement)
     await expect(dot).toHaveAttribute("aria-hidden", "true")
@@ -34,15 +34,15 @@ export const Default: Story = {
 }
 
 const tones = [
-  { tone: "info", label: "Trabalhando agora" },
-  { tone: "success", label: "Conectado" },
-  { tone: "warning", label: "Aguardando sua aprovação" },
-  { tone: "danger", label: "Falhou" },
-  { tone: "neutral", label: "Rascunho" },
+  { tone: "info", label: "Working now" },
+  { tone: "success", label: "Connected" },
+  { tone: "warning", label: "Waiting for your approval" },
+  { tone: "danger", label: "Failed" },
+  { tone: "neutral", label: "Draft" },
 ] as const
 
 export const Tones: Story = {
-  name: "Tons com texto",
+  name: "Tones with text",
   render: () => (
     <ul className="grid gap-2 text-sm">
       {tones.map((item) => (
@@ -65,18 +65,18 @@ export const Tones: Story = {
   },
 }
 
-/* Pulsa enquanto algo acontece; com movimento reduzido, fica parado. */
+/* Pulses while something is going on; with reduced motion, it stays still. */
 export const Pulse: Story = {
-  name: "Pulsando",
+  name: "Pulsing",
   render: () => (
     <div className="grid gap-3 text-sm">
       <div className="flex items-center gap-2">
         <StatusDot tone="info" pulse />
-        <span>Mídia paga está trabalhando</span>
+        <span>Paid media is working</span>
       </div>
       <div className="flex items-center gap-2" data-motion="reduce">
         <StatusDot tone="info" pulse />
-        <span>Com movimento reduzido: parado</span>
+        <span>With reduced motion: still</span>
       </div>
     </div>
   ),
@@ -87,18 +87,18 @@ export const Pulse: Story = {
   },
 }
 
-/* O halo marca o que pede atenção, como na faixa de pedido. */
+/* The halo marks what needs attention, as in the request banner. */
 export const Halo: Story = {
-  name: "Com halo",
+  name: "With halo",
   render: () => (
     <div className="grid gap-3 text-sm">
       <div className="flex items-center gap-2">
         <StatusDot tone="warning" halo />
-        <span className="font-medium">Aprovação necessária</span>
+        <span className="font-medium">Approval needed</span>
       </div>
       <div className="flex items-center gap-2">
         <StatusDot tone="danger" halo />
-        <span className="font-medium">Erro ao aplicar</span>
+        <span className="font-medium">Couldn't apply</span>
       </div>
     </div>
   ),
@@ -108,18 +108,18 @@ export const Halo: Story = {
   },
 }
 
-/* Num item da sidebar: o ponto à direita e o estado em `sr-only`. */
+/* In a sidebar item: the dot on the right and the state in `sr-only`. */
 export const InSidebar: Story = {
-  name: "Na sidebar",
+  name: "In the sidebar",
   render: () => (
     <div className="flex h-8 w-64 items-center gap-2 rounded-lg bg-sidebar-accent pr-2.5 pl-2 text-sm">
-      <span className="min-w-0 flex-1 truncate font-medium">Mídia paga</span>
+      <span className="min-w-0 flex-1 truncate font-medium">Paid media</span>
       <StatusDot tone="info" pulse />
-      <span className="sr-only">Trabalhando</span>
+      <span className="sr-only">Working</span>
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("Trabalhando")).toHaveClass("sr-only")
+    await expect(canvas.getByText("Working")).toHaveClass("sr-only")
     await expect(dotsIn(canvasElement)[0]).toHaveAttribute(
       "aria-hidden",
       "true",

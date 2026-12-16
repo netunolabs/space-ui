@@ -191,7 +191,7 @@ export const guide: Guide = {
         {
           name: "aria-label",
           type: "string",
-          default: '"Notificações"',
+          default: '"Notifications"',
           description: "The name of the notifications landmark.",
         },
       ],
@@ -234,11 +234,11 @@ export const guide: Guide = {
   ],
   accessibility: [
     "Each toast is announced once through a shared live region, without moving focus: politely by default and assertively for errors. The visible stack is not a live region, so nothing is read twice.",
-    'While it has toasts, the stack is a landmark named "Notificações", in Portuguese like the rest of the kit; change it with `aria-label`.',
+    'While it has toasts, the stack is a landmark named "Notifications"; change it with `aria-label`.',
     "F6 moves focus to the newest toast and F6 again returns it. Tab goes through the toasts and their buttons, and Escape closes the focused toast.",
     "With the chat's `QuickNotices` on the same page, F6 goes to whichever stack has the newest toast or notice, and F6 again returns even if a newer one arrived in the other stack meanwhile.",
     "Timers pause while the pointer or focus is on the stack, so a toast never disappears while someone reads or reaches it. Give anything that must stay `duration: Infinity`.",
-    'The close button is named "Fechar". The type icons are hidden from screen readers, so the title has to carry the meaning.',
+    'The close button is named "Close". The type icons are hidden from screen readers, so the title has to carry the meaning.',
     "While the stack is collapsed, the toasts behind the newest one are `inert`; it fans out on hover or focus.",
     "With reduced motion, the stack only fades: no slide or scale.",
   ],

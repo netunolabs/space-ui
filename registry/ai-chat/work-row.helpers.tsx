@@ -15,7 +15,7 @@ import {
 } from "./work-row"
 import { hasContent } from "./work-row.parts"
 
-/* Os atributos da raiz (id, data-*, aria-*), repassados ao WorkRowRoot. */
+/* The root attributes (id, data-*, aria-*), passed on to WorkRowRoot. */
 type WorkRootAttrs = Omit<React.ComponentProps<"div">, "ref" | "title">
 
 type WorkOpenProps = {
@@ -27,11 +27,11 @@ type WorkOpenProps = {
 type WorkOpenMode = "follow" | "reset" | "stay"
 
 type WorkOpenOptions = WorkOpenProps & {
-  /** `follow` segue `live` até a pessoa escolher; `reset` volta a seguir a cada troca; `stay` abre com `live` e não recolhe. */
+  /** `follow` tracks `live` until the person chooses; `reset` tracks again on each change; `stay` opens with `live` and never folds. */
   mode?: WorkOpenMode
 }
 
-/* Sem escolha da pessoa, a linha abre com `live`. Quem passa `open` manda. */
+/* With no choice from the person, the row opens with `live`. Whoever passes `open` decides. */
 function useWorkOpen(
   live: boolean,
   { open, defaultOpen, onOpenChange, mode = "follow" }: WorkOpenOptions = {},
@@ -53,7 +53,7 @@ function useWorkOpen(
   return [open ?? chosen ?? live, change] as const
 }
 
-/* O botão que some não leva o foco junto: `arm` antes da troca, ou `keep` no botão, devolvem o foco à raiz (tabIndex -1). */
+/* A button that goes away doesn't take focus with it: `arm` before the change, or `keep` on the button, return focus to the root (tabIndex -1). */
 function useKeepFocus<T extends HTMLElement>(state: string) {
   const ref = React.useRef<T>(null)
   const armed = React.useRef(false)
@@ -68,7 +68,7 @@ function useKeepFocus<T extends HTMLElement>(state: string) {
   const arm = React.useCallback(() => {
     armed.current = true
   }, [])
-  /* A limpeza do ref roda antes de o nó sair do DOM: ainda dá para ver se ele tinha o foco. */
+  /* The ref cleanup runs before the node leaves the DOM: it can still tell whether the node had focus. */
   const keep = React.useCallback((node: HTMLElement | null) => {
     if (!node) return undefined
     return () => {
@@ -79,7 +79,7 @@ function useKeepFocus<T extends HTMLElement>(state: string) {
   return { ref, arm, keep }
 }
 
-/* O `title` no formato do WorkRow, "Verbo objeto: palavra"; só as partes de texto entram. */
+/* The `title` in the WorkRow format, "Verb object: word"; only the text parts go in. */
 function workTitle(parts: React.ReactNode[], word?: string, separator = " ") {
   const text = parts
     .filter((part): part is string => typeof part === "string" && part !== "")
@@ -92,21 +92,21 @@ const MIN_SHOWN = 2
 type SpentVerbProps = {
   verb: { running: string; done: string }
   running: boolean
-  /** Segundos gastos; até 1 s, o verbo fica sem tempo. */
+  /** Seconds spent; up to 1 s, the verb has no time. */
   duration?: number
 }
 
 const shown = (duration?: number): duration is number =>
   duration !== undefined && duration >= MIN_SHOWN
 
-/* O tempo dentro do verbo terminado: "Pensou por 4 s", "Trabalhou por 1 min 28 s". */
+/* The time inside the finished verb: "Thought for 4 s", "Worked for 1 min 28 s". */
 function SpentVerb({ verb, running, duration }: SpentVerbProps) {
   return (
     <WorkRowVerb>
       {running ? verb.running : verb.done}
       {!running && shown(duration) && (
         <>
-          {" por "}
+          {" for "}
           <Duration seconds={duration} />
         </>
       )}
@@ -114,11 +114,11 @@ function SpentVerb({ verb, running, duration }: SpentVerbProps) {
   )
 }
 
-/* O mesmo texto por extenso, para o `title`: "Pensou por 4 segundos". */
+/* The same text in full, for the `title`: "Thought for 4 seconds". */
 function spentTitle({ verb, running, duration }: SpentVerbProps) {
   if (running) return verb.running.replace(/…$/, "")
   return shown(duration)
-    ? `${verb.done} por ${formatDuration(duration, { style: "long" })}`
+    ? `${verb.done} for ${formatDuration(duration, { style: "long" })}`
     : verb.done
 }
 
@@ -127,11 +127,11 @@ type WorkMetaProps = {
   duration?: number
   startedAt?: DateInput
   now?: DateInput
-  /** Troca "falhou" e "interrompido". */
+  /** Replaces "failed" and "interrupted". */
   word?: string
 }
 
-/* O fim do cabeçalho: o tempo (corre enquanto a linha corre) e a palavra do estado. */
+/* The end of the header: the time (runs while the row runs) and the status word. */
 function WorkMeta({ status, duration, startedAt, now, word }: WorkMetaProps) {
   const running = status === "running"
   const text = word ?? STATUS_WORDS[status]
@@ -151,7 +151,7 @@ function WorkMeta({ status, duration, startedAt, now, word }: WorkMetaProps) {
   )
 }
 
-/* O porquê de uma falha, na linha aninhada. */
+/* The reason for a failure, in the nested line. */
 function WorkReason({ children }: { children: React.ReactNode }) {
   return (
     <WorkRowNested>

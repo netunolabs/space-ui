@@ -13,7 +13,7 @@ function useScrollOnNavigate() {
   }, [pathname, hash])
 }
 
-// As rotas são minúsculas, com uma barra só e sem barra no fim; `//x` viraria URL externa e o Navigate lançaria.
+// Routes are lowercase, with single slashes and none at the end; `//x` would become an external URL and Navigate would throw.
 function canonical(pathname: string): string {
   const path = pathname.replace(/\/{2,}/g, "/").replace(/\/+$/, "")
   return (path || "/").toLowerCase()

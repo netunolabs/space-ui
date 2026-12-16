@@ -3,19 +3,19 @@ import { useState } from "react"
 import { StatusDot } from "@/components/ui/ai-chat/status-dot"
 
 const threads = [
-  "Legendas de Natal",
-  "Resposta à reclamação da entrega",
-  "Calendário de dezembro",
-  "Fotos do Kit Natal",
+  "Holiday captions",
+  "Reply to the delivery complaint",
+  "December calendar",
+  "Holiday Kit photos",
 ]
-const working = "Calendário de dezembro"
+const working = "December calendar"
 
 export default function ChatTokensSelectionStates() {
   const [openThread, setOpenThread] = useState(threads[0])
 
   return (
     <nav
-      aria-label="Conversas"
+      aria-label="Conversations"
       className="w-full max-w-xs rounded-xl bg-surface-raised p-1.5 text-sm shadow-control"
     >
       <ul className="grid gap-px">
@@ -31,7 +31,7 @@ export default function ChatTokensSelectionStates() {
               {thread === working && (
                 <>
                   <StatusDot pulse className="ml-auto" />
-                  <span className="sr-only">, em andamento</span>
+                  <span className="sr-only">, in progress</span>
                 </>
               )}
             </button>

@@ -2,9 +2,9 @@ import { formatCurrency, formatDate } from "@/components/ui/ai-chat/chat-format"
 import { PeerAgentMessage } from "@/components/ui/ai-chat/peer-agent-message"
 
 const budgetAgent = {
-  label: "Controle de verba",
-  hue: "nebulosa",
-  href: "#agente-controle-de-verba",
+  label: "Budget control",
+  hue: "nebula",
+  href: "#budget-control-agent",
 } as const
 
 const extra = formatCurrency(2000)
@@ -18,27 +18,29 @@ export default function GeneratedConversationMessageDemo() {
       <PeerAgentMessage
         kind="sent"
         agent={budgetAgent}
-        preview="Quanto ainda dá para investir no Kit Natal até o dia 24?"
+        preview="How much more can we invest in the Holiday Kit until the 24th?"
       />
       <PeerAgentMessage
         kind="received"
         agent={budgetAgent}
-        preview={`O limite de dezembro está em 82%. Posso liberar mais ${extra} se você aprovar. Gasto até hoje: ${spent} de ${budget}, no ritmo de ${pace} por dia.`}
+        preview={`The December limit is at 82%. I can release another ${extra} if you approve. Spent so far: ${spent} of ${budget}, at a pace of ${pace} a day.`}
       >
         <p>
-          O limite de dezembro está em 82%. Posso liberar mais {extra} se você
-          aprovar.
+          The December limit is at 82%. I can release another {extra} if you
+          approve.
         </p>
         <ul>
           <li>
-            Gasto até hoje: {spent} de {budget}
+            Spent so far: {spent} of {budget}
           </li>
-          <li>Ritmo atual: {pace} por dia</li>
-          <li>Sem ajuste, a verba acaba em {formatDate("2026-12-19")}</li>
+          <li>Current pace: {pace} a day</li>
+          <li>
+            With no change, the budget runs out on {formatDate("2026-12-19")}
+          </li>
         </ul>
         <p>
-          Os {extra} cobrem até o dia 24 no mesmo ritmo. A aprovação está na
-          faixa acima do campo de mensagem.
+          The {extra} cover up to the 24th at the same pace. The approval is in
+          the banner above the message field.
         </p>
       </PeerAgentMessage>
     </div>

@@ -9,11 +9,11 @@ import { type ModelEffort, type ModelOption, ModelPicker } from "./model-picker"
 import { SendButton } from "./send-button"
 import { RecordingBar, VoiceButton } from "./voice-recorder"
 
-const LABEL = "Mensagem para Mídia paga"
-const PLACEHOLDER = "Peça algo à Mídia paga. Use @ para citar campanhas e posts"
-const SHORT = "Pergunte algo à Mídia paga"
-const DRAFT =
-  "Pausa os anúncios com CPA acima de R$ 30 e me mostra o que sobrou."
+const LABEL = "Message to Paid media"
+const PLACEHOLDER =
+  "Ask Paid media for something. Use @ to mention campaigns and posts"
+const SHORT = "Ask Paid media a question"
+const DRAFT = "Pause the ads with a CPA above $30 and show me what's left."
 
 const models: ModelOption[] = [
   { value: "opus-5.5", name: "Opus 5.5" },
@@ -34,7 +34,7 @@ type DemoProps = {
   onCollapsedChange?: (collapsed: boolean) => void
 }
 
-/* O rascunho e o modelo moram aqui: os dois modos se trocam por inteiro e não guardam estado. */
+/* The draft and the model live here: the two modes swap entirely and keep no state. */
 function Demo({ draft = "", touch, ...props }: DemoProps) {
   const [text, setText] = React.useState(draft)
   const [model, setModel] = React.useState("opus-5.5")
@@ -99,7 +99,7 @@ function Demo({ draft = "", touch, ...props }: DemoProps) {
 }
 
 const meta = {
-  title: "AI Chat/Composer/Composer compacto",
+  title: "AI Chat/Composer/Compact composer",
   subcomponents: { CollapsibleComposer, CompactComposer },
   tags: ["autodocs"],
   args: { onCollapsedChange: fn() },
@@ -122,7 +122,7 @@ const isCompact = (canvasElement: HTMLElement) =>
     .querySelector("[data-slot=collapsible-composer]")
     ?.hasAttribute("data-compact")
 
-/* A captura sai depois que a troca termina de animar. */
+/* The screenshot is taken after the swap finishes animating. */
 const settle = () =>
   waitFor(() => {
     const running = document
@@ -135,11 +135,11 @@ const settle = () =>
     expect(running).toHaveLength(0)
   })
 
-/* O "Recolher" troca pelo compacto e leva o foco ao campo dele, sem abrir de novo; o clique abre. */
+/* "Collapse" swaps to the compact one and moves focus to its field without opening it again; a click opens it. */
 export const Open: Story = {
-  name: "Aberto",
+  name: "Open",
   play: async ({ args, canvasElement }) => {
-    const collapse = screen.getByRole("button", { name: "Recolher" })
+    const collapse = screen.getByRole("button", { name: "Collapse" })
     await expect(collapse).toHaveAttribute("aria-expanded", "true")
     await userEvent.click(collapse)
     await expect(args.onCollapsedChange).toHaveBeenLastCalledWith(true)
@@ -158,25 +158,25 @@ export const Open: Story = {
   },
 }
 
-/* O rascunho continua no compacto; apertar o microfone ou o enviar não abre o composer. */
+/* The draft stays in the compact one; pressing the microphone or send does not open the composer. */
 export const CollapsedByPerson: Story = {
-  name: "Recolhido pela pessoa",
+  name: "Collapsed by the person",
   args: { defaultCollapsed: true, draft: DRAFT },
   play: async ({ args, canvasElement }) => {
     await expect(isCompact(canvasElement)).toBe(true)
     await expect(screen.getByRole("textbox", { name: LABEL })).toHaveValue(
       DRAFT,
     )
-    await userEvent.click(screen.getByRole("button", { name: "Ditar" }))
+    await userEvent.click(screen.getByRole("button", { name: "Dictate" }))
     await expect(isCompact(canvasElement)).toBe(true)
-    await expect(screen.getByRole("button", { name: "Enviar" })).toBeEnabled()
+    await expect(screen.getByRole("button", { name: "Send" })).toBeEnabled()
     await expect(args.onCollapsedChange).not.toHaveBeenCalled()
   },
 }
 
-/* No celular, sem foco, a pílula de 56px com o microfone; o toque espera o teclado subir (até 350 ms) para abrir. */
+/* On phones, without focus, the 56px pill with the microphone; a tap waits for the keyboard (up to 350 ms) to open. */
 export const MobileIdle: Story = {
-  name: "Compacto no celular sem foco",
+  name: "Compact on a phone without focus",
   args: { touch: true },
   decorators: [
     (Story) => (
@@ -191,7 +191,7 @@ export const MobileIdle: Story = {
       "[data-slot=compact-composer]",
     )
     await expect(pill?.offsetHeight).toBe(56)
-    const mic = screen.getByRole("button", { name: "Ditar" })
+    const mic = screen.getByRole("button", { name: "Dictate" })
     await expect(mic).toHaveAttribute("data-variant", "default")
     await userEvent.click(screen.getByRole("textbox", { name: LABEL }))
     await expect(isCompact(canvasElement)).toBe(true)
@@ -203,9 +203,9 @@ export const MobileIdle: Story = {
   },
 }
 
-/* Com até 480px compacta sozinho; o foco abre, e sair do composer volta ao compacto. */
+/* Up to 480px it compacts on its own; focus opens it, and leaving the composer goes back to compact. */
 export const Narrow: Story = {
-  name: "Compacto por falta de espaço",
+  name: "Compact for lack of space",
   decorators: [
     (Story) => (
       <div className="w-[480px]">
@@ -218,10 +218,10 @@ export const Narrow: Story = {
     await userEvent.tab()
     await waitFor(() => expect(textarea()?.tagName).toBe("TEXTAREA"))
     await waitFor(() => expect(textarea()).toHaveFocus())
-    await userEvent.keyboard("Oi")
+    await userEvent.keyboard("Hi")
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(isCompact(canvasElement)).toBe(true))
-    await expect(screen.getByRole("textbox", { name: LABEL })).toHaveValue("Oi")
+    await expect(screen.getByRole("textbox", { name: LABEL })).toHaveValue("Hi")
     await expect(args.onCollapsedChange).not.toHaveBeenCalled()
     await userEvent.tab()
     await waitFor(() => expect(textarea()).toHaveFocus())
@@ -232,9 +232,9 @@ export const Narrow: Story = {
   },
 }
 
-/* Uma tela de até 416px de altura (o celular deitado) também compacta, mesmo com largura de sobra. */
+/* A screen up to 416px tall (a phone on its side) also compacts, even with width to spare. */
 export const Short: Story = {
-  name: "Compacto em tela baixa",
+  name: "Compact on a short screen",
   play: async ({ canvasElement }) => {
     await expect(isCompact(canvasElement)).toBe(false)
     const original = Object.getOwnPropertyDescriptor(window, "innerHeight")
@@ -261,21 +261,23 @@ function ConversationDemo(props: DemoProps) {
         className="self-start rounded-md px-2 py-1 text-sm text-muted-foreground ring-1 ring-border"
         onClick={() => setConversation((current) => current + 1)}
       >
-        Nova conversa
+        New conversation
       </button>
       <Demo {...props} conversation={String(conversation)} />
     </div>
   )
 }
 
-/* O recolhido vale para a conversa: abrir outra traz o composer inteiro de volta. */
+/* The collapse belongs to the conversation: opening another one brings the full composer back. */
 export const NewConversation: Story = {
-  name: "Conversa nova reabre",
+  name: "New conversation reopens it",
   args: { defaultCollapsed: true },
   render: (args) => <ConversationDemo {...args} />,
   play: async ({ args, canvasElement }) => {
     await expect(isCompact(canvasElement)).toBe(true)
-    await userEvent.click(screen.getByRole("button", { name: "Nova conversa" }))
+    await userEvent.click(
+      screen.getByRole("button", { name: "New conversation" }),
+    )
     await waitFor(() => expect(isCompact(canvasElement)).toBe(false))
     await expect(args.onCollapsedChange).toHaveBeenLastCalledWith(false)
     await settle()
@@ -284,9 +286,9 @@ export const NewConversation: Story = {
 
 type RecordingArgs = { onCancel?: () => void; onStop?: () => void }
 
-/* A barra de gravação cobre a linha inteira; o campo embaixo fica inerte e Esc cancela. */
+/* The recording bar covers the whole row; the field below goes inert and Esc cancels. */
 export const Recording: StoryObj<RecordingArgs> = {
-  name: "Gravando no modo compacto",
+  name: "Recording in compact mode",
   args: { onCancel: fn(), onStop: fn() },
   render: (args) => (
     <CompactComposer
@@ -305,17 +307,19 @@ export const Recording: StoryObj<RecordingArgs> = {
     />
   ),
   play: async ({ args, canvas }) => {
-    const bar = canvas.getByRole("group", { name: "Gravação" })
+    const bar = canvas.getByRole("group", { name: "Recording" })
     await waitFor(() => expect(within(bar).getByText("0:38")).toBeVisible())
-    await expect(await within(bar).findByText("Gravando")).toBeInTheDocument()
+    await expect(await within(bar).findByText("Recording")).toBeInTheDocument()
     await expect(canvas.getByRole("textbox", { name: LABEL })).toHaveAttribute(
       "inert",
     )
-    within(bar).getByRole("button", { name: "Parar e pôr no rascunho" }).focus()
+    within(bar)
+      .getByRole("button", { name: "Stop and put in the draft" })
+      .focus()
     await userEvent.keyboard("{Escape}")
     await expect(args.onCancel).toHaveBeenCalledOnce()
     await userEvent.click(
-      within(bar).getByRole("button", { name: "Parar e pôr no rascunho" }),
+      within(bar).getByRole("button", { name: "Stop and put in the draft" }),
     )
     await expect(args.onStop).toHaveBeenCalledOnce()
     await settle()
@@ -326,9 +330,9 @@ type TouchArgs = { onExpand?: () => void }
 
 const pause = (ms: number) => new Promise((done) => window.setTimeout(done, ms))
 
-/* No toque, sair do campo antes do teclado subir desiste de abrir; as teclas da espera não abrem de novo. */
+/* On touch, leaving the field before the keyboard comes up gives up on opening; keys pressed while waiting do not open again. */
 export const TouchLeavesEarly: StoryObj<TouchArgs> = {
-  name: "Toque que sai antes do teclado",
+  name: "Tap that leaves before the keyboard",
   args: { onExpand: fn() },
   render: (args) => (
     <CompactComposer
@@ -363,7 +367,7 @@ function RecordingThenTap({ onExpand }: TouchArgs) {
       overlay={
         recording && (
           <button type="button" onClick={() => setRecording(false)}>
-            Parar
+            Stop
           </button>
         )
       }
@@ -371,13 +375,13 @@ function RecordingThenTap({ onExpand }: TouchArgs) {
   )
 }
 
-/* A gravação acaba e devolve o foco ao campo sem abrir; o toque seguinte nele abre, como o primeiro. */
+/* Recording ends and returns focus to the field without opening it; the next tap on it opens, like the first. */
 export const TouchPressFocused: StoryObj<TouchArgs> = {
-  name: "Toque no campo que já tem o foco",
+  name: "Tap on a field that already has focus",
   args: { onExpand: fn() },
   render: (args) => <RecordingThenTap {...args} />,
   play: async ({ args, canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Parar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Stop" }))
     const field = canvas.getByRole("textbox", { name: LABEL })
     await waitFor(() => expect(field).toHaveFocus())
     await pause(450)
@@ -390,9 +394,9 @@ export const TouchPressFocused: StoryObj<TouchArgs> = {
 
 type PointerArgs = { onPointerDown?: (event: React.PointerEvent) => void }
 
-/* O onPointerDown do app roda junto: o clique na moldura continua levando o foco ao campo. */
+/* The app's onPointerDown runs along: a click on the frame still moves focus to the field. */
 export const OwnPointerDown: StoryObj<PointerArgs> = {
-  name: "Com onPointerDown do app",
+  name: "With the app's onPointerDown",
   args: { onPointerDown: fn() },
   render: (args) => (
     <CompactComposer

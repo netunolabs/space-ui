@@ -3,7 +3,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react"
 type Props = { resetKey: string; children: ReactNode }
 type State = { error: Error | null; resetKey: string }
 
-// Um erro numa página fica nela: a navbar e a sidebar seguem de pé, e trocar de rota limpa o erro.
+// An error in a page stays in it: the navbar and the sidebar keep working, and changing routes clears the error.
 export class PageErrorBoundary extends Component<Props, State> {
   state: State = { error: null, resetKey: this.props.resetKey }
 

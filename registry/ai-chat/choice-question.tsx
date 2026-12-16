@@ -30,24 +30,24 @@ type ChoiceQuestionProps = Pick<
   "open" | "defaultOpen" | "onOpenChange" | "className" | "error" | "announce"
 > & {
   questions: ChoiceQuestionItem[]
-  /** Por padrão "Pergunta" ou "3 perguntas". */
+  /** "Question" or "3 questions" by default. */
   label?: string
-  /** O assunto da faixa recolhida; com uma pergunta só, é a própria pergunta. */
+  /** The subject of the collapsed banner; with a single question, it's the question itself. */
   summary?: string
-  /** As respostas, que o app guarda como rascunho da conversa. */
+  /** The answers, which the app keeps as a draft of the conversation. */
   value?: ChoiceAnswers
   defaultValue?: ChoiceAnswers
   onValueChange?: (answers: ChoiceAnswers) => void
   defaultIndex?: number
   status?: "open" | "sending"
-  /** O app já guardou o rascunho: a faixa mostra "Rascunho salvo, 1 de 3". */
+  /** The app already saved the draft: the banner shows "Draft saved, 1 of 3". */
   draftSaved?: boolean
   onSubmit?: (answers: ChoiceAnswers) => void
   onCancel?: () => void
-  /** Com ele, o texto livre ganha o microfone. */
+  /** With it, the free text gets the microphone. */
   onDictate?: (questionId: string) => void
   announcement?: string
-  /** `compact`: sem a faixa em volta e com 13px, dentro de outro cartão que já mostra a pergunta (agentes-ativos). */
+  /** `compact`: no banner around it and 13px, inside another card that already shows the question (active-agents). */
   density?: "default" | "compact"
 }
 
@@ -74,7 +74,7 @@ function Answer({
     return (
       <FreeText
         value={answer.text ?? ""}
-        label={question.textLabel ?? "Sua resposta"}
+        label={question.textLabel ?? "Your answer"}
         placeholder={question.placeholder}
         onChange={(text) => update({ text })}
         onDictate={onDictate}
@@ -100,7 +100,7 @@ function Answer({
         multiple={multiple}
         dense={dense}
         selected={choices}
-        otherLabel={question.other && (question.other.label ?? "Outra…")}
+        otherLabel={question.other && (question.other.label ?? "Other…")}
         onToggle={(value) =>
           update((was) => {
             if (!multiple) return { choices: [value] }
@@ -128,8 +128,8 @@ function Answer({
 }
 
 function promptHint(question: ChoiceQuestionItem) {
-  if (question.required === false) return "Opcional"
-  return question.kind === "multiple" ? "Escolha quantos quiser" : undefined
+  if (question.required === false) return "Optional"
+  return question.kind === "multiple" ? "Choose as many as you like" : undefined
 }
 
 type BodyProps = Pick<ChoiceQuestionProps, "questions" | "onCancel"> & {
@@ -205,7 +205,7 @@ type CompactFrameProps = Pick<ChoiceQuestionProps, "error" | "className"> & {
   children: React.ReactNode
 }
 
-/* Sem a faixa, o erro fica embaixo da pergunta, numa região viva própria. */
+/* Without the banner, the error sits below the question, in its own live region. */
 function CompactFrame({
   status,
   error,
@@ -214,7 +214,7 @@ function CompactFrame({
   children,
 }: CompactFrameProps) {
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: as teclas 1 a 9 e o Enter sobem de qualquer controle da pergunta
+    // biome-ignore lint/a11y/noStaticElementInteractions: keys 1 to 9 and Enter bubble up from any control in the question
     <div
       data-slot="choice-question"
       data-density="compact"
@@ -235,7 +235,7 @@ function CompactFrame({
   )
 }
 
-/* Pergunta de briefing: opções, texto livre e campos, com várias perguntas em abas. */
+/* A briefing question: options, free text and fields, with several questions in tabs. */
 function QuestionCard(props: ChoiceQuestionProps) {
   const { questions, status = "open", draftSaved } = props
   const flow = useQuestionFlow(props)
@@ -275,14 +275,14 @@ function QuestionCard(props: ChoiceQuestionProps) {
         data-request="choice-question"
         data-status={status}
         label={
-          props.label ?? (many ? `${questions.length} perguntas` : "Pergunta")
+          props.label ?? (many ? `${questions.length} questions` : "Question")
         }
         summary={props.summary ?? (many ? undefined : flow.question.prompt)}
         note={
           draftSaved && (
             <>
               <IconCheck aria-hidden="true" stroke={1.75} />
-              Rascunho salvo, {answered} de {questions.length}
+              Draft saved, {answered} of {questions.length}
             </>
           )
         }
@@ -302,7 +302,7 @@ function QuestionCard(props: ChoiceQuestionProps) {
   )
 }
 
-/* Sem pergunta na lista (o briefing ainda carrega, a última saiu), não há o que mostrar. */
+/* With no question in the list (the briefing is loading, the last one left), there is nothing to show. */
 function ChoiceQuestion(props: ChoiceQuestionProps) {
   return props.questions.length > 0 ? <QuestionCard {...props} /> : null
 }

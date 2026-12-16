@@ -9,29 +9,29 @@ import { Button } from "@/components/ui/button"
 
 const team: ActiveAgent[] = [
   {
-    id: "criativos",
-    name: "Estúdio de criativos",
-    hue: "marte",
-    activity: "gerando 6 variações do banner de Ano-Novo",
+    id: "creatives",
+    name: "Creative studio",
+    hue: "mars",
+    activity: "generating 6 variations of the New Year banner",
   },
   {
-    id: "relatorio",
-    name: "Relatórios",
-    hue: "mare",
-    activity: "juntando os números de dezembro",
+    id: "report",
+    name: "Reports",
+    hue: "tide",
+    activity: "gathering the December numbers",
   },
   {
-    id: "concorrencia",
-    name: "Radar de concorrência",
-    hue: "saturno",
-    activity: "lendo os anúncios novos de 4 marcas",
+    id: "competitors",
+    name: "Competitor radar",
+    hue: "saturn",
+    activity: "reading the new ads from 4 brands",
   },
 ]
 
 const formatQuestion: AgentQuestion = {
-  id: "formato",
-  agentId: "criativos",
-  text: "Faço as variações em 4:5 ou em 9:16?",
+  id: "format",
+  agentId: "creatives",
+  text: "Should I make the variations in 4:5 or 9:16?",
 }
 
 export default function ActiveAgentsQuestionArrives() {
@@ -45,7 +45,7 @@ export default function ActiveAgentsQuestionArrives() {
         className="w-full"
         renderQuestion={() => (
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {["4:5, para o feed", "9:16, para os Stories"].map((choice) => (
+            {["4:5, for the feed", "9:16, for Stories"].map((choice) => (
               <Button
                 key={choice}
                 size="compact"
@@ -65,7 +65,7 @@ export default function ActiveAgentsQuestionArrives() {
         focusableWhenDisabled
         onClick={() => setQuestions([formatQuestion])}
       >
-        Receber a pergunta do Estúdio de criativos
+        Get the question from Creative studio
       </Button>
     </div>
   )

@@ -20,13 +20,13 @@ import {
 import { MentionPill } from "./mention-pill"
 
 const meta = {
-  title: "AI Chat/Mensagens/Tipografia das respostas",
+  title: "AI Chat/Messages/Reply typography",
   component: ChatProse,
   tags: ["autodocs"],
   decorators: [
     (Story) => (
       <article className="mx-auto w-[min(760px,calc(100vw-2rem))] px-2">
-        <h4 className="sr-only">Community manager disse</h4>
+        <h4 className="sr-only">Community manager said</h4>
         <Story />
       </article>
     ),
@@ -37,29 +37,29 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const ParagraphsAndLists: Story = {
-  name: "Parágrafos e listas",
+  name: "Paragraphs and lists",
   render: () => (
     <ChatProse>
       <p>
-        A semana fechou acima da média. O carrossel do Kit Natal puxou o
-        resultado, e os Reels de bastidores trouxeram seguidores novos.
+        The week closed above average. The Holiday Kit carousel drove the
+        results, and the behind-the-scenes Reels brought in new followers.
       </p>
       <ul>
-        <li>Alcance: 48,2 mil (+12%)</li>
-        <li>Salvamentos: 1.320 (+31%)</li>
-        <li>Comentários: 284 (−4%)</li>
+        <li>Reach: 48.2K (+12%)</li>
+        <li>Saves: 1,320 (+31%)</li>
+        <li>Comments: 284 (−4%)</li>
       </ul>
-      <p>Próximos passos:</p>
+      <p>Next steps:</p>
       <ol>
-        <li>Repetir o formato de carrossel na sexta.</li>
-        <li>Responder os 18 comentários sem resposta.</li>
-        <li>Testar o Reels de unboxing como anúncio.</li>
+        <li>Repeat the carousel format on Friday.</li>
+        <li>Reply to the 18 unanswered comments.</li>
+        <li>Test the unboxing Reel as an ad.</li>
       </ol>
     </ChatProse>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("listitem")).toHaveLength(6)
-    const paragraph = canvas.getByText(/A semana fechou/)
+    const paragraph = canvas.getByText(/The week closed/)
     const style = getComputedStyle(paragraph)
     await expect(style.fontSize).toBe("14px")
     await expect(style.lineHeight).toBe("22px")
@@ -67,17 +67,17 @@ export const ParagraphsAndLists: Story = {
 }
 
 export const Headings: Story = {
-  name: "Títulos h1 a h4",
+  name: "Headings h1 to h4",
   render: () => (
     <ChatProse>
-      <h1>Relatório de novembro</h1>
-      <p>Lumi Cosméticos, Instagram e Meta Ads.</p>
-      <h2>Resumo da semana</h2>
-      <p>Alcance de 48,2 mil, 12% acima da semana anterior.</p>
-      <h3>Melhores posts</h3>
-      <p>O carrossel do Kit Natal lidera em salvamentos.</p>
-      <h4>Carrossel do Kit Natal</h4>
-      <p>1.320 salvamentos e 412 compartilhamentos.</p>
+      <h1>November report</h1>
+      <p>Lumi Cosmetics, Instagram and Meta Ads.</p>
+      <h2>Weekly summary</h2>
+      <p>Reach of 48.2K, 12% above the previous week.</p>
+      <h3>Best posts</h3>
+      <p>The Holiday Kit carousel leads in saves.</p>
+      <h4>Holiday Kit carousel</h4>
+      <p>1,320 saves and 412 shares.</p>
     </ChatProse>
   ),
   play: async ({ canvas }) => {
@@ -91,19 +91,19 @@ export const Headings: Story = {
 }
 
 export const QuoteAndRule: Story = {
-  name: "Citação e linha divisória",
+  name: "Quote and divider line",
   render: () => (
     <ChatProse>
-      <p>O comentário com mais curtidas no carrossel foi este:</p>
+      <p>The most liked comment on the carousel was this one:</p>
       <blockquote>
         <p>
-          Comprei o kit para a minha mãe e chegou em dois dias, já embrulhado.
-          Amei!
+          I bought the kit for my mom and it arrived in two days, already
+          wrapped. Loved it!
         </p>
-        <p>@carolsantos, 3 dez</p>
+        <p>@carolsantos, Dec 3</p>
       </blockquote>
       <hr />
-      <p>Sugiro usar o depoimento num story com a caixinha de perguntas.</p>
+      <p>I suggest using the testimonial in a story with the question box.</p>
     </ChatProse>
   ),
   play: async ({ canvasElement }) => {
@@ -113,35 +113,35 @@ export const QuoteAndRule: Story = {
   },
 }
 
-/* O externo abre numa aba nova com o ícone; um item do app (campanha, post) vira a pílula de menção, sem o estilo do link. */
+/* An external link opens in a new tab with the icon; an app item (campaign, post) becomes the mention pill, without the link style. */
 export const Links: Story = {
-  name: "Link externo e link interno",
+  name: "External link and internal link",
   render: () => (
     <ChatProse>
       <p>
-        Os dados de busca vêm do{" "}
+        The search data comes from{" "}
         <ChatProseLink href="https://trends.google.com/">
           Google Trends
         </ChatProseLink>
-        . O calendário completo está na{" "}
-        <ChatProseLink href="#calendario">aba Conteúdo</ChatProseLink>.
+        . The full calendar is in the{" "}
+        <ChatProseLink href="#calendar">Content tab</ChatProseLink>.
       </p>
       <p>
-        A campanha{" "}
+        The campaign{" "}
         <MentionPill
           kind="campaign"
-          label="Natal 2026"
+          label="Holiday 2026"
           status="active"
-          href="#campanha-natal-2026"
+          href="#campaign-holiday-2026"
         />{" "}
-        puxou o resultado, com o{" "}
+        drove the results, with the{" "}
         <MentionPill
           kind="post"
           platform="instagram"
-          label="Carrossel Kit Natal"
-          href="#post-carrossel"
+          label="Holiday Kit carousel"
+          href="#carousel-post"
         />{" "}
-        na frente.
+        in the lead.
       </p>
     </ChatProse>
   ),
@@ -150,15 +150,15 @@ export const Links: Story = {
     await expect(external).toHaveAttribute("target", "_blank")
     await expect(external).toHaveAttribute("rel", "noopener noreferrer")
     await expect(external).toHaveAccessibleName(
-      "Google Trends (abre numa aba nova)",
+      "Google Trends (opens in a new tab)",
     )
-    const internal = canvas.getByRole("link", { name: "aba Conteúdo" })
+    const internal = canvas.getByRole("link", { name: "Content tab" })
     await expect(internal).not.toHaveAttribute("target")
     await expect(getComputedStyle(internal).textDecorationLine).toBe(
       "underline",
     )
     const pill = canvas.getByRole("link", {
-      description: "Campanha: Natal 2026 · ativa",
+      description: "Campaign: Holiday 2026 · active",
     })
     await expect(getComputedStyle(pill).textDecorationLine).toBe("none")
     await expect(getComputedStyle(pill).borderTopLeftRadius).not.toBe("0px")
@@ -171,14 +171,15 @@ export const Links: Story = {
 
 const scriptUrl = "javascript:alert(1)"
 
-/* O link do modelo com `javascript:` ou `data:` vira texto; o externo segura o `rel` mesmo se o markdown mandar outro. */
+/* A model link with `javascript:` or `data:` becomes text; the external one keeps its `rel` even if the markdown sends another. */
 export const UnsafeLinks: Story = {
-  name: "Link inseguro vindo do modelo",
+  name: "Unsafe link from the model",
   render: () => (
     <ChatProse>
       <p>
-        Veja o <ChatProseLink href={scriptUrl}>relatório</ChatProseLink>, a{" "}
-        <ChatProseLink href="data:text/html,oi">planilha</ChatProseLink> e o{" "}
+        See the <ChatProseLink href={scriptUrl}>report</ChatProseLink>, the{" "}
+        <ChatProseLink href="data:text/html,oi">spreadsheet</ChatProseLink> and
+        the{" "}
         <ChatProseLink
           href="https://trends.google.com/"
           target="_self"
@@ -191,7 +192,7 @@ export const UnsafeLinks: Story = {
     </ChatProse>
   ),
   play: async ({ canvas }) => {
-    for (const text of ["relatório", "planilha"]) {
+    for (const text of ["report", "spreadsheet"]) {
       const plain = canvas.getByText(text)
       await expect(plain.tagName).toBe("SPAN")
       await expect(getComputedStyle(plain).textDecorationLine).toBe("none")
@@ -203,25 +204,25 @@ export const UnsafeLinks: Story = {
   },
 }
 
-/* Com o `textLink` do recibo ou o sublinhado no hover do bloco de métricas, o link inseguro também não parece link. */
+/* With the receipt's `textLink` or the metrics block's hover underline, an unsafe link doesn't look like a link either. */
 export const UnsafeTextLink: Story = {
-  name: "Link inseguro com estilo de link",
+  name: "Unsafe link with the link style",
   render: () => (
     <p className="flex gap-4">
       <ChatProseLink href={scriptUrl} className={textLink}>
-        Ver post
+        View post
       </ChatProseLink>
       <ChatProseLink
         href="data:text/html,oi"
         className={`${textLink} no-underline hover:underline`}
       >
-        Abrir no Gerenciador
+        Open in Ads Manager
       </ChatProseLink>
     </p>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.queryAllByRole("link")).toHaveLength(0)
-    for (const text of ["Ver post", "Abrir no Gerenciador"]) {
+    for (const text of ["View post", "Open in Ads Manager"]) {
       const plain = canvas.getByText(text)
       await expect(getComputedStyle(plain).textDecorationLine).toBe("none")
       await userEvent.hover(plain)
@@ -230,70 +231,68 @@ export const UnsafeTextLink: Story = {
   },
 }
 
-/* `//host` e `/\host` saem do app sem dizer http e abrem numa aba nova; o mailto: abre o e-mail na mesma aba. */
+/* `//host` and `/\host` leave the app without saying http and open in a new tab; mailto: opens the email in the same tab. */
 export const SchemelessLinks: Story = {
-  name: "Link sem protocolo para outro site",
+  name: "Link without a protocol to another site",
   render: () => (
     <ChatProse>
       <p>
-        Compare o{" "}
-        <ChatProseLink href="//trends.google.com/">Trends</ChatProseLink>, o{" "}
+        Compare the{" "}
+        <ChatProseLink href="//trends.google.com/">Trends</ChatProseLink>, the{" "}
         <ChatProseLink href={"/\\trends.google.com/explore"}>
-          Explorar
+          Explore
         </ChatProseLink>{" "}
-        e escreva para o{" "}
-        <ChatProseLink href="mailto:contato@exemplo.com">
-          atendimento
-        </ChatProseLink>
+        and write to{" "}
+        <ChatProseLink href="mailto:contact@example.com">support</ChatProseLink>
         .
       </p>
     </ChatProse>
   ),
   play: async ({ canvas }) => {
-    for (const name of ["Trends", "Explorar"]) {
+    for (const name of ["Trends", "Explore"]) {
       const link = canvas.getByRole("link", { name: new RegExp(name) })
       await expect(link).toHaveAttribute("target", "_blank")
       await expect(link).toHaveAttribute("rel", "noopener noreferrer")
-      await expect(link).toHaveAccessibleName(`${name} (abre numa aba nova)`)
+      await expect(link).toHaveAccessibleName(`${name} (opens in a new tab)`)
     }
-    const mail = canvas.getByRole("link", { name: "atendimento" })
+    const mail = canvas.getByRole("link", { name: "support" })
     await expect(mail).not.toHaveAttribute("target")
   },
 }
 
 export const InlineCode: Story = {
-  name: "Código inline (hashtag, UTM)",
+  name: "Inline code (hashtag, UTM)",
   render: () => (
     <ChatProse>
       <p>
-        Use a hashtag <code>#presentedenatal</code> em todas as peças e marque{" "}
-        <code>@lumicosmeticos</code> no primeiro comentário.
+        Use the hashtag <code>#holidaygift</code> on every piece and tag{" "}
+        <code>@lumicosmetics</code> in the first comment.
       </p>
       <p>
-        No link da bio, use <code>utm_campaign=kit_natal_2026</code> com{" "}
-        <code>utm_source=instagram</code> e <code>utm_medium=bio</code>.
+        In the bio link, use <code>utm_campaign=holiday_kit_2026</code> with{" "}
+        <code>utm_source=instagram</code> and <code>utm_medium=bio</code>.
       </p>
     </ChatProse>
   ),
   play: async ({ canvas }) => {
-    const code = canvas.getByText("#presentedenatal")
+    const code = canvas.getByText("#holidaygift")
     await expect(getComputedStyle(code).fontSize).toBe("12.5px")
   },
 }
 
 const LONG_LINK =
-  "https://example.com/kit-natal?utm_source=instagram&utm_medium=bio&utm_campaign=kit_natal_2026&utm_content=carrossel_capa_4x5"
+  "https://example.com/holiday-kit?utm_source=instagram&utm_medium=bio&utm_campaign=holiday_kit_2026&utm_content=carousel_cover_4x5"
 
-/* O bloco que cabe fica fora do Tab; o da linha longa rola e vira região com foco. */
+/* A block that fits stays out of the Tab order; the one with a long line scrolls and becomes a focusable region. */
 export const CodeBlock: Story = {
-  name: "Bloco de código",
+  name: "Code block",
   render: () => (
     <ChatProse>
-      <p>O cupom e o link com os parâmetros ficam assim:</p>
+      <p>The coupon and the link with its parameters look like this:</p>
       <ChatProsePre>
-        <code>NATAL15</code>
+        <code>HOLIDAY15</code>
       </ChatProsePre>
-      <ChatProsePre label="Código: link com UTM">
+      <ChatProsePre label="Code: link with UTM">
         <code>{LONG_LINK}</code>
       </ChatProsePre>
     </ChatProse>
@@ -305,7 +304,7 @@ export const CodeBlock: Story = {
     await waitFor(() => expect(long).toHaveAttribute("data-overflow"))
     await expect(short).not.toHaveAttribute("tabindex")
     await expect(short).not.toHaveAttribute("role")
-    const region = canvas.getByRole("region", { name: "Código: link com UTM" })
+    const region = canvas.getByRole("region", { name: "Code: link with UTM" })
     await expect(region).toBe(long)
     await userEvent.tab()
     await expect(region).toHaveFocus()
@@ -315,19 +314,19 @@ export const CodeBlock: Story = {
 
 const preRef = React.createRef<HTMLPreElement>()
 
-/* Com o ref do app no `pre`, o bloco que rola ainda vira região com foco. */
+/* With the app's ref on the `pre`, a block that scrolls still becomes a focusable region. */
 export const CodeBlockWithRef: Story = {
-  name: "Bloco de código, com o ref do app",
+  name: "Code block, with the app's ref",
   render: () => (
     <ChatProse>
-      <ChatProsePre ref={preRef} label="Código: link com UTM">
+      <ChatProsePre ref={preRef} label="Code: link with UTM">
         <code>{LONG_LINK}</code>
       </ChatProsePre>
     </ChatProse>
   ),
   play: async ({ canvas }) => {
     const region = await canvas.findByRole("region", {
-      name: "Código: link com UTM",
+      name: "Code: link with UTM",
     })
     await expect(preRef.current).toBe(region)
     await expect(region).toHaveAttribute("tabindex", "0")
@@ -335,21 +334,21 @@ export const CodeBlockWithRef: Story = {
 }
 
 const posts = [
-  { post: "Carrossel do Kit Natal", reach: "21,4 mil", saves: "1.320" },
-  { post: "Reels de bastidores", reach: "15,9 mil", saves: "412" },
-  { post: "Post do frete grátis", reach: "4,1 mil", saves: "96" },
+  { post: "Holiday Kit carousel", reach: "21.4K", saves: "1,320" },
+  { post: "Behind-the-scenes Reel", reach: "15.9K", saves: "412" },
+  { post: "Free shipping post", reach: "4.1K", saves: "96" },
 ]
 
 function PostsTable({ variant }: Pick<ChatProseTableProps, "variant">) {
   return (
     <ChatProse>
-      <p>Os três posts da semana:</p>
+      <p>The three posts of the week:</p>
       <ChatProseTable variant={variant}>
         <thead>
           <tr>
             <th>Post</th>
-            <th align="right">Alcance</th>
-            <th align="right">Salvamentos</th>
+            <th align="right">Reach</th>
+            <th align="right">Saves</th>
           </tr>
         </thead>
         <tbody>
@@ -366,9 +365,9 @@ function PostsTable({ variant }: Pick<ChatProseTableProps, "variant">) {
   )
 }
 
-/* Uma tabela que cabe não vira região nem ganha parada de Tab; o nome é opcional. */
+/* A table that fits doesn't become a region or get a Tab stop; the name is optional. */
 export const NarrowTable: Story = {
-  name: "Tabela estreita",
+  name: "Narrow table",
   render: () => <PostsTable />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("region")).not.toBeInTheDocument()
@@ -376,15 +375,15 @@ export const NarrowTable: Story = {
     await expect(box).not.toHaveAttribute("tabindex")
     await expect(box).not.toHaveAttribute("data-overflow")
     await expect(canvas.getByRole("table")).toBeVisible()
-    await expect(getComputedStyle(canvas.getByText("1.320")).textAlign).toBe(
+    await expect(getComputedStyle(canvas.getByText("1,320")).textAlign).toBe(
       "right",
     )
   },
 }
 
-/* `framed`: moldura de 10px, só a divisória entre as linhas, 13px e a largura toda da coluna. */
+/* `framed`: 10px frame, only the divider between rows, 13px and the full width of the column. */
 export const FramedTable: Story = {
-  name: "Tabela emoldurada",
+  name: "Framed table",
   render: () => <PostsTable variant="framed" />,
   play: async ({ canvas, canvasElement }) => {
     const box = canvasElement.querySelector(
@@ -406,7 +405,7 @@ export const FramedTable: Story = {
     await expect(head.borderLeftWidth).toBe("0px")
     await expect(head.paddingLeft).toBe("12px")
     const cell = getComputedStyle(
-      canvas.getByRole("cell", { name: "Reels de bastidores" }),
+      canvas.getByRole("cell", { name: "Behind-the-scenes Reel" }),
     )
     await expect(cell.borderTopWidth).toBe("1px")
     await expect(cell.borderLeftWidth).toBe("0px")
@@ -415,9 +414,9 @@ export const FramedTable: Story = {
   },
 }
 
-/* A medida acompanha a coluna: estreitada, a tabela vira região com parada de Tab; de volta à largura, deixa de ser. */
+/* The measure follows the column: narrowed, the table becomes a region with a Tab stop; back at full width, it stops being one. */
 export const TableThatStartsScrolling: Story = {
-  name: "Tabela que passa a rolar",
+  name: "Table that starts scrolling",
   render: NarrowTable.render,
   play: async ({ canvas, canvasElement }) => {
     const column = canvasElement.querySelector<HTMLElement>(
@@ -425,7 +424,7 @@ export const TableThatStartsScrolling: Story = {
     )
     await expect(canvas.queryByRole("region")).not.toBeInTheDocument()
     column?.style.setProperty("width", "160px")
-    const region = await canvas.findByRole("region", { name: "Tabela" })
+    const region = await canvas.findByRole("region", { name: "Table" })
     await expect(region).toHaveAttribute("tabindex", "0")
     column?.style.removeProperty("width")
     await waitFor(() =>
@@ -436,76 +435,76 @@ export const TableThatStartsScrolling: Story = {
 
 const columns = [
   "Data",
-  "Formato",
-  "Alcance",
-  "Impressões",
-  "Curtidas",
-  "Comentários",
-  "Salvamentos",
-  "Compart.",
-  "Cliques no link",
-  "Engajamento",
+  "Format",
+  "Reach",
+  "Impressions",
+  "Likes",
+  "Comments",
+  "Saves",
+  "Shares",
+  "Link clicks",
+  "Engagement rate",
 ]
 
 const wideRows = [
   [
-    "Carrossel do Kit Natal",
-    "qui, 3 dez",
-    "Carrossel",
-    "21,4 mil",
-    "34,8 mil",
-    "2.184",
+    "Holiday Kit carousel with the velvet pouch",
+    "Thu, Dec 3",
+    "Carousel",
+    "21.4K",
+    "34.8K",
+    "2,184",
     "96",
-    "1.320",
+    "1,320",
     "412",
     "638",
-    "9,2%",
+    "9.2%",
   ],
   [
-    "Reels de bastidores",
-    "sáb, 5 dez",
+    "Behind-the-scenes Reel",
+    "Sat, Dec 5",
     "Reels",
-    "15,9 mil",
-    "22,1 mil",
-    "1.402",
+    "15.9K",
+    "22.1K",
+    "1,402",
     "58",
     "412",
     "233",
     "201",
-    "6,8%",
+    "6.8%",
   ],
   [
-    "Post do frete grátis",
-    "seg, 7 dez",
-    "Imagem",
-    "4,1 mil",
-    "5,6 mil",
+    "Free shipping post",
+    "Mon, Dec 7",
+    "Image",
+    "4.1K",
+    "5.6K",
     "318",
     "12",
     "96",
     "41",
     "187",
-    "4,3%",
+    "4.3%",
   ],
   [
-    "Story com enquete",
-    "ter, 8 dez",
+    "Story with a poll",
+    "Tue, Dec 8",
     "Story",
-    "6,8 mil",
-    "7,2 mil",
+    "6.8K",
+    "7.2K",
     "0",
     "0",
     "0",
     "12",
     "88",
-    "1,9%",
+    "1.9%",
   ],
 ]
 
-/* A coluna dá `--chat-breakout`: a tabela sai dela até 1000px, centrada. Se ainda não cabe,
-   vira região que rola e recebe o foco. */
+/* The column sets `--chat-breakout`: the table leaves it up to 1000px, centered. If it still
+   doesn't fit, it becomes a scrolling, focusable region. */
 export const WideTable: Story = {
-  name: "Tabela larga com rolagem",
+  name: "Wide table with scrolling",
   parameters: { layout: "fullscreen" },
   decorators: [
     (Story) => (
@@ -521,11 +520,8 @@ export const WideTable: Story = {
   ],
   render: () => (
     <ChatProse>
-      <p>Desempenho por post, de 3 a 8 dez:</p>
-      <ChatProseTable
-        label="Tabela: desempenho por post, role para o lado"
-        wide
-      >
+      <p>Performance by post, Dec 3 to 8:</p>
+      <ChatProseTable label="Table: performance by post, scroll sideways" wide>
         <thead>
           <tr>
             <th>Post</th>
@@ -555,7 +551,7 @@ export const WideTable: Story = {
     </ChatProse>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const region = canvas.getByRole("region", { name: /desempenho por post/ })
+    const region = canvas.getByRole("region", { name: /performance by post/ })
     await expect(region.scrollWidth).toBeGreaterThan(region.clientWidth)
     const column = canvasElement.querySelector("[data-slot=chat-prose]")
     const columnBox = (column as HTMLElement).getBoundingClientRect()
@@ -574,24 +570,24 @@ export const WideTable: Story = {
   },
 }
 
-/* Fora da prosa, o `textLink` dá o sublinhado discreto a um <button> e a um <a>: acende no hover, e o foco do teclado ganha anel. */
+/* Outside prose, `textLink` gives a quiet underline to a <button> and an <a>: it lights up on hover, and keyboard focus gets a ring. */
 export const TextLinkOutsideProse: Story = {
-  name: "Link de texto fora da prosa",
+  name: "Text link outside prose",
   render: () => (
     <p className="text-[13px] text-muted-foreground">
-      A imagem 3 parou no filtro de segurança.{" "}
+      Image 3 was stopped by the safety filter.{" "}
       <button type="button" className={textLink}>
-        Editar pedido
+        Edit request
       </button>{" "}
-      ou{" "}
-      <a href="#politica" className={textLink}>
-        ver a política de imagens
+      or{" "}
+      <a href="#policy" className={textLink}>
+        see the image policy
       </a>
     </p>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const button = canvas.getByRole("button", { name: "Editar pedido" })
-    const link = canvas.getByRole("link", { name: "ver a política de imagens" })
+    const button = canvas.getByRole("button", { name: "Edit request" })
+    const link = canvas.getByRole("link", { name: "see the image policy" })
     const probe = document.createElement("span")
     probe.className = "decoration-input"
     canvasElement.append(probe)
@@ -614,21 +610,21 @@ export const TextLinkOutsideProse: Story = {
   },
 }
 
-/* Um componente do kit dentro da resposta (tem `data-slot`) fica com o próprio estilo. */
+/* A kit component inside the reply (it has `data-slot`) keeps its own style. */
 export const KitComponentsInside: Story = {
-  name: "Componentes dentro da resposta",
+  name: "Components inside the reply",
   render: () => (
     <ChatProse>
-      <p>Separei o desempenho da semana:</p>
+      <p>Here is the week's performance:</p>
       <ChatCard>
         <ChatCardHeader icon={IconChartBar}>
-          <ChatCardTitle>Desempenho do Kit Natal</ChatCardTitle>
+          <ChatCardTitle>Holiday Kit performance</ChatCardTitle>
         </ChatCardHeader>
         <ChatCardBody>
-          <p>Alcance de 48,2 mil, 12% acima da semana anterior.</p>
-          <a href="#posts">Ver os posts</a>
+          <p>Reach of 48.2K, 12% above the previous week.</p>
+          <a href="#posts">View the posts</a>
           <ul>
-            <li>Carrossel do Kit Natal</li>
+            <li>Holiday Kit carousel</li>
           </ul>
         </ChatCardBody>
       </ChatCard>
@@ -637,25 +633,25 @@ export const KitComponentsInside: Story = {
         className="my-3 rounded-xl ring-1 ring-border"
       >
         <pre className="px-3 py-2">
-          <code>utm_campaign=kit_natal_2026</code>
+          <code>utm_campaign=holiday_kit_2026</code>
         </pre>
       </div>
-      <p>Quer que eu repita o formato na sexta?</p>
+      <p>Want me to repeat the format on Friday?</p>
     </ChatProse>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const outside = canvas.getByText("Separei o desempenho da semana:")
+    const outside = canvas.getByText("Here is the week's performance:")
     await expect(getComputedStyle(outside).marginBottom).toBe("8px")
-    const inside = canvas.getByText(/Alcance de 48,2 mil/)
+    const inside = canvas.getByText(/Reach of 48\.2K/)
     await expect(getComputedStyle(inside).marginBottom).toBe("0px")
-    const link = canvas.getByRole("link", { name: "Ver os posts" })
+    const link = canvas.getByRole("link", { name: "View the posts" })
     await expect(getComputedStyle(link).textDecorationLine).toBe("none")
     const item = canvas.getByRole("listitem")
     await expect(getComputedStyle(item).listStyleType).toBe("none")
     const pre = canvasElement.querySelector("pre") as HTMLElement
     await expect(getComputedStyle(pre).marginTop).toBe("0px")
     await expect(getComputedStyle(pre).backgroundColor).toBe("rgba(0, 0, 0, 0)")
-    const code = canvas.getByText("utm_campaign=kit_natal_2026")
+    const code = canvas.getByText("utm_campaign=holiday_kit_2026")
     await expect(getComputedStyle(code).paddingLeft).toBe("0px")
   },
 }

@@ -1,5 +1,5 @@
-# O portão de todo PR e de todo push na main. Cada job chama o `just`, o mesmo
-# comando que roda na máquina.
+# The gate of every PR and every push to main. Each job calls `just`, the same
+# command that runs locally.
 
 name: ci
 
@@ -26,8 +26,8 @@ jobs:
         with:
           fetch-depth: 0
       - uses: extractions/setup-just@v4
-      # Só os commits novos: os do PR, ou os do push. No dispatch, e quando o push
-      # não diz de onde veio (um branch novo), o histórico inteiro.
+      # Only the new commits: those of the PR or of the push. On dispatch, and when the
+      # push does not say where it came from (a new branch), the whole history.
       - name: gitleaks
         env:
           EVENT: ${{ github.event_name }}
@@ -53,7 +53,7 @@ jobs:
       - uses: extractions/setup-just@v4
       - run: just ci-lint
 
-  # O lint de comentários lê TS e TSX pelo parser do TypeScript, que vem do pnpm.
+  # The comment lint reads TS and TSX with the TypeScript parser, which comes from pnpm.
   comments:
     name: repo / comments
     runs-on: ubuntu-latest
@@ -99,7 +99,7 @@ jobs:
       - run: just install
       - run: just check
 
-  # Cada story como teste no Chromium do Playwright, nos dois temas, com a11y. As partes dividem os arquivos.
+  # Every story as a test in Playwright's Chromium, in both themes, with a11y. The shards split the files.
   stories:
     name: stories ${{ matrix.shard }}/4
     runs-on: ubuntu-latest
@@ -133,7 +133,7 @@ jobs:
       - uses: extractions/setup-just@v4
       - run: just audit
 
-  # A tag `vX.Y.Z` e as notas, só na main e depois de todos os checks. O app lê o public/r pela tag.
+  # The `vX.Y.Z` tag and its notes, only on main and after all the checks. The app reads public/r by tag.
   release:
     name: release
     needs: [secrets, lint, comments, quality, check, stories, audit]

@@ -16,8 +16,8 @@ const triggers: TriggerDefinition[] = [
     type: "mention",
     items: [
       { value: "lumi.cosmetics", label: "@lumi.cosmetics" },
-      { value: "studio.marte", label: "@studio.marte" },
-      { value: "cafe.saturno", label: "@cafe.saturno" },
+      { value: "studio.mars", label: "@studio.mars" },
+      { value: "cafe.saturn", label: "@cafe.saturn" },
     ],
   },
 ]
@@ -26,7 +26,7 @@ const draft: TokenInputValue = [
   "Gift wrapping is on us this week ",
   { type: "hashtag", value: "holidaykit", label: "#holidaykit" },
   " Photos by ",
-  { type: "mention", value: "studio.marte", label: "@studio.marte" },
+  { type: "mention", value: "studio.mars", label: "@studio.mars" },
   " ",
 ]
 

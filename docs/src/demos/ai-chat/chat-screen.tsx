@@ -23,26 +23,26 @@ import { WorkRow } from "@/components/ui/ai-chat/work-row"
 
 const agent: AgentProfile = {
   name: "Community manager",
-  hue: "urano",
+  hue: "uranus",
   description:
-    "Respondo comentários e mensagens, escrevo legendas e monto o calendário de posts da Lumi Cosméticos. Nada sai daqui sem a sua aprovação.",
+    "I reply to comments and messages, write captions and build the post calendar for Lumi Cosmetics. Nothing goes out without your approval.",
 }
 
 const models: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Para campanhas e textos longos",
+    description: "For campaigns and long texts",
   },
   {
     value: "sonnet-4.6",
     name: "Sonnet 4.6",
-    description: "Mais rápido para respostas do dia a dia",
+    description: "Faster for everyday replies",
   },
 ]
 
 const caption =
-  "Presente pronto e sem correria: o Kit Natal Lumi chega em até 3 dias úteis e já vai embalado. Garanta o seu pelo link da bio. #KitNatal #PresenteDeNatal"
+  "Ready-made gift, no rush: the Lumi Holiday Kit arrives in up to 3 business days, already wrapped. Get yours through the link in bio. #HolidayKit #HolidayGift"
 
 export default function ChatScreenDemo() {
   const [draft, setDraft] = useState("")
@@ -59,20 +59,20 @@ export default function ChatScreenDemo() {
   return (
     <div className="h-[640px] w-full max-w-xl overflow-hidden rounded-xl ring-1 ring-border">
       <ChatScreen
-        // A tela divide a página com outro conteúdo: fora dela, o ⌘/Ctrl L fica com o navegador.
+        // The screen shares the page with other content: outside it, ⌘/Ctrl L stays with the browser.
         pageShortcuts={false}
         header={
           <AgentHeader
             agent={agent}
-            defaultTitle="Legendas de Natal"
+            defaultTitle="Holiday captions"
             defaultFavorite={false}
           />
         }
         composer={
           <Composer
-            label="Mensagem para o Community manager"
+            label="Message to the Community manager"
             shortcut={null}
-            placeholder="Peça algo ao Community manager…"
+            placeholder="Ask the Community manager for something…"
             value={draft}
             onValueChange={setDraft}
             onSubmit={send}
@@ -87,27 +87,28 @@ export default function ChatScreenDemo() {
         }
       >
         <ConversationColumn
-          label="Conversa com Community manager"
+          label="Conversation with Community manager"
           initialScroll="top"
           apiRef={column}
         >
-          <UserMessage text="Agora escreve a legenda do post de Natal. Usa o que o pessoal comentou." />
+          <UserMessage text="Now write the caption for the holiday post. Use what people commented." />
           <WorkRow
             icon={IconMessageCircle}
-            verb="Leu"
-            object="48 comentários do post de ontem"
+            verb="Read"
+            object="48 comments on yesterday's post"
           />
           <AgentMessage agentName="Community manager">
             <p>
-              Os comentários pedem duas coisas: saber se chega antes do Natal e
-              se já vai embalado para presente. A legenda responde as duas:
+              The comments ask two things: whether it arrives before the
+              holidays and whether it comes gift-wrapped. The caption answers
+              both:
             </p>
             <PostPreview
-              handle="lumicosmeticos"
+              handle="lumicosmetics"
               media={[
                 {
                   src: "/scenery/natural-arch.jpg",
-                  alt: "Foto do carrossel do Kit Natal",
+                  alt: "Photo of the Holiday Kit carousel",
                   width: 800,
                   height: 622,
                 },

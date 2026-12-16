@@ -17,29 +17,29 @@ const firstItems: ReplyItem[] = [
     platform,
     author: "@lia.moraes",
     postedAt: "2026-12-14T09:48:00-03:00",
-    intent: "dúvida de preço",
-    comment: "Quanto fica para dois na virada?",
+    intent: "price question",
+    comment: "How much for two on New Year's Eve?",
     reply:
-      "Oi, Lia! O pacote de 3 noites com a ceia sai por R$ 2.890 o casal. O link da reserva está na bio.",
+      "Hi, Lia! The 3-night package with dinner is $2,890 per couple. The booking link is in our bio.",
   },
   {
     id: "caio",
     platform,
     author: "@caio.ramos",
     postedAt: "2026-12-14T09:31:00-03:00",
-    intent: "dúvida",
-    comment: "Pode levar cachorro?",
+    intent: "question",
+    comment: "Can I bring my dog?",
     reply:
-      "Pode, Caio! Recebemos cães de até 15 kg, e eles têm até caminha no deque.",
+      "You can, Caio! We welcome dogs up to 15 kg, and they even get a little bed on the deck.",
   },
   {
     id: "nina",
     platform,
     author: "@nina.teles",
     postedAt: "2026-12-14T09:05:00-03:00",
-    intent: "elogio",
-    comment: "Melhor pôr do sol da ilha!",
-    reply: "Obrigado, Nina! Ele te espera de novo no verão.",
+    intent: "compliment",
+    comment: "Best sunset on the island!",
+    reply: "Thank you, Nina! It'll be waiting for you again in the summer.",
   },
 ]
 
@@ -63,7 +63,7 @@ export function CommentsResult() {
   }
   return (
     <PendingRequests
-      title="3 comentários novos"
+      title="3 new comments"
       items={items}
       now={NOW}
       agentHue="aurora"

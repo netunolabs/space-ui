@@ -11,7 +11,7 @@ import {
 import { type PublishStatus, StatusLabel } from "./status-label"
 
 const meta = {
-  title: "AI Chat/Estados/Etiqueta de status",
+  title: "AI Chat/States/Status label",
   component: StatusLabel,
   tags: ["autodocs"],
   argTypes: {
@@ -50,29 +50,29 @@ const checkWord = (word: string) =>
   }
 
 export const Draft: Story = {
-  name: "Rascunho",
+  name: "Draft",
   args: { status: "draft" },
-  play: checkWord("Rascunho"),
+  play: checkWord("Draft"),
 }
 
 export const Queued: Story = {
-  name: "Na fila",
+  name: "Queued",
   args: { status: "queued" },
-  play: checkWord("Na fila"),
+  play: checkWord("Queued"),
 }
 
 const SCHEDULED_AT = "2026-12-11T18:00:00-03:00"
-const SCHEDULED = `Agendado · ${formatDayTime(SCHEDULED_AT)}`
+const SCHEDULED = `Scheduled · ${formatDayTime(SCHEDULED_AT)}`
 
 const markOf = (root: HTMLElement) =>
   root.querySelector("[data-slot=status-label] > svg")
 
-/* O dia e a hora cabem inteiros. */
+/* The day and time fit in full. */
 export const Scheduled: Story = {
-  name: "Agendado",
+  name: "Scheduled",
   args: { status: "scheduled", children: SCHEDULED },
   play: async (context) => {
-    await checkWord("Agendado · sex, 11 dez, 18:00")(context)
+    await checkWord("Scheduled · Fri, Dec 11, 18:00")(context)
     const text = context.canvasElement.querySelector(
       "[data-slot=status-label] > span:last-child",
     )
@@ -80,24 +80,24 @@ export const Scheduled: Story = {
   },
 }
 
-/* Com `at`, o preset junta o dia e a hora à palavra. */
+/* With `at`, the preset adds the day and time to the word. */
 export const ScheduledAt: Story = {
-  name: "Agendado com data",
+  name: "Scheduled with a date",
   args: { status: "scheduled", at: SCHEDULED_AT },
   play: async (context) => {
-    await checkWord("Agendado · sex, 11 dez, 18:00")(context)
+    await checkWord("Scheduled · Fri, Dec 11, 18:00")(context)
     await expect(
       context.canvasElement.querySelector("[data-slot=status-label]"),
-    ).toHaveAttribute("title", "Agendado · sex, 11 dez, 18:00")
+    ).toHaveAttribute("title", "Scheduled · Fri, Dec 11, 18:00")
   },
 }
 
-/* Âmbar com o relógio: o post espera alguém aprovar. */
+/* Amber with the clock: the post waits for someone to approve it. */
 export const PendingApproval: Story = {
-  name: "Aguardando aprovação",
+  name: "Waiting for approval",
   args: { status: "pending-approval" },
   play: async (context) => {
-    await checkWord("Aguardando aprovação")(context)
+    await checkWord("Waiting for approval")(context)
     const label = context.canvasElement.querySelector(
       "[data-slot=status-label]",
     )
@@ -107,23 +107,23 @@ export const PendingApproval: Story = {
 }
 
 export const Approved: Story = {
-  name: "Aprovado",
+  name: "Approved",
   args: { status: "approved" },
   play: async (context) => {
-    await checkWord("Aprovado")(context)
+    await checkWord("Approved")(context)
     await expect(markOf(context.canvasElement)).toHaveClass("tabler-icon-check")
   },
 }
 
 export const Published: Story = {
-  name: "Publicado",
+  name: "Published",
   args: { status: "published" },
-  play: checkWord("Publicado"),
+  play: checkWord("Published"),
 }
 
-/* O ponto pulsa enquanto o anúncio está no ar. */
+/* The dot pulses while the ad is live. */
 export const Live: Story = {
-  name: "Em veiculação",
+  name: "Running",
   args: { status: "live" },
   play: async ({ canvasElement }) => {
     await expect(
@@ -133,17 +133,17 @@ export const Live: Story = {
 }
 
 export const Paused: Story = {
-  name: "Pausado",
+  name: "Paused",
   args: { status: "paused" },
-  play: checkWord("Pausado"),
+  play: checkWord("Paused"),
 }
 
-/* O alerta, e não o X: o X parece o botão de fechar. */
+/* The alert, not the X: the X looks like the close button. */
 export const Failed: Story = {
-  name: "Falhou",
+  name: "Failed",
   args: { status: "failed" },
   play: async (context) => {
-    await checkWord("Falhou")(context)
+    await checkWord("Failed")(context)
     await expect(markOf(context.canvasElement)).toHaveClass(
       "tabler-icon-alert-triangle",
     )
@@ -151,17 +151,16 @@ export const Failed: Story = {
 }
 
 export const NeedsYou: Story = {
-  name: "Precisa de você",
+  name: "Needs you",
   args: { status: "needs-you" },
-  play: checkWord("Precisa de você"),
+  play: checkWord("Needs you"),
 }
 
-const LONG =
-  "Agendado · sex, 11 dez, 18:00, no horário do seu público mais ativo"
+const LONG = "Scheduled · Fri, Dec 11, 18:00, when your audience is most active"
 
-/* Corta em 240px e o `title` guarda o texto inteiro. */
+/* Cuts at 240px and the `title` keeps the full text. */
 export const Truncated: Story = {
-  name: "Texto longo corta em 240px",
+  name: "Long text cuts at 240px",
   args: { status: "scheduled", children: LONG },
   play: async ({ canvasElement }) => {
     const label = canvasElement.querySelector<HTMLElement>(
@@ -172,13 +171,13 @@ export const Truncated: Story = {
   },
 }
 
-/* O texto montado em pedaços, como `Agendado · {dia}, {hora}`, também guarda o inteiro no `title`. */
+/* Text built in pieces, such as `Scheduled · {day}, {time}`, also keeps the full text in the `title`. */
 export const TruncatedParts: Story = {
-  name: "Texto em pedaços guarda o title",
+  name: "Text in pieces keeps the title",
   render: () => (
     <StatusLabel status="scheduled">
-      Agendado · {formatDayTime(SCHEDULED_AT)},{" "}
-      {"no horário do seu público mais ativo"}
+      Scheduled · {formatDayTime(SCHEDULED_AT)},{" "}
+      {"when your audience is most active"}
     </StatusLabel>
   ),
   play: async ({ canvasElement }) => {
@@ -187,39 +186,39 @@ export const TruncatedParts: Story = {
   },
 }
 
-/* Com tom e marca à mão, para estados fora da lista. */
+/* With tone and mark set by hand, for states outside the list. */
 export const CustomTone: Story = {
-  name: "Tom à mão",
+  name: "Tone set by hand",
   render: () => (
     <div className="flex flex-wrap gap-2">
       <StatusLabel tone="danger" mark="dot">
-        Acesso expirado
+        Access expired
       </StatusLabel>
       <StatusLabel tone="info" mark={null}>
-        Consultando o Meta Ads
+        Checking Meta Ads
       </StatusLabel>
       <StatusLabel tone="success" mark="dot">
-        Conectado
+        Connected
       </StatusLabel>
     </div>
   ),
 }
 
 const warnings = [
-  { status: "needs-you", text: "Precisa de você" },
-  { status: "pending-approval", text: "Aguardando aprovação" },
+  { status: "needs-you", text: "Needs you" },
+  { status: "pending-approval", text: "Waiting for approval" },
 ] as const
 
-/* O âmbar passa em 4,5:1 também no cartão elevado, o fundo acima do composer. */
+/* Amber also passes 4.5:1 on the raised card, the background above the composer. */
 export const OnRaised: Story = {
-  name: "Âmbar no cartão elevado",
+  name: "Amber on the raised card",
   render: () => (
     <div className="flex flex-wrap gap-2 rounded-xl bg-surface-raised p-3 ring-1 ring-border">
       {warnings.map((item) => (
         <StatusLabel key={item.status} status={item.status} />
       ))}
       <StatusLabel tone="warning" mark={null}>
-        Interrompe
+        Interrupts
       </StatusLabel>
     </div>
   ),
@@ -240,55 +239,55 @@ const posts: {
   label?: string
 }[] = [
   {
-    title: "Carrossel do Kit Natal",
-    meta: `Instagram · 5 imagens · ${DAY("2026-12-10")}`,
+    title: "Holiday Kit carousel",
+    meta: `Instagram · 5 images · ${DAY("2026-12-10")}`,
     status: "needs-you",
   },
   {
-    title: "Carrossel Presente em 3 passos",
-    meta: `Instagram · 4 imagens · ${DAY("2026-12-14")}`,
+    title: "Gift in 3 steps carousel",
+    meta: `Instagram · 4 images · ${DAY("2026-12-14")}`,
     status: "pending-approval",
   },
   {
-    title: "Reels Kit Natal, 15 s",
+    title: "Holiday Kit Reels, 15 s",
     meta: `Instagram · ${DAY("2026-12-11")}`,
     status: "scheduled",
-    label: "Agendado · sex 18:00",
+    label: "Scheduled · Fri 18:00",
   },
   {
-    title: "Anúncio Kit Natal, público quente",
-    meta: `Meta Ads · ${formatCurrency(800)} por dia · ${formatPercent(2.4)} de CTR`,
+    title: "Holiday Kit ad, warm audience",
+    meta: `Meta Ads · ${formatCurrency(800)} a day · ${formatPercent(2.4)} CTR`,
     status: "live",
   },
   {
-    title: "Bastidores da embalagem",
-    meta: `Instagram · ${DAY("2026-12-09")} · ${formatCompact(48_200)} de alcance`,
+    title: "Behind the scenes of the packaging",
+    meta: `Instagram · ${DAY("2026-12-09")} · ${formatCompact(48_200)} reach`,
     status: "published",
   },
   {
-    title: "Story contagem regressiva",
+    title: "Countdown Story",
     meta: `Instagram · ${DAY("2026-12-12")}`,
     status: "draft",
   },
   {
-    title: "Anúncio Black Friday",
-    meta: `Meta Ads · ${formatCurrency(1234.56)} gastos`,
+    title: "Black Friday ad",
+    meta: `Meta Ads · ${formatCurrency(1234.56)} spent`,
     status: "paused",
   },
   {
-    title: "Story com depoimento",
-    meta: "Instagram · a imagem passou de 30 MB",
+    title: "Testimonial Story",
+    meta: "Instagram · the image is over 30 MB",
     status: "failed",
   },
   {
-    title: "Respostas para 32 comentários",
-    meta: "Instagram · esperando a conexão voltar",
+    title: "Replies to 32 comments",
+    meta: "Instagram · waiting for the connection to come back",
     status: "queued",
   },
 ]
 
 export const InList: Story = {
-  name: "Em uso numa lista",
+  name: "In use in a list",
   render: () => (
     <ul className="grid w-[min(792px,calc(100vw-2rem))] rounded-xl p-2 ring-1 ring-border">
       {posts.map((post) => (

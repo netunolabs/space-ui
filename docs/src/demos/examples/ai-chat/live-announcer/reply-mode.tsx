@@ -16,12 +16,12 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control"
 
-const title = "Semana do Kit Natal"
-const lead = "O alcance subiu 18% e os salvamentos dobraram. Os destaques:"
+const title = "Holiday Kit week"
+const lead = "Reach went up 18% and saves doubled. The highlights:"
 const highlights = [
-  ["Reels", "3 publicados, com 12 mil views em média"],
-  ["Carrosséis", "2 publicados, com 640 salvamentos"],
-  ["Stories", "14 publicados, com 9% de toques no link"],
+  ["Reels", "3 published, with 12K views on average"],
+  ["Carousels", "2 published, with 640 saves"],
+  ["Stories", "14 published, with 9% link taps"],
 ]
 
 const markdown = [
@@ -49,7 +49,7 @@ export default function LiveAnnouncerReplyMode() {
 
   return (
     <LiveAnnouncer
-      agentName="Analista"
+      agentName="Analyst"
       status={status}
       turnId={turn}
       reply={status === "done" ? markdown : undefined}
@@ -60,16 +60,14 @@ export default function LiveAnnouncerReplyMode() {
       <div className="flex flex-wrap items-center gap-2">
         <SegmentedControl
           size="compact"
-          aria-label="O que o leitor de tela lê da resposta"
+          aria-label="What the screen reader reads from the reply"
           value={mode}
           onValueChange={(next) => next && setMode(next)}
         >
           <SegmentedControlItem value="first-sentence">
-            Primeira frase
+            First sentence
           </SegmentedControlItem>
-          <SegmentedControlItem value="full">
-            Resposta inteira
-          </SegmentedControlItem>
+          <SegmentedControlItem value="full">Whole reply</SegmentedControlItem>
         </SegmentedControl>
         <Button
           variant="raised"
@@ -80,12 +78,12 @@ export default function LiveAnnouncerReplyMode() {
           onClick={askForSummary}
         >
           <IconChartLine aria-hidden="true" />
-          Pedir o resumo da semana
+          Ask for the week's summary
         </Button>
       </div>
       {status === "working" && (
         <p className="text-sm">
-          <ShineText>Lendo as métricas da semana</ShineText>
+          <ShineText>Reading the week's metrics</ShineText>
         </p>
       )}
       {status === "done" && (
@@ -104,7 +102,7 @@ export default function LiveAnnouncerReplyMode() {
       <AnnouncementLog
         entries={heard}
         since={heard[0]?.at}
-        empty="Escolha o modo e peça o resumo."
+        empty="Pick the mode and ask for the summary."
         className="rounded-lg bg-surface-raised p-3"
       />
     </LiveAnnouncer>

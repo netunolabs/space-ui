@@ -1,4 +1,4 @@
-// Todo componente do registry tem uma página na doc, com guia, e toda página aponta para um item que existe e importa o que ele exporta.
+// Every registry component has a docs page with a guide, and every page points to an existing item and imports what it exports.
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
@@ -15,7 +15,7 @@ const SDK_DOCS = join(
   "registry/node_modules/@ui-sdk/react/docs/components",
 )
 
-// O guia e os exemplos do chat ficam numa pasta própria: `toast` é slug nos dois kits.
+// The chat guide and examples live in their own folder: `toast` is a slug in both kits.
 const KITS = {
   general: {
     guides: join(CONTENT, "guides"),
@@ -35,13 +35,13 @@ const claims = new Map()
 
 const rel = (path) => relative(ROOT, path)
 
-// O Node roda o TypeScript das listas e dos guias sem os aliases nem o `?demo` da doc: eles só têm dados.
+// Node runs the TypeScript of the lists and guides without the docs aliases or `?demo`: they hold only data.
 async function importData(file) {
   try {
     return await import(pathToFileURL(file))
   } catch (error) {
     console.error(
-      `FALHA: ${rel(file)} não carrega no Node (${error.message}). As listas e os guias da doc só têm dados: o demo vai em docs/src/demos/.`,
+      `FAILED: ${rel(file)} doesn't load in Node (${error.message}). The docs lists and guides hold only data: the demo goes in docs/src/demos/.`,
     )
     process.exit(1)
   }
@@ -76,7 +76,7 @@ const subdirs = (dir) =>
 function claim(name, where) {
   const first = claims.get(name)
   if (first)
-    problems.push(`${name}: documentado duas vezes, em ${first} e em ${where}`)
+    problems.push(`${name}: documented twice, in ${first} and in ${where}`)
   else claims.set(name, where)
 }
 
@@ -112,31 +112,31 @@ for (const file of tsFiles(CHAT).filter((name) => name !== "index.ts")) {
   }
 }
 
-// A página importa do arquivo do item com o nome dele (o target vira `@/components/ui/…`), o mesmo que a doc mostra.
+// The page imports from the item's file by its name (the target becomes `@/components/ui/…`), the same one the docs show.
 function checkImports(entry, item, where) {
   const file = moduleFile(item)?.path
   if (!file) {
     if (entry.imports.length > 0)
-      problems.push(`${where}: ${item.name} não tem arquivo para importar`)
+      problems.push(`${where}: ${item.name} has no file to import`)
     return
   }
   if (entry.imports.length === 0)
-    problems.push(`${where}: imports vazio, a página ficaria sem o import`)
+    problems.push(`${where}: imports is empty, the page would have no import`)
   const exported = exportsOf(file)
   for (const name of entry.imports) {
     if (!exported.has(name))
-      problems.push(`${where}: ${file} não exporta ${name}`)
+      problems.push(`${where}: ${file} doesn't export ${name}`)
   }
 }
 
-// Cada página do registry: o kit, o slug (o da URL) e o item que ela documenta.
+// Each registry page: the kit, the slug (the one in the URL) and the item it documents.
 const pages = []
 
 for (const entry of generalEntries) {
   const where = `general-entries.ts (${entry.slug})`
   const item = items.get(entry.slug)
   if (!item) {
-    problems.push(`${where}: não existe no registry.json`)
+    problems.push(`${where}: doesn't exist in registry.json`)
     continue
   }
   claim(entry.slug, where)
@@ -147,13 +147,13 @@ for (const entry of generalEntries) {
 const chatSlugs = new Set()
 for (const entry of chatEntries) {
   if (chatSlugs.has(entry.slug))
-    problems.push(`${entry.where}: slug repetido no AI Chat`)
+    problems.push(`${entry.where}: repeated slug in AI Chat`)
   chatSlugs.add(entry.slug)
   if (entry.registry === undefined) continue
   const item = items.get(entry.registry)
   if (!item) {
     problems.push(
-      `${entry.where}: registry "${entry.registry}" não existe no registry.json`,
+      `${entry.where}: registry "${entry.registry}" doesn't exist in registry.json`,
     )
     continue
   }
@@ -167,7 +167,7 @@ const slugsOf = {
   "ai-chat": chatSlugs,
 }
 
-// O código do demo vira o Usage ou o exemplo da página: ele importa o kit como um app depois do `shadcn add`, sem fixture nem caminho da doc.
+// The demo code becomes the page's Usage or example: it imports the kit as an app does after `shadcn add`, no fixtures or docs paths.
 const DEMO_SOURCES =
   /^(?:(?:react|cn|class-variance-authority|@tabler\/icons-react)$|@ui-sdk\/|@\/components\/ui\/|@\/lib\/)/
 
@@ -183,18 +183,18 @@ function checkDemoImports(file) {
   for (const from of importsOf(file)) {
     if (!DEMO_SOURCES.test(from))
       problems.push(
-        `${rel(file)}: importa "${from}"; um demo importa como um app (@/components/ui/ai-chat/<nome>, @/components/ui/<nome>, react), num arquivo só`,
+        `${rel(file)}: imports "${from}"; a demo imports like an app (@/components/ui/ai-chat/<name>, @/components/ui/<name>, react), in a single file`,
       )
   }
 }
 
-// O Showcase de uma página é `demos/<kit>/<slug>.tsx`: o nome do arquivo liga o demo à página.
+// A page's Showcase is `demos/<kit>/<slug>.tsx`: the file name links the demo to the page.
 for (const [kit, dirs] of Object.entries(KITS)) {
   for (const file of tsxFiles(dirs.showcases)) {
     const slug = file.slice(0, -4)
     if (!slugsOf[kit].has(slug))
       problems.push(
-        `${rel(join(dirs.showcases, file))}: "${slug}" não é slug de nenhuma página de ${kit}; o nome do arquivo é o slug da página`,
+        `${rel(join(dirs.showcases, file))}: "${slug}" is not the slug of any ${kit} page; the file name is the page slug`,
       )
     checkDemoImports(join(dirs.showcases, file))
   }
@@ -210,7 +210,7 @@ const sdkMention = (docs, word) =>
   docs.includes(`\`${word}?\``) ||
   docs.includes(`"${word}"`)
 
-// O código do item, das dependências diretas dele e a doc do ui-sdk de cada primitivo que eles importam.
+// The code of the item, of its direct dependencies and the ui-sdk docs of each primitive they import.
 function sourcesOf(item) {
   const deps = (item.registryDependencies ?? [])
     .map((dep) => items.get(dep.replace(/^@space-ui\//, "")))
@@ -239,13 +239,15 @@ const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/
 function checkShape(guide, where) {
   for (const key of ["examples", "api", "accessibility"]) {
     if (!Array.isArray(guide[key])) {
-      problems.push(`${where}: falta a lista ${key} (pode ser vazia, [])`)
+      problems.push(
+        `${where}: the ${key} list is missing (it can be empty, [])`,
+      )
       return false
     }
   }
   for (const line of guide.accessibility) {
     if (!isText(line))
-      problems.push(`${where}: accessibility só tem frases (texto)`)
+      problems.push(`${where}: accessibility only takes sentences (text)`)
   }
   return true
 }
@@ -256,28 +258,28 @@ function checkExamples({ kit, slug }, guide, where) {
   for (const example of guide.examples) {
     if (!KEBAB.test(example.id ?? "")) {
       problems.push(
-        `${where}: o exemplo "${example.id}" precisa de um id em kebab-case, que é o nome do arquivo`,
+        `${where}: the example "${example.id}" needs a kebab-case id, which is the file name`,
       )
       continue
     }
     if (ids.has(example.id))
-      problems.push(`${where}: o exemplo "${example.id}" aparece duas vezes`)
+      problems.push(`${where}: the example "${example.id}" appears twice`)
     ids.add(example.id)
     if (!isText(example.title) || !isText(example.description))
       problems.push(
-        `${where}: o exemplo "${example.id}" precisa de title e description`,
+        `${where}: the example "${example.id}" needs title and description`,
       )
     const file = join(dir, `${example.id}.tsx`)
     if (!existsSync(file))
       problems.push(
-        `${where}: o exemplo "${example.id}" não tem arquivo; crie ${rel(file)}`,
+        `${where}: the example "${example.id}" has no file; create ${rel(file)}`,
       )
   }
   for (const file of tsxFiles(dir)) {
     const id = file.slice(0, -4)
     if (!ids.has(id))
       problems.push(
-        `${rel(join(dir, file))}: não está nos examples de ${where}; registre o exemplo no guia ou apague o arquivo`,
+        `${rel(join(dir, file))}: is not in the examples of ${where}; add the example to the guide or delete the file`,
       )
     checkDemoImports(join(dir, file))
   }
@@ -288,22 +290,21 @@ function checkProps(component, sources, where) {
   for (const prop of component.props) {
     const label = `${component.component}.${prop.name}`
     if (!isText(prop.name) || !isText(prop.type) || !isText(prop.description)) {
-      problems.push(`${where}: ${label} precisa de name, type e description`)
+      problems.push(`${where}: ${label} needs name, type and description`)
       continue
     }
-    if (names.has(prop.name))
-      problems.push(`${where}: ${label} aparece duas vezes`)
+    if (names.has(prop.name)) problems.push(`${where}: ${label} appears twice`)
     names.add(prop.name)
     const found = (word) =>
       wordIn(sources.code, word) || sdkMention(sources.docs, word)
     if (!found(prop.name))
       problems.push(
-        `${where}: a prop ${label} não aparece no código do item, das dependências dele nem na doc do ui-sdk que ele usa`,
+        `${where}: the prop ${label} doesn't appear in the item's code, in its dependencies or in the ui-sdk docs it uses`,
       )
     for (const value of prop.values ?? []) {
       if (!found(value.name))
         problems.push(
-          `${where}: o valor "${value.name}" de ${label} não aparece no código do item`,
+          `${where}: the value "${value.name}" of ${label} doesn't appear in the item's code`,
         )
     }
   }
@@ -316,15 +317,15 @@ function checkApi({ item }, guide, where) {
   const seen = new Set()
   for (const component of guide.api) {
     const name = component.component
-    if (seen.has(name)) problems.push(`${where}: api repete ${name}`)
+    if (seen.has(name)) problems.push(`${where}: api repeats ${name}`)
     seen.add(name)
-    // Um grupo de tokens não é export: cada variável é conferida no CSS do item, como uma prop.
+    // A token group is not an export: each variable is checked in the item's CSS, like a prop.
     if (component.kind !== "tokens" && !exported.has(name))
       problems.push(
-        `${where}: api cita ${name}, que o item ${item.name} não exporta (${files.join(", ")})`,
+        `${where}: api mentions ${name}, which the item ${item.name} doesn't export (${files.join(", ")})`,
       )
     if (!Array.isArray(component.props)) {
-      problems.push(`${where}: ${name} precisa de props (pode ser vazia, [])`)
+      problems.push(`${where}: ${name} needs props (it can be empty, [])`)
       continue
     }
     checkProps(component, sources, where)
@@ -337,13 +338,13 @@ for (const page of pages) {
   const dir = KITS[page.kit].guides
   const file = join(dir, `${page.slug}.ts`)
   if (!existsSync(file)) {
-    missingGuides.push(`${page.where}: sem guia; crie ${rel(file)}`)
+    missingGuides.push(`${page.where}: no guide; create ${rel(file)}`)
     continue
   }
   const where = rel(file)
   const { guide } = await importData(file)
   if (!guide) {
-    problems.push(`${where}: não exporta const guide: Guide`)
+    problems.push(`${where}: doesn't export const guide: Guide`)
     continue
   }
   guideCount += 1
@@ -352,7 +353,7 @@ for (const page of pages) {
   checkApi(page, guide, where)
 }
 
-// Um guia ou uma pasta de exemplos sem página não aparece em lugar nenhum.
+// A guide or an examples folder without a page doesn't show up anywhere.
 for (const [kit, dirs] of Object.entries(KITS)) {
   const documented = new Set(
     pages.filter((page) => page.kit === kit).map((page) => page.slug),
@@ -360,14 +361,14 @@ for (const [kit, dirs] of Object.entries(KITS)) {
   for (const file of tsFiles(dirs.guides)) {
     if (!documented.has(file.slice(0, -3)))
       problems.push(
-        `${rel(join(dirs.guides, file))}: não há página do registry com esse slug em ${kit}`,
+        `${rel(join(dirs.guides, file))}: there is no registry page with this slug in ${kit}`,
       )
   }
   for (const slug of subdirs(dirs.examples)) {
     if (kit === "general" && slug === "ai-chat") continue
     if (!documented.has(slug))
       problems.push(
-        `${rel(join(dirs.examples, slug))}: não há página do registry com esse slug em ${kit}`,
+        `${rel(join(dirs.examples, slug))}: there is no registry page with this slug in ${kit}`,
       )
   }
 }
@@ -375,20 +376,20 @@ for (const [kit, dirs] of Object.entries(KITS)) {
 for (const item of registry.items) {
   if (item.type === "registry:ui" && !claims.has(item.name)) {
     problems.push(
-      `${item.name}: está no registry e não tem página. Crie a entrada em docs/src/content/general-entries.ts ou preencha o registry da entrada em docs/src/content/ai-chat/`,
+      `${item.name}: is in the registry and has no page. Create the entry in docs/src/content/general-entries.ts or fill in the entry's registry in docs/src/content/ai-chat/`,
     )
   }
 }
 
 const failures = [...problems, ...missingGuides]
 if (failures.length > 0) {
-  for (const problem of failures) console.error(`FALHA: ${problem}`)
+  for (const problem of failures) console.error(`FAILED: ${problem}`)
   if (missingGuides.length > 0)
     console.error(
-      `[check-docs] ${guideCount} guias conferidos e ${missingGuides.length} páginas sem guia. O formato está em docs/src/content/guides/dialog.ts (kit) e guides/ai-chat/agent-message.ts (chat).`,
+      `[check-docs] ${guideCount} guides checked and ${missingGuides.length} pages without a guide. The format is in docs/src/content/guides/dialog.ts (kit) and guides/ai-chat/agent-message.ts (chat).`,
     )
   process.exit(1)
 }
 console.log(
-  `[check-docs] ${claims.size} componentes do registry com página, ${guideCount} guias, ${chatEntries.length} entradas de AI Chat`,
+  `[check-docs] ${claims.size} registry components with a page, ${guideCount} guides, ${chatEntries.length} AI Chat entries`,
 )

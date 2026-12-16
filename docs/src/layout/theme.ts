@@ -7,7 +7,7 @@ type Theme = "light" | "dark"
 const KEY = "space-ui-docs-theme"
 
 function read(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light"
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark"
 }
 
 function subscribe(listener: () => void) {
@@ -19,7 +19,7 @@ function subscribe(listener: () => void) {
 }
 
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, read, () => "light")
+  return useSyncExternalStore(subscribe, read, () => "dark")
 }
 
 export function setTheme(theme: Theme) {

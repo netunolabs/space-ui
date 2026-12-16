@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "briefing-answers",
       title: "Several answers in one row",
       description:
-        "With many questions, `summary` names the row and the body lists each one with its answer. An array answer is joined with commas, and a question with no answer says Sem resposta. Above it, a `waiting` record shines until the person answers.",
+        "With many questions, `summary` names the row and the body lists each one with its answer. An array answer is joined with commas, and a question with no answer says No answer. Above it, a `waiting` record shines until the person answers.",
     },
     {
       id: "expand-all",
@@ -36,25 +36,25 @@ export const guide: Guide = {
             {
               name: "waiting",
               description:
-                'Still open: "Aguardando aprovação para …", shining like work in progress.',
+                'Still open: "Waiting for approval to …", shining like work in progress.',
             },
             {
               name: "approved",
-              description: '"Aprovado por você: …", for a yes to this one.',
+              description: '"Approved by you: …", for a yes to this one.',
             },
             {
               name: "approved-session",
               description:
-                '"Aprovado nesta conversa: …", when the yes covers the rest of the chat.',
+                '"Approved in this conversation: …", when the yes covers the rest of the chat.',
             },
             {
               name: "rejected",
-              description: '"Recusado: …".',
+              description: '"Declined: …".',
             },
             {
               name: "stopped",
               description:
-                '"Interrompido: …", when nobody decided, with `reason` saying why.',
+                '"Interrupted: …", when nobody decided, with `reason` saying why.',
             },
           ],
         },
@@ -63,13 +63,13 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'What was asked, in the infinitive and lowercase: "publicar no Instagram".',
+            'What was asked, in the infinitive and lowercase: "publish to Instagram".',
         },
         {
           name: "reason",
           type: "string",
           description:
-            'Goes in parentheses after the action once decided, such as "sessão expirou".',
+            'Goes in parentheses after the action once decided, such as "session expired".',
         },
       ],
     },
@@ -87,12 +87,12 @@ export const guide: Guide = {
             {
               name: "waiting",
               description:
-                '"Aguardando resposta: …", shining, with nothing to open.',
+                '"Waiting for an answer: …", shining, with nothing to open.',
             },
             {
               name: "answered",
               description:
-                'A row that opens. With one question it reads "Respondeu: … · answer"; with more, "Respondeu" and the `summary`.',
+                'A row that opens. With one question it reads "Answered: … · answer"; with more, "Answered" and the `summary`.',
             },
           ],
         },
@@ -106,7 +106,7 @@ export const guide: Guide = {
           name: "summary",
           type: "string",
           description:
-            'Names the row when there are several questions, such as "4 perguntas do briefing". Without it, the row counts them.',
+            'Names the row when there are several questions, such as "4 questions from the briefing". Without it, the row counts them.',
         },
         {
           name: "answers",

@@ -12,66 +12,66 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 
-const reports = { name: "Relatórios", hue: "saturno" } as const
-const creative = { name: "Criativos", hue: "aurora" } as const
-const media = { name: "Mídia paga", hue: "mare" } as const
+const reports = { name: "Reports", hue: "saturn" } as const
+const creative = { name: "Creatives", hue: "aurora" } as const
+const media = { name: "Paid media", hue: "tide" } as const
 
 function runningFlows(now: number): MultiAgentFlowCardProps[] {
   return [
     {
-      name: "Relatório de novembro",
+      name: "November report",
       startedAt: now - 186_000,
       phases: [
         {
-          id: "coleta",
-          title: "Coleta",
+          id: "collection",
+          title: "Collection",
           tasks: [
             {
               agent: reports,
-              text: "leu as métricas do Instagram",
+              text: "read the Instagram metrics",
               status: "done",
               duration: 34,
             },
             {
               agent: reports,
-              text: "lendo as métricas do Meta Ads",
+              text: "reading the Meta Ads metrics",
               status: "running",
               startedAt: now - 21_000,
             },
           ],
         },
         {
-          id: "texto",
-          title: "Texto",
+          id: "text",
+          title: "Text",
           tasks: [
-            { agent: reports, text: "escrever o resumo", status: "queued" },
+            { agent: reports, text: "write the summary", status: "queued" },
           ],
         },
       ],
     },
     {
-      name: "Vitrine de Ano-Novo",
+      name: "New Year window display",
       startedAt: now - 75_000,
       phases: [
         {
-          id: "fotos",
-          title: "Fotos",
+          id: "photos",
+          title: "Photos",
           tasks: [
             {
               agent: creative,
-              text: "tratando 8 fotos da vitrine",
+              text: "editing 8 window display photos",
               status: "running",
               startedAt: now - 75_000,
             },
           ],
         },
         {
-          id: "anuncio",
-          title: "Anúncio",
+          id: "ad",
+          title: "Ad",
           tasks: [
             {
               agent: media,
-              text: "montar o anúncio de catálogo",
+              text: "set up the catalog ad",
               status: "queued",
             },
           ],
@@ -91,7 +91,7 @@ export default function AgentWorkflowStackedFlows() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Fluxos em andamento</DialogTitle>
+            <DialogTitle>Workflows in progress</DialogTitle>
           </DialogHeader>
           <div className="grid gap-2">
             {flows.map((flow) => (

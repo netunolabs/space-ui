@@ -28,8 +28,8 @@ export default function IconBoxRunningStep() {
           <IconBox icon={IconCheck} tone="success" />
         )}
         {running
-          ? "Gerando 4 legendas para o Kit Natal"
-          : "Gerou 4 legendas para o Kit Natal"}
+          ? "Generating 4 captions for the Holiday Kit"
+          : "Generated 4 captions for the Holiday Kit"}
       </p>
       <Button
         size="compact"
@@ -38,7 +38,7 @@ export default function IconBoxRunningStep() {
         focusableWhenDisabled
         onClick={() => setRunning(true)}
       >
-        Gerar de novo
+        Generate again
       </Button>
     </div>
   )

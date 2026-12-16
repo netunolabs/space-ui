@@ -9,8 +9,8 @@ import {
 import { AgentHeader } from "@/components/ui/ai-chat/agent-header"
 import { Composer, type ComposerApi } from "@/components/ui/ai-chat/composer"
 
-const community: DelegatedAgent = { name: "Community manager", hue: "urano" }
-const reports: DelegatedAgent = { name: "Relatórios", hue: "saturno" }
+const community: DelegatedAgent = { name: "Community manager", hue: "uranus" }
+const reports: DelegatedAgent = { name: "Reports", hue: "saturn" }
 
 export default function AgentDelegationPersonHandoff() {
   const [backHome, setBackHome] = useState(false)
@@ -26,7 +26,7 @@ export default function AgentDelegationPersonHandoff() {
     <div className="grid w-full max-w-xl overflow-hidden rounded-xl bg-background ring-1 ring-border">
       <AgentHeader
         agent={leader}
-        title="Relatório de novembro"
+        title="November report"
         leading={
           backHome ? undefined : (
             <AgentReturnLink
@@ -40,13 +40,13 @@ export default function AgentDelegationPersonHandoff() {
       <div className="grid gap-1 px-3 pt-2">
         <AgentHandoff
           to={reports}
-          reason="pela menção a Relatórios no pedido"
+          reason="from the mention of Reports in the request"
         />
         {backHome && (
           <AgentHandoff
             to={community}
             kind="return"
-            reason="Relatórios saiu da conversa"
+            reason="Reports left the conversation"
             announce
           />
         )}
@@ -54,10 +54,10 @@ export default function AgentDelegationPersonHandoff() {
       <div className="p-3">
         <Composer
           apiRef={composer}
-          label={`Mensagem para ${leader.name}`}
+          label={`Message to ${leader.name}`}
           placeholder={
             backHome
-              ? "Peça algo ao Community manager"
+              ? "Ask Community manager for something"
               : handoffPlaceholder(reports)
           }
         />

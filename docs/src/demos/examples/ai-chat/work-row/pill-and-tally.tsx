@@ -11,9 +11,12 @@ import {
 } from "@/components/ui/ai-chat/work-row"
 
 const replies = [
-  { to: "@bia.rezende", text: "Chega sim, enviamos em até 2 dias úteis!" },
-  { to: "@lari.moura", text: "Tem a versão sem fragrância no site." },
-  { to: "@dani_paiva", text: "Obrigada! O sérum vai junto no kit." },
+  { to: "@bia.rezende", text: "It will! We ship within 2 business days." },
+  {
+    to: "@lari.moura",
+    text: "There's a fragrance-free version on the website.",
+  },
+  { to: "@dani_paiva", text: "Thank you! The serum comes with the kit." },
 ]
 
 export default function WorkRowPillAndTally() {
@@ -21,15 +24,15 @@ export default function WorkRowPillAndTally() {
     <div className="grid w-full max-w-xl">
       <WorkRow
         icon={IconMessageReply}
-        verb="Respondeu os comentários do"
+        verb="Replied to the comments on the"
         object={
           <WorkRowPill>
             <IconBrandInstagram aria-hidden="true" />
-            Reels Rotina da noite
+            Night routine Reel
           </WorkRowPill>
         }
-        tally="12 de 15"
-        title="Respondeu os comentários do Reels Rotina da noite, 12 de 15"
+        tally="12 of 15"
+        title="Replied to the comments on the Night routine Reel, 12 of 15"
         duration={41}
       >
         <WorkRowLines>
@@ -42,15 +45,15 @@ export default function WorkRowPillAndTally() {
       </WorkRow>
       <WorkRow
         icon={IconLock}
-        verb="Aguardando aprovação para publicar o"
+        verb="Waiting for approval to publish the"
         object={
           <WorkRowPill>
             <IconBrandInstagram aria-hidden="true" />
-            Story Contagem para o Natal
+            Holiday countdown Story
           </WorkRowPill>
         }
-        tally="3 telas"
-        title="Aguardando aprovação para publicar o Story Contagem para o Natal, 3 telas"
+        tally="3 screens"
+        title="Waiting for approval to publish the Holiday countdown Story, 3 screens"
         status="waiting"
       />
     </div>

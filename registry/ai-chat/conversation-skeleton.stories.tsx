@@ -60,14 +60,14 @@ function Turn({ ask, worked, reply, askRef }: TurnProps) {
 }
 
 const RECENT = {
-  ask: "Me traz 5 pautas para a semana do Natal",
-  worked: "Trabalhou por 1 min 4 s",
+  ask: "Give me 5 ideas for the week of the holidays",
+  worked: "Worked for 1 min 4 s",
   reply:
-    "Separei 5 pautas, da mais salva para a menos. A primeira é um guia de presentes por faixa de preço.",
+    "I picked 5 ideas, from most saved to least. The first is a gift guide by price range.",
 }
 
 const meta = {
-  title: "AI Chat/Estados/Carregando a conversa",
+  title: "AI Chat/States/Loading the conversation",
   component: ConversationSkeleton,
   tags: ["autodocs"],
 } satisfies Meta<typeof ConversationSkeleton>
@@ -75,16 +75,18 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Nada nos primeiros 200 ms; depois, o esqueleto pulsa e o leitor ouve "Carregando a conversa". */
+/* Nothing in the first 200 ms; then the skeleton pulses and the screen reader hears "Loading the conversation". */
 export const Skeleton: Story = {
-  name: "Esqueleto (depois de 200 ms)",
+  name: "Skeleton (after 200 ms)",
   render: () => (
     <Surface>
       <ConversationSkeleton />
     </Surface>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const status = canvas.getByRole("status", { name: "Carregando a conversa" })
+    const status = canvas.getByRole("status", {
+      name: "Loading the conversation",
+    })
     const bones = () => canvasElement.querySelectorAll("[data-slot=skeleton]")
     await expect(bones()).toHaveLength(0)
     await waitFor(() => expect(bones()).toHaveLength(12))
@@ -94,15 +96,15 @@ export const Skeleton: Story = {
   },
 }
 
-/* A conversa em cache aparece na hora; a busca das novas só fala depois de 1 s. */
+/* The cached conversation appears at once; fetching the new messages is only announced after 1 s. */
 export const CatchingUp: Story = {
-  name: "Buscando as mensagens novas (depois de 1 s)",
+  name: "Fetching the new messages (after 1 s)",
   render: () => (
     <Surface>
       <Turn
-        ask="Quais pautas de Natal rendem mais salvamentos?"
-        worked="Trabalhou por 52 s"
-        reply="As pautas de presente rendem 2,4 vezes mais salvamentos que as de bastidores. No Natal passado, o post “3 kits até R$ 150” teve 1.212 salvamentos."
+        ask="Which holiday ideas get the most saves?"
+        worked="Worked for 52 s"
+        reply="Gift ideas get 2.4 times more saves than behind-the-scenes ones. Last holiday season, the post “3 kits under $150” got 1,212 saves."
       />
       <ConversationCatchUp />
     </Surface>
@@ -111,16 +113,15 @@ export const CatchingUp: Story = {
     const status = canvas.getByRole("status")
     await expect(status).toBeEmptyDOMElement()
     await waitFor(
-      () =>
-        expect(status).toHaveTextContent("Buscando as mensagens mais novas…"),
+      () => expect(status).toHaveTextContent("Fetching the newest messages…"),
       { timeout: 2000 },
     )
   },
 }
 
-/* Ao rolar até o topo, a busca das antigas aparece no alto e é anunciada. */
+/* On scrolling to the top, the fetch of older messages appears up there and is announced. */
 export const LoadingOlder: Story = {
-  name: "Carregando mensagens antigas",
+  name: "Loading older messages",
   render: () => (
     <Surface>
       <OlderMessages state="loading" />
@@ -131,7 +132,7 @@ export const LoadingOlder: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole("status")).toHaveTextContent(
-      "Buscando mensagens antigas…",
+      "Fetching older messages…",
     )
     await expect(
       canvasElement.querySelector("[data-slot=spinner]"),
@@ -166,9 +167,9 @@ function OlderButtonDemo({
         <div className="mt-3.5">
           <Turn
             askRef={first}
-            ask="Quero pautas de Natal para o Instagram da Lumi"
-            worked="Trabalhou por 41 s"
-            reply="Combinado. Vou olhar o que rendeu no Natal passado e trazer pautas com motivo e exemplo."
+            ask="I want holiday ideas for Lumi's Instagram"
+            worked="Worked for 41 s"
+            reply="Got it. I'll look at what worked last holiday season and bring ideas with a reason and an example."
           />
         </div>
       )}
@@ -179,9 +180,9 @@ function OlderButtonDemo({
   )
 }
 
-/* Sem rolagem automática, o botão busca as antigas: 28px, elevado, com a seta para cima. */
+/* Without automatic scrolling, the button fetches the older ones: 28px, raised, with the arrow pointing up. */
 export const LoadOlderButton: Story = {
-  name: "Botão 'Carregar mensagens antigas'",
+  name: "'Load older messages' button",
   render: () => (
     <Surface>
       <OlderMessages onLoad={onLoad} />
@@ -192,7 +193,7 @@ export const LoadOlderButton: Story = {
   ),
   play: async ({ canvas }) => {
     const button = canvas.getByRole("button", {
-      name: "Carregar mensagens antigas",
+      name: "Load older messages",
     })
     await expect(button.getBoundingClientRect().height).toBe(28)
     await userEvent.click(button)
@@ -201,35 +202,37 @@ export const LoadOlderButton: Story = {
   },
 }
 
-/* A região viva troca o botão pela busca e pelo começo, no dia de Lisboa; o foco passa por ela até a primeira mensagem. */
+/* The live region swaps the button for the fetch and the start, on Lisbon's day; focus passes through it to the first message. */
 export const LoadOlderFlow: Story = {
-  name: "Carregar até o começo da conversa",
+  name: "Load up to the start of the conversation",
   render: () => <OlderButtonDemo />,
   play: async ({ canvas }) => {
     const button = canvas.getByRole("button", {
-      name: "Carregar mensagens antigas",
+      name: "Load older messages",
     })
     const region = canvas.getByRole("status")
     await expect(region).toContainElement(button)
     button.focus()
     await userEvent.keyboard("{Enter}")
     await expect(canvas.getByRole("status")).toBe(region)
-    await expect(region).toHaveTextContent("Buscando mensagens antigas…")
+    await expect(region).toHaveTextContent("Fetching older messages…")
     await expect(region).toHaveFocus()
     const first = await canvas.findByText(
-      "Quero pautas de Natal para o Instagram da Lumi",
+      "I want holiday ideas for Lumi's Instagram",
     )
     await waitFor(() => expect(first).toHaveFocus())
-    await expect(region).toHaveTextContent("Começo da conversa · sex, 4 dez")
+    await expect(region).toHaveTextContent(
+      "Start of the conversation · Fri, Dec 4",
+    )
     await expect(canvas.getByRole("status")).toBe(region)
   },
 }
 
 const olderRef = React.createRef<HTMLDivElement>()
 
-/* Com o ref do app na região, o foco do botão que some ainda passa por ela. */
+/* With the app's ref on the region, focus from the button that disappears still passes through it. */
 export const LoadOlderWithRef: Story = {
-  name: "Carregar até o começo, com o ref do app",
+  name: "Load up to the start, with the app's ref",
   render: () => <OlderButtonDemo regionRef={olderRef} />,
   play: async (context) => {
     await expect(olderRef.current).toBe(
@@ -241,31 +244,31 @@ export const LoadOlderWithRef: Story = {
 
 const onRetry = fn()
 
-/* Um alerta em vermelho, o que aconteceu e o botão para tentar de novo. */
+/* A red alert, what happened and the button to try again. */
 export const Failed: Story = {
-  name: "Falhou ao abrir",
+  name: "Failed to open",
   render: () => (
     <Surface padded={false}>
       <ConversationLoadError
-        description="A conexão com a Órbita caiu no meio. Nada se perdeu."
+        description="The connection to Orbit dropped halfway. Nothing was lost."
         onRetry={onRetry}
       />
     </Surface>
   ),
   play: async ({ canvas }) => {
     const alert = canvas.getByRole("alert")
-    await expect(alert).toHaveTextContent("Não deu para abrir a conversa")
-    await expect(alert).toHaveTextContent("Nada se perdeu.")
-    const retry = canvas.getByRole("button", { name: "Tentar de novo" })
+    await expect(alert).toHaveTextContent("The conversation couldn't open")
+    await expect(alert).toHaveTextContent("Nothing was lost.")
+    const retry = canvas.getByRole("button", { name: "Try again" })
     await userEvent.click(retry)
     await expect(onRetry).toHaveBeenCalled()
     retry.blur()
   },
 }
 
-/* O lugar do composer, com 124px, enquanto ele carrega. */
+/* The composer's place, at 124px, while it loads. */
 export const ComposerLoading: Story = {
-  name: "Composer carregando",
+  name: "Composer loading",
   render: () => (
     <Surface wide={760}>
       <ComposerSkeleton />
@@ -273,7 +276,7 @@ export const ComposerLoading: Story = {
   ),
   play: async ({ canvas }) => {
     const status = canvas.getByRole("status", {
-      name: "Carregando a caixa de mensagem",
+      name: "Loading the message box",
     })
     await expect(status.getBoundingClientRect().height).toBe(124)
   },

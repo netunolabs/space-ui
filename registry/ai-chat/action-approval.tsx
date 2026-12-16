@@ -53,46 +53,46 @@ type ActionApprovalProps = Pick<
   "open" | "defaultOpen" | "onOpenChange" | "className" | "announce"
 > &
   RequestWaitingProps & {
-    /** O assunto da faixa recolhida: "Publicar no Instagram @lumicosmeticos". */
+    /** The subject of the collapsed banner: "Publish to Instagram @lumicosmetics". */
     summary: string
-    /** A consequência em palavras simples: "Publicar no Instagram @lumicosmeticos agora". */
+    /** The consequence in plain words: "Publish to Instagram @lumicosmetics now". */
     title: React.ReactNode
-    /** Quem vai ver, ou o que acontece: "Visível para 12,4 mil seguidores". */
+    /** Who will see it, or what happens: "Visible to 12.4K followers". */
     audience?: React.ReactNode
-    /** A prévia do que vai acontecer (ApprovalPost, ApprovalFacts), num cartão. */
+    /** The preview of what will happen (ApprovalPost, ApprovalFacts), in a card. */
     children?: React.ReactNode
     status?: ApprovalStatus
-    /** O botão escolhido enquanto a resposta vai (`resolving`): ele gira. */
+    /** The chosen button while the answer is on its way (`resolving`): it spins. */
     choice?: ApprovalChoice
-    /** O sim nomeia a consequência: "Publicar 1 post", "Responder 4 comentários". */
+    /** The yes names the consequence: "Publish 1 post", "Reply to 4 comments". */
     approveLabel: string
     denyLabel: string
     scheduleLabel?: string
     onApprove?: () => void
-    /** Com ele, aparece o "Agendar" (e o "Escolher outro horário" de um pedido expirado). */
+    /** With it, "Schedule" shows up (and "Pick another time" on an expired request). */
     onSchedule?: (value?: ScheduleValue) => void
-    /** O seletor de dia e hora: o "Agendar" abre um popover e o `onSchedule` recebe o horário. */
+    /** The day and time picker: "Schedule" opens a popover and `onSchedule` gets the time. */
     schedulePicker?: Omit<SchedulePickerProps, "onSchedule">
     onDeny?: (reason?: string) => void
-    /** Um passo a mais entre o não e o sim: "Revisar um por um", "Trocar imagem". */
+    /** A step between the no and the yes: "Review one by one", "Change image". */
     extraAction?: ApprovalExtraAction
-    /** Com ela, recusar abre o campo do motivo antes de responder. */
+    /** With it, declining opens the reason field before answering. */
     reasonPrompt?: string
     reasonPlaceholder?: string
-    /** O menu ⋯ "Pedir aprovação a…": colegas e o cliente, por link. */
+    /** The ⋯ menu "Ask for approval from…": colleagues and the client, by link. */
     delegates?: ApprovalDelegate[]
     onDelegate?: (id: string) => void
-    /** Só para ações de risco baixo, como responder comentários. */
+    /** Only for low-risk actions, such as replying to comments. */
     dontAskAgain?: ApprovalDontAsk
     onDismiss?: () => void
-    /** Vai na faixa e troca o sim por Tentar de novo; com `status="error"` e sem ele, a faixa diz que não deu para concluir. */
+    /** Goes in the banner and turns the yes into Try again; with `status="error"` and no `error`, the banner says it didn't go through. */
     error?: React.ReactNode
     onRetry?: () => void
-    /** Pede um segundo sim antes do `onApprove`, como acima de um valor. */
+    /** Asks for a second yes before `onApprove`, as above a certain amount. */
     confirmation?: RequestConfirmation
-    /** O que fica na conversa quando aprovada ou recusada: o registro e o recibo. */
+    /** What stays in the conversation once approved or declined: the record and the receipt. */
     resolution?: React.ReactNode
-    /** O que o leitor de tela ouve quando o pedido muda, como "Aprovado. O post foi publicado." */
+    /** What screen readers hear when the request changes, such as "Approved. The post was published." */
     announcement?: string
   }
 
@@ -142,7 +142,7 @@ function DecisionActions(props: StepProps) {
       )}
       {props.onSchedule && !failed && (
         <ScheduleAction
-          label={props.scheduleLabel ?? "Agendar"}
+          label={props.scheduleLabel ?? "Schedule"}
           picker={props.schedulePicker}
           onSchedule={props.onSchedule}
           disabled={resolving}
@@ -155,7 +155,7 @@ function DecisionActions(props: StepProps) {
         busy={resolving && choice !== "deny" && choice !== "schedule"}
         onClick={failed ? props.onRetry : approve}
       >
-        {failed ? "Tentar de novo" : props.approveLabel}
+        {failed ? "Try again" : props.approveLabel}
       </RequestButton>
       {dialog}
     </RequestActions>
@@ -168,13 +168,13 @@ function ExpiredActions(props: StepProps) {
       ref={props.stepRef}
       start={
         <RequestButton look="ghost" onClick={props.onDismiss}>
-          Dispensar
+          Dismiss
         </RequestButton>
       }
     >
       {props.onSchedule && (
         <ScheduleAction
-          label="Escolher outro horário"
+          label="Pick another time"
           picker={props.schedulePicker}
           onSchedule={props.onSchedule}
         />
@@ -215,13 +215,13 @@ function bannerHead({ status, waitingFor }: ActionApprovalProps) {
   if (status === "waiting") return waitingHead(waitingFor)
   if (status === "expired")
     return {
-      label: "Aprovação expirada",
+      label: "Approval expired",
       leading: <IconBox icon={IconClock} />,
     }
-  return { label: "Aprovação necessária" }
+  return { label: "Approval needed" }
 }
 
-/* Para tudo o que sai do app: o título diz a consequência e o sim nunca é uma tecla só. */
+/* For everything that leaves the app: the title states the consequence and the yes is never a single key. */
 function ActionApproval(props: ActionApprovalProps) {
   const { status = "pending", resolution } = props
   const [askingReason, setAskingReason] = React.useState(false)
@@ -244,9 +244,7 @@ function ActionApproval(props: ActionApprovalProps) {
       summary={props.summary}
       error={
         props.error ||
-        (status === "error"
-          ? "Não deu para concluir. Tente de novo."
-          : undefined)
+        (status === "error" ? "That didn't go through. Try again." : undefined)
       }
       busy={status === "resolving"}
       open={props.open}

@@ -26,11 +26,11 @@ type QuestionField = {
   type: "money" | "date" | "number"
   description?: string
   placeholder?: string
-  /** Mínimo e máximo: número no valor e no número, data ISO na data. */
+  /** Minimum and maximum: a number for amounts and numbers, an ISO date for dates. */
   min?: number | string
   max?: number | string
   required?: boolean
-  /** Um erro próprio, como "O Meta Ads pede pelo menos R$ 6,00 por dia". */
+  /** A custom error, such as "Meta Ads requires at least $6.00 a day". */
   validate?: (value: string) => string | undefined
 }
 
@@ -41,7 +41,7 @@ type QuestionAnswer = {
   fields?: Record<string, string>
 }
 
-/* O valor de "Outra…" entre as escolhas; o texto vai em `other`. */
+/* The value of "Other…" among the choices; the text goes in `other`. */
 const OTHER_CHOICE = "__other"
 
 const textField =
@@ -72,11 +72,11 @@ type OptionListProps = {
   selected: string[]
   otherLabel?: string
   onToggle: (value: string) => void
-  /** A densidade compacta: 13px, linhas mais baixas e sem o Kbd (as teclas continuam). */
+  /** The compact density: 13px, shorter rows and no Kbd (the keys still work). */
   dense?: boolean
 }
 
-/* As teclas 1 a 9 são do componente; aqui só aparecem no Kbd e no `aria-keyshortcuts`. */
+/* Keys 1 to 9 belong to the component; here they only show in the Kbd and in `aria-keyshortcuts`. */
 function OptionList({
   options,
   multiple,
@@ -138,7 +138,7 @@ type FreeTextProps = {
 function FreeText({
   value,
   label,
-  placeholder = "Escreva sua resposta…",
+  placeholder = "Write your answer…",
   onChange,
   onDictate,
   autoFocus,
@@ -160,7 +160,7 @@ function FreeText({
       />
       {onDictate && (
         <IconAction
-          label="Ditar resposta"
+          label="Dictate answer"
           icon={IconMicrophone}
           size="xs"
           onClick={onDictate}
@@ -173,14 +173,14 @@ function FreeText({
 
 function dateError(value: string, field: QuestionField) {
   if (typeof field.min === "string" && value < field.min)
-    return "Escolha uma data a partir do dia indicado"
+    return "Pick a date on or after the given day"
   if (typeof field.max === "string" && value > field.max)
-    return "Escolha uma data até o dia indicado"
+    return "Pick a date on or before the given day"
   return undefined
 }
 
-/* Só o formato pt-BR: o ponto agrupa de 3 em 3 e a vírgula separa os decimais; "-5" e "1.5" não viram 5 e 15. */
-const AMOUNT_FORMAT = /^(?:R\$\s*)?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d*)?$/
+/* en-US format only: the comma groups by 3 and the point marks the decimals; "-5" and "1,5" do not become 5 and 15. */
+const AMOUNT_FORMAT = /^(?:\$\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?$/
 
 const readAmount = (value: string) =>
   AMOUNT_FORMAT.test(value.trim()) ? parseAmount(value) : Number.NaN
@@ -189,27 +189,27 @@ function amountError(value: string, field: QuestionField) {
   const amount = readAmount(value)
   if (Number.isNaN(amount))
     return field.type === "money"
-      ? "Use só números, como 1.200,00"
-      : "Use só números"
+      ? "Use numbers only, such as 1,200.00"
+      : "Use numbers only"
   const show = (n: number) =>
     field.type === "money" ? formatCurrency(n) : formatNumber(n)
   if (typeof field.min === "number" && amount < field.min)
-    return `Use pelo menos ${show(field.min)}`
+    return `Use at least ${show(field.min)}`
   if (typeof field.max === "number" && amount > field.max)
-    return `Use no máximo ${show(field.max)}`
+    return `Use at most ${show(field.max)}`
   return undefined
 }
 
-/* "1.200" vira "1.200,00" no valor; a data fica como veio. */
+/* "1,200" becomes "1,200.00" in the value; the date stays as it came. */
 function normalizeField(field: QuestionField, value: string) {
   const amount = readAmount(value)
   if (field.type === "date" || Number.isNaN(amount)) return value
   return field.type === "money"
-    ? formatCurrency(amount).replace("R$", "").trim()
+    ? formatCurrency(amount).replace("$", "")
     : formatNumber(amount)
 }
 
-/* Vazio não é erro aqui: obrigatório só desliga o envio. */
+/* Empty is not an error here: required only disables sending. */
 function fieldError(field: QuestionField, value = "") {
   const trimmed = value.trim()
   if (!trimmed) return undefined
@@ -250,7 +250,7 @@ function FieldControl({
       >
         <DatePickerField className="bg-background dark:bg-background">
           <DatePickerInput {...aria} />
-          <DatePickerTrigger aria-label={`Abrir calendário: ${field.label}`} />
+          <DatePickerTrigger aria-label={`Open calendar: ${field.label}`} />
         </DatePickerField>
         <DatePickerContent />
       </DatePicker>
@@ -261,7 +261,7 @@ function FieldControl({
       value={value}
       inputMode={money ? "decimal" : "numeric"}
       autoComplete="off"
-      placeholder={field.placeholder ?? (money ? "0,00" : undefined)}
+      placeholder={field.placeholder ?? (money ? "0.00" : undefined)}
       onChange={(event) => onChange(event.target.value)}
       onBlur={() => {
         const clean = normalizeField(field, value)
@@ -275,7 +275,7 @@ function FieldControl({
   return (
     <InputGroup className="bg-background ps-3 dark:bg-background">
       <span aria-hidden="true" className="text-sm text-muted-foreground">
-        R$
+        $
       </span>
       {input}
     </InputGroup>
@@ -286,11 +286,11 @@ type FieldListProps = {
   fields: QuestionField[]
   values: Record<string, string>
   onChange: (id: string, value: string) => void
-  /** O `id` da pergunta visível, que nomeia um campo sozinho. */
+  /** The `id` of the visible question, which names a field on its own. */
   promptId?: string
 }
 
-/* Um campo só: a pergunta visível é o rótulo, e o nome do campo vem junto, só para o leitor de tela. */
+/* A single field: the visible question is the label, and the field name comes along for screen readers only. */
 function FieldList({ fields, values, onChange, promptId }: FieldListProps) {
   const id = React.useId()
   const single = fields.length === 1

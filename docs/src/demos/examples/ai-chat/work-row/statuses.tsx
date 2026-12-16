@@ -12,10 +12,10 @@ import {
 } from "@/components/ui/segmented-control"
 
 const statuses: { value: WorkRowStatus; label: string }[] = [
-  { value: "running", label: "Rodando" },
-  { value: "done", label: "Concluída" },
-  { value: "error", label: "Com erro" },
-  { value: "stopped", label: "Parada" },
+  { value: "running", label: "Running" },
+  { value: "done", label: "Done" },
+  { value: "error", label: "With an error" },
+  { value: "stopped", label: "Stopped" },
 ]
 
 export default function WorkRowStatuses() {
@@ -30,7 +30,7 @@ export default function WorkRowStatuses() {
   return (
     <div className="grid w-full max-w-xl justify-items-start gap-4">
       <SegmentedControl
-        aria-label="Status da etapa"
+        aria-label="Step status"
         value={status}
         onValueChange={(next) => next && choose(next)}
       >
@@ -43,8 +43,8 @@ export default function WorkRowStatuses() {
       <WorkRow
         className="w-full"
         icon={IconCalendarTime}
-        verb={{ running: "Agendando", done: "Agendou", failed: "Agendar" }}
-        object="o Reels Rotina da noite para qui, 18 dez"
+        verb={{ running: "Scheduling", done: "Scheduled", failed: "Schedule" }}
+        object="the Night routine Reel for Thu, Dec 18"
         status={status}
         startedAt={startedAt}
         duration={4}
@@ -52,8 +52,8 @@ export default function WorkRowStatuses() {
         {status === "error" && (
           <WorkRowLines>
             <p>
-              O Instagram recusou o horário: a conta já tem dois Reels marcados
-              para quinta às 19:00.
+              Instagram declined the time: the account already has two Reels set
+              for Thursday at 19:00.
             </p>
           </WorkRowLines>
         )}

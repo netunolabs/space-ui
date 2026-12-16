@@ -13,13 +13,13 @@ export default function WorkingIndicatorDemo() {
       <div className="w-full">
         <WorkRow
           icon={IconChartBar}
-          verb="Consultou"
-          object="métricas de 3 campanhas no Meta Ads"
+          verb="Checked"
+          object="metrics for 3 campaigns in Meta Ads"
           duration={7}
         />
         <WorkingIndicator
           stopping={stopping}
-          announcement="Mídia paga está trabalhando"
+          announcement="Paid media is working"
         />
       </div>
       <Button
@@ -27,7 +27,7 @@ export default function WorkingIndicatorDemo() {
         variant="outline"
         onClick={() => setStopping((current) => !current)}
       >
-        {stopping ? "Continuar" : "Parar"}
+        {stopping ? "Continue" : "Stop"}
       </Button>
     </div>
   )

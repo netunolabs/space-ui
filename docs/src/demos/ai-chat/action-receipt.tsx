@@ -6,11 +6,11 @@ import { formatTime } from "@/components/ui/ai-chat/chat-format"
 const UNDO_WINDOW_MS = 9 * 60_000
 
 const changes = [
-  { label: "Campanha", value: "Natal 2026" },
-  { label: "Antes", value: "R$ 1.200/dia" },
-  { label: "Depois", value: "R$ 1.600/dia, a partir de hoje" },
-  { label: "Aprovado", value: "por você, no pedido de orçamento" },
-  { label: "ID no Meta Ads", value: "23851 0947 2210 0384", mono: true },
+  { label: "Campaign", value: "Holiday 2026" },
+  { label: "Before", value: "$1,200/day" },
+  { label: "After", value: "$1,600/day, starting today" },
+  { label: "Approved", value: "by you, in the budget request" },
+  { label: "ID in Meta Ads", value: "23851 0947 2210 0384", mono: true },
 ]
 
 export default function ActionReceiptDemo() {
@@ -24,7 +24,7 @@ export default function ActionReceiptDemo() {
         status="undone"
         undoneAt={undoneAt}
       >
-        Verba voltou para R$ 1.200/dia
+        Budget went back to $1,200/day
       </ActionReceipt>
     )
 
@@ -35,7 +35,7 @@ export default function ActionReceiptDemo() {
       onUndo={() => setUndoneAt(new Date())}
       details={changes}
     >
-      {`Verba subiu para R$ 1.600/dia às ${formatTime(changedAt)}`}
+      {`Budget went up to $1,600/day at ${formatTime(changedAt)}`}
     </ActionReceipt>
   )
 }

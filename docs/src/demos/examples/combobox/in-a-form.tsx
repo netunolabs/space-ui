@@ -14,7 +14,7 @@ import {
 
 const languages: Record<string, string> = {
   "pt-BR": "Portuguese (Brazil)",
-  en: "English",
+  "en-US": "English (US)",
   es: "Spanish",
   fr: "French",
   de: "German",
@@ -37,7 +37,7 @@ export default function ComboboxInAForm() {
         <Combobox
           name="language"
           required
-          defaultValue="pt-BR"
+          defaultValue="en-US"
           itemToLabel={(code) => languages[code] ?? code}
         >
           <ComboboxLabel>Reply to comments in</ComboboxLabel>

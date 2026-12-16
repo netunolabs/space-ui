@@ -38,7 +38,7 @@ type AgentSidebarProps = {
   onKeyDown?: React.KeyboardEventHandler<HTMLElement>
 }
 
-/* Os links abrem a conversa sem sair da página: o clique só troca o agente da tela. */
+/* The links open the conversation without leaving the page: a click only changes the agent on screen. */
 function AgentSidebar({
   agents,
   currentId,
@@ -48,7 +48,7 @@ function AgentSidebar({
 }: AgentSidebarProps) {
   return (
     <nav
-      aria-label="Agentes"
+      aria-label="Agents"
       onKeyDown={onKeyDown}
       className={cn(
         "flex w-62 shrink-0 flex-col border-r bg-sidebar px-2.5 py-1.5 text-sm",
@@ -56,7 +56,7 @@ function AgentSidebar({
       )}
     >
       <div className="flex h-7 items-center px-2 text-xs font-medium text-muted-foreground">
-        Agentes
+        Agents
       </div>
       <ul className="flex flex-col gap-px">
         {agents.map((agent) => (
@@ -66,7 +66,7 @@ function AgentSidebar({
               hue={agent.hue}
               status={agent.status}
               current={agent.id === currentId}
-              href={`/agentes/${agent.id}`}
+              href={`/agents/${agent.id}`}
               onClick={(event) => {
                 event.preventDefault()
                 onSelect(agent.id)
@@ -79,7 +79,7 @@ function AgentSidebar({
   )
 }
 
-/* O estado que o app guardaria: o agente aberto, os pontos da sidebar, o pedido e o que a pessoa mandou. */
+/* The state the app would keep: the open agent, the sidebar dots, the request and what the person sent. */
 function useConversation() {
   const [currentId, setCurrentId] = React.useState(HOME)
   const [statuses, setStatuses] = React.useState(() =>
@@ -127,7 +127,7 @@ type ChatProps = {
   leading?: React.ReactNode
 }
 
-/* Remonta a cada agente: a conversa pousa pela cor do ponto e o foco vai ao composer. */
+/* Remounts for each agent: the conversation lands by the dot's color and focus goes to the composer. */
 function AgentChat({ conversation, mobile, leading }: ChatProps) {
   const { agents, currentId, approval, timeline } = conversation
   const agent = agents.find(({ id }) => id === currentId) ?? agents[0]
@@ -136,7 +136,7 @@ function AgentChat({ conversation, mobile, leading }: ChatProps) {
   const pending = home && (approval === "pending" || approval === "resolving")
   const copy = composerCopy(agent)
   const composer = React.useRef<HTMLDivElement>(null)
-  /* A faixa resolvida sai da tela com o foco nela: o app o devolve ao composer, senão ele cai no body. */
+  /* The resolved banner leaves the screen with focus in it: the app returns focus to the composer, or it falls to the body. */
   useChange(pending, (waiting) => {
     if (!waiting && document.activeElement === document.body)
       composer.current?.querySelector("textarea")?.focus()
@@ -149,7 +149,7 @@ function AgentChat({ conversation, mobile, leading }: ChatProps) {
         <AgentHeader
           agent={agent}
           status={headerStatus[agent.status]}
-          title={home ? "Legendas do Kit Natal" : "Nova conversa"}
+          title={home ? "Holiday Kit captions" : "New conversation"}
           leading={leading}
           onNewConversation={() => {}}
           onOpenHistory={() => {}}
@@ -176,7 +176,7 @@ function AgentChat({ conversation, mobile, leading }: ChatProps) {
     >
       {home ? (
         <ConversationColumn
-          label={`Conversa com ${agent.name}`}
+          label={`Conversation with ${agent.name}`}
           initialScroll={landing.initialScroll}
         >
           <CaptionTurn approval={approval} timeline={timeline} />
@@ -192,7 +192,7 @@ function AgentChat({ conversation, mobile, leading }: ChatProps) {
   )
 }
 
-/* No celular a sidebar vira uma gaveta sobre a conversa: abre no agente atual, e Esc ou uma escolha fecha. */
+/* On mobile the sidebar becomes a drawer over the conversation: it opens on the current agent, and Esc or a choice closes it. */
 function useDrawer() {
   const [open, setOpen] = React.useState(false)
   const id = React.useId()
@@ -214,7 +214,7 @@ function useDrawer() {
   const button = (
     <IconAction
       ref={toggle}
-      label="Agentes"
+      label="Agents"
       icon={IconLayoutSidebar}
       aria-expanded={open}
       aria-controls={open ? id : undefined}
@@ -226,7 +226,7 @@ function useDrawer() {
 }
 
 type ConversationSceneProps = {
-  /** O layout de celular: a sidebar sai da tela e abre pelo botão do topo. */
+  /** The mobile layout: the sidebar leaves the screen and opens from the button at the top. */
   mobile?: boolean
 }
 

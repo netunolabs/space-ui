@@ -17,33 +17,36 @@ import {
 const messages = [
   {
     from: "@bia.martins",
-    text: "Meu pedido 4821 ainda não saiu?",
-    reply: "Oi, Bia! Saiu hoje cedo, o código de rastreio vai por e-mail.",
+    text: "Has my order 4821 shipped yet?",
+    reply:
+      "Hi, Bia! It shipped this morning, and the tracking code goes to you by email.",
   },
   {
     from: "@lucas_f",
-    text: "Dá para trocar o hidratante do kit por outro?",
-    reply: "Oi, Lucas! Dá sim: responda com o nome do outro hidratante.",
+    text: "Can I swap the kit's moisturizer for another one?",
+    reply:
+      "Hi, Lucas! Yes, you can: reply with the name of the other moisturizer.",
   },
   {
     from: "@renata.alves",
-    text: "Vocês entregam em Manaus antes do Natal?",
-    reply: "Oi, Renata! Entregamos: pedidos até 15/12 chegam antes do dia 24.",
+    text: "Do you deliver to Manaus before the holidays?",
+    reply: "Hi, Renata! We do: orders by Dec 15 arrive before the 24th.",
   },
   {
     from: "@gui.s",
-    text: "O sérum serve para pele oleosa?",
-    reply: "Oi, Gui! Serve: ele é oil free e não obstrui os poros.",
+    text: "Does the serum work for oily skin?",
+    reply: "Hi, Gui! It does: it's oil free and doesn't clog pores.",
   },
   {
     from: "@paulaterra",
-    text: "Tem cupom para primeira compra?",
-    reply: "Oi, Paula! Use BEMVINDA10 para 10% na primeira compra.",
+    text: "Is there a coupon for a first purchase?",
+    reply: "Hi, Paula! Use WELCOME10 for 10% off your first purchase.",
   },
   {
     from: "@marcos.v",
-    text: "Posso pagar no boleto?",
-    reply: "Oi, Marcos! Pode: o boleto aparece na última etapa do carrinho.",
+    text: "Can I pay by bank slip?",
+    reply:
+      "Hi, Marcos! Yes: the bank slip shows up in the last step of the cart.",
   },
 ]
 
@@ -59,21 +62,16 @@ export default function RequestBannerLimitedHeight() {
   if (status)
     return (
       <RequestResolution focusFrom={handoff} className="w-full max-w-xl">
-        <ApprovalRecord status={status} action="responder 6 mensagens" />
+        <ApprovalRecord status={status} action="reply to 6 messages" />
       </RequestResolution>
     )
 
   return (
     <div className="w-full max-w-xl [--request-banner-max-height:260px]">
-      <RequestBanner
-        label="Aprovação necessária"
-        summary="Responder 6 mensagens no direct"
-      >
-        <RequestTitle>
-          Responder 6 mensagens no direct do Instagram
-        </RequestTitle>
+      <RequestBanner label="Approval needed" summary="Reply to 6 DMs">
+        <RequestTitle>Reply to 6 Instagram DMs</RequestTitle>
         <RequestDescription>
-          Só quem escreveu vê cada resposta
+          Only the person who wrote sees each reply
         </RequestDescription>
         <RequestCard>
           <ul className="divide-y divide-border-subtle text-[13px] leading-[18px]">
@@ -90,12 +88,12 @@ export default function RequestBannerLimitedHeight() {
         <RequestActions
           start={
             <RequestButton look="ghost" onClick={() => decide("rejected")}>
-              Não responder
+              Don't reply
             </RequestButton>
           }
         >
           <RequestButton look="primary" onClick={() => decide("approved")}>
-            Responder 6 mensagens
+            Reply to 6 messages
           </RequestButton>
         </RequestActions>
       </RequestBanner>

@@ -9,8 +9,8 @@ import { OfflineBanner } from "@/components/ui/ai-chat/offline-banner"
 
 const agent: AgentProfile = {
   name: "Community manager",
-  hue: "urano",
-  description: "Respondo os comentários e as mensagens da Lumi no Instagram.",
+  hue: "uranus",
+  description: "I reply to Lumi's comments and messages on Instagram.",
 }
 
 function subscribe(onChange: () => void) {
@@ -43,8 +43,8 @@ export default function OfflineBarBrowserEvents() {
       <div className="p-4">
         <AgentMessage agentName="Community manager">
           <p>
-            Respondi os 21 comentários do carrossel do Kit Natal. Três pediam o
-            prazo de entrega e mandei o link da página de frete.
+            I replied to the 21 comments on the Holiday Kit carousel. Three
+            asked about delivery time and I sent the link to the shipping page.
           </p>
         </AgentMessage>
       </div>

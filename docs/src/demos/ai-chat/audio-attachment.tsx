@@ -9,20 +9,26 @@ import {
 import { UserMessage } from "@/components/ui/ai-chat/user-message"
 
 const peaks = [
-  0.3, 0.5, 0.8, 0.6, 0.9, 0.4, 0.7, 1, 0.6, 0.3, 0.2, 0.5, 0.8, 0.9, 0.7, 0.4,
-  0.6, 0.8, 0.5, 0.3, 0.6, 0.9, 1, 0.7, 0.5, 0.2, 0.4, 0.7, 0.8, 0.6, 0.9, 0.5,
-  0.3, 0.6, 0.8, 0.7, 0.4, 0.2, 0.5, 0.7, 0.9, 0.6, 0.4, 0.7, 0.5, 0.3, 0.4,
-  0.2, 0.5, 0.8, 0.6, 0.9, 0.7, 0.4, 0.6, 0.3, 0.5, 0.2, 0.4, 0.3,
+  0.4, 0.9, 0.8, 0.8, 0.5, 0.7, 0.9, 0.8, 0.7, 0.8, 0.6, 0.1, 0.8, 0.9, 0.7,
+  0.8, 0.9, 0.9, 0.8, 0.9, 0.4, 0.9, 0.9, 1, 0.7, 0.1, 0.1, 0.9, 1, 0.8, 0.7,
+  0.6, 0.8, 0.8, 0.9, 0.9, 0.9, 0.7, 1, 0.6, 0.1, 0.1, 0.7, 0.6, 0.8, 0.8, 0.7,
+  0.7, 0.8, 0.8, 0.7, 0.8, 0.7, 0.8, 0.9, 0.8, 0.8, 0.2, 0.1, 0.1,
 ]
 
 const transcript = [
-  { start: 0, text: "Oi, tudo bem? Aqui é a Carla, da Lumi." },
-  { start: 5, text: "Vi a prévia do post do Kit Natal e gostei bastante." },
+  { start: 0, text: "Hi, how are you? This is Carla, from Lumi." },
   {
-    start: 18,
-    text: "Queria que o post falasse do frete grátis acima de R$ 150.",
+    start: 4,
+    text: "I saw the preview of the Holiday Kit post and I really liked it.",
   },
-  { start: 29, text: "E, se der, que entrega em 2 dias úteis nas capitais." },
+  {
+    start: 8,
+    text: "I'd like the post to mention free shipping over $150.",
+  },
+  {
+    start: 13,
+    text: "And, if possible, that delivery takes 2 business days in the state capitals.",
+  },
 ]
 
 export default function AudioAttachmentDemo() {
@@ -31,12 +37,12 @@ export default function AudioAttachmentDemo() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-4">
       <UserMessage
-        text="Recado da Carla sobre o post do Natal"
+        text="Message from Carla about the holiday post"
         attachments={
           <AudioAttachment
             ref={player}
-            src="/audio/recado-carla.mp3"
-            duration={42}
+            src="/audio/message-carla.m4a"
+            duration={19}
             peaks={peaks}
             transcript={transcript}
             defaultTranscriptOpen
@@ -46,12 +52,12 @@ export default function AudioAttachmentDemo() {
       />
       <AgentMessage agentName="Community manager">
         <p>
-          A Carla pede o frete grátis acima de R$ 150 (em{" "}
+          Carla asks for free shipping over $150 (at{" "}
           <AudioTimeLink
-            seconds={18}
+            seconds={8}
             onSeek={(seconds) => player.current?.seek(seconds, { play: true })}
           />
-          ). Quer que eu ajuste a legenda do carrossel?
+          ). Do you want me to adjust the carousel caption?
         </p>
       </AgentMessage>
     </div>

@@ -25,44 +25,44 @@ export const NOW = "2026-12-10T16:05:00-03:00"
 
 const week: MetricStat[] = [
   {
-    label: "Investido",
+    label: "Spent",
     value: 3150,
     previous: 2980,
     kind: "currency",
-    exact: "R$ 3.150,00 de 3 a 9 dez",
+    exact: "$3,150.00, Dec 3 – 9",
   },
   {
-    label: "Compras",
+    label: "Purchases",
     value: 214,
     previous: 167,
     kind: "number",
     better: "up",
   },
   {
-    label: "Custo por compra",
+    label: "Cost per purchase",
     value: 14.72,
     previous: 17.84,
     kind: "currency-cents",
     better: "down",
-    definition: "Custo por compra: o investido dividido pelas compras.",
+    definition: "Cost per purchase: the amount spent divided by the purchases.",
   },
   {
-    label: "Retorno",
+    label: "Return",
     value: 4.2,
     previous: 3.6,
     kind: "number",
     better: "up",
     change: "absolute",
-    exact: "R$ 4,20 de receita para cada R$ 1",
+    exact: "$4.20 in revenue for every $1",
   },
 ]
 
 const intro =
-  "A semana fechou melhor que a anterior: mais compras e um custo por compra 17% menor. O remarketing de carrinho puxou o resultado."
+  "The week closed better than the last one: more purchases and a cost per purchase 17% lower. Cart remarketing drove the result."
 
 const ad = {
   src: "/scenery/calm-sea.jpg",
-  alt: "Mar calmo ao entardecer com um veleiro ao longe",
+  alt: "Calm sea at dusk with a sailboat in the distance",
 }
 
 type OpeningTurnProps = {
@@ -84,25 +84,25 @@ export function OpeningTurn({
     <>
       <UserMessage
         headingLevel={2}
-        text="Como foram os anúncios do Natal nesta semana? Se der para vender mais, me propõe o próximo passo."
+        text="How did the holiday ads do this week? If we can sell more, suggest the next step."
       />
       <TurnSummary duration={41}>
         <StepsSummary
           segments={[
-            { verb: "Consultou", object: "3 campanhas no Meta Ads" },
-            { verb: "Comparou", object: "com a semana passada" },
+            { verb: "Checked", object: "3 campaigns on Meta Ads" },
+            { verb: "Compared", object: "with last week" },
           ]}
         />
         <WorkRow
           icon={IconTargetArrow}
-          verb="Montou"
-          object="um anúncio de frete grátis"
+          verb="Built"
+          object="a free shipping ad"
           duration={12}
         />
       </TurnSummary>
       <AgentMessage
-        agentName="Mídia paga"
-        hue="mare"
+        agentName="Paid media"
+        hue="tide"
         headingLevel={2}
         actions={
           <AgentMessageActions
@@ -115,47 +115,45 @@ export function OpeningTurn({
       >
         <p>{intro}</p>
         <MetricsBlock
-          title="Natal 2026 · 3 a 9 dez"
+          title="Holiday 2026 · Dec 3 – 9"
           platforms={["meta"]}
           stats={week}
           updatedAt="2026-12-10T15:40:00-03:00"
           now={NOW}
         />
         <p>
-          Para aproveitar, montei um anúncio de frete grátis para quem deixou o
-          carrinho. Ele só entra no ar com a sua aprovação:
+          To build on that, I made a free shipping ad for people who left their
+          cart. It only goes live with your approval:
         </p>
         <ActionApproval
           status={approval}
           choice={choice}
-          summary="Ativar o anúncio de frete grátis"
-          title="Ativar o anúncio no Meta Ads com R$ 150 por dia"
-          audience="Para 38 mil pessoas que deixaram o carrinho"
-          approveLabel="Ativar anúncio"
-          denyLabel="Agora não"
+          summary="Activate the free shipping ad"
+          title="Activate the ad on Meta Ads at $150 a day"
+          audience="To 38,000 people who left their cart"
+          approveLabel="Activate ad"
+          denyLabel="Not now"
           onApprove={onApprove}
           onDeny={onDeny}
-          announcement={
-            approval === "approved" ? "Anúncio ativado." : undefined
-          }
+          announcement={approval === "approved" ? "Ad activated." : undefined}
           resolution={
             approval === "approved" ? (
               <>
-                <ApprovalRecord status="approved" action="ativar o anúncio" />
+                <ApprovalRecord status="approved" action="activate the ad" />
                 <ActionReceipt>
-                  Anúncio no ar no Meta Ads às {activatedAt}
+                  Ad live on Meta Ads at {activatedAt}
                 </ActionReceipt>
               </>
             ) : (
-              <ApprovalRecord status="rejected" action="ativar o anúncio" />
+              <ApprovalRecord status="rejected" action="activate the ad" />
             )
           }
         >
           <ApprovalPost
             images={[ad]}
             icon={IconBrandInstagram}
-            meta="@lumicosmeticos · Anúncio no feed e nos Stories"
-            caption="Frete grátis no Kit Natal até domingo. O presente chega em 2 dias, já embrulhado."
+            meta="@lumicosmetics · Ad in the feed and Stories"
+            caption="Free shipping on the Holiday Kit until Sunday. The gift arrives in 2 days, already wrapped."
           />
         </ActionApproval>
       </AgentMessage>

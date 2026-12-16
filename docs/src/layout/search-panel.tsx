@@ -40,7 +40,7 @@ function SearchOption({
   onPick,
 }: SearchOptionProps) {
   return (
-    // biome-ignore lint/a11y/useKeyWithClickEvents: o teclado fica no campo (combobox com aria-activedescendant); o mousedown não tira o foco dele.
+    // biome-ignore lint/a11y/useKeyWithClickEvents: the keyboard stays in the field (aria-activedescendant combobox); mousedown doesn't take its focus.
     <div
       id={`search-option-${index}`}
       role="option"

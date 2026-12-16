@@ -25,25 +25,24 @@ import { UserMessage } from "./user-message"
 const TURNS = [
   {
     id: "turn-1",
-    request: "Crie 3 legendas para o post do Kit Natal",
-    reply:
-      "Aqui estão as 3 opções de legenda, da mais curta para a mais longa.",
+    request: "Write 3 captions for the Holiday Kit post",
+    reply: "Here are the 3 caption options, from shortest to longest.",
   },
   {
     id: "turn-2",
-    request: "Agora uma versão mais curta",
-    reply: "“Presente pronto, sem correria. Link na bio.”",
+    request: "Now a shorter version",
+    reply: "“Gift ready, no rush. Link in bio.”",
   },
   {
     id: "turn-3",
-    request: "Agende para sexta às 18h",
+    request: "Schedule it for Friday at 18:00",
     reply:
-      "Agendado para sex, 11 dez, 18:00, no Instagram da Lumi Cosméticos. Te aviso quando sair.",
+      "Scheduled for Fri, Dec 11, 18:00, on the Lumi Cosmetics Instagram. I'll let you know when it goes out.",
   },
   {
     id: "turn-4",
-    request: "Responde quem perguntou do prazo de entrega",
-    reply: "Deixei 7 respostas prontas para você aprovar.",
+    request: "Reply to everyone who asked about delivery time",
+    reply: "I left 7 replies ready for you to approve.",
   },
 ]
 
@@ -64,7 +63,7 @@ type PaneProps = Partial<ConversationOutlineProps> & {
   listClassName?: string
 }
 
-/* A coluna real com `listClassName="pb-40"`: sobra espaço para o último pedido subir até 16 px do topo. */
+/* The real column with `listClassName="pb-40"`: leaves room for the last request to rise to 16 px from the top. */
 function Pane({
   width,
   height,
@@ -80,7 +79,7 @@ function Pane({
       style={{ width, height }}
     >
       <ConversationColumn
-        label="Conversa com Community manager"
+        label="Conversation with Community manager"
         initialScroll="top"
         listClassName={listClassName}
       >
@@ -107,23 +106,23 @@ function Pane({
   )
 }
 
-const rail = () => screen.getByRole("button", { name: "Sumário da conversa" })
-/* O trilho só aparece depois de medir a largura da área. */
+const rail = () => screen.getByRole("button", { name: "Conversation outline" })
+/* The rail only appears after the width of the area is measured. */
 const railReady = () =>
-  screen.findByRole("button", { name: "Sumário da conversa" })
+  screen.findByRole("button", { name: "Conversation outline" })
 const panel = () =>
-  within(screen.getByRole("dialog", { name: "Sumário da conversa" }))
+  within(screen.getByRole("dialog", { name: "Conversation outline" }))
 const ticks = () => Array.from(rail().children) as HTMLElement[]
 const log = () => screen.getByRole("log")
 
-/* Rola a conversa até o pedido ficar no topo, sem animação. */
+/* Scrolls the conversation until the request is at the top, with no animation. */
 function scrollTo(id: string) {
   const target = document.getElementById(id)
   log().scrollTop = target?.offsetTop ?? 0
 }
 
 const meta = {
-  title: "AI Chat/Tela/Sumário da conversa",
+  title: "AI Chat/Screen/Conversation outline",
   component: ConversationOutline,
   tags: ["autodocs"],
   args: { items: ITEMS },
@@ -132,14 +131,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Com menos de 3 pedidos, ou numa área com menos de 896 px, o trilho não aparece. */
+/* With fewer than 3 requests, or in an area under 896 px, the rail doesn't appear. */
 export const Hidden: Story = {
-  name: "Escondido (menos de 3 pedidos ou tela estreita)",
+  name: "Hidden (fewer than 3 requests or narrow screen)",
   render: () => (
     <div className="grid gap-4">
-      <Pane label="Estreita" width={336} height={240} />
+      <Pane label="Narrow" width={336} height={240} />
       <Pane
-        label="Dois pedidos"
+        label="Two requests"
         width={960}
         height={200}
         turns={TURNS.slice(0, 2)}
@@ -147,20 +146,20 @@ export const Hidden: Story = {
     </div>
   ),
   play: async () => {
-    for (const name of ["Estreita", "Dois pedidos"]) {
+    for (const name of ["Narrow", "Two requests"]) {
       const pane = within(screen.getByRole("region", { name }))
       await expect(pane.getAllByRole("article").length).toBeGreaterThan(0)
       await expect(
-        pane.queryByRole("button", { name: "Sumário da conversa" }),
+        pane.queryByRole("button", { name: "Conversation outline" }),
       ).toBeNull()
     }
   },
 }
 
-/* Um traço por pedido; o mais longo é o que está à vista e muda quando a conversa rola. */
+/* One dash per request; the longest is the one in view and changes as the conversation scrolls. */
 export const RailAtRest: Story = {
-  name: "Trilho em repouso",
-  render: () => <Pane label="Conversa" width={960} height={240} />,
+  name: "Rail at rest",
+  render: () => <Pane label="Conversation" width={960} height={240} />,
   play: async () => {
     await railReady()
     await expect(rail()).toHaveAttribute("aria-expanded", "false")
@@ -177,10 +176,10 @@ export const RailAtRest: Story = {
   },
 }
 
-/* O hover abre a lista; pelo teclado, Enter abre (foco sozinho não abre popover do ui-sdk) e Esc devolve o foco ao trilho. */
+/* Hover opens the list; on the keyboard, Enter opens it (focus alone doesn't open a ui-sdk popover) and Esc returns focus to the rail. */
 export const OpenOnHover: Story = {
-  name: "Lista aberta no hover",
-  render: () => <Pane label="Conversa" width={960} height={240} />,
+  name: "List open on hover",
+  render: () => <Pane label="Conversation" width={960} height={240} />,
   play: async () => {
     await railReady()
     scrollTo("turn-2")
@@ -190,23 +189,23 @@ export const OpenOnHover: Story = {
     await waitFor(() => expect(rail()).toHaveAttribute("aria-expanded", "true"))
     await waitFor(() =>
       expect(
-        panel().getByRole("button", { name: "Seus pedidos" }),
+        panel().getByRole("button", { name: "Your requests" }),
       ).toHaveFocus(),
     )
     await userEvent.tab()
     await userEvent.tab()
     const first = panel().getByRole("button", {
-      name: "Crie 3 legendas para o post do Kit Natal",
+      name: "Write 3 captions for the Holiday Kit post",
     })
     await expect(first).toHaveFocus()
     await userEvent.keyboard("{ArrowDown}")
     await expect(
-      panel().getByRole("button", { name: "Agora uma versão mais curta" }),
+      panel().getByRole("button", { name: "Now a shorter version" }),
     ).toHaveFocus()
     await userEvent.keyboard("{ArrowUp}{ArrowUp}")
     await expect(
       panel().getByRole("button", {
-        name: "Responde quem perguntou do prazo de entrega",
+        name: "Reply to everyone who asked about delivery time",
       }),
     ).toHaveFocus()
     await userEvent.keyboard("{Escape}")
@@ -216,36 +215,38 @@ export const OpenOnHover: Story = {
     rail().blur()
     await userEvent.hover(rail())
     await waitFor(() => expect(rail()).toHaveAttribute("aria-expanded", "true"))
-    const requests = panel().getByRole("list", { name: "Seus pedidos" })
+    const requests = panel().getByRole("list", { name: "Your requests" })
     await expect(within(requests).getAllByRole("button")).toHaveLength(4)
-    await userEvent.click(panel().getByRole("button", { name: "Respostas" }))
+    await userEvent.click(panel().getByRole("button", { name: "Replies" }))
     await expect(
-      panel().getByRole("button", { name: "Respostas" }),
+      panel().getByRole("button", { name: "Replies" }),
     ).toHaveAttribute("aria-pressed", "true")
     await waitFor(() =>
       expect(
-        panel().getByRole("button", { name: /^Agendado para sex/ }),
+        panel().getByRole("button", { name: /^Scheduled for Fri/ }),
       ).toBeVisible(),
     )
-    await userEvent.click(panel().getByRole("button", { name: "Seus pedidos" }))
+    await userEvent.click(
+      panel().getByRole("button", { name: "Your requests" }),
+    )
     await expect(
-      panel().getByRole("list", { name: "Seus pedidos" }),
+      panel().getByRole("list", { name: "Your requests" }),
     ).toBeVisible()
     ;(document.activeElement as HTMLElement).blur()
   },
 }
 
-/* O pedido à vista fica marcado na lista e no trilho, nas duas abas. */
+/* The request in view is marked in the list and on the rail, in both tabs. */
 export const CurrentItem: Story = {
-  name: "Item atual",
-  render: () => <Pane label="Conversa" width={960} height={240} />,
+  name: "Current item",
+  render: () => <Pane label="Conversation" width={960} height={240} />,
   play: async () => {
     await railReady()
     scrollTo("turn-3")
     await waitFor(() => expect(ticks()[2]).toHaveAttribute("data-current"))
     await userEvent.click(rail())
     const current = panel().getByRole("button", {
-      name: "Agende para sexta às 18h",
+      name: "Schedule it for Friday at 18:00",
     })
     await expect(current).toHaveAttribute("aria-current", "true")
     await expect(
@@ -253,9 +254,9 @@ export const CurrentItem: Story = {
         .getAllByRole("button")
         .filter((button) => button.hasAttribute("aria-current")),
     ).toHaveLength(1)
-    await userEvent.click(panel().getByRole("button", { name: "Respostas" }))
+    await userEvent.click(panel().getByRole("button", { name: "Replies" }))
     await expect(
-      panel().getByRole("button", { name: /^Agendado para sex/ }),
+      panel().getByRole("button", { name: /^Scheduled for Fri/ }),
     ).toHaveAttribute("aria-current", "true")
     ;(document.activeElement as HTMLElement).blur()
   },
@@ -264,16 +265,16 @@ export const CurrentItem: Story = {
 const landingGap = (target: HTMLElement) =>
   Math.abs(log().scrollTop - (target.offsetTop - 16))
 
-/* Clicar leva a mensagem a 16 px do topo, pisca o fundo, fecha a lista e põe o foco na mensagem.
-   A captura sai com o destaque parado no começo, com o fundo cheio. */
+/* Clicking takes the message to 16 px from the top, flashes it, closes the list and focuses it.
+   The capture has the highlight paused at full color. */
 export const JumpWithFlash: Story = {
-  name: "Salto com destaque na mensagem",
+  name: "Jump with highlight on the message",
   parameters: { shots: { settle: false } },
-  render: () => <Pane label="Conversa" width={960} height={240} />,
+  render: () => <Pane label="Conversation" width={960} height={240} />,
   play: async () => {
     await userEvent.click(await railReady())
     await userEvent.click(
-      panel().getByRole("button", { name: "Agende para sexta às 18h" }),
+      panel().getByRole("button", { name: "Schedule it for Friday at 18:00" }),
     )
     const target = document.getElementById("turn-3") as HTMLElement
     await expect(onNavigate).toHaveBeenCalledWith("turn-3")
@@ -293,17 +294,15 @@ export const JumpWithFlash: Story = {
 
 const pause = () => new Promise((resolve) => window.setTimeout(resolve, 300))
 
-/* Saltar para uma resposta curta deixa o pedido seguinte à vista: o sumário segura o escolhido até a pessoa rolar. */
+/* Jumping to a short reply leaves the next request in view: the outline holds the picked item until the person scrolls. */
 export const HoldAfterJump: Story = {
-  name: "Salto segura o item escolhido até a rolagem",
+  name: "Jump holds the picked item until scrolling",
   render: () => (
-    <Pane label="Conversa" width={960} height={240} defaultTab="replies" />
+    <Pane label="Conversation" width={960} height={240} defaultTab="replies" />
   ),
   play: async () => {
     await userEvent.click(await railReady())
-    await userEvent.click(
-      panel().getByRole("button", { name: /Presente pronto/ }),
-    )
+    await userEvent.click(panel().getByRole("button", { name: /Gift ready/ }))
     const target = document.getElementById("turn-2-reply") as HTMLElement
     const next = document.getElementById("turn-3") as HTMLElement
     await waitFor(() => expect(landingGap(target)).toBeLessThan(2))
@@ -319,17 +318,17 @@ export const HoldAfterJump: Story = {
   },
 }
 
-/* Sem folga embaixo, o último pedido não chega ao topo e o anterior segue à vista: o sumário marca o escolhido. */
+/* With no gap below, the last request can't reach the top and the previous one stays in view: the outline marks the picked one. */
 export const HoldLastRequest: Story = {
-  name: "Salto para o último pedido",
+  name: "Jump to the last request",
   render: () => (
-    <Pane label="Conversa" width={960} height={240} listClassName="" />
+    <Pane label="Conversation" width={960} height={240} listClassName="" />
   ),
   play: async () => {
     await userEvent.click(await railReady())
     await userEvent.click(
       panel().getByRole("button", {
-        name: "Responde quem perguntou do prazo de entrega",
+        name: "Reply to everyone who asked about delivery time",
       }),
     )
     const target = document.getElementById("turn-4") as HTMLElement
@@ -346,37 +345,35 @@ export const HoldLastRequest: Story = {
 
 const currentChange = fn()
 
-/* Tecla, clique ou rolagem fora da conversa, como no composer, não soltam o item escolhido. */
+/* A key, click or scroll outside the conversation, as in the composer, doesn't release the picked item. */
 export const HoldOutsideGesture: Story = {
-  name: "Gesto fora da conversa mantém o item escolhido",
+  name: "Gesture outside the conversation keeps the picked item",
   render: () => (
     <div className="grid gap-3">
       <Pane
-        label="Conversa"
+        label="Conversation"
         width={960}
         height={240}
         defaultTab="replies"
         onCurrentChange={currentChange}
       />
       <textarea
-        aria-label="Mensagem"
+        aria-label="Message"
         rows={2}
-        defaultValue={"Linha 1\nLinha 2\nLinha 3\nLinha 4"}
+        defaultValue={"Line 1\nLine 2\nLine 3\nLine 4"}
         className="w-60 rounded-lg p-2 ring-1 ring-border"
       />
     </div>
   ),
   play: async () => {
     await userEvent.click(await railReady())
-    await userEvent.click(
-      panel().getByRole("button", { name: /Presente pronto/ }),
-    )
+    await userEvent.click(panel().getByRole("button", { name: /Gift ready/ }))
     const target = document.getElementById("turn-2-reply") as HTMLElement
     await waitFor(() => expect(landingGap(target)).toBeLessThan(2))
     await pause()
     await expect(ticks()[1]).toHaveAttribute("data-current")
     currentChange.mockClear()
-    const outside = screen.getByRole("textbox", { name: "Mensagem" })
+    const outside = screen.getByRole("textbox", { name: "Message" })
     fireEvent.pointerDown(outside)
     fireEvent.keyDown(outside, { key: "ArrowDown" })
     outside.scrollTop = 20
@@ -393,11 +390,11 @@ export const HoldOutsideGesture: Story = {
 
 const pageChange = fn()
 
-/* Sem área de rolagem própria a página rola a conversa; o composer fica fora dela. */
+/* With no scroll area of its own, the page scrolls the conversation; the composer stays outside it. */
 function PagePane() {
   return (
     <div data-motion="reduce" className="grid gap-3 p-4" style={{ width: 960 }}>
-      <section aria-label="Conversa" className="relative text-sm">
+      <section aria-label="Conversation" className="relative text-sm">
         <div className="grid gap-4 pr-10" style={{ paddingBottom: "100vh" }}>
           {TURNS.map((turn) => (
             <React.Fragment key={turn.id}>
@@ -418,7 +415,7 @@ function PagePane() {
         />
       </section>
       <textarea
-        aria-label="Mensagem"
+        aria-label="Message"
         rows={2}
         className="sticky bottom-4 w-60 rounded-lg bg-background p-2 ring-1 ring-border"
       />
@@ -427,15 +424,13 @@ function PagePane() {
 }
 
 export const HoldOutsideGesturePage: Story = {
-  name: "Gesto fora da conversa mantém o item com a página rolando",
+  name: "Gesture outside the conversation keeps the item while the page scrolls",
   parameters: { layout: "fullscreen" },
   render: () => <PagePane />,
   play: async () => {
     const page = document.scrollingElement as HTMLElement
     await userEvent.click(await railReady())
-    await userEvent.click(
-      panel().getByRole("button", { name: /Presente pronto/ }),
-    )
+    await userEvent.click(panel().getByRole("button", { name: /Gift ready/ }))
     const target = document.getElementById("turn-2-reply") as HTMLElement
     await waitFor(() =>
       expect(Math.abs(target.getBoundingClientRect().top - 16)).toBeLessThan(2),
@@ -443,7 +438,7 @@ export const HoldOutsideGesturePage: Story = {
     await pause()
     await expect(ticks()[1]).toHaveAttribute("data-current")
     pageChange.mockClear()
-    const composer = screen.getByRole("textbox", { name: "Mensagem" })
+    const composer = screen.getByRole("textbox", { name: "Message" })
     fireEvent.pointerDown(composer)
     fireEvent.keyDown(composer, { key: "ArrowDown" })
     page.scrollTop += 4
@@ -460,15 +455,13 @@ export const HoldOutsideGesturePage: Story = {
 }
 
 export const BodyKeyReleasesPage: Story = {
-  name: "Tecla com o foco no body solta o item com a página rolando",
+  name: "Key with focus on the body releases the item while the page scrolls",
   parameters: { layout: "fullscreen" },
   render: () => <PagePane />,
   play: async () => {
     const page = document.scrollingElement as HTMLElement
     await userEvent.click(await railReady())
-    await userEvent.click(
-      panel().getByRole("button", { name: /Presente pronto/ }),
-    )
+    await userEvent.click(panel().getByRole("button", { name: /Gift ready/ }))
     const target = document.getElementById("turn-2-reply") as HTMLElement
     await waitFor(() =>
       expect(Math.abs(target.getBoundingClientRect().top - 16)).toBeLessThan(2),
@@ -484,14 +477,14 @@ export const BodyKeyReleasesPage: Story = {
   },
 }
 
-/* Controlado, o app marca outro pedido sem rolar: a próxima mudança na vista volta ao pedido à vista. */
+/* Controlled, the app marks another request without scrolling: the next change in view goes back to the request in view. */
 function ControlledPane() {
   const [current, setCurrent] = React.useState("turn-1")
   return (
     <div className="grid justify-items-start gap-3">
-      <Button onClick={() => setCurrent("turn-3")}>Marcar o terceiro</Button>
+      <Button onClick={() => setCurrent("turn-3")}>Mark the third</Button>
       <Pane
-        label="Conversa"
+        label="Conversation"
         width={960}
         height={240}
         currentId={current}
@@ -502,20 +495,20 @@ function ControlledPane() {
 }
 
 export const ControlledCurrent: Story = {
-  name: "Atual controlado, trocado pelo app",
+  name: "Controlled current item, changed by the app",
   render: () => <ControlledPane />,
   play: async () => {
     await railReady()
     await waitFor(() => expect(ticks()[0]).toHaveAttribute("data-current"))
     await userEvent.click(
-      screen.getByRole("button", { name: "Marcar o terceiro" }),
+      screen.getByRole("button", { name: "Mark the third" }),
     )
     await waitFor(() => expect(ticks()[2]).toHaveAttribute("data-current"))
     const view = log().getBoundingClientRect()
     const below = ["turn-2", "turn-3", "turn-4"]
       .map((id) => document.getElementById(id) as HTMLElement)
       .find((element) => element.getBoundingClientRect().top > view.bottom)
-    if (!below) throw new Error("Nenhum pedido abaixo da vista")
+    if (!below) throw new Error("No request below the view")
     const step = below.getBoundingClientRect().top - view.bottom + 4
     const first = document.getElementById("turn-1") as HTMLElement
     await expect(first.getBoundingClientRect().bottom - step).toBeGreaterThan(
@@ -526,12 +519,12 @@ export const ControlledCurrent: Story = {
   },
 }
 
-/* Com movimento reduzido, o salto é instantâneo e a mensagem não pisca: só o foco marca onde parou. */
+/* With reduced motion, the jump is instant and the message doesn't flash: only focus marks where it landed. */
 export const JumpReducedMotion: Story = {
-  name: "Salto sem destaque com movimento reduzido",
+  name: "Jump without highlight, with reduced motion",
   render: () => (
     <div data-motion="reduce">
-      <Pane label="Conversa" width={960} height={240} />
+      <Pane label="Conversation" width={960} height={240} />
     </div>
   ),
   play: async () => {
@@ -540,7 +533,7 @@ export const JumpReducedMotion: Story = {
     const record = () => tops.push(log().scrollTop)
     log().addEventListener("scroll", record)
     await userEvent.click(
-      panel().getByRole("button", { name: "Agende para sexta às 18h" }),
+      panel().getByRole("button", { name: "Schedule it for Friday at 18:00" }),
     )
     const target = document.getElementById("turn-3") as HTMLElement
     await expect(landingGap(target)).toBeLessThan(2)
@@ -553,17 +546,17 @@ export const JumpReducedMotion: Story = {
   },
 }
 
-/* Com o foco na conversa e a lista aberta no hover, um clique que não move o foco (o do controle por voz) ainda o leva à mensagem; o tabindex sai no blur. */
+/* With focus in the conversation and the list open on hover, a click that doesn't move focus (voice control) still focuses the message. */
 export const JumpWithoutFocus: Story = {
-  name: "Salto com um clique que não move o foco",
-  render: () => <Pane label="Conversa" width={960} height={240} />,
+  name: "Jump with a click that doesn't move focus",
+  render: () => <Pane label="Conversation" width={960} height={240} />,
   play: async () => {
     await railReady()
     log().focus()
     await userEvent.hover(rail())
     await waitFor(() => expect(rail()).toHaveAttribute("aria-expanded", "true"))
     const item = panel().getByRole("button", {
-      name: "Agende para sexta às 18h",
+      name: "Schedule it for Friday at 18:00",
     })
     await expect(log()).toHaveFocus()
     item.click()
@@ -581,27 +574,27 @@ function LatePane() {
   return (
     <div className="grid justify-items-start gap-3">
       <Pane
-        label="Conversa"
+        label="Conversation"
         width={960}
         height={240}
         turns={loaded ? TURNS : []}
         items={ITEMS}
       />
       <Button variant="raised" size="compact" onClick={() => setLoaded(true)}>
-        Carregar a conversa
+        Load the conversation
       </Button>
     </div>
   )
 }
 
-/* O sumário chega antes das mensagens: quando elas montam, o trilho passa a seguir a rolagem. A coluna presa ao fim rola sozinha, então o play insiste. */
+/* The outline arrives before the messages: once they mount, the rail follows the scroll. The column sticks to the end, so the play insists. */
 export const LateMessages: Story = {
-  name: "Mensagens que montam depois",
+  name: "Messages that mount later",
   render: () => <LatePane />,
   play: async () => {
     await railReady()
     await expect(document.getElementById("turn-1")).toBeNull()
-    const load = screen.getByRole("button", { name: "Carregar a conversa" })
+    const load = screen.getByRole("button", { name: "Load the conversation" })
     await userEvent.click(load)
     load.blur()
     await waitFor(() =>
@@ -616,11 +609,16 @@ export const LateMessages: Story = {
 
 const countedFind = fn((id: string) => document.getElementById(id))
 
-/* O streaming muda o DOM muitas vezes num quadro: o sumário confere as mensagens uma vez por quadro, não a cada mudança. */
+/* Streaming changes the DOM many times in a frame: the outline checks the messages once per frame, not on every change. */
 export const StreamingBurst: Story = {
-  name: "Rajada de mudanças no DOM",
+  name: "Burst of DOM changes",
   render: () => (
-    <Pane label="Conversa" width={960} height={240} getMessage={countedFind} />
+    <Pane
+      label="Conversation"
+      width={960}
+      height={240}
+      getMessage={countedFind}
+    />
   ),
   play: async ({ canvasElement }) => {
     await railReady()
@@ -642,17 +640,17 @@ export const StreamingBurst: Story = {
   },
 }
 
-/* Uma mensagem que saiu da conversa vira um aviso, e o foco volta ao trilho. */
+/* A message that left the conversation becomes a notice, and focus returns to the rail. */
 export const NotFound: Story = {
-  name: "Mensagem não encontrada",
+  name: "Message not found",
   render: () => (
     <>
       <Pane
-        label="Conversa"
+        label="Conversation"
         width={960}
         height={240}
         items={[
-          { id: "turn-0", request: "Mostre o calendário de dezembro" },
+          { id: "turn-0", request: "Show the December calendar" },
           ...ITEMS,
         ]}
       />
@@ -662,11 +660,9 @@ export const NotFound: Story = {
   play: async () => {
     await userEvent.click(await railReady())
     await userEvent.click(
-      panel().getByRole("button", { name: "Mostre o calendário de dezembro" }),
+      panel().getByRole("button", { name: "Show the December calendar" }),
     )
-    await expect(
-      await screen.findByText("Mensagem não encontrada"),
-    ).toBeVisible()
+    await expect(await screen.findByText("Message not found")).toBeVisible()
     await waitFor(() => expect(rail()).toHaveFocus())
     rail().blur()
   },

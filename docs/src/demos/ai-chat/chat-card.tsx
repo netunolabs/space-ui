@@ -24,18 +24,18 @@ const updatedAt = new Date("2026-12-10T14:32:00-03:00")
 const week = formatDateRange("2026-12-03", "2026-12-09", { now: updatedAt })
 
 const totals = [
-  { label: "Alcance", value: formatCompact(48_200) },
-  { label: "Gasto", value: formatCurrency(1234.56) },
+  { label: "Reach", value: formatCompact(48_200) },
+  { label: "Spend", value: formatCurrency(1234.56) },
   { label: "CTR", value: formatPercent(2.4) },
 ]
 
 const ads = [
-  { name: "Carrossel Kit Natal", reach: 26_100, ctr: 3.1 },
-  { name: "Reels de bastidores", reach: 14_800, ctr: 2.2 },
-  { name: "Story com cupom", reach: 7_300, ctr: 1.4 },
+  { name: "Holiday Kit carousel", reach: 26_100, ctr: 3.1 },
+  { name: "Behind-the-scenes Reel", reach: 14_800, ctr: 2.2 },
+  { name: "Story with a coupon", reach: 7_300, ctr: 1.4 },
 ]
 
-const summary = `Kit Natal, Meta Ads, ${week}: ${totals
+const summary = `Holiday Kit, Meta Ads, ${week}: ${totals
   .map((total) => `${total.label} ${total.value}`)
   .join(" · ")}`
 
@@ -48,14 +48,14 @@ export default function ChatCardDemo() {
   return (
     <ChatCard className="w-full max-w-xl">
       <ChatCardHeader icon={IconChartBar}>
-        <ChatCardTitle>Desempenho</ChatCardTitle>
+        <ChatCardTitle>Performance</ChatCardTitle>
         <ChatCardMeta>Meta Ads · {week}</ChatCardMeta>
         <ChatCardActions>
           <CopyAction
             size="xs"
             text={summary}
-            label="Copiar números"
-            announcement="Números copiados"
+            label="Copy numbers"
+            announcement="Numbers copied"
           />
         </ChatCardActions>
       </ChatCardHeader>
@@ -73,8 +73,8 @@ export default function ChatCardDemo() {
         <table id={tableId} hidden={!byAd} className="mt-3 w-full text-[13px]">
           <thead className="text-xs text-muted-foreground">
             <tr>
-              <th className="py-1 text-left font-normal">Anúncio</th>
-              <th className="py-1 text-right font-normal">Alcance</th>
+              <th className="py-1 text-left font-normal">Ad</th>
+              <th className="py-1 text-right font-normal">Reach</th>
               <th className="py-1 text-right font-normal">CTR</th>
             </tr>
           </thead>
@@ -91,7 +91,7 @@ export default function ChatCardDemo() {
       </ChatCardBody>
       <ChatCardFooter>
         <span>
-          Atualizado às <ChatTime date={updatedAt} className="text-inherit" />
+          Updated at <ChatTime date={updatedAt} className="text-inherit" />
         </span>
         <ChatCardActions>
           <Button
@@ -101,7 +101,7 @@ export default function ChatCardDemo() {
             aria-controls={tableId}
             onClick={() => setByAd((open) => !open)}
           >
-            {byAd ? "Ocultar anúncios" : "Ver por anúncio"}
+            {byAd ? "Hide ads" : "View by ad"}
           </Button>
         </ChatCardActions>
       </ChatCardFooter>

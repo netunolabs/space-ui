@@ -13,7 +13,7 @@ import {
 } from "./password-input"
 
 const meta = {
-  title: "Componentes/PasswordInput",
+  title: "Components/PasswordInput",
   component: PasswordInput,
   tags: ["autodocs"],
   decorators: [(Story) => <div className="w-80">{Story()}</div>],
@@ -22,20 +22,20 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* O clique no olho mostra a senha sem tirar o foco do campo; o nome do botão não muda. */
+/* Clicking the eye shows the password without taking focus from the field; the button name does not change. */
 export const Default: Story = {
   render: () => (
-    <Field name="senha">
-      <FieldLabel>Senha</FieldLabel>
+    <Field name="password">
+      <FieldLabel>Password</FieldLabel>
       <PasswordInput />
-      <FieldDescription>Pelo menos 8 caracteres.</FieldDescription>
+      <FieldDescription>At least 8 characters.</FieldDescription>
     </Field>
   ),
   play: async ({ canvas }) => {
-    const field = canvas.getByLabelText("Senha")
-    const toggle = canvas.getByRole("button", { name: "Mostrar senha" })
+    const field = canvas.getByLabelText("Password")
+    const toggle = canvas.getByRole("button", { name: "Show password" })
     await expect(field).toHaveAttribute("type", "password")
-    await expect(field).toHaveAccessibleDescription("Pelo menos 8 caracteres.")
+    await expect(field).toHaveAccessibleDescription("At least 8 characters.")
     await expect(getComputedStyle(field, "::selection").backgroundColor).toBe(
       "rgb(86, 149, 113)",
     )
@@ -49,17 +49,17 @@ export const Default: Story = {
   },
 }
 
-/* Tab vai do campo ao botão; Espaço e Enter mostram e escondem, e o foco fica no botão. */
+/* Tab goes from the field to the button; Space and Enter show and hide, and focus stays on the button. */
 export const Keyboard: Story = {
   render: () => (
-    <Field name="senha">
-      <FieldLabel>Senha da conta</FieldLabel>
+    <Field name="password">
+      <FieldLabel>Account password</FieldLabel>
       <PasswordInput defaultValue="Lumi2026" />
     </Field>
   ),
   play: async ({ canvas }) => {
-    const field = canvas.getByLabelText("Senha da conta")
-    const toggle = canvas.getByRole("button", { name: "Mostrar senha" })
+    const field = canvas.getByLabelText("Account password")
+    const toggle = canvas.getByRole("button", { name: "Show password" })
     await userEvent.tab()
     await expect(field).toHaveFocus()
     await userEvent.tab()
@@ -73,66 +73,67 @@ export const Keyboard: Story = {
   },
 }
 
-/* Por partes, fora de um Field: o `aria-label` vai no campo e o botão ganha outro nome. */
+/* In parts, outside a Field: the `aria-label` goes on the field and the button gets another name. */
 export const ApiToken: Story = {
   render: () => (
-    <PasswordInput autoComplete="off" defaultValue="exemplo-de-token-123">
+    <PasswordInput autoComplete="off" defaultValue="example-token-123">
       <PasswordInputControl
-        aria-label="Token de acesso do Meta"
+        aria-label="Meta access token"
         spellCheck={false}
         className="font-mono text-[13px] md:text-[13px]"
       />
-      <PasswordInputToggle aria-label="Mostrar token" />
+      <PasswordInputToggle aria-label="Show token" />
     </PasswordInput>
   ),
   play: async ({ canvas }) => {
-    const field = canvas.getByLabelText("Token de acesso do Meta")
+    const field = canvas.getByLabelText("Meta access token")
     await expect(field).toHaveAttribute("autocomplete", "off")
-    await userEvent.click(canvas.getByRole("button", { name: "Mostrar token" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Show token" }))
     await expect(field).toHaveAttribute("type", "text")
-    await expect(field).toHaveValue("exemplo-de-token-123")
+    await expect(field).toHaveValue("example-token-123")
   },
 }
 
-const regras = [
+const rules = [
   {
-    label: "Pelo menos 8 caracteres",
-    test: (senha: string) => senha.length >= 8,
+    label: "At least 8 characters",
+    test: (password: string) => password.length >= 8,
   },
-  { label: "Um número", test: (senha: string) => /\d/.test(senha) },
+  { label: "A number", test: (password: string) => /\d/.test(password) },
   {
-    label: "Uma letra maiúscula e uma minúscula",
-    test: (senha: string) => /[a-z]/.test(senha) && /[A-Z]/.test(senha),
+    label: "One uppercase and one lowercase letter",
+    test: (password: string) =>
+      /[a-z]/.test(password) && /[A-Z]/.test(password),
   },
 ]
 
-/* `new-password` pede ao gerenciador de senhas uma senha nova; a lista sai do valor controlado. */
+/* `new-password` asks the password manager for a new one; the list comes from the controlled value. */
 export const NewPassword: Story = {
   render: function NewPassword() {
-    const [senha, setSenha] = React.useState("")
+    const [password, setPassword] = React.useState("")
     return (
-      <Field name="nova-senha">
-        <FieldLabel>Crie uma senha</FieldLabel>
+      <Field name="new-password">
+        <FieldLabel>Create a password</FieldLabel>
         <PasswordInput
           autoComplete="new-password"
-          value={senha}
-          onValueChange={setSenha}
+          value={password}
+          onValueChange={setPassword}
         />
         <ul className="grid gap-1 text-sm">
-          {regras.map((regra) => {
-            const ok = regra.test(senha)
+          {rules.map((rule) => {
+            const ok = rule.test(password)
             const Glyph = ok ? IconCheck : IconX
             return (
               <li
-                key={regra.label}
+                key={rule.label}
                 className={cn(
                   "flex items-center gap-1.5",
                   ok ? "text-status-success-text" : "text-muted-foreground",
                 )}
               >
                 <Glyph aria-hidden="true" className="size-3.5" />
-                {regra.label}
-                <span className="sr-only">{ok ? ": ok" : ": falta"}</span>
+                {rule.label}
+                <span className="sr-only">{ok ? ": ok" : ": missing"}</span>
               </li>
             )
           })}
@@ -141,50 +142,50 @@ export const NewPassword: Story = {
     )
   },
   play: async ({ canvas }) => {
-    const field = canvas.getByLabelText("Crie uma senha")
+    const field = canvas.getByLabelText("Create a password")
     await expect(field).toHaveAttribute("autocomplete", "new-password")
-    await userEvent.type(field, "verao2026")
-    await expect(canvas.getByText("Um número")).toHaveClass(
+    await userEvent.type(field, "summer2026")
+    await expect(canvas.getByText("A number")).toHaveClass(
       "text-status-success-text",
     )
     await expect(
-      canvas.getByText("Uma letra maiúscula e uma minúscula"),
+      canvas.getByText("One uppercase and one lowercase letter"),
     ).toHaveClass("text-muted-foreground")
   },
 }
 
-/* Só leitura ainda mostra a senha; desabilitado desliga o campo e o botão. */
+/* Read only still shows the password; disabled turns off the field and the button. */
 export const ReadOnlyAndDisabled: Story = {
-  // Texto de um controle desabilitado é isento de contraste (WCAG 1.4.3).
+  // Text of a disabled control is exempt from contrast (WCAG 1.4.3).
   parameters: {
     a11y: { config: { rules: [{ id: "color-contrast", enabled: false }] } },
   },
   render: () => (
     <div className="grid gap-5">
       <Field>
-        <FieldLabel>Senha do Wi-Fi da loja</FieldLabel>
-        <PasswordInput readOnly defaultValue="lumi-loja-01" />
+        <FieldLabel>Store Wi-Fi password</FieldLabel>
+        <PasswordInput readOnly defaultValue="lumi-store-01" />
       </Field>
       <Field disabled>
-        <FieldLabel>Senha antiga</FieldLabel>
-        <PasswordInput defaultValue="verao2025" />
+        <FieldLabel>Old password</FieldLabel>
+        <PasswordInput defaultValue="summer2025" />
       </Field>
     </div>
   ),
   play: async ({ canvas }) => {
-    const wifi = canvas.getByLabelText("Senha do Wi-Fi da loja")
+    const wifi = canvas.getByLabelText("Store Wi-Fi password")
     await expect(wifi).toHaveAttribute("readonly")
-    const [mostrar, desligado] = canvas.getAllByRole("button", {
-      name: "Mostrar senha",
+    const [show, disabled] = canvas.getAllByRole("button", {
+      name: "Show password",
     })
-    await userEvent.click(mostrar)
+    await userEvent.click(show)
     await expect(wifi).toHaveAttribute("type", "text")
-    await expect(canvas.getByLabelText("Senha antiga")).toBeDisabled()
-    await expect(desligado).toBeDisabled()
+    await expect(canvas.getByLabelText("Old password")).toBeDisabled()
+    await expect(disabled).toBeDisabled()
   },
 }
 
-/* Enviar esconde a senha antes do handler, para o navegador oferecer salvar; vazio, o Field mostra o erro. */
+/* Submitting hides the password before the handler, so the browser offers to save it; when empty, the Field shows the error. */
 export const InNativeForm: Story = {
   render: function InNativeForm() {
     const [sent, setSent] = React.useState("")
@@ -193,34 +194,34 @@ export const InNativeForm: Story = {
         className="grid gap-4"
         onSubmit={(event) => {
           event.preventDefault()
-          const senha = new FormData(event.currentTarget).get("senha")
-          setSent(`senha com ${String(senha).length} caracteres`)
+          const password = new FormData(event.currentTarget).get("password")
+          setSent(`password with ${String(password).length} characters`)
         }}
       >
-        <Field name="senha">
-          <FieldLabel>Senha</FieldLabel>
+        <Field name="password">
+          <FieldLabel>Password</FieldLabel>
           <PasswordInput required />
-          <FieldError>Digite a senha para entrar.</FieldError>
+          <FieldError>Enter your password to sign in.</FieldError>
         </Field>
         <Button type="submit" size="sm" className="justify-self-start">
-          Entrar
+          Sign in
         </Button>
         {sent && <p className="text-sm">{sent}</p>}
       </form>
     )
   },
   play: async ({ canvas }) => {
-    const field = canvas.getByLabelText("Senha")
-    await userEvent.click(canvas.getByRole("button", { name: "Entrar" }))
+    const field = canvas.getByLabelText("Password")
+    await userEvent.click(canvas.getByRole("button", { name: "Sign in" }))
     await waitFor(() =>
-      expect(canvas.getByText("Digite a senha para entrar.")).toBeVisible(),
+      expect(canvas.getByText("Enter your password to sign in.")).toBeVisible(),
     )
     await expect(field).toHaveFocus()
     await userEvent.type(field, "Lumi2026")
-    await userEvent.click(canvas.getByRole("button", { name: "Mostrar senha" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Show password" }))
     await expect(field).toHaveAttribute("type", "text")
     await userEvent.keyboard("{Enter}")
-    await expect(canvas.getByText("senha com 8 caracteres")).toBeVisible()
+    await expect(canvas.getByText("password with 8 characters")).toBeVisible()
     await expect(field).toHaveAttribute("type", "password")
   },
 }

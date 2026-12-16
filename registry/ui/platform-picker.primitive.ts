@@ -6,8 +6,8 @@ import {
   definePrimitive,
 } from "@ui-sdk/core"
 
-/* Listbox horizontal de múltipla escolha (APG): setas, Home e End movem o foco
-   sem escolher; Espaço e Enter alternam. */
+/* Horizontal multi-select listbox (APG): arrows, Home and End move the focus
+   without selecting; Space and Enter toggle. */
 
 type PlatformPickerReason = "item-press" | "list-navigation"
 
@@ -95,7 +95,7 @@ const platformPicker = definePrimitive({
   slots: (slot) => ({
     root: slot<object, { value: string[]; disabled: boolean }>({
       role: "listbox",
-      keys: { none: "Cada opção trata as próprias teclas." },
+      keys: { none: "Each option handles its own keys." },
       state: (state) => ({ value: state.value, disabled: state.disabled }),
       attrs: (state) => ({
         "aria-multiselectable": "true",

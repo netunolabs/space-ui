@@ -9,11 +9,11 @@ import { SidePanelLayout, type SidePanelLayoutProps } from "./side-panel"
 const MOBILE_MAX = 767
 const COMPACT_MAX = 416
 
-/** O layout da tela. Dentro dela, o `AgentHeader` dobra as ações no ⋯ quando `mobile`. */
+/** The screen layout. Inside it, `AgentHeader` folds its actions into ⋯ when `mobile`. */
 type ChatScreenLayout = {
-  /** Até 767px da largura da própria tela, ou o `mobile` da `ChatScreen`: bordas de 12px e balão na largura toda. */
+  /** Up to 767px of the screen's own width, or `ChatScreen`'s `mobile`: 12px edges and full-width bubbles. */
   mobile: boolean
-  /** Até 416px de altura: o composer vira uma linha só. */
+  /** Up to 416px tall: the composer becomes a single line. */
   compact: boolean
 }
 
@@ -32,7 +32,7 @@ const JumpContext = React.createContext<((jump: Jump) => () => void) | null>(
   null,
 )
 
-/* A coluna no corpo da tela registra a volta ao fim que o Alt+End chama; uma coluna no painel fica de fora. */
+/* The column in the screen body registers the scroll to the end that Alt+End calls; a column in the panel stays out. */
 function useChatScreenJump(jump: Jump) {
   const register = React.useContext(JumpContext)
   React.useEffect(() => register?.(jump), [register, jump])
@@ -64,7 +64,7 @@ function useMeasuredLayout(ref: React.RefObject<HTMLDivElement | null>) {
   return layout
 }
 
-/* O menu + do composer guarda inputs de arquivo escondidos antes do campo: o foco pula eles. */
+/* The composer's + menu keeps hidden file inputs before the field: focus skips them. */
 const FIELD =
   "textarea, input:not([type=hidden], [type=file]), [contenteditable=true]"
 const FOCUSABLE =
@@ -78,8 +78,8 @@ function focusIn(root: HTMLElement, slot: string, selector: string) {
   return target != null && document.activeElement === target
 }
 
-/* ⌘/Ctrl L foca o composer, Alt End vai à última resposta, Alt A foca o pedido. `code` porque
-   no Mac o Alt A digita "å". */
+/* ⌘/Ctrl L focuses the composer, Alt End goes to the last reply, Alt A focuses the request. `code` because
+   on a Mac Alt A types another letter. */
 function runShortcut(
   root: HTMLElement,
   event: KeyboardEvent,
@@ -95,7 +95,7 @@ function runShortcut(
   return false
 }
 
-/* Fora da tela, só responde com o foco no body e uma tela só na página. */
+/* Outside the screen, it only responds with focus on the body and a single screen on the page. */
 function ownsShortcut(root: HTMLElement, event: KeyboardEvent, page: boolean) {
   if (event.defaultPrevented || event.isComposing || event.repeat) return false
   if (event.shiftKey) return false
@@ -110,7 +110,7 @@ function ownsShortcut(root: HTMLElement, event: KeyboardEvent, page: boolean) {
 
 const BANNER_KEYS = "Alt+A"
 
-/* O Alt+A é da tela, não da faixa: ela anuncia a tecla no controle que o atalho foca, e segue as trocas do pedido. */
+/* Alt+A belongs to the screen, not the banner: it announces the key on the control the shortcut focuses, and follows request changes. */
 function useBannerKeys() {
   return React.useCallback((node: HTMLDivElement | null) => {
     if (!node) return
@@ -192,23 +192,23 @@ function ScreenMain({
 }
 
 type ChatScreenProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** O topo de 48px: o `AgentHeader`. */
+  /** The 48px top bar: the `AgentHeader`. */
   header?: React.ReactNode
-  /** A conversa (`ConversationColumn`) ou a conversa vazia. */
+  /** The conversation (`ConversationColumn`) or the empty conversation. */
   children?: React.ReactNode
-  /** O pedido que espera a pessoa, logo acima do composer. */
+  /** The request waiting for the person, right above the composer. */
   banner?: React.ReactNode
-  /** Como função, recebe o layout medido e troca para o composer compacto na área baixa. */
+  /** As a function, it gets the measured layout and switches to the compact composer in a short area. */
   composer?: React.ReactNode | ((layout: ChatScreenLayout) => React.ReactNode)
-  /** O painel lateral (`SidePanel`): a tela monta o `SidePanelLayout`, e o botão do `AgentHeader` passa a abri-lo. */
+  /** The side panel (`SidePanel`): the screen mounts the `SidePanelLayout`, and the `AgentHeader` button opens it. */
   panel?: React.ReactNode
-  /** O estado do painel: aberto, largura e gaveta (`open`, `defaultOpen`, `size`, `presentation`…). */
+  /** The panel state: open, width and drawer (`open`, `defaultOpen`, `size`, `presentation`…). */
   panelLayout?: Omit<SidePanelLayoutProps, "children" | "panel">
-  /** Foca o composer ao montar, como quando a conversa abre pela sidebar. */
+  /** Focuses the composer on mount, as when the conversation opens from the sidebar. */
   autoFocusComposer?: boolean
-  /** Força o layout de celular (ou o de desktop); sem ele, decide a largura da tela. Passe-o quando a sidebar virar Drawer. */
+  /** Forces the phone (or desktop) layout; without it, the screen width decides. Pass it when the sidebar becomes a Drawer. */
   mobile?: boolean
-  /** Com `false`, os atalhos só valem com o foco dentro da tela; o ⌘/Ctrl L do navegador fica livre com o foco no body. */
+  /** With `false`, the shortcuts only work with focus inside the screen; the browser keeps ⌘/Ctrl L when the body has focus. */
   pageShortcuts?: boolean
 }
 

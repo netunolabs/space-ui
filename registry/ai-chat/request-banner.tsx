@@ -10,25 +10,25 @@ import { IconAction } from "./icon-action"
 import { StatusDot } from "./status-dot"
 
 type RequestBannerProps = Omit<React.ComponentProps<"section">, "title"> & {
-  /** O pedido em poucas palavras ("Aprovação necessária", "3 perguntas"). Vira o nome da seção. */
+  /** The request in a few words ("Approval needed", "3 questions"). It becomes the section's name. */
   label: string
-  /** O assunto, depois do rótulo, só com a faixa recolhida. */
+  /** The subject, after the label, only with the banner collapsed. */
   summary?: string
-  /** Um complemento que fica sempre, como "enviado há 2 h". */
+  /** An extra that always stays, such as "sent 2 h ago". */
   meta?: React.ReactNode
-  /** Troca o ponto de atenção: as iniciais de quem aprova, um relógio. */
+  /** Replaces the attention dot: the approver's initials, a clock. */
   leading?: React.ReactNode
-  /** Uma marca antes da seta, como "Rascunho salvo, 1 de 3". */
+  /** A mark before the chevron, such as "Draft saved, 1 of 3". */
   note?: React.ReactNode
-  /** A caixa de erro embaixo; o ponto fica vermelho e, recolhida, o cabeçalho diz "com erro". */
+  /** The error box at the bottom; the dot turns red and, collapsed, the header says "has an error". */
   error?: React.ReactNode
   errorPoliteness?: "polite" | "assertive"
-  /** A resposta está indo para o agente (`aria-busy`). */
+  /** The answer is on its way to the agent (`aria-busy`). */
   busy?: boolean
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Fala o pedido quando ele aparece, sem levar o foco. */
+  /** Reads the request when it shows up, without moving the focus. */
   announce?: boolean
 }
 
@@ -84,7 +84,7 @@ function Header({
           {!open && error && (
             <span className="font-normal text-status-danger-text">
               {" "}
-              · com erro
+              · has an error
             </span>
           )}
           {!open && summary && <span className={headerText}> · {summary}</span>}
@@ -97,7 +97,7 @@ function Header({
       )}
       <IconAction
         ref={chevronRef}
-        label={open ? "Ocultar detalhes" : "Mostrar detalhes"}
+        label={open ? "Hide details" : "Show details"}
         icon={IconChevronDown}
         onClick={onToggle}
         iconClassName={cn(
@@ -110,7 +110,7 @@ function Header({
   )
 }
 
-/* Contrato com a pilha acima do composer: `--request-banner-max-height` é o espaço que sobra, nunca menos de 160px. */
+/* Contract with the stack above the composer: `--request-banner-max-height` is the space left, never less than 160px. */
 const bodyHeight =
   "max-h-[max(10rem,min(32rem,var(--request-banner-max-height,50dvh)))]"
 
@@ -120,7 +120,7 @@ type BodyProps = React.PropsWithChildren<{
   open: boolean
 }>
 
-/* Fica montado recolhido: o rascunho de uma resposta sobrevive. */
+/* Stays mounted while collapsed: the draft of an answer survives. */
 function Body({ id, label, open, children }: BodyProps) {
   const [node, setNode] = React.useState<HTMLDivElement | null>(null)
   const scrolls = useOverflow(node, "y")
@@ -128,7 +128,7 @@ function Body({ id, label, open, children }: BodyProps) {
     ? {
         role: "region",
         tabIndex: 0,
-        "aria-label": `${label}: detalhes, com rolagem`,
+        "aria-label": `${label}: details, scrollable`,
       }
     : {}
   return (

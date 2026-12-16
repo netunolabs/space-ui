@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "saved-decisions",
       title: "Decisions your app keeps",
       description:
-        "With `value` and `onValueChange` the decisions live in your state, keyed by each suggestion's `id`, so they can be saved with the draft and restored later. Here the first one comes already accepted, and Recomeçar a revisão empties the object to bring every suggestion back.",
+        "With `value` and `onValueChange` the decisions live in your state, keyed by each suggestion's `id`, so they can be saved with the draft and restored later. Here the first one comes already accepted, and Restart the review empties the object to bring every suggestion back.",
     },
     {
       id: "post-changed",
       title: "The post changed during the review",
       description:
-        "Press Editar a legenda do post: `stale` puts a warning above the text and reads it aloud. Revisar de novo calls `onReviewAgain`; the app answers with the new `segments`, an empty `value` and `stale` off, and the focus moves to the first new suggestion.",
+        "Press Edit the post caption: `stale` puts a warning above the text and reads it aloud. Review again calls `onReviewAgain`; the app answers with the new `segments`, an empty `value` and `stale` off, and the focus moves to the first new suggestion.",
     },
   ],
   api: [
@@ -26,7 +26,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'Names the region for screen readers, such as "Revisão da legenda do Kit Natal".',
+            'Names the region for screen readers, such as "Review of the Holiday Kit caption".',
         },
         {
           name: "segments",
@@ -50,13 +50,13 @@ export const guide: Guide = {
           name: "onValueChange",
           type: "(value: CopyDecisions) => void",
           description:
-            "Runs with the whole object on every decision, including Aceitar todas and Recusar todas.",
+            "Runs with the whole object on every decision, including Accept all and Decline all.",
         },
         {
           name: "mode",
           type: '"changes" | "final"',
           description:
-            "Which view the Mostrar toggle shows. Pass it with `onModeChange`.",
+            "Which view the Show toggle shows. Pass it with `onModeChange`.",
           values: [
             {
               name: "changes",
@@ -84,12 +84,12 @@ export const guide: Guide = {
         {
           name: "agentName",
           type: "string",
-          default: '"Revisor de textos"',
+          default: '"Copy editor"',
           description: "The reviewer named in the header.",
         },
         {
           name: "agentHue",
-          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           default: '"aurora"',
           description: "The color of the reviewer's avatar.",
         },
@@ -97,35 +97,35 @@ export const guide: Guide = {
           name: "onApply",
           type: "(text: string) => unknown",
           description:
-            "Aplicar no post shows up once nothing is pending and sends the final text here. Return a Promise to keep the button spinning until it settles.",
+            "Apply to the post shows up once nothing is pending and sends the final text here. Return a Promise to keep the button spinning until it settles.",
         },
         {
           name: "appliedAt",
           type: "string | number | Date",
           description:
-            'When the text went into the post. It replaces Aplicar no post with "Aplicado no post às 14:36".',
+            'When the text went into the post. It replaces Apply to the post with "Applied to the post at 14:36".',
         },
         {
           name: "stale",
           type: "boolean",
           description:
-            "The post changed after this review: a warning with Revisar de novo shows above the text.",
+            "The post changed after this review: a warning with Review again shows above the text.",
         },
         {
           name: "onReviewAgain",
           type: "() => void",
-          description: "Revisar de novo, on the `stale` warning, was pressed.",
+          description: "Review again, on the `stale` warning, was pressed.",
         },
       ],
     },
   ],
   accessibility: [
-    'Each pending change is a focusable button inside the text. Screen readers hear the old words, ", trocar por" and the new ones, with the reason as its description.',
-    "Focus or a click on a change opens its bar with Aceitar and Recusar right after it in the Tab order. Escape closes the bar and keeps focus on the change.",
+    'Each pending change is a focusable button inside the text. Screen readers hear the old words, ", replace with" and the new ones, with the reason as its description.',
+    "Focus or a click on a change opens its bar with Accept and Decline right after it in the Tab order. Escape closes the bar and keeps focus on the change.",
     "Inside the review, J and K move between the pending changes, A accepts and R rejects the open one. A keyboard icon in the header lists these keys in its `title` and in hidden text; the keys stop in the final view and while typing in a field.",
-    'After a decision, focus goes to the next pending change, or to Aplicar no post when none is left, and a polite live region says how many are left, such as "Falta 1 sugestão".',
-    "The Mostrar toggle is a group of radios, Alterações and Texto final.",
-    'The `stale` warning and "Aplicado no post" are read aloud when they show up. After Revisar de novo, once `stale` turns off, the focus goes to the first pending change, or to Aplicar no post, instead of dropping to the page. When neither can take it, as in the final view, it goes to the region that wraps the review.',
-    'Copiar confirms with "Texto copiado" and is renamed Copiado for a moment.',
+    'After a decision, focus goes to the next pending change, or to Apply to the post when none is left, and a polite live region says how many are left, such as "1 suggestion left".',
+    "The Show toggle is a group of radios, Changes and Final text.",
+    'The `stale` warning and "Applied to the post" are read aloud when they show up. After Review again, once `stale` turns off, the focus goes to the first pending change, or to Apply to the post, instead of dropping to the page. When neither can take it, as in the final view, it goes to the region that wraps the review.',
+    'Copy confirms with "Text copied" and is renamed Copied for a moment.',
   ],
 }

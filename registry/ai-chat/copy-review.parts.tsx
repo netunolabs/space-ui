@@ -21,13 +21,14 @@ import type { CopyDecision, CopyReviewMode } from "./copy-review.text"
 import { useCopy } from "./icon-action"
 import { QuietToggle } from "./request-frame"
 
-const KEYS_HINT = "Atalhos: J e K passam entre as sugestões, A aceita, R recusa"
+const KEYS_HINT =
+  "Shortcuts: J and K move between suggestions, A accepts, R declines"
 
-const STALE_TEXT = "O texto do post mudou depois desta revisão."
+const STALE_TEXT = "The post text changed after this review."
 
 const modes = [
-  { value: "changes", label: "Alterações" },
-  { value: "final", label: "Texto final" },
+  { value: "changes", label: "Changes" },
+  { value: "final", label: "Final text" },
 ] as const
 
 const headerButton = "px-1.5 font-normal text-muted-foreground"
@@ -43,7 +44,7 @@ type HeaderProps = {
   onDecideAll: (decision: CopyDecision) => void
 }
 
-/* Sem espaço, as ações descem para uma segunda linha e o segmentado para uma terceira. */
+/* When space runs out, the actions drop to a second row and the segmented control to a third. */
 function ReviewHeader({ pending, onDecideAll, ...props }: HeaderProps) {
   return (
     <ChatCardHeader
@@ -76,7 +77,7 @@ function ReviewHeader({ pending, onDecideAll, ...props }: HeaderProps) {
               className={headerButton}
               onClick={() => onDecideAll("accepted")}
             >
-              Aceitar todas
+              Accept all
             </Button>
             <Button
               size="compact"
@@ -84,12 +85,12 @@ function ReviewHeader({ pending, onDecideAll, ...props }: HeaderProps) {
               className={headerButton}
               onClick={() => onDecideAll("rejected")}
             >
-              Recusar todas
+              Decline all
             </Button>
           </span>
         )}
         <QuietToggle
-          label="Mostrar"
+          label="Show"
           value={props.mode}
           onValueChange={props.onModeChange}
           options={modes}
@@ -115,7 +116,7 @@ function StaleNotice({ onReviewAgain }: { onReviewAgain?: () => void }) {
         className="ml-auto"
         onClick={onReviewAgain}
       >
-        Revisar de novo
+        Review again
       </Button>
     </div>
   )
@@ -129,17 +130,17 @@ type FinishProps = {
   announce: (text: string) => void
 }
 
-/* Quando o app marca o texto como aplicado, o botão some: o foco vai para Copiar, se ficou solto. */
+/* When the app marks the text as applied, the button disappears: focus goes to Copy, if it was left loose. */
 function Finish({ text, onApply, appliedAt, applyRef, announce }: FinishProps) {
   const copyRef = React.useRef<HTMLButtonElement>(null)
   const { copy, state, announcer } = useCopy({
     text,
-    announcement: "Texto copiado",
+    announcement: "Text copied",
   })
   const applied = appliedAt !== undefined
   useChange(applied, (now) => {
     if (!now) return
-    announce("Aplicado no post.")
+    announce("Applied to the post.")
     if (document.activeElement === document.body) copyRef.current?.focus()
   })
   const copied = state === "copied"
@@ -153,7 +154,7 @@ function Finish({ text, onApply, appliedAt, applyRef, announce }: FinishProps) {
             className="size-3.5 text-status-success-text"
           />
           <span>
-            Aplicado no post às{" "}
+            Applied to the post at{" "}
             <ChatTime date={appliedAt} className="text-[13px] text-inherit" />
           </span>
         </span>
@@ -170,20 +171,20 @@ function Finish({ text, onApply, appliedAt, applyRef, announce }: FinishProps) {
         ) : (
           <IconCopy aria-hidden="true" stroke={1.75} />
         )}
-        {copied ? "Copiado" : "Copiar"}
+        {copied ? "Copied" : "Copy"}
       </Button>
       {announcer}
       {!applied && (
         <Button
           ref={applyRef}
           size="sm"
-          pendingAnnouncement="Aplicando no post"
+          pendingAnnouncement="Applying to the post"
           onClick={() => onApply?.(text)}
         >
           <span data-show="pending">
             <Spinner className="size-3" />
           </span>
-          Aplicar no post
+          Apply to the post
         </Button>
       )}
     </ChatCardFooter>

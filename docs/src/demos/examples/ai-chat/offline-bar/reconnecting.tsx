@@ -8,9 +8,9 @@ import { AgentMessage } from "@/components/ui/ai-chat/agent-message"
 import { OfflineBanner } from "@/components/ui/ai-chat/offline-banner"
 
 const analyst: AgentProfile = {
-  name: "Analista",
-  hue: "saturno",
-  description: "Leio as métricas da Lumi e explico o que mudou na semana.",
+  name: "Analyst",
+  hue: "saturn",
+  description: "I read Lumi's metrics and explain what changed this week.",
 }
 
 export default function OfflineBarReconnecting() {
@@ -37,10 +37,10 @@ export default function OfflineBarReconnecting() {
         onRetry={tryNow}
       />
       <div className="p-4">
-        <AgentMessage agentName="Analista" streaming>
+        <AgentMessage agentName="Analyst" streaming>
           <p>
-            Estou comparando o alcance dos Reels com o dos carrosséis nas
-            últimas 4 semanas.
+            I'm comparing the reach of Reels with carousels over the last 4
+            weeks.
           </p>
         </AgentMessage>
       </div>

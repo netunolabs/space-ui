@@ -1,35 +1,35 @@
-/* A única definição de cor, tipo e forma do kit.
-   O tema segue o `data-theme` do <html> pelo `light-dark()`. */
+/* The only definition of color, type and shape in the kit.
+   The theme follows `data-theme` on <html> through `light-dark()`. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   color-scheme: light;
 
-  --preto: #0a0a0a;
-  --branco: #ffffff;
+  --black: #0a0a0a;
+  --white: #ffffff;
   --aurora: #569571;
-  --aurora-suave: #e5ebe8;
-  --aurora-profunda: #1a3b29;
+  --aurora-soft: #e5ebe8;
+  --aurora-deep: #1a3b29;
 
-  /* Paleta complementar: só para categorias (gráficos, etiquetas). Nunca em
-     botão ou link. */
-  --urano: #406cae;
-  --marte: #a85432;
-  --saturno: #ac8137;
-  --nebulosa: #7861a0;
-  --mare: #2a787d;
+  /* Complementary palette: only for categories (charts, tags). Never on a
+     button or link. */
+  --uranus: #406cae;
+  --mars: #a85432;
+  --saturn: #ac8137;
+  --nebula: #7861a0;
+  --tide: #2a787d;
 
-  --background: light-dark(var(--branco), var(--preto));
-  --foreground: light-dark(var(--preto), #f5f5f5);
+  --background: light-dark(var(--white), var(--black));
+  --foreground: light-dark(var(--black), #f5f5f5);
 
-  --card: light-dark(var(--branco), #121212);
+  --card: light-dark(var(--white), #121212);
   --card-foreground: var(--foreground);
-  --popover: light-dark(var(--branco), #141414);
+  --popover: light-dark(var(--white), #141414);
   --popover-foreground: var(--foreground);
 
-  /* Ação: Aurora, com texto preto nos dois temas (regra da marca). */
+  /* Action: Aurora, with black text in both themes. */
   --primary: var(--aurora);
-  --primary-foreground: var(--preto);
+  --primary-foreground: var(--black);
 
   --secondary: light-dark(#f2f2f2, #1f1f1f);
   --secondary-foreground: var(--foreground);
@@ -37,23 +37,23 @@
   --muted: light-dark(#f5f5f5, #141414);
   --muted-foreground: light-dark(#525252, #a3a3a3);
 
-  /* Hover e seleção: o tom suave da Aurora no claro, um cinza elevado no escuro. */
-  --accent: light-dark(var(--aurora-suave), #1c1c1c);
-  --accent-foreground: light-dark(var(--aurora-profunda), #f5f5f5);
+  /* Hover and selection: the soft Aurora tone in light, a raised gray in dark. */
+  --accent: light-dark(var(--aurora-soft), #1c1c1c);
+  --accent-foreground: light-dark(var(--aurora-deep), #f5f5f5);
 
-  /* Um vermelho só para os dois temas: com texto branco dá ~5:1. */
+  /* A single red for both themes: with white text it gives ~5:1. */
   --destructive: #c03b2b;
-  --destructive-foreground: var(--branco);
+  --destructive-foreground: var(--white);
 
   --border: light-dark(#e5e5e5, #262626);
   --input: light-dark(#d4d4d4, #333333);
   --ring: var(--aurora);
 
   --chart-1: var(--aurora);
-  --chart-2: var(--urano);
-  --chart-3: var(--marte);
-  --chart-4: light-dark(var(--saturno), #d6b06a);
-  --chart-5: light-dark(var(--nebulosa), #b3a1d6);
+  --chart-2: var(--uranus);
+  --chart-3: var(--mars);
+  --chart-4: light-dark(var(--saturn), #d6b06a);
+  --chart-5: light-dark(var(--nebula), #b3a1d6);
 
   --sidebar: light-dark(#f5f5f5, #141414);
   --sidebar-foreground: var(--foreground);
@@ -64,24 +64,24 @@
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 
-  /* Terceiro nível de texto (horário, tecla, trabalho concluído). Ainda passa
-     em 4,5:1 sobre o fundo e o recuado: o portão de a11y das stories exige. */
+  /* Third level of text (time, key, finished work). It still passes 4.5:1 on
+     the background and the sunken surface: the stories' a11y gate requires it. */
   --faint-foreground: light-dark(#6e6e6e, #8a8a8a);
   --icon: light-dark(#5c5e63, #a3a3a3);
   --border-subtle: light-dark(#f2f2f3, #202020);
 
-  /* Superfícies do chat: o recuado (balão, bloco de código), o elevado
-     (cartões acima do composer) e o pressionado ou aberto. */
+  /* Chat surfaces: sunken (bubble, code block), raised (cards above the
+     composer), and pressed or open. */
   --surface-recessed: light-dark(#f2f2f3, #181818);
   --surface-raised: light-dark(#fafafb, #111111);
   --state-active: light-dark(#ebecee, #262626);
-  --control: light-dark(var(--branco), #1a1a1a);
+  --control: light-dark(var(--white), #1a1a1a);
 
-  /* Status em ponto e fundo de 12%. A Aurora e o Saturno dão ~3,5:1 no
-     branco: texto de status usa sempre o `-text`. */
-  --status-info: light-dark(var(--urano), #6b95d6);
+  /* Status as a dot and a 12% background. Aurora and Saturn give ~3.5:1 on
+     white: status text always uses the `-text` token. */
+  --status-info: light-dark(var(--uranus), #6b95d6);
   --status-success: light-dark(var(--aurora), #6cae88);
-  --status-warning: light-dark(var(--saturno), #c99b4e);
+  --status-warning: light-dark(var(--saturn), #c99b4e);
   --status-danger: light-dark(var(--destructive), #e0594a);
   --status-info-text: light-dark(#345a92, #8fb1e4);
   --status-success-text: light-dark(#3d7556, #6cae88);
@@ -101,29 +101,29 @@
     0 0 0 1px light-dark(rgb(24 28 36 / 0.08), rgb(255 255 255 / 0.1)),
     0 -4px 16px -6px light-dark(rgb(24 28 36 / 0.08), rgb(0 0 0 / 0.5));
 
-  /* Cor de marca de terceiros: só no ícone e na borda da plataforma. */
+  /* Third-party brand colors: only on the platform's icon and border. */
   --brand-meta: light-dark(#0866ff, #5b9bff);
   --brand-instagram: light-dark(#d62976, #f2639f);
 
-  /* Sobre foto e vídeo a cor não segue o tema: o véu escurece, o texto é branco. */
+  /* Over photo and video the color ignores the theme: the veil darkens, the text is white. */
   --media-scrim: rgb(10 10 10 / 0.7);
   --media-control: rgb(0 0 0 / 0.45);
   --media-control-hover: rgb(0 0 0 / 0.6);
-  --video: light-dark(var(--preto), #000000);
+  --video: light-dark(var(--black), #000000);
   --backdrop: light-dark(rgb(10 10 10 / 0.3), rgb(0 0 0 / 0.55));
 
-  /* A página de um PDF é papel branco nos dois temas, como o arquivo. */
-  --paper: var(--branco);
+  /* A PDF page is white paper in both themes, like the file. */
+  --paper: var(--white);
   --paper-ink: #242629;
   --paper-muted: #5c5e63;
 
-  /* Os botões de produto do brandbook usam ~0,75em; 10px é a base. Cartões
-     e painéis ficam no `--radius-xl` (14px, o `--r` do brandbook). */
+  /* Buttons and fields derive from this 10px base. Cards and panels use
+     `--radius-xl` (14px). */
   --radius: 0.625rem;
 }
 
-/* Por seletor, e não só no <html>: um trecho da página pode fixar o próprio
-   tema (a doc mostra cada amostra nos dois lado a lado). */
+/* By selector, not only on <html>: a part of the page can set its own theme
+   (the docs show each sample in both, side by side). */
 [data-theme="light"] {
   color-scheme: light;
 }
@@ -136,22 +136,22 @@
   color-scheme: light dark;
 }
 
-/* Os tons do planeta saem da cor do agente (`--agent`), que o próprio avatar define. */
+/* The planet's tones come from the agent's color (`--agent`), which the avatar sets. */
 [data-slot="agent-avatar"] {
   --agent-lit: oklch(from var(--agent) 0.74 calc(c * 1.05) h);
   --agent-shade: oklch(from var(--agent) 0.62 calc(c * 1.1) h);
   --agent-crater: oklch(from var(--agent) 0.88 calc(c * 0.6) h);
 }
 
-/* Registrada, vira px na lista da conversa; sem registro, o `100cqw` mediria o @container da mensagem. */
+/* Registered, it becomes px on the conversation list; without it, `100cqw` would measure the message's @container. */
 @property --chat-breakout {
   syntax: "<length-percentage>";
   inherits: true;
   initial-value: 100%;
 }
 
-/* Movimento reduzido: a preferência do sistema ou `data-motion="reduce"` num
-   ancestral, a preferência do próprio app. */
+/* Reduced motion: the system preference, or `data-motion="reduce"` on an
+   ancestor, the app's own preference. */
 @custom-variant reduced-motion {
   @media (prefers-reduced-motion: reduce) {
     @slot;
@@ -203,14 +203,14 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   --color-aurora: var(--aurora);
-  --color-aurora-suave: var(--aurora-suave);
-  --color-aurora-profunda: var(--aurora-profunda);
+  --color-aurora-soft: var(--aurora-soft);
+  --color-aurora-deep: var(--aurora-deep);
 
-  --color-urano: var(--urano);
-  --color-marte: var(--marte);
-  --color-saturno: var(--saturno);
-  --color-nebulosa: var(--nebulosa);
-  --color-mare: var(--mare);
+  --color-uranus: var(--uranus);
+  --color-mars: var(--mars);
+  --color-saturn: var(--saturn);
+  --color-nebula: var(--nebula);
+  --color-tide: var(--tide);
 
   --color-faint-foreground: var(--faint-foreground);
   --color-icon: var(--icon);
@@ -245,8 +245,8 @@
   --shadow-popover: var(--popover-shadow);
   --shadow-composer: var(--composer-shadow);
 
-  /* O movimento do chat: brilho no texto (shine) e no ícone (shine-mask), faixa
-     indeterminada, cursor, entrada, esqueleto e o destaque de uma mensagem. */
+  /* Chat motion: the sheen on text (shine) and icon (shine-mask), indeterminate
+     bar, caret, entrance, skeleton and the highlight of a message. */
   --animate-shine: shine 1.2s linear infinite;
   --animate-shine-mask: shine-mask 1.2s linear infinite;
   --animate-sweep: sweep 1.5s linear infinite;

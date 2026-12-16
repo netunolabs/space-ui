@@ -18,10 +18,10 @@ import {
 type Cause = "limit" | "outage" | "revoked" | "unknown"
 
 const causes: { value: Cause; label: string }[] = [
-  { value: "limit", label: "Limite" },
-  { value: "outage", label: "Fora do ar" },
-  { value: "revoked", label: "Acesso" },
-  { value: "unknown", label: "Desconhecido" },
+  { value: "limit", label: "Limit" },
+  { value: "outage", label: "Down" },
+  { value: "revoked", label: "Access" },
+  { value: "unknown", label: "Unknown" },
 ]
 
 type CauseErrorProps = {
@@ -34,12 +34,12 @@ function CauseError({ cause, retrying, onRetry }: CauseErrorProps) {
   if (cause === "limit")
     return (
       <ConversationError
-        title="O TikTok está limitando pedidos agora"
-        description="Nada foi publicado. O limite reinicia às 15:10."
+        title="TikTok is limiting requests right now"
+        description="Nothing was published. The limit resets at 15:10."
         retrying={retrying}
         action={
           <ConversationErrorAction icon={IconRefresh} onClick={onRetry}>
-            Tentar agora
+            Try now
           </ConversationErrorAction>
         }
         details="tiktok_api 429 · req 51be"
@@ -48,14 +48,14 @@ function CauseError({ cause, retrying, onRetry }: CauseErrorProps) {
   if (cause === "outage")
     return (
       <ConversationError
-        title="O Google Ads está fora do ar desde 9:40"
-        description="As campanhas continuam rodando. Volto a consultar quando o Google normalizar."
+        title="Google Ads has been down since 9:40"
+        description="The campaigns keep running. I'll check again when Google is back to normal."
         action={
           <ConversationErrorLink
             icon={IconExternalLink}
             href="https://ads.google.com/status/publisher/"
           >
-            Ver o status do Google Ads
+            View Google Ads status
           </ConversationErrorLink>
         }
         details="google_ads 503 · req 0c7d"
@@ -65,30 +65,30 @@ function CauseError({ cause, retrying, onRetry }: CauseErrorProps) {
     return (
       <ConversationError
         severity="blocking"
-        title="A Órbita perdeu o acesso à página Lumi Cosméticos no Facebook"
-        description="Alguém removeu a permissão. Nada foi respondido desde as 8:15."
+        title="Orbit lost access to the Lumi Cosmetics page on Facebook"
+        description="Someone removed the permission. Nothing has been answered since 8:15."
         retrying={retrying}
-        retryingTitle="Reconectando ao Facebook…"
+        retryingTitle="Reconnecting to Facebook…"
         action={
           <ConversationErrorAction icon={IconPlugConnected} onClick={onRetry}>
-            Reconectar a página
+            Reconnect the page
           </ConversationErrorAction>
         }
-        details="oauth 190 · página 2231"
+        details="oauth 190 · page 2231"
       />
     )
   return (
     <ConversationError
       severity="blocking"
-      title="Não consegui terminar o relatório de novembro"
-      description="O rascunho até a seção de anúncios ficou salvo."
+      title="I couldn't finish the November report"
+      description="The draft up to the ads section was saved."
       retrying={retrying}
       action={
         <ConversationErrorAction icon={IconRefresh} onClick={onRetry}>
-          Tentar de novo
+          Try again
         </ConversationErrorAction>
       }
-      details="internal_error · turno 9a03"
+      details="internal_error · turn 9a03"
       defaultDetailsOpen
     />
   )
@@ -108,7 +108,7 @@ export default function ErrorDisplayByCause() {
     <div className="grid w-full max-w-xl gap-4">
       <SegmentedControl
         size="compact"
-        aria-label="Causa do erro"
+        aria-label="Error cause"
         value={cause}
         onValueChange={(next) => {
           if (!next) return

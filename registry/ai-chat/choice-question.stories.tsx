@@ -17,13 +17,13 @@ import {
 } from "./choice-question"
 
 const goal: ChoiceQuestionItem = {
-  id: "objetivo",
-  title: "Objetivo",
-  prompt: "Qual o objetivo da campanha de Natal?",
+  id: "goal",
+  title: "Goal",
+  prompt: "What's the goal of the holiday campaign?",
   options: [
-    { value: "vendas", label: "Vendas no site" },
-    { value: "whatsapp", label: "Mensagens no WhatsApp" },
-    { value: "alcance", label: "Alcance" },
+    { value: "sales", label: "Website sales" },
+    { value: "whatsapp", label: "WhatsApp messages" },
+    { value: "reach", label: "Reach" },
   ],
 }
 
@@ -31,67 +31,68 @@ const goalWithDescriptions: ChoiceQuestionItem = {
   ...goal,
   options: [
     {
-      value: "vendas",
-      label: "Vendas no site",
-      description: "Otimiza para compras na loja on-line da Lumi",
+      value: "sales",
+      label: "Website sales",
+      description: "Optimizes for purchases in Lumi's online store",
     },
     {
       value: "whatsapp",
-      label: "Mensagens no WhatsApp",
-      description: "Leva as pessoas a conversar com a loja antes de comprar",
+      label: "WhatsApp messages",
+      description: "Gets people talking to the store before they buy",
     },
     {
-      value: "alcance",
-      label: "Alcance",
-      description: "Mostra o Kit Natal para o máximo de pessoas da região",
+      value: "reach",
+      label: "Reach",
+      description:
+        "Shows the Holiday Kit to as many people as possible in the region",
     },
   ],
-  other: { inputLabel: "Outro objetivo" },
+  other: { inputLabel: "Other goal" },
 }
 
 const dailyBudget: QuestionField = {
-  id: "diario",
-  label: "Orçamento diário, em reais",
+  id: "daily",
+  label: "Daily budget, in dollars",
   type: "money",
-  description: "A Mídia paga divide entre os 3 conjuntos de anúncios.",
+  description: "Paid media splits it across the 3 ad sets.",
   min: 6,
   validate: (value) =>
-    Number(value.replace(/\./g, "").replace(",", ".")) < 6
-      ? "O Meta Ads pede pelo menos R$ 6,00 por dia"
+    Number(value.replace(/,/g, "")) < 6
+      ? "Meta Ads requires at least $6.00 a day"
       : undefined,
 }
 
 const endDate: QuestionField = {
-  id: "fim",
+  id: "end",
   label: "Data final",
   type: "date",
-  description: "A sugestão é a véspera de Natal.",
+  description: "The suggestion is Christmas Eve.",
   min: "2026-12-11",
 }
 
 const budget: ChoiceQuestionItem = {
-  id: "orcamento",
-  title: "Orçamento",
-  prompt: "Qual o orçamento diário?",
+  id: "budget",
+  title: "Budget",
+  prompt: "What's the daily budget?",
   kind: "fields",
   fields: [dailyBudget],
 }
 
 const deadline: ChoiceQuestionItem = {
-  id: "prazo",
-  title: "Prazo",
-  prompt: "Até quando a campanha fica no ar?",
+  id: "deadline",
+  title: "Deadline",
+  prompt: "How long will the campaign run?",
   kind: "fields",
   fields: [endDate],
 }
 
 const tone: ChoiceQuestionItem = {
-  id: "tom",
-  prompt: "Qual tom as legendas do Natal devem ter?",
+  id: "tone",
+  prompt: "What tone should the holiday captions have?",
   options: [
-    { value: "carinhoso", label: "Próximo e carinhoso" },
-    { value: "divertido", label: "Divertido" },
-    { value: "elegante", label: "Elegante" },
+    { value: "warm", label: "Friendly and warm" },
+    { value: "playful", label: "Playful" },
+    { value: "elegant", label: "Elegant" },
   ],
 }
 
@@ -99,7 +100,7 @@ const blurActive = () =>
   document.activeElement instanceof HTMLElement && document.activeElement.blur()
 
 const meta = {
-  title: "AI Chat/Pedidos/Pergunta com opções",
+  title: "AI Chat/Requests/Question with options",
   component: ChoiceQuestion,
   tags: ["autodocs"],
   args: {
@@ -120,62 +121,60 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* As teclas 1 a 9 escolhem; Responder só liga com uma escolha e manda as respostas. */
+/* Keys 1 to 9 choose; Answer only turns on with a choice and sends the answers. */
 export const SingleChoice: Story = {
-  name: "Escolha única",
+  name: "Single choice",
   play: async ({ canvas, args }) => {
     await expect(
       canvas.getByRole("group", {
-        name: "Qual o objetivo da campanha de Natal?",
+        name: "What's the goal of the holiday campaign?",
       }),
     ).toBeVisible()
-    const send = canvas.getByRole("button", { name: "Responder" })
+    const send = canvas.getByRole("button", { name: "Answer" })
     await expect(send).toHaveAttribute("aria-disabled", "true")
     const whatsapp = canvas.getByRole("button", {
-      name: /Mensagens no WhatsApp/,
+      name: /WhatsApp messages/,
     })
     await expect(whatsapp).toHaveAttribute("aria-keyshortcuts", "2")
-    canvas.getByRole("button", { name: "Cancelar" }).focus()
+    canvas.getByRole("button", { name: "Cancel" }).focus()
     await userEvent.keyboard("2")
     await expect(whatsapp).toHaveAttribute("aria-pressed", "true")
     await expect(whatsapp).toHaveFocus()
-    await userEvent.click(
-      canvas.getByRole("button", { name: /Vendas no site/ }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: /Website sales/ }))
     await expect(whatsapp).toHaveAttribute("aria-pressed", "false")
     await expect(send).not.toHaveAttribute("aria-disabled")
     await userEvent.click(send)
     await expect(args.onSubmit).toHaveBeenCalledWith({
-      objetivo: { choices: ["vendas"] },
+      goal: { choices: ["sales"] },
     })
-    await userEvent.click(canvas.getByRole("button", { name: "Cancelar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }))
     await expect(args.onCancel).toHaveBeenCalledOnce()
     blurActive()
   },
 }
 
-/* Várias escolhas: a caixa é quadrada e cada tecla liga ou desliga a sua opção. */
+/* Multiple choice: the box is square and each key turns its option on or off. */
 export const MultipleChoice: Story = {
-  name: "Várias escolhas",
+  name: "Multiple choice",
   args: {
     questions: [
       {
-        id: "posicionamentos",
-        prompt: "Em quais posicionamentos o anúncio aparece?",
+        id: "placements",
+        prompt: "Which placements should the ad appear in?",
         kind: "multiple",
         options: [
-          { value: "feed-ig", label: "Feed do Instagram" },
+          { value: "feed-ig", label: "Instagram feed" },
           { value: "stories", label: "Stories" },
           { value: "reels", label: "Reels" },
-          { value: "feed-fb", label: "Feed do Facebook" },
+          { value: "feed-fb", label: "Facebook feed" },
         ],
       },
     ],
-    defaultValue: { posicionamentos: { choices: ["feed-ig", "stories"] } },
+    defaultValue: { placements: { choices: ["feed-ig", "stories"] } },
   },
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByText("Escolha quantos quiser")).toBeVisible()
-    canvas.getByRole("button", { name: "Cancelar" }).focus()
+    await expect(canvas.getByText("Choose as many as you like")).toBeVisible()
+    canvas.getByRole("button", { name: "Cancel" }).focus()
     await userEvent.keyboard("3")
     await expect(canvas.getByRole("button", { name: /Reels/ })).toHaveAttribute(
       "aria-pressed",
@@ -183,15 +182,15 @@ export const MultipleChoice: Story = {
     )
     await userEvent.keyboard("1")
     await expect(
-      canvas.getByRole("button", { name: /Feed do Instagram/ }),
+      canvas.getByRole("button", { name: /Instagram feed/ }),
     ).toHaveAttribute("aria-pressed", "false")
-    await userEvent.click(canvas.getByRole("button", { name: "Responder" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Answer" }))
     await expect(args.onSubmit).toHaveBeenCalledWith({
-      posicionamentos: { choices: ["stories", "reels"] },
+      placements: { choices: ["stories", "reels"] },
     })
     await userEvent.keyboard("13")
     await expect(
-      canvas.getByRole("button", { name: /Feed do Instagram/ }),
+      canvas.getByRole("button", { name: /Instagram feed/ }),
     ).toHaveAttribute("aria-pressed", "true")
     await expect(canvas.getByRole("button", { name: /Reels/ })).toHaveAttribute(
       "aria-pressed",
@@ -201,81 +200,79 @@ export const MultipleChoice: Story = {
   },
 }
 
-/* A descrição fica embaixo do rótulo, dentro do mesmo botão. */
+/* The description sits below the label, inside the same button. */
 export const WithDescription: Story = {
-  name: "Opção com descrição",
+  name: "Option with description",
   args: { questions: [{ ...goalWithDescriptions, other: undefined }] },
   play: async ({ canvas }) => {
-    const option = canvas.getByRole("button", { name: /Vendas no site/ })
+    const option = canvas.getByRole("button", { name: /Website sales/ })
     await expect(option).toHaveTextContent(
-      "Otimiza para compras na loja on-line da Lumi",
+      "Optimizes for purchases in Lumi's online store",
     )
     await userEvent.click(option)
     await expect(option).toHaveAttribute("aria-pressed", "true")
   },
 }
 
-const otherText = "Cadastros para a lista VIP da pré-venda do Kit Natal"
+const otherText = "Sign-ups for the Holiday Kit presale VIP list"
 
-/* "Outra…" abre o texto livre com o foco nele; Enter responde com o texto. */
+/* "Other…" opens the free text with focus on it; Enter answers with the text. */
 export const OtherWithText: Story = {
-  name: "'Outra…' com texto livre",
+  name: "'Other…' with free text",
   args: {
-    questions: [{ ...goal, other: { inputLabel: "Outro objetivo" } }],
+    questions: [{ ...goal, other: { inputLabel: "Other goal" } }],
     onDictate: fn(),
   },
   play: async ({ canvas, args }) => {
     await expect(canvas.queryByRole("textbox")).toBeNull()
-    canvas.getByRole("button", { name: "Cancelar" }).focus()
+    canvas.getByRole("button", { name: "Cancel" }).focus()
     await userEvent.keyboard("4")
-    const field = await canvas.findByRole("textbox", { name: "Outro objetivo" })
+    const field = await canvas.findByRole("textbox", { name: "Other goal" })
     await waitFor(() => expect(field).toHaveFocus())
     await expect(
-      canvas.getByRole("button", { name: "Responder" }),
+      canvas.getByRole("button", { name: "Answer" }),
     ).toHaveAttribute("aria-disabled", "true")
     await userEvent.type(field, `${otherText} 2`)
     await expect(field).toHaveValue(`${otherText} 2`)
     await expect(
-      canvas.getByRole("button", { name: /Mensagens no WhatsApp/ }),
+      canvas.getByRole("button", { name: /WhatsApp messages/ }),
     ).toHaveAttribute("aria-pressed", "false")
-    await expect(canvas.getByRole("button", { name: /Outr/ })).toHaveAttribute(
+    await expect(canvas.getByRole("button", { name: /Other/ })).toHaveAttribute(
       "aria-pressed",
       "true",
     )
     await userEvent.type(field, "{Backspace}{Backspace}")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Ditar resposta" }),
+      canvas.getByRole("button", { name: "Dictate answer" }),
     )
-    await expect(args.onDictate).toHaveBeenCalledWith("objetivo")
+    await expect(args.onDictate).toHaveBeenCalledWith("goal")
     field.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onSubmit).toHaveBeenCalledWith({
-      objetivo: { choices: ["__other"], other: otherText },
+      goal: { choices: ["__other"], other: otherText },
     })
     blurActive()
   },
 }
 
-/* Sem `onCancel`, a faixa não mostra um Cancelar que não faria nada. */
+/* Without `onCancel`, the banner doesn't show a Cancel that would do nothing. */
 export const WithoutCancel: Story = {
-  name: "Sem Cancelar",
+  name: "Without Cancel",
   args: { onCancel: undefined },
   play: async ({ canvas }) => {
-    await expect(
-      canvas.getByRole("button", { name: "Responder" }),
-    ).toBeVisible()
-    await expect(canvas.queryByRole("button", { name: "Cancelar" })).toBeNull()
+    await expect(canvas.getByRole("button", { name: "Answer" })).toBeVisible()
+    await expect(canvas.queryByRole("button", { name: "Cancel" })).toBeNull()
   },
 }
 
-/* Só texto, opcional: Responder liga mesmo em branco; Shift+Enter quebra a linha e Enter responde. */
+/* Text only, optional: Answer is on even when blank; Shift+Enter breaks the line and Enter answers. */
 export const TextOnly: Story = {
-  name: "Só texto livre",
+  name: "Free text only",
   args: {
     questions: [
       {
-        id: "evitar",
-        prompt: "Algum público que a campanha deve evitar?",
+        id: "avoid",
+        prompt: "Any audience the campaign should avoid?",
         kind: "text",
         required: false,
       },
@@ -283,197 +280,194 @@ export const TextOnly: Story = {
     onDictate: fn(),
   },
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByText("Opcional")).toBeVisible()
-    const send = canvas.getByRole("button", { name: "Responder" })
+    await expect(canvas.getByText("Optional")).toBeVisible()
+    const send = canvas.getByRole("button", { name: "Answer" })
     await expect(send).not.toHaveAttribute("aria-disabled")
-    const field = canvas.getByRole("textbox", { name: "Sua resposta" })
-    await expect(field).toHaveAttribute("placeholder", "Escreva sua resposta…")
+    const field = canvas.getByRole("textbox", { name: "Your answer" })
+    await expect(field).toHaveAttribute("placeholder", "Write your answer…")
     await userEvent.type(
       field,
-      "Quem já comprou o kit{Shift>}{Enter}{/Shift}em novembro{Enter}",
+      "People who already bought the kit{Shift>}{Enter}{/Shift}in November{Enter}",
     )
     await expect(args.onSubmit).toHaveBeenCalledWith({
-      evitar: { text: "Quem já comprou o kit\nem novembro" },
+      avoid: { text: "People who already bought the kit\nin November" },
     })
     await userEvent.clear(field)
     blurActive()
   },
 }
 
-/* O erro aparece embaixo do campo, ligado por aria-describedby; corrigido, Responder liga. */
+/* The error shows below the field, linked by aria-describedby; once fixed, Answer turns on. */
 export const Fields: Story = {
-  name: "Campos (data, valor, número)",
+  name: "Fields (date, amount, number)",
   args: {
     questions: [
       {
-        id: "detalhes",
-        prompt: "Detalhes do orçamento",
+        id: "details",
+        prompt: "Budget details",
         kind: "fields",
         fields: [
           {
             ...dailyBudget,
-            label: "Orçamento diário",
+            label: "Daily budget",
             description: undefined,
           },
           {
             ...endDate,
-            label: "Até quando?",
-            description: "dd/mm/aaaa",
+            label: "Until when?",
+            description: "mm/dd/yyyy",
           },
           {
-            id: "criativos",
-            label: "Criativos por conjunto",
+            id: "creatives",
+            label: "Creatives per ad set",
             type: "number",
             min: 1,
             max: 6,
-            description: "De 1 a 6",
+            description: "From 1 to 6",
           },
         ],
       },
     ],
     defaultValue: {
-      detalhes: {
-        fields: { diario: "4,00", fim: "2026-12-24", criativos: "3" },
+      details: {
+        fields: { daily: "4.00", end: "2026-12-24", creatives: "3" },
       },
     },
   },
   play: async ({ canvas, args }) => {
-    const money = canvas.getByRole("textbox", { name: "Orçamento diário" })
+    const money = canvas.getByRole("textbox", { name: "Daily budget" })
     await expect(money).toHaveAttribute("aria-invalid", "true")
-    const error = canvas.getByText("O Meta Ads pede pelo menos R$ 6,00 por dia")
+    const error = canvas.getByText("Meta Ads requires at least $6.00 a day")
     await expect(money.getAttribute("aria-describedby")).toContain(error.id)
-    const send = canvas.getByRole("button", { name: "Responder" })
+    const send = canvas.getByRole("button", { name: "Answer" })
     await expect(send).toHaveAttribute("aria-disabled", "true")
     await userEvent.clear(money)
     await userEvent.type(money, "12")
     await userEvent.tab()
-    await expect(money).toHaveValue("12,00")
+    await expect(money).toHaveValue("12.00")
     await expect(money).not.toHaveAttribute("aria-invalid")
 
     const count = canvas.getByRole("textbox", {
-      name: "Criativos por conjunto",
+      name: "Creatives per ad set",
     })
     await userEvent.clear(count)
     await userEvent.type(count, "9")
-    await expect(canvas.getByText("Use no máximo 6")).toBeVisible()
+    await expect(canvas.getByText("Use at most 6")).toBeVisible()
     await userEvent.clear(count)
     await userEvent.type(count, "3")
 
-    const date = canvas.getByRole("textbox", { name: "Até quando?" })
-    await expect(date).toHaveValue("24/12/2026")
-    await expect(date).toHaveAccessibleDescription(/dd\/mm\/aaaa/)
+    const date = canvas.getByRole("textbox", { name: "Until when?" })
+    await expect(date).toHaveValue("12/24/2026")
+    await expect(date).toHaveAccessibleDescription(/mm\/dd\/yyyy/)
     await userEvent.clear(date)
-    await userEvent.type(date, "20/12/2026")
+    await userEvent.type(date, "12/20/2026")
     await userEvent.tab()
-    await expect(date).toHaveValue("20/12/2026")
+    await expect(date).toHaveValue("12/20/2026")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Abrir calendário: Até quando?" }),
+      canvas.getByRole("button", { name: "Open calendar: Until when?" }),
     )
     const day = await within(document.body).findByRole("gridcell", {
-      name: /22 de dezembro/,
+      name: /December 22/,
     })
     await userEvent.click(day)
-    await waitFor(() => expect(date).toHaveValue("22/12/2026"))
+    await waitFor(() => expect(date).toHaveValue("12/22/2026"))
 
     await userEvent.clear(money)
     await userEvent.type(money, "1200{Enter}")
     await expect(args.onSubmit).toHaveBeenCalledWith({
-      detalhes: {
-        fields: { diario: "1.200,00", fim: "2026-12-22", criativos: "3" },
+      details: {
+        fields: { daily: "1,200.00", end: "2026-12-22", creatives: "3" },
       },
     })
     await userEvent.clear(money)
     await userEvent.type(money, "4")
     money.blur()
-    await waitFor(() => expect(money).toHaveValue("4,00"))
+    await waitFor(() => expect(money).toHaveValue("4.00"))
     await expect(money).toHaveAttribute("aria-invalid", "true")
   },
 }
 
-/* Abas: o contador mostra onde a pessoa está, e Próxima só liga com uma escolha. */
+/* Tabs: the counter shows where the person is, and Next only turns on with a choice. */
 export const Tabs: Story = {
-  name: "Várias perguntas em abas",
+  name: "Several questions in tabs",
   args: {
     questions: [goalWithDescriptions, budget, deadline],
-    summary: "Briefing da campanha de Natal",
+    summary: "Holiday campaign briefing",
   },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("region", { name: "3 perguntas" }),
+      canvas.getByRole("region", { name: "3 questions" }),
     ).toBeVisible()
-    await expect(canvas.getByText("1 de 3")).toBeVisible()
-    const tabs = within(canvas.getByRole("group", { name: "Perguntas" }))
-    const first = tabs.getByRole("button", { name: "Objetivo" })
+    await expect(canvas.getByText("1 of 3")).toBeVisible()
+    const tabs = within(canvas.getByRole("group", { name: "Questions" }))
+    const first = tabs.getByRole("button", { name: "Goal" })
     await expect(first).toHaveAttribute("aria-pressed", "true")
     await expect(first).toHaveAttribute("title", goal.prompt)
-    const last = tabs.getByRole("button", { name: "Prazo" })
+    const last = tabs.getByRole("button", { name: "Deadline" })
     await expect(last).toHaveAttribute("aria-pressed", "false")
     await expect(last).toHaveAttribute("title", deadline.prompt)
-    const next = canvas.getByRole("button", { name: "Próxima" })
+    const next = canvas.getByRole("button", { name: "Next" })
     await expect(next).toHaveAttribute("aria-disabled", "true")
-    await expect(canvas.queryByRole("button", { name: "Voltar" })).toBeNull()
-    canvas.getByRole("button", { name: "Objetivo" }).focus()
+    await expect(canvas.queryByRole("button", { name: "Back" })).toBeNull()
+    canvas.getByRole("button", { name: "Goal" }).focus()
     await userEvent.keyboard("1")
     await expect(
-      canvas.getByRole("button", { name: /Vendas no site/ }),
+      canvas.getByRole("button", { name: /Website sales/ }),
     ).toHaveAttribute("aria-pressed", "true")
     await expect(next).not.toHaveAttribute("aria-disabled")
     blurActive()
   },
 }
 
-/* Pular pela aba não envia: Responder diz o que falta. A respondida fica riscada e o leitor de tela ouve. */
+/* Skipping through the tab doesn't send: Answer says what is missing. An answered one is struck through and the screen reader hears it. */
 export const TabsFlow: Story = {
-  name: "Abas: responder tudo e enviar",
+  name: "Tabs: answer everything and send",
   args: {
     questions: [goalWithDescriptions, budget, deadline],
-    summary: "Briefing da campanha de Natal",
-    defaultValue: { prazo: { fields: { fim: "2026-12-24" } } },
+    summary: "Holiday campaign briefing",
+    defaultValue: { deadline: { fields: { end: "2026-12-24" } } },
   },
   play: async ({ canvas, args }) => {
-    const prazo = canvas.getByRole("button", { name: "Prazo" })
-    await userEvent.click(prazo)
-    await expect(prazo).toHaveFocus()
-    await expect(canvas.getByText("3 de 3")).toBeVisible()
-    const send = canvas.getByRole("button", { name: "Responder" })
+    const deadline = canvas.getByRole("button", { name: "Deadline" })
+    await userEvent.click(deadline)
+    await expect(deadline).toHaveFocus()
+    await expect(canvas.getByText("3 of 3")).toBeVisible()
+    const send = canvas.getByRole("button", { name: "Answer" })
     await expect(send).toHaveAttribute("aria-disabled", "true")
-    await expect(send).toHaveAttribute(
-      "title",
-      "Falta responder: Objetivo, Orçamento",
-    )
+    await expect(send).toHaveAttribute("title", "Still to answer: Goal, Budget")
     await expect(send).toHaveAccessibleDescription(
-      "Falta responder: Objetivo, Orçamento",
+      "Still to answer: Goal, Budget",
     )
     send.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onSubmit).not.toHaveBeenCalled()
 
-    await userEvent.click(canvas.getByRole("button", { name: "Objetivo" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Goal" }))
     await userEvent.keyboard("3")
-    await userEvent.click(canvas.getByRole("button", { name: "Próxima" }))
-    await expect(canvas.getByText("2 de 3")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Next" }))
+    await expect(canvas.getByText("2 of 3")).toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: /^Objetivo\s*, respondida$/ }),
+      canvas.getByRole("button", { name: /^Goal\s*, answered$/ }),
     ).toHaveAttribute("data-done")
     const money = canvas.getByRole("textbox", {
-      name: /Orçamento diário, em reais$/,
+      name: /Daily budget, in dollars$/,
     })
     await waitFor(() => expect(money).toHaveFocus())
-    await userEvent.click(canvas.getByRole("button", { name: "Voltar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Back" }))
     await waitFor(() =>
-      expect(canvas.getByRole("button", { name: /Alcance/ })).toHaveFocus(),
+      expect(canvas.getByRole("button", { name: /reach/i })).toHaveFocus(),
     )
-    await userEvent.click(canvas.getByRole("button", { name: "Próxima" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Next" }))
     await userEvent.type(
-      canvas.getByRole("textbox", { name: /Orçamento diário, em reais$/ }),
-      "1.200{Enter}",
+      canvas.getByRole("textbox", { name: /Daily budget, in dollars$/ }),
+      "1200{Enter}",
     )
-    await expect(canvas.getByText("3 de 3")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Responder" }))
+    await expect(canvas.getByText("3 of 3")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Answer" }))
     await expect(args.onSubmit).toHaveBeenCalledWith({
-      objetivo: { choices: ["alcance"] },
-      orcamento: { fields: { diario: "1.200,00" } },
-      prazo: { fields: { fim: "2026-12-24" } },
+      goal: { choices: ["reach"] },
+      budget: { fields: { daily: "1,200.00" } },
+      deadline: { fields: { end: "2026-12-24" } },
     })
   },
 }
@@ -483,24 +477,24 @@ const pick = (id: string, title: string, prompt: string) => ({
   title,
   prompt,
   options: [
-    { value: "a", label: "Sim" },
-    { value: "b", label: "Não" },
+    { value: "a", label: "Yes" },
+    { value: "b", label: "No" },
   ],
 })
 
-/* Seis abas num cartão estreito: a faixa rola de lado, esmaece só onde há aba escondida e a aba escolhida vem para a vista. */
+/* Six tabs in a narrow card: the strip scrolls sideways, fades only where a tab is hidden and the chosen tab comes into view. */
 export const TabsOverflow: Story = {
-  name: "Abas que não cabem",
+  name: "Tabs that don't fit",
   args: {
     questions: [
       goal,
       budget,
       deadline,
-      pick("publico", "Público", "Mira em quem já comprou?"),
-      pick("criativos", "Criativos", "Usa os vídeos do Kit Natal?"),
-      pick("legendas", "Tom das legendas", "Mantém o tom carinhoso?"),
+      pick("audience", "Audience", "Should it target past buyers?"),
+      pick("creatives", "Creatives", "Use the Holiday Kit videos?"),
+      pick("captions", "Tone of the captions", "Keep the warm tone?"),
     ],
-    summary: "Briefing da campanha de Natal",
+    summary: "Holiday campaign briefing",
   },
   decorators: [
     (Story) => (
@@ -518,10 +512,10 @@ export const TabsOverflow: Story = {
     await expect(strip).not.toHaveAttribute("data-fade-start")
     await expect(getComputedStyle(strip).maskImage).toContain("gradient")
 
-    const last = canvas.getByRole("button", { name: "Tom das legendas" })
+    const last = canvas.getByRole("button", { name: "Tone of the captions" })
     await userEvent.click(last)
     await expect(last).toHaveAttribute("aria-pressed", "true")
-    await expect(canvas.getByText("6 de 6")).toBeVisible()
+    await expect(canvas.getByText("6 of 6")).toBeVisible()
     await waitFor(() => expect(strip).toHaveAttribute("data-fade-start"))
     await expect(strip).not.toHaveAttribute("data-fade-end")
     await expect(last.getBoundingClientRect().right).toBeLessThanOrEqual(
@@ -531,20 +525,15 @@ export const TabsOverflow: Story = {
   },
 }
 
-/* Obrigatória e sem escolha: Responder fica no Tab, mas desligado e com o motivo. */
+/* Required with no choice: Answer stays in the Tab order, but off and with the reason. */
 export const RequiredEmpty: Story = {
-  name: "Obrigatória sem resposta",
+  name: "Required, unanswered",
   args: { questions: [tone] },
   play: async ({ canvas, args }) => {
-    const send = canvas.getByRole("button", { name: "Responder" })
+    const send = canvas.getByRole("button", { name: "Answer" })
     await expect(send).toHaveAttribute("aria-disabled", "true")
-    await expect(send).toHaveAttribute(
-      "title",
-      "Escolha uma opção para responder",
-    )
-    await expect(send).toHaveAccessibleDescription(
-      "Escolha uma opção para responder",
-    )
+    await expect(send).toHaveAttribute("title", "Pick an option to answer")
+    await expect(send).toHaveAccessibleDescription("Pick an option to answer")
     send.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onSubmit).not.toHaveBeenCalled()
@@ -552,21 +541,21 @@ export const RequiredEmpty: Story = {
   },
 }
 
-/* Enviando: tudo desliga e a volta fica no Responder; nem as teclas nem o Enter respondem de novo. */
+/* Sending: everything turns off and the spinner is on Answer; neither the keys nor Enter answer again. */
 export const Sending: Story = {
-  name: "Enviando",
+  name: "Sending",
   args: {
     questions: [tone],
     status: "sending",
-    defaultValue: { tom: { choices: ["divertido"] } },
+    defaultValue: { tone: { choices: ["playful"] } },
   },
   play: async ({ canvas, args }) => {
     await expect(
-      canvas.getByRole("region", { name: "Pergunta" }),
+      canvas.getByRole("region", { name: "Question" }),
     ).toHaveAttribute("aria-busy", "true")
-    const option = canvas.getByRole("button", { name: /Divertido/ })
+    const option = canvas.getByRole("button", { name: /Playful/ })
     await expect(option).toBeDisabled()
-    const send = canvas.getByRole("button", { name: "Responder" })
+    const send = canvas.getByRole("button", { name: "Answer" })
     await expect(send).toHaveAttribute("data-busy")
     send.focus()
     await userEvent.keyboard("1")
@@ -574,36 +563,34 @@ export const Sending: Story = {
     await expect(send).toHaveFocus()
     await expect(option).toHaveAttribute("aria-pressed", "true")
     await expect(
-      canvas.getByRole("button", { name: /Próximo e carinhoso/ }),
+      canvas.getByRole("button", { name: /Friendly and warm/ }),
     ).toHaveAttribute("aria-pressed", "false")
     await expect(args.onSubmit).not.toHaveBeenCalled()
     blurActive()
   },
 }
 
-/* Recolhida, a resposta começada continua lá: o app guardou o rascunho. */
+/* Collapsed, the started answer is still there: the app kept the draft. */
 export const DraftSaved: Story = {
-  name: "Rascunho guardado",
+  name: "Draft saved",
   args: {
     questions: [goalWithDescriptions, budget, deadline],
-    summary: "Briefing da campanha de Natal",
+    summary: "Holiday campaign briefing",
     defaultOpen: false,
     draftSaved: true,
-    defaultValue: { objetivo: { choices: ["vendas"] } },
+    defaultValue: { goal: { choices: ["sales"] } },
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Rascunho salvo, 1 de 3")).toBeVisible()
-    const toggle = canvas.getByRole("button", { name: /3 perguntas/ })
+    await expect(canvas.getByText("Draft saved, 1 of 3")).toBeVisible()
+    const toggle = canvas.getByRole("button", { name: /3 questions/ })
     await expect(toggle).toHaveTextContent(
-      "3 perguntas · Briefing da campanha de Natal",
+      "3 questions · Holiday campaign briefing",
     )
     await userEvent.click(toggle)
     await expect(
-      canvas.getByRole("button", { name: /Vendas no site/ }),
+      canvas.getByRole("button", { name: /Website sales/ }),
     ).toHaveAttribute("aria-pressed", "true")
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Ocultar detalhes" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Hide details" }))
     await expect(toggle).toHaveAttribute("aria-expanded", "false")
     blurActive()
   },
@@ -618,25 +605,25 @@ function ShrinkingDemo(args: ChoiceQuestionProps) {
         className="mb-2 rounded-md px-2 py-1 text-sm text-muted-foreground ring-1 ring-border"
         onClick={() => setQuestions((list) => list.slice(0, 1))}
       >
-        Só a primeira
+        Only the first one
       </button>
       <ChoiceQuestion {...args} questions={questions} />
     </>
   )
 }
 
-/* A lista que encolhe com a última aba aberta não quebra: a pergunta vira a última que sobrou. */
+/* A list that shrinks with the last tab open doesn't break: the question becomes the last one left. */
 export const QuestionsShrink: Story = {
-  name: "Perguntas que diminuem",
+  name: "Questions that shrink",
   args: { questions: [goal, budget, deadline], defaultIndex: 2 },
   render: (args) => <ShrinkingDemo {...args} />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("3 de 3")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Só a primeira" }))
+    await expect(canvas.getByText("3 of 3")).toBeVisible()
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Only the first one" }),
+    )
     await expect(canvas.getByRole("group", { name: goal.prompt })).toBeVisible()
-    await expect(
-      canvas.getByRole("button", { name: "Responder" }),
-    ).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Answer" })).toBeVisible()
   },
 }
 
@@ -652,14 +639,14 @@ function RegrowDemo(args: ChoiceQuestionProps) {
           className={control}
           onClick={() => setQuestions((list) => list.slice(0, -1))}
         >
-          Tirar a última
+          Remove the last one
         </button>
         <button
           type="button"
           className={control}
           onClick={() => setQuestions((list) => [...list, tone])}
         >
-          Pôr a do tom
+          Add the tone one
         </button>
       </div>
       <ChoiceQuestion {...args} questions={questions} />
@@ -667,26 +654,28 @@ function RegrowDemo(args: ChoiceQuestionProps) {
   )
 }
 
-/* A pergunta nova no lugar de uma que saiu não herda o visto: mesmo respondida no rascunho, a aba só sai riscada depois de aberta. */
+/* A new question in place of a removed one doesn't inherit the check mark: even answered in the draft, its tab is only struck through once opened. */
 export const QuestionsRegrow: Story = {
-  name: "Pergunta nova no lugar de uma que saiu",
+  name: "New question in place of a removed one",
   args: {
     questions: [goal, budget, deadline],
     defaultIndex: 2,
-    defaultValue: { tom: { choices: ["divertido"] } },
+    defaultValue: { tone: { choices: ["playful"] } },
   },
   render: (args) => <RegrowDemo {...args} />,
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Objetivo" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Goal" }))
     await userEvent.click(
-      canvas.getByRole("button", { name: "Tirar a última" }),
+      canvas.getByRole("button", { name: "Remove the last one" }),
     )
-    await userEvent.click(canvas.getByRole("button", { name: "Pôr a do tom" }))
-    const added = canvas.getByRole("button", { name: /^Pergunta 3/ })
-    await expect(added).toHaveAccessibleName("Pergunta 3")
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Add the tone one" }),
+    )
+    const added = canvas.getByRole("button", { name: /^Question 3/ })
+    await expect(added).toHaveAccessibleName("Question 3")
     await expect(added).not.toHaveAttribute("data-done")
     await userEvent.click(added)
-    await userEvent.click(canvas.getByRole("button", { name: "Objetivo" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Goal" }))
     await expect(added).toHaveAttribute("data-done", "true")
     blurActive()
   },
@@ -703,82 +692,81 @@ function DropDemo({ drop, ...args }: ChoiceQuestionProps & { drop: string }) {
           setQuestions((list) => list.filter((item) => item.id !== drop))
         }
       >
-        Tirar uma pergunta
+        Remove a question
       </button>
       <ChoiceQuestion {...args} questions={questions} />
     </>
   )
 }
 
-/* A aba e o visto seguem o id: sem a primeira, a pessoa continua no Orçamento, e o Prazo, nunca aberto, não sai riscado. */
+/* Tab and check mark follow the id: without the first, the person stays on Budget, and Deadline, never opened, isn't struck through. */
 export const QuestionsDropFirst: Story = {
-  name: "Pergunta tirada do começo",
+  name: "Question removed from the start",
   args: {
     questions: [goal, budget, deadline, tone],
     defaultIndex: 1,
     defaultValue: {
-      objetivo: { choices: ["vendas"] },
-      prazo: { fields: { fim: "2026-12-24" } },
-      tom: { choices: ["divertido"] },
+      goal: { choices: ["sales"] },
+      deadline: { fields: { end: "2026-12-24" } },
+      tone: { choices: ["playful"] },
     },
   },
   render: (args) => <DropDemo {...args} drop={goal.id} />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("2 de 4")).toBeVisible()
+    await expect(canvas.getByText("2 of 4")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Tirar uma pergunta" }),
+      canvas.getByRole("button", { name: "Remove a question" }),
     )
-    const tabs = within(canvas.getByRole("group", { name: "Perguntas" }))
-    const current = tabs.getByRole("button", { name: "Orçamento" })
+    const tabs = within(canvas.getByRole("group", { name: "Questions" }))
+    const current = tabs.getByRole("button", { name: "Budget" })
     await expect(current).toHaveAttribute("aria-pressed", "true")
-    await expect(canvas.getByText("1 de 3")).toBeVisible()
+    await expect(canvas.getByText("1 of 3")).toBeVisible()
     await userEvent.click(current)
     await expect(
-      tabs.getByRole("button", { name: "Prazo" }),
+      tabs.getByRole("button", { name: "Deadline" }),
     ).not.toHaveAttribute("data-done")
     await expect(
-      tabs.getByRole("button", { name: "Pergunta 3" }),
+      tabs.getByRole("button", { name: "Question 3" }),
     ).not.toHaveAttribute("data-done")
     blurActive()
   },
 }
 
-/* Sem a pergunta da vez, a seguinte toma o lugar e foi vista: de volta ao Objetivo, o Prazo respondido sai riscado, e a do tom, não. */
+/* Without the current question, the next takes its place and was seen: back on Goal, the answered Deadline is struck through; the tone one isn't. */
 export const QuestionsDropCurrent: Story = {
-  name: "Pergunta da vez tirada",
+  name: "Current question removed",
   args: {
     questions: [goal, budget, deadline, tone],
     defaultIndex: 1,
     defaultValue: {
-      prazo: { fields: { fim: "2026-12-24" } },
-      tom: { choices: ["divertido"] },
+      deadline: { fields: { end: "2026-12-24" } },
+      tone: { choices: ["playful"] },
     },
   },
   render: (args) => <DropDemo {...args} drop={budget.id} />,
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Tirar uma pergunta" }),
+      canvas.getByRole("button", { name: "Remove a question" }),
     )
-    const tabs = within(canvas.getByRole("group", { name: "Perguntas" }))
-    await expect(tabs.getByRole("button", { name: "Prazo" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    )
-    await expect(canvas.getByText("2 de 3")).toBeVisible()
-    await userEvent.click(tabs.getByRole("button", { name: "Objetivo" }))
-    const prazo = tabs.getByRole("button", { name: /^Prazo/ })
-    await expect(prazo).toHaveAttribute("data-done", "true")
-    await expect(prazo).toHaveAccessibleName(/respondida$/)
+    const tabs = within(canvas.getByRole("group", { name: "Questions" }))
     await expect(
-      tabs.getByRole("button", { name: "Pergunta 3" }),
+      tabs.getByRole("button", { name: "Deadline" }),
+    ).toHaveAttribute("aria-pressed", "true")
+    await expect(canvas.getByText("2 of 3")).toBeVisible()
+    await userEvent.click(tabs.getByRole("button", { name: "Goal" }))
+    const deadline = tabs.getByRole("button", { name: /^Deadline/ })
+    await expect(deadline).toHaveAttribute("data-done", "true")
+    await expect(deadline).toHaveAccessibleName(/answered$/)
+    await expect(
+      tabs.getByRole("button", { name: "Question 3" }),
     ).not.toHaveAttribute("data-done")
     blurActive()
   },
 }
 
-/* A lista vazia (o briefing carregando, a última pergunta respondida) não quebra: nada aparece. */
+/* An empty list (the briefing loading, the last question answered) doesn't break: nothing shows. */
 export const NoQuestions: Story = {
-  name: "Sem perguntas",
+  name: "No questions",
   args: { questions: [] },
   play: async ({ canvasElement }) => {
     await expect(
@@ -789,19 +777,17 @@ export const NoQuestions: Story = {
   },
 }
 
-/* Compacta, sem a faixa: o erro do envio aparece embaixo da pergunta e o leitor de tela ouve. */
+/* Compact, without the banner: the sending error shows below the question and the screen reader hears it. */
 export const CompactError: Story = {
-  name: "Compacta, com erro ao enviar",
+  name: "Compact, with a sending error",
   args: {
     density: "compact",
     questions: [tone],
-    defaultValue: { tom: { choices: ["divertido"] } },
-    error: "Não deu para enviar a resposta. Tente de novo.",
+    defaultValue: { tone: { choices: ["playful"] } },
+    error: "Couldn't send the answer. Try again.",
   },
   play: async ({ canvas, canvasElement }) => {
-    const error = canvas.getByText(
-      "Não deu para enviar a resposta. Tente de novo.",
-    )
+    const error = canvas.getByText("Couldn't send the answer. Try again.")
     await expect(error).toBeVisible()
     await expect(error.parentElement).toHaveAttribute("aria-live", "polite")
     await expect(
@@ -810,17 +796,17 @@ export const CompactError: Story = {
   },
 }
 
-/* Dois toques no mesmo tique (um leitor de tela, uma automação): o segundo não apaga o primeiro. */
+/* Two taps in the same tick (a screen reader, an automation): the second doesn't erase the first. */
 export const SameTick: Story = {
-  name: "Dois toques no mesmo instante",
+  name: "Two taps at the same instant",
   args: {
     questions: [
       {
-        id: "posicionamentos",
-        prompt: "Em quais posicionamentos o anúncio aparece?",
+        id: "placements",
+        prompt: "Which placements should the ad appear in?",
         kind: "multiple",
         options: [
-          { value: "feed-ig", label: "Feed do Instagram" },
+          { value: "feed-ig", label: "Instagram feed" },
           { value: "stories", label: "Stories" },
           { value: "reels", label: "Reels" },
         ],
@@ -828,33 +814,33 @@ export const SameTick: Story = {
     ],
   },
   play: async ({ canvas, args }) => {
-    const feed = canvas.getByRole("button", { name: /Feed do Instagram/ })
+    const feed = canvas.getByRole("button", { name: /Instagram feed/ })
     const reels = canvas.getByRole("button", { name: /Reels/ })
     feed.click()
     reels.click()
     await waitFor(() => expect(reels).toHaveAttribute("aria-pressed", "true"))
     await expect(feed).toHaveAttribute("aria-pressed", "true")
     await expect(args.onValueChange).toHaveBeenLastCalledWith({
-      posicionamentos: { choices: ["feed-ig", "reels"] },
+      placements: { choices: ["feed-ig", "reels"] },
     })
     blurActive()
   },
 }
 
-/* O valor segue o pt-BR: sinal e ponto decimal dão erro e o blur não os apaga, em vez de virar 50,00 e 15. */
+/* The amount follows en-US: a sign or a decimal comma gives an error and blur keeps it, instead of turning into 50.00 and 15. */
 export const FieldsFormat: Story = {
-  name: "Campos recusam sinal e ponto decimal",
+  name: "Fields reject a sign and a decimal comma",
   args: {
     questions: [
       {
-        id: "verba",
-        prompt: "Verba e criativos",
+        id: "budget",
+        prompt: "Budget and creatives",
         kind: "fields",
         fields: [
-          { id: "diario", label: "Orçamento diário", type: "money", min: 6 },
+          { id: "daily", label: "Daily budget", type: "money", min: 6 },
           {
-            id: "criativos",
-            label: "Criativos por conjunto",
+            id: "creatives",
+            label: "Creatives per ad set",
             type: "number",
             min: 1,
             max: 20,
@@ -864,65 +850,65 @@ export const FieldsFormat: Story = {
     ],
   },
   play: async ({ canvas, args }) => {
-    const money = canvas.getByRole("textbox", { name: "Orçamento diário" })
+    const money = canvas.getByRole("textbox", { name: "Daily budget" })
     const count = canvas.getByRole("textbox", {
-      name: "Criativos por conjunto",
+      name: "Creatives per ad set",
     })
-    const send = canvas.getByRole("button", { name: "Responder" })
+    const send = canvas.getByRole("button", { name: "Answer" })
     await userEvent.type(money, "-50")
     await userEvent.tab()
     await expect(money).toHaveValue("-50")
     await expect(money).toHaveAttribute("aria-invalid", "true")
     await expect(
-      canvas.getByText("Use só números, como 1.200,00"),
+      canvas.getByText("Use numbers only, such as 1,200.00"),
     ).toBeVisible()
-    await userEvent.type(count, "1.5")
+    await userEvent.type(count, "1,5")
     await userEvent.tab()
-    await expect(count).toHaveValue("1.5")
+    await expect(count).toHaveValue("1,5")
     await expect(count).toHaveAttribute("aria-invalid", "true")
     await expect(send).toHaveAttribute("aria-disabled", "true")
     await userEvent.clear(money)
-    await userEvent.type(money, "1.200,5")
+    await userEvent.type(money, "1,200.5")
     await userEvent.clear(count)
     await userEvent.type(count, "3{Enter}")
     await expect(args.onSubmit).toHaveBeenCalledWith({
-      verba: { fields: { diario: "1.200,50", criativos: "3" } },
+      budget: { fields: { daily: "1,200.50", creatives: "3" } },
     })
     blurActive()
   },
 }
 
-/* O Enter que fecha a composição do IME (japonês, chinês, coreano) fica no texto; o seguinte responde. */
+/* The Enter that closes the IME composition (Japanese, Chinese, Korean) stays in the text; the next one answers. */
 export const ImeEnter: Story = {
-  name: "Enter do IME não responde",
+  name: "IME Enter doesn't answer",
   args: {
     questions: [
       {
-        id: "evitar",
-        prompt: "Algum público que a campanha deve evitar?",
+        id: "avoid",
+        prompt: "Any audience the campaign should avoid?",
         kind: "text",
       },
     ],
   },
   play: async ({ canvas, args }) => {
-    const field = canvas.getByRole("textbox", { name: "Sua resposta" })
+    const field = canvas.getByRole("textbox", { name: "Your answer" })
     await userEvent.type(field, "東京")
     fireEvent.keyDown(field, { key: "Enter", isComposing: true })
     await expect(args.onSubmit).not.toHaveBeenCalled()
     fireEvent.keyDown(field, { key: "Enter" })
     await expect(args.onSubmit).toHaveBeenCalledWith({
-      evitar: { text: "東京" },
+      avoid: { text: "東京" },
     })
     blurActive()
   },
 }
 
-/* Um pedido que volta com a conversa passa `announce={false}` e não é lido de novo. */
+/* A request that comes back with the conversation passes `announce={false}` and is not read again. */
 export const Restored: Story = {
-  name: "Restaurado com a conversa",
+  name: "Restored with the conversation",
   args: { announce: false },
   play: async ({ canvas }) => {
-    const banner = canvas.getByRole("region", { name: "Pergunta" })
+    const banner = canvas.getByRole("region", { name: "Question" })
     await new Promise((resolve) => window.setTimeout(resolve, 400))
     await expect(
       banner.querySelector("[data-slot=request-banner-announcer]")?.textContent,

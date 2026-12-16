@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "arriving",
       title: "Images arriving one at a time",
       description:
-        '`status="generating"` shows the header with "2 de 4 prontas", and each image follows its own `state` and `progress`. When all of them settle, a screen reader hears "4 imagens prontas".',
+        '`status="generating"` shows the header with "2 of 4 ready", and each image follows its own `state` and `progress`. When all of them settle, a screen reader hears "4 images ready".',
     },
     {
       id: "fix-one",
@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "out-of-credits",
       title: "Out of credits",
       description:
-        '`status="no-credits"` explains the `reason` and offers "Gerar 2 imagens" from `affordable`, plus "Ver planos". After that button, focus goes to the first tile.',
+        '`status="no-credits"` explains the `reason` and offers "Generate 2 images" from `affordable`, plus "View plans". After that button, focus goes to the first tile.',
     },
   ],
   api: [
@@ -43,12 +43,12 @@ export const guide: Guide = {
             {
               name: "queued",
               description:
-                'Only the header, "Na fila: 4 imagens · 4:5", with `queueAhead` and "Cancelar" for `onCancel`.',
+                'Only the header, "Queued: 4 images · 4:5", with `queueAhead` and "Cancel" for `onCancel`.',
             },
             {
               name: "generating",
               description:
-                'The header "Gerando 4 imagens · 4:5", with how many are ready, over the grid.',
+                'The header "Generating 4 images · 4:5", with how many are ready, over the grid.',
             },
             {
               name: "ready",
@@ -58,12 +58,12 @@ export const guide: Guide = {
             {
               name: "blocked",
               description:
-                'The policy refused it: "Não gerou as 4 imagens", the `reason` and "Editar pedido" for `onEditPrompt`.',
+                'The policy refused it: "Didn\'t generate 4 images", the `reason` and "Edit request" for `onEditPrompt`.',
             },
             {
               name: "no-credits",
               description:
-                '"Faltam créditos de imagem", the `reason`, "Gerar N imagens" with `affordable` and "Ver planos".',
+                '"Not enough image credits", the `reason`, "Generate N images" with `affordable` and "View plans".',
             },
           ],
         },
@@ -78,7 +78,7 @@ export const guide: Guide = {
           name: "prompt",
           type: "string",
           description:
-            'The request, in the prompt line of a ready block: "Gerado com: … · 4:5 · 4 imagens".',
+            'The request, in the prompt line of a ready block: "Generated with: … · 4:5 · 4 images".',
         },
         {
           name: "count",
@@ -89,7 +89,7 @@ export const guide: Guide = {
         {
           name: "queueAhead",
           type: "number",
-          description: 'While `queued`: "1 pedido na frente".',
+          description: 'While `queued`: "1 request ahead".',
         },
         {
           name: "reason",
@@ -101,13 +101,13 @@ export const guide: Guide = {
           name: "credits",
           type: "{ used: number; left: number }",
           description:
-            'The footer\'s "Usou 4 créditos · restam 36". With a failed image, it adds that the failed one does not count.',
+            'The footer\'s "Used 4 credits · 36 left". With a failed image, it adds that the failed one does not count.',
         },
         {
           name: "affordable",
           type: "number",
           description:
-            'While `no-credits`, how many images the credits left can pay. Above 0, it adds "Gerar N imagens".',
+            'While `no-credits`, how many images the credits left can pay. Above 0, it adds "Generate N images".',
         },
         {
           name: "defaultSelected",
@@ -152,34 +152,34 @@ export const guide: Guide = {
           name: "onUse",
           type: "(ids: string[]) => void",
           description:
-            'Adds the footer button, named after the choice: "Usar 1 no post" or "Usar 2 no carrossel". It is disabled while nothing is selected.',
+            'Adds the footer button, named after the choice: "Use 1 in the post" or "Use 2 in the carousel". It is disabled while nothing is selected.',
         },
         {
           name: "onRedo",
           type: "(id: string) => void",
           description:
-            '"Refazer", on the tile and in the viewer. Set the image to `redoing`, then add the new take to `versions`.',
+            '"Redo", on the tile and in the viewer. Set the image to `redoing`, then add the new take to `versions`.',
         },
         {
           name: "onVariations",
           type: "(id: string) => void",
-          description: '"Variações", on the tile and in the viewer.',
+          description: '"Variations", on the tile and in the viewer.',
         },
         {
           name: "onUpscale",
           type: "(id: string) => void",
           description:
-            '"Ampliar 2x", on the tile and in the viewer. Set the image to `upscaling`, then fill `upscaled`.',
+            '"Upscale 2x", on the tile and in the viewer. Set the image to `upscaling`, then fill `upscaled`.',
         },
         {
           name: "onDownload",
           type: "(id: string) => void",
-          description: '"Baixar", on the tile and in the viewer.',
+          description: '"Download", on the tile and in the viewer.',
         },
         {
           name: "onRetry",
           type: "(id: string) => void",
-          description: '"Tentar de novo", on a failed tile.',
+          description: '"Try again", on a failed tile.',
         },
         {
           name: "onVersionChange",
@@ -191,29 +191,29 @@ export const guide: Guide = {
           name: "onAltChange",
           type: "(id: string, alt: string, version?: number) => void",
           description:
-            'Adds "Editar texto alternativo" to the viewer. On an image with `versions`, `version` says which take the text belongs to.',
+            'Adds "Edit alt text" to the viewer. On an image with `versions`, `version` says which take the text belongs to.',
         },
         {
           name: "onEditPrompt",
           type: "() => void",
           description:
-            '"Editar pedido", in the prompt line and while `blocked`.',
+            '"Edit request", in the prompt line and while `blocked`.',
         },
         {
           name: "onCancel",
           type: "() => void",
-          description: '"Cancelar", while `queued`.',
+          description: '"Cancel", while `queued`.',
         },
         {
           name: "onGenerateAffordable",
           type: "() => void",
           description:
-            '"Gerar N imagens", while `no-credits` with `affordable` above 0.',
+            '"Generate N images", while `no-credits` with `affordable` above 0.',
         },
         {
           name: "onSeePlans",
           type: "() => void",
-          description: '"Ver planos", while `no-credits`.',
+          description: '"View plans", while `no-credits`.',
         },
         {
           name: "className",
@@ -256,26 +256,26 @@ export const guide: Guide = {
             },
             {
               name: "queued",
-              description: '"Na fila" over a shimmer.',
+              description: '"Queued" over a shimmer.',
             },
             {
               name: "generating",
-              description: '"Gerando" over a shimmer, with the `progress` bar.',
+              description:
+                '"Generating" over a shimmer, with the `progress` bar.',
             },
             {
               name: "redoing",
-              description:
-                '"Refazendo" over a shimmer that covers the old take.',
+              description: '"Redoing" over a shimmer that covers the old take.',
             },
             {
               name: "upscaling",
               description:
-                '"Ampliando 2x" over the image, which still opens and can be selected in the viewer.',
+                '"Upscaling 2x" over the image, which still opens and can be selected in the viewer.',
             },
             {
               name: "failed",
               description:
-                '"Não deu para gerar", with "Tentar de novo" for `onRetry`.',
+                '"Couldn\'t generate", with "Try again" for `onRetry`.',
             },
           ],
         },
@@ -301,12 +301,12 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Each tile is a group named "Imagem 2 de 4" plus its state, such as ", selecionada" or ", gerando". A ready tile is described by "Espaço seleciona, Enter amplia."',
+    'Each tile is a group named "Image 2 of 4" plus its state, such as ", selected" or ", generating". A ready tile is described by "Space selects, Enter enlarges."',
     "Only one tile is in the Tab order. The arrow keys move across the grid by row and column, Space selects and Enter opens the viewer; the tile's buttons follow in the Tab order.",
-    'The buttons carry the image number in their names, such as "Selecionar imagem 2", a toggle with `aria-pressed`, and "Refazer imagem 2", with a short tooltip.',
-    'When everything settles, a live region says "4 imagens prontas", or "3 imagens prontas, 1 falhou".',
-    'If "Refazer", "Ampliar 2x" or "Tentar de novo" leaves because the image changed state, focus stays on its tile. After "Gerar N imagens", focus moves to the first tile.',
-    'The viewer is a dialog named "Imagens geradas", with "Selecionar", the actions and the version switcher, which announces "Versão 2 de 3".',
+    'The buttons carry the image number in their names, such as "Select image 2", a toggle with `aria-pressed`, and "Redo image 2", with a short tooltip.',
+    'When everything settles, a live region says "4 images ready", or "3 images ready, 1 failed".',
+    'If "Redo", "Upscale 2x" or "Try again" leaves because the image changed state, focus stays on its tile. After "Generate N images", focus moves to the first tile.',
+    'The viewer is a dialog named "Generated images", with "Select", the actions and the version switcher, which announces "Version 2 of 3".',
     "With reduced motion, the shimmer stops, and the progress bar and the action bar change without transitions.",
   ],
 }

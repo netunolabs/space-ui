@@ -1,5 +1,5 @@
-// O lado TypeScript do comments.py: lê caminhos na entrada e escreve uma linha JSON por arquivo.
-// Os offsets são code points, para o Python fatiar o mesmo texto.
+// The TypeScript side of comments.py: reads paths from stdin and writes one JSON line per file.
+// Offsets are code points, so that Python slices the same text.
 const fs = require("node:fs")
 const path = require("node:path")
 
@@ -9,7 +9,7 @@ try {
   ts = require(require.resolve("typescript", { paths: [root] }))
 } catch {
   process.stderr.write(
-    "o typescript não está em node_modules: rode `just install`\n",
+    "typescript is not in node_modules: run `just install`\n",
   )
   process.exit(3)
 }
@@ -60,7 +60,7 @@ function leaves(sf, visit) {
   walk(sf)
 }
 
-// O texto que o React renderiza: as regras do cleanJSXElementLiteralChild do Babel.
+// The text React renders: the rules of Babel's cleanJSXElementLiteralChild.
 function jsxText(raw) {
   const lines = raw.split(/\r\n|\n|\r/)
   let last = 0

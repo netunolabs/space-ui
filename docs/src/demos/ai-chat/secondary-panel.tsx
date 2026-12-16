@@ -16,27 +16,27 @@ import {
 } from "@/components/ui/ai-chat/side-panel"
 
 const caption =
-  "Presente pronto e sem correria: o Kit Natal Lumi chega em até 3 dias úteis e já vai embalado. Garanta o seu pelo link da bio, que o estoque é limitado."
+  "A gift that's ready, with no rush: the Lumi Holiday Kit arrives within 3 business days, already wrapped. Get yours through the link in bio, as stock is limited."
 
-const hashtags = "#KitNatal #PresenteDeNatal #LumiCosméticos"
+const hashtags = "#HolidayKit #HolidayGift #LumiCosmetics"
 
 const photo = {
   src: "/scenery/kanab-canyon.jpg",
-  alt: "Foto 1 de 4 do carrossel do Kit Natal",
+  alt: "Slide 1 of 4 in the Holiday Kit carousel",
   width: 690,
   height: 800,
 }
 
 const reach = [
-  { label: "Alcance previsto", value: `${formatCompact(12_400)} contas` },
-  { label: "Melhor horário", value: "sex, 18h" },
-  { label: "Engajamento médio", value: formatPercent(4.8) },
+  { label: "Expected reach", value: `${formatCompact(12_400)} accounts` },
+  { label: "Best time", value: "Fri, 18:00" },
+  { label: "Average engagement", value: formatPercent(4.8) },
 ]
 
 const panelItems: SidePanelItem[] = [
   {
     value: "post",
-    label: "Post do Kit Natal",
+    label: "Holiday Kit post",
     icon: IconPhoto,
     content: (
       <>
@@ -54,7 +54,7 @@ const panelItems: SidePanelItem[] = [
   },
   {
     value: "metrics",
-    label: "Métricas",
+    label: "Metrics",
     icon: IconChartBar,
     content: (
       <dl className="grid gap-2">
@@ -73,13 +73,13 @@ function PostReply() {
   const { show } = useSidePanel()
   return (
     <ConversationColumn
-      label="Conversa com Community manager"
+      label="Conversation with Community manager"
       initialScroll="top"
     >
       <AgentMessage agentName="Community manager">
-        <p>A legenda responde as duas dúvidas dos comentários:</p>
+        <p>The caption answers the two questions from the comments:</p>
         <PostPreview
-          handle="lumicosmeticos"
+          handle="lumicosmetics"
           onOpenPanel={show}
           media={[photo]}
           formats={["feed"]}
@@ -100,8 +100,8 @@ export default function SecondaryPanelDemo() {
         panel={<SidePanel items={panelItems} />}
       >
         <AgentHeader
-          agent={{ name: "Community manager", hue: "urano" }}
-          title="Legendas de Natal"
+          agent={{ name: "Community manager", hue: "uranus" }}
+          title="Holiday captions"
           folded={false}
         />
         <PostReply />

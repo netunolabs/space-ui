@@ -7,7 +7,7 @@ import {
   type WorkStatus,
 } from "@/components/ui/ai-chat/user-message"
 
-const followUp = "Coloca também o cupom NATAL10 na terceira opção."
+const followUp = "Add the HOLIDAY10 coupon to the third option too."
 
 export default function UserMessageDuringWork() {
   const [status, setStatus] = useState<WorkStatus>("joining")
@@ -20,7 +20,7 @@ export default function UserMessageDuringWork() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-4">
       <AgentMessage agentName="Community manager" streaming>
-        <p>Escrevendo as três opções de legenda para o carrossel…</p>
+        <p>Writing the three caption options for the carousel…</p>
       </AgentMessage>
       <UserMessage
         text={followUp}

@@ -45,21 +45,22 @@ const levels: Record<
 > = {
   ask: {
     icon: IconShieldCheck,
-    short: "Pede aprovação",
-    title: "Pede aprovação",
-    description: "Pergunta antes de publicar, responder ou gastar",
+    short: "Asks for approval",
+    title: "Asks for approval",
+    description: "Asks before it publishes, replies or spends",
   },
   reply: {
     icon: IconMessageCircle,
-    short: "Responde sozinho",
-    title: "Responde comentários sozinho",
-    description: "Publicar e gastar continuam pedindo aprovação",
+    short: "Replies on its own",
+    title: "Replies to comments on its own",
+    description: "Publishing and spending still ask for approval",
   },
   solo: {
     icon: IconAlertTriangle,
-    short: "Age sozinho",
-    title: "Age sozinho",
-    description: "Publica e ajusta orçamento até o limite, sem perguntar",
+    short: "Acts on its own",
+    title: "Acts on its own",
+    description:
+      "Publishes and adjusts the budget up to the limit, without asking",
   },
 }
 
@@ -71,26 +72,26 @@ type AutonomyPickerProps = {
   value?: AutonomyLevel
   defaultValue?: AutonomyLevel
   onValueChange?: (value: AutonomyLevel) => void
-  /** Nome do agente, com artigo, na confirmação de agir sozinho: "a Mídia paga". */
+  /** The agent's name in the confirmation for acting on its own: "Paid media". */
   agentName?: string
-  /** Teto diário de gasto sem perguntar, em reais. */
+  /** Daily spend cap without asking, in dollars. */
   dailyLimit?: number
-  /** O modo planejamento trava o seletor em "Planejando". */
+  /** Plan mode locks the picker on "Planning". */
   planning?: boolean
-  /** Com texto, o seletor fica desabilitado e o tooltip diz por quê. */
+  /** With text, the picker is disabled and the tooltip says why. */
   disabledReason?: string
   confirmTitle?: string
   confirmDescription?: string
   confirmLabel?: string
-  /** `auto` abre o menu como folha em tela pequena de toque. */
+  /** `auto` opens the menu as a sheet on small touch screens. */
   presentation?: MenuPresentation
   className?: string
-  /** Classes do menu (ou da folha), como a largura da folha num quadro de celular. */
+  /** Classes for the menu (or the sheet), such as the sheet width inside a phone frame. */
   contentClassName?: string
 }
 
 function lower(text: string) {
-  return text.charAt(0).toLocaleLowerCase("pt-BR") + text.slice(1)
+  return text.charAt(0).toLocaleLowerCase("en-US") + text.slice(1)
 }
 
 function TriggerFace({
@@ -115,7 +116,7 @@ function TriggerFace({
   )
 }
 
-/* Travado ou sem permissão: continua focável para o tooltip dizer o motivo. */
+/* Locked or without permission: still focusable so the tooltip can say why. */
 function LockedTrigger({
   label,
   reason,
@@ -159,15 +160,15 @@ function LockedTrigger({
   )
 }
 
-/* O texto padrão não tem gênero; quem quer a concordância com o agente passa o próprio texto. */
+/* The default text fits any agent; to word it differently, pass your own text. */
 function confirmCopy(agentName?: string, dailyLimit?: number) {
   const limit =
     dailyLimit === undefined
-      ? "até o limite"
-      : `até ${formatCurrency(dailyLimit)} por dia`
+      ? "up to the limit"
+      : `up to ${formatCurrency(dailyLimit)} a day`
   return {
-    title: `Deixar ${agentName ?? "o agente"} agir sem perguntar?`,
-    description: `Vai publicar e ajustar o orçamento ${limit} sem perguntar. Cada ação deixa um recibo na conversa, com desfazer.`,
+    title: `Let ${agentName ?? "the agent"} act without asking?`,
+    description: `It will publish and adjust the budget ${limit} without asking. Each action leaves a receipt in the conversation, with undo.`,
   }
 }
 
@@ -192,7 +193,7 @@ function AutonomyMenu({
           <Button
             variant="ghost"
             size="xs"
-            aria-label={`Autonomia: ${lower(level.short)}`}
+            aria-label={`Autonomy: ${lower(level.short)}`}
             data-slot="autonomy-picker"
             data-level={current}
             className={cn(
@@ -218,7 +219,7 @@ function AutonomyMenu({
       >
         <MenuGroup>
           <MenuGroupLabel className="px-2 pt-1.5 pb-1 leading-4">
-            O que o agente pode fazer sozinho
+            What the agent can do on its own
           </MenuGroupLabel>
           <MenuRadioGroup
             value={current}
@@ -254,7 +255,7 @@ function AutonomyPicker({
   disabledReason,
   confirmTitle,
   confirmDescription,
-  confirmLabel = "Deixar agir sem perguntar",
+  confirmLabel = "Let it act without asking",
   presentation = "auto",
   className,
   contentClassName,
@@ -272,13 +273,13 @@ function AutonomyPicker({
     return (
       <LockedTrigger
         planning
-        label="Autonomia travada: planejando"
-        reason="Saia do modo planejamento para mudar"
+        label="Autonomy locked: planning"
+        reason="Leave plan mode to change it"
         className={className}
       >
         <TriggerFace
           icon={IconListCheck}
-          label="Planejando"
+          label="Planning"
           end={
             <IconLock
               aria-hidden="true"
@@ -292,7 +293,7 @@ function AutonomyPicker({
   if (disabledReason)
     return (
       <LockedTrigger
-        label={`Autonomia: ${lower(level.short)}`}
+        label={`Autonomy: ${lower(level.short)}`}
         reason={disabledReason}
         className={className}
       >

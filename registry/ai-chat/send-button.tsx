@@ -32,18 +32,18 @@ type SendOption = "now" | "later" | "draft"
 type SendMode = "send" | "queue" | "sending" | "stop"
 
 type SendButtonProps = {
-  /** Há texto ou anexo no rascunho. */
+  /** There is text or an attachment in the draft. */
   hasDraft?: boolean
-  /** O agente está trabalhando: sem rascunho o botão vira parar; com rascunho, enfileira. */
+  /** The agent is working: without a draft the button becomes stop; with a draft, it queues. */
   working?: boolean
-  /** Há um pedido esperando resposta: o que se envia vai depois dela. */
+  /** A request is waiting for an answer: whatever is sent goes after it. */
   pendingRequest?: boolean
   sending?: boolean
-  /** Anexos ainda subindo: o envio espera por eles. Vai junto do `canSubmit={false}` do Composer. */
+  /** Attachments still uploading: sending waits for them. Goes with the Composer's `canSubmit={false}`. */
   uploading?: boolean
-  /** A dica do parar, como "Parar a Mídia paga". */
+  /** The stop tooltip, such as "Stop Paid media". */
   stopHint?: string
-  /** Celular: 40px, sem o segmento das opções; segurar o botão abre as opções numa folha. */
+  /** Phone: 40px, without the options segment; holding the button opens the options in a sheet. */
   touch?: boolean
   onSend?: () => void
   onStop?: () => void
@@ -51,7 +51,7 @@ type SendButtonProps = {
   menuOpen?: boolean
   defaultMenuOpen?: boolean
   onMenuOpenChange?: (open: boolean) => void
-  /** Para onde o foco vai quando o menu fecha. No Composer, o editor depois de uma escolha. */
+  /** Where the focus goes when the menu closes. In the Composer, the editor after a choice. */
   finalFocus?: React.ComponentProps<typeof MenuContent>["finalFocus"]
   className?: string
 }
@@ -76,34 +76,34 @@ type LookInput = Pick<
 
 function lookOf(input: LookInput): Look {
   const { hasDraft, working, pendingRequest, sending, uploading } = input
-  if (sending) return { mode: "sending", label: "Enviando", hint: "Enviando…" }
+  if (sending) return { mode: "sending", label: "Sending", hint: "Sending…" }
   if (working && !hasDraft)
-    return { mode: "stop", label: "Parar", hint: input.stopHint ?? "Parar" }
+    return { mode: "stop", label: "Stop", hint: input.stopHint ?? "Stop" }
   if (uploading)
     return {
       mode: "send",
-      label: "Enviar. Esperando os anexos",
-      hint: "Enviando anexos…",
+      label: "Send. Waiting for the attachments",
+      hint: "Sending attachments…",
       disabled: true,
     }
   if (!hasDraft)
     return {
       mode: "send",
-      label: "Enviar",
-      hint: "Escreva uma mensagem",
+      label: "Send",
+      hint: "Write a message",
       disabled: true,
     }
   if (pendingRequest || working) {
     const hint = pendingRequest
-      ? "Enviar depois que você responder o pedido (Enter)"
-      : `Enviar quando terminar (Enter) · ${input.nowKeys} para mandar agora`
+      ? "Send after you answer the request (Enter)"
+      : `Send when it finishes (Enter) · ${input.nowKeys} to send now`
     const keys = "enter mod+enter"
-    return { mode: "queue", label: "Enviar quando terminar", hint, keys }
+    return { mode: "queue", label: "Send when it finishes", hint, keys }
   }
   return {
     mode: "send",
-    label: "Enviar",
-    hint: "Enviar (Enter)",
+    label: "Send",
+    hint: "Send (Enter)",
     keys: "enter",
   }
 }
@@ -156,13 +156,13 @@ function SendMenu({
     >
       <MenuTrigger
         render={<Button size="icon-sm" data-slot="send-options" />}
-        aria-label="Mais opções de envio"
+        aria-label="More send options"
         inert={!split}
         tabIndex={split ? undefined : -1}
         onMouseDown={keepEditorFocus}
         className={cn(
           "h-8 w-0 overflow-hidden rounded-l-none rounded-r-md shadow-[inset_1px_0_0_color-mix(in_oklab,var(--primary-foreground)_16%,transparent)] transition-[width,background-color] duration-150 ease-out reduced-motion:transition-none",
-          "data-open:bg-[color-mix(in_oklab,var(--primary)_86%,var(--preto))] [&_svg]:opacity-60 hover:[&_svg]:opacity-100 data-open:[&_svg]:opacity-100",
+          "data-open:bg-[color-mix(in_oklab,var(--primary)_86%,var(--black))] [&_svg]:opacity-60 hover:[&_svg]:opacity-100 data-open:[&_svg]:opacity-100",
           split && "w-5",
         )}
       >
@@ -180,17 +180,17 @@ function SendMenu({
         {working && (
           <MenuItem value="now" className={menuItem}>
             <IconCornerDownRight />
-            Mandar agora para o trabalho
+            Send now to the running work
             {!sheet && <Kbd className="ml-auto">{nowKeys}</Kbd>}
           </MenuItem>
         )}
         <MenuItem value="later" className={menuItem}>
           <IconCalendarTime />
-          Enviar depois…
+          Send later…
         </MenuItem>
         <MenuItem value="draft" className={menuItem}>
           <IconBookmark />
-          Salvar como rascunho
+          Save as draft
         </MenuItem>
       </MenuContent>
     </Menu>
@@ -200,8 +200,8 @@ function SendMenu({
 const HOLD_MS = 500
 const HOLD_SLOP = 10
 
-/* Segurar no toque abre as opções e o clique do fim não envia. Ele pode não vir: toque ou
-   tecla novos zeram a marca, mesmo sem o segurar. */
+/* Holding on touch opens the options and the final click doesn't send. It may not come: a new
+   touch or key clears the mark, even without the hold. */
 function useLongPress(enabled: boolean, onHold: () => void) {
   const timer = React.useRef(0)
   const origin = React.useRef<{ x: number; y: number } | null>(null)
@@ -262,7 +262,7 @@ function mainButtonProps(look: Look, keys: string, touch?: boolean) {
   }
 }
 
-/* Desabilitado, continua focável (aria-disabled) para a dica dizer o motivo; apertá-lo anuncia o motivo. */
+/* Disabled, it stays focusable (aria-disabled) so the tooltip gives the reason; pressing it announces the reason. */
 function SendButton({
   touch,
   onSend,

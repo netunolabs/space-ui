@@ -10,28 +10,28 @@ const initial: CreativeVariation[] = [
   {
     id: "a",
     label: "A",
-    angle: "emoção",
-    headline: "Presente que cuida",
-    text: "O Kit Natal Lumi reúne sérum, hidratante e máscara facial numa caixa pronta para presentear.",
-    cta: "Comprar agora",
+    angle: "emotion",
+    headline: "A gift that cares",
+    text: "The Lumi Holiday Kit brings serum, moisturizer and face mask together in a box ready to give.",
+    cta: "Buy now",
   },
   {
     id: "b",
     label: "B",
-    angle: "preço",
-    headline: "Kit Natal com 20% off",
-    text: "Sérum, hidratante e máscara facial por R$ 159,90 até domingo. Frete grátis acima de R$ 150.",
-    cta: "Comprar agora",
-    changes: ["20% off", "R$ 159,90 até domingo"],
+    angle: "price",
+    headline: "Holiday Kit 20% off",
+    text: "Serum, moisturizer and face mask for $159.90 until Sunday. Free shipping over $150.",
+    cta: "Buy now",
+    changes: ["20% off", "$159.90 until Sunday"],
   },
   {
     id: "c",
     label: "C",
-    angle: "urgência",
-    headline: "Chega antes do Natal",
-    text: "Peça até 20 de dezembro e receba em 2 dias úteis nas capitais. Kit Natal Lumi, pronto para presentear.",
-    cta: "Comprar agora",
-    changes: ["Chega antes do Natal", "em 2 dias úteis"],
+    angle: "urgency",
+    headline: "Arrives before the holidays",
+    text: "Order by December 20 and get it in 2 business days in state capitals. Lumi Holiday Kit, ready to give.",
+    cta: "Buy now",
+    changes: ["Arrives before the holidays", "in 2 business days"],
   },
 ]
 
@@ -58,7 +58,7 @@ export default function CreativeVariantsDemo() {
       ),
     )
 
-  // O botão de refazer todas segue ligado durante a geração; quem já gera fica de fora.
+  // The redo all button stays on during generation; the ones already generating are left out.
   const regenerate = (ids: string[], shorter = false) => {
     const idle = variations
       .filter((item) => ids.includes(item.id) && !item.generating)
@@ -98,7 +98,7 @@ export default function CreativeVariantsDemo() {
       test={
         testIds.length > 0
           ? {
-              summary: `Teste A/B criado no Meta Ads: ${labels.join(" e ")}, ${formatCurrency(40, { cents: false })} por dia, até ${formatDay("2026-12-17")}.`,
+              summary: `A/B test created in Meta Ads: ${labels.join(" and ")}, ${formatCurrency(40, { cents: false })} a day, until ${formatDay("2026-12-17")}.`,
             }
           : undefined
       }

@@ -13,8 +13,9 @@ import { Composer } from "./composer"
 import { ComposerMenu } from "./composer-menu"
 import { type ModelOption, ModelPicker } from "./model-picker"
 
-const LABEL = "Mensagem para Mídia paga"
-const PLACEHOLDER = "Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+const LABEL = "Message to Paid media"
+const PLACEHOLDER =
+  "Ask Paid media for something. Use @ to mention campaigns and posts"
 
 const models: ModelOption[] = [{ value: "opus-5.5", name: "Opus 5.5" }]
 
@@ -48,13 +49,13 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const plus = () => screen.getByRole("button", { name: "Adicionar ao pedido" })
+const plus = () => screen.getByRole("button", { name: "Add to the request" })
 const field = () =>
   screen.getByRole("textbox", { name: LABEL }) as HTMLTextAreaElement
 
-/* Enter abre pelo teclado; Esc fecha e devolve o foco ao "+" (só uma escolha leva ao editor). */
+/* Enter opens it from the keyboard; Esc closes and returns focus to the "+" (only a choice goes to the editor). */
 export const Idle: Story = {
-  name: "Parado",
+  name: "Stopped",
   play: async () => {
     await expect(plus()).toHaveAttribute("data-slot", "composer-menu")
     await expect(plus()).toHaveAttribute("aria-haspopup", "menu")
@@ -64,7 +65,7 @@ export const Idle: Story = {
     await screen.findByRole("menu")
     await waitFor(() =>
       expect(
-        screen.getByRole("menuitem", { name: "Anexar arquivo" }),
+        screen.getByRole("menuitem", { name: "Attach file" }),
       ).toHaveFocus(),
     )
     await userEvent.keyboard("{Escape}")
@@ -74,43 +75,43 @@ export const Idle: Story = {
   },
 }
 
-/* Citar põe @ no cursor; briefing e plano começam o pedido com o comando. */
+/* Mention puts @ at the cursor; briefing and plan start the request with the command. */
 export const Open: Story = {
-  name: "Aberto",
+  name: "Open",
   play: async ({ args }) => {
     await userEvent.click(field())
-    await userEvent.keyboard("Ver ")
+    await userEvent.keyboard("See ")
     await userEvent.click(plus())
     const menu = await screen.findByRole("menu")
     await expect(within(menu).getAllByRole("menuitem")).toHaveLength(6)
     await expect(within(menu).getByRole("separator")).toBeInTheDocument()
     await userEvent.click(
       within(menu).getByRole("menuitem", {
-        name: "Citar uma campanha ou post",
+        name: "Mention a campaign or post",
       }),
     )
     await expect(args.onSelect).toHaveBeenLastCalledWith("mention")
     await waitFor(() => expect(field()).toHaveFocus())
-    await expect(field()).toHaveValue("Ver @")
+    await expect(field()).toHaveValue("See @")
     await userEvent.click(plus())
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Começar um briefing" }),
+      await screen.findByRole("menuitem", { name: "Start a briefing" }),
     )
-    await expect(field()).toHaveValue("/briefing Ver @")
+    await expect(field()).toHaveValue("/briefing See @")
     await userEvent.clear(field())
     await userEvent.click(plus())
     await screen.findByRole("menu")
   },
 }
 
-/* O @ no meio do rascunho ganha um espaço depois, com o cursor colado nele; ⌘Z desfaz como digitação. */
-export const CiteMidDraft: Story = {
-  name: "Citar no meio do rascunho",
+/* An @ in the middle of the draft gets a space after it, with the cursor right by it; ⌘Z undoes it like typing. */
+export const MentionMidDraft: Story = {
+  name: "Mention in the middle of the draft",
   render: (args) => (
     <Composer
       label={LABEL}
       shortcut={null}
-      defaultValue="/briefing Campanha de Ano Novo"
+      defaultValue="/briefing New Year campaign"
       start={<ComposerMenu {...args} />}
     />
   ),
@@ -120,46 +121,48 @@ export const CiteMidDraft: Story = {
       await userEvent.click(await screen.findByRole("menuitem", { name }))
       await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     }
-    await choose("Pedir um plano antes")
-    await expect(field()).toHaveValue("/plano Campanha de Ano Novo")
+    await choose("Ask for a plan first")
+    await expect(field()).toHaveValue("/plan New Year campaign")
+    await expect(field().selectionStart).toBe(6)
+    await choose("Mention a campaign or post")
+    await expect(field()).toHaveValue("/plan @ New Year campaign")
     await expect(field().selectionStart).toBe(7)
-    await choose("Citar uma campanha ou post")
-    await expect(field()).toHaveValue("/plano @ Campanha de Ano Novo")
-    await expect(field().selectionStart).toBe(8)
-    field().setSelectionRange(10, 10)
-    await choose("Citar uma campanha ou post")
-    await expect(field()).toHaveValue("/plano @ C @ ampanha de Ano Novo")
+    field().setSelectionRange(9, 9)
+    await choose("Mention a campaign or post")
+    await expect(field()).toHaveValue("/plan @ N @ ew Year campaign")
     await waitFor(() => expect(field()).toHaveFocus())
     await expect(document.execCommand("undo")).toBe(true)
-    await expect(field()).toHaveValue("/plano @ C ampanha de Ano Novo")
+    await expect(field()).toHaveValue("/plan @ N ew Year campaign")
     await expect(document.execCommand("undo")).toBe(true)
-    await expect(field()).toHaveValue("/plano @ Campanha de Ano Novo")
+    await expect(field()).toHaveValue("/plan @ New Year campaign")
     field().blur()
   },
 }
 
-/* O item desligado continua ao alcance das setas, com o motivo na dica; escolher não faz nada. */
+/* The disabled item stays reachable with the arrow keys, with the reason in the tooltip; choosing it does nothing. */
 export const DisabledItem: Story = {
-  name: "Item desabilitado",
-  args: { disabledReasons: { media: "Limite de 10 anexos por mensagem" } },
+  name: "Disabled item",
+  args: { disabledReasons: { media: "Limit of 10 attachments per message" } },
   play: async ({ args }) => {
     await userEvent.click(plus())
-    const media = await screen.findByRole("menuitem", { name: /Foto ou vídeo/ })
+    const media = await screen.findByRole("menuitem", {
+      name: /Photo or video/,
+    })
     await expect(media).toHaveAttribute("aria-disabled", "true")
     await userEvent.click(media)
     await expect(args.onSelect).not.toHaveBeenCalled()
     await expect(screen.getByRole("menu")).toBeInTheDocument()
     await userEvent.hover(media)
     const tip = await screen.findByRole("tooltip", {
-      name: "Limite de 10 anexos por mensagem",
+      name: "Limit of 10 attachments per message",
     })
     await waitFor(() => expect(tip).toBeVisible())
   },
 }
 
-/* O item abre o seletor do sistema no mesmo clique; sem `onFiles` no menu, os arquivos vão para o do Composer. */
+/* The item opens the system picker on the same click; without `onFiles` on the menu, the files go to the Composer's. */
 export const PickFiles: Story = {
-  name: "Anexar pelo seletor",
+  name: "Attach through the picker",
   args: { onFiles: fn() },
   render: ({ onFiles, ...args }) => (
     <Composer
@@ -183,21 +186,21 @@ export const PickFiles: Story = {
     const opened = spyOn(input, "click").mockImplementation(() => {})
     await userEvent.click(plus())
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Foto ou vídeo" }),
+      await screen.findByRole("menuitem", { name: "Photo or video" }),
     )
     await expect(opened).toHaveBeenCalledOnce()
     await expect(args.onSelect).toHaveBeenLastCalledWith("media")
     opened.mockRestore()
-    const photo = new File(["x"], "vitrine.jpg", { type: "image/jpeg" })
+    const photo = new File(["x"], "window.jpg", { type: "image/jpeg" })
     await userEvent.upload(input, photo)
     await expect(args.onFiles).toHaveBeenCalledWith([photo])
     await expect(input.value).toBe("")
   },
 }
 
-/* No celular o menu vira uma folha com título e alvos de 44px. */
+/* On phones the menu becomes a sheet with a title and 44px targets. */
 export const MobileSheet: Story = {
-  name: "Folha no celular",
+  name: "Sheet on a phone",
   args: { presentation: "sheet", touch: true },
   decorators: [
     (Story) => (
@@ -212,7 +215,7 @@ export const MobileSheet: Story = {
     const menu = await screen.findByRole("menu")
     await expect(menu).toHaveAttribute("data-presentation", "sheet")
     const item = within(menu).getByRole("menuitem", {
-      name: "Pedir um plano antes",
+      name: "Ask for a plan first",
     })
     await expect(item.offsetHeight).toBe(44)
     await waitFor(() =>
@@ -220,7 +223,7 @@ export const MobileSheet: Story = {
     )
     await userEvent.click(item)
     await expect(args.onSelect).toHaveBeenLastCalledWith("plan")
-    await expect(field()).toHaveValue("/plano ")
+    await expect(field()).toHaveValue("/plan ")
     await userEvent.click(plus())
     const sheet = await screen.findByRole("menu")
     await waitFor(() =>

@@ -1,4 +1,4 @@
-import { type ReactNode, type RefObject, useRef, useState } from "react"
+import { type RefObject, useRef, useState } from "react"
 
 import { AgentHeader } from "@/components/ui/ai-chat/agent-header"
 import { ChatScreen } from "@/components/ui/ai-chat/chat-screen"
@@ -12,26 +12,23 @@ import { MessageQueue } from "@/components/ui/ai-chat/message-queue"
 import { ModelPicker } from "@/components/ui/ai-chat/model-picker"
 import { SendButton } from "@/components/ui/ai-chat/send-button"
 import { type Agent, models } from "./agents"
-import { isWorking } from "./threads"
 import { TurnView } from "./turn"
-import type { Studio } from "./use-studio"
+import { type ThreadState, useThread } from "./use-thread"
 
-type ConversationProps = { studio: Studio; agent: Agent; leading?: ReactNode }
-
-export function Conversation({ studio, agent, leading }: ConversationProps) {
+export function Conversation({ agent }: { agent: Agent }) {
+  const state = useThread(agent)
   const [draft, setDraft] = useState("")
   const column = useRef<ConversationColumnApi>(null)
   const composer = useRef<ComposerApi>(null)
   const field = useRef<HTMLTextAreaElement>(null)
   const { name, description, hue } = agent.profile
-  const thread = studio.threads[agent.id]
-  const working = isWorking(thread, studio.now)
+  const { thread, working } = state
   const empty = thread.turns.length === 0
   const untitled = empty || thread.turns[0].scenario === agent.fallback
 
   const send = (text: string) => {
     if (!text.trim()) return
-    studio.send(agent, text.trim())
+    state.send(text.trim())
     setDraft("")
     column.current?.scrollToBottom({ focus: false })
   }
@@ -41,9 +38,9 @@ export function Conversation({ studio, agent, leading }: ConversationProps) {
       apiRef={composer}
       editorRef={field}
       hero={empty}
-      label={`Mensagem para ${name}`}
+      label={`Message to ${name}`}
       shortcut={null}
-      placeholder={`Peça algo para ${name}…`}
+      placeholder={`Ask ${name} for something…`}
       value={draft}
       onValueChange={setDraft}
       onSubmit={send}
@@ -52,9 +49,9 @@ export function Conversation({ studio, agent, leading }: ConversationProps) {
         <SendButton
           hasDraft={draft.trim() !== ""}
           working={working}
-          stopHint={`Parar ${name}`}
+          stopHint={`Stop ${name}`}
           onSend={() => send(draft)}
-          onStop={() => studio.dispatch(agent.id, { type: "stop" })}
+          onStop={() => state.dispatch({ type: "stop" })}
         />
       }
     />
@@ -67,15 +64,14 @@ export function Conversation({ studio, agent, leading }: ConversationProps) {
         <AgentHeader
           agent={agent.profile}
           status={working ? "working" : "idle"}
-          title={untitled ? "Nova conversa" : agent.title}
-          leading={leading}
-          onNewConversation={() => studio.dispatch(agent.id, { type: "reset" })}
+          title={untitled ? "New conversation" : agent.title}
+          onNewConversation={() => state.dispatch({ type: "reset" })}
         />
       }
       composer={
         empty ? undefined : (
           <>
-            <Queue studio={studio} agent={agent} composer={composer} />
+            <Queue state={state} agent={agent} composer={composer} />
             {input}
           </>
         )
@@ -96,7 +92,7 @@ export function Conversation({ studio, agent, leading }: ConversationProps) {
         />
       ) : (
         <ConversationColumn
-          label={`Conversa com ${name}`}
+          label={`Conversation with ${name}`}
           apiRef={column}
           working={working}
         >
@@ -104,7 +100,7 @@ export function Conversation({ studio, agent, leading }: ConversationProps) {
             <TurnView
               key={turn.id}
               turn={turn}
-              now={studio.now}
+              now={state.now}
               agent={agent}
               onSend={send}
             />
@@ -115,21 +111,19 @@ export function Conversation({ studio, agent, leading }: ConversationProps) {
   )
 }
 
-type QueueProps = Omit<ConversationProps, "leading"> & {
+type QueueProps = {
+  state: ThreadState
+  agent: Agent
   composer: RefObject<ComposerApi | null>
 }
 
-function Queue({ studio, agent, composer }: QueueProps) {
+function Queue({ state, agent, composer }: QueueProps) {
   return (
     <MessageQueue
-      messages={studio.threads[agent.id].queue}
+      messages={state.thread.queue}
       agentName={agent.profile.name}
-      onSendNow={({ id }) =>
-        studio.dispatch(agent.id, { type: "send-queued", id })
-      }
-      onDelete={({ id }) =>
-        studio.dispatch(agent.id, { type: "drop-queued", id })
-      }
+      onSendNow={({ id }) => state.dispatch({ type: "send-queued", id })}
+      onDelete={({ id }) => state.dispatch({ type: "drop-queued", id })}
       finalFocus={() => composer.current?.editor()}
     />
   )

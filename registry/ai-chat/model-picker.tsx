@@ -28,28 +28,28 @@ import {
 
 type ModelPickerProps = {
   models: ModelOption[]
-  /** O submenu "Mais modelos": versões antigas ou para comparar. */
+  /** The "More models" submenu: older versions or ones to compare. */
   moreModels?: ModelOption[]
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** O nome do modelo atual enquanto a lista não chega ("Opus 5.5"); sem ele, o gatilho diz "Modelo". */
+  /** The current model's name while the list has not arrived ("Opus 5.5"); without it, the trigger says "Model". */
   valueLabel?: string
   effort?: ModelEffort
   defaultEffort?: ModelEffort
   onEffortChange?: (effort: ModelEffort) => void
   status?: ModelPickerStatus
-  /** O que deu errado, no "Detalhes" do erro. */
+  /** What went wrong, in the error's "Details". */
   errorDetails?: React.ReactNode
   onRetry?: () => void
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Editando uma mensagem enviada: só mostra o modelo, sem abrir. */
+  /** While a sent message is edited: only shows the model, without opening. */
   readOnly?: boolean
-  /** Por padrão o esforço some quando o composer tem até 480px; aqui força. */
+  /** By default the effort hides when the composer is up to 480px wide; this forces it. */
   showEffort?: boolean
-  /** Celular: gatilho de 36px com texto de 14px. */
+  /** Phone: a 36px trigger with 14px text. */
   touch?: boolean
   presentation?: React.ComponentProps<typeof Popover>["presentation"]
   className?: string
@@ -67,7 +67,7 @@ function TriggerLabel({ name, effort, status, showEffort }: TriggerProps) {
     return (
       <>
         <IconAlertCircle aria-hidden="true" className="size-3.5" />
-        Modelos indisponíveis
+        Models unavailable
       </>
     )
   return (
@@ -104,7 +104,7 @@ type PickerStateInput = Pick<
   | "valueLabel"
 > & { moreModels: ModelOption[] }
 
-/* Sem escolha, vale o primeiro modelo da lista, que pode ainda não ter chegado. */
+/* With no choice, the first model in the list counts, and it may not have arrived yet. */
 function usePickerState(input: PickerStateInput) {
   const all = [...input.models, ...input.moreModels]
   const [chosen, setChosen] = useControllableState({
@@ -129,11 +129,11 @@ function usePickerState(input: PickerStateInput) {
   const pick = (next: string) => {
     setChosen(next)
     setOpen(false)
-    announce(`Modelo: ${nameOf(next) ?? next}`)
+    announce(`Model: ${nameOf(next) ?? next}`)
   }
   const changeEffort = (next: ModelEffort) => {
     setLevel(next)
-    announce(`Raciocínio ${effortLabel(next).toLowerCase()}`)
+    announce(`${effortLabel(next)} reasoning`)
   }
   const step = (event: React.KeyboardEvent) => {
     const delta = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
@@ -146,7 +146,7 @@ function usePickerState(input: PickerStateInput) {
   }
   return {
     current,
-    name: nameOf(current) ?? input.valueLabel ?? "Modelo",
+    name: nameOf(current) ?? input.valueLabel ?? "Model",
     level,
     open,
     setOpen,
@@ -171,7 +171,7 @@ function markedOption(panel: HTMLElement | null) {
   )
 }
 
-/* Tentar de novo sai da tela: na carga o foco vai ao painel, e depois à opção marcada ou ao novo Tentar de novo. */
+/* Try again leaves the screen: while loading, focus goes to the panel, then to the checked option or the new Try again. */
 function useModelRetryFocus(status: ModelPickerStatus, onRetry?: () => void) {
   const panel = React.useRef<HTMLDivElement>(null)
   const retryButton = React.useRef<HTMLButtonElement>(null)
@@ -192,8 +192,8 @@ function useModelRetryFocus(status: ModelPickerStatus, onRetry?: () => void) {
   return { panel, retryButton, retry }
 }
 
-/* O gatilho mostra o modelo e o esforço; ← e → trocam o esforço sem abrir. Escolher um modelo
-   fecha; trocar o esforço, não. */
+/* The trigger shows the model and the effort; ← and → change the effort without opening.
+   Picking a model closes it; changing the effort does not. */
 function ModelPicker({
   models,
   moreModels = noModels,
@@ -210,7 +210,7 @@ function ModelPicker({
   const state = usePickerState({ models, moreModels, ...controls })
   const focus = useModelRetryFocus(status, onRetry)
   const effortText = effortLabel(state.level)
-  const title = `Modelo ${state.name} · raciocínio ${effortText.toLowerCase()}`
+  const title = `Model ${state.name} · ${effortText.toLowerCase()} reasoning`
   if (readOnly)
     return (
       <span
@@ -237,8 +237,8 @@ function ModelPicker({
         render={<Button variant="ghost" size="sm" data-slot="model-picker" />}
         aria-label={
           failed
-            ? "Modelo e raciocínio: modelos indisponíveis"
-            : `Modelo e raciocínio: ${state.name}, ${effortText.toLowerCase()}`
+            ? "Model and reasoning: models unavailable"
+            : `Model and reasoning: ${state.name}, ${effortText.toLowerCase()}`
         }
         title={failed ? undefined : title}
         onKeyDown={state.step}
@@ -267,7 +267,7 @@ function ModelPicker({
         side="top"
         align="start"
         sideOffset={6}
-        aria-label="Modelo e raciocínio"
+        aria-label="Model and reasoning"
         className={cn(menuPanel, "w-72 gap-0")}
       >
         <div aria-hidden="true" className={sheetGrabber} />

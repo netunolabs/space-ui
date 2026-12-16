@@ -8,26 +8,26 @@ import {
 import { Button } from "@/components/ui/button"
 
 const adCopy: CopySegment[] = [
-  "Você esqueceu ",
+  "You left ",
   {
     id: "plural",
-    remove: "seus produto",
-    insert: "seus produtos",
-    reason: "Concordância",
+    remove: "these product",
+    insert: "these products",
+    reason: "Agreement",
   },
-  " no carrinho. ",
+  " in your cart. ",
   {
-    id: "oferta",
-    remove: "Aproveite o desconto imperdível!",
-    insert: "Use o cupom VOLTA10 e ganhe 10% na primeira compra.",
-    reason: "Promessa vaga: diga a oferta",
+    id: "offer",
+    remove: "Enjoy this unmissable discount!",
+    insert: "Use the code COMEBACK10 and get 10% off your first purchase.",
+    reason: "Vague promise: state the offer",
   },
-  " Válido até ",
+  " Valid until ",
   {
     id: "data",
-    remove: "domingo",
-    insert: "domingo, 20/12",
-    reason: "Data sem dia do mês",
+    remove: "Sunday",
+    insert: "Sunday, Dec 20",
+    reason: "Date without the day of the month",
   },
   ".",
 ]
@@ -41,7 +41,7 @@ export default function TextReviewSavedDecisions() {
   return (
     <div className="grid w-full max-w-2xl justify-items-start gap-2">
       <CopyReview
-        label="Revisão do anúncio de carrinho abandonado"
+        label="Review of the abandoned cart ad"
         segments={adCopy}
         value={decisions}
         onValueChange={setDecisions}
@@ -54,7 +54,7 @@ export default function TextReviewSavedDecisions() {
         focusableWhenDisabled
         onClick={() => setDecisions({})}
       >
-        Recomeçar a revisão
+        Restart the review
       </Button>
     </div>
   )

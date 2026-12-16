@@ -26,29 +26,29 @@ import { TurnList, useAgentTurns } from "./agent-turns"
 import { OpeningTurn } from "./ai-chat.turn"
 
 const agent: AgentProfile = {
-  name: "Mídia paga",
-  hue: "mare",
+  name: "Paid media",
+  hue: "tide",
   description:
-    "Cuido dos anúncios da Lumi Cosméticos no Meta e no Google: verba, públicos e relatórios. Nenhum real sai sem a sua aprovação.",
+    "I look after the Lumi Cosmetics ads on Meta and Google: budget, audiences and reports. Not a dollar goes out without your approval.",
 }
 
 const models: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Para planos de campanha e análises longas",
+    description: "For campaign plans and long analyses",
   },
   {
     value: "haiku-5",
     name: "Haiku 5",
-    description: "Respostas rápidas do dia a dia",
+    description: "Quick everyday answers",
   },
 ]
 
 const REPLY_MS = 1400
 
 const reply =
-  "Anotado. Sigo acompanhando a campanha e te mando o resumo de novo na segunda de manhã."
+  "Noted. I'll keep watching the campaign and send you the summary again on Monday morning."
 
 function useConversation() {
   const work = useAgentTurns(REPLY_MS)
@@ -89,13 +89,13 @@ export default function AiChatProduct() {
 
   return (
     <ChatScreen
-      // A página das docs tem outros chats: fora da tela, o ⌘/Ctrl L fica com o navegador.
+      // The docs page has other chats: off screen, ⌘/Ctrl L stays with the browser.
       pageShortcuts={false}
       header={
         <AgentHeader
           agent={agent}
           status={working ? "working" : "idle"}
-          defaultTitle="Anúncios do Natal"
+          defaultTitle="Holiday ads"
           defaultFavorite
         />
       }
@@ -103,16 +103,16 @@ export default function AiChatProduct() {
         <>
           <MessageQueue
             messages={conversation.queue}
-            agentName="a Mídia paga"
+            agentName="Paid media"
             onSendNow={conversation.sendNow}
             onDelete={conversation.drop}
             finalFocus={() => composer.current?.editor()}
           />
           <Composer
             apiRef={composer}
-            label="Mensagem para a Mídia paga"
+            label="Message to Paid media"
             shortcut={null}
-            placeholder="Peça algo à Mídia paga…"
+            placeholder="Ask Paid media for something…"
             value={draft}
             onValueChange={setDraft}
             onSubmit={(text, { now }) => send(text, now)}
@@ -121,7 +121,7 @@ export default function AiChatProduct() {
               <SendButton
                 hasDraft={draft.trim() !== ""}
                 working={working}
-                stopHint="Parar a Mídia paga"
+                stopHint="Stop Paid media"
                 onSend={() => send(draft)}
                 onStop={conversation.stop}
                 onOption={(option) => {
@@ -134,7 +134,7 @@ export default function AiChatProduct() {
       }
     >
       <ConversationColumn
-        label="Conversa com a Mídia paga"
+        label="Conversation with Paid media"
         apiRef={column}
         working={working}
       >
@@ -148,7 +148,7 @@ export default function AiChatProduct() {
         <TurnList turns={conversation.turns} agent={agent} />
         <WorkingIndicator
           visible={working}
-          announcement="Mídia paga está trabalhando"
+          announcement="Paid media is working"
         />
       </ConversationColumn>
     </ChatScreen>

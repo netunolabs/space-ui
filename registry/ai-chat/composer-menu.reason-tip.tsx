@@ -14,8 +14,8 @@ import {
 
 type ReasonTipController = TooltipController<string>
 
-/* Um tooltip só para os itens desligados de um menu ou listbox. Ele fica fora da lista:
-   dentro, quebraria o papel dela (menu e listbox só aceitam itens). */
+/* A single tooltip just for the disabled items of a menu or listbox. It stays outside the list:
+   inside, it would break its role (they only accept items). */
 function useReasonTip(): ReasonTipController {
   const [controller] = React.useState(() => createTooltipController<string>())
   return controller

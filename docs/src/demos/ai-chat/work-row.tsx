@@ -15,9 +15,9 @@ import { Button } from "@/components/ui/button"
 type Step = { startedAt: number; duration?: number }
 
 const campaigns = [
-  { name: "Kit Natal", reach: 48_200, cpa: 12.4 },
-  { name: "Sérum C", reach: 21_700, cpa: 18.9 },
-  { name: "Remarketing dezembro", reach: 9_800, cpa: 7.35 },
+  { name: "Holiday Kit", reach: 48_200, cpa: 12.4 },
+  { name: "Serum C", reach: 21_700, cpa: 18.9 },
+  { name: "December remarketing", reach: 9_800, cpa: 7.35 },
 ]
 
 export default function WorkRowDemo() {
@@ -42,8 +42,8 @@ export default function WorkRowDemo() {
       <WorkRow
         className="w-full"
         icon={IconChartBar}
-        verb={{ running: "Consultando", done: "Consultou" }}
-        object="métricas de 3 campanhas no Meta Ads"
+        verb={{ running: "Checking", done: "Checked" }}
+        object="metrics for 3 campaigns in Meta Ads"
         status={running ? "running" : "done"}
         startedAt={step.startedAt}
         duration={step.duration}
@@ -52,11 +52,11 @@ export default function WorkRowDemo() {
           <WorkRowLines>
             {campaigns.map((campaign) => (
               <p key={campaign.name}>
-                <b>{campaign.name}</b>: {formatCompact(campaign.reach)} de
-                alcance, CPA de {formatCurrency(campaign.cpa)}
+                <b>{campaign.name}</b>: {formatCompact(campaign.reach)} reach,
+                CPA {formatCurrency(campaign.cpa)}
               </p>
             ))}
-            <WorkRowNote>Meta Ads, últimos 7 dias.</WorkRowNote>
+            <WorkRowNote>Meta Ads, last 7 days.</WorkRowNote>
           </WorkRowLines>
         )}
       </WorkRow>
@@ -65,7 +65,7 @@ export default function WorkRowDemo() {
         variant="outline"
         onClick={() => setStep({ startedAt: Date.now() })}
       >
-        Consultar de novo
+        Query again
       </Button>
     </div>
   )

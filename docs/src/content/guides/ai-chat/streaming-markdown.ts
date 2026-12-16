@@ -12,13 +12,13 @@ export const guide: Guide = {
       id: "follow-end",
       title: "Following the end outside the conversation",
       description:
-        'A preview panel follows the text with `useFollowEnd`. Press "Gerar de novo" and scroll up while it writes: the panel lets go and `ScrollToBottom` shows up. Its click calls `scrollToEnd` and puts the focus back on the panel. For plain paragraphs, `renderMarkdown` can be a bare `<p>`.',
+        'A preview panel follows the text with `useFollowEnd`. Press "Generate again" and scroll up while it writes: the panel lets go and `ScrollToBottom` shows up. Its click calls `scrollToEnd` and puts the focus back on the panel. For plain paragraphs, `renderMarkdown` can be a bare `<p>`.',
     },
     {
       id: "stopped-reply",
       title: "A reply that stopped halfway",
       description:
-        'Press "Parar" while the reply writes: `streaming` turns off and `stopped` turns on, so the cut bold stays bold instead of showing its asterisks. Save the status with the text, as `{ text, status }`, and pass `stopped` again when the conversation reopens, as the reply below does. A reply that ended normally gets neither, and goes as it is.',
+        'Press "Stop" while the reply writes: `streaming` turns off and `stopped` turns on, so the cut bold stays bold instead of showing its asterisks. Save the status with the text, as `{ text, status }`, and pass `stopped` again when the conversation reopens, as the reply below does. A reply that ended normally gets neither, and goes as it is.',
     },
   ],
   api: [
@@ -46,7 +46,7 @@ export const guide: Guide = {
           type: "boolean",
           default: "false",
           description:
-            "The reply stopped halfway, because the person pressed stop, the connection dropped, or it was saved that way and the conversation reopened. The last block stays repaired with `streaming` off. Leave it off for a reply that ended, so a marker it ends with on purpose, such as `R$ 149*`, stays as written.",
+            "The reply stopped halfway, because the person pressed stop, the connection dropped, or it was saved that way and the conversation reopened. The last block stays repaired with `streaming` off. Leave it off for a reply that ended, so a marker it ends with on purpose, such as `$149*`, stays as written.",
         },
         {
           name: "renderMarkdown",

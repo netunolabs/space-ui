@@ -15,26 +15,26 @@ const now = "2026-12-11T15:00:00-03:00"
 
 const stats: MetricStat[] = [
   {
-    label: "Gasto",
+    label: "Spend",
     value: 8420.37,
     previous: 7135.9,
     kind: "currency",
-    exact: "R$ 8.420,37 nos últimos 7 dias",
-    definition: "Gasto: quanto a campanha usou da verba.",
+    exact: "$8,420.37 in the last 7 days",
+    definition: "Spend: how much of the budget the campaign used.",
     trend: [4, 5, 7, 6, 10, 11, 14, 16],
-    question: "Por que o gasto subiu 18%?",
+    question: "Why did spend go up 18%?",
   },
   {
-    label: "Alcance",
+    label: "Reach",
     value: 412318,
     previous: 378204,
     kind: "compact",
     better: "up",
-    unit: "pessoas",
-    exact: "412.318 pessoas",
-    definition: "Alcance: pessoas diferentes que viram o anúncio.",
+    unit: "people",
+    exact: "412,318 people",
+    definition: "Reach: different people who saw the ad.",
     trend: [6, 7, 6, 9, 8, 11, 10, 12],
-    question: "De onde veio o alcance a mais?",
+    question: "Where did the extra reach come from?",
   },
   {
     label: "CPA",
@@ -42,10 +42,10 @@ const stats: MetricStat[] = [
     previous: 20.89,
     kind: "currency-cents",
     better: "down",
-    exact: "R$ 23,40 por compra",
-    definition: "CPA: custo por aquisição.",
+    exact: "$23.40 per purchase",
+    definition: "CPA: cost per acquisition.",
     trend: [5, 6, 5, 8, 9, 10, 11, 13],
-    question: "Por que o CPA subiu?",
+    question: "Why did CPA go up?",
   },
   {
     label: "ROAS",
@@ -54,27 +54,27 @@ const stats: MetricStat[] = [
     kind: "number",
     better: "up",
     change: "absolute",
-    exact: "R$ 3,10 de receita para cada R$ 1",
-    definition: "ROAS: retorno sobre o gasto com anúncios.",
+    exact: "$3.10 in revenue for every $1",
+    definition: "ROAS: return on ad spend.",
     trend: [15, 14, 15, 12, 11, 9, 8, 6],
-    question: "Como voltar o ROAS para 3,5?",
+    question: "How do we get ROAS back to 3.5?",
   },
 ]
 
 const table: MetricsTableProps = {
-  caption: "Conjuntos de anúncios da Campanha Natal 2026, últimos 7 dias",
+  caption: "Ad sets of the Holiday 2026 campaign, last 7 days",
   columns: [
-    { id: "set", label: "Conjunto" },
-    { id: "spend", label: "Gasto", kind: "currency-cents" },
-    { id: "purchases", label: "Compras", kind: "integer" },
+    { id: "set", label: "Ad set" },
+    { id: "spend", label: "Spend", kind: "currency-cents" },
+    { id: "purchases", label: "Purchases", kind: "integer" },
     { id: "cpa", label: "CPA", kind: "currency-cents" },
     { id: "roas", label: "ROAS", kind: "number" },
   ],
   rows: [
     {
-      id: "interesses",
+      id: "interests",
       cells: {
-        set: "Interesses skincare",
+        set: "Interests: skincare",
         spend: 2630.37,
         purchases: 87,
         cpa: 30.23,
@@ -84,7 +84,7 @@ const table: MetricsTableProps = {
     {
       id: "lookalike",
       cells: {
-        set: "Lookalike compradoras",
+        set: "Lookalike buyers",
         spend: 3480,
         purchases: 131,
         cpa: 26.56,
@@ -94,7 +94,7 @@ const table: MetricsTableProps = {
     {
       id: "remarketing",
       cells: {
-        set: "Remarketing 30 dias",
+        set: "Remarketing 30 days",
         spend: 2310,
         purchases: 142,
         cpa: 16.27,
@@ -116,16 +116,16 @@ function Surface({
 }
 
 const meta = {
-  title: "AI Chat/Mídia/Bloco de métricas",
+  title: "AI Chat/Media/Metrics block",
   component: MetricsBlock,
   tags: ["autodocs"],
   args: {
-    title: "Campanha Natal 2026",
+    title: "Holiday 2026 campaign",
     stats,
     now,
     updatedAt: "2026-12-11T13:00:00-03:00",
     link: {
-      label: "Abrir no Meta Ads",
+      label: "Open in Meta Ads",
       href: "https://adsmanager.facebook.com/",
     },
     onAsk: fn(),
@@ -143,95 +143,95 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* O Intl separa "R$" do número com espaço fixo: o nome confere com qualquer espaço. */
+/* Intl may put a fixed space in the amount: the name matches with any space. */
 const named = (text: string) =>
   new RegExp(
     `^${text.replace(/[$.*+?()|[\]{}^]/g, "\\$&").replace(/ /g, "\\s")}$`,
   )
 
 const cpaLabel = named(
-  "CPA R$ 23,40, subiu 12% em relação aos 7 dias anteriores, pior",
+  "CPA $23.40, up 12% compared with the previous 7 days, worse",
 )
 
 export const Loading: Story = {
-  name: "Carregando",
+  name: "Loading",
   args: { status: "loading" },
   play: async ({ canvas }) => {
-    const group = canvas.getByRole("group", { name: "Carregando métricas" })
+    const group = canvas.getByRole("group", { name: "Loading metrics" })
     await expect(group).toHaveAttribute("aria-busy", "true")
     await expect(within(group).getByText("CPA")).toBeVisible()
     await expect(canvas.queryByRole("button", { name: /^CPA/ })).toBeNull()
-    await expect(canvas.getAllByText("atualizando…")[0]).toBeVisible()
+    await expect(canvas.getAllByText("updating…")[0]).toBeVisible()
   },
 }
 
 export const Ready: Story = {
-  name: "Pronto",
+  name: "Ready",
   play: async ({ canvas, args }) => {
     const cpa = canvas.getByRole("button", { name: cpaLabel })
-    await expect(cpa).toHaveTextContent("+12% pior")
+    await expect(cpa).toHaveTextContent("+12% worse")
     await expect(
       canvas.getByRole("button", {
         name: named(
-          "Alcance 412 mil pessoas, subiu 9% em relação aos 7 dias anteriores, melhor",
+          "Reach 412K people, up 9% compared with the previous 7 days, better",
         ),
       }),
     ).toBeVisible()
     const roas = canvas.getByRole("button", {
-      name: named("ROAS 3,1, caiu 0,4 em relação aos 7 dias anteriores, pior"),
+      name: named(
+        "ROAS 3.1, down 0.4 compared with the previous 7 days, worse",
+      ),
     })
     await expect(roas).toBeVisible()
-    await expect(roas).toHaveTextContent("−0,4 pior")
+    await expect(roas).toHaveTextContent("−0.4 worse")
     await expect(
       canvas.getByRole("button", {
-        name: named(
-          "Gasto R$ 8.420, subiu 18% em relação aos 7 dias anteriores",
-        ),
+        name: named("Spend $8,420, up 18% compared with the previous 7 days"),
       }),
     ).toBeVisible()
     await userEvent.hover(cpa)
     await waitFor(() =>
       expect(
-        screen.getByText(/Antes: R\$\s20,89\. CPA: custo por aquisição\./),
+        screen.getByText(/Before: \$20\.89\. CPA: cost per acquisition\./),
       ).toBeVisible(),
     )
     await userEvent.click(cpa)
-    await expect(args.onAsk).toHaveBeenCalledWith("Por que o CPA subiu?")
+    await expect(args.onAsk).toHaveBeenCalledWith("Why did CPA go up?")
     await userEvent.unhover(cpa)
     await userEvent.click(
-      canvas.getByRole("button", { name: "Período: Últimos 7 dias" }),
+      canvas.getByRole("button", { name: "Period: Last 7 days" }),
     )
     await userEvent.click(
-      await screen.findByRole("menuitemradio", { name: "Últimos 30 dias" }),
+      await screen.findByRole("menuitemradio", { name: "Last 30 days" }),
     )
     await expect(args.onPeriodChange).toHaveBeenCalledWith("30d")
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     await expect(
       canvas.getByRole("button", {
         name: named(
-          "CPA R$ 23,40, subiu 12% em relação aos 30 dias anteriores, pior",
+          "CPA $23.40, up 12% compared with the previous 30 days, worse",
         ),
       }),
     ).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Período: Últimos 30 dias" }),
+      canvas.getByRole("button", { name: "Period: Last 30 days" }),
     )
     await userEvent.click(
-      await screen.findByRole("menuitemradio", { name: "Últimos 7 dias" }),
+      await screen.findByRole("menuitemradio", { name: "Last 7 days" }),
     )
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     const link = canvas.getByRole("link", {
-      name: "Abrir no Meta Ads (abre numa aba nova)",
+      name: "Open in Meta Ads (opens in a new tab)",
     })
     await expect(link).toHaveAttribute("target", "_blank")
-    canvas.getByRole("button", { name: "Período: Últimos 7 dias" }).focus()
+    canvas.getByRole("button", { name: "Period: Last 7 days" }).focus()
     const cell = canvas.getByRole("button", { name: cpaLabel })
     for (let step = 0; step < 8 && document.activeElement !== cell; step++)
       await userEvent.tab()
     await expect(cell).toHaveFocus()
     await waitFor(() =>
       expect(
-        screen.getByText(/Antes: R\$\s20,89\. CPA: custo por aquisição\./),
+        screen.getByText(/Before: \$20\.89\. CPA: cost per acquisition\./),
       ).toBeVisible(),
     )
     await userEvent.keyboard("{Escape}")
@@ -240,25 +240,26 @@ export const Ready: Story = {
 }
 
 export const Partial: Story = {
-  name: "Dados parciais (uma plataforma falhou)",
+  name: "Partial data (one platform failed)",
   args: {
-    title: "Conta Lumi · Meta Ads e Google Ads",
+    title: "Lumi account · Meta Ads and Google Ads",
     platforms: ["meta", "google"],
-    partial: "Não veio o Google Ads · os números abaixo são só do Meta Ads",
+    partial:
+      "Google Ads didn't come through · the numbers below are only from Meta Ads",
   },
   play: async ({ canvas, args }) => {
     await expect(canvas.getByRole("img", { name: "Google Ads" })).toBeVisible()
-    await expect(canvas.getByText(/Não veio o Google Ads/)).toBeVisible()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await expect(
+      canvas.getByText(/Google Ads didn't come through/),
+    ).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await expect(args.onRetry).toHaveBeenCalledOnce()
     await expect(canvas.getByRole("button", { name: cpaLabel })).toBeVisible()
   },
 }
 
 export const Stale: Story = {
-  name: "Desatualizado (mais de 24 h)",
+  name: "Stale (over 24 h)",
   args: { updatedAt: "2026-12-10T13:00:00-03:00" },
   play: async ({ canvasElement, args }) => {
     const header = within(
@@ -266,16 +267,16 @@ export const Stale: Story = {
         '[data-slot="metrics-block"] > div',
       ) ?? canvasElement,
     )
-    const stamp = header.getByText(/atualizado ontem, 13:00/)
+    const stamp = header.getByText(/updated yesterday, 13:00/)
     await expect(stamp).toHaveAttribute("data-stale", "true")
-    await userEvent.click(header.getByRole("button", { name: "Atualizar" }))
+    await userEvent.click(header.getByRole("button", { name: "Refresh" }))
     await expect(args.onRefresh).toHaveBeenCalledOnce()
   },
 }
 
-/* O HTML do servidor hidrata 1 min depois: o "atualizado há" só entra no cliente, sem divergir do servidor. */
+/* The server HTML hydrates 1 min later: the "updated … ago" only shows on the client, with no mismatch. */
 export const Hydrated: Story = {
-  name: "Hidratado depois do servidor",
+  name: "Hydrated after the server",
   render: () => <div data-testid="ssr" />,
   play: async ({ canvas }) => {
     const realNow = Date.now
@@ -286,22 +287,20 @@ export const Hydrated: Story = {
     try {
       const tree = (
         <MetricsBlock
-          title="Campanha Natal 2026"
+          title="Holiday 2026 campaign"
           stats={stats}
           updatedAt={start - 30_000}
         />
       )
       const host = canvas.getByTestId("ssr")
       host.innerHTML = renderToString(tree)
-      await expect(host).toHaveTextContent("Campanha Natal 2026")
+      await expect(host).toHaveTextContent("Holiday 2026 campaign")
       shift = 60_000
       const errors: unknown[] = []
       root = hydrateRoot(host, tree, {
         onRecoverableError: (error) => errors.push(error),
       })
-      await waitFor(() =>
-        expect(host).toHaveTextContent(/atualizado há 1\smin/),
-      )
+      await waitFor(() => expect(host).toHaveTextContent(/updated 1\smin ago/))
       await expect(errors).toEqual([])
     } finally {
       Date.now = realNow
@@ -310,9 +309,9 @@ export const Hydrated: Story = {
   },
 }
 
-/* Com movimento reduzido, os esqueletos e o "atualizando…" ficam parados. */
+/* With reduced motion, the skeletons and "updating…" stay still. */
 export const LoadingReduced: Story = {
-  name: "Carregando, com movimento reduzido",
+  name: "Loading, with reduced motion",
   args: { status: "loading" },
   render: (args) => (
     <div data-motion="reduce">
@@ -331,9 +330,9 @@ export const LoadingReduced: Story = {
   },
 }
 
-/* Sem link, a hora fica no cabeçalho da coluna larga e o rodapé não vira uma faixa vazia; estreita, ela desce. */
+/* Without a link, the time stays in the header of a wide column and the footer is not an empty strip; when narrow, it moves down. */
 export const WithoutLink: Story = {
-  name: "Sem link (a hora fica no cabeçalho)",
+  name: "No link (the time stays in the header)",
   args: { link: undefined },
   play: async ({ canvas, canvasElement }) => {
     const footer = canvasElement.querySelector(
@@ -342,7 +341,7 @@ export const WithoutLink: Story = {
     await expect(footer.checkVisibility()).toBe(false)
     const stamp = () =>
       canvas
-        .getAllByText(/atualizado há 2\sh/)
+        .getAllByText(/updated 2\sh ago/)
         .filter((element) => element.checkVisibility())
     await expect(stamp()).toHaveLength(1)
     await expect(footer).not.toContainElement(stamp()[0])
@@ -357,25 +356,25 @@ export const WithoutLink: Story = {
 }
 
 export const Empty: Story = {
-  name: "Vazio (sem veiculação)",
+  name: "Empty (no delivery)",
   args: {
     status: "empty",
     emptyMessage:
-      "A campanha não veiculou nos últimos 7 dias. Ela está pausada desde seg, 30 nov.",
-    emptyAction: { label: "Reativar campanha", onClick: fn() },
+      "The campaign didn't run in the last 7 days. It has been paused since Mon, Nov 30.",
+    emptyAction: { label: "Reactivate campaign", onClick: fn() },
   },
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByText(/A campanha não veiculou/)).toBeVisible()
+    await expect(canvas.getByText(/The campaign didn't run/)).toBeVisible()
     await expect(canvas.queryByRole("button", { name: /^CPA/ })).toBeNull()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Reativar campanha" }),
+      canvas.getByRole("button", { name: "Reactivate campaign" }),
     )
     await expect(args.emptyAction?.onClick).toHaveBeenCalledOnce()
   },
 }
 
 export const SortedTable: Story = {
-  name: "Tabela ordenada",
+  name: "Sorted table",
   args: { table },
   play: async ({ canvas }) => {
     const grid = canvas.getByRole("table")
@@ -384,50 +383,48 @@ export const SortedTable: Story = {
       within(grid).getByRole("columnheader", { name: "CPA" }),
     ).toHaveAttribute("aria-sort", "descending")
     await expect(grid.querySelector("caption")).toHaveTextContent(
-      "ordenados por CPA, do maior para o menor",
+      "sorted by CPA, highest to lowest",
     )
-    await expect(firstRow()).toHaveTextContent("Interesses skincare")
-    await userEvent.click(within(grid).getByRole("button", { name: "Gasto" }))
+    await expect(firstRow()).toHaveTextContent("Interests: skincare")
+    await userEvent.click(within(grid).getByRole("button", { name: "Spend" }))
     await expect(
-      within(grid).getByRole("columnheader", { name: "Gasto" }),
+      within(grid).getByRole("columnheader", { name: "Spend" }),
     ).toHaveAttribute("aria-sort", "descending")
-    await expect(firstRow()).toHaveTextContent("Lookalike compradoras")
-    await userEvent.click(within(grid).getByRole("button", { name: "Gasto" }))
-    await expect(firstRow()).toHaveTextContent("Remarketing 30 dias")
+    await expect(firstRow()).toHaveTextContent("Lookalike buyers")
+    await userEvent.click(within(grid).getByRole("button", { name: "Spend" }))
+    await expect(firstRow()).toHaveTextContent("Remarketing 30 days")
     await expect(grid.querySelector("caption")).toHaveTextContent(
-      "ordenados por Gasto, do menor para o maior",
+      "sorted by Spend, lowest to highest",
     )
     await userEvent.click(within(grid).getByRole("button", { name: "CPA" }))
-    await expect(firstRow()).toHaveTextContent("R$ 30,23")
+    await expect(firstRow()).toHaveTextContent("$30.23")
   },
 }
 
-/* Coluna de texto começa de A a Z, e a legenda diz isso; a numérica, do maior para o menor. */
+/* A text column starts A to Z, and the caption says so; a numeric one, highest to lowest. */
 export const SortedByText: Story = {
-  name: "Tabela ordenada por texto",
+  name: "Table sorted by text",
   args: { table: { ...table, defaultSort: null } },
   play: async ({ canvas }) => {
     const grid = canvas.getByRole("table")
     const caption = grid.querySelector("caption")
     const firstRow = () => within(grid).getAllByRole("row")[1]
-    await userEvent.click(
-      within(grid).getByRole("button", { name: "Conjunto" }),
-    )
+    await userEvent.click(within(grid).getByRole("button", { name: "Ad set" }))
     await expect(
-      within(grid).getByRole("columnheader", { name: "Conjunto" }),
+      within(grid).getByRole("columnheader", { name: "Ad set" }),
     ).toHaveAttribute("aria-sort", "ascending")
-    await expect(caption).toHaveTextContent("ordenados por Conjunto, de A a Z")
-    await expect(firstRow()).toHaveTextContent("Interesses skincare")
+    await expect(caption).toHaveTextContent("sorted by Ad set, A to Z")
+    await expect(firstRow()).toHaveTextContent("Interests: skincare")
+    await userEvent.click(within(grid).getByRole("button", { name: "Ad set" }))
+    await expect(caption).toHaveTextContent("sorted by Ad set, Z to A")
+    await expect(firstRow()).toHaveTextContent("Remarketing 30 days")
     await userEvent.click(
-      within(grid).getByRole("button", { name: "Conjunto" }),
+      within(grid).getByRole("button", { name: "Purchases" }),
     )
-    await expect(caption).toHaveTextContent("ordenados por Conjunto, de Z a A")
-    await expect(firstRow()).toHaveTextContent("Remarketing 30 dias")
-    await userEvent.click(within(grid).getByRole("button", { name: "Compras" }))
     await expect(
-      within(grid).getByRole("columnheader", { name: "Compras" }),
+      within(grid).getByRole("columnheader", { name: "Purchases" }),
     ).toHaveAttribute("aria-sort", "descending")
-    await expect(firstRow()).toHaveTextContent("Remarketing 30 dias")
+    await expect(firstRow()).toHaveTextContent("Remarketing 30 days")
   },
 }
 
@@ -437,20 +434,20 @@ const partialTable: MetricsTableProps = {
     ...table.rows,
     {
       id: "advantage",
-      cells: { set: "Advantage+ teste", spend: 120, purchases: 0 },
+      cells: { set: "Advantage+ test", spend: 120, purchases: 0 },
     },
   ],
 }
 
-/* A célula que o app não mandou vira um traço, sem NaN; na ordem, a linha dela fica no fim. */
+/* A cell the app did not send becomes a dash, without NaN; when sorted, its row stays last. */
 export const MissingCell: Story = {
-  name: "Tabela com célula faltando",
+  name: "Table with a missing cell",
   args: { table: partialTable },
   play: async ({ canvas }) => {
     const grid = canvas.getByRole("table")
     const rows = () => within(grid).getAllByRole("row")
     await expect(grid).not.toHaveTextContent(/NaN|undefined/)
-    await expect(rows().at(-1)).toHaveTextContent("Advantage+ teste")
+    await expect(rows().at(-1)).toHaveTextContent("Advantage+ test")
     await expect(
       within(rows().at(-1) as HTMLElement).getAllByText("—"),
     ).toHaveLength(2)
@@ -458,27 +455,27 @@ export const MissingCell: Story = {
     await expect(
       within(grid).getByRole("columnheader", { name: "CPA" }),
     ).toHaveAttribute("aria-sort", "ascending")
-    await expect(rows()[1]).toHaveTextContent("Remarketing 30 dias")
-    await expect(rows().at(-1)).toHaveTextContent("Advantage+ teste")
+    await expect(rows()[1]).toHaveTextContent("Remarketing 30 days")
+    await expect(rows().at(-1)).toHaveTextContent("Advantage+ test")
   },
 }
 
-/* Período anterior zerado não vira "+∞%" nem "NaN%"; sem `question`, a célula só abre o tooltip. */
+/* A previous period of zero does not become "+∞%" or "NaN%"; without `question`, the cell only opens the tooltip. */
 export const ZeroBase: Story = {
-  name: "Sem base de comparação (período anterior zerado)",
+  name: "No baseline (previous period at zero)",
   args: {
-    title: "Campanha Reels Natal",
+    title: "Holiday Reels campaign",
     stats: [
       {
-        label: "Compras",
+        label: "Purchases",
         value: 12,
         previous: 0,
         better: "up",
         kind: "number",
-        question: "De onde vieram as primeiras compras?",
+        question: "Where did the first purchases come from?",
       },
-      { label: "Gasto", value: 0, previous: 0, kind: "currency" },
-      { label: "Alcance", value: 18400, previous: 0, kind: "compact" },
+      { label: "Spend", value: 0, previous: 0, kind: "currency" },
+      { label: "Reach", value: 18400, previous: 0, kind: "compact" },
     ],
   },
   play: async ({ canvas, canvasElement, args }) => {
@@ -486,44 +483,44 @@ export const ZeroBase: Story = {
     await expect(block?.textContent).not.toMatch(/∞|NaN/)
     const buy = canvas.getByRole("button", {
       name: named(
-        "Compras 12, subiu de 0 em relação aos 7 dias anteriores, melhor",
+        "Purchases 12, up from 0 compared with the previous 7 days, better",
       ),
     })
-    await expect(buy).toHaveTextContent("antes 0 · melhor")
+    await expect(buy).toHaveTextContent("was 0 · better")
     await userEvent.click(buy)
     await expect(args.onAsk).toHaveBeenCalledWith(
-      "De onde vieram as primeiras compras?",
+      "Where did the first purchases come from?",
     )
     const spend = canvas.getByText(
-      named("Gasto R$ 0, igual em relação aos 7 dias anteriores"),
+      named("Spend $0, unchanged compared with the previous 7 days"),
     )
     const cell = spend.closest<HTMLElement>('[data-slot="metric-stat"]')
     await expect(cell?.tagName).toBe("DIV")
     await expect(cell).toHaveAttribute("tabindex", "0")
-    await expect(canvas.queryByRole("button", { name: /^Gasto/ })).toBeNull()
+    await expect(canvas.queryByRole("button", { name: /^Spend/ })).toBeNull()
     const group = canvas.getByRole("group", {
-      name: named("Gasto R$ 0, igual em relação aos 7 dias anteriores"),
+      name: named("Spend $0, unchanged compared with the previous 7 days"),
     })
     await expect(group).toBe(cell)
     group.focus()
-    await waitFor(() => expect(group).toHaveAccessibleDescription(/^R\$\s0,00/))
+    await waitFor(() => expect(group).toHaveAccessibleDescription(/^\$0\.00/))
     group.blur()
     await expect(
       canvas.getByText(
-        named("Alcance 18,4 mil, subiu de 0 em relação aos 7 dias anteriores"),
+        named("Reach 18.4K, up from 0 compared with the previous 7 days"),
       ),
     ).toBeInTheDocument()
   },
 }
 
-/* Lucro negativo que encolhe é melhora; a diferença absoluta que arredonda a zero sai sem "%". */
+/* A shrinking loss is an improvement; an absolute difference that rounds to zero has no "%". */
 export const NegativeBase: Story = {
-  name: "Base negativa e variação mínima",
+  name: "Negative base and minimal change",
   args: {
-    title: "Loja Lumi",
+    title: "Lumi Store",
     stats: [
       {
-        label: "Lucro",
+        label: "Profit",
         value: -50,
         previous: -200,
         kind: "currency",
@@ -541,22 +538,22 @@ export const NegativeBase: Story = {
   },
   play: async ({ canvas }) => {
     const profit = canvas.getByText(
-      named("Lucro −R$ 50, subiu 75% em relação aos 7 dias anteriores, melhor"),
+      named("Profit −$50, up 75% compared with the previous 7 days, better"),
     )
     await expect(profit.closest('[data-slot="metric-stat"]')).toHaveTextContent(
-      "+75% melhor",
+      "+75% better",
     )
     const roas = canvas.getByText(
-      named("ROAS 3,1, igual em relação aos 7 dias anteriores"),
+      named("ROAS 3.1, unchanged compared with the previous 7 days"),
     )
     const delta = roas.closest('[data-slot="metric-stat"]')?.lastElementChild
     await expect(delta).toHaveTextContent(/^0$/)
   },
 }
 
-/* A 360px a grade fica em duas colunas e a tabela rola: vira região com o nome da legenda e recebe Tab. */
+/* At 360px the grid has two columns and the table scrolls: it becomes a region named by the caption and takes Tab. */
 export const Phone: Story = {
-  name: "No celular (360px)",
+  name: "On a phone (360px)",
   args: { table },
   render: (args) => (
     <Surface width="w-[360px]">
@@ -564,7 +561,7 @@ export const Phone: Story = {
     </Surface>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const stamps = canvas.getAllByText("atualizado há 2 h", {
+    const stamps = canvas.getAllByText("updated 2 h ago", {
       normalizer: (text) => text.replace(/\s+/g, " ").trim(),
     })
     const visible = stamps.filter((stamp) => stamp.checkVisibility())
@@ -582,7 +579,7 @@ export const Phone: Story = {
   },
 }
 
-/* Só da story: o app atualiza os números quando a pessoa pede, como faria o servidor. */
+/* Story only: the app updates the numbers when the person asks, as the server would. */
 function Refreshing(args: React.ComponentProps<typeof MetricsBlock>) {
   const [refreshing, setRefreshing] = React.useState(false)
   return (
@@ -596,7 +593,7 @@ function Refreshing(args: React.ComponentProps<typeof MetricsBlock>) {
   )
 }
 
-/* Aperta o botão pelo teclado e espera `done`: o botão some, e o foco tem de ficar no bloco. */
+/* Presses the button with the keyboard and waits for `done`: the button leaves, and focus must stay in the block. */
 async function pressKeepsFocus(
   root: HTMLElement,
   name: string,
@@ -611,20 +608,18 @@ async function pressKeepsFocus(
   await expect(block).toHaveFocus()
 }
 
-/* "Atualizar" some enquanto atualiza: o foco fica no bloco, e não cai no body. */
+/* "Refresh" leaves while it refreshes: focus stays in the block and does not fall to the body. */
 export const RefreshKeepsFocus: Story = {
-  name: "Atualizar pelo teclado, com o foco no bloco",
+  name: "Refresh with the keyboard, focus stays in the block",
   args: { updatedAt: "2026-12-10T13:00:00-03:00" },
   render: (args) => <Refreshing {...args} />,
   play: ({ canvasElement }) =>
-    pressKeepsFocus(canvasElement, "Atualizar", () =>
-      expect(
-        within(canvasElement).getAllByText("atualizando…")[0],
-      ).toBeVisible(),
+    pressKeepsFocus(canvasElement, "Refresh", () =>
+      expect(within(canvasElement).getAllByText("updating…")[0]).toBeVisible(),
     ),
 }
 
-/* Só da story: o app busca de novo sem `refreshing`, e a hora nova chega com o status ainda em "ready". */
+/* Story only: the app fetches again without `refreshing`, and the new time arrives with the status still "ready". */
 function Refetching(args: React.ComponentProps<typeof MetricsBlock>) {
   const [updatedAt, setUpdatedAt] = React.useState(args.updatedAt)
   return (
@@ -638,20 +633,20 @@ function Refetching(args: React.ComponentProps<typeof MetricsBlock>) {
   )
 }
 
-/* Sem `refreshing`, "Atualizar" só some quando a hora nova chega: o foco ainda vai ao bloco. */
+/* Without `refreshing`, "Refresh" only leaves when the new time arrives: focus still goes to the block. */
 export const RefetchKeepsFocus: Story = {
-  name: "Atualizar sem refreshing, com o foco no bloco",
+  name: "Refresh without refreshing, focus stays in the block",
   args: { updatedAt: "2026-12-10T13:00:00-03:00" },
   render: (args) => <Refetching {...args} />,
   play: ({ canvasElement }) =>
-    pressKeepsFocus(canvasElement, "Atualizar", () =>
+    pressKeepsFocus(canvasElement, "Refresh", () =>
       expect(
-        within(canvasElement).queryByRole("button", { name: "Atualizar" }),
+        within(canvasElement).queryByRole("button", { name: "Refresh" }),
       ).toBeNull(),
     ),
 }
 
-/* Só da story: o Google Ads chega na segunda tentativa, e o aviso de parciais sai depois de atualizar. */
+/* Story only: Google Ads comes through on the second try, and the partial notice leaves after the refresh. */
 function Retrying(args: React.ComponentProps<typeof MetricsBlock>) {
   const [step, setStep] = React.useState<"partial" | "retrying" | "complete">(
     "partial",
@@ -673,16 +668,19 @@ function Retrying(args: React.ComponentProps<typeof MetricsBlock>) {
   )
 }
 
-/* "Tentar de novo" fica na tela enquanto atualiza e some depois: o foco ainda vai ao bloco. */
+/* "Try again" stays on screen during the refresh and leaves after: focus still goes to the block. */
 export const RetryKeepsFocus: Story = {
-  name: "Tentar de novo pelo teclado, com o foco no bloco",
+  name: "Try again with the keyboard, focus stays in the block",
   args: {
     platforms: ["meta", "google"],
-    partial: "Não veio o Google Ads · os números abaixo são só do Meta Ads",
+    partial:
+      "Google Ads didn't come through · the numbers below are only from Meta Ads",
   },
   render: (args) => <Retrying {...args} />,
   play: ({ canvasElement }) =>
-    pressKeepsFocus(canvasElement, "Tentar de novo", () =>
-      expect(within(canvasElement).queryByText(/Não veio/)).toBeNull(),
+    pressKeepsFocus(canvasElement, "Try again", () =>
+      expect(
+        within(canvasElement).queryByText(/didn't come through/),
+      ).toBeNull(),
     ),
 }

@@ -30,7 +30,7 @@ export default function ActivityMotionDemo() {
       >
         <div className={row}>
           <IconBox icon={IconChartBar} />
-          <ShineText>Consultando métricas no Meta Ads</ShineText>
+          <ShineText>Checking metrics on Meta Ads</ShineText>
           <ElapsedTime
             startedAt={queryStartedAt}
             className="text-faint-foreground"
@@ -40,13 +40,13 @@ export default function ActivityMotionDemo() {
           <IconBox tone="inherit">
             <ShineIcon icon={IconSparkles} />
           </IconBox>
-          <ShineText>Pensando</ShineText>
+          <ShineText>Thinking</ShineText>
         </div>
         <div className={row}>
           <IconBox>
             <Spinner />
           </IconBox>
-          <span>Gerando vídeo de 15 s para os Reels</span>
+          <span>Generating a 15 s video for Reels</span>
           <ElapsedTime
             startedAt={videoStartedAt}
             className="text-faint-foreground"
@@ -55,34 +55,34 @@ export default function ActivityMotionDemo() {
         <div className="grid gap-2 px-2">
           <div className="flex min-h-7 items-center gap-2">
             <IconBox icon={IconPhoto} />
-            <span>Enviando 3 imagens</span>
+            <span>Sending 3 images</span>
             <span className="text-faint-foreground tabular-nums">
               {formatBytes(5_033_165)}
             </span>
           </div>
-          <SweepBar label="Enviando 3 imagens" />
+          <SweepBar label="Sending 3 images" />
         </div>
         <div
           role="img"
-          aria-label="Carregando a resposta"
+          aria-label="Loading the reply"
           className="grid gap-2 px-2 pt-1"
         >
           <Skeleton className="w-11/12" />
           <Skeleton className="w-3/4" />
         </div>
         <div className="mx-2 flex h-8 items-center gap-2 rounded-lg bg-sidebar-accent pr-2.5 pl-2 text-foreground">
-          <AgentAvatar hue="mare" />
+          <AgentAvatar hue="tide" />
           <span className="min-w-0 flex-1 truncate font-medium">
-            Mídia paga
+            Paid media
           </span>
           <StatusDot pulse />
-          <span className="sr-only">Trabalhando</span>
+          <span className="sr-only">Working</span>
         </div>
       </div>
-      {/* biome-ignore lint/a11y/noLabelWithoutControl: o Switch do ui-sdk é o controle dentro do label */}
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Switch is the control inside the label */}
       <label className="flex items-center gap-2 px-1 text-[13px] text-muted-foreground">
         <Switch checked={reduced} onCheckedChange={setReduced} />
-        Movimento reduzido
+        Reduced motion
       </label>
     </div>
   )

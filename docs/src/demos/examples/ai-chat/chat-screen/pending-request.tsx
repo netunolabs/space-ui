@@ -17,7 +17,7 @@ export default function ChatScreenPendingRequest() {
   const [draft, setDraft] = useState("")
   const composer = useRef<ComposerApi>(null)
 
-  // A faixa sai com o botão focado: o foco volta ao composer.
+  // The banner leaves with its button focused: focus goes back to the composer.
   const decide = (answer: "approved" | "declined") => {
     setDecision(answer)
     composer.current?.focus()
@@ -29,21 +29,21 @@ export default function ChatScreenPendingRequest() {
         pageShortcuts={false}
         header={
           <AgentHeader
-            agent={{ name: "Controle de verba", hue: "nebulosa" }}
+            agent={{ name: "Budget control", hue: "nebula" }}
             status={decision ? "idle" : "waiting"}
           />
         }
         banner={
           !decision && (
             <RequestBanner
-              label="Aprovação necessária"
-              summary={`Mais ${daily}/dia no remarketing`}
+              label="Approval needed"
+              summary={`${daily}/day more for remarketing`}
             >
               <p className="font-medium">
-                Subir o remarketing de carrinho em {daily}/dia
+                Raise cart remarketing by {daily}/day
               </p>
               <p className="text-xs text-muted-foreground">
-                Até domingo, quando o frete grátis acaba.
+                Until Sunday, when free shipping ends.
               </p>
               <div className="mt-2 flex justify-end gap-2">
                 <Button
@@ -51,10 +51,10 @@ export default function ChatScreenPendingRequest() {
                   size="sm"
                   onClick={() => decide("declined")}
                 >
-                  Recusar
+                  Decline
                 </Button>
                 <Button size="sm" onClick={() => decide("approved")}>
-                  Aprovar
+                  Approve
                 </Button>
               </div>
             </RequestBanner>
@@ -63,9 +63,9 @@ export default function ChatScreenPendingRequest() {
         composer={
           <Composer
             apiRef={composer}
-            label="Mensagem para Controle de verba"
+            label="Message to Budget control"
             shortcut={null}
-            placeholder="Peça algo ao Controle de verba…"
+            placeholder="Ask Budget control for something…"
             value={draft}
             onValueChange={setDraft}
             onSubmit={() => setDraft("")}
@@ -79,20 +79,20 @@ export default function ChatScreenPendingRequest() {
           />
         }
       >
-        <ConversationColumn label="Conversa com Controle de verba">
-          <AgentMessage agentName="Controle de verba">
+        <ConversationColumn label="Conversation with Budget control">
+          <AgentMessage agentName="Budget control">
             <p>
-              O remarketing de carrinho vende uma compra a cada{" "}
-              {formatCurrency(14.9)} e já gastou a verba do dia às 15h. Quer que
-              eu suba até domingo?
+              Cart remarketing makes a sale for every {formatCurrency(14.9)} and
+              already spent the day's budget by 15:00. Want me to raise it until
+              Sunday?
             </p>
           </AgentMessage>
           {decision && (
-            <AgentMessage agentName="Controle de verba">
+            <AgentMessage agentName="Budget control">
               <p>
                 {decision === "approved"
-                  ? "Feito: a verba nova vale a partir de agora."
-                  : "Tudo bem, mantenho a verba como está."}
+                  ? "Done: the new budget is in effect from now on."
+                  : "All right, I'm keeping the budget as it is."}
               </p>
             </AgentMessage>
           )}

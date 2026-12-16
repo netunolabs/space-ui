@@ -33,30 +33,26 @@ export default function ActivityMotionExportProgress() {
       <div className="grid gap-2">
         <div className="flex min-h-7 items-center gap-2">
           <IconBox icon={IconFileSpreadsheet} />
-          <span className="min-w-0 flex-1 truncate">
-            Comentários de novembro
-          </span>
-          <span className="text-faint-foreground tabular-nums">
-            1.204 linhas
-          </span>
+          <span className="min-w-0 flex-1 truncate">November comments</span>
+          <span className="text-faint-foreground tabular-nums">1,204 rows</span>
         </div>
         {status === "exporting" && (
-          <SweepBar label="Exportando os comentários de novembro" />
+          <SweepBar label="Exporting the November comments" />
         )}
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button
           size="compact"
           variant="outline"
-          pendingAnnouncement="Exportando os comentários"
+          pendingAnnouncement="Exporting the comments"
           onClick={exportComments}
         >
           <IconDownload data-show="idle" aria-hidden="true" />
           <span data-show="pending">
             <Spinner className="size-3.5" />
           </span>
-          <span data-show="idle">Exportar CSV</span>
-          <span data-show="pending">Exportando…</span>
+          <span data-show="idle">Export CSV</span>
+          <span data-show="pending">Exporting…</span>
         </Button>
         <p
           aria-live="polite"
@@ -65,7 +61,7 @@ export default function ActivityMotionExportProgress() {
           {status === "ready" && (
             <>
               <IconBox icon={IconCheck} tone="success" />
-              comentarios-novembro.csv pronto
+              november-comments.csv ready
             </>
           )}
         </p>

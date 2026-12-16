@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "second-confirmation",
       title: "A second yes",
       description:
-        "`useConfirmedAction` puts an alert dialog in front of the approval: Aumentar opens it, Voltar closes it with nothing done, and only the dialog's confirm button resolves the request. The example passes the dialog's texts only above the limit; below it, `undefined` makes Aumentar resolve at once. `RequestNote` says why the second step exists.",
+        "`useConfirmedAction` puts an alert dialog in front of the approval: Raise opens it, Back closes it with nothing done, and only the dialog's confirm button resolves the request. The example passes the dialog's texts only above the limit; below it, `undefined` makes Raise resolve at once. `RequestNote` says why the second step exists.",
     },
     {
       id: "sending",
       title: "Sending, failing and trying again",
       description:
-        "Press Publicar: `busy` puts a spinner in the button and `aria-busy` on the banner while the answer goes out. The first try fails, `error` shows the reason under the body and reads it aloud, and the second try resolves the request.",
+        "Press Publish: `busy` puts a spinner in the button and `aria-busy` on the banner while the answer goes out. The first try fails, `error` shows the reason under the body and reads it aloud, and the second try resolves the request.",
     },
     {
       id: "review-toggle",
@@ -45,7 +45,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The request in a few words, such as "Aprovação necessária". It names the banner.',
+            'The request in a few words, such as "Approval needed". It names the banner.',
         },
         {
           name: "summary",
@@ -86,7 +86,7 @@ export const guide: Guide = {
           name: "error",
           type: "ReactNode",
           description:
-            'Shows an error box under the body and turns the dot red. Collapsed, the header adds "com erro".',
+            'Shows an error box under the body and turns the dot red. Collapsed, the header adds "has an error".',
         },
         {
           name: "errorPoliteness",
@@ -98,12 +98,12 @@ export const guide: Guide = {
           name: "meta",
           type: "ReactNode",
           description:
-            'Something that stays after the label, such as "pedida há 2 h".',
+            'Something that stays after the label, such as "requested 2 h ago".',
         },
         {
           name: "note",
           type: "ReactNode",
-          description: 'A mark before the chevron, such as "Rascunho salvo".',
+          description: 'A mark before the chevron, such as "Draft saved".',
         },
         {
           name: "leading",
@@ -298,7 +298,7 @@ export const guide: Guide = {
           name: "confirmation",
           type: "{ title, description?, confirmLabel, cancelLabel? }",
           description:
-            'The texts of the alert dialog. `cancelLabel` defaults to "Voltar". Without `confirmation`, `run` calls `action` at once.',
+            'The texts of the alert dialog. `cancelLabel` defaults to "Back". Without `confirmation`, `run` calls `action` at once.',
         },
         {
           name: "action",

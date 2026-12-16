@@ -78,7 +78,7 @@ export const guide: Guide = {
   ],
   accessibility: [
     "The box has `aria-hidden`, with whatever it holds: the meaning goes in the text next to it.",
-    "The tone is only color, so the text has to say the status too, as in “Não publicou o Reels”.",
+    "The tone is only color, so the text has to say the status too, as in “Didn't publish the Reel”.",
     "When the icon changes because a step ended, as in the example, announce the new text in a polite live region; the box itself says nothing.",
   ],
 }

@@ -24,7 +24,7 @@ export default function ScrollToBottomButtonDemo() {
     if (end) setUnseen(0)
   }
 
-  // A conversa que cabe sem rolar não dispara scroll: mede uma vez ao montar.
+  // A conversation that fits without scrolling fires no scroll event: measure once on mount.
   useLayoutEffect(() => {
     if (viewport.current && atBottom(viewport.current)) {
       setAtEnd(true)
@@ -43,33 +43,34 @@ export default function ScrollToBottomButtonDemo() {
       <div
         ref={viewport}
         role="log"
-        aria-label="Conversa com Mídia paga"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: o log rola pelo teclado, e o botão devolve o foco a ele
+        aria-label="Conversation with Paid media"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the log scrolls by keyboard, and the button returns the focus to it
         tabIndex={0}
         onScroll={onScroll}
         className="flex h-full flex-col gap-2 overflow-y-auto p-4 outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring"
       >
-        <UserMessage text="Analisa os anúncios de Natal da semana" />
+        <UserMessage text="Analyze this week's holiday ads" />
         <WorkRow
           icon={IconBrandMeta}
-          verb="Leu"
-          object="3 campanhas no Meta Ads"
+          verb="Read"
+          object="3 campaigns on Meta Ads"
         />
-        <AgentMessage agentName="Mídia paga">
+        <AgentMessage agentName="Paid media">
           <p>
-            Começando pelo carrossel: é o que mais converte, com custo por
-            compra de {formatCurrency(16.2)} e CTR de {formatPercent(2.9)}.
+            Starting with the carousel: it converts best, with a cost per
+            purchase of {formatCurrency(16.2)} and a CTR of {formatPercent(2.9)}
+            .
           </p>
           <p>
-            O vídeo de 30 s gasta mais e vende menos: CTR de{" "}
-            {formatPercent(1.7)} com o mesmo público e a mesma verba.
+            The 30 s video spends more and sells less: a CTR of{" "}
+            {formatPercent(1.7)} with the same audience and the same budget.
           </p>
         </AgentMessage>
-        <WorkRow icon={IconBrain} verb="Pensou por 5 s" />
-        <AgentMessage agentName="Mídia paga">
+        <WorkRow icon={IconBrain} verb="Thought for 5 s" />
+        <AgentMessage agentName="Paid media">
           <p>
-            Resumo: escale o carrossel e pause o vídeo de 30 s. Deixei a
-            proposta pronta para você aprovar.
+            In short: scale the carousel and pause the 30 s video. I left the
+            proposal ready for you to approve.
           </p>
         </AgentMessage>
       </div>

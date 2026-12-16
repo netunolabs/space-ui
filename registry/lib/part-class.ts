@@ -1,6 +1,6 @@
 import { cn } from "cn"
 
-// No ui-sdk o `className` de uma parte pode ser função do estado, e o `cn` só aceita strings.
+// In ui-sdk a part's `className` can be a function of the state, and `cn` only takes strings.
 type PartClassName<S> = string | ((state: S) => string | undefined) | undefined
 
 function partClass<S>(base: string, className: PartClassName<S>) {

@@ -8,7 +8,7 @@ import {
   VoiceButton,
 } from "@/components/ui/ai-chat/voice-recorder"
 
-const spoken = "Quantas vendas o anúncio do sérum trouxe ontem?"
+const spoken = "How many sales did the serum ad bring in yesterday?"
 
 const PER_SECOND = 4
 const sample = Array.from({ length: 240 }, (_, i) => 0.3 + ((i * 37) % 11) / 16)
@@ -43,9 +43,9 @@ export default function VoiceInputMobilePrimary() {
       {asked && <UserMessage text={asked} />}
       <Composer
         touch
-        label="Mensagem para Vendas"
+        label="Message to Sales"
         shortcut={null}
-        placeholder="Pergunte sobre as vendas"
+        placeholder="Ask about sales"
         value={question}
         onValueChange={setQuestion}
         onSubmit={ask}

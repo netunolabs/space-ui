@@ -9,7 +9,7 @@ function ends(animation: Animation) {
   return Number.isFinite(end) && animation.playbackRate !== 0
 }
 
-// Leva ao fim as animações finitas que ainda correm (entrada, transição), sem reiniciar nenhuma; as infinitas ficam onde estão.
+// Finishes the finite animations still running (entrance, transition) without restarting any; infinite ones stay where they are.
 async function settleAnimations() {
   for (let pass = 0; pass < 3; pass++) {
     const running = document
@@ -24,17 +24,18 @@ async function settleAnimations() {
 
 type ShotParameters = { shots?: { settle?: boolean } }
 
-// `parameters: { shots: { settle: false } }` captura o quadro em que a story parou. O addon-vitest põe a story no contexto, sem tipo.
+// `parameters: { shots: { settle: false } }` captures the frame the story stopped at. addon-vitest puts the story in the context, untyped.
 function settles(context: object) {
   const { story } = context as { story?: { parameters: ShotParameters } }
-  if (!story) throw new Error("O addon-vitest não pôs a story no contexto.")
+  if (!story)
+    throw new Error("addon-vitest did not put the story in the context.")
   return story.parameters.shots?.settle !== false
 }
 
-// O setup roda de novo a cada arquivo: o mapa só pega o slug repetido no mesmo arquivo, e o caminho do arquivo no nome separa os demais.
+// The setup runs again for each file: the map only catches a slug repeated in one file; the file path in the name tells the others apart.
 const owners = new Map<string, string>()
 
-// Com STORY_SHOTS=<nome>, cada story testada vira uma captura por tema em registry/.story-shots/<nome>/<pasta da story>.
+// With STORY_SHOTS=<name>, each tested story becomes one screenshot per theme in registry/.story-shots/<name>/<story folder>.
 afterEach(async (context) => {
   const folder = import.meta.env.STORY_SHOTS
   if (!folder) return
@@ -45,7 +46,7 @@ afterEach(async (context) => {
   const path = `${import.meta.env.STORY_SHOTS_DIR}/${folder}/${file}--${story}--${import.meta.env.STORY_THEME}.png`
   const owner = owners.get(path)
   if (owner && owner !== context.task.id)
-    throw new Error(`Duas stories gravam a mesma captura: ${path}`)
+    throw new Error(`Two stories write the same screenshot: ${path}`)
   owners.set(path, context.task.id)
   await page.screenshot({ path, element: document.body })
 })

@@ -7,9 +7,9 @@ import { WorkingIndicator } from "@/components/ui/ai-chat/working-indicator"
 import { Button } from "@/components/ui/button"
 
 const lines = [
-  "O CPA do Remarketing dezembro caiu para R$ 7,10 nesta semana.",
-  "O público de interesse está saturado: a frequência passou de 3,4.",
-  "Faz sentido mover R$ 200 por dia de um conjunto para o outro.",
+  "The December remarketing CPA dropped to $7.10 this week.",
+  "The interest audience is saturated: frequency went past 3.4.",
+  "It makes sense to move $200 a day from one ad set to the other.",
 ]
 
 export default function WorkingIndicatorThinking() {
@@ -32,8 +32,8 @@ export default function WorkingIndicatorThinking() {
       <div className="w-full">
         <WorkRow
           icon={IconChartBar}
-          verb="Consultou"
-          object="o CPA de 4 conjuntos no Meta Ads"
+          verb="Checked"
+          object="the CPA of 4 ad sets in Meta Ads"
           duration={5}
         />
         {!thinking && (
@@ -45,7 +45,7 @@ export default function WorkingIndicatorThinking() {
         />
       </div>
       <Button size="xs" variant="outline" onClick={toggle}>
-        {thinking ? "Terminar de pensar" : "Pensar de novo"}
+        {thinking ? "Finish thinking" : "Think again"}
       </Button>
     </div>
   )

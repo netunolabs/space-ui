@@ -10,7 +10,7 @@ import * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* `compact` é o segmentado sem trilho dos cabeçalhos do chat: 28px, 13px e o escolhido em `--state-active`. */
+/* `compact` is the trackless segmented control of the chat headers: 28px, 13px and the chosen one in `--state-active`. */
 type SegmentedControlSize = "default" | "compact"
 
 const SizeContext = React.createContext<SegmentedControlSize>("default")

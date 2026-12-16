@@ -12,20 +12,17 @@ const MAX_MB = 10
 const readable = /\.(pdf|csv|xlsx)$/i
 
 function problemWith(file: File) {
-  if (!readable.test(file.name)) return `${file.name}: formato não aceito`
-  if (file.size > MAX_MB * 1024 * 1024)
-    return `${file.name}: passa de ${MAX_MB} MB`
+  if (!readable.test(file.name)) return `${file.name}: format not supported`
+  if (file.size > MAX_MB * 1024 * 1024) return `${file.name}: over ${MAX_MB} MB`
   return undefined
 }
 
 export default function AttachmentPreviewUploadCheck() {
   const nextId = useRef(0)
-  const [request, setRequest] = useState(
-    "Compara as vendas de novembro e dezembro",
-  )
+  const [request, setRequest] = useState("Compare November and December sales")
   const [items, setItems] = useState<ComposerAttachment[]>([])
   const [error, setError] = useState<string | undefined>(
-    "Não deu para anexar vendas-novembro.numbers: formato não aceito",
+    "Couldn't attach november-sales.numbers: format not supported",
   )
   const uploads = useRef(new Map<string, number>())
   const uploading = items.some((item) => item.uploading)
@@ -51,14 +48,14 @@ export default function AttachmentPreviewUploadCheck() {
     const problems = files.map(problemWith).filter(Boolean)
     setError(
       problems.length > 0
-        ? `Não deu para anexar ${problems.join("; ")}`
+        ? `Couldn't attach ${problems.join("; ")}`
         : undefined,
     )
     const added = files
       .filter((file) => !problemWith(file))
       .map((file): ComposerAttachment => {
         nextId.current += 1
-        const id = `planilha-${nextId.current}`
+        const id = `spreadsheet-${nextId.current}`
         return { id, name: file.name, kind: "file", uploading: true }
       })
     for (const { id } of added)
@@ -81,9 +78,9 @@ export default function AttachmentPreviewUploadCheck() {
   return (
     <Composer
       className="w-full max-w-xl"
-      label="Mensagem para Relatórios"
+      label="Message to Reports"
       shortcut={null}
-      placeholder="Anexe as planilhas de vendas para comparar"
+      placeholder="Attach the sales spreadsheets to compare"
       value={request}
       onValueChange={setRequest}
       onFiles={add}

@@ -36,34 +36,37 @@ const ROWS: Row[] = [
     kind: "me",
     own: true,
     createdAt: "2026-12-09T18:39:00-03:00",
-    text: "Me avisa quando aparecer pauta nova para a semana",
+    text: "Let me know when there are new ideas for the week",
   },
   {
     id: "m2",
     kind: "say",
     createdAt: "2026-12-09T18:40:00-03:00",
-    text: "Combinado. Olho as buscas e os comentários todo dia às 8h e te trago o que aparecer.",
+    text: "Deal. I check searches and comments every day at 8:00 and bring you whatever comes up.",
   },
   {
     id: "m3",
     kind: "work",
     createdAt: "2026-12-10T08:00:00-03:00",
-    text: "Rotina das 8h",
+    text: "8:00 routine",
   },
   {
     id: "m4",
     kind: "say",
     createdAt: "2026-12-10T08:02:00-03:00",
-    text: "Encontrei 5 pautas para esta semana. A mais forte: presente de última hora, porque a busca por “presente de natal” subiu 38%.",
+    text: "I found 5 ideas for this week. The strongest: last-minute gifts, because searches for “holiday gift” went up 38%.",
   },
 ]
 
-const PAUTAS = [
-  ["Presente de última hora.", "A busca por “presente de natal” subiu 38%."],
-  ["Bastidores da embalagem.", "2,1 vezes mais salvamentos em novembro."],
-  ["Rotina de verão.", "Protetor e hidratante andam juntos."],
-  ["Amigo secreto até R$ 100.", "O kit menor cabe na faixa mais buscada."],
-  ["Dúvidas de prazo.", "7 dos 48 comentários de ontem perguntavam do dia 24."],
+const TOPICS = [
+  ["Last-minute gift.", "Searches for “holiday gift” went up 38%."],
+  ["Behind the scenes of the packaging.", "2.1 times more saves in November."],
+  ["Summer routine.", "Sunscreen and moisturizer go together."],
+  ["Secret Santa up to $100.", "The smaller kit fits the most searched range."],
+  [
+    "Delivery time questions.",
+    "7 of yesterday's 48 comments asked about the 24th.",
+  ],
 ]
 
 function RowView({ row }: { row: Row }) {
@@ -73,12 +76,12 @@ function RowView({ row }: { row: Row }) {
       <WorkRow
         icon={IconClock}
         verb={row.text}
-        statusText={<span className="text-sm">· hoje</span>}
+        statusText={<span className="text-sm">· today</span>}
       />
     )
   return (
     <>
-      <AgentMessage agentName="Pesquisa de pauta" dimmed={row.dim}>
+      <AgentMessage agentName="Topic research" dimmed={row.dim}>
         {row.body ?? <p>{row.text}</p>}
       </AgentMessage>
       {row.id === "m2" && (
@@ -111,7 +114,7 @@ function Timeline({
   const cutoff = useNewMessagesCutoff(rows, {
     lastSeenAt,
     hasOlder,
-    conversationId: "pautas",
+    conversationId: "ideas",
   })
   return (
     <div className="mx-auto flex w-full max-w-190 flex-col gap-2 p-4">
@@ -131,7 +134,7 @@ const surface =
   "w-[516px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border"
 
 const meta = {
-  title: "AI Chat/Tela/Divisor de novas",
+  title: "AI Chat/Screen/New messages divider",
   component: NewMessagesDivider,
   tags: ["autodocs"],
 } satisfies Meta<typeof NewMessagesDivider>
@@ -139,42 +142,42 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Antes do primeiro item que chegou depois da visita: a linha de trabalho das 8h. */
+/* Before the first item that arrived after the visit: the 8:00 work row. */
 export const BeforeFirstUnseen: Story = {
-  name: "Visível antes do primeiro item não visto",
+  name: "Visible before the first unseen item",
   render: () => (
     <div className={surface}>
       <Timeline rows={ROWS} lastSeenAt={LAST_SEEN} />
     </div>
   ),
   play: async ({ canvas }) => {
-    const divider = canvas.getByRole("separator", { name: "Mensagens novas" })
-    await expect(divider).toHaveTextContent("Novas")
+    const divider = canvas.getByRole("separator", { name: "New messages" })
+    await expect(divider).toHaveTextContent("New")
     await expect(canvas.getAllByRole("separator")).toHaveLength(1)
-    await expect(divider.nextElementSibling).toHaveTextContent("Rotina das 8h")
+    await expect(divider.nextElementSibling).toHaveTextContent("8:00 routine")
     await expect(divider.offsetHeight).toBe(24)
   },
 }
 
-/* A pessoa já viu tudo: nada é novo e o divisor não aparece. */
+/* The person has seen everything: nothing is new and the divider does not show. */
 export const NothingNew: Story = {
-  name: "Sem novidades (não aparece)",
+  name: "Nothing new (does not show)",
   render: () => (
     <div className={surface}>
       <Timeline rows={ROWS} lastSeenAt="2026-12-10T08:30:00-03:00" />
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Rotina das 8h")).toBeVisible()
+    await expect(canvas.getByText("8:00 routine")).toBeVisible()
     await expect(canvas.queryByRole("separator")).toBeNull()
   },
 }
 
 const LIST_REPLY = (
   <>
-    <p>Encontrei 5 pautas para esta semana:</p>
+    <p>I found 5 ideas for this week:</p>
     <ol>
-      {PAUTAS.map(([title, text]) => (
+      {TOPICS.map(([title, text]) => (
         <li key={title}>
           <b>{title}</b> {text}
         </li>
@@ -188,7 +191,7 @@ const gapOf = (divider: Element, scroller: Element) =>
     divider.getBoundingClientRect().top - scroller.getBoundingClientRect().top,
   )
 
-/* Cresce o conteúdo acima do divisor, como uma imagem que termina de carregar. */
+/* Grows the content above the divider, like an image that finishes loading. */
 function growAbove(scroller: HTMLElement) {
   const block = document.createElement("div")
   block.style.height = "120px"
@@ -196,7 +199,7 @@ function growAbove(scroller: HTMLElement) {
   return block
 }
 
-/* Um bloco novo direto na caixa que rola, acima da conversa, como o aviso de mensagens anteriores. */
+/* A new block straight in the scrolling box, above the conversation, like the earlier messages notice. */
 function insertAbove(scroller: HTMLElement) {
   const block = document.createElement("div")
   block.style.height = "120px"
@@ -211,33 +214,33 @@ const frames = () =>
 
 const landedDivider = React.createRef<HTMLDivElement>()
 
-/* Ao abrir, o divisor fica 16px abaixo do topo e continua lá quando o conteúdo cresce ou ganha um bloco, até a pessoa rolar. O ref de quem usa não tira o pouso. */
+/* On open, the divider rests 16px below the top and stays there as content grows, until the person scrolls. The caller's ref keeps the landing. */
 export const OpensAtDivider: Story = {
-  name: "Conversa abre parada nele",
+  name: "Conversation opens resting on it",
   render: () => (
     <div className={cn(surface, "h-[360px]")}>
       <ChatScreen
         mobile={false}
         header={
           <AgentHeader
-            agent={{ name: "Pesquisa de pauta", hue: "saturno" }}
-            title="Pautas da semana"
+            agent={{ name: "Topic research", hue: "saturn" }}
+            title="Ideas of the week"
           />
         }
         composer={
           <SceneLineComposer
-            label="Mensagem para a Pesquisa de pauta"
-            placeholder="Peça algo à Pesquisa de pauta…"
+            label="Message to Topic research"
+            placeholder="Ask Topic research for something…"
           />
         }
       >
         <div
           className="min-h-0 flex-1 overflow-y-auto [overflow-anchor:none]"
           data-testid="scroller"
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: a caixa que rola precisa do foco para rolar pelo teclado.
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: the scroll box needs the focus to scroll by keyboard.
           tabIndex={0}
           role="log"
-          aria-label="Conversa com Pesquisa de pauta"
+          aria-label="Conversation with Topic research"
         >
           <Timeline
             rows={[
@@ -256,7 +259,7 @@ export const OpensAtDivider: Story = {
   ),
   play: async ({ canvas }) => {
     const scroller = canvas.getByTestId("scroller")
-    const divider = canvas.getByRole("separator", { name: "Mensagens novas" })
+    const divider = canvas.getByRole("separator", { name: "New messages" })
     await expect(landedDivider.current).toBe(divider)
     await waitFor(() => expect(scroller.scrollTop).toBeGreaterThan(0))
     await waitFor(() => expect(gapOf(divider, scroller)).toBe(16))
@@ -281,9 +284,9 @@ export const OpensAtDivider: Story = {
   },
 }
 
-/* O corte vale a visita inteira: uma mensagem que chega depois não move o divisor. */
+/* The cut holds for the whole visit: a message that arrives later does not move the divider. */
 export const FrozenOnArrival: Story = {
-  name: "Fica no lugar quando chega mensagem nova",
+  name: "Stays in place when a new message arrives",
   render: function Render() {
     const [rows, setRows] = React.useState(ROWS)
     const arrive = () =>
@@ -293,7 +296,7 @@ export const FrozenOnArrival: Story = {
           id: `m${current.length + 1}`,
           kind: "say",
           createdAt: "2026-12-10T09:12:00-03:00",
-          text: "Mais uma: o Kit Natal voltou ao estoque.",
+          text: "One more: the Holiday Kit is back in stock.",
         },
       ])
     return (
@@ -302,21 +305,21 @@ export const FrozenOnArrival: Story = {
           <Timeline rows={rows} lastSeenAt={LAST_SEEN} />
         </div>
         <Button variant="raised" size="compact" onClick={arrive}>
-          Chegar mensagem nova
+          Add a new message
         </Button>
       </div>
     )
   },
   play: async ({ canvas }) => {
-    const divider = canvas.getByRole("separator", { name: "Mensagens novas" })
+    const divider = canvas.getByRole("separator", { name: "New messages" })
     await userEvent.click(
-      canvas.getByRole("button", { name: "Chegar mensagem nova" }),
+      canvas.getByRole("button", { name: "Add a new message" }),
     )
-    await canvas.findByText("Mais uma: o Kit Natal voltou ao estoque.")
+    await canvas.findByText("One more: the Holiday Kit is back in stock.")
     await expect(canvas.getAllByRole("separator")).toHaveLength(1)
     await expect(canvas.getByRole("separator")).toBe(divider)
-    await expect(divider.nextElementSibling).toHaveTextContent("Rotina das 8h")
-    canvas.getByRole("button", { name: "Chegar mensagem nova" }).blur()
+    await expect(divider.nextElementSibling).toHaveTextContent("8:00 routine")
+    canvas.getByRole("button", { name: "Add a new message" }).blur()
   },
 }
 
@@ -325,16 +328,16 @@ const OWN_AFTER: Row = {
   kind: "me",
   own: true,
   createdAt: "2026-12-10T07:50:00-03:00",
-  text: "Achou alguma coisa?",
+  text: "Did you find anything?",
 }
 
-/* A mensagem da própria pessoa nunca abre as novas, e um corte numa página não carregada não aparece. */
+/* The person's own message never starts the new ones, and a cut in a page not loaded does not show. */
 export const SkipsOwnAndUnloaded: Story = {
-  name: "Pula as mensagens da pessoa e as páginas não carregadas",
+  name: "Skips the person's messages and pages not loaded",
   render: () => (
     <div className="grid gap-4">
       <section
-        aria-label="Mensagem da pessoa depois da visita"
+        aria-label="Message from the person after the visit"
         className={surface}
       >
         <Timeline
@@ -342,7 +345,7 @@ export const SkipsOwnAndUnloaded: Story = {
           lastSeenAt={LAST_SEEN}
         />
       </section>
-      <section aria-label="Corte numa página não carregada" className={surface}>
+      <section aria-label="Cut in a page not loaded" className={surface}>
         <Timeline rows={ROWS.slice(2)} lastSeenAt={LAST_SEEN} hasOlder />
       </section>
     </div>
@@ -350,20 +353,20 @@ export const SkipsOwnAndUnloaded: Story = {
   play: async ({ canvas }) => {
     const own = within(
       canvas.getByRole("region", {
-        name: "Mensagem da pessoa depois da visita",
+        name: "Message from the person after the visit",
       }),
     )
-    const divider = own.getByRole("separator", { name: "Mensagens novas" })
-    const bubble = own.getByText("Achou alguma coisa?")
+    const divider = own.getByRole("separator", { name: "New messages" })
+    const bubble = own.getByText("Did you find anything?")
     await expect(
       bubble.compareDocumentPosition(divider) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
-    await expect(divider.nextElementSibling).toHaveTextContent("Rotina das 8h")
+    await expect(divider.nextElementSibling).toHaveTextContent("8:00 routine")
     const unloaded = within(
-      canvas.getByRole("region", { name: "Corte numa página não carregada" }),
+      canvas.getByRole("region", { name: "Cut in a page not loaded" }),
     )
-    await expect(unloaded.getByText("Rotina das 8h")).toBeVisible()
+    await expect(unloaded.getByText("8:00 routine")).toBeVisible()
     await expect(unloaded.queryByRole("separator")).toBeNull()
     await expect(
       findNewMessagesCutoff([OWN_AFTER, ...ROWS.slice(2)], {

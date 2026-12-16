@@ -8,31 +8,31 @@ const checks = [
   {
     id: "captions",
     icon: IconPencil,
-    verb: "Revisou",
-    object: "6 legendas de dezembro",
+    verb: "Reviewed",
+    object: "6 December captions",
     duration: 5,
     findings: [
-      "Duas passavam de 150 caracteres e foram encurtadas.",
-      "Uma usava a palavra barato, que o guia da marca evita.",
+      "Two were over 150 characters and were shortened.",
+      "One used the word cheap, which the brand guide avoids.",
     ],
   },
   {
     id: "hashtags",
     icon: IconHash,
-    verb: "Conferiu",
-    object: "as hashtags da campanha",
+    verb: "Checked",
+    object: "the campaign hashtags",
     duration: 2,
-    findings: ["#presentedenatal e #lumicosmeticos estão em todos os posts."],
+    findings: ["#holidaygift and #lumicosmetics are in every post."],
   },
   {
     id: "links",
     icon: IconLink,
-    verb: "Testou",
-    object: "4 links da bio",
+    verb: "Tested",
+    object: "4 bio links",
     duration: 3,
     findings: [
-      "O link do Kit Natal leva à página certa.",
-      "O cupom NATAL10 expirou ontem.",
+      "The Holiday Kit link leads to the right page.",
+      "The HOLIDAY10 coupon expired yesterday.",
     ],
   },
 ]
@@ -49,7 +49,7 @@ export default function WorkRowExpandAll() {
   return (
     <div className="grid w-full max-w-xl justify-items-start gap-3">
       <Button size="xs" variant="outline" onClick={toggleAll}>
-        {allOpen ? "Recolher todas" : "Abrir todas"}
+        {allOpen ? "Collapse all" : "Open all"}
       </Button>
       <div className="grid w-full">
         {checks.map((check) => (

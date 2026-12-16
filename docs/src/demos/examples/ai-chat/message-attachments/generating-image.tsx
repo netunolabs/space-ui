@@ -7,11 +7,11 @@ import { Button } from "@/components/ui/button"
 const banners = [
   {
     src: "/scenery/sierra-nevada.jpg",
-    alt: "Banner de Ano-Novo: montanhas e uma cachoeira sob luz dourada",
+    alt: "New Year banner: mountains and a waterfall in golden light",
   },
   {
     src: "/scenery/twilight.jpg",
-    alt: "Banner de Ano-Novo: céu vermelho do entardecer sobre a floresta",
+    alt: "New Year banner: red dusk sky over the forest",
   },
 ]
 
@@ -37,8 +37,8 @@ export default function MessageImageGenerating() {
       >
         <p>
           {generating
-            ? "Gerando outro banner para o e-mail de Ano-Novo…"
-            : "O banner do e-mail de Ano-Novo, em 1600 × 1000:"}
+            ? "Generating another banner for the New Year email…"
+            : "The New Year email banner, at 1600 × 1000:"}
         </p>
         <MessageImage
           {...banners[version]}
@@ -54,7 +54,7 @@ export default function MessageImageGenerating() {
         focusableWhenDisabled
         onClick={() => setGenerating(true)}
       >
-        Gerar outro
+        Generate another
       </Button>
     </div>
   )

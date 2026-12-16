@@ -24,7 +24,7 @@ const regions = [
       {
         id: "America/Manaus",
         label: "Amazon time",
-        cities: ["Manaus", "Cuiabá"],
+        cities: ["Manaus", "Cuiaba"],
       },
       {
         id: "America/Noronha",

@@ -6,19 +6,19 @@ export const guide: Guide = {
       id: "export-report",
       title: "Work that takes a while",
       description:
-        '`promise` shows a loading notice with a spinner, which has no timer, and turns that same notice into the result when the export ends. If the promise rejected, it would become the error, with a "Tentar de novo" that starts again. Each example on this page has its own queue from `createNotices()`, so their notices do not mix.',
+        '`promise` shows a loading notice with a spinner, which has no timer, and turns that same notice into the result when the export ends. If the promise rejected, it would become the error, with a "Try again" that starts again. Each example on this page has its own queue from `createNotices()`, so their notices do not mix.',
     },
     {
       id: "see-more",
       title: "Long text and the notice center",
       description:
-        '`QuickNotices` cuts the description at 4 lines. With `onSeeMore`, a "Ver mais" button shows up on the cut notice; here it opens a controlled `NoticeCenter`, where the history has the whole text.',
+        '`QuickNotices` cuts the description at 4 lines. With `onSeeMore`, a "View more" button shows up on the cut notice; here it opens a controlled `NoticeCenter`, where the history has the whole text.',
     },
     {
       id: "until-answered",
       title: "A notice that waits for an answer",
       description:
-        '`duration: Infinity` and `dismissible: false` keep the notice until the person picks "Renovar agora" (the `action`) or "Lembrar amanhã" (the `cancel`): no close button, and Escape and swipes do nothing. The fixed `id` updates it in place when checked twice, and `placement="top-center"` puts the stack under the top bar.',
+        '`duration: Infinity` and `dismissible: false` keep the notice until the person picks "Renew now" (the `action`) or "Remind me tomorrow" (the `cancel`): no close button, and Escape and swipes do nothing. The fixed `id` updates it in place when checked twice, and `placement="top-center"` puts the stack under the top bar.',
     },
   ],
   api: [
@@ -61,7 +61,7 @@ export const guide: Guide = {
           name: "onSeeMore",
           type: "(notice: Notice) => void",
           description:
-            'Adds "Ver mais" to a notice whose description was cut at 4 lines, and calls it with that notice, usually to open the `NoticeCenter`.',
+            'Adds "View more" to a notice whose description was cut at 4 lines, and calls it with that notice, usually to open the `NoticeCenter`.',
         },
         {
           name: "maxVisible",
@@ -80,14 +80,14 @@ export const guide: Guide = {
         {
           name: "pendingAnnouncement",
           type: "string",
-          default: '"Processando"',
+          default: '"Processing"',
           description:
             "What screen readers hear once an action has been running for a second.",
         },
         {
           name: "aria-label",
           type: "string",
-          default: '"Avisos"',
+          default: '"Notices"',
           description: "The name of the landmark the stack becomes.",
         },
         {
@@ -158,13 +158,13 @@ export const guide: Guide = {
           name: "action",
           type: "{ label, onAction?, href?, dismiss? }",
           description:
-            'An underlined button under the text, such as "Desfazer". It closes the notice unless `dismiss` is `false`, and a Promise from `onAction` keeps it open until it settles.',
+            'An underlined button under the text, such as "Undo". It closes the notice unless `dismiss` is `false`, and a Promise from `onAction` keeps it open until it settles.',
         },
         {
           name: "cancel",
           type: "{ label, onCancel? }",
           description:
-            'A second underlined button, such as "Ver", that runs `onCancel` and closes the notice.',
+            'A second underlined button, such as "View", that runs `onCancel` and closes the notice.',
         },
         {
           name: "dismissible",
@@ -203,25 +203,25 @@ export const guide: Guide = {
           type: "NoticeItem[]",
           required: true,
           description:
-            'The history. Each item has `id`, `type` (`"info"`, `"success"`, `"warning"` or `"error"`), `title`, an optional `description` and `createdAt`, shown as "há 2 min".',
+            'The history. Each item has `id`, `type` (`"info"`, `"success"`, `"warning"` or `"error"`), `title`, an optional `description` and `createdAt`, shown as "2 min ago".',
         },
         {
           name: "onDismiss",
           type: "(id: string) => void",
           description:
-            "Adds a dismiss button to each item. The focus moves to the next item, or to Fechar when the list empties.",
+            "Adds a dismiss button to each item. The focus moves to the next item, or to Close when the list empties.",
         },
         {
           name: "onClear",
           type: "() => void",
           description:
-            'Adds "Limpar tudo" to the header, turned off while the list is empty.',
+            'Adds "Clear all" to the header, turned off while the list is empty.',
         },
         {
           name: "open",
           type: "boolean",
           description:
-            "Whether the popover is open. Pass it with `onOpenChange` to open it from code, as from Ver mais.",
+            "Whether the popover is open. Pass it with `onOpenChange` to open it from code, as from View more.",
         },
         {
           name: "defaultOpen",
@@ -259,12 +259,12 @@ export const guide: Guide = {
   ],
   accessibility: [
     "Each notice is announced once, without moving the focus: politely, and errors at once. The visible stack is not a live region, so nothing is read twice.",
-    'While it has notices, the stack is a landmark named "Avisos".',
-    'F6 moves the focus to the newest notice and F6 again brings it back. Tab goes through its buttons, the close button is named "Fechar aviso", and Escape closes the focused notice.',
+    'While it has notices, the stack is a landmark named "Notices".',
+    'F6 moves the focus to the newest notice and F6 again brings it back. Tab goes through its buttons, the close button is named "Close notice", and Escape closes the focused notice.',
     "With the kit's `Toaster` on the same page, which shows errors from other chat components, F6 goes to whichever stack has the newest notice or toast, and F6 again brings the focus back even if a newer one arrived in the other stack meanwhile.",
     "The timer stops while the pointer or the focus is on the stack and while the page is hidden, so a notice does not leave while someone reads it.",
     "The type icons are hidden from screen readers: the title has to say what happened.",
-    'In the `NoticeCenter`, the bell is a button named "Avisos" that opens a dialog with the same name. Dismissing an item moves the focus to the next one, and its copy and dismiss buttons show on hover, on focus and always on touch screens.',
+    'In the `NoticeCenter`, the bell is a button named "Notices" that opens a dialog with the same name. Dismissing an item moves the focus to the next one, and its copy and dismiss buttons show on hover, on focus and always on touch screens.',
     "With reduced motion, notices only fade in and out, without rising.",
   ],
 }

@@ -32,20 +32,20 @@ type ReasoningStatus = "running" | "done" | "stopped"
 type ReasoningRowProps = WorkRootAttrs &
   WorkOpenProps & {
     status?: ReasoningStatus
-    /** Segundos do raciocínio terminado; até 1 s, a linha diz só "Pensou". */
+    /** Seconds of the finished reasoning; up to 1 s, the row says only "Thought". */
     duration?: number
-    /** Início do raciocínio em andamento: o tempo aparece a partir de 2 s. */
+    /** Start of the reasoning in progress: the time shows from 2 s on. */
     startedAt?: DateInput
     now?: DateInput
-    /** IconBrain por padrão; `null` tira o ícone, como no indicador de trabalho. */
+    /** IconBrain by default; `null` removes the icon, as in the work indicator. */
     icon?: Icon | null
-    /** O texto do raciocínio, já renderizado. Só existe no DOM com a linha aberta. */
+    /** The reasoning text, already rendered. It is only in the DOM while the row is open. */
     children?: React.ReactNode
   }
 
-const VERB = { running: "Pensando…", done: "Pensou" }
+const VERB = { running: "Thinking…", done: "Thought" }
 
-/* Um trecho de raciocínio: abre sozinho enquanto o texto chega e recolhe quando termina. */
+/* A stretch of reasoning: opens by itself while the text arrives and collapses when it ends. */
 function ReasoningRow({
   status = "done",
   duration,
@@ -86,7 +86,7 @@ function ReasoningRow({
       {body && (
         <WorkRowPanel>
           <WorkRowNested variant="deep">
-            <DetailBox label="Raciocínio" size="reasoning" follow={running}>
+            <DetailBox label="Reasoning" size="reasoning" follow={running}>
               <ChatProse className="text-[13px] leading-5 text-muted-foreground">
                 {children}
               </ChatProse>
@@ -100,16 +100,16 @@ function ReasoningRow({
 
 type ReasoningImageProps = {
   alt?: string
-  /** O `node` do react-markdown: não vai para o DOM. */
+  /** react-markdown's `node`: it doesn't go to the DOM. */
   node?: unknown
   className?: string
 }
 
-/* Uma imagem no raciocínio vira texto, como o `components.img` do react-markdown. */
+/* An image in the reasoning becomes text, like react-markdown's `components.img`. */
 function ReasoningImage({ alt, className }: ReasoningImageProps) {
   return (
     <span data-slot="reasoning-image" className={cn(className)}>
-      [Imagem: {alt || "sem descrição"}]
+      [Image: {alt || "no description"}]
     </span>
   )
 }

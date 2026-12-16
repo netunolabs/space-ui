@@ -24,7 +24,7 @@ type AgentStatus = "idle" | "working" | "waiting" | "done" | "error"
 type TurnState = {
   agentName: string
   status: AgentStatus
-  /** O markdown da resposta: o anúncio sai sem a marcação, com a primeira frase ou inteiro. */
+  /** The reply's markdown: the announcement goes out without the marks, with the first sentence or in full. */
   reply?: string
   suggestions?: number
   request?: string
@@ -39,19 +39,19 @@ function spokenFor(state: TurnState): Spoken | null {
   if (status === "working")
     return {
       key: "working",
-      text: `${state.agentName} está trabalhando.`,
+      text: `${state.agentName} is working.`,
       priority: "polite",
     }
   if (status === "waiting" && request)
     return {
       key: `waiting:${request}`,
-      text: `Aprovação necessária: ${asSentence(request)}`,
+      text: `Approval needed: ${asSentence(request)}`,
       priority: "assertive",
     }
   if (status === "error" && error)
     return {
       key: `error:${error}`,
-      text: `Erro: ${asSentence(error)}`,
+      text: `Error: ${asSentence(error)}`,
       priority: "assertive",
     }
   if (status !== "done" || !reply) return null
@@ -76,7 +76,7 @@ type TurnMemory = {
 const restsAt = (status: AgentStatus) =>
   status === "idle" || status === "done" || status === "error"
 
-/* O estado com que a conversa abre não é anunciado: só o que muda depois. */
+/* The state the conversation opens with is not announced: only what changes later. */
 function useTurnAnnouncements(
   state: TurnState & { turnId?: string | number },
   announce: Announce,
@@ -138,7 +138,7 @@ function useStillWorking(
   React.useEffect(() => {
     if (!working || !Number.isFinite(interval) || interval <= 0) return
     const timer = window.setInterval(
-      () => announce(`${agentName} ainda está trabalhando.`),
+      () => announce(`${agentName} is still working.`),
       interval,
     )
     return () => window.clearInterval(timer)
@@ -147,7 +147,7 @@ function useStillWorking(
 
 type Shortcuts = { onLatestReply?: () => void; onPendingRequest?: () => void }
 
-/* `code`, não `key`: no Mac, Alt+A digita "å". */
+/* `code`, not `key`: on a Mac, Alt+A types "å". */
 function shortcutFor(event: KeyboardEvent, shortcuts: Shortcuts) {
   if (!event.altKey || event.ctrlKey || event.metaKey) return undefined
   if (event.key === "End") return shortcuts.onLatestReply
@@ -155,7 +155,7 @@ function shortcutFor(event: KeyboardEvent, shortcuts: Shortcuts) {
   return undefined
 }
 
-/* Vale com o foco na conversa ou perdido no body; com várias conversas na página, só a primeira que pega a tecla age. */
+/* Works with focus in the conversation or lost in the body; with several conversations on the page, only the first to catch the key acts. */
 function useShortcuts(
   root: React.RefObject<HTMLDivElement | null>,
   shortcuts: Shortcuts,
@@ -184,20 +184,20 @@ function useShortcuts(
 
 type LiveAnnouncerProps = Omit<React.ComponentProps<"div">, "ref"> &
   TurnState & {
-    /** Muda a cada turno: "está trabalhando" sai uma vez por turno. Sem ele, cada início de trabalho conta. */
+    /** Changes each turn: "is working" is said once per turn. Without it, every start of work counts. */
     turnId?: string | number
-    /** Alt+End: só age com `reply`. */
+    /** Alt+End: only acts with `reply`. */
     onLatestReply?: () => void
-    /** Alt+A: só age com o status `waiting`; fora dele, a tecla segue e o Option+A do Mac digita "å". */
+    /** Alt+A: only acts with the `waiting` status; otherwise, the key goes through and Option+A on a Mac types "å". */
     onPendingRequest?: () => void
-    /** De quanto em quanto tempo, em ms, avisa que ainda está trabalhando. */
+    /** How often, in ms, it says it is still working. */
     stillWorkingInterval?: number
-    /** Cada frase dita, para um registro ou um teste. */
+    /** Each sentence said, for a log or a test. */
     onAnnounce?: (announcement: Announcement) => void
   }
 
-/* Duas regiões vivas e os atalhos; o useAnnouncer de qualquer componente dentro dele fala por
-   elas. A conversa fica com `aria-live="off"`. */
+/* Two live regions and the shortcuts; the useAnnouncer of any component inside speaks through
+   them. The conversation has `aria-live="off"`. */
 function LiveAnnouncer({
   agentName,
   status,
@@ -265,16 +265,16 @@ function LiveAnnouncer({
 }
 
 const badges = {
-  polite: { tone: "info", text: "Espera a vez" },
-  assertive: { tone: "warning", text: "Interrompe" },
-  none: { tone: "neutral", text: "Nada" },
+  polite: { tone: "info", text: "Waits its turn" },
+  assertive: { tone: "warning", text: "Interrupts" },
+  none: { tone: "neutral", text: "Nothing" },
 } as const
 
 type AnnouncementBadgeProps = Omit<
   React.ComponentProps<typeof StatusLabel>,
   "tone" | "children"
 > & {
-  /** `none` é o silêncio: nada foi dito. */
+  /** `none` is silence: nothing was said. */
   priority: AnnouncePriority | "none"
 }
 
@@ -292,13 +292,13 @@ type AnnouncementLogProps = Omit<
   "children"
 > & {
   entries: Announcement[]
-  /** O início do turno: cada frase mostra quanto tempo depois foi dita. */
+  /** The start of the turn: each sentence shows how long after it was said. */
   since?: number
   title?: string
   empty?: React.ReactNode
 }
 
-/* Cada frase nova rola a lista até o fim; com rolagem, a lista ganha parada de Tab. */
+/* Each new sentence scrolls the list to the end; when it scrolls, the list gets a Tab stop. */
 function useLogScroll(count: number) {
   const [list, setList] = React.useState<HTMLOListElement | null>(null)
   const overflows = useOverflow(list, "y")
@@ -308,7 +308,7 @@ function useLogScroll(count: number) {
   return { ref: setList, overflows }
 }
 
-/* A classe sai ao fim da entrada: a animação não toca de novo se a preferência de movimento mudar. */
+/* The class goes away when the entrance ends: the animation doesn't replay if the motion preference changes. */
 function LogEntry({ entry, since }: { entry: Announcement; since?: number }) {
   const [entered, setEntered] = React.useState(false)
   return (
@@ -333,12 +333,12 @@ function LogEntry({ entry, since }: { entry: Announcement; since?: number }) {
   )
 }
 
-/* O que o leitor de tela disse, em ordem: para conferir a camada de acessibilidade. */
+/* What the screen reader said, in order: to check the accessibility layer. */
 function AnnouncementLog({
   entries,
   since,
-  title = "O que o leitor de tela falou",
-  empty = "Nada ainda.",
+  title = "What the screen reader said",
+  empty = "Nothing yet.",
   className,
   ...props
 }: AnnouncementLogProps) {

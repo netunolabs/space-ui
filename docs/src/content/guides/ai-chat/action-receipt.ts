@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "undo-window",
       title: "The undo window",
       description:
-        '`undoUntil` is the deadline: "Desfazer" counts the minutes left and goes away at the end. `now` lets the app drive the clock, as here and in tests; without it the receipt reads the time every 5 seconds. Undo runs at once, with no confirmation: the app swaps the receipt for `undone` with `undoneAt`.',
+        '`undoUntil` is the deadline: "Undo" counts the minutes left and goes away at the end. `now` lets the app drive the clock, as here and in tests; without it the receipt reads the time every 5 seconds. Undo runs at once, with no confirmation: the app swaps the receipt for `undone` with `undoneAt`.',
     },
   ],
   api: [
@@ -32,7 +32,7 @@ export const guide: Guide = {
           type: "ReactNode",
           required: true,
           description:
-            'What was done, in one sentence: "Publicado no Instagram às 18:02".',
+            'What was done, in one sentence: "Published to Instagram at 18:02".',
         },
         {
           name: "status",
@@ -43,7 +43,7 @@ export const guide: Guide = {
             {
               name: "done",
               description:
-                "A green check. With `onUndo` and `undoUntil`, the Desfazer button.",
+                "A green check. With `onUndo` and `undoUntil`, the Undo button.",
             },
             {
               name: "pending",
@@ -58,7 +58,7 @@ export const guide: Guide = {
             {
               name: "undone",
               description:
-                'A back arrow and, with `undoneAt`, "Desfeito às 10:15".',
+                'A back arrow and, with `undoneAt`, "Undone at 10:15".',
             },
           ],
         },
@@ -78,7 +78,7 @@ export const guide: Guide = {
           name: "meta",
           type: "ReactNode",
           description:
-            'A note after the sentence: "Aprovado por você", the reason of a failure, what the platform is missing. Hidden on a narrow column, except on `failed`.',
+            'A note after the sentence: "Approved by you", the reason of a failure, what the platform is missing. Hidden on a narrow column, except on `failed`.',
         },
         {
           name: "undoUntil",
@@ -96,7 +96,7 @@ export const guide: Guide = {
           name: "undoneAt",
           type: "Date | number | string",
           description:
-            'When it was undone, shown as "Desfeito às 10:15" on `undone` when there is no `meta`.',
+            'When it was undone, shown as "Undone at 10:15" on `undone` when there is no `meta`.',
         },
         {
           name: "now",
@@ -108,7 +108,7 @@ export const guide: Guide = {
           name: "action",
           type: "{ label: string; onClick: () => void }",
           description:
-            'The opposite action when undo is not available, or no longer is: "Excluir post", "Reconectar conta".',
+            'The opposite action when undo is not available, or no longer is: "Delete post", "Reconnect account".',
         },
         {
           name: "details",
@@ -150,7 +150,7 @@ export const guide: Guide = {
     {
       component: "NotifyBell",
       description:
-        'The "Me avise quando ficar pronto" bell of a long task. `BackgroundTask` renders it while running.',
+        'The "Notify me when it\'s ready" bell of a long task. `BackgroundTask` renders it while running.',
       props: [
         {
           name: "notify",
@@ -171,7 +171,7 @@ export const guide: Guide = {
         {
           name: "notifyLabel",
           type: "string",
-          default: '"Me avise quando ficar pronto"',
+          default: '"Notify me when it\'s ready"',
           description: "The name and tooltip of the bell.",
         },
         {
@@ -190,7 +190,8 @@ export const guide: Guide = {
           name: "channels",
           type: "{ value: string; label: string }[]",
           required: true,
-          description: 'Where to notify: "No app", "No celular", "Por e-mail".',
+          description:
+            'Where to notify: "In the app", "On the phone", "By email".',
         },
         {
           name: "value",
@@ -262,7 +263,7 @@ export const guide: Guide = {
     {
       component: "ReceiptAction",
       description:
-        "The 24px ghost `Button` at the end of the line, such as Desfazer or Excluir post. It takes every `Button` prop.",
+        "The 24px ghost `Button` at the end of the line, such as Undo or Delete post. It takes every `Button` prop.",
       props: [
         {
           name: "onClick",
@@ -278,8 +279,7 @@ export const guide: Guide = {
     },
     {
       component: "ReceiptTextButton",
-      description:
-        "A 12px text-only button, such as Tentar de novo or Cancelar.",
+      description: "A 12px text-only button, such as Try again or Cancel.",
       props: [
         {
           name: "intent",
@@ -289,12 +289,12 @@ export const guide: Guide = {
           values: [
             {
               name: "plain",
-              description: "Muted text that darkens on hover: Tentar de novo.",
+              description: "Muted text that darkens on hover: Try again.",
             },
             {
               name: "stop",
               description:
-                "Turns red and underlined on hover, to stop something: Cancelar, Parar.",
+                "Turns red and underlined on hover, to stop something: Cancel, Stop.",
             },
           ],
         },
@@ -308,11 +308,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The "Desfazer" button says in its name, in full, how long is left: "Desfazer, faltam 9 minutos".',
+    'The "Undo" button says in its name, in full, how long is left: "Undo, 9 minutes left".',
     "When undo ends its window, or the action button goes away, the focus moves to the receipt instead of getting lost.",
     "An undo is announced to screen readers, and with `announce`, so are the receipt's appearance and each change of state.",
     "With `details`, the sentence is a button with `aria-expanded`, opened by Enter and Space; the link and the action stay outside it.",
     "The state is never only color: each one has its own icon, and failures carry their reason in the `meta`.",
-    'The notify bell is a toggle with `aria-pressed`, named "Me avise quando ficar pronto"; with `notifyMenu`, it opens a menu of checkbox items.',
+    'The notify bell is a toggle with `aria-pressed`, named "Notify me when it\'s ready"; with `notifyMenu`, it opens a menu of checkbox items.',
   ],
 }

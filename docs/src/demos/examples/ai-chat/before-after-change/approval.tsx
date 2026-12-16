@@ -7,9 +7,9 @@ import {
 import { Button } from "@/components/ui/button"
 
 const widen = {
-  running: "Ampliando o público do",
-  done: "Ampliou o público do",
-  failed: "Ampliar o público do",
+  running: "Widening the audience of the",
+  done: "Widened the audience of the",
+  failed: "Widen the audience of the",
 }
 
 const APPLY_SECONDS = 2
@@ -33,19 +33,19 @@ export default function ChangeDiffApproval() {
         className="w-full"
         kind="audience"
         verb={
-          waiting ? "Aguardando aprovação para ampliar o público do" : widen
+          waiting ? "Waiting for approval to widen the audience of the" : widen
         }
-        object="anúncio Kit Natal em vídeo"
+        object="Holiday Kit video ad"
         status={status}
         duration={status === "done" ? APPLY_SECONDS : undefined}
         defaultOpen
         text={{
-          before: ["Mulheres, ", { removed: "25 a 44" }, " anos, São Paulo"],
+          before: ["Women, ", { removed: "25 to 44" }, " years old, São Paulo"],
           after: [
-            "Mulheres, ",
-            { added: "25 a 54" },
-            " anos, São Paulo ",
-            { added: "e Rio de Janeiro" },
+            "Women, ",
+            { added: "25 to 54" },
+            " years old, São Paulo ",
+            { added: "and Rio de Janeiro" },
           ],
         }}
       />
@@ -56,7 +56,7 @@ export default function ChangeDiffApproval() {
           focusableWhenDisabled
           onClick={() => setStatus("running")}
         >
-          Aprovar
+          Approve
         </Button>
         <Button
           size="xs"
@@ -65,7 +65,7 @@ export default function ChangeDiffApproval() {
           focusableWhenDisabled
           onClick={() => setStatus("refused")}
         >
-          Recusar
+          Decline
         </Button>
         <Button
           size="xs"
@@ -74,7 +74,7 @@ export default function ChangeDiffApproval() {
           focusableWhenDisabled
           onClick={() => setStatus("waiting")}
         >
-          Propor de novo
+          Propose again
         </Button>
       </div>
     </div>

@@ -11,13 +11,13 @@ import {
 import { UserMessage } from "@/components/ui/ai-chat/user-message"
 import { WorkingIndicator } from "@/components/ui/ai-chat/working-indicator"
 
-const reply = `Separei as 3 legendas:
+const reply = `Here are the 3 captions:
 
-1. **Afetiva:** Natal é cuidar de quem a gente ama. O Kit Natal da Lumi chega com hidratante, sérum e espaço para um bilhete seu.
-2. **Direta:** Kit Natal Lumi: 3 produtos, 1 presente pronto. Frete grátis até 18 dez.
-3. **Divertida:** Amigo secreto resolvido em 1 clique. O Kit Natal já vem embrulhado.
+1. **Warm:** The holidays are about caring for the people we love. The Lumi Holiday Kit comes with moisturizer, serum and room for a note from you.
+2. **Direct:** Lumi Holiday Kit: 3 products, 1 present ready to give. Free shipping until Dec 18.
+3. **Playful:** Secret Santa solved in 1 click. The Holiday Kit comes already wrapped.
 
-Para as hashtags, sugiro \`#KitNatalLumi\`, \`#PresenteDeNatal\` e \`#SkincareBrasil\`.`
+For the hashtags, I suggest \`#LumiHolidayKit\`, \`#HolidayGift\` and \`#SkincareBrazil\`.`
 
 const EMPHASIS = /(\*\*[^*]+\*\*|`[^`]+`)/
 
@@ -33,7 +33,7 @@ function inline(text: string) {
 
 const ITEM = /^\d+\.\s+/
 
-/* A cauda que ainda chega pode trazer a lista e o parágrafo seguinte no mesmo bloco. */
+/* The tail still arriving may bring the list and the next paragraph in the same block. */
 function blocksOf(markdown: string) {
   let at = 0
   return markdown.split("\n\n").map((text) => {
@@ -43,7 +43,7 @@ function blocksOf(markdown: string) {
   })
 }
 
-// No app, `renderMarkdown` é o react-markdown com o GFM; aqui, um leitor mínimo de parágrafo, lista e negrito.
+// In the app, `renderMarkdown` is react-markdown with GFM; here, a minimal reader of paragraphs, lists and bold.
 const renderMarkdown: RenderMarkdown = (markdown) =>
   blocksOf(markdown)
     .filter((block) => block.text)
@@ -51,7 +51,7 @@ const renderMarkdown: RenderMarkdown = (markdown) =>
       const items = text.split("\n").filter((line) => ITEM.test(line))
       if (items.length === 0)
         return <p key={at}>{inline(text.replaceAll("\n", " "))}</p>
-      // A lista só cresce no fim enquanto chega: a posição, e não o número escrito, é a chave.
+      // The list only grows at the end while it arrives: the position, not the written number, is the key.
       return (
         <ol key={at} start={Number.parseInt(items[0], 10)}>
           {items.map((item, index) => (
@@ -61,7 +61,7 @@ const renderMarkdown: RenderMarkdown = (markdown) =>
       )
     })
 
-// Simula os pedaços que chegam do modelo; no app, o texto vem do stream da resposta.
+// Simulates the chunks that arrive from the model; in the app, the text comes from the reply stream.
 function useReplyStream(full: string) {
   const [length, setLength] = useState(0)
   useEffect(() => {
@@ -84,7 +84,7 @@ export default function StreamingMarkdownDemo() {
 
   return (
     <div className="grid min-h-80 w-full max-w-xl content-start gap-4">
-      <UserMessage text="Cria 3 legendas pro Kit Natal" />
+      <UserMessage text="Create 3 captions for the Holiday Kit" />
       <div>
         <AgentMessage
           agentName="Community manager"

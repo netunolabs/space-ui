@@ -5,10 +5,10 @@ import { Field, FieldDescription, FieldLabel } from "./field"
 import { Textarea } from "./textarea"
 
 const meta = {
-  title: "Componentes/Textarea",
+  title: "Components/Textarea",
   component: Textarea,
   tags: ["autodocs"],
-  args: { placeholder: "Escreva a legenda do post…", "aria-label": "Legenda" },
+  args: { placeholder: "Write the post caption…", "aria-label": "Caption" },
   decorators: [(Story) => <div className="w-96">{Story()}</div>],
 } satisfies Meta<typeof Textarea>
 
@@ -23,31 +23,31 @@ export const AutoResize: Story = {
   args: {
     autoResize: true,
     defaultValue:
-      "Escreva várias linhas: o campo cresce até o limite e depois rola.",
+      "Write several lines: the field grows up to the limit and then scrolls.",
   },
 }
 
-/* Limite do Instagram: 2.200 caracteres. */
+/* Instagram limit: 2,200 characters. */
 export const CharacterCount: Story = {
   render: function CharacterCount() {
     const [caption, setCaption] = React.useState("")
     return (
       <Field>
-        <FieldLabel>Legenda</FieldLabel>
+        <FieldLabel>Caption</FieldLabel>
         <Textarea
           autoResize
           maxLength={2200}
           value={caption}
           onValueChange={(value) => setCaption(value)}
-          placeholder="Novidade na Órbita ✨"
+          placeholder="New at Orbit ✨"
         />
-        <FieldDescription>{caption.length} / 2.200</FieldDescription>
+        <FieldDescription>{caption.length} / 2,200</FieldDescription>
       </Field>
     )
   },
 }
 
-/* Enter envia, Shift+Enter quebra a linha. */
+/* Enter sends, Shift+Enter breaks the line. */
 export const SubmitOnEnter: Story = {
   render: function SubmitOnEnter() {
     const [messages, setMessages] = React.useState<
@@ -61,8 +61,8 @@ export const SubmitOnEnter: Story = {
           ))}
         </ul>
         <Textarea
-          aria-label="Mensagem para o agente"
-          placeholder="Peça algo ao agente e aperte Enter"
+          aria-label="Message to the agent"
+          placeholder="Ask the agent for something and press Enter"
           submitShortcut="enter"
           onSubmit={(value) => {
             if (value.trim())

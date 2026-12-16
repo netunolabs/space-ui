@@ -40,23 +40,23 @@ const platforms: Record<MetricsPlatform, { icon: Icon; label: string }> = {
 type MetricsPeriod = {
   value: string
   label: string
-  /** Como a comparação é lida: "aos 7 dias anteriores". */
+  /** How the comparison is read: "the previous 7 days". */
   comparison: string
 }
 
 const PERIODS: MetricsPeriod[] = [
-  { value: "7d", label: "Últimos 7 dias", comparison: "aos 7 dias anteriores" },
+  { value: "7d", label: "Last 7 days", comparison: "the previous 7 days" },
   {
     value: "14d",
-    label: "Últimos 14 dias",
-    comparison: "aos 14 dias anteriores",
+    label: "Last 14 days",
+    comparison: "the previous 14 days",
   },
   {
     value: "30d",
-    label: "Últimos 30 dias",
-    comparison: "aos 30 dias anteriores",
+    label: "Last 30 days",
+    comparison: "the previous 30 days",
   },
-  { value: "month", label: "Este mês", comparison: "ao mês anterior" },
+  { value: "month", label: "This month", comparison: "the previous month" },
 ]
 
 const DAY = 86_400_000
@@ -69,7 +69,7 @@ type UpdatedProps = {
   className?: string
 }
 
-/* Passou de 24 h, a hora fica âmbar com o relógio e oferece "Atualizar": a cor não é o único sinal. */
+/* Past 24 h, the time turns amber with the clock and offers "Refresh": color is not the only sign. */
 function Updated({
   updatedAt,
   now,
@@ -83,7 +83,7 @@ function Updated({
   if (refreshing)
     return (
       <span className={cn(base, className)}>
-        <ShineText>atualizando…</ShineText>
+        <ShineText>updating…</ShineText>
       </span>
     )
   if (updatedAt === undefined || (now === undefined && !hydrated)) return null
@@ -101,10 +101,10 @@ function Updated({
       {stale && (
         <IconClock aria-hidden="true" stroke={1.75} className="size-3" />
       )}
-      atualizado {formatRelative(updatedAt, at)}
+      updated {formatRelative(updatedAt, at)}
       {stale && onRefresh && (
         <Button variant="quiet" size="xs" onClick={onRefresh} className="ml-2">
-          Atualizar
+          Refresh
         </Button>
       )}
     </span>
@@ -121,7 +121,7 @@ function PeriodMenu({ periods: options, current, onChange }: PeriodMenuProps) {
   return (
     <Menu>
       <MenuTrigger
-        aria-label={`Período: ${current.label}`}
+        aria-label={`Period: ${current.label}`}
         className="inline-flex h-6 items-center gap-0.5 rounded-md bg-surface-recessed pr-1 pl-2 text-xs font-medium whitespace-nowrap outline-none hover:bg-state-active focus-visible:ring-[3px] focus-visible:ring-ring data-popup-open:bg-state-active"
       >
         {current.label}
@@ -152,7 +152,7 @@ function PeriodMenu({ periods: options, current, onChange }: PeriodMenuProps) {
 }
 
 type MetricsBlockProps = UpdatedProps & {
-  /** A conta ou campanha: "Campanha Natal 2026". */
+  /** The account or campaign: "Holiday 2026 campaign". */
   title: string
   platforms?: MetricsPlatform[]
   stats: MetricStat[]
@@ -161,14 +161,14 @@ type MetricsBlockProps = UpdatedProps & {
   period?: string
   defaultPeriod?: string
   onPeriodChange?: (period: string) => void
-  /** O aviso de dados parciais, como "Não veio o Google Ads · os números abaixo são só do Meta Ads". */
+  /** The partial data notice, such as "Google Ads didn't come through · the numbers below are only from Meta Ads". */
   partial?: React.ReactNode
   onRetry?: () => void
   emptyMessage?: React.ReactNode
   emptyAction?: { label: string; onClick: () => void }
   table?: MetricsTableProps
   link?: { label: string; href: string }
-  /** Clicar num número manda a pergunta dele, como "Por que o CPA subiu?". */
+  /** Clicking a number sends its question, such as "Why did CPA go up?". */
   onAsk?: (question: string) => void
 }
 
@@ -190,7 +190,7 @@ function PartialNotice({
           onClick={onRetry}
           className={cn(textLink, "text-inherit decoration-current/40")}
         >
-          Tentar de novo
+          Try again
         </button>
       )}
     </p>
@@ -213,8 +213,8 @@ function EmptyNotice({
   )
 }
 
-/* Atualizar e Tentar de novo somem na atualização ou com a hora nova sem `refreshing`:
-   armado até ela acabar, o foco vai ao bloco e não ao body. */
+/* Refresh and Try again leave on refresh, or on a new time without `refreshing`:
+   armed until it ends, focus goes to the block and not the body. */
 function useKeptFocus(props: MetricsBlockProps, refreshing: boolean) {
   const root = React.useRef<HTMLDivElement>(null)
   const { updatedAt } = props
@@ -240,7 +240,7 @@ function useKeptFocus(props: MetricsBlockProps, refreshing: boolean) {
   }
 }
 
-/* Com a coluna estreita (menos de 480px), a hora desce do cabeçalho para o rodapé; sem link, o rodapé só existe aí. */
+/* In a narrow column (under 480px), the time moves from the header to the footer; without a link, the footer only exists there. */
 function MetricsBlock(props: MetricsBlockProps) {
   const {
     title,

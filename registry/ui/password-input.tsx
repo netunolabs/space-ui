@@ -10,11 +10,11 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* A caixa é a raiz: a borda e o anel acompanham o foco do campo de dentro, como no InputGroup. */
+/* The box is the root: the border and the ring follow the focus of the field inside, as in InputGroup. */
 const passwordInputBase =
   "flex h-9 w-full min-w-0 items-center rounded-lg border border-input bg-transparent shadow-xs transition-[color,box-shadow] has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring has-[input[aria-invalid=true]]:border-destructive has-[input[data-invalid]]:border-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:bg-muted dark:bg-input/30"
 
-/* Sem filhos, o campo e o botão de mostrar: dentro de um Field, o rótulo nomeia o campo. */
+/* Without children, the field and the show button: inside a Field, the label names the field. */
 function PasswordInput({
   className,
   children,
@@ -50,11 +50,11 @@ function PasswordInputControl({
   )
 }
 
-/* O nome fica o mesmo nos dois estados: quem diz se a senha aparece é o `aria-pressed`. */
+/* The name stays the same in both states: `aria-pressed` says whether the password shows. */
 function PasswordInputToggle({
   className,
   children,
-  "aria-label": label = "Mostrar senha",
+  "aria-label": label = "Show password",
   ...props
 }: React.ComponentProps<typeof PasswordInputTogglePrimitive>) {
   return (

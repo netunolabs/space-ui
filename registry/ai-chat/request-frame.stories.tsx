@@ -23,26 +23,26 @@ import {
 } from "./request-frame"
 import { WorkRow } from "./work-row"
 
-const verb = { running: "Aprovando", done: "Aprovado", failed: "Aprovar" }
+const verb = { running: "Approving", done: "Approved", failed: "Approve" }
 
 const record = (
   <>
-    <WorkRow icon={IconLock} verb={verb} object="ativar o horário de pico" />
+    <WorkRow icon={IconLock} verb={verb} object="activate peak hours" />
     <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
       <IconCircleCheck
         aria-hidden="true"
         stroke={1.75}
         className="size-3.5 text-status-success-text"
       />
-      Horário de pico ativo a partir de amanhã
+      Peak hours active starting tomorrow
     </p>
   </>
 )
 
 const confirmation: RequestConfirmation = {
-  title: "Ativar o horário de pico?",
-  description: "Os anúncios passam a rodar só das 18h às 22h.",
-  confirmLabel: "Confirmar",
+  title: "Activate peak hours?",
+  description: "The ads will run only from 18:00 to 22:00.",
+  confirmLabel: "Confirm",
 }
 
 type BodyProps = { onApprove?: () => void; confirm?: boolean }
@@ -54,22 +54,22 @@ function Body({ onApprove, confirm }: BodyProps) {
   )
   return (
     <>
-      <RequestTitle>Rodar os anúncios só no horário de pico</RequestTitle>
+      <RequestTitle>Run the ads only at peak hours</RequestTitle>
       <RequestDescription>
-        Das 18h às 22h, quando o público mais compra
+        From 18:00 to 22:00, when the audience buys the most
       </RequestDescription>
       <RequestCard className="px-3 py-2.5 text-[13px] leading-[18px]">
-        Campanha Kit Natal, 3 conjuntos de anúncios
+        Holiday Kit campaign, 3 ad sets
       </RequestCard>
       <RequestNote icon={IconInfoCircle} className="mt-2.5">
-        Dá para voltar ao dia inteiro a qualquer hora.
+        You can go back to running all day at any time.
       </RequestNote>
       <RequestActions
-        start={<RequestButton look="ghost">Não ativar</RequestButton>}
+        start={<RequestButton look="ghost">Don't activate</RequestButton>}
       >
-        <RequestButton icon={IconCalendarClock}>Agendar</RequestButton>
+        <RequestButton icon={IconCalendarClock}>Schedule</RequestButton>
         <RequestButton look="primary" onClick={approve}>
-          Ativar
+          Activate
         </RequestButton>
       </RequestActions>
       {dialog}
@@ -80,14 +80,14 @@ function Body({ onApprove, confirm }: BodyProps) {
 type FrameArgs = Omit<RequestFrameProps, "children">
 
 const meta = {
-  title: "AI Chat/Base/Moldura do pedido",
+  title: "AI Chat/Base/Request frame",
   component: RequestFrame,
   tags: ["autodocs"],
   args: {
     slot: "schedule-ads",
     status: "pending",
-    label: "Aprovação necessária",
-    summary: "Rodar os anúncios só no horário de pico",
+    label: "Approval needed",
+    summary: "Run the ads only at peak hours",
     resolution: record,
     onOpenChange: fn(),
   },
@@ -103,7 +103,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* O app troca o estado: aprovar resolve o pedido. */
+/* The app changes the status: approving resolves the request. */
 function Flow(args: FrameArgs) {
   const [status, setStatus] = React.useState("pending")
   return (
@@ -112,7 +112,7 @@ function Flow(args: FrameArgs) {
       status={status}
       resolved={status === "approved"}
       announcement={
-        status === "approved" ? "Aprovado. O horário de pico entra amanhã." : ""
+        status === "approved" ? "Approved. Peak hours start tomorrow." : ""
       }
     >
       <Body onApprove={() => setStatus("approved")} />
@@ -123,22 +123,22 @@ function Flow(args: FrameArgs) {
 const live = (root: HTMLElement) =>
   root.querySelector("[data-slot=request-live]") as HTMLElement
 
-/* A faixa com título, cartão, nota e os três botões do kit: fantasma, elevado e primário. */
+/* The banner with a title, card, note and the kit's three buttons: ghost, raised and primary. */
 export const Default: Story = {
-  name: "Padrão",
+  name: "Default",
   render: (args) => (
     <RequestFrame {...args}>
       <Body />
     </RequestFrame>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const banner = canvas.getByRole("region", { name: "Aprovação necessária" })
+    const banner = canvas.getByRole("region", { name: "Approval needed" })
     await expect(banner).toHaveAttribute("data-request", "schedule-ads")
     await expect(banner).toHaveAttribute("data-slot", "request-banner")
     const looks = {
-      "Não ativar": "ghost",
-      Agendar: "raised",
-      Ativar: "default",
+      "Don't activate": "ghost",
+      Schedule: "raised",
+      Activate: "default",
     }
     for (const [name, variant] of Object.entries(looks)) {
       const button = canvas.getByRole("button", { name })
@@ -147,36 +147,36 @@ export const Default: Story = {
     }
     await expect(
       canvasElement.querySelector("[data-slot=request-note]"),
-    ).toHaveTextContent("Dá para voltar ao dia inteiro a qualquer hora.")
+    ).toHaveTextContent("You can go back to running all day at any time.")
     await expect(live(canvasElement)).toBeEmptyDOMElement()
   },
 }
 
-/* A volta fica no botão escolhido; desligado, ele continua no Tab e o Enter não faz nada. */
+/* The spinner stays on the chosen button; disabled, it stays in the Tab order and Enter does nothing. */
 export const Busy: Story = {
-  name: "Resolvendo",
+  name: "Resolving",
   args: { busy: true },
   render: (args) => (
     <RequestFrame {...args}>
-      <RequestTitle>Rodar os anúncios só no horário de pico</RequestTitle>
+      <RequestTitle>Run the ads only at peak hours</RequestTitle>
       <RequestActions
         start={
           <RequestButton look="ghost" disabled>
-            Não ativar
+            Don't activate
           </RequestButton>
         }
       >
         <RequestButton look="primary" busy onClick={args.onOpenChange}>
-          Ativar
+          Activate
         </RequestButton>
       </RequestActions>
     </RequestFrame>
   ),
   play: async ({ canvas, args }) => {
     await expect(
-      canvas.getByRole("region", { name: "Aprovação necessária" }),
+      canvas.getByRole("region", { name: "Approval needed" }),
     ).toHaveAttribute("aria-busy", "true")
-    const approve = canvas.getByRole("button", { name: "Ativar" })
+    const approve = canvas.getByRole("button", { name: "Activate" })
     await expect(approve).toHaveAttribute("data-busy")
     await expect(approve).toHaveAttribute("aria-disabled", "true")
     await expect(approve.querySelector("[data-slot=spinner]")).not.toBeNull()
@@ -187,23 +187,23 @@ export const Busy: Story = {
   },
 }
 
-/* Com o foco na faixa, o registro que fica no lugar recebe o foco e o leitor ouve o resultado. */
+/* With the focus in the banner, the record that replaces it takes the focus and the screen reader hears the result. */
 export const Resolved: Story = {
-  name: "Resolvido com o foco na faixa",
+  name: "Resolved with the focus in the banner",
   render: (args) => <Flow {...args} />,
   play: async ({ canvas, canvasElement }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Ativar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Activate" }))
     const resolution = await waitFor(() => {
       const node = canvasElement.querySelector<HTMLElement>(
         "[data-slot=request-resolution]",
       )
-      if (!node) throw new Error("ainda na faixa")
+      if (!node) throw new Error("still in the banner")
       return node
     })
     await waitFor(() => expect(resolution).toHaveFocus())
     await expect(resolution).toHaveAttribute("data-status", "approved")
     await expect(live(canvasElement)).toHaveTextContent(
-      "Aprovado. O horário de pico entra amanhã.",
+      "Approved. Peak hours start tomorrow.",
     )
   },
 }
@@ -219,7 +219,7 @@ function UndoFlow(args: FrameArgs) {
         <div className="flex items-center gap-2">
           {record}
           <RequestButton look="ghost" onClick={() => setStatus("pending")}>
-            Desfazer
+            Undo
           </RequestButton>
         </div>
       }
@@ -229,23 +229,23 @@ function UndoFlow(args: FrameArgs) {
   )
 }
 
-/* O Desfazer some com o registro: o foco volta ao cabeçalho da faixa, e não cai no body. */
+/* Undo leaves with the record: the focus goes back to the banner header and doesn't fall to the body. */
 export const Undo: Story = {
-  name: "Desfazer devolve o foco à faixa",
+  name: "Undo returns the focus to the banner",
   render: (args) => <UndoFlow {...args} />,
   play: async ({ canvas, canvasElement }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Ativar" }))
-    const undo = await canvas.findByRole("button", { name: "Desfazer" })
+    await userEvent.click(canvas.getByRole("button", { name: "Activate" }))
+    const undo = await canvas.findByRole("button", { name: "Undo" })
     await userEvent.click(undo)
     const toggle = await waitFor(() => {
       const node = canvasElement.querySelector<HTMLElement>(
         "[data-slot=request-banner-toggle]",
       )
-      if (!node) throw new Error("ainda no registro")
+      if (!node) throw new Error("still in the record")
       return node
     })
     await waitFor(() => expect(toggle).toHaveFocus())
-    await userEvent.click(canvas.getByRole("button", { name: "Ativar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Activate" }))
     await waitFor(() =>
       expect(
         canvasElement.querySelector("[data-slot=request-resolution]"),
@@ -254,13 +254,13 @@ export const Undo: Story = {
   },
 }
 
-/* Um pedido do histórico, já resolvido ao abrir a conversa: nem foco, nem anúncio. */
+/* A request from the history, already resolved when the conversation opens: no focus, no announcement. */
 export const ResolvedOnOpen: Story = {
-  name: "Resolvido, ao abrir a conversa",
+  name: "Resolved, when the conversation opens",
   args: {
     status: "approved",
     resolved: true,
-    announcement: "Aprovado. O horário de pico entra amanhã.",
+    announcement: "Approved. Peak hours start tomorrow.",
   },
   render: (args) => <RequestFrame {...args} />,
   play: async ({ canvas, canvasElement }) => {
@@ -272,46 +272,46 @@ export const ResolvedOnOpen: Story = {
   },
 }
 
-/* Acima de um valor, o sim abre um segundo sim; só o Confirmar segue, o Voltar desiste. */
+/* Above an amount, the yes opens a second yes; only Confirm goes on, Back gives up. */
 export const Confirm: Story = {
-  name: "Segundo sim",
+  name: "Second yes",
   render: function Render(args) {
     const [approved, setApproved] = React.useState(0)
     return (
-      <RequestFrame {...args} meta={approved ? "aprovado" : undefined}>
+      <RequestFrame {...args} meta={approved ? "approved" : undefined}>
         <Body confirm onApprove={() => setApproved((count) => count + 1)} />
       </RequestFrame>
     )
   },
   play: async ({ canvas }) => {
     const page = within(document.body)
-    await userEvent.click(canvas.getByRole("button", { name: "Ativar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Activate" }))
     const first = await page.findByRole("alertdialog")
-    await expect(first).toHaveAccessibleName("Ativar o horário de pico?")
-    await userEvent.click(within(first).getByRole("button", { name: "Voltar" }))
+    await expect(first).toHaveAccessibleName("Activate peak hours?")
+    await userEvent.click(within(first).getByRole("button", { name: "Back" }))
     await waitFor(() => expect(page.queryByRole("alertdialog")).toBeNull())
-    await expect(canvas.queryByText(/aprovado/)).toBeNull()
-    await userEvent.click(canvas.getByRole("button", { name: "Ativar" }))
+    await expect(canvas.queryByText(/approved/)).toBeNull()
+    await userEvent.click(canvas.getByRole("button", { name: "Activate" }))
     const second = await page.findByRole("alertdialog")
     await userEvent.click(
-      within(second).getByRole("button", { name: "Confirmar" }),
+      within(second).getByRole("button", { name: "Confirm" }),
     )
-    await expect(await canvas.findByText(/aprovado/)).toBeVisible()
+    await expect(await canvas.findByText(/approved/)).toBeVisible()
   },
 }
 
 const modes = [
-  { value: "changes", label: "Alterações" },
-  { value: "final", label: "Texto final" },
+  { value: "changes", label: "Changes" },
+  { value: "final", label: "Final text" },
 ] as const
 
 function Toggle() {
   const [mode, setMode] = React.useState<"changes" | "final">("changes")
   return (
     <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
-      Mostrar
+      Show
       <QuietToggle
-        label="Mostrar"
+        label="Show"
         value={mode}
         onValueChange={setMode}
         options={modes}
@@ -320,19 +320,19 @@ function Toggle() {
   )
 }
 
-/* O segmentado sem trilho dos cabeçalhos de pedido: 28px, e as setas trocam a escolha. */
+/* The trackless segmented control of the request headers: 28px, and the arrow keys change the choice. */
 export const HeaderToggle: Story = {
-  name: "Segmentado do cabeçalho",
+  name: "Segmented control in the header",
   render: () => <Toggle />,
   play: async ({ canvas }) => {
-    const group = canvas.getByRole("radiogroup", { name: "Mostrar" })
+    const group = canvas.getByRole("radiogroup", { name: "Show" })
     await expect(group.getBoundingClientRect().height).toBe(28)
-    const changes = canvas.getByRole("radio", { name: "Alterações" })
+    const changes = canvas.getByRole("radio", { name: "Changes" })
     await expect(changes).toBeChecked()
     changes.focus()
     await userEvent.keyboard("{ArrowRight}")
     await expect(
-      canvas.getByRole("radio", { name: "Texto final" }),
+      canvas.getByRole("radio", { name: "Final text" }),
     ).toBeChecked()
   },
 }

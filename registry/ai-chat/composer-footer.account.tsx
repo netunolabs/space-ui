@@ -44,14 +44,14 @@ type AccountStatus = "connected" | "expired" | "broken"
 type ConnectedAccount = {
   id: string
   platform: AccountPlatform
-  /** "@lumicosmeticos" ou o nome da conta de anúncios. */
+  /** "@lumicosmetics" or the name of the ad account. */
   handle?: string
-  /** Troca o nome da plataforma: "Meta Ads", "Instagram". */
+  /** Replaces the platform name: "Meta Ads", "Instagram". */
   label?: string
   status: AccountStatus
-  /** Quando o acesso expirou ou quebrou. */
+  /** When access expired or broke. */
   since?: DateInput
-  /** O que para de funcionar sem a conta. Sem ele, sai uma frase padrão. */
+  /** What stops working without the account. Without it, a default sentence shows. */
   note?: string
 }
 
@@ -72,21 +72,21 @@ const statuses: Record<
 > = {
   connected: {
     tone: "success",
-    word: "conectado",
+    word: "connected",
     text: "text-status-success-text",
-    line: "Conectado",
+    line: "Connected",
   },
   expired: {
     tone: "warning",
-    word: "acesso expirado",
+    word: "access expired",
     text: "text-status-warning-text",
-    line: "Acesso expirado",
+    line: "Access expired",
   },
   broken: {
     tone: "danger",
-    word: "conexão com erro",
+    word: "connection error",
     text: "text-status-danger-text",
-    line: "A conexão parou de funcionar",
+    line: "The connection stopped working",
   },
 }
 
@@ -97,12 +97,12 @@ function accountName(account: ConnectedAccount) {
 
 type AccountButtonProps = {
   account: ConnectedAccount
-  /** Quem trabalha com a conta, com artigo: "a Mídia paga". */
+  /** Who works with the account: "Paid media". */
   agentName?: string
   onReconnect?: (account: ConnectedAccount) => void
 }
 
-/* O Reconectar sai quando a conta volta: o foco que caiu com ele passa ao popover, que segue aberto. */
+/* Reconnect leaves when the account comes back: the focus that fell with it goes to the popover, which stays open. */
 function useFocusOnHeal(healthy: boolean) {
   const popup = React.useRef<HTMLDivElement>(null)
   const was = React.useRef(healthy)
@@ -115,10 +115,10 @@ function useFocusOnHeal(healthy: boolean) {
   return popup
 }
 
-/* O ponto só aparece quando a conta precisa de algo; o nome do botão diz o estado. */
+/* The dot only shows when the account needs something; the button name tells the state. */
 function AccountButton({
   account,
-  agentName = "o agente",
+  agentName = "the agent",
   onReconnect,
 }: AccountButtonProps) {
   const { icon, label } = platforms[account.platform]
@@ -127,13 +127,13 @@ function AccountButton({
   const popup = useFocusOnHeal(healthy)
   const line =
     account.since && !healthy
-      ? `${status.line} em ${formatDay(account.since)}`
+      ? `${status.line} on ${formatDay(account.since)}`
       : status.line
   const note =
     account.note ??
     (healthy
       ? undefined
-      : `Sem ele, ${agentName} não lê nem publica no ${account.label ?? label}.`)
+      : `Without it, ${agentName} can't read or publish on ${account.label ?? label}.`)
   return (
     <Popover>
       <span className="relative inline-flex">
@@ -186,7 +186,7 @@ function AccountButton({
             onClick={() => onReconnect(account)}
           >
             <IconRefresh aria-hidden="true" stroke={1.75} />
-            Reconectar
+            Reconnect
           </Button>
         )}
       </PopoverContent>

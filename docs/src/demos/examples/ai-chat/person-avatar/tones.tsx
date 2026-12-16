@@ -8,25 +8,25 @@ export default function PersonAvatarTones() {
         <span>
           <span className="font-medium">Rafael Nunes</span>
           <span className="block text-[13px] text-muted-foreground">
-            Equipe de marketing, sem cor
+            Marketing team, no color
           </span>
         </span>
       </li>
       <li className="flex items-center gap-2.5">
-        <PersonAvatar name="Ateliê Flor de Sal" hue="mare" size={24} />
+        <PersonAvatar name="Sea Salt Studio" hue="tide" size={24} />
         <span>
-          <span className="font-medium">Ateliê Flor de Sal</span>
+          <span className="font-medium">Sea Salt Studio</span>
           <span className="block text-[13px] text-muted-foreground">
-            Conta do cliente, na cor da Mídia paga
+            Client account, in the Paid media color
           </span>
         </span>
       </li>
       <li className="flex items-center gap-2.5">
-        <PersonAvatar name="Órbita" tone="brand" initials={1} size={24} />
+        <PersonAvatar name="Orbit" tone="brand" initials={1} size={24} />
         <span>
-          <span className="font-medium">Órbita</span>
+          <span className="font-medium">Orbit</span>
           <span className="block text-[13px] text-muted-foreground">
-            A própria marca, cheia e com a letra branca
+            The brand itself, solid and with the white letter
           </span>
         </span>
       </li>

@@ -14,10 +14,10 @@ import { IconAction } from "@/components/ui/ai-chat/icon-action"
 import { Textarea } from "@/components/ui/textarea"
 
 const tasks = [
-  { text: "Separar as fotos da vitrine", done: true },
-  { text: "Escrever 3 legendas para o carrossel", done: true },
-  { text: "Montar o roteiro do Reels", done: false },
-  { text: "Agendar os posts da semana", done: false },
+  { text: "Pick the shop window photos", done: true },
+  { text: "Write 3 captions for the carousel", done: true },
+  { text: "Put together the Reel script", done: false },
+  { text: "Schedule the week's posts", done: false },
 ]
 
 export default function ChatCardAboveComposer() {
@@ -28,15 +28,15 @@ export default function ChatCardAboveComposer() {
   return (
     <div className="grid w-full max-w-md gap-2">
       <ChatCard variant="raised">
-        <ChatCardHeader leading={<AgentAvatar hue="saturno" size={16} />}>
-          <ChatCardTitle>Plano da semana</ChatCardTitle>
+        <ChatCardHeader leading={<AgentAvatar hue="saturn" size={16} />}>
+          <ChatCardTitle>Plan for the week</ChatCardTitle>
           <ChatCardMeta>
-            {done} de {tasks.length}
+            {done} of {tasks.length}
           </ChatCardMeta>
           <ChatCardActions>
             <IconAction
               size="xs"
-              label={open ? "Ocultar o plano" : "Mostrar o plano"}
+              label={open ? "Hide the plan" : "Show the plan"}
               icon={IconChevronDown}
               aria-expanded={open}
               aria-controls={bodyId}
@@ -55,13 +55,16 @@ export default function ChatCardAboveComposer() {
                 }
               >
                 {task.text}
-                {task.done && <span className="sr-only">, feito</span>}
+                {task.done && <span className="sr-only">, done</span>}
               </li>
             ))}
           </ol>
         </ChatCardBody>
       </ChatCard>
-      <Textarea aria-label="Mensagem" placeholder="Peça algo ao agente" />
+      <Textarea
+        aria-label="Message"
+        placeholder="Ask the agent for something"
+      />
     </div>
   )
 }

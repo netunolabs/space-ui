@@ -7,10 +7,10 @@ import { Checkbox, CheckboxGroup } from "./checkbox"
 import { Field, FieldDescription, FieldLabel } from "./field"
 
 const meta = {
-  title: "Componentes/Checkbox",
+  title: "Components/Checkbox",
   component: Checkbox,
   tags: ["autodocs"],
-  args: { "aria-label": "Selecionar post" },
+  args: { "aria-label": "Select post" },
 } satisfies Meta<typeof Checkbox>
 
 export default meta
@@ -33,42 +33,42 @@ const tokenColor = (root: HTMLElement, className: string) => {
   return { color, backgroundColor }
 }
 
-/* Marcado em `--foreground`, com o visto na cor do fundo: as caixas do chat, sem a Aurora. */
+/* Checked in `--foreground`, with the check mark in the background color: the chat's checkboxes, without Aurora. */
 export const Neutral: Story = {
-  name: "Neutro",
+  name: "Neutral",
   render: () => (
     <div className="flex flex-col gap-3">
-      {/* biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle */}
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control */}
       <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
         <Checkbox variant="neutral" defaultChecked />
-        Não perguntar de novo
+        Don't ask again
       </label>
-      {/* biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle */}
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control */}
       <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
         <Checkbox variant="neutral" />
-        Aprovar todas as sugeridas
+        Approve all suggested
       </label>
-      {/* biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle */}
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control */}
       <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
         <Checkbox variant="neutral" defaultChecked="indeterminate" />
-        Algumas variações
+        Some variations
       </label>
-      {/* biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle */}
+      {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control */}
       <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
         <Checkbox defaultChecked />
-        Padrão, em Aurora
+        Default, in Aurora
       </label>
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
     const checked = canvas.getByRole("checkbox", {
-      name: "Não perguntar de novo",
+      name: "Don't ask again",
     })
     const empty = canvas.getByRole("checkbox", {
-      name: "Aprovar todas as sugeridas",
+      name: "Approve all suggested",
     })
-    const mixed = canvas.getByRole("checkbox", { name: "Algumas variações" })
-    const brand = canvas.getByRole("checkbox", { name: "Padrão, em Aurora" })
+    const mixed = canvas.getByRole("checkbox", { name: "Some variations" })
+    const brand = canvas.getByRole("checkbox", { name: "Default, in Aurora" })
     const foreground = tokenColor(
       canvasElement,
       "bg-foreground text-background",
@@ -98,19 +98,19 @@ export const Neutral: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="flex gap-3">
-      <Checkbox disabled aria-label="Desabilitado" />
-      <Checkbox disabled defaultChecked aria-label="Desabilitado e marcado" />
+      <Checkbox disabled aria-label="Disabled" />
+      <Checkbox disabled defaultChecked aria-label="Disabled and checked" />
     </div>
   ),
 }
 
-/* Um rótulo em volta: clicar no texto marca. */
+/* A label around it: clicking the text checks it. */
 export const WithLabel: Story = {
   render: () => (
-    // biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle
+    // biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control
     <label className="flex items-center gap-2 text-sm">
       <Checkbox defaultChecked />
-      Publicar também nos Stories
+      Also publish to Stories
     </label>
   ),
 }
@@ -119,51 +119,51 @@ export const InField: Story = {
   render: () => (
     <Field className="w-80">
       <Checkbox />
-      <FieldLabel>Repostar no Facebook</FieldLabel>
+      <FieldLabel>Repost to Facebook</FieldLabel>
       <FieldDescription>
-        O mesmo post vai para a página conectada.
+        The same post goes to the connected page.
       </FieldDescription>
     </Field>
   ),
 }
 
-const redes = [
+const networks = [
   { value: "instagram", label: "Instagram" },
   { value: "facebook", label: "Facebook" },
   { value: "tiktok", label: "TikTok" },
   { value: "linkedin", label: "LinkedIn" },
 ]
 
-/* O "Todas" é `parent`: marca e desmarca o grupo e fica indeterminado sozinho. */
+/* "All networks" is the `parent`: it checks and unchecks the group and turns indeterminate by itself. */
 export const GroupWithParent: Story = {
   render: function GroupWithParent() {
     const [value, setValue] = React.useState<string[]>(["instagram"])
     return (
       <div className="flex flex-col gap-3">
         <CheckboxGroup
-          aria-label="Redes"
+          aria-label="Networks"
           value={value}
           onValueChange={setValue}
-          allValues={redes.map((rede) => rede.value)}
+          allValues={networks.map((network) => network.value)}
         >
-          {/* biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle */}
+          {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control */}
           <label className="flex items-center gap-2 text-sm font-medium">
             <Checkbox parent />
-            Todas as redes
+            All networks
           </label>
-          {redes.map((rede) => (
-            // biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle
+          {networks.map((network) => (
+            // biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control
             <label
-              key={rede.value}
+              key={network.value}
               className="flex items-center gap-2 ps-6 text-sm"
             >
-              <Checkbox value={rede.value} />
-              {rede.label}
+              <Checkbox value={network.value} />
+              {network.label}
             </label>
           ))}
         </CheckboxGroup>
         <p className="text-sm text-muted-foreground">
-          Marcadas: {value.join(", ") || "nenhuma"}
+          Checked: {value.join(", ") || "none"}
         </p>
       </div>
     )
@@ -178,32 +178,37 @@ export const InNativeForm: Story = {
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          setSent(new FormData(event.currentTarget).getAll("redes").join(", "))
+          setSent(
+            new FormData(event.currentTarget).getAll("networks").join(", "),
+          )
         }}
       >
         <CheckboxGroup
-          name="redes"
+          name="networks"
           required
           defaultValue={["instagram"]}
-          aria-label="Redes"
+          aria-label="Networks"
         >
-          {redes.map((rede) => (
-            // biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox/Switch do ui-sdk é o controle
-            <label key={rede.value} className="flex items-center gap-2 text-sm">
-              <Checkbox value={rede.value} />
-              {rede.label}
+          {networks.map((network) => (
+            // biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control
+            <label
+              key={network.value}
+              className="flex items-center gap-2 text-sm"
+            >
+              <Checkbox value={network.value} />
+              {network.label}
             </label>
           ))}
         </CheckboxGroup>
         <div className="flex gap-2">
           <Button type="submit" size="sm">
-            Salvar
+            Save
           </Button>
           <Button type="reset" size="sm" variant="outline">
-            Restaurar
+            Reset
           </Button>
         </div>
-        {sent && <p className="text-sm">redes = {sent}</p>}
+        {sent && <p className="text-sm">networks = {sent}</p>}
       </form>
     )
   },

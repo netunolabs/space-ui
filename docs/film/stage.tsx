@@ -15,7 +15,7 @@ function Stage() {
       <div id="backdrop" />
       <div id="window">
         <MemoryRouter>
-          <Studio />
+          <Studio agentId="social" />
         </MemoryRouter>
       </div>
     </div>
@@ -29,7 +29,7 @@ function Cursor() {
         d="M5 3.600 27.800 12.700a1.300 1.300 0 0 1-.100 2.450l-9.100 3.050a1.300 1.300 0 0 0-.820.820l-3.050 9.100a1.300 1.300 0 0 1-2.450.100L3.300 5.300A1.300 1.300 0 0 1 5 3.600Z"
         fill="#0a0a0a"
         stroke="#ffffff"
-        strokeWidth="1.800"
+        strokeWidth="1.8"
         strokeLinejoin="round"
       />
     </svg>

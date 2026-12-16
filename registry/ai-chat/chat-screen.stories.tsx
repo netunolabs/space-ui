@@ -38,15 +38,15 @@ import { WorkRow } from "./work-row"
 
 const community: AgentProfile = {
   name: "Community manager",
-  hue: "urano",
+  hue: "uranus",
   description:
-    "Respondo comentários e mensagens, escrevo legendas e monto o calendário de posts da Lumi Cosméticos. Nada sai daqui sem a sua aprovação.",
+    "I reply to comments and messages, write captions and build the post calendar for Lumi Cosmetics. Nothing goes out without your approval.",
 }
 
-const midia: AgentProfile = { name: "Mídia paga", hue: "mare" }
+const media: AgentProfile = { name: "Paid media", hue: "tide" }
 
 const meta = {
-  title: "AI Chat/Tela/Tela do chat",
+  title: "AI Chat/Screen/Chat screen",
   component: ChatScreen,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
@@ -65,15 +65,15 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const label = "Mensagem para o Community manager"
-const placeholder = "Peça algo ao Community manager…"
+const label = "Message to the Community manager"
+const placeholder = "Ask the Community manager for something…"
 
 function CommunityComposer() {
   return (
     <SceneComposer
       label={label}
       placeholder={placeholder}
-      agentName="o Community manager"
+      agentName="Community manager"
     />
   )
 }
@@ -81,26 +81,26 @@ function CommunityComposer() {
 function Banner() {
   return (
     <SceneBanner
-      summary="Responder 7 comentários sobre prazo de entrega"
-      request="Responder 7 comentários sobre prazo de entrega"
-      detail="7 respostas prontas · Instagram @lumicosmeticos"
+      summary="Reply to 7 comments about delivery times"
+      request="Reply to 7 comments about delivery times"
+      detail="7 replies ready · Instagram @lumicosmetics"
     />
   )
 }
 
 const REPLY =
-  "Os comentários pedem duas coisas: saber se chega antes do Natal e se já vai embalado para presente. A legenda responde as duas:"
+  "The comments ask two things: whether it arrives before the holidays and whether it comes gift-wrapped. The caption answers both:"
 
 function CaptionTurn({ thought = true }: { thought?: boolean }) {
   return (
     <>
-      <UserMessage text="Agora escreve a legenda do post de Natal. Usa o que o pessoal comentou." />
+      <UserMessage text="Now write the caption for the holiday post. Use what people commented." />
       <WorkRow
         icon={IconMessageCircle}
-        verb="Leu"
-        object="48 comentários do post de ontem"
+        verb="Read"
+        object="48 comments on yesterday's post"
       />
-      {thought && <WorkRow icon={IconBrain} verb="Pensou por 6 s" />}
+      {thought && <WorkRow icon={IconBrain} verb="Thought for 6 s" />}
       <SceneReply agentName="Community manager" text={REPLY}>
         <p>{REPLY}</p>
         <ScenePostCard onOpen={fn()} />
@@ -112,27 +112,27 @@ function CaptionTurn({ thought = true }: { thought?: boolean }) {
 function FirstTurn() {
   return (
     <>
-      <UserMessage text="Como foram os comentários do post de ontem?" />
+      <UserMessage text="How were the comments on yesterday's post?" />
       <AgentMessage agentName="Community manager">
         <p>
-          Bem positivos: 41 elogios ao kit e 7 perguntas sobre prazo de entrega.
-          Deixei as 7 respostas prontas para você aprovar.
+          Very positive: 41 compliments on the kit and 7 questions about
+          delivery times. I left the 7 replies ready for you to approve.
         </p>
       </AgentMessage>
     </>
   )
 }
 
-const jumpName = /^Ir para a mensagem mais recente/
-const bannerName = /^Aprovação necessária/
+const jumpName = /^Go to the latest message/
+const bannerName = /^Approval needed/
 
 function gapOf(log: HTMLElement) {
   return log.scrollHeight - log.scrollTop - log.clientHeight
 }
 
-/* ⌘/Ctrl L foca o composer, Alt A o pedido e Alt End volta ao fim; o Tab vai do topo ao log e dele ao composer. */
+/* ⌘/Ctrl L focuses the composer, Alt A the request and Alt End returns to the end; Tab goes from the top to the log and then the composer. */
 export const WithMessages: Story = {
-  name: "Conversa com mensagens",
+  name: "Conversation with messages",
   parameters: { frame: { height: 700 } },
   render: () => (
     <ChatScreen
@@ -140,7 +140,7 @@ export const WithMessages: Story = {
         <AgentHeader
           agent={community}
           status="waiting"
-          defaultTitle="Legendas de Natal"
+          defaultTitle="Holiday captions"
           onNewConversation={fn()}
           onOpenHistory={fn()}
           defaultFavorite={false}
@@ -149,7 +149,7 @@ export const WithMessages: Story = {
       banner={<Banner />}
       composer={<CommunityComposer />}
     >
-      <ConversationColumn label="Conversa com Community manager">
+      <ConversationColumn label="Conversation with Community manager">
         <FirstTurn />
         <CaptionTurn />
       </ConversationColumn>
@@ -157,12 +157,12 @@ export const WithMessages: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     const log = canvas.getByRole("log", {
-      name: "Conversa com Community manager",
+      name: "Conversation with Community manager",
     })
     const composer = canvas.getByRole("textbox", { name: label })
     const toggle = canvas.getByRole("button", { name: bannerName })
     await waitFor(() => expect(gapOf(log)).toBeLessThanOrEqual(4))
-    canvas.getByRole("button", { name: "Mais opções" }).focus()
+    canvas.getByRole("button", { name: "More options" }).focus()
     await userEvent.tab()
     await expect(log).toHaveFocus()
     await userEvent.keyboard("{Control>}l{/Control}")
@@ -178,14 +178,14 @@ export const WithMessages: Story = {
     await waitFor(() => expect(jump).not.toBeVisible())
     log.scrollTop = 0
     await waitFor(() => expect(jump).toBeVisible())
-    canvas.getByRole("button", { name: "Mais ações" }).focus()
+    canvas.getByRole("button", { name: "More actions" }).focus()
     await userEvent.tab()
     await expect(jump).toHaveFocus()
     await userEvent.tab()
     await expect(toggle).toHaveFocus()
     await userEvent.tab()
     await expect(
-      canvas.getByRole("button", { name: "Mostrar detalhes" }),
+      canvas.getByRole("button", { name: "Show details" }),
     ).toHaveFocus()
     await userEvent.tab()
     await expect(composer).toHaveFocus()
@@ -206,9 +206,9 @@ function blurAll() {
   if (active instanceof HTMLElement) active.blur()
 }
 
-/* Com o foco no body, a tela única da página atende o ⌘/Ctrl L; o composer daqui não registra o atalho dele. */
+/* With focus on the body, the only screen on the page answers ⌘/Ctrl L; the composer here doesn't register its own shortcut. */
 export const PageShortcuts: Story = {
-  name: "Atalhos com o foco no body",
+  name: "Shortcuts with focus on the body",
   args: { pageShortcuts: true },
   render: (args) => (
     <ChatScreen
@@ -216,7 +216,7 @@ export const PageShortcuts: Story = {
       banner={<Banner />}
       composer={<Composer label={label} shortcut={null} />}
     >
-      <ConversationColumn label="Conversa com Community manager">
+      <ConversationColumn label="Conversation with Community manager">
         <FirstTurn />
       </ConversationColumn>
     </ChatScreen>
@@ -233,10 +233,10 @@ export const PageShortcuts: Story = {
   },
 }
 
-/* `pageShortcuts={false}` deixa o ⌘/Ctrl L do body para o navegador; com o foco dentro da tela, os atalhos seguem valendo. */
+/* `pageShortcuts={false}` leaves the body's ⌘/Ctrl L to the browser; with focus inside the screen, the shortcuts still work. */
 export const ScreenOnlyShortcuts: Story = {
   ...PageShortcuts,
-  name: "Atalhos só dentro da tela",
+  name: "Shortcuts only inside the screen",
   args: { pageShortcuts: false },
   play: async ({ canvas }) => {
     const composer = canvas.getByRole("textbox", { name: label })
@@ -264,13 +264,13 @@ export const ScreenOnlyShortcuts: Story = {
   },
 }
 
-/* O Alt+A é só da tela: num campo de fora, como uma busca, a tecla não leva o foco ao pedido. */
+/* Alt+A belongs to the screen: in a field outside it, such as a search, the key doesn't move focus to the request. */
 export const ShortcutStaysInScreen: Story = {
-  name: "Alt+A só dentro da tela",
+  name: "Alt+A only inside the screen",
   render: () => (
     <div className="flex h-full flex-col">
       <input
-        aria-label="Buscar na página"
+        aria-label="Search the page"
         className="m-2 h-8 rounded-md bg-control px-2 shadow-control outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       />
       <div className="min-h-0 flex-1">
@@ -278,7 +278,7 @@ export const ShortcutStaysInScreen: Story = {
           banner={<Banner />}
           composer={<Composer label={label} shortcut={null} />}
         >
-          <ConversationColumn label="Conversa com Community manager">
+          <ConversationColumn label="Conversation with Community manager">
             <FirstTurn />
           </ConversationColumn>
         </ChatScreen>
@@ -286,7 +286,7 @@ export const ShortcutStaysInScreen: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const search = canvas.getByRole("textbox", { name: "Buscar na página" })
+    const search = canvas.getByRole("textbox", { name: "Search the page" })
     const toggle = canvas.getByRole("button", { name: bannerName })
     await expect(toggle).toHaveAttribute("aria-keyshortcuts", "Alt+A")
     await userEvent.click(search)
@@ -304,43 +304,45 @@ const SUGGESTIONS: EmptyConversationSuggestion[] = [
   {
     id: "caption",
     icon: IconPencil,
-    title: "Legenda do post de Natal",
-    hint: "Com o que o pessoal comentou",
-    prompt: "Escreve a legenda do post de Natal com o que o pessoal comentou.",
+    title: "Caption for the holiday post",
+    hint: "With what people commented",
+    prompt:
+      "Write the caption for the holiday post with what people commented.",
   },
   {
     id: "comments",
     icon: IconMessageCircle,
-    title: "Responder os comentários de ontem",
-    hint: "48 comentários no post do kit",
-    prompt: "Responde os comentários de ontem no post do kit.",
+    title: "Reply to yesterday's comments",
+    hint: "48 comments on the kit post",
+    prompt: "Reply to yesterday's comments on the kit post.",
   },
   {
     id: "calendar",
     icon: IconCalendarEvent,
-    title: "Calendário da semana",
-    hint: "Um post por dia até o Natal",
-    prompt: "Monta o calendário da semana, com um post por dia até o Natal.",
+    title: "Calendar for the week",
+    hint: "One post a day until the holidays",
+    prompt:
+      "Put together the calendar for the week, with one post a day until the holidays.",
   },
   {
     id: "report",
     icon: IconChartBar,
-    title: "Resumo do Instagram",
-    hint: "Alcance e os posts que mais renderam",
-    prompt: "Faz o resumo da semana no Instagram.",
+    title: "Instagram summary",
+    hint: "Reach and the best performing posts",
+    prompt: "Summarize the week on Instagram.",
   },
 ]
 
-/* A conversa vazia entra no lugar da coluna; o composer fica no mesmo lugar. */
+/* The empty conversation takes the place of the column; the composer stays put. */
 export const Empty: Story = {
-  name: "Conversa nova (vazia)",
+  name: "New conversation (empty)",
   parameters: { frame: { height: 560 } },
   render: () => (
     <ChatScreen
       header={
         <AgentHeader
           agent={community}
-          title="Nova conversa"
+          title="New conversation"
           onNewConversation={fn()}
           onOpenHistory={fn()}
           defaultFavorite={false}
@@ -350,7 +352,7 @@ export const Empty: Story = {
     >
       <EmptyConversation
         name="Community manager"
-        description="Respondo comentários, escrevo legendas e monto o calendário."
+        description="I reply to comments, write captions and put together the calendar."
         suggestions={SUGGESTIONS}
       />
     </ChatScreen>
@@ -371,30 +373,29 @@ export const Empty: Story = {
 const panelItems = [
   {
     value: "metrics",
-    label: "Métricas",
+    label: "Metrics",
     icon: IconChartBar,
     content: <ScenePanelMetrics />,
   },
   { value: "post", label: "Post", icon: IconPhoto, content: <ScenePost /> },
 ]
 
-const panel = () =>
-  screen.queryByRole("complementary", { name: "Painel lateral" })
-/* Fechado, o painel fica com largura zero e `inert`, fora da árvore de acessibilidade. */
+const panel = () => screen.queryByRole("complementary", { name: "Side panel" })
+/* When closed, the panel has zero width and `inert`, out of the accessibility tree. */
 const openPanel = () => (panel()?.closest("[inert]") ? null : panel())
 
 const onPanelOpenChange = fn()
 
-/* O `panel` divide a área e o composer acompanha a coluna; o botão do topo ganha o `aria-controls` sem prop no `AgentHeader`. */
+/* `panel` splits the area and the composer follows the column; the top button gets `aria-controls` with no prop on `AgentHeader`. */
 export const WithPanel: Story = {
-  name: "Painel lateral aberto",
+  name: "Side panel open",
   parameters: { frame: { width: 1040, height: 520 } },
   render: () => (
     <ChatScreen
       header={
         <AgentHeader
-          agent={midia}
-          title="Kit Natal"
+          agent={media}
+          title="Holiday Kit"
           onNewConversation={fn()}
           onOpenHistory={fn()}
           onPanelOpenChange={onPanelOpenChange}
@@ -404,39 +405,39 @@ export const WithPanel: Story = {
       panelLayout={{ defaultOpen: true, presentation: "inline" }}
       composer={
         <SceneComposer
-          label="Mensagem para a Mídia paga"
-          placeholder="Peça algo à Mídia paga…"
-          agentName="a Mídia paga"
+          label="Message to Paid media"
+          placeholder="Ask Paid media for something…"
+          agentName="Paid media"
           platforms={["meta", "google"]}
         />
       }
     >
-      <ConversationColumn label="Conversa com Mídia paga">
-        <UserMessage text="Como está a campanha do Kit Natal?" />
+      <ConversationColumn label="Conversation with Paid media">
+        <UserMessage text="How is the Holiday Kit campaign doing?" />
         <WorkRow
           icon={IconBrandMeta}
-          verb="Consultou"
-          object="o Meta Ads"
-          statusText="· 3 campanhas"
+          verb="Checked"
+          object="Meta Ads"
+          statusText="· 3 campaigns"
         />
-        <AgentMessage agentName="Mídia paga">
+        <AgentMessage agentName="Paid media">
           <p>
-            Melhor que na semana passada: o CTR subiu para {formatPercent(2.4)}{" "}
-            e o custo por compra caiu {formatPercent(12)}, para{" "}
-            {formatCurrency(18.4)}. Abri os números no painel ao lado.
+            Better than last week: CTR went up to {formatPercent(2.4)} and cost
+            per purchase fell {formatPercent(12)}, to {formatCurrency(18.4)}. I
+            opened the numbers in the side panel.
           </p>
         </AgentMessage>
         <WorkRow
           icon={IconChartBar}
-          verb="Métricas do Kit Natal"
-          statusText="· aberto no painel"
+          verb="Holiday Kit metrics"
+          statusText="· open in the panel"
           tone="live"
         />
       </ConversationColumn>
     </ChatScreen>
   ),
   play: async ({ canvas }) => {
-    const toggle = canvas.getByRole("button", { name: "Painel lateral" })
+    const toggle = canvas.getByRole("button", { name: "Side panel" })
     await expect(toggle).toHaveAttribute("aria-pressed", "true")
     await expect(toggle).toHaveAttribute("aria-controls", openPanel()?.id)
     const main = canvas
@@ -457,7 +458,7 @@ export const WithPanel: Story = {
     await waitFor(() =>
       expect(
         within(openPanel() as HTMLElement).getByRole("region", {
-          name: "Kit Natal, últimos 7 dias",
+          name: "Holiday Kit, last 7 days",
         }),
       ).toBeVisible(),
     )
@@ -469,7 +470,7 @@ export const WithPanel: Story = {
 function SidebarToggle() {
   return (
     <IconAction
-      label="Abrir menu"
+      label="Open menu"
       icon={IconLayoutSidebar}
       iconClassName="size-4.5 text-muted-foreground"
     />
@@ -478,9 +479,9 @@ function SidebarToggle() {
 
 const mobileScreen = createRef<HTMLDivElement>()
 
-/* Até 767px: botão do menu no topo, ações no ⋯, coluna com 12px nas bordas e balão na largura toda. O ref de quem usa não tira a medida. */
+/* Up to 767px: menu button at the top, actions in ⋯, 12px column edges and full-width bubbles. The caller's ref keeps the measure. */
 export const Mobile: Story = {
-  name: "Celular (até 767px)",
+  name: "Phone (up to 767px)",
   parameters: { frame: { width: 360, height: 780 } },
   render: () => (
     <ChatScreen
@@ -495,7 +496,7 @@ export const Mobile: Story = {
       }
       composer={<CommunityComposer />}
     >
-      <ConversationColumn label="Conversa com Community manager">
+      <ConversationColumn label="Conversation with Community manager">
         <CaptionTurn />
       </ConversationColumn>
     </ChatScreen>
@@ -506,27 +507,27 @@ export const Mobile: Story = {
     await waitFor(() => expect(root).toHaveAttribute("data-mobile"))
     await waitFor(() =>
       expect(
-        canvas.queryByRole("button", { name: "Nova conversa" }),
+        canvas.queryByRole("button", { name: "New conversation" }),
       ).toBeNull(),
     )
     const list = canvasElement.querySelector<HTMLElement>(
       '[data-slot="conversation-list"]',
     )
     await expect(getComputedStyle(list as HTMLElement).paddingLeft).toBe("12px")
-    const bubble = canvas.getByText(/Agora escreve a legenda/).parentElement
+    const bubble = canvas.getByText(/Now write the caption/).parentElement
     await expect(Math.round(bubble?.getBoundingClientRect().width ?? 0)).toBe(
       Math.round((list?.clientWidth ?? 0) - 24),
     )
     const bar = canvas
-      .getByRole("button", { name: "Copiar" })
+      .getByRole("button", { name: "Copy" })
       .closest('[data-slot="message-actions"]') as Element
     await waitFor(() => expect(getComputedStyle(bar).opacity).toBe("1"))
   },
 }
 
-/* A 360px, com o agente aguardando: o nome trunca, a etiqueta vira só o ponto e o ⋯ fica no topo. */
+/* At 360px, with the agent waiting: the name truncates, the label becomes just the dot and ⋯ stays at the top. */
 export const MobileWaiting: Story = {
-  name: "Celular com o agente aguardando você",
+  name: "Phone with the agent waiting for you",
   parameters: { frame: { width: 360, height: 360 } },
   render: () => (
     <ChatScreen
@@ -543,7 +544,7 @@ export const MobileWaiting: Story = {
       banner={<Banner />}
       composer={<CommunityComposer />}
     >
-      <ConversationColumn label="Conversa com Community manager">
+      <ConversationColumn label="Conversation with Community manager">
         <FirstTurn />
       </ConversationColumn>
     </ChatScreen>
@@ -553,36 +554,36 @@ export const MobileWaiting: Story = {
       '[data-slot="agent-header"]',
     ) as HTMLElement
     await waitFor(() => expect(header).toHaveAttribute("data-folded"))
-    const more = canvas.getByRole("button", { name: "Mais opções" })
+    const more = canvas.getByRole("button", { name: "More options" })
     const box = header.getBoundingClientRect()
     const rect = more.getBoundingClientRect()
     await expect(rect.left).toBeGreaterThanOrEqual(box.left)
     await expect(rect.right).toBeLessThanOrEqual(box.right)
     await expect(
       canvas.getByRole("button", {
-        name: "Community manager, aguardando você. Ver o que este agente faz",
+        name: "Community manager, waiting for you. See what this agent does",
       }),
     ).toBeVisible()
-    await expect(canvas.getByText("Aguardando você")).not.toBeVisible()
+    await expect(canvas.getByText("Waiting for you")).not.toBeVisible()
     await userEvent.click(more)
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Nova conversa" }),
+      await screen.findByRole("menuitem", { name: "New conversation" }),
     )
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     more.blur()
   },
 }
 
-/* Até 416px de altura, a tela avisa o composer, que vira uma linha só. É o desktop baixo, por isso `mobile={false}`. */
+/* Up to 416px tall, the screen tells the composer, which becomes a single line. It is a short desktop, hence `mobile={false}`. */
 export const Compact: Story = {
-  name: "Área baixa (composer compacto)",
+  name: "Short area (compact composer)",
   parameters: { frame: { width: 660, height: 400 } },
   render: () => (
     <ChatScreen
       header={
         <AgentHeader
           agent={community}
-          defaultTitle="Legendas de Natal"
+          defaultTitle="Holiday captions"
           onNewConversation={fn()}
           onOpenHistory={fn()}
         />
@@ -590,11 +591,11 @@ export const Compact: Story = {
       composer={sceneComposer({
         label,
         placeholder,
-        agentName: "o Community manager",
+        agentName: "Community manager",
       })}
       mobile={false}
     >
-      <ConversationColumn label="Conversa com Community manager">
+      <ConversationColumn label="Conversation with Community manager">
         <CaptionTurn thought={false} />
       </ConversationColumn>
     </ChatScreen>

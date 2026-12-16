@@ -92,7 +92,7 @@ function useDrag(
   return { drag, dragged, target, dragProps, dropHandlers }
 }
 
-/* Mover e tirar valem na hora, por cima das props; os ajustes caem quando o dia ou a hora de algum post muda nas props. */
+/* Moves and removals apply at once, over the props; the changes drop when the day or time of any post changes in the props. */
 function useOverrides(source: CalendarPost[]) {
   const [overrides, setOverrides] = useSyncedState(NONE, {
     key: source.map((post) => `${post.id} ${post.date} ${post.time}`).join("|"),
@@ -135,7 +135,7 @@ function usePlan({
     if (date === post.date && time === post.time) return
     const to = { date, time }
     override(post.id, to)
-    announce(`Movido para ${formatWeekdayDay(date, "long")}, ${time}`)
+    announce(`Moved to ${formatWeekdayDay(date, "long")}, ${time}`)
     onMove?.(post, to)
   }
   const drag = useDrag(posts, move)
@@ -143,7 +143,7 @@ function usePlan({
   const remove = (post: CalendarPost) => {
     override(post.id, "removed")
     setOpen(null)
-    announce(`${post.title} saiu do plano`)
+    announce(`${post.title} left the plan`)
     titleRef.current?.focus()
     onRemove?.(post)
   }

@@ -29,17 +29,20 @@ export default function WorkingIndicatorVisibility() {
         {phase !== "starting" && (
           <WorkRow
             icon={IconBrandMeta}
-            verb={{ running: "Enviando a pausa do", done: "Enviou a pausa do" }}
-            object="conjunto Interesse em skincare"
+            verb={{
+              running: "Sending the pause for",
+              done: "Sent the pause for",
+            }}
+            object="the Skincare interest ad set"
             status={phase === "sending" ? "running" : "done"}
             duration={3}
           />
         )}
         {phase === "answered" && (
-          <AgentMessage agentName="Mídia paga">
+          <AgentMessage agentName="Paid media">
             <p>
-              O Meta Ads confirmou a pausa. A verba do conjunto vai para o
-              Remarketing dezembro a partir de amanhã.
+              Meta Ads confirmed the pause. The ad set's budget goes to December
+              remarketing starting tomorrow.
             </p>
           </AgentMessage>
         )}
@@ -47,15 +50,15 @@ export default function WorkingIndicatorVisibility() {
           visible={phase === "starting" || phase === "confirming"}
           label={
             phase === "confirming"
-              ? "Esperando o Meta Ads confirmar…"
+              ? "Waiting for Meta Ads to confirm…"
               : undefined
           }
-          announcement="Mídia paga está trabalhando"
+          announcement="Paid media is working"
           turnId={turn}
         />
       </div>
       <Button size="xs" variant="outline" onClick={advance}>
-        {phase === "answered" ? "Começar outro turno" : "Próxima etapa"}
+        {phase === "answered" ? "Start another turn" : "Next step"}
       </Button>
     </div>
   )

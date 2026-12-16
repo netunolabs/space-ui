@@ -4,14 +4,14 @@ import {
 } from "@/components/ui/ai-chat/plan-checklist"
 
 const report: PlanItem[] = [
-  { id: "instagram", text: "Ler as métricas do Instagram", status: "done" },
+  { id: "instagram", text: "Read the Instagram metrics", status: "done" },
   {
     id: "google",
-    text: "Ler as métricas do Google Ads: o acesso expirou",
+    text: "Read the Google Ads metrics: access expired",
     status: "failed",
   },
-  { id: "comparar", text: "Comparar com a semana passada", status: "done" },
-  { id: "resumo", text: "Escrever o resumo da semana", status: "done" },
+  { id: "compare", text: "Compare with last week", status: "done" },
+  { id: "summary", text: "Write the week's summary", status: "done" },
 ]
 
 export default function PlanChecklistFinishedWithFailure() {
@@ -22,8 +22,11 @@ export default function PlanChecklistFinishedWithFailure() {
       duration={52}
       defaultOpen
       items={report}
-      verb={{ running: "Fechando o relatório", done: "Fechou o relatório" }}
-      explanation="Segui sem o Google Ads: o resumo fala só de Instagram e Meta Ads."
+      verb={{
+        running: "Wrapping up the report",
+        done: "Wrapped up the report",
+      }}
+      explanation="I went on without Google Ads: the summary only covers Instagram and Meta Ads."
     />
   )
 }

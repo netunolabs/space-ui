@@ -19,16 +19,16 @@ import {
 } from "@/components/ui/dialog"
 
 const library: ComposerAttachment[] = [
-  { id: "guia-2026", name: "guia-da-marca-2026.pdf", kind: "file" },
+  { id: "guide-2026", name: "brand-guide-2026.pdf", kind: "file" },
   {
-    id: "vitrine-verao",
-    name: "vitrine-verao.jpg",
+    id: "summer-window",
+    name: "summer-window.jpg",
     kind: "image",
     src: "/scenery/white-terraces.jpg",
   },
   {
-    id: "serra-campanha",
-    name: "serra-campanha.jpg",
+    id: "mountain-campaign",
+    name: "mountain-campaign.jpg",
     kind: "image",
     src: "/scenery/sierra-nevada.jpg",
   },
@@ -55,9 +55,9 @@ export default function ComposerMenuBrandLibrary() {
       <Composer
         className="w-full max-w-xl"
         apiRef={composer}
-        label="Mensagem para Criação"
+        label="Message to Creative"
         shortcut={null}
-        placeholder="Peça uma peça nova ou uma adaptação"
+        placeholder="Ask for a new piece or an adaptation"
         tray={
           <ComposerAttachments
             items={picked}
@@ -73,9 +73,9 @@ export default function ComposerMenuBrandLibrary() {
       <Dialog open={browsing} onOpenChange={setBrowsing}>
         <DialogContent finalFocus={() => composer.current?.editor() ?? null}>
           <DialogHeader>
-            <DialogTitle>Banco da marca</DialogTitle>
+            <DialogTitle>Brand library</DialogTitle>
             <DialogDescription>
-              Escolha o que vai junto com o pedido.
+              Choose what goes along with the request.
             </DialogDescription>
           </DialogHeader>
           <ul className="flex flex-col gap-1">

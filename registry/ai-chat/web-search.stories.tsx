@@ -11,10 +11,10 @@ type SearchArgs = Extract<WebSearchProps, { query: string }>
 const surface = "rounded-xl p-3 ring-1 ring-border"
 
 const meta = {
-  title: "AI Chat/Trabalho/Pesquisa na web",
+  title: "AI Chat/Work/Web search",
   component: WebSearch,
   tags: ["autodocs"],
-  args: { query: "kit presente skincare natal 2026" },
+  args: { query: "holiday skincare gift kit 2026" },
   argTypes: {
     status: {
       control: "select",
@@ -38,31 +38,31 @@ type Story = StoryObj<typeof meta>
 const titleOf = (root: HTMLElement) =>
   root.querySelector<HTMLElement>("[data-slot=work-row-title]")
 
-const newsPage = "https://noticias.example.com/economia/varejo-natal"
-const salesPage = "https://negocios.example.com/negocios/vendas-de-natal-2026"
+const newsPage = "https://news.example.com/economy/holiday-retail"
+const salesPage = "https://business.example.com/business/holiday-sales-2026"
 const pages = [
   newsPage,
   salesPage,
-  "https://marketing.example.com/marketing/presentes-de-natal-2026",
-  "https://financas.example.com/consumo/ticket-medio-natal",
-  "https://jornal.example.com/economia/compras-de-natal-2026",
+  "https://marketing.example.com/marketing/holiday-gifts-2026",
+  "https://finance.example.com/consumer/average-holiday-order",
+  "https://journal.example.com/economy/holiday-shopping-2026",
 ]
 
-/* O termo entre aspas na tinta do verbo; o tempo só aparece depois de 1 s. */
+/* The quoted term in the verb's ink; the time only shows after 1 s. */
 export const Searching: Story = {
-  name: "Pesquisando (brilho)",
+  name: "Searching (shine)",
   render: function Render(args) {
     const [startedAt] = React.useState(() => Date.now() - 14_000)
     return <WebSearch {...args} status="running" startedAt={startedAt} />
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
-    await expect(canvas.getByText("Pesquisando")).toHaveAttribute("data-active")
-    const query = canvas.getByText("“kit presente skincare natal 2026”")
+    await expect(canvas.getByText("Searching")).toHaveAttribute("data-active")
+    const query = canvas.getByText("“holiday skincare gift kit 2026”")
     await expect(getComputedStyle(query).fontWeight).toBe("400")
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      "Pesquisando “kit presente skincare natal 2026”",
+      "Searching “holiday skincare gift kit 2026”",
     )
     await expect(canvasElement.querySelector("time")).toHaveTextContent(
       /1[45] s/,
@@ -71,62 +71,60 @@ export const Searching: Story = {
 }
 
 export const Searched: Story = {
-  name: "Pesquisou",
+  name: "Searched",
   args: { status: "done", duration: 2 },
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("Pesquisou")).not.toHaveAttribute(
+    await expect(canvas.getByText("Searched")).not.toHaveAttribute(
       "data-active",
     )
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      "Pesquisou “kit presente skincare natal 2026”",
+      "Searched “holiday skincare gift kit 2026”",
     )
     await expect(canvas.getByText("2 s")).toBeVisible()
   },
 }
 
-/* O domínio é link para uma aba nova, sublinhado só no hover; o caminho fica ao lado. */
+/* The domain links to a new tab, underlined only on hover; the path sits beside it. */
 export const Opening: Story = {
-  name: "Abrindo página",
+  name: "Opening a page",
   render: function Render() {
     const [startedAt] = React.useState(() => Date.now() - 15_000)
     return <WebSearch url={salesPage} status="running" startedAt={startedAt} />
   },
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("Abrindo")).toHaveAttribute("data-active")
+    await expect(canvas.getByText("Opening")).toHaveAttribute("data-active")
     const link = canvas.getByRole("link", {
-      name: "negocios.example.com (abre numa aba nova)",
+      name: "business.example.com (opens in a new tab)",
     })
     await expect(link).toHaveAttribute("href", salesPage)
     await expect(link).toHaveAttribute("target", "_blank")
-    await expect(
-      canvas.getByText("/negocios/vendas-de-natal-2026"),
-    ).toBeVisible()
+    await expect(canvas.getByText("/business/holiday-sales-2026")).toBeVisible()
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      `Abrindo ${salesPage}`,
+      `Opening ${salesPage}`,
     )
   },
 }
 
 export const Opened: Story = {
-  name: "Abriu página",
+  name: "Opened a page",
   render: () => <WebSearch url={newsPage} />,
   play: async ({ canvas, canvasElement }) => {
     const link = canvas.getByRole("link", {
-      name: "noticias.example.com (abre numa aba nova)",
+      name: "news.example.com (opens in a new tab)",
     })
     await expect(getComputedStyle(link).textDecorationLine).toBe("none")
     await expect(hoverValue(link, "text-decoration-line")).toBe("underline")
     await expect(
       hoverValue(
-        canvas.getByText("/economia/varejo-natal"),
+        canvas.getByText("/economy/holiday-retail"),
         "text-decoration-line",
       ),
     ).toBeUndefined()
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      `Abriu ${newsPage}`,
+      `Opened ${newsPage}`,
     )
     await userEvent.tab()
     await expect(link).toHaveFocus()
@@ -134,65 +132,65 @@ export const Opened: Story = {
   },
 }
 
-/* Um endereço que não é http(s), vindo do agente ou da página aberta, aparece como texto e não vira link. */
+/* An address that is not http(s), from the agent or the opened page, shows as text and never becomes a link. */
 export const NotAWebPage: Story = {
-  name: "Endereço que não é da web",
+  name: "Not a web address",
   render: () => (
     <>
       <WebSearch url="javascript:alert(1)" />
       <WebSearch url="data:text/html,oi" />
-      <WebSearch url="negocios.example.com/vendas" />
+      <WebSearch url="business.example.com/sales" />
     </>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole("link")).toBeNull()
     await expect(canvas.getByText("javascript:alert(1)")).toBeVisible()
     await expect(canvas.getByText("data:text/html,oi")).toBeVisible()
-    await expect(canvas.getByText("negocios.example.com/vendas")).toBeVisible()
+    await expect(canvas.getByText("business.example.com/sales")).toBeVisible()
   },
 }
 
 export const Failed: Story = {
-  name: "Falhou",
+  name: "Failed",
   render: () => <WebSearch url={salesPage} status="error" />,
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("Abrir")).toBeVisible()
-    await expect(canvas.getByText("falhou")).toHaveClass(
+    await expect(canvas.getByText("Open")).toBeVisible()
+    await expect(canvas.getByText("failed")).toHaveClass(
       "text-status-danger-text",
     )
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      `Abrir ${salesPage}: falhou`,
+      `Open ${salesPage}: failed`,
     )
   },
 }
 
 export const Stopped: Story = {
-  name: "Interrompida",
-  args: { query: "tendências de presente de Natal 2026", status: "stopped" },
+  name: "Interrupted",
+  args: { query: "holiday gift trends 2026", status: "stopped" },
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("Pesquisar")).toBeVisible()
-    await expect(canvas.getByText("interrompido")).toBeVisible()
+    await expect(canvas.getByText("Search")).toBeVisible()
+    await expect(canvas.getByText("interrupted")).toBeVisible()
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      "Pesquisar “tendências de presente de Natal 2026”: interrompido",
+      "Search “holiday gift trends 2026”: interrupted",
     )
   },
 }
 
-/* Várias seguidas viram um resumo de etapas, que abre com cada linha sem recuo. */
+/* Several in a row become a steps summary, which opens with each row unindented. */
 export const Folded: Story = {
-  name: "Várias seguidas, num resumo",
+  name: "Several in a row, in a summary",
   render: () => (
     <StepsSummary
       segments={[
-        { verb: "Pesquisou", object: "3 termos" },
-        { verb: "Abriu", object: "5 páginas" },
+        { verb: "Searched", object: "3 terms" },
+        { verb: "Opened", object: "5 pages" },
       ]}
     >
-      <WebSearch query="kit presente skincare natal 2026" duration={2} />
-      <WebSearch query="ticket médio presente natal 2026" />
-      <WebSearch query="skincare masculino presente" />
+      <WebSearch query="holiday skincare gift kit 2026" duration={2} />
+      <WebSearch query="average holiday gift order 2026" />
+      <WebSearch query="men's skincare gift" />
       {pages.map((url) => (
         <WebSearch key={url} url={url} />
       ))}
@@ -200,14 +198,14 @@ export const Folded: Story = {
   ),
   play: async ({ canvas }) => {
     const button = canvas.getByRole("button", {
-      name: "Pesquisou 3 termos, abriu 5 páginas",
+      name: "Searched 3 terms, opened 5 pages",
     })
     await expect(button).toHaveAttribute("aria-expanded", "false")
     await userEvent.click(button)
     await waitFor(() =>
       expect(
         canvas.getByRole("link", {
-          name: "negocios.example.com (abre numa aba nova)",
+          name: "business.example.com (opens in a new tab)",
         }),
       ).toBeVisible(),
     )
@@ -220,16 +218,16 @@ export const Folded: Story = {
 }
 
 const longQuery =
-  "kit presente skincare natal 2026 para mãe e sogra até R$ 150 com frete grátis"
+  "holiday skincare gift kit 2026 for mom and mother-in-law up to $150 with free shipping"
 
-/* No celular o termo longo corta com reticências; o `title` guarda a pesquisa inteira. */
+/* On mobile a long term is cut with an ellipsis; the `title` keeps the whole search. */
 export const LongQuery: Story = {
-  name: "Termo longo, cortado",
+  name: "Long term, cut off",
   parameters: { narrow: true },
   args: { query: longQuery, status: "done", duration: 3 },
   play: async ({ canvas, canvasElement }) => {
     const title = titleOf(canvasElement) as HTMLElement
-    await expect(title).toHaveAttribute("title", `Pesquisou “${longQuery}”`)
+    await expect(title).toHaveAttribute("title", `Searched “${longQuery}”`)
     await expect(getComputedStyle(title).textOverflow).toBe("ellipsis")
     await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth)
     await expect(canvas.getByText("3 s")).toBeVisible()

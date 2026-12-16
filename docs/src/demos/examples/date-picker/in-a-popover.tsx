@@ -31,7 +31,7 @@ export default function DatePickerInAPopover() {
           className="w-[300px] gap-1 p-1.5"
         >
           <Calendar
-            locale="pt-BR"
+            locale="en-US"
             weekdayFormat="narrow"
             showOutsideDays={false}
             value={day}

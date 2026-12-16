@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { type Announce, AnnouncerContext, useAnnouncer } from "./announcer"
 
 const meta = {
-  title: "AI Chat/Base/Anúncio",
+  title: "AI Chat/Base/Announcer",
   tags: ["autodocs"],
 } satisfies Meta
 
@@ -18,8 +18,8 @@ function SaveDraft() {
   const { announce, region } = useAnnouncer()
   return (
     <>
-      <Button variant="outline" onClick={() => announce("Rascunho salvo")}>
-        Salvar rascunho
+      <Button variant="outline" onClick={() => announce("Draft saved")}>
+        Save draft
       </Button>
       {region}
     </>
@@ -29,9 +29,9 @@ function SaveDraft() {
 const regionOf = (root: HTMLElement) =>
   root.querySelector<HTMLElement>("[data-slot=announcer]")
 
-/* Sem contexto, o hook monta a própria região `polite` e o texto sai sozinho depois de 2 s. */
+/* Without context, the hook mounts its own `polite` region and the text leaves by itself after 2 s. */
 export const Default: Story = {
-  name: "Sem contexto",
+  name: "Without context",
   render: () => <SaveDraft />,
   play: async ({ canvas, canvasElement }) => {
     const region = regionOf(canvasElement)
@@ -39,29 +39,27 @@ export const Default: Story = {
     await expect(region).toHaveAttribute("aria-live", "polite")
     await expect(region).toHaveClass("sr-only")
     await expect(region).toBeEmptyDOMElement()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Salvar rascunho" }),
-    )
-    await expect(region).toHaveTextContent("Rascunho salvo")
+    await userEvent.click(canvas.getByRole("button", { name: "Save draft" }))
+    await expect(region).toHaveTextContent("Draft saved")
     await waitFor(() => expect(region).toBeEmptyDOMElement(), {
       timeout: 3000,
     })
   },
 }
 
-/* O mesmo texto duas vezes troca o nó da região: o leitor de tela lê de novo. */
+/* The same text twice swaps the region's node: screen readers read it again. */
 export const Repeated: Story = {
-  name: "O mesmo texto de novo",
+  name: "The same text again",
   render: () => <SaveDraft />,
   play: async ({ canvas, canvasElement }) => {
     const region = regionOf(canvasElement)
-    const save = canvas.getByRole("button", { name: "Salvar rascunho" })
+    const save = canvas.getByRole("button", { name: "Save draft" })
     await userEvent.click(save)
     const first = region?.firstElementChild
-    await expect(first).toHaveTextContent("Rascunho salvo")
+    await expect(first).toHaveTextContent("Draft saved")
     await userEvent.click(save)
     const second = region?.firstElementChild
-    await expect(second).toHaveTextContent("Rascunho salvo")
+    await expect(second).toHaveTextContent("Draft saved")
     await expect(second).not.toBe(first)
     await expect(first).not.toBeInTheDocument()
     await expect(region?.childElementCount).toBe(1)
@@ -72,40 +70,40 @@ function SaveOrClear() {
   const { announce, region } = useAnnouncer()
   return (
     <div className="flex gap-2">
-      <Button variant="outline" onClick={() => announce("Rascunho salvo")}>
-        Salvar rascunho
+      <Button variant="outline" onClick={() => announce("Draft saved")}>
+        Save draft
       </Button>
       <Button variant="outline" onClick={() => announce("")}>
-        Esvaziar a região
+        Clear the region
       </Button>
       {region}
     </div>
   )
 }
 
-/* Sem contexto, texto vazio esvazia a região na hora, sem esperar os 2 s; o próximo anúncio é lido normalmente. */
+/* Without context, empty text clears the region right away, without waiting 2 s; the next announcement is read as usual. */
 export const EmptyText: Story = {
-  name: "Texto vazio esvazia a região",
+  name: "Empty text clears the region",
   render: () => <SaveOrClear />,
   play: async ({ canvas, canvasElement }) => {
     const region = regionOf(canvasElement)
-    const save = canvas.getByRole("button", { name: "Salvar rascunho" })
+    const save = canvas.getByRole("button", { name: "Save draft" })
     await userEvent.click(save)
-    await expect(region).toHaveTextContent("Rascunho salvo")
+    await expect(region).toHaveTextContent("Draft saved")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Esvaziar a região" }),
+      canvas.getByRole("button", { name: "Clear the region" }),
     )
     await expect(region).toBeEmptyDOMElement()
     await userEvent.click(save)
-    await expect(region).toHaveTextContent("Rascunho salvo")
+    await expect(region).toHaveTextContent("Draft saved")
   },
 }
 
 type Heard = { id: number; text: string }
 
-/* Com o `AnnouncerContext`, a região do app fala (sem receber texto vazio) e o hook não monta nenhuma; o retorno que não é função não desfaz nada. */
+/* With `AnnouncerContext`, the app's region speaks (never getting empty text) and the hook mounts none; a non-function return undoes nothing. */
 export const WithContext: Story = {
-  name: "Com contexto",
+  name: "With context",
   render: function Render() {
     const [heard, setHeard] = React.useState<Heard[]>([])
     const queue = React.useRef<string[]>([])
@@ -118,7 +116,7 @@ export const WithContext: Story = {
         <div className="flex w-72 flex-col items-start gap-3">
           <SaveOrClear />
           <ol
-            aria-label="Anúncios do app"
+            aria-label="App announcements"
             className="w-full space-y-1 text-sm text-muted-foreground"
           >
             {heard.map((item) => (
@@ -131,25 +129,25 @@ export const WithContext: Story = {
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(regionOf(canvasElement)).toBeNull()
-    const save = canvas.getByRole("button", { name: "Salvar rascunho" })
+    const save = canvas.getByRole("button", { name: "Save draft" })
     await userEvent.click(save)
     await userEvent.click(save)
     await userEvent.click(
-      canvas.getByRole("button", { name: "Esvaziar a região" }),
+      canvas.getByRole("button", { name: "Clear the region" }),
     )
-    const log = canvas.getByRole("list", { name: "Anúncios do app" })
+    const log = canvas.getByRole("list", { name: "App announcements" })
     const items = within(log).getAllByRole("listitem")
     await expect(items.map((item) => item.textContent)).toEqual([
-      "Rascunho salvo",
-      "Rascunho salvo",
+      "Draft saved",
+      "Draft saved",
     ])
     await expect(regionOf(canvasElement)).toBeNull()
   },
 }
 
-/* A região do app que devolve como desfazer: o texto vazio tira o último anúncio deste hook, e só ele. */
+/* The app's region that returns an undo: empty text removes this hook's last announcement, and only that one. */
 export const WithContextRetract: Story = {
-  name: "Com contexto que desfaz o anúncio",
+  name: "With a context that undoes the announcement",
   render: function Render() {
     const [heard, setHeard] = React.useState<Heard[]>([])
     const serial = React.useRef(0)
@@ -164,7 +162,7 @@ export const WithContextRetract: Story = {
         <div className="flex w-72 flex-col items-start gap-3">
           <SaveOrClear />
           <ol
-            aria-label="Anúncios do app"
+            aria-label="App announcements"
             className="w-full space-y-1 text-sm text-muted-foreground"
           >
             {heard.map((item) => (
@@ -176,9 +174,9 @@ export const WithContextRetract: Story = {
     )
   },
   play: async ({ canvas }) => {
-    const save = canvas.getByRole("button", { name: "Salvar rascunho" })
-    const clear = canvas.getByRole("button", { name: "Esvaziar a região" })
-    const log = canvas.getByRole("list", { name: "Anúncios do app" })
+    const save = canvas.getByRole("button", { name: "Save draft" })
+    const clear = canvas.getByRole("button", { name: "Clear the region" })
+    const log = canvas.getByRole("list", { name: "App announcements" })
     await userEvent.click(save)
     await userEvent.click(save)
     await expect(within(log).getAllByRole("listitem")).toHaveLength(2)

@@ -3,23 +3,23 @@ import { useState } from "react"
 import { PeerAgentMessage } from "@/components/ui/ai-chat/peer-agent-message"
 import { Button } from "@/components/ui/button"
 
-const writer = { label: "Redator", hue: "aurora", href: "#redator" } as const
+const writer = { label: "Writer", hue: "aurora", href: "#writer" } as const
 
 const exchange = [
   {
-    id: "pedido",
+    id: "request",
     kind: "sent",
-    text: "Preciso de um título para o e-mail de Ano Novo, com até 40 caracteres.",
+    text: "I need a subject line for the New Year's email, up to 40 characters.",
   },
   {
-    id: "resposta",
+    id: "reply",
     kind: "received",
-    text: "Três opções: “Seu 2027 começa com 20% off”, “Brinde de Ano Novo para você” e “Ano novo, pele nova”.",
+    text: "Three options: “Your 2027 starts with 20% off”, “A New Year's gift for you” and “New year, new skin”.",
   },
   {
-    id: "escolha",
+    id: "choice",
     kind: "sent",
-    text: "Vou com a primeira. Pode adaptar para o push também?",
+    text: "I'll go with the first one. Can you adapt it for push too?",
   },
 ] as const
 
@@ -40,7 +40,7 @@ export default function GeneratedConversationMessageExpandAll() {
         className="mb-1 self-end"
         onClick={() => setOpenIds(allOpen ? [] : exchange.map(({ id }) => id))}
       >
-        {allOpen ? "Recolher todas" : "Abrir todas"}
+        {allOpen ? "Collapse all" : "Open all"}
       </Button>
       {exchange.map(({ id, kind, text }) => (
         <PeerAgentMessage

@@ -1,27 +1,27 @@
 type DateInput = Date | number | string
 
 type NumberOptions = {
-  /** Mostra o `+` nos positivos, como em "+12%". */
+  /** Shows the `+` on positive values, as in "+12%". */
   signed?: boolean
   fractionDigits?: number
 }
 
 type CurrencyOptions = {
   signed?: boolean
-  /** `false` tira os centavos: "R$ 400". */
+  /** `false` drops the cents: "$400". */
   cents?: boolean
 }
 
 type DateOptions = { timeZone?: string }
 
 type RangeOptions = DateOptions & {
-  /** Com ele, o ano aparece quando o intervalo não é do ano de `now`. */
+  /** With it, the year shows when the range is not in the year of `now`. */
   now?: DateInput
 }
 
-/* O fuso padrão é o de Brasília para a saída não depender da máquina que renderiza. */
+/* A fixed default time zone keeps the output independent of the machine that renders. */
 const DEFAULT_TIME_ZONE = "America/Sao_Paulo"
-const LOCALE = "pt-BR"
+const LOCALE = "en-US"
 const NBSP = "\u00a0"
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
 
@@ -30,7 +30,7 @@ const toDate = (input: DateInput) =>
 
 const isValidDate = (input: DateInput) => !Number.isNaN(toDate(input).getTime())
 
-/* Uma data sem hora, como a do DatePicker, é um dia do calendário: lida em UTC, não vira o dia anterior. */
+/* A date without time, like the DatePicker value, is a calendar day: read as UTC, it never slips to the day before. */
 const isDateOnly = (input: DateInput): input is string =>
   typeof input === "string" && DATE_ONLY.test(input)
 
@@ -43,12 +43,12 @@ function resolve(input: DateInput, options: DateOptions) {
   }
 }
 
-/* O sinal só nos negativos de verdade: "−0" arredondado sai sem sinal. */
+/* The sign is only for real negatives: a rounded "−0" comes out unsigned. */
 const sign = (signed?: boolean) => (signed ? "exceptZero" : "negative")
 
 const MINUS = "−"
 
-/* O menos é o U+2212 do protótipo, da largura do +; o Intl do pt-BR escreve o hífen. */
+/* The minus is U+2212, as wide as the +; Intl writes a hyphen. */
 function formatSigned(value: number, options: Intl.NumberFormatOptions) {
   return new Intl.NumberFormat(LOCALE, options)
     .formatToParts(value)
@@ -60,7 +60,7 @@ function formatCurrency(value: number, options: CurrencyOptions = {}) {
   const digits = options.cents === false ? 0 : 2
   return formatSigned(value, {
     style: "currency",
-    currency: "BRL",
+    currency: "USD",
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
     signDisplay: sign(options.signed),
@@ -90,19 +90,16 @@ function formatCompact(value: number, options: NumberOptions = {}) {
   })
 }
 
-/* O valor digitado em pt-BR: "R$ 1.200,50" vira 1200.5. O ponto é sempre milhar, o sinal cai ("-50" vira 50) e sem algarismo vira NaN. */
+/* A typed amount: "$1,200.50" becomes 1200.5. The comma always groups, the sign is dropped ("-50" is 50) and no digit gives NaN. */
 function parseAmount(text: string) {
-  const digits = text
-    .replace(/[^\d,.]/g, "")
-    .replace(/\./g, "")
-    .replace(",", ".")
+  const digits = text.replace(/[^\d.]/g, "")
   return digits === "" ? Number.NaN : Number(digits)
 }
 
 const SAFE_PROTOCOLS = new Set(["http:", "https:", "mailto:", "tel:"])
 const HERE = "relative.invalid"
 
-/* Resolve contra um host que não existe: o link relativo fica nele, e o que não é URL dá undefined. */
+/* Resolves against a host that does not exist: a relative link stays on it, and a non-URL gives undefined. */
 function resolveHref(href: string) {
   try {
     return new URL(href, `https://${HERE}`)
@@ -111,14 +108,14 @@ function resolveHref(href: string) {
   }
 }
 
-/* Devolve o href cru: o <a> o lê com o mesmo parser do URL, que tira o espaço e o tab que esconderiam um `javascript:`. */
+/* Returns the raw href: <a> reads it with the same URL parser, which drops the spaces and tabs that would hide a `javascript:`. */
 function safeHref(href: string | undefined) {
   if (!href) return undefined
   const url = resolveHref(href)
   return url && SAFE_PROTOCOLS.has(url.protocol) ? href : undefined
 }
 
-/* O `//host` e o `/\host` levam a outro site sem começar por http: quem decide é o host resolvido. */
+/* `//host` and `/\host` lead to another site without starting with http: the resolved host decides. */
 function isExternalHref(href: string) {
   const url = resolveHref(href)
   if (!url) return false
@@ -127,7 +124,7 @@ function isExternalHref(href: string) {
   )
 }
 
-/* A contagem com a palavra no número certo: "1 post", "6 posts", "1.320 comentários". */
+/* The count with the word in the right number: "1 post", "6 posts", "1,320 comments". */
 function formatCount(count: number, one: string, many: string) {
   return `${formatNumber(count)} ${Math.abs(count) === 1 ? one : many}`
 }
@@ -158,24 +155,24 @@ function formatDuration(
   const long = options.style === "long"
   const ms = millis(totalSeconds)
   if (ms !== undefined)
-    return long ? plural(ms, "milissegundo", "milissegundos") : `${ms}${NBSP}ms`
+    return long ? plural(ms, "millisecond", "milliseconds") : `${ms}${NBSP}ms`
   const { hours, minutes, seconds } = durationParts(totalSeconds)
   const unit = (count: number, short: string, one: string, many: string) =>
     long ? plural(count, one, many) : `${count}${NBSP}${short}`
   const join = (big: string, small: string) =>
-    long ? `${big} e ${small}` : `${big} ${small}`
+    long ? `${big} and ${small}` : `${big} ${small}`
   if (hours > 0) {
-    const h = unit(hours, "h", "hora", "horas")
-    return minutes > 0 ? join(h, unit(minutes, "min", "minuto", "minutos")) : h
+    const h = unit(hours, "h", "hour", "hours")
+    return minutes > 0 ? join(h, unit(minutes, "min", "minute", "minutes")) : h
   }
   if (minutes > 0) {
-    const m = unit(minutes, "min", "minuto", "minutos")
-    return seconds > 0 ? join(m, unit(seconds, "s", "segundo", "segundos")) : m
+    const m = unit(minutes, "min", "minute", "minutes")
+    return seconds > 0 ? join(m, unit(seconds, "s", "second", "seconds")) : m
   }
-  return unit(seconds, "s", "segundo", "segundos")
+  return unit(seconds, "s", "second", "seconds")
 }
 
-/* O relógio de mídia: "0:42", "12:05" e, com horas, "1:05:09". */
+/* The media clock: "0:42", "12:05" and, with hours, "1:05:09". */
 function formatClock(totalSeconds: number) {
   const { hours, minutes, seconds } = durationParts(totalSeconds)
   const pad = (value: number) => String(value).padStart(2, "0")
@@ -184,7 +181,7 @@ function formatClock(totalSeconds: number) {
     : `${minutes}:${pad(seconds)}`
 }
 
-/* O valor do `dateTime` de um <time> que marca uma duração. */
+/* The `dateTime` value of a <time> that marks a duration. */
 function isoDuration(totalSeconds: number) {
   const ms = millis(totalSeconds)
   if (ms !== undefined) return `PT${ms / 1000}S`
@@ -209,7 +206,7 @@ function dateParts(
     ...format,
     timeZone,
   }).formatToParts(date))
-    parts[part.type] = part.value.replace(".", "")
+    parts[part.type] = part.value
   return parts
 }
 
@@ -222,7 +219,7 @@ function formatTime(date: DateInput, options: DateOptions = {}) {
   return p ? `${p.hour}:${p.minute}` : ""
 }
 
-/* Sem o dia da semana: "3 dez", e "3 dez de 2025" com `year`. */
+/* Without the weekday: "Dec 3", and "Dec 3, 2025" with `year`. */
 function formatDate(
   date: DateInput,
   options: DateOptions & { year?: boolean } = {},
@@ -233,9 +230,7 @@ function formatDate(
     year: "numeric",
   })
   if (!p) return ""
-  return options.year
-    ? `${p.day} ${p.month} de ${p.year}`
-    : `${p.day} ${p.month}`
+  return options.year ? `${p.month} ${p.day}, ${p.year}` : `${p.month} ${p.day}`
 }
 
 function formatDay(date: DateInput, options: DateOptions = {}) {
@@ -250,19 +245,17 @@ function formatDayTime(date: DateInput, options: DateOptions = {}) {
 
 function formatMonth(date: DateInput, options: DateOptions = {}) {
   const p = dateParts(date, options, { month: "long", year: "numeric" })
-  return p ? `${p.month} de ${p.year}` : ""
+  return p ? `${p.month} ${p.year}` : ""
 }
 
 type WeekdayStyle = "short" | "long"
 
-/* O longo perde o "-feira", como no calendário: "quinta", "sábado". */
 function formatWeekday(
   date: DateInput,
   style: WeekdayStyle = "short",
   options: DateOptions = {},
 ) {
-  const p = dateParts(date, options, { weekday: style })
-  return p?.weekday?.replace(/-feira$/, "") ?? ""
+  return dateParts(date, options, { weekday: style })?.weekday ?? ""
 }
 
 function formatWeekdayDay(
@@ -280,16 +273,14 @@ function formatMonthName(date: DateInput, options: DateOptions = {}) {
   return dateParts(date, options, { month: "long" })?.month ?? ""
 }
 
-/* O primeiro dia leva o ordinal, como se escreve no Brasil: "1º de janeiro", "2 de janeiro". */
 function formatDayMonthLong(date: DateInput, options: DateOptions = {}) {
   const p = dateParts(date, options, { day: "numeric", month: "long" })
-  if (!p) return ""
-  return `${p.day === "1" ? "1º" : p.day} de ${p.month}`
+  return p ? `${p.month} ${p.day}` : ""
 }
 
 const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB"] as const
 
-/* Base 1024, como o sistema de arquivos mostra: 245760 bytes viram "240 KB". */
+/* Base 1024, as the file system shows it: 245760 bytes become "240 KB". */
 function formatBytes(bytes: number) {
   let value = Number.isFinite(bytes) ? Math.max(0, bytes) : 0
   let unit = 0
@@ -301,7 +292,7 @@ function formatBytes(bytes: number) {
   return `${formatNumber(value, { fractionDigits })}${NBSP}${BYTE_UNITS[unit]}`
 }
 
-/* O texto do `title`: a data por extenso e a hora, quando há hora. */
+/* The `title` text: the full date, and the time when there is one. */
 function formatFullDate(date: DateInput, options: DateOptions = {}) {
   const { date: value, timeZone } = resolve(date, options)
   if (Number.isNaN(value.getTime())) return ""
@@ -319,16 +310,16 @@ function calendarDay(input: DateInput, options: DateOptions) {
     day: "numeric",
   })
   const [year, month, day] = [p?.year, p?.month, p?.day].map(Number)
-  return { year, month, days: Date.UTC(year, month - 1, day) / 86_400_000 }
+  return { year, month, day, days: Date.UTC(year, month - 1, day) / 86_400_000 }
 }
 
-/* Dias de calendário de `b` até `a`, no fuso: 1 quando `a` é o dia seguinte a `b`. NaN com data inválida. */
+/* Calendar days from `b` to `a` in the time zone: 1 when `a` is the day after `b`. NaN with an invalid date. */
 function calendarDayDiff(a: DateInput, b: DateInput, timeZone?: string) {
   const options = { timeZone }
   return calendarDay(a, options).days - calendarDay(b, options).days
 }
 
-/* "14 a 20 dez", "28 nov a 3 dez"; o ano entra quando o intervalo não é do ano de `now`. */
+/* "Dec 14 – 20", "Nov 28 – Dec 3"; the year shows when the range is not in the year of `now`. */
 function formatDateRange(
   start: DateInput,
   end: DateInput,
@@ -344,16 +335,16 @@ function formatDateRange(
   const last = formatDate(end, { ...options, year })
   if (from.days === to.days) return last
   if (from.year !== to.year)
-    return `${formatDate(start, { ...options, year })} a ${last}`
+    return `${formatDate(start, { ...options, year })} – ${last}`
   if (from.month === to.month)
-    return `${dateParts(start, options, { day: "numeric" })?.day} a ${last}`
-  return `${formatDate(start, options)} a ${last}`
+    return `${formatDate(start, options)} – ${year ? `${to.day}, ${to.year}` : to.day}`
+  return `${formatDate(start, options)} – ${last}`
 }
 
 function relativeDay(days: number, time: string, fallback: string) {
-  if (days === 0) return time ? fallback : "hoje"
-  if (days === 1) return time ? `ontem, ${time}` : "ontem"
-  if (days === -1) return time ? `amanhã às ${time}` : "amanhã"
+  if (days === 0) return time ? fallback : "today"
+  if (days === 1) return time ? `yesterday, ${time}` : "yesterday"
+  if (days === -1) return time ? `tomorrow at ${time}` : "tomorrow"
   return fallback
 }
 
@@ -368,14 +359,14 @@ function formatRelative(
   )
   const abs = Math.abs(diff)
   const span = (value: number, unit: string) =>
-    diff < 0 ? `em ${value}${NBSP}${unit}` : `há ${value}${NBSP}${unit}`
+    diff < 0 ? `in ${value}${NBSP}${unit}` : `${value}${NBSP}${unit} ago`
   const timed = !isDateOnly(date)
-  if (timed && abs < 60) return "agora"
+  if (timed && abs < 60) return "now"
   if (timed && abs < 3600) return span(Math.floor(abs / 60), "min")
   const then = calendarDay(date, options)
   const today = calendarDay(now, options)
   const day = formatDay(date, options)
-  const far = then.year === today.year ? day : `${day} de ${then.year}`
+  const far = then.year === today.year ? day : `${day}, ${then.year}`
   const time = timed ? formatTime(date, options) : ""
   const sameDay = span(Math.floor(abs / 3600), "h")
   return relativeDay(

@@ -10,7 +10,7 @@ type Message = { id: number; text: string }
 
 export default function ComposerDemo() {
   const [draft, setDraft] = useState(
-    "Pausa os anúncios com CPA acima de R$ 30 e me mostra o que sobrou.",
+    "Pause the ads with a CPA above $30 and show me what's left.",
   )
   const [messages, setMessages] = useState<Message[]>([])
   const nextId = useRef(0)
@@ -28,8 +28,8 @@ export default function ComposerDemo() {
         <UserMessage key={message.id} text={message.text} />
       ))}
       <Composer
-        label="Mensagem para Mídia paga"
-        placeholder="Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something. Use @ to mention campaigns and posts"
         value={draft}
         onValueChange={setDraft}
         onSubmit={submit}

@@ -15,7 +15,7 @@ const cities = [
   "Belo Horizonte",
   "Brasília",
   "Curitiba",
-  "Florianópolis",
+  "Florianopolis",
   "Fortaleza",
   "Porto Alegre",
   "Recife",

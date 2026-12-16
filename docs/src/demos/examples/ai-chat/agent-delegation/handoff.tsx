@@ -1,14 +1,14 @@
 import { AgentHandoff } from "@/components/ui/ai-chat/agent-delegation"
 import { AgentMessage } from "@/components/ui/ai-chat/agent-message"
 
-const community = { name: "Community manager", hue: "urano" } as const
-const paidMedia = { name: "Mídia paga", hue: "mare" } as const
+const community = { name: "Community manager", hue: "uranus" } as const
+const paidMedia = { name: "Paid media", hue: "tide" } as const
 
 const boost = [
-  { label: "Post", value: "Carrossel Kit Natal" },
-  { label: "Público", value: "mulheres de 25 a 44 anos em SP e RJ" },
-  { label: "Verba", value: "R$ 50,00 por dia, por 7 dias" },
-  { label: "Objetivo", value: "salvamentos" },
+  { label: "Post", value: "Holiday Kit carousel" },
+  { label: "Audience", value: "women aged 25 to 44 in SP and RJ" },
+  { label: "Budget", value: "$50.00 a day, for 7 days" },
+  { label: "Goal", value: "saves" },
 ]
 
 export default function AgentDelegationHandoff() {
@@ -17,20 +17,20 @@ export default function AgentDelegationHandoff() {
       <AgentHandoff
         from={community}
         to={paidMedia}
-        reason="impulsionar o carrossel do Kit Natal"
+        reason="boost the Holiday Kit carousel"
         details={boost}
       />
       <AgentMessage agentName={paidMedia.name} hue={paidMedia.hue} showSpeaker>
         <p>
-          Impulsionamento no ar até 21 de dezembro. Em 48 h eu confiro o custo
-          por salvamento e aviso se valer subir a verba.
+          The boost is live until December 21. In 48 h I'll check the cost per
+          save and let you know if it's worth raising the budget.
         </p>
       </AgentMessage>
       <AgentHandoff
         from={paidMedia}
         to={community}
         kind="return"
-        reason="o carrossel está impulsionado"
+        reason="the carousel is boosted"
       />
     </div>
   )

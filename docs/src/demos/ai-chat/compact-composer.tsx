@@ -43,8 +43,8 @@ export default function CompactComposerDemo() {
       expanded={() => (
         <Composer
           touch
-          label="Mensagem para Mídia paga"
-          placeholder="Peça algo à Mídia paga"
+          label="Message to Paid media"
+          placeholder="Ask Paid media for something"
           value={draft}
           onValueChange={setDraft}
           onSubmit={send}
@@ -55,8 +55,8 @@ export default function CompactComposerDemo() {
       compact={({ expand }) => (
         <CompactComposer
           touch
-          label="Mensagem para Mídia paga"
-          placeholder="Pergunte algo à Mídia paga"
+          label="Message to Paid media"
+          placeholder="Ask Paid media a question"
           value={draft}
           onValueChange={setDraft}
           onExpand={expand}
@@ -78,7 +78,7 @@ export default function CompactComposerDemo() {
                 onCancel={() => setRecording(false)}
                 onStop={() => {
                   setRecording(false)
-                  setDraft("Sobe 20% no conjunto de recompra")
+                  setDraft("Raise the repeat-buyer ad set by 20%")
                 }}
                 onSend={send}
               />

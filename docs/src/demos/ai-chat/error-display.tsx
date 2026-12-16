@@ -16,7 +16,7 @@ export default function ErrorDisplayDemo() {
   const timer = useRef<number>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  // Simula o Meta Ads ainda fora do ar: cada tentativa falha em 1,2 s e a contagem recomeça.
+  // Simulates Meta Ads still down: each attempt fails in 1.2 s and the countdown restarts.
   const retry = useCallback(() => {
     setRetrying(true)
     window.clearTimeout(timer.current)
@@ -32,8 +32,8 @@ export default function ErrorDisplayDemo() {
       <ConversationError
         className="w-full max-w-xl"
         severity="blocking"
-        title="O Meta Ads continua sem responder"
-        description={`Tentei ${ATTEMPTS} vezes. Nada foi alterado nas campanhas.`}
+        title="Meta Ads still isn't responding"
+        description={`I tried ${ATTEMPTS} times. Nothing was changed in the campaigns.`}
         action={
           <ConversationErrorAction
             icon={IconRefresh}
@@ -42,19 +42,19 @@ export default function ErrorDisplayDemo() {
               retry()
             }}
           >
-            Tentar de novo
+            Try again
           </ConversationErrorAction>
         }
-        details={`meta_api 503 · ${ATTEMPTS} tentativas · req 8f2c`}
+        details={`meta_api 503 · ${ATTEMPTS} attempts · req 8f2c`}
       />
     )
 
   return (
     <ConversationError
       className="w-full max-w-xl"
-      title="Reconectando ao Meta Ads…"
+      title="Reconnecting to Meta Ads…"
       attempt={{ current: attempt, total: ATTEMPTS }}
-      description="O Meta Ads não respondeu. Nada foi alterado nas campanhas."
+      description="Meta Ads didn't respond. Nothing changed in the campaigns."
       retryAt={retryAt}
       onRetryDue={retry}
       retrying={retrying}
@@ -65,7 +65,7 @@ export default function ErrorDisplayDemo() {
           focusableWhenDisabled
           onClick={retry}
         >
-          Tentar agora
+          Try now
         </ConversationErrorAction>
       }
       details="meta_api 503 · req 8f2c"

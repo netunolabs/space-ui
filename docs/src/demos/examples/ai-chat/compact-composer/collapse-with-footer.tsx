@@ -9,20 +9,24 @@ import { ComposerFooter } from "@/components/ui/ai-chat/composer-footer"
 import { SendButton } from "@/components/ui/ai-chat/send-button"
 import { Button } from "@/components/ui/button"
 
-const label = "Mensagem para Atendimento"
-const placeholder = "Peça algo ao Atendimento"
+const label = "Message to Support"
+const placeholder = "Ask Support for something"
 
 export default function CompactComposerCollapseWithFooter() {
   const [conversation, setConversation] = useState(1)
   const [collapsed, setCollapsed] = useState(true)
-  const [draft, setDraft] = useState("Responde a Carol sobre a troca do sérum")
+  const [draft, setDraft] = useState(
+    "Reply to Carol about exchanging the serum",
+  )
   const ready = draft.trim() !== ""
   const send = () => setDraft("")
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
       <div className="flex items-center justify-between text-sm">
-        <span className="text-muted-foreground">Conversa {conversation}</span>
+        <span className="text-muted-foreground">
+          Conversation {conversation}
+        </span>
         <Button
           variant="outline"
           size="compact"
@@ -31,7 +35,7 @@ export default function CompactComposerCollapseWithFooter() {
             setDraft("")
           }}
         >
-          Nova conversa
+          New conversation
         </Button>
       </div>
       <div>
@@ -65,7 +69,7 @@ export default function CompactComposerCollapseWithFooter() {
         />
         <ComposerFooter
           collapsed={collapsed}
-          brands={[{ id: "lumi", name: "Lumi Cosméticos", hue: "marte" }]}
+          brands={[{ id: "lumi", name: "Lumi Cosmetics", hue: "mars" }]}
           defaultBrandId="lumi"
           accounts={[
             { id: "ig", platform: "instagram", status: "connected" },

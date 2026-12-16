@@ -33,33 +33,33 @@ type TurnDetail = "idle" | "loading" | "error" | "ready"
 type TurnSummaryProps = Omit<WorkRootAttrs, "onLoad"> &
   WorkOpenProps & {
     status?: "running" | "done"
-    /** Segundos do turno terminado; sem ele, a linha diz só "Trabalhou". */
+    /** Seconds of the finished turn; without it, the line says only "Worked". */
     duration?: number
-    /** Início do turno em andamento: o tempo corre na tinta do objeto. */
+    /** Start of the running turn: the time ticks in the object's ink. */
     startedAt?: DateInput
     now?: DateInput
-    /** O detalhe sob demanda: `idle` até abrir, então `loading` e `ready` ou `error`. */
+    /** The detail on demand: `idle` until it opens, then `loading` and `ready` or `error`. */
     detail?: TurnDetail
-    /** Pede o detalhe ainda `idle`: ao abrir e depois de 80 ms de hover. */
+    /** Asks for the detail while still `idle`: on open and after 80 ms of hover. */
     onLoad?: () => void
-    /** "Tentar de novo" depois de uma falha; sem ele, chama `onLoad`. */
+    /** "Try again" after a failure; without it, calls `onLoad`. */
     onRetry?: () => void
-    /** Com valor, "Carregar atividade anterior" fica no topo. Uma Promise deixa o botão ocupado. */
+    /** With a value, "Load earlier activity" sits at the top. A Promise keeps the button busy. */
     onLoadOlder?: () => unknown
-    /** Os resumos e as linhas do turno. */
+    /** The summaries and the rows of the turn. */
     children?: React.ReactNode
   }
 
 const PRELOAD_MS = 80
 
-const VERB = { running: "Trabalhando", done: "Trabalhou" }
+const VERB = { running: "Working", done: "Worked" }
 
-const LOADING_LABEL = "Carregando os detalhes"
+const LOADING_LABEL = "Loading the details"
 
 const focusRing =
   "rounded-lg outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring"
 
-/* Pré-carrega com o mouse parado 80 ms sobre o cabeçalho, como no hover de um link. */
+/* Preloads with the mouse resting 80 ms on the header, as when hovering a link. */
 function usePreload(load: () => void) {
   const timer = React.useRef<number | undefined>(undefined)
   const latest = React.useRef(load)
@@ -77,7 +77,7 @@ function usePreload(load: () => void) {
   }
 }
 
-/* O nó que recebe o foco e o que o devolve quando some: o esqueleto, o "Tentar de novo" e a lista. */
+/* The node that takes the focus and the one that returns it when it goes away: the skeleton, "Try again" and the list. */
 function useFocusTarget(detail: TurnDetail) {
   const { ref, keep } = useKeepFocus<HTMLElement>(detail)
   const target = React.useCallback(
@@ -94,14 +94,13 @@ function useFocusTarget(detail: TurnDetail) {
   return { target, keep }
 }
 
-/* Só com a linha aberta: o pré-carregamento do hover fica mudo, e o erro já é um alerta. */
+/* Only with the line open: the hover preload stays silent, and the error is already an alert. */
 function useDetailAnnouncer(detail: TurnDetail, open: boolean) {
   const { announce, region } = useAnnouncer("turn-summary-announcer")
   useChange(detail, (next, previous) => {
     if (!open) return
     if (next === "loading" && previous === "idle") announce(LOADING_LABEL)
-    if (next === "ready" && previous === "loading")
-      announce("Detalhes carregados")
+    if (next === "ready" && previous === "loading") announce("Details loaded")
   })
   return region
 }
@@ -119,7 +118,7 @@ function Older({ onLoad, keep }: OlderProps) {
         variant="ghost"
         size="xs"
         className="font-normal text-muted-foreground hover:bg-transparent hover:text-foreground"
-        pendingAnnouncement="Buscando a atividade anterior"
+        pendingAnnouncement="Fetching earlier activity"
         onClick={() => onLoad()}
       >
         <IconHistory
@@ -131,13 +130,13 @@ function Older({ onLoad, keep }: OlderProps) {
         <span data-show="pending">
           <Spinner className="size-3.5" />
         </span>
-        Carregar atividade anterior
+        Load earlier activity
       </Button>
     </div>
   )
 }
 
-/* Recolhe o trabalho de um turno numa linha discreta, sem ícone, para a resposta ficar sozinha. */
+/* Collapses the work of a turn into a discreet line, without an icon, so the reply stands alone. */
 function TurnSummary({
   status = "done",
   duration,

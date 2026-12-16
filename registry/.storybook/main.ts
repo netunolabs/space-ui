@@ -4,8 +4,8 @@ import tailwindcss from "@tailwindcss/vite"
 import { spaceUi } from "../setup/space-ui.vite.ts"
 
 /*
-  O builder é o de VITE, nunca o de Next: a biblioteca não depende de
-  framework, e o `@storybook/nextjs` traria o Next para dentro dela.
+  The builder is VITE's, never Next's: the library doesn't depend on a
+  framework, and `@storybook/nextjs` would bring Next into it.
 */
 export default defineMain({
   framework: "@storybook/react-vite",
@@ -19,14 +19,14 @@ export default defineMain({
     "@storybook/addon-vitest",
   ],
   core: { disableTelemetry: true },
-  // O Tailwind entra pelo plugin do Vite e lê `.storybook/tailwind.css`.
+  // Tailwind comes in through the Vite plugin and reads `.storybook/tailwind.css`.
   viteFinal: (config) => {
-    // O `spaceUi` é o mesmo plugin que o setup entrega aos apps.
+    // `spaceUi` is the same plugin that setup gives to apps.
     config.plugins = [...(config.plugins ?? []), tailwindcss(), spaceUi()]
-    // Os `@/lib/*` dos componentes resolvem pelos `paths` do tsconfig, como no app.
+    // The components' `@/lib/*` resolve through the tsconfig `paths`, as in the app.
     config.resolve = { ...config.resolve, tsconfigPaths: true }
-    // O `"use client"` do ui-sdk não significa nada fora do Next, e o build
-    // avisaria uma vez por arquivo. Só esse aviso é silenciado.
+    // The `"use client"` in ui-sdk means nothing outside Next, and the build
+    // would warn once per file. Only this warning is silenced.
     const onwarn = config.build?.rolldownOptions?.onwarn
     config.build = {
       ...config.build,
@@ -41,8 +41,8 @@ export default defineMain({
     }
     return config
   },
-  // A Geist é a tipografia da marca. Num app Next ela chega por `next/font`;
-  // aqui, pelo Google Fonts, e degrada para a fonte do sistema sem rede.
+  // Geist is the brand typeface. In a Next app it comes from `next/font`;
+  // here, from Google Fonts, and it falls back to the system font when offline.
   previewHead: (head) => `
     ${head}
     <link rel="preconnect" href="https://fonts.googleapis.com" />

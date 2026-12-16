@@ -8,21 +8,21 @@ import {
 import { RadioGroup, RadioOption } from "@/components/ui/radio-group"
 
 const hues: { value: AgentHue; label: string }[] = [
-  { value: "urano", label: "Urano" },
-  { value: "mare", label: "Maré" },
-  { value: "nebulosa", label: "Nebulosa" },
-  { value: "saturno", label: "Saturno" },
+  { value: "uranus", label: "Uranus" },
+  { value: "tide", label: "Tide" },
+  { value: "nebula", label: "Nebula" },
+  { value: "saturn", label: "Saturn" },
   { value: "aurora", label: "Aurora" },
-  { value: "marte", label: "Marte" },
+  { value: "mars", label: "Mars" },
 ]
 
 export default function AgentAvatarHues() {
-  const [hue, setHue] = useState<AgentHue>("saturno")
+  const [hue, setHue] = useState<AgentHue>("saturn")
 
   return (
     <div className="grid w-full max-w-lg items-start gap-4 sm:grid-cols-[1fr_13rem]">
       <RadioGroup<AgentHue>
-        aria-label="Cor do agente"
+        aria-label="Agent color"
         value={hue}
         onValueChange={(next) => next && setHue(next)}
         className="grid-cols-2 gap-1"
@@ -44,9 +44,9 @@ export default function AgentAvatarHues() {
         className="grid gap-2 rounded-xl border-l-2 border-(--agent) bg-(--agent)/12 p-3 text-sm"
       >
         <AgentAvatar hue={hue} size={40} />
-        <h4 className="font-medium">Pesquisa de pauta</h4>
+        <h4 className="font-medium">Topic research</h4>
         <p className="text-muted-foreground">
-          Busca tendências de presentes para o calendário de dezembro.
+          Looks for gift trends for the December calendar.
         </p>
       </article>
     </div>

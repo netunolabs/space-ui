@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "by-cause",
       title: "One line for each cause",
       description:
-        'A rate limit and an outage are `recoverable`: the agent gets there on its own, so the line waits its turn. A revoked access and an unknown failure are `blocking`: the person has to act, so the line is an alert. The outage links to the status page with `ConversationErrorLink`, and the unknown failure opens "Detalhes" from the start with `defaultDetailsOpen`. Here every attempt fails again after a moment.',
+        'A rate limit and an outage are `recoverable`: the agent gets there on its own, so the line waits its turn. A revoked access and an unknown failure are `blocking`: the person has to act, so the line is an alert. The outage links to the status page with `ConversationErrorLink`, and the unknown failure opens "Details" from the start with `defaultDetailsOpen`. Here every attempt fails again after a moment.',
     },
     {
       id: "turn-stopped",
       title: "A turn that stopped",
       description:
-        'When a turn ends before the work is done, `TurnStoppedCard` sits right above the composer and says why and what was kept. "Continuar" calls `onContinue`: the card leaves, and the focus goes to the composer, since the button that had it is gone.',
+        'When a turn ends before the work is done, `TurnStoppedCard` sits right above the composer and says why and what was kept. "Continue" calls `onContinue`: the card leaves, and the focus goes to the composer, since the button that had it is gone.',
     },
   ],
   api: [
@@ -44,25 +44,25 @@ export const guide: Guide = {
           type: "ReactNode",
           required: true,
           description:
-            'What went wrong, in plain words: "O Instagram está limitando pedidos agora".',
+            'What went wrong, in plain words: "Instagram is limiting requests right now".',
         },
         {
           name: "description",
           type: "ReactNode",
           description:
-            'What happens now and whether anything was lost: "Nada foi alterado nas campanhas."',
+            'What happens now and whether anything was lost: "Nothing was changed in the campaigns."',
         },
         {
           name: "attempt",
           type: "{ current: number; total: number }",
           description:
-            'The automatic attempt in course, shown as "2 de 5" after the title.',
+            'The automatic attempt in course, shown as "2 of 5" after the title.',
         },
         {
           name: "retryAt",
           type: "string | number | Date",
           description:
-            'When the next automatic attempt runs. The description ends with "Vou tentar de novo em 27 s." and counts down every second.',
+            'When the next automatic attempt runs. The description ends with "Trying again in 27 s." and counts down every second.',
         },
         {
           name: "onRetryDue",
@@ -86,7 +86,7 @@ export const guide: Guide = {
         {
           name: "retryingTitle",
           type: "string",
-          default: '"Tentando agora…"',
+          default: '"Trying now…"',
           description: "The title while `retrying`.",
         },
         {
@@ -99,23 +99,23 @@ export const guide: Guide = {
           name: "details",
           type: "string",
           description:
-            'The technical code for support, such as "meta_api 503 · req 8f2c", under "Detalhes" with a "Copiar para o suporte" button. Without it there is no "Detalhes".',
+            'The technical code for support, such as "meta_api 503 · req 8f2c", under "Details" with a "Copy for support" button. Without it there is no "Details".',
         },
         {
           name: "detailsOpen",
           type: "boolean",
-          description: 'Whether "Detalhes" is open, to control it.',
+          description: 'Whether "Details" is open, to control it.',
         },
         {
           name: "defaultDetailsOpen",
           type: "boolean",
           description:
-            'Opens "Detalhes" on mount, as for a failure with no plain explanation.',
+            'Opens "Details" on mount, as for a failure with no plain explanation.',
         },
         {
           name: "onDetailsOpenChange",
           type: "(open: boolean) => void",
-          description: 'Runs when "Detalhes" opens or closes.',
+          description: 'Runs when "Details" opens or closes.',
         },
         {
           name: "live",
@@ -139,7 +139,7 @@ export const guide: Guide = {
         {
           name: "children",
           type: "ReactNode",
-          description: 'The label, a verb: "Tentar agora", "Reconectar conta".',
+          description: 'The label, a verb: "Try now", "Reconnect account".',
         },
       ],
     },
@@ -162,7 +162,7 @@ export const guide: Guide = {
         {
           name: "children",
           type: "ReactNode",
-          description: 'The label: "Ver o status da Meta".',
+          description: 'The label: "View Meta\'s status".',
         },
       ],
     },
@@ -181,13 +181,13 @@ export const guide: Guide = {
         {
           name: "title",
           type: "string",
-          default: '"O trabalho parou"',
+          default: '"The work stopped"',
           description: "The title before the reason.",
         },
         {
           name: "actionLabel",
           type: "string",
-          default: '"Continuar"',
+          default: '"Continue"',
           description: "The label of the button.",
         },
         {
@@ -207,11 +207,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'A `recoverable` row is a polite `status`; a `blocking` one is an `alert`, which interrupts. The region covers only the title and the description, so opening "Detalhes" or copying the code does not make the screen reader read the row again.',
+    'A `recoverable` row is a polite `status`; a `blocking` one is an `alert`, which interrupts. The region covers only the title and the description, so opening "Details" or copying the code does not make the screen reader read the row again.',
     'The countdown is inside that region with `aria-live="off"`: it is heard with the message, not every second.',
-    '"Detalhes" is a button with `aria-expanded`, and the code is out of the DOM while it is closed. "Copiar para o suporte" turns into "Copiado" and announces "Detalhes copiados".',
+    '"Details" is a button with `aria-expanded`, and the code is out of the DOM while it is closed. "Copy for support" turns into "Copied" and announces "Details copied".',
     "The icons are hidden from screen readers and never carry the meaning alone: the title says what happened.",
-    '`ConversationErrorLink` opens a new tab and says so to screen readers with a hidden "(abre numa aba nova)".',
+    '`ConversationErrorLink` opens a new tab and says so to screen readers with a hidden "(opens in a new tab)".',
     "`TurnStoppedCard` is a polite `status` around its title and reason, with the button outside the region.",
     "`live={false}` drops the roles, for errors and cards that come back when a conversation reopens.",
   ],

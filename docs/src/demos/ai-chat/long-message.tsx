@@ -1,46 +1,46 @@
 import { LongMessage } from "@/components/ui/ai-chat/long-message"
 
-const briefing = `Briefing: campanha de Natal 2026, Lumi Cosméticos
+const briefing = `Briefing: Holiday 2026 campaign, Lumi Cosmetics
 
-Objetivo
-Vender 1.200 Kits Natal entre 1 e 24 de dezembro.
-Meta de faturamento: R$ 178.800,00.
+Goal
+Sell 1,200 Holiday Kits between December 1 and 24.
+Revenue goal: $178,800.00.
 
-Produto
-Kit Natal Lumi: sérum facial, hidratante e necessaire bordada.
-Preço: R$ 149,00. Frete grátis acima de R$ 150,00 até 20/12.
-Brinde para as primeiras 500 compras: mini protetor labial.
+Product
+Lumi Holiday Kit: face serum, moisturizer and embroidered pouch.
+Price: $149.00. Free shipping over $150.00 until 12/20.
+Gift for the first 500 purchases: mini lip balm with SPF.
 
-Público
-Mulheres de 25 a 44 anos, capitais do Sudeste e do Sul.
-Quem comprou na Lumi nos últimos 12 meses.
-Quem segue perfis de skincare e de presentes.
+Audience
+Women aged 25 to 44, state capitals in the Southeast and South.
+People who bought from Lumi in the last 12 months.
+People who follow skincare and gift profiles.
 
-Tom
-Leve e acolhedor, sem exagero de emoji.
-Falar de cuidado e de presente, não de desconto.
-Evitar “imperdível” e “corre”.
+Tone
+Light and welcoming, without too many emojis.
+Talk about care and gifts, not discounts.
+Avoid “unmissable” and “hurry”.
 
-Canais
-Instagram: feed, Reels e stories.
-Meta Ads: campanha de conversão com catálogo.
-TikTok: dois vídeos de unboxing com criadoras.
+Channels
+Instagram: feed, Reels and stories.
+Meta Ads: conversion campaign with catalog.
+TikTok: two unboxing videos with creators.
 
-Calendário
-1 a 7 dez: aquecimento e bastidores da produção.
-8 a 15 dez: lançamento do kit e depoimentos.
-16 a 20 dez: frete grátis e prazo de entrega.
-21 a 24 dez: última chamada e retirada na loja.
+Calendar
+Dec 1 – 7: warm-up and behind the scenes of production.
+Dec 8 – 15: kit launch and testimonials.
+Dec 16 – 20: free shipping and delivery times.
+Dec 21 – 24: last call and in-store pickup.
 
-Orçamento
-Meta Ads: R$ 12.000,00 no mês.
-TikTok: R$ 3.500,00 para as criadoras.
-Reserva: R$ 1.500,00 para impulsionar o que funcionar.
+Budget
+Meta Ads: $12,000.00 for the month.
+TikTok: $3,500.00 for the creators.
+Reserve: $1,500.00 to boost what works.
 
-Peças
-3 carrosséis, 6 Reels, 12 stories e 4 anúncios.
-Fotos do kit na pasta Natal 2026 do banco da marca.
-Tudo passa pela Marina antes de publicar.`
+Assets
+3 carousels, 6 Reels, 12 stories and 4 ads.
+Kit photos in the Holiday 2026 folder of the brand library.
+Everything goes through Marina before publishing.`
 
 export default function LongMessageDemo() {
   return (

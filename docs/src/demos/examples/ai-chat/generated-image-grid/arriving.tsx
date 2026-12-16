@@ -7,21 +7,21 @@ import {
 import { Button } from "@/components/ui/button"
 
 const results: GeneratedImage[] = [
-  { id: "mar", src: "/scenery/calm-sea.jpg", alt: "Mar calmo com um veleiro" },
+  { id: "sea", src: "/scenery/calm-sea.jpg", alt: "Calm sea with a sailboat" },
   {
-    id: "entardecer",
+    id: "dusk",
     src: "/scenery/twilight.jpg",
-    alt: "Céu vermelho do entardecer sobre a floresta",
+    alt: "Red dusk sky over the forest",
   },
   {
-    id: "terracos",
+    id: "terraces",
     src: "/scenery/white-terraces.jpg",
-    alt: "Terraços brancos refletidos num lago",
+    alt: "White terraces reflected in a lake",
   },
   {
-    id: "cachoeira",
+    id: "waterfall",
     src: "/scenery/sierra-nevada.jpg",
-    alt: "Cachoeira entre montanhas sob luz dourada",
+    alt: "Waterfall between mountains in golden light",
   },
 ]
 
@@ -60,7 +60,7 @@ export default function GeneratedImagesArriving() {
         images={imagesAt(tick)}
         status={done ? "ready" : "generating"}
         ratio="1:1"
-        prompt="Protetor solar Lumi na areia, luz de fim de tarde"
+        prompt="Lumi sunscreen on the sand, late afternoon light"
       />
       <Button
         variant="outline"
@@ -69,7 +69,7 @@ export default function GeneratedImagesArriving() {
         focusableWhenDisabled
         onClick={() => setTick(0)}
       >
-        Gerar de novo
+        Generate again
       </Button>
     </div>
   )

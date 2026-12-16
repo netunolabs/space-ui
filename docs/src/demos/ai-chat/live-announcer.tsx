@@ -19,21 +19,21 @@ import { StatusLabel } from "@/components/ui/ai-chat/status-label"
 import { Button } from "@/components/ui/button"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 
-const raise = `${formatCurrency(400, { cents: false })} por dia`
+const raise = `${formatCurrency(400, { cents: false })} a day`
 
-const request = `aumentar o orçamento da campanha Natal 2026 em ${raise}`
+const request = `increase the Holiday 2026 campaign budget by ${raise}`
 
-const applied = `Apliquei a mudança. A campanha Natal 2026 passa a gastar ${formatCurrency(1200)} por dia e eu sigo de olho no custo por compra.`
+const applied = `I made the change. The Holiday 2026 campaign now spends ${formatCurrency(1200)} a day, and I'm keeping an eye on the cost per purchase.`
 
 const followUps = [
   {
-    label: "Ver o desempenho de ontem",
-    reply: `Ontem a campanha Natal 2026 teve 38 compras, a ${formatCurrency(21.4)} cada.`,
+    label: "See yesterday's performance",
+    reply: `Yesterday the Holiday 2026 campaign had 38 purchases, at ${formatCurrency(21.4)} each.`,
   },
   {
-    label: "Revisar o orçamento no domingo",
+    label: "Review the budget on Sunday",
     reply:
-      "Combinado: no domingo eu reviso o orçamento e te mostro antes de mudar.",
+      "Deal: on Sunday I'll review the budget and show you before I change it.",
   },
 ]
 
@@ -44,7 +44,7 @@ type Turn = {
   suggests?: boolean
 }
 
-// Simula o agente: trabalha 1,5 s e pede a aprovação; uma sugestão escolhida vira um turno sem pedido.
+// Simulates the agent: works for 1.5 s and asks for approval; a chosen suggestion becomes a turn with no request.
 function useBudgetTurn() {
   const [turn, setTurn] = useState<Turn>({ id: 0, status: "idle" })
   const timer = useRef<number>(undefined)
@@ -64,7 +64,7 @@ function useBudgetTurn() {
     setTurn((current) => ({ ...current, status: "working" }))
     const reply = approved
       ? applied
-      : "Tudo bem, não mexi no orçamento. A campanha segue como está."
+      : "All right, I left the budget alone. The campaign goes on as it is."
     later(900, { status: "done", reply, suggests: approved })
   }
   return { turn, start, decide }
@@ -89,20 +89,20 @@ function TurnView({
     return (
       <p className="flex items-center gap-2 px-1 text-muted-foreground">
         <ShineIcon icon={IconChartBar} />
-        <ShineText>Consultando o Meta Ads</ShineText>
+        <ShineText>Checking Meta Ads</ShineText>
       </p>
     )
   if (turn.status === "waiting")
     return (
       <div className="grid gap-1.5 rounded-xl p-3 ring-1 ring-border">
         <StatusLabel status="needs-you" className="justify-self-start" />
-        <p>Aumentar o orçamento da campanha Natal 2026 em {raise}</p>
+        <p>Increase the Holiday 2026 campaign budget by {raise}</p>
         <div className="flex gap-1.5">
           <Button ref={approve} size="xs" onClick={() => onDecide(true)}>
-            Aprovar
+            Approve
           </Button>
           <Button variant="quiet" size="xs" onClick={() => onDecide(false)}>
-            Recusar
+            Decline
           </Button>
         </div>
       </div>
@@ -164,7 +164,7 @@ export default function LiveAnnouncerDemo() {
 
   return (
     <LiveAnnouncer
-      agentName="Mídia paga"
+      agentName="Paid media"
       status={turn.status}
       turnId={turn.id}
       reply={turn.reply}
@@ -178,8 +178,8 @@ export default function LiveAnnouncerDemo() {
       <div className="grid @xl:grid-cols-2">
         <div className="grid content-start gap-3 p-4 text-sm leading-[22px]">
           <div className="flex h-8 items-center gap-2 rounded-lg bg-sidebar-accent px-2">
-            <AgentAvatar hue="mare" />
-            <span className="font-medium">Mídia paga</span>
+            <AgentAvatar hue="tide" />
+            <span className="font-medium">Paid media</span>
           </div>
           <TurnView
             turn={turn}
@@ -199,20 +199,20 @@ export default function LiveAnnouncerDemo() {
               }}
             >
               <IconPlayerPlay aria-hidden="true" />
-              Pedir mais verba para o Natal
+              Ask for more holiday budget
             </Button>
           )}
         </div>
         <AnnouncementLog
           entries={log}
           since={log[0]?.at}
-          empty="Nada ainda. Peça mais verba para ouvir o turno."
+          empty="Nothing yet. Ask for more budget to hear the turn."
           className="border-t border-border-subtle bg-surface-raised p-4 @xl:border-t-0 @xl:border-l"
         />
       </div>
       <p className="flex flex-wrap gap-x-5 gap-y-1.5 border-t border-border-subtle px-4 py-3 text-[13px] text-muted-foreground">
-        <ShortcutHint keyName="A">vai para o pedido pendente</ShortcutHint>
-        <ShortcutHint keyName="End">vai para a última resposta</ShortcutHint>
+        <ShortcutHint keyName="A">goes to the pending request</ShortcutHint>
+        <ShortcutHint keyName="End">goes to the latest reply</ShortcutHint>
       </p>
     </LiveAnnouncer>
   )

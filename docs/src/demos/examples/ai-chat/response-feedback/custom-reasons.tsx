@@ -13,14 +13,14 @@ import {
 } from "@/components/ui/ai-chat/response-feedback"
 
 const adsReasons: FeedbackReason[] = [
-  { value: "wrong-audience", label: "Público errado" },
-  { value: "budget-too-high", label: "Verba alta demais" },
-  { value: "off-brand", label: "Criativo fora da marca", brandGuide: true },
-  { value: "other", label: "Outro" },
+  { value: "wrong-audience", label: "Wrong audience" },
+  { value: "budget-too-high", label: "Budget too high" },
+  { value: "off-brand", label: "Off-brand creative", brandGuide: true },
+  { value: "other", label: "Other" },
 ]
 
 const plan =
-  "Sugiro dividir os R$ 3.000,00 da semana em dois conjuntos: 60% para quem visitou o site nos últimos 30 dias e 40% para um público parecido com quem já comprou."
+  "I suggest splitting this week's $3,000.00 into two ad sets: 60% for people who visited the site in the last 30 days and 40% for an audience similar to past buyers."
 
 export default function ResponseFeedbackCustomReasons() {
   const [saved, setSaved] = useState<FeedbackSubmission | null>(null)
@@ -29,12 +29,12 @@ export default function ResponseFeedbackCustomReasons() {
     <div className="flex w-full max-w-xl flex-col gap-3">
       <ResponseFeedback
         reasons={adsReasons}
-        brandGuideHref="#marca"
+        brandGuideHref="#brand"
         onSubmit={setSaved}
         onUndo={() => setSaved(null)}
       >
         <AgentMessage
-          agentName="Gestor de anúncios"
+          agentName="Ads manager"
           actions={
             <AgentMessageActions
               reveal="always"
@@ -50,9 +50,9 @@ export default function ResponseFeedbackCustomReasons() {
       {saved && (
         <dl className="mx-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-lg bg-surface-recessed p-3 font-mono text-xs">
           <dt className="text-muted-foreground">reasons</dt>
-          <dd>{saved.reasons.join(", ") || "nenhum"}</dd>
+          <dd>{saved.reasons.join(", ") || "none"}</dd>
           <dt className="text-muted-foreground">comment</dt>
-          <dd>{saved.comment || "vazio"}</dd>
+          <dd>{saved.comment || "empty"}</dd>
         </dl>
       )}
     </div>

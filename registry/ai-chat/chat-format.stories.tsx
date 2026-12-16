@@ -24,7 +24,7 @@ import {
 } from "./chat-format"
 
 const meta = {
-  title: "AI Chat/Base/Formatos",
+  title: "AI Chat/Base/Formats",
   tags: ["autodocs"],
   parameters: { layout: "padded" },
 } satisfies Meta
@@ -48,23 +48,23 @@ const row = (call: string, output: string, expected: string): Example => ({
 
 const examples: Group[] = [
   {
-    title: "Números",
+    title: "Numbers",
     rows: [
-      row("formatCurrency(1234.56)", formatCurrency(1234.56), "R$ 1.234,56"),
+      row("formatCurrency(1234.56)", formatCurrency(1234.56), "$1,234.56"),
       row(
         "formatCurrency(400, { signed: true, cents: false })",
         formatCurrency(400, { signed: true, cents: false }),
-        "+R$ 400",
+        "+$400",
       ),
-      row("formatPercent(2.4)", formatPercent(2.4), "2,4%"),
+      row("formatPercent(2.4)", formatPercent(2.4), "2.4%"),
       row(
         "formatPercent(12, { signed: true })",
         formatPercent(12, { signed: true }),
         "+12%",
       ),
-      row("formatNumber(1234)", formatNumber(1234), "1.234"),
-      row("formatCompact(48200)", formatCompact(48_200), "48,2 mil"),
-      row("formatCompact(1200000)", formatCompact(1_200_000), "1,2 mi"),
+      row("formatNumber(1234)", formatNumber(1234), "1,234"),
+      row("formatCompact(48200)", formatCompact(48_200), "48.2K"),
+      row("formatCompact(1200000)", formatCompact(1_200_000), "1.2M"),
       row(
         'formatCount(1, "post", "posts")',
         formatCount(1, "post", "posts"),
@@ -76,23 +76,23 @@ const examples: Group[] = [
         "6 posts",
       ),
       row(
-        'formatCount(1320, "comentário", "comentários")',
-        formatCount(1320, "comentário", "comentários"),
-        "1.320 comentários",
+        'formatCount(1320, "comment", "comments")',
+        formatCount(1320, "comment", "comments"),
+        "1,320 comments",
       ),
     ],
   },
   {
-    title: "Valores digitados",
+    title: "Typed amounts",
     rows: [
-      row('parseAmount("1.200,50")', String(parseAmount("1.200,50")), "1200.5"),
-      row('parseAmount("R$ 400")', String(parseAmount("R$ 400")), "400"),
-      row('parseAmount("12,5%")', String(parseAmount("12,5%")), "12.5"),
-      row('parseAmount("sem valor")', String(parseAmount("sem valor")), "NaN"),
+      row('parseAmount("1,200.50")', String(parseAmount("1,200.50")), "1200.5"),
+      row('parseAmount("$400")', String(parseAmount("$400")), "400"),
+      row('parseAmount("12.5%")', String(parseAmount("12.5%")), "12.5"),
+      row('parseAmount("no amount")', String(parseAmount("no amount")), "NaN"),
     ],
   },
   {
-    title: "Durações",
+    title: "Durations",
     rows: [
       row("formatDuration(4)", formatDuration(4), "4 s"),
       row("formatDuration(120)", formatDuration(120), "2 min"),
@@ -102,7 +102,7 @@ const examples: Group[] = [
       row(
         'formatDuration(80, { style: "long" })',
         formatDuration(80, { style: "long" }),
-        "1 minuto e 20 segundos",
+        "1 minute and 20 seconds",
       ),
       row("isoDuration(80)", isoDuration(80), "PT1M20S"),
       row("formatClock(42)", formatClock(42), "0:42"),
@@ -111,76 +111,76 @@ const examples: Group[] = [
     ],
   },
   {
-    title: "Datas (agora é qui, 10 dez de 2026, 14:31 em Brasília)",
+    title: "Dates (now is Thu, Dec 10, 2026, 14:31 in Brasília)",
     rows: [
-      row("formatTime(agora)", formatTime(NOW), "14:31"),
-      row("formatDate(agora)", formatDate(NOW), "10 dez"),
-      row("formatDay(agora)", formatDay(NOW), "qui, 10 dez"),
+      row("formatTime(now)", formatTime(NOW), "14:31"),
+      row("formatDate(now)", formatDate(NOW), "Dec 10"),
+      row("formatDay(now)", formatDay(NOW), "Thu, Dec 10"),
       row(
-        "formatDayTime(sex, 18:00)",
+        "formatDayTime(Fri, 18:00)",
         formatDayTime(at("2026-12-11T18:00")),
-        "sex, 11 dez, 18:00",
+        "Fri, Dec 11, 18:00",
       ),
-      row("formatMonth(agora)", formatMonth(NOW), "dezembro de 2026"),
+      row("formatMonth(now)", formatMonth(NOW), "December 2026"),
       row(
-        "formatFullDate(agora)",
+        "formatFullDate(now)",
         formatFullDate(NOW),
-        "quinta-feira, 10 de dezembro de 2026, 14:31",
+        "Thursday, December 10, 2026, 14:31",
       ),
       row(
-        "formatDateRange(14 dez, 20 dez)",
+        "formatDateRange(Dec 14, Dec 20)",
         formatDateRange(at("2026-12-14T00:00"), at("2026-12-20T23:59")),
-        "14 a 20 dez",
+        "Dec 14 – 20",
       ),
       row(
-        "formatDateRange(28 nov, 3 dez)",
+        "formatDateRange(Nov 28, Dec 3)",
         formatDateRange(at("2026-11-28T09:00"), at("2026-12-03T09:00")),
-        "28 nov a 3 dez",
+        "Nov 28 – Dec 3",
       ),
       row(
-        "formatDateRange(28 dez, 3 jan)",
+        "formatDateRange(Dec 28, Jan 3)",
         formatDateRange(at("2026-12-28T09:00"), at("2027-01-03T09:00")),
-        "28 dez a 3 jan",
+        "Dec 28 – Jan 3",
       ),
       row(
         'formatDateRange("2025-12-14", "2025-12-20", { now })',
         formatDateRange("2025-12-14", "2025-12-20", { now: NOW }),
-        "14 a 20 dez de 2025",
+        "Dec 14 – 20, 2025",
       ),
     ],
   },
   {
-    title: "Relativo (agora é qui, 10 dez, 14:31)",
+    title: "Relative (now is Thu, Dec 10, 14:31)",
     rows: [
       row(
-        "formatRelative(há 20 s, agora)",
+        "formatRelative(20 s ago, now)",
         formatRelative(new Date(NOW.getTime() - 20_000), NOW),
-        "agora",
+        "now",
       ),
       row(
-        "formatRelative(há 5 min, agora)",
+        "formatRelative(5 min ago, now)",
         formatRelative(minutesAgo(5), NOW),
-        "há 5 min",
+        "5 min ago",
       ),
       row(
-        "formatRelative(há 2 h, agora)",
+        "formatRelative(2 h ago, now)",
         formatRelative(minutesAgo(120), NOW),
-        "há 2 h",
+        "2 h ago",
       ),
       row(
-        "formatRelative(ontem 14:31, agora)",
+        "formatRelative(yesterday 14:31, now)",
         formatRelative(minutesAgo(24 * 60), NOW),
-        "ontem, 14:31",
+        "yesterday, 14:31",
       ),
       row(
-        "formatRelative(3 dez, agora)",
+        "formatRelative(Dec 3, now)",
         formatRelative(at("2026-12-03T10:00"), NOW),
-        "qui, 3 dez",
+        "Thu, Dec 3",
       ),
       row(
-        "formatRelative(amanhã 18:00, agora)",
+        "formatRelative(tomorrow 18:00, now)",
         formatRelative(at("2026-12-11T18:00"), NOW),
-        "amanhã às 18:00",
+        "tomorrow at 18:00",
       ),
     ],
   },
@@ -188,25 +188,25 @@ const examples: Group[] = [
 
 const edges: Group[] = [
   {
-    title: "Zero, negativos e o zero negativo",
+    title: "Zero, negatives and negative zero",
     rows: [
-      row("formatCurrency(0)", formatCurrency(0), "R$ 0,00"),
-      row("formatCurrency(-0)", formatCurrency(-0), "R$ 0,00"),
-      row("formatCurrency(-0.001)", formatCurrency(-0.001), "R$ 0,00"),
-      row("formatCurrency(-1200)", formatCurrency(-1200), "−R$ 1.200,00"),
+      row("formatCurrency(0)", formatCurrency(0), "$0.00"),
+      row("formatCurrency(-0)", formatCurrency(-0), "$0.00"),
+      row("formatCurrency(-0.001)", formatCurrency(-0.001), "$0.00"),
+      row("formatCurrency(-1200)", formatCurrency(-1200), "−$1,200.00"),
       row(
         "formatCurrency(-400, { signed: true, cents: false })",
         formatCurrency(-400, { signed: true, cents: false }),
-        "−R$ 400",
+        "−$400",
       ),
       row("formatPercent(-0.01)", formatPercent(-0.01), "0%"),
       row("formatNumber(-0.001)", formatNumber(-0.001), "0"),
       row(
         "formatNumber(-0.4, { signed: true })",
         formatNumber(-0.4, { signed: true }),
-        "−0,4",
+        "−0.4",
       ),
-      row("formatCompact(-48200)", formatCompact(-48_200), "−48,2 mil"),
+      row("formatCompact(-48200)", formatCompact(-48_200), "−48.2K"),
       row(
         "formatPercent(0, { signed: true })",
         formatPercent(0, { signed: true }),
@@ -218,11 +218,11 @@ const edges: Group[] = [
         "−4%",
       ),
       row('parseAmount("-50")', String(parseAmount("-50")), "50"),
-      row('parseAmount("1.5")', String(parseAmount("1.5")), "15"),
+      row('parseAmount("1.5")', String(parseAmount("1.5")), "1.5"),
     ],
   },
   {
-    title: "Links que vêm do modelo",
+    title: "Links that come from the model",
     rows: [
       row(
         'safeHref("https://trends.google.com/")',
@@ -230,11 +230,11 @@ const edges: Group[] = [
         "https://trends.google.com/",
       ),
       row(
-        'safeHref("/campanhas/natal")',
-        String(safeHref("/campanhas/natal")),
-        "/campanhas/natal",
+        'safeHref("/campaigns/holiday")',
+        String(safeHref("/campaigns/holiday")),
+        "/campaigns/holiday",
       ),
-      row('safeHref("#fonte-1")', String(safeHref("#fonte-1")), "#fonte-1"),
+      row('safeHref("#source-1")', String(safeHref("#source-1")), "#source-1"),
       row(
         'safeHref("//trends.google.com/")',
         String(safeHref("//trends.google.com/")),
@@ -261,8 +261,8 @@ const edges: Group[] = [
         "undefined",
       ),
       row(
-        'safeHref("data:text/html,oi")',
-        String(safeHref("data:text/html,oi")),
+        'safeHref("data:text/html,hi")',
+        String(safeHref("data:text/html,hi")),
         "undefined",
       ),
       row(
@@ -276,26 +276,26 @@ const edges: Group[] = [
         "true",
       ),
       row(
-        'isExternalHref("/campanhas/natal")',
-        String(isExternalHref("/campanhas/natal")),
+        'isExternalHref("/campaigns/holiday")',
+        String(isExternalHref("/campaigns/holiday")),
         "false",
       ),
       row(
-        'isExternalHref("mailto:time@exemplo.com")',
-        String(isExternalHref("mailto:time@exemplo.com")),
+        'isExternalHref("mailto:team@example.com")',
+        String(isExternalHref("mailto:team@example.com")),
         "false",
       ),
     ],
   },
   {
-    title: "Fronteiras de milhar e de unidade",
+    title: "Thousands and unit boundaries",
     rows: [
       row("formatNumber(999)", formatNumber(999), "999"),
-      row("formatNumber(1000)", formatNumber(1000), "1.000"),
-      row("formatNumber(1000000)", formatNumber(1_000_000), "1.000.000"),
+      row("formatNumber(1000)", formatNumber(1000), "1,000"),
+      row("formatNumber(1000000)", formatNumber(1_000_000), "1,000,000"),
       row("formatCompact(999)", formatCompact(999), "999"),
-      row("formatCompact(1000)", formatCompact(1000), "1 mil"),
-      row("formatCompact(1000000)", formatCompact(1_000_000), "1 mi"),
+      row("formatCompact(1000)", formatCompact(1000), "1K"),
+      row("formatCompact(1000000)", formatCompact(1_000_000), "1M"),
       row(
         'formatCount(0, "post", "posts")',
         formatCount(0, "post", "posts"),
@@ -310,32 +310,32 @@ const edges: Group[] = [
     ],
   },
   {
-    title: "Viradas, data sem hora e data inválida",
+    title: "Day changes, dates without a time and invalid dates",
     rows: [
       row(
-        "formatRelative(23:59, 01:30 do dia seguinte)",
+        "formatRelative(23:59, 01:30 the next day)",
         formatRelative(at("2026-12-10T23:59"), at("2026-12-11T01:30")),
-        "ontem, 23:59",
+        "yesterday, 23:59",
       ),
       row(
-        "formatRelative(3 dez de 2025, agora)",
+        "formatRelative(Dec 3, 2025, now)",
         formatRelative(at("2025-12-03T10:00"), NOW),
-        "qua, 3 dez de 2025",
+        "Wed, Dec 3, 2025",
       ),
-      row('formatDay("2026-12-10")', formatDay("2026-12-10"), "qui, 10 dez"),
+      row('formatDay("2026-12-10")', formatDay("2026-12-10"), "Thu, Dec 10"),
       row(
         'formatFullDate("2026-12-10")',
         formatFullDate("2026-12-10"),
-        "quinta-feira, 10 de dezembro de 2026",
+        "Thursday, December 10, 2026",
       ),
       row(
-        'formatRelative("2026-12-09", agora)',
+        'formatRelative("2026-12-09", now)',
         formatRelative("2026-12-09", NOW),
-        "ontem",
+        "yesterday",
       ),
-      row('formatDay("não é data")', formatDay("não é data"), ""),
+      row('formatDay("not a date")', formatDay("not a date"), ""),
       row(
-        "formatRelative(new Date(NaN), agora)",
+        "formatRelative(new Date(NaN), now)",
         formatRelative(new Date(Number.NaN), NOW),
         "",
       ),
@@ -355,8 +355,8 @@ function Tables({ groups }: { groups: Group[] }) {
           </caption>
           <thead>
             <tr className="text-left text-xs text-muted-foreground">
-              <th className="border-b py-1.5 pr-4 font-normal">Chamada</th>
-              <th className="border-b py-1.5 font-normal">Saída</th>
+              <th className="border-b py-1.5 pr-4 font-normal">Call</th>
+              <th className="border-b py-1.5 font-normal">Output</th>
             </tr>
           </thead>
           <tbody>
@@ -371,7 +371,7 @@ function Tables({ groups }: { groups: Group[] }) {
                   data-expected={example.expected}
                 >
                   {example.output || (
-                    <span className="text-faint-foreground">(vazio)</span>
+                    <span className="text-faint-foreground">(empty)</span>
                   )}
                 </td>
               </tr>
@@ -383,7 +383,7 @@ function Tables({ groups }: { groups: Group[] }) {
   )
 }
 
-/* O esperado tem espaços comuns: o Intl usa o não separável entre número e unidade. */
+/* The expected text has regular spaces: the formatters use a non-breaking one between number and unit. */
 async function checkOutputs(root: HTMLElement, groups: Group[]) {
   const cells = root.querySelectorAll<HTMLElement>("[data-expected]")
   await expect(cells.length).toBe(
@@ -394,21 +394,21 @@ async function checkOutputs(root: HTMLElement, groups: Group[]) {
 }
 
 export const Examples: Story = {
-  name: "Exemplos",
+  name: "Examples",
   render: () => <Tables groups={examples} />,
   play: ({ canvasElement }) => checkOutputs(canvasElement, examples),
 }
 
-/* Nada de "−R$ 0,00" num delta, o menos é o U+2212 e uma data ruim vira texto vazio em vez de derrubar a lista. */
+/* No "−$0.00" in a delta, the minus is U+2212, and a bad date becomes empty text instead of taking the list down. */
 export const EdgeCases: Story = {
-  name: "Casos de borda",
+  name: "Edge cases",
   render: () => <Tables groups={edges} />,
   play: ({ canvasElement }) => checkOutputs(canvasElement, edges),
 }
 
-/* O fuso padrão é o de Brasília; quem mostra outro passa o `timeZone`. */
+/* The default time zone is Brasília; to show another one, pass `timeZone`. */
 export const TimeZone: Story = {
-  name: "Outro fuso",
+  name: "Another time zone",
   render: () => (
     <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
       <dt className="text-muted-foreground">Brasília</dt>
@@ -417,7 +417,7 @@ export const TimeZone: Story = {
       <dd data-testid="manaus">
         {formatTime(NOW, { timeZone: "America/Manaus" })}
       </dd>
-      <dt className="text-muted-foreground">Data sem hora em Tóquio</dt>
+      <dt className="text-muted-foreground">Date without a time in Tokyo</dt>
       <dd data-testid="date-only">
         {formatDay("2026-12-10", { timeZone: "Asia/Tokyo" })}
       </dd>
@@ -427,7 +427,7 @@ export const TimeZone: Story = {
     await expect(canvas.getByTestId("brasilia")).toHaveTextContent("14:31")
     await expect(canvas.getByTestId("manaus")).toHaveTextContent("13:31")
     await expect(canvas.getByTestId("date-only")).toHaveTextContent(
-      "qui, 10 dez",
+      "Thu, Dec 10",
     )
   },
 }

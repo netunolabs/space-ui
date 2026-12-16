@@ -12,7 +12,7 @@ import {
 } from "./popover"
 
 const meta = {
-  title: "Componentes/Popover",
+  title: "Components/Popover",
   component: Popover,
   tags: ["autodocs"],
 } satisfies Meta<typeof Popover>
@@ -24,41 +24,41 @@ export const Default: Story = {
   render: () => (
     <Popover>
       <PopoverTrigger render={<Button variant="outline" />}>
-        Métricas do post
+        Post metrics
       </PopoverTrigger>
       <PopoverContent>
-        <PopoverTitle>Últimas 24 horas</PopoverTitle>
+        <PopoverTitle>Last 24 hours</PopoverTitle>
         <PopoverDescription>
-          3.240 impressões, 412 curtidas e 38 comentários.
+          3,240 impressions, 412 likes and 38 comments.
         </PopoverDescription>
       </PopoverContent>
     </Popover>
   ),
 }
 
-/* Um formulário curto: o foco entra no campo e Esc volta para o gatilho. */
+/* A short form: the focus enters the field and Esc goes back to the trigger. */
 export const WithForm: Story = {
   render: function Render() {
-    const [orcamento, setOrcamento] = React.useState("50")
+    const [budget, setBudget] = React.useState("50")
     return (
       <Popover>
         <PopoverTrigger className={buttonVariants({ variant: "outline" })}>
-          Orçamento diário: R$ {orcamento}
+          Daily budget: $ {budget}
         </PopoverTrigger>
         <PopoverContent side="bottom" align="start">
-          <PopoverTitle>Orçamento diário</PopoverTitle>
+          <PopoverTitle>Daily budget</PopoverTitle>
           <label className="grid gap-2 text-sm">
-            Valor em reais
+            Amount in dollars
             <input
               type="number"
               min={1}
               className="h-9 rounded-lg border border-input bg-background px-3 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring"
-              value={orcamento}
-              onChange={(event) => setOrcamento(event.target.value)}
+              value={budget}
+              onChange={(event) => setBudget(event.target.value)}
             />
           </label>
           <PopoverClose className={buttonVariants({ size: "sm" })}>
-            Aplicar
+            Apply
           </PopoverClose>
         </PopoverContent>
       </Popover>
@@ -75,7 +75,7 @@ export const Sides: Story = {
             {side}
           </PopoverTrigger>
           <PopoverContent side={side} className="w-48">
-            <PopoverDescription>Abre em “{side}”.</PopoverDescription>
+            <PopoverDescription>Opens at “{side}”.</PopoverDescription>
           </PopoverContent>
         </Popover>
       ))}
@@ -90,12 +90,12 @@ export const Controlled: Story = {
       <div className="flex flex-col items-center gap-3">
         <Popover open={open} onOpenChange={(next) => setOpen(next)}>
           <PopoverTrigger className={buttonVariants({ variant: "outline" })}>
-            Dica de horário
+            Timing tip
           </PopoverTrigger>
           <PopoverContent>
-            <PopoverTitle>Melhor horário</PopoverTitle>
+            <PopoverTitle>Best time</PopoverTitle>
             <PopoverDescription>
-              Seu público engaja mais às terças, entre 19h e 21h.
+              Your audience engages most on Tuesdays, between 19:00 and 21:00.
             </PopoverDescription>
           </PopoverContent>
         </Popover>

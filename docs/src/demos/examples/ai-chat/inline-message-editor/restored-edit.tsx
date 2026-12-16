@@ -7,10 +7,10 @@ import {
 } from "@/components/ui/ai-chat/user-message"
 
 const sentText =
-  "Monta o calendário de posts da semana do Natal, um por dia, alternando produto e bastidores."
+  "Put together the post calendar for the week of the holidays, one a day, alternating product and behind the scenes."
 
 const savedDraft =
-  "Monta o calendário de posts da semana do Natal, um por dia, alternando produto, bastidores e depoimentos de clientes."
+  "Put together the post calendar for the week of the holidays, one a day, alternating product, behind the scenes and customer testimonials."
 
 export default function InlineMessageEditorRestoredEdit() {
   const [text, setText] = useState(sentText)

@@ -5,7 +5,7 @@ export const agentWork: ChatEntry[] = [
     slug: "work-row",
     name: "Work row",
     imports: ["WorkRow", "WorkRowLines"],
-    catalogId: "linha-de-trabalho",
+    catalogId: "work-row",
     registry: "work-row",
     priority: "essential",
     description:
@@ -22,13 +22,13 @@ export const agentWork: ChatEntry[] = [
       "hover with the chevron",
     ],
     example:
-      "'Querying metrics for 3 campaigns in Meta Ads · 6 s' (with shine) becomes 'Queried metrics for 3 campaigns in Meta Ads · 7 s' (dimmed).",
+      "'Checking metrics for 3 campaigns in Meta Ads · 6 s' (with shine) becomes 'Checked metrics for 3 campaigns in Meta Ads · 7 s' (dimmed).",
   },
   {
     slug: "reasoning-row",
     name: "Reasoning row",
     imports: ["ReasoningRow"],
-    catalogId: "linha-do-raciocinio",
+    catalogId: "reasoning-row",
     registry: "reasoning-row",
     priority: "essential",
     description:
@@ -47,11 +47,11 @@ export const agentWork: ChatEntry[] = [
     slug: "step-summary",
     name: "Step summary",
     imports: ["StepsSummary"],
-    catalogId: "resumo-de-etapas",
+    catalogId: "steps-summary",
     registry: "steps-summary",
     priority: "essential",
     description:
-      "Groups similar steps into one counted line ('Read 48 comments, queried 6 posts') that opens to show each one.",
+      "Groups similar steps into one counted line ('Read 48 comments, checked 6 posts') that opens to show each one.",
     states: [
       "live in present tense, with shine",
       "done in past tense (dimmed)",
@@ -61,13 +61,13 @@ export const agentWork: ChatEntry[] = [
       "expanded with each step",
     ],
     example:
-      "'Read 48 comments, queried metrics for 6 posts' right above the reply from 'Community manager'.",
+      "'Read 48 comments, checked metrics for 6 posts' right above the reply from 'Community manager'.",
   },
   {
     slug: "turn-summary",
     name: "Turn summary",
     imports: ["TurnSummary"],
-    catalogId: "resumo-do-turno",
+    catalogId: "turn-summary",
     registry: "turn-summary",
     priority: "essential",
     description:
@@ -88,7 +88,7 @@ export const agentWork: ChatEntry[] = [
     slug: "working-indicator",
     name: "Working indicator",
     imports: ["WorkingIndicator"],
-    catalogId: "indicador-de-trabalho",
+    catalogId: "working-indicator",
     registry: "working-indicator",
     priority: "essential",
     description:
@@ -100,20 +100,20 @@ export const agentWork: ChatEntry[] = [
       "stopping ('Stop requested')",
       "hidden",
     ],
-    example: "'Working…' below 'Queried metrics for 3 campaigns in Meta Ads'.",
+    example: "'Working…' below 'Checked metrics for 3 campaigns in Meta Ads'.",
   },
   {
     slug: "platform-query-row",
     name: "Platform query row",
     imports: ["PlatformQuery"],
-    catalogId: "consulta-a-plataforma",
+    catalogId: "platform-query",
     registry: "platform-query",
     priority: "important",
     description:
       "Shows each read the agent made on a platform (Meta Ads, Instagram, Google Ads), with the parameters and the result.",
     states: [
-      "querying (shine)",
-      "queried",
+      "checking (shine)",
+      "checked",
       "failed",
       "interrupted",
       "awaiting permission",
@@ -121,13 +121,13 @@ export const agentWork: ChatEntry[] = [
       "partial result",
     ],
     example:
-      "'Queried metrics in Meta Ads · Natal 2026 campaign · 3 s', opened: Account Lumi Cosméticos, Period Dec 3 to 9, Fields reach, CPA and spend.",
+      "'Checked metrics in Meta Ads · Holiday 2026 campaign · 3 s', opened: Account Lumi Cosmetics, Period Dec 3 – 9, Fields reach, CPA and spend.",
   },
   {
     slug: "before-after-change",
     name: "Before and after change",
     imports: ["ChangeDiff"],
-    catalogId: "alteracao-antes-e-depois",
+    catalogId: "before-and-after-change",
     registry: "change-diff",
     priority: "important",
     description:
@@ -141,13 +141,13 @@ export const agentWork: ChatEntry[] = [
       "no difference",
     ],
     example:
-      "'Changed the caption of @Carrossel Kit Natal': before 'The perfect gift for the one you love.' after 'A gift that cares for the one you love. #presentedenatal'.",
+      "'Changed the caption of @Holiday Kit carousel': before 'The perfect gift for the one you love.' after 'A gift that cares for the one you love. #holidaygift'.",
   },
   {
     slug: "web-search-row",
     name: "Web search row",
     imports: ["WebSearch"],
-    catalogId: "pesquisa-na-web",
+    catalogId: "web-search",
     registry: "web-search",
     priority: "important",
     description:
@@ -161,13 +161,13 @@ export const agentWork: ChatEntry[] = [
       "interrupted",
     ],
     example:
-      "'Searched kit presente skincare natal 2026 · 2 s', 'Opened noticias.example.com/economia/varejo-natal'.",
+      "'Searched holiday skincare gift kit 2026 · 2 s', 'Opened news.example.com/economy/holiday-retail'.",
   },
   {
     slug: "detail-scroll",
     name: "Detail scroll",
     imports: ["DetailBox"],
-    catalogId: "caixa-de-detalhe",
+    catalogId: "detail-box",
     registry: "detail-box",
     priority: "important",
     description:
@@ -180,13 +180,13 @@ export const agentWork: ChatEntry[] = [
       "error with 'Try again'",
     ],
     example:
-      "The body of 'Read 148 comments on the Christmas post' scrolling, with a fade at the bottom.",
+      "The body of 'Read 148 comments on the holiday post' scrolling, with a fade at the bottom.",
   },
   {
     slug: "plan-checklist",
     name: "Plan checklist",
     imports: ["PlanChecklist"],
-    catalogId: "checklist-do-plano",
+    catalogId: "plan-checklist",
     registry: "plan-checklist",
     priority: "important",
     description:
@@ -206,7 +206,7 @@ export const agentWork: ChatEntry[] = [
     slug: "agent-delegation",
     name: "Agent delegation",
     imports: ["AgentDelegation"],
-    catalogId: "delegacao-entre-agentes",
+    catalogId: "agent-delegation",
     registry: "agent-delegation",
     priority: "important",
     description:
@@ -220,13 +220,13 @@ export const agentWork: ChatEntry[] = [
       "handoff started by the person",
     ],
     example:
-      "'Mídia paga called Controle de verba · check whether R$ 400/day more fits in the December limit' and then 'Controle de verba returned: it fits, the limit ends at 91%.'",
+      "'Paid media called in Budget control · check whether $400/day more fits in the December limit' and then 'Budget control returned: it fits, the limit ends at 91%.'",
   },
   {
     slug: "action-receipt",
     name: "Action receipt",
     imports: ["ActionReceipt"],
-    catalogId: "recibo-de-acao",
+    catalogId: "action-receipt",
     registry: "action-receipt",
     priority: "important",
     description:
@@ -240,13 +240,13 @@ export const agentWork: ChatEntry[] = [
       "waiting for the platform to confirm",
     ],
     example:
-      "'Natal 2026 campaign budget changed to R$ 1,600/day at 10:14 · Approved by you · Undo (9 min)'.",
+      "'Holiday 2026 campaign budget changed to $1,600/day at 10:14 · Approved by you · Undo (9 min)'.",
   },
   {
     slug: "background-task",
     name: "Background task",
     imports: ["BackgroundTask"],
-    catalogId: "tarefa-em-segundo-plano",
+    catalogId: "background-task",
     registry: "background-task",
     priority: "later",
     description:
@@ -260,13 +260,13 @@ export const agentWork: ChatEntry[] = [
       "failed",
     ],
     example:
-      "'Generating the Christmas Reels video · about 3 min · step 2 of 3', and 'I will check the CPA tomorrow at 9 AM, after 24 h of data.'",
+      "'Generating the holiday Reels video · about 3 min · step 2 of 3', and 'I will check the CPA tomorrow at 9 AM, after 24 h of data.'",
   },
   {
     slug: "agent-workflow",
     name: "Multi-agent workflow",
     imports: ["MultiAgentFlow"],
-    catalogId: "fluxo-com-varios-agentes",
+    catalogId: "multi-agent-workflow",
     registry: "multi-agent-flow",
     priority: "later",
     description:
@@ -279,6 +279,6 @@ export const agentWork: ChatEntry[] = [
       "several workflows stacked",
     ],
     example:
-      "'Lançamento Sérum C': Topic research (done), Copy reviewer (writing 4 captions), Mídia paga (queued).",
+      "'Serum C launch': Topic research (done), Copy editor (writing 4 captions), Paid media (queued).",
   },
 ]

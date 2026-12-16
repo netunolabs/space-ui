@@ -26,34 +26,36 @@ export default function PlanReviewSendError() {
     <div className="w-full max-w-xl">
       <PlanReview
         status={status}
-        summary="Respostas automáticas no direct"
-        title="Posso responder sozinho as dúvidas de entrega no direct?"
-        planLabel="Regras das respostas"
+        summary="Automatic replies in direct messages"
+        title="Can I answer delivery questions in direct messages on my own?"
+        planLabel="Reply rules"
         onApprove={send}
         onRetry={send}
         onAdjust={() => setStatus("adjusting")}
         announcement={
           status === "approved"
-            ? "Plano aprovado. As respostas automáticas começam agora."
+            ? "Plan approved. The automatic replies start now."
             : undefined
         }
         resolution={
           <ApprovalRecord
             status="approved"
-            action="responder sozinho as dúvidas de entrega"
+            action="answer delivery questions on its own"
           />
         }
       >
         <ChatProse>
           <ul>
-            <li>Respondo só perguntas de prazo, frete e rastreio.</li>
             <li>
-              Uso o código de rastreio do pedido, quando a pessoa manda o
-              número.
+              I only answer questions about delivery times, shipping and
+              tracking.
             </li>
             <li>
-              Troca, defeito e reclamação vão para o atendimento, sem resposta
-              minha.
+              I use the order's tracking code when the person sends the number.
+            </li>
+            <li>
+              Exchanges, defects and complaints go to support, with no reply
+              from me.
             </li>
           </ul>
         </ChatProse>

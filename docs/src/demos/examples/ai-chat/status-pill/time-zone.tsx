@@ -13,21 +13,21 @@ type Slot = { title: string; status: PublishStatus; at?: string }
 
 const calendar: Slot[] = [
   {
-    title: "Live de lançamento do Kit Natal",
+    title: "Holiday Kit launch live stream",
     status: "scheduled",
     at: "2026-12-11T18:00:00-03:00",
   },
   {
-    title: "Story com a contagem regressiva",
+    title: "Story with the countdown",
     status: "pending-approval",
   },
   {
-    title: "Carrossel de presentes até R$ 100",
+    title: "Carousel of gifts up to $100",
     status: "published",
     at: "2026-12-09T10:30:00-03:00",
   },
   {
-    title: "Anúncio Kit Natal para Lisboa",
+    title: "Holiday Kit ad for Lisbon",
     status: "live",
   },
 ]
@@ -36,7 +36,7 @@ type Zone = "America/Sao_Paulo" | "Europe/Lisbon"
 
 const zones: { id: Zone; city: string }[] = [
   { id: "America/Sao_Paulo", city: "Brasília" },
-  { id: "Europe/Lisbon", city: "Lisboa" },
+  { id: "Europe/Lisbon", city: "Lisbon" },
 ]
 
 export default function StatusPillTimeZone() {
@@ -45,10 +45,10 @@ export default function StatusPillTimeZone() {
   return (
     <section className="grid w-full max-w-md gap-2 rounded-xl bg-background p-3 ring-1 ring-border">
       <div className="flex items-center gap-2 pl-1">
-        <h4 className="flex-1 text-sm font-medium">Calendário da semana</h4>
+        <h4 className="flex-1 text-sm font-medium">Calendar for the week</h4>
         <SegmentedControl
           size="compact"
-          aria-label="Fuso horário"
+          aria-label="Time zone"
           value={zone}
           onValueChange={(next) => next && setZone(next)}
         >

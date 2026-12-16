@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/ai-chat/file-preview"
 
 const cover = {
-  name: "capa-verao-2027.jpg",
+  name: "summer-2027-cover.jpg",
   src: "/scenery/natural-arch.jpg",
 }
 
@@ -48,7 +48,7 @@ export default function FilePreviewLoadAndRetry() {
       >
         <FilePreviewImage
           src={cover.src}
-          alt="Arco de rocha sobre um mar azul, com o céu claro ao fundo"
+          alt="Rock arch over a blue sea, with a clear sky behind it"
         />
       </FilePreview>
     </div>

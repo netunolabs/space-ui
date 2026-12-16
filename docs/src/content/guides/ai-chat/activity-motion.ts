@@ -120,7 +120,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'What is happening, such as "Enviando 3 imagens". It names the progress bar for screen readers.',
+            'What is happening, such as "Sending 3 images". It names the progress bar for screen readers.',
         },
       ],
     },

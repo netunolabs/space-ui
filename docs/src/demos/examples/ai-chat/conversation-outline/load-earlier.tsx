@@ -11,41 +11,42 @@ import { Button } from "@/components/ui/button"
 
 const earlier = [
   {
-    id: "calendario",
-    request: "Monte o calendário de posts de dezembro",
+    id: "calendar",
+    request: "Put together the December post calendar",
     reply:
-      "Montei 12 posts, três por semana, com o Kit Natal sempre nas sextas.",
+      "I planned 12 posts, three a week, with the Holiday Kit always on Fridays.",
   },
   {
-    id: "tom",
-    request: "Deixe o tom mais leve",
-    reply: "Troquei as chamadas por perguntas e tirei os pontos de exclamação.",
+    id: "tone",
+    request: "Make the tone lighter",
+    reply:
+      "I turned the calls to action into questions and took out the exclamation points.",
   },
 ]
 
 const recent = [
   {
-    id: "legendas",
-    request: "Crie 3 legendas para o post do Kit Natal",
+    id: "captions",
+    request: "Write 3 captions for the Holiday Kit post",
     reply:
-      "“Presente pronto, sem correria.”, “O Kit Natal chega em até 3 dias úteis.” e “Embalado para presente, direto na sua porta.”",
+      "“Gift ready, no rush.”, “The Holiday Kit arrives in up to 3 business days.” and “Gift-wrapped, straight to your door.”",
   },
   {
-    id: "agendar",
-    request: "Agende para sexta às 18h",
-    reply: "Agendado para sexta, 11 de dezembro, às 18h, no Instagram da Lumi.",
+    id: "schedule",
+    request: "Schedule it for Friday at 18:00",
+    reply: "Scheduled for Friday, December 11, at 18:00, on Lumi's Instagram.",
   },
   {
-    id: "prazo",
-    request: "Responde quem perguntou do prazo de entrega",
-    reply: "Deixei 7 respostas prontas para você aprovar.",
+    id: "deadline",
+    request: "Reply to everyone who asked about delivery time",
+    reply: "I left 7 replies ready for you to approve.",
   },
 ]
 
 const items: OutlineItem[] = [...earlier, ...recent].map((turn) => ({
   id: turn.id,
   request: turn.request,
-  replyId: `${turn.id}-resposta`,
+  replyId: `${turn.id}-reply`,
   reply: turn.reply,
 }))
 
@@ -76,7 +77,7 @@ export default function ConversationOutlineLoadEarlier() {
   return (
     <div className="relative flex h-72 w-full flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
       <ConversationColumn
-        label="Conversa com Community manager"
+        label="Conversation with Community manager"
         listClassName="pr-10"
       >
         {!showEarlier && (
@@ -86,7 +87,7 @@ export default function ConversationOutlineLoadEarlier() {
             className="self-center"
             onClick={() => loadEarlier(earlier[0].id)}
           >
-            Ver as {earlier.length * 2} mensagens anteriores
+            View the {earlier.length * 2} previous messages
           </Button>
         )}
         {turns.map((turn) => (
@@ -98,7 +99,7 @@ export default function ConversationOutlineLoadEarlier() {
               className="scroll-mt-4 outline-none"
             />
             <AgentMessage
-              ref={keep(`${turn.id}-resposta`)}
+              ref={keep(`${turn.id}-reply`)}
               tabIndex={-1}
               agentName="Community manager"
               className="scroll-mt-4 outline-none"

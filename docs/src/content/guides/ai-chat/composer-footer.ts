@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "pick-a-brand",
       title: "Before a brand is picked",
       description:
-        'With `brandId={null}` the trigger asks to "Escolher marca" and the accounts wait for the pick. Pass the accounts of the picked brand in `accounts`. `onOpenBrandGuide` adds the "Guia da marca" shortcut once there is a brand, and `onManageBrands` adds "Gerenciar marcas" to the menu.',
+        'With `brandId={null}` the trigger asks to "Choose brand" and the accounts wait for the pick. Pass the accounts of the picked brand in `accounts`. `onOpenBrandGuide` adds the "Brand guide" shortcut once there is a brand, and `onManageBrands` adds "Manage brands" to the menu.',
     },
     {
       id: "new-conversation",
@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "narrow",
       title: "In a narrow column",
       description:
-        'In a footer under 480px, `shortName` takes the place of the brand name, and the chevrons and the "Guia da marca" shortcut leave. If the row still does not fit, the labels leave too and only the icons stay. Here the Facebook page is `broken`: the red dot marks it, its `note` says what stops, and `onReconnect` adds the button that fixes it.',
+        'In a footer under 480px, `shortName` takes the place of the brand name, and the chevrons and the "Brand guide" shortcut leave. If the row still does not fit, the labels leave too and only the icons stay. Here the Facebook page is `broken`: the red dot marks it, its `note` says what stops, and `onReconnect` adds the button that fixes it.',
     },
   ],
   api: [
@@ -32,7 +32,7 @@ export const guide: Guide = {
           type: "ComposerBrand[]",
           required: true,
           description:
-            'The brands in the menu, under "Marcas da agência". A single brand still opens the menu.',
+            'The brands in the menu, under "Agency brands". A single brand still opens the menu.',
         },
         {
           name: "brandId",
@@ -63,18 +63,18 @@ export const guide: Guide = {
           name: "onReconnect",
           type: "(account: ConnectedAccount) => void",
           description:
-            'Adds "Reconectar" to the popover of an `expired` or `broken` account. Update its `status` when it comes back.',
+            'Adds "Reconnect" to the popover of an `expired` or `broken` account. Update its `status` when it comes back.',
         },
         {
           name: "onManageBrands",
           type: "() => void",
-          description: 'Adds "Gerenciar marcas" at the end of the brand menu.',
+          description: 'Adds "Manage brands" at the end of the brand menu.',
         },
         {
           name: "onOpenBrandGuide",
           type: "() => void",
           description:
-            'Adds the "Guia da marca" shortcut after the accounts, once a brand is picked.',
+            'Adds the "Brand guide" shortcut after the accounts, once a brand is picked.',
         },
         {
           name: "conversationStarted",
@@ -91,9 +91,9 @@ export const guide: Guide = {
         {
           name: "agentName",
           type: "string",
-          default: '"o agente"',
+          default: '"the agent"',
           description:
-            'Who works with the accounts, with the article: "a Mídia paga". It goes in the note of an account that needs attention: "Sem ele, a Mídia paga não lê nem publica no TikTok."',
+            'Who works with the accounts: "Paid media". It goes in the note of an account that needs attention: "Without it, Paid media can\'t read or publish on TikTok."',
         },
         {
           name: "collapsed",
@@ -153,14 +153,14 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"urano" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "The color of the initial when there is no `logo`.",
         },
         {
           name: "initial",
           type: "string",
           description:
-            'The letter of that square, when the first letter of the name is not the right one: "F" for "Ateliê Flor de Sal".',
+            'The letter of that square, when the first letter of the name is not the right one: "S" for "The Sea Salt Studio".',
         },
         {
           name: "shortName",
@@ -172,7 +172,7 @@ export const guide: Guide = {
           name: "accountsLabel",
           type: "string",
           description:
-            'A summary next to the name in the menu, such as "3 contas".',
+            'A summary next to the name in the menu, such as "3 accounts".',
         },
       ],
     },
@@ -197,7 +197,7 @@ export const guide: Guide = {
           name: "handle",
           type: "string",
           description:
-            'The profile or the ad account: "@lumicosmeticos". It titles the popover.',
+            'The profile or the ad account: "@lumicosmetics". It titles the popover.',
         },
         {
           name: "label",
@@ -229,7 +229,7 @@ export const guide: Guide = {
           name: "since",
           type: "Date | number | string",
           description:
-            'When it expired or broke, as in "Acesso expirado em ter, 8 dez".',
+            'When it expired or broke, as in "Access expired on Tue, Dec 8".',
         },
         {
           name: "note",
@@ -241,11 +241,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The brand trigger is a menu button named "Marca: Lumi Cosméticos", or "Escolher marca" with no brand. The menu lists the brands as radio items, so screen readers hear which one is checked.',
-    'Each account is a button named with the platform, the profile and the state, such as "TikTok @lumicosmeticos, acesso expirado". The dot is never the only sign of a problem.',
-    'The account popover is titled with the account; Escape closes it and returns focus to its button. When the account comes back and "Reconectar" leaves, focus moves to the popover instead of falling to the page.',
+    'The brand trigger is a menu button named "Brand: Lumi Cosmetics", or "Choose brand" with no brand. The menu lists the brands as radio items, so screen readers hear which one is checked.',
+    'Each account is a button named with the platform, the profile and the state, such as "TikTok @lumicosmetics, access expired". The dot is never the only sign of a problem.',
+    'The account popover is titled with the account; Escape closes it and returns focus to its button. When the account comes back and "Reconnect" leaves, focus moves to the popover instead of falling to the page.',
     "When the labels do not fit, they stay for screen readers: the brand and the autonomy keep their names with only the icons on screen.",
-    'Switching brands mid-conversation opens an alert dialog. Focus starts on "Cancelar", and canceling keeps the brand.',
+    'Switching brands mid-conversation opens an alert dialog. Focus starts on "Cancel", and canceling keeps the brand.',
     "`collapsed` makes the row `inert`, out of the Tab order and of screen readers. The fold has no animation when reduced motion is on.",
   ],
 }

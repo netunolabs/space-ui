@@ -6,7 +6,7 @@ type ScrollEdges = { top: boolean; bottom: boolean }
 
 const STILL: ScrollEdges = { top: false, bottom: false }
 
-/* A caixa que rola tem um filho só: é o tamanho dele que muda quando entra ou sai uma linha. */
+/* The scrolling box has a single child: its size is what changes when a row comes in or leaves. */
 function useScrollEdges(box: HTMLElement | null) {
   const [edges, setEdges] = React.useState(STILL)
   React.useEffect(() => {

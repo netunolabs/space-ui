@@ -17,12 +17,12 @@ import { IconBox } from "./icon-box"
 type Peek = { hidden: number; controls: string; expand: () => void }
 
 const moreCards = (peek: Peek) =>
-  ` e mais ${formatCount(peek.hidden, "cartão", "cartões")}`
+  ` and ${formatCount(peek.hidden, "more card", "more cards")}`
 
 const PeekContext = React.createContext<Peek | null>(null)
 
 type ComposerStackProps = React.ComponentProps<"div"> & {
-  /** Junta os cartões no primeiro, com as bordas dos outros atrás. */
+  /** Gathers the cards into the first one, with the edges of the others behind. */
   stacked?: boolean
   defaultStacked?: boolean
   onStackedChange?: (stacked: boolean) => void
@@ -47,7 +47,7 @@ function PeekEdges({ hidden }: { hidden: number }) {
   )
 }
 
-/* Abrir a pilha troca o cabeçalho de quem estava na frente: o foco vai para o novo. */
+/* Opening the stack swaps the header of the card in front: focus goes to the new one. */
 function useRefocusOnExpand(stacked: boolean) {
   const root = React.useRef<HTMLDivElement>(null)
   const pending = React.useRef(false)
@@ -66,7 +66,7 @@ function useRefocusOnExpand(stacked: boolean) {
   return { root, armRefocus }
 }
 
-/* A ordem dos cartões é a de quem chama: fluxos, segundo plano, planejamento, tarefas, agentes, avisos, pedidos. */
+/* The card order is up to the caller: workflows, background, planning, tasks, agents, notices, requests. */
 function ComposerStack({
   stacked,
   defaultStacked = false,
@@ -151,16 +151,16 @@ function CountPill({
 }
 
 type StackCardProps = Omit<React.ComponentProps<"section">, "title"> & {
-  /** O nome da seção para o leitor de tela: "Tarefas da Pesquisa de pauta". */
+  /** The section name for screen readers: "Topic research tasks". */
   label: string
   icon?: Icon
   iconTone?: "default" | "warning"
-  /** O ícone brilha enquanto o agente trabalha. */
+  /** The icon shines while the agent works. */
   shine?: boolean
   title: React.ReactNode
   summary?: React.ReactNode
   count?: number
-  /** Fica à direita do cabeçalho: sair, dispensar. */
+  /** Sits on the right of the header: leave, dismiss. */
   action?: React.ReactNode
   open?: boolean
   defaultOpen?: boolean
@@ -220,7 +220,7 @@ function Trail({ count, peek }: { count?: number; peek: Peek | null }) {
   )
 }
 
-/* Recolhido na pilha, o cabeçalho abre a pilha; com corpo, abre o cartão; sem corpo, só informa. */
+/* Collapsed in the stack, the header opens the stack; with a body, it opens the card; without one, it only informs. */
 function CardHeader({
   peek,
   body,
@@ -332,7 +332,7 @@ function StackCard({
             <button
               ref={row}
               type="button"
-              aria-label={collapseLabel ?? `Recolher ${label}`}
+              aria-label={collapseLabel ?? `Collapse ${label}`}
               className="grid h-6 w-full place-items-center text-faint-foreground outline-ring hover:bg-accent focus-visible:-outline-offset-2 focus-visible:outline-2"
               onClick={() => setOpen(false)}
             >

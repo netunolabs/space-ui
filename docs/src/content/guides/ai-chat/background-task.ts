@@ -6,19 +6,19 @@ export const guide: Guide = {
       id: "finishes-as-link",
       title: "From progress to result",
       description:
-        '`progress` draws a 2px bar under the line while it runs; `value` is the current step. `notifyMenu` turns the bell into a menu of channels. When the app swaps the task for `ready` with `href`, the whole line becomes the link to the result and screen readers hear "Carrossel de presentes pronto".',
+        '`progress` draws a 2px bar under the line while it runs; `value` is the current step. `notifyMenu` turns the bell into a menu of channels. When the app swaps the task for `ready` with `href`, the whole line becomes the link to the result and screen readers hear "Gift carousel ready".',
     },
     {
       id: "retry-and-cancel",
       title: "Retry, queue and cancel",
       description:
-        '`onRetry` adds "Tentar de novo" to a failed task, and the app puts it back in the queue. `onCancel` adds "Cancelar" while it is queued, running or waiting. An empty `progress` runs the bar without an estimate. You write the `verb` for each status: "Exportar", "Na fila:", "Exportando".',
+        '`onRetry` adds "Try again" to a failed task, and the app puts it back in the queue. `onCancel` adds "Cancel" while it is queued, running or waiting. An empty `progress` runs the bar without an estimate. You write the `verb` for each status: "Export", "Queued:", "Exporting".',
     },
     {
       id: "tasks-card",
       title: "The card above the composer",
       description:
-        '`BackgroundTasksCard` lists what keeps running while the conversation goes on, each with its running time and "Parar". A task with `agent` shows that agent\'s avatar in place of the spinner. When a row leaves with the focus inside, the focus moves to the next row\'s "Parar", or the previous one after the last row. The card goes away with the last task here, so the app moves the focus to the composer then.',
+        '`BackgroundTasksCard` lists what keeps running while the conversation goes on, each with its running time and "Stop". A task with `agent` shows that agent\'s avatar in place of the spinner. When a row leaves with the focus inside, the focus moves to the next row\'s "Stop", or the previous one after the last row. The card goes away with the last task here, so the app moves the focus to the composer then.',
     },
   ],
   api: [
@@ -45,7 +45,7 @@ export const guide: Guide = {
             {
               name: "waiting",
               description:
-                'A clock icon, for a task that waits until a set time: "Vou conferir o CPA amanhã às 9h".',
+                'A clock icon, for a task that waits until a set time: "I\'ll check the CPA tomorrow at 9:00".',
             },
             {
               name: "ready",
@@ -54,12 +54,12 @@ export const guide: Guide = {
             },
             {
               name: "cancelled",
-              description: 'Dimmed, with "cancelado".',
+              description: 'Dimmed, with "canceled".',
             },
             {
               name: "failed",
               description:
-                'A red X and "falhou" in red. With `onRetry`, "Tentar de novo".',
+                'A red X and "failed" in red. With `onRetry`, "Try again".',
             },
           ],
         },
@@ -67,12 +67,12 @@ export const guide: Guide = {
           name: "verb",
           type: "string",
           description:
-            'The verb in the tense of the status, which you write for each one: "Gerando", "Gerar", "Na fila:".',
+            'The verb in the tense of the status, which you write for each one: "Generating", "Generate", "Queued:".',
         },
         {
           name: "object",
           type: "ReactNode",
-          description: 'What the task works on: "o Reels de Natal".',
+          description: 'What the task works on: "the holiday Reel".',
         },
         {
           name: "title",
@@ -100,29 +100,29 @@ export const guide: Guide = {
         {
           name: "link",
           type: "{ href: string; label: string }",
-          description: 'A link next to the line, such as "Ver agendadas".',
+          description: 'A link next to the line, such as "View scheduled".',
         },
         {
           name: "onCancel",
           type: "() => void",
           description:
-            "Adds Cancelar while `queued`, `running` or `waiting`. Switch the task to `cancelled` in it.",
+            "Adds Cancel while `queued`, `running` or `waiting`. Switch the task to `cancelled` in it.",
         },
         {
           name: "cancelLabel",
           type: "string",
-          default: '"Cancelar"',
+          default: '"Cancel"',
           description: "The text of the cancel button.",
         },
         {
           name: "onRetry",
           type: "() => void",
-          description: "Adds Tentar de novo while `failed`.",
+          description: "Adds Try again while `failed`.",
         },
         {
           name: "retryLabel",
           type: "string",
-          default: '"Tentar de novo"',
+          default: '"Try again"',
           description: "The text of the retry button.",
         },
         {
@@ -145,7 +145,7 @@ export const guide: Guide = {
         {
           name: "notifyLabel",
           type: "string",
-          default: '"Me avise quando ficar pronto"',
+          default: '"Notify me when it\'s ready"',
           description: "The name and tooltip of the bell.",
         },
         {
@@ -165,7 +165,7 @@ export const guide: Guide = {
     {
       component: "BackgroundTasksCard",
       description:
-        'The raised card above the composer, "Em segundo plano" with a count, one row per task.',
+        'The raised card above the composer, "In the background" with a count, one row per task.',
       props: [
         {
           name: "tasks",
@@ -176,15 +176,15 @@ export const guide: Guide = {
         {
           name: "title",
           type: "string",
-          default: '"Em segundo plano"',
+          default: '"In the background"',
           description: "The card's title, next to the count.",
         },
         {
           name: "stopLabel",
           type: "string",
-          default: '"Parar"',
+          default: '"Stop"',
           description:
-            'The text of each stop button. Its name adds the task: "Parar: Gerando o carrossel".',
+            'The text of each stop button. Its name adds the task: "Stop: Generating the carousel".',
         },
         {
           name: "now",
@@ -241,13 +241,13 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The bar is a `progressbar` named by the task, and screen readers hear the step, "etapa 2 de 3", or "em andamento" without an estimate.',
-    'A change of status is announced, such as "Carrossel de presentes pronto" or "Exportar o relatório de novembro, cancelado"; the first render is not.',
-    "When Cancelar or Tentar de novo goes away with the change, the focus moves to the line instead of getting lost.",
+    'The bar is a `progressbar` named by the task, and screen readers hear the step, "step 2 of 3", or "in progress" without an estimate.',
+    'A change of status is announced, such as "Gift carousel ready" or "Export the November report, canceled"; the first render is not.',
+    "When Cancel or Try again goes away with the change, the focus moves to the line instead of getting lost.",
     "On `ready` with `href`, the line is a single link, with no button inside it.",
     "The bell is a toggle with `aria-pressed` or, with `notifyMenu`, a menu of checkbox items.",
-    'In the card, each stop button names its task, "Parar: Gerando o carrossel de presentes", so a list of them reads apart.',
-    'When a row leaves the card with the focus inside, the focus moves to the next "Parar", or to the previous one if the row was the last. The card only does this when the focus fell to the page body, so an app that moves the focus itself, to the composer for example, keeps it there. If the card leaves with its last task, the app chooses where the focus goes.',
+    'In the card, each stop button names its task, "Stop: Generating the gift carousel", so a list of them reads apart.',
+    'When a row leaves the card with the focus inside, the focus moves to the next "Stop", or to the previous one if the row was the last. The card only does this when the focus fell to the page body, so an app that moves the focus itself, to the composer for example, keeps it there. If the card leaves with its last task, the app chooses where the focus goes.',
     "With reduced motion, the spinner stops and the bar without an estimate stays still at half width.",
   ],
 }

@@ -17,12 +17,11 @@ function* pageRules(): Generator<CSSRule> {
   }
 }
 
-/* Fora do `\:` de um nome de classe escapado, como em `aria-disabled\:hover\:bg-transparent`. */
+/* Outside the `\:` of an escaped class name, as in `aria-disabled\:hover\:bg-transparent`. */
 const HOVER = /(?<!\\):hover/
 const HOVERS = new RegExp(HOVER, "g")
 
-/* Evento sintético não liga o `:hover` do CSS: as regras trocam o `:hover` por `[data-hover]`,
-   com a mesma especificidade, enquanto `run` lê o estilo. */
+/* A synthetic event doesn't trigger the CSS `:hover`: rules swap `:hover` for `[data-hover]`, same specificity, while `run` reads the style. */
 async function withHover<T>(
   element: Element,
   run: () => T | Promise<T>,
@@ -46,7 +45,7 @@ async function withHover<T>(
 const REDUCE = /prefers-reduced-motion:\s*reduce/
 const COARSE = /pointer:\s*coarse/
 
-/* O navegador do teste não emula a mídia: as regras `@media` que casam com `query` valem para tudo enquanto `run` lê o estilo. */
+/* The test browser doesn't emulate the media: `@media` rules that match `query` apply to everything while `run` reads the style. */
 async function withMedia<T>(
   query: RegExp,
   run: () => T | Promise<T>,

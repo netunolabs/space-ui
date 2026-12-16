@@ -13,67 +13,67 @@ import { expect, fn, userEvent, waitFor } from "storybook/test"
 import { type ContentIdea, ContentIdeas } from "./content-ideas"
 
 const lastMinute: ContentIdea = {
-  id: "ultima-hora",
-  title: "Presentes de última hora",
+  id: "last-minute",
+  title: "Last-minute gifts",
   reason:
-    "Buscas por “presente de última hora” sobem toda semana antes do Natal, e a Lumi entrega em 2 dias úteis.",
+    "Searches for “last-minute gift” go up every week before the holidays, and Lumi delivers in 2 business days.",
   evidence: [
-    { icon: IconTrendingUp, label: "buscas +340% em 7 dias", source: 1 },
-    { icon: IconUsers, label: "12 concorrentes postaram", source: 2 },
+    { icon: IconTrendingUp, label: "searches +340% in 7 days", source: 1 },
+    { icon: IconUsers, label: "12 competitors posted", source: 2 },
   ],
   fit: "high",
 }
 
 const secretSanta: ContentIdea = {
-  id: "amigo-secreto",
-  title: "Amigo secreto até R$ 100",
+  id: "secret-santa",
+  title: "Secret Santa up to $100",
   reason:
-    "O Kit Natal Mini custa R$ 89,90 e cabe no limite mais comum dos amigos secretos.",
+    "The Holiday Kit Mini costs $89.90 and fits the most common secret Santa limit.",
   evidence: [
-    { icon: IconSearch, label: "“amigo secreto até 100” +120%", source: 1 },
-    { icon: IconMessageCircle, label: "38 perguntas no direct", source: 2 },
+    { icon: IconSearch, label: "“secret santa under 100” +120%", source: 1 },
+    { icon: IconMessageCircle, label: "38 questions in DMs", source: 2 },
   ],
   fit: "high",
   saved: true,
 }
 
 const skincare: ContentIdea = {
-  id: "skincare-calor",
-  title: "Ritual de skincare para o calor",
+  id: "skincare-heat",
+  title: "Skincare ritual for the heat",
   reason:
-    "Dezembro com 34 °C em São Paulo: a rotina leve vira assunto e o hidratante sem óleo aparece.",
+    "December at 34 °C in São Paulo: a light routine becomes a topic and the oil-free moisturizer shows up.",
   evidence: [
-    { icon: IconSun, label: "onda de calor até dom, 20", source: 1 },
-    { icon: IconTrendingUp, label: "“skincare verão” +85%", source: 2 },
+    { icon: IconSun, label: "heat wave until Sun 20", source: 1 },
+    { icon: IconTrendingUp, label: "“summer skincare” +85%", source: 2 },
   ],
   fit: "medium",
   post: {
-    title: "Reels Ritual da noite",
+    title: "Night ritual Reel",
     scheduledAt: "2026-12-14T18:00:00-03:00",
   },
 }
 
 const grwm: ContentIdea = {
-  id: "grwm-reveillon",
-  title: "Get ready with me de Réveillon",
+  id: "grwm-new-year",
+  title: "New Year's Eve get ready with me",
   reason:
-    "Vídeos de preparação para a virada crescem no TikTok, mas o pico já passou.",
+    "Videos of people getting ready for New Year's Eve are growing on TikTok, but the peak has passed.",
   evidence: [
-    { icon: IconBrandTiktok, label: "4,1 mi de views na tag", source: 1 },
+    { icon: IconBrandTiktok, label: "4.1M views on the tag", source: 1 },
   ],
   fit: "medium",
-  cooling: "Em queda desde ontem: buscas caíram 28%",
+  cooling: "Falling since yesterday: searches down 28%",
 }
 
 const packaging: ContentIdea = {
-  id: "embalagem",
-  title: "Embalagem de presente sustentável",
+  id: "packaging",
+  title: "Sustainable gift packaging",
   fit: "low",
   discarded: true,
 }
 
 const meta = {
-  title: "AI Chat/Mídia/Pautas sugeridas",
+  title: "AI Chat/Media/Suggested ideas",
   component: ContentIdeas,
   tags: ["autodocs"],
   args: {
@@ -95,36 +95,34 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Uma lista numerada; cada ação diz a pauta no nome, e salvar alterna com aria-pressed. */
+/* A numbered list; each action has the idea in its name, and saving toggles with aria-pressed. */
 export const New: Story = {
-  name: "Nova",
+  name: "New",
   play: async ({ args, canvas }) => {
     const list = canvas.getByRole("list")
     await expect(list.tagName).toBe("OL")
     await expect(
       canvas.getByRole("button", {
-        name: "Criar post sobre Presentes de última hora",
+        name: "Create post about Last-minute gifts",
       }),
     ).toBeEnabled()
     const save = canvas.getByRole("button", {
-      name: "Salvar pauta Presentes de última hora",
+      name: "Save idea Last-minute gifts",
     })
     await expect(save).toHaveAttribute("aria-pressed", "false")
     await userEvent.click(save)
     await expect(save).toHaveAttribute("aria-pressed", "true")
-    await expect(save).toHaveTextContent("Salva")
-    await expect(save).toHaveAccessibleName(
-      "Salvar pauta Presentes de última hora",
-    )
+    await expect(save).toHaveTextContent("Saved")
+    await expect(save).toHaveAccessibleName("Save idea Last-minute gifts")
     await expect(args.onSavedChange).toHaveBeenLastCalledWith(lastMinute, true)
     await userEvent.click(save)
     await expect(save).toHaveAttribute("aria-pressed", "false")
-    await expect(save).toHaveTextContent("Salvar pauta")
+    await expect(save).toHaveTextContent("Save idea")
     await expect(args.onSavedChange).toHaveBeenLastCalledWith(lastMinute, false)
-    await expect(canvas.getByText("Aderência alta")).toBeVisible()
-    const searches = canvas.getByText("buscas +340% em 7 dias")
+    await expect(canvas.getByText("Strong fit")).toBeVisible()
+    const searches = canvas.getByText("searches +340% in 7 days")
     const marker = searches.querySelector("sup")
-    await expect(marker).toHaveTextContent("fonte 1")
+    await expect(marker).toHaveTextContent("source 1")
     await expect(marker?.lastChild?.textContent).toBe("1")
     await expect(
       searches.querySelector(".tabler-icon-trending-up"),
@@ -132,13 +130,13 @@ export const New: Story = {
   },
 }
 
-/* Com saved na pauta, quem manda é o app: o clique só pede a troca. */
+/* With saved on the idea, the app is in charge: the click only asks for the change. */
 export const Saved: Story = {
-  name: "Salva",
+  name: "Saved",
   args: { ideas: [secretSanta], start: 2 },
   play: async ({ args, canvas, canvasElement }) => {
     const save = canvas.getByRole("button", {
-      name: "Salvar pauta Amigo secreto até R$ 100",
+      name: "Save idea Secret Santa up to $100",
     })
     await expect(save).toHaveAttribute("aria-pressed", "true")
     await userEvent.click(save)
@@ -152,38 +150,40 @@ export const Saved: Story = {
   },
 }
 
-/* Ligada ao post criado: o título do post abre a prévia, e as ações saem. */
+/* Linked to the created post: the post title opens the preview, and the actions leave. */
 export const Used: Story = {
-  name: "Usada (ligada ao post criado)",
+  name: "Used (linked to the created post)",
   args: { ideas: [skincare], start: 3 },
   play: async ({ args, canvas }) => {
-    await expect(canvas.getByText(/agendado seg, 14 dez, 18:00/)).toBeVisible()
+    await expect(canvas.getByText(/scheduled Mon, Dec 14, 18:00/)).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Reels Ritual da noite" }),
+      canvas.getByRole("button", { name: "Night ritual Reel" }),
     )
     await expect(args.onOpenPost).toHaveBeenCalledWith(skincare)
     await expect(
-      canvas.queryByRole("button", { name: /Criar post/ }),
+      canvas.queryByRole("button", { name: /Create post/ }),
     ).not.toBeInTheDocument()
   },
 }
 
 export const Cooling: Story = {
-  name: "Esfriando",
+  name: "Cooling off",
   args: { ideas: [grwm], start: 4 },
   play: async ({ canvas }) => {
-    const cooling = canvas.getByText("Em queda desde ontem: buscas caíram 28%")
+    const cooling = canvas.getByText(
+      "Falling since yesterday: searches down 28%",
+    )
     await expect(cooling).toBeVisible()
     await expect(
       cooling.querySelector(".tabler-icon-trending-down"),
     ).toHaveAttribute("aria-hidden", "true")
-    await expect(canvas.getByText("Aderência média")).toBeVisible()
+    await expect(canvas.getByText("Medium fit")).toBeVisible()
   },
 }
 
-/* Descartar deixa o título riscado com Desfazer, e o foco vai e volta entre os dois. */
+/* Dismissing leaves the title struck through with Undo, and focus goes back and forth between the two. */
 export const Discarded: Story = {
-  name: "Descartada",
+  name: "Dismissed",
   args: { ideas: [packaging], start: 5 },
   render: function Render(args) {
     const [ideas, setIdeas] = React.useState(args.ideas)
@@ -203,12 +203,12 @@ export const Discarded: Story = {
     )
   },
   play: async ({ args, canvas }) => {
-    const undoName = "Desfazer o descarte de Embalagem de presente sustentável"
+    const undoName = "Undo the dismissal of Sustainable gift packaging"
     const undo = canvas.getByRole("button", { name: undoName })
-    await expect(canvas.getByText("· descartada")).toBeVisible()
+    await expect(canvas.getByText("· discarded")).toBeVisible()
     await userEvent.click(undo)
     const discard = canvas.getByRole("button", {
-      name: "Descartar pauta Embalagem de presente sustentável",
+      name: "Discard idea Sustainable gift packaging",
     })
     await waitFor(() => expect(discard).toHaveFocus())
     await expect(args.onDiscardedChange).toHaveBeenLastCalledWith(
@@ -226,17 +226,17 @@ export const Discarded: Story = {
   },
 }
 
-/* Criar post pede o post ao agente com a pauta: o botão fica em "Pedido enviado". */
+/* Create post asks the agent for the post with the idea: the button stays on "Request sent". */
 export const PostRequested: Story = {
-  name: "Pedido de post enviado",
+  name: "Post request sent",
   play: async ({ args, canvas }) => {
     const create = canvas.getByRole("button", {
-      name: "Criar post sobre Presentes de última hora",
+      name: "Create post about Last-minute gifts",
     })
     await userEvent.click(create)
     await expect(args.onCreatePost).toHaveBeenCalledWith(lastMinute)
     await expect(create).toHaveAccessibleName(
-      "Pedido enviado do post sobre Presentes de última hora",
+      "Request sent for the post about Last-minute gifts",
     )
     await expect(create).toHaveAttribute("aria-disabled", "true")
     await expect(create).toHaveFocus()
@@ -245,15 +245,18 @@ export const PostRequested: Story = {
   },
 }
 
-/* O post pronto troca as ações pelo link: o foco que estava em Pedido enviado vai para o link. */
+/* The finished post swaps the actions for the link: focus on Request sent goes to the link. */
 export const PostReady: Story = {
-  name: "Post pronto depois do pedido",
+  name: "Post ready after the request",
   args: { ideas: [grwm] },
   render: function Render(args) {
     const [post, setPost] = React.useState<ContentIdea["post"]>()
     const request = (idea: ContentIdea) => {
       args.onCreatePost?.(idea)
-      window.setTimeout(() => setPost({ title: "Reels GRWM da virada" }), 50)
+      window.setTimeout(
+        () => setPost({ title: "New Year's Eve GRWM Reel" }),
+        50,
+      )
     }
     return (
       <ContentIdeas
@@ -266,12 +269,12 @@ export const PostReady: Story = {
   play: async ({ canvas }) => {
     canvas
       .getByRole("button", {
-        name: "Criar post sobre Get ready with me de Réveillon",
+        name: "Create post about New Year's Eve get ready with me",
       })
       .focus()
     await userEvent.keyboard("{Enter}")
     const link = await canvas.findByRole("button", {
-      name: "Reels GRWM da virada",
+      name: "New Year's Eve GRWM Reel",
     })
     await waitFor(() => expect(link).toHaveFocus())
     link.blur()
@@ -279,7 +282,7 @@ export const PostReady: Story = {
 }
 
 export const List: Story = {
-  name: "Lista",
+  name: "List",
   args: { ideas: [lastMinute, secretSanta, skincare, grwm, packaging] },
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("listitem")).toHaveLength(5)

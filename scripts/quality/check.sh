@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# O portão de qualidade do kit e da doc.
+# The quality gate of the kit and the docs.
 
 # shellcheck source=scripts/quality/lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -10,22 +10,22 @@ BIN="$QUALITY_ROOT/node_modules/.bin"
 CFG="$QUALITY_ROOT/scripts/quality/config"
 SRC=(registry/ui registry/ai-chat registry/lib registry/setup docs/src)
 
-# As stories são o banco de testes visual, como os testes da plataforma: ficam fora do portão.
+# Stories are the visual test bench: they stay out of the gate.
 IGNORED=('**/*.d.ts' '**/*.stories.tsx')
 
 preflight() {
   local failed=0 dir count
   if [ ! -d "$QUALITY_ROOT/node_modules/typescript" ] || [ ! -x "$BIN/oxlint" ]; then
-    echo "as dependências não estão instaladas (just install)."
+    echo "the dependencies are not installed (just install)."
     failed=1
   fi
   for dir in "${SRC[@]}"; do
     count="$(find "$QUALITY_ROOT/$dir" -type f \( -name '*.ts' -o -name '*.tsx' \) 2>/dev/null | wc -l | tr -d ' ')"
     if [ "$count" -lt 1 ]; then
-      echo "$dir: nenhum arquivo TypeScript; o portão não checaria nada."
+      echo "$dir: no TypeScript file; the gate would check nothing."
       failed=1
     else
-      echo "$dir: $count arquivos TypeScript."
+      echo "$dir: $count TypeScript files."
     fi
   done
   return "$failed"
@@ -37,35 +37,35 @@ in_dir() {
   (cd "$dir" && "$@")
 }
 
-step "preflight: dependências e código" preflight
+step "preflight: dependencies and code" preflight
 
-# Da pasta da config, senão o Biome acha também o biome.json da raiz.
-step "biome: complexidade 15, params 4, React" in_dir "$CFG" "$BIN/biome" lint \
+# From the config folder, or Biome also finds the root biome.json.
+step "biome: complexity 15, params 4, React" in_dir "$CFG" "$BIN/biome" lint \
   --config-path=biome.gate.jsonc --diagnostic-level=error --max-diagnostics=none \
   --reporter=summary "${SRC[@]/#/$QUALITY_ROOT/}"
 
 OXLINT_IGNORE=()
 for glob in "${IGNORED[@]}"; do OXLINT_IGNORE+=(--ignore-pattern "$glob"); done
-step "oxlint: arquivo 400, função 100, aninhamento" "$BIN/oxlint" -c "$CFG/oxlint.size.jsonc" \
+step "oxlint: file 400, function 100, nesting" "$BIN/oxlint" -c "$CFG/oxlint.size.jsonc" \
   "${OXLINT_IGNORE[@]}" "${SRC[@]}"
 
-step "oxlint: regras com tipos" env "OXLINT_TSGOLINT_PATH=$BIN/tsgolint" \
+step "oxlint: typed rules" env "OXLINT_TSGOLINT_PATH=$BIN/tsgolint" \
   "$BIN/oxlint" -c "$CFG/oxlint.types.jsonc" --type-aware "${OXLINT_IGNORE[@]}" "${SRC[@]}"
 
-step "tsc: sem uso, retorno implícito" node "$CFG/tsc-flags.mjs"
+step "tsc: unused, implicit return" node "$CFG/tsc-flags.mjs"
 
-step "knip: arquivos, exports, dependências" "$BIN/knip" \
+step "knip: files, exports, dependencies" "$BIN/knip" \
   --config "$CFG/knip.jsonc" --no-progress --no-config-hints
 
-step "depcruise: órfãos, ciclos e camadas" "$BIN/depcruise" "${SRC[@]}" \
+step "depcruise: orphans, cycles and layers" "$BIN/depcruise" "${SRC[@]}" \
   --config "$CFG/depcruise.cjs" --output-type err
 
 SG_GLOBS=()
 for glob in "${IGNORED[@]}"; do SG_GLOBS+=(--globs "!$glob"); done
-step "ast-grep: regras da casa" "$BIN/ast-grep" scan \
+step "ast-grep: house rules" "$BIN/ast-grep" scan \
   --rule "$CFG/ast-grep.yml" --report-style short "${SG_GLOBS[@]}" "${SRC[@]}"
 
-step "jscpd: nenhum clone" "$BIN/jscpd" "${SRC[@]}" -c "$CFG/jscpd.json" \
+step "jscpd: no clones" "$BIN/jscpd" "${SRC[@]}" -c "$CFG/jscpd.json" \
   --threshold 0 --no-colors --no-tips
 
 finish

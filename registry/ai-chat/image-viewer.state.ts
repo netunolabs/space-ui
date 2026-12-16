@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { useChange } from "./chat-hooks"
 
-/* Sem itens, o visualizador desmonta aberto e fecha: o foco que caiu no body vai ao `fallback`, e de novo quando a mídia volta, se a pessoa não saiu. */
+/* Without items, the viewer unmounts open and closes: focus that fell to the body goes to `fallback`, and again when the media is back. */
 function useViewerState(count?: number, fallback?: () => HTMLElement | null) {
   const [state, setState] = React.useState({
     index: 0,
@@ -21,7 +21,7 @@ function useViewerState(count?: number, fallback?: () => HTMLElement | null) {
   })
   React.useEffect(() => {
     if (!state.held) return undefined
-    /* No microtask, o quadro trocado pela mídia já saiu da página; o nó que perdeu o foco e segue nela diz que a pessoa saiu. */
+    /* In the microtask, the frame replaced by the media is already gone; a node that lost focus and is still there means the person left. */
     const left = ({ target }: FocusEvent) =>
       queueMicrotask(() => {
         if (target instanceof Node && target.isConnected)
@@ -47,7 +47,7 @@ type MountFocus = {
   defaultOpen?: boolean
 }
 
-/* O inline montado aberto com `autoFocus={false}` fica sem modal até fechar; fechar pelo app (`open` falso) também conta. */
+/* An inline viewer mounted open with `autoFocus={false}` stays non-modal until it closes; closing from the app (`open` false) counts too. */
 function useMountFocus({ inline, autoFocus, open, defaultOpen }: MountFocus) {
   const [quiet, setQuiet] = React.useState(
     () => inline && autoFocus === false && !!(open ?? defaultOpen),
@@ -59,7 +59,7 @@ function useMountFocus({ inline, autoFocus, open, defaultOpen }: MountFocus) {
 
 type LoadState = "loading" | "ready" | "failed"
 
-/* A imagem em cache que termina antes da hidratação não dispara onLoad: o ref confere `complete`. */
+/* A cached image that finishes before hydration doesn't fire onLoad: the ref checks `complete`. */
 function useImageLoad(src?: string) {
   const [load, setLoad] = React.useState({ src, state: "loading" as LoadState })
   const mark = React.useCallback(

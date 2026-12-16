@@ -9,18 +9,18 @@ import { Button } from "@/components/ui/button"
 
 const briefs: ConversationSummary[] = [
   {
-    id: "verao",
-    title: "Campanha de verão",
+    id: "summer",
+    title: "Summer campaign",
     updatedAt: "2026-12-04T10:30:00-03:00",
   },
   {
-    id: "natal",
-    title: "Briefing do Natal",
+    id: "holiday",
+    title: "Holiday briefing",
     updatedAt: "2026-11-18T15:45:00-03:00",
   },
   {
-    id: "dia-das-maes",
-    title: "Dia das Mães",
+    id: "mothers-day",
+    title: "Mother's Day",
     updatedAt: "2026-04-22T11:00:00-03:00",
   },
 ]
@@ -33,14 +33,14 @@ export default function ConversationHistoryControlledOpen() {
   return (
     <div className="flex h-72 w-full max-w-xl flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
       <AgentHeader
-        agent={{ name: "Briefing de campanha", hue: "nebulosa" }}
+        agent={{ name: "Campaign briefing", hue: "nebula" }}
         title={opened?.title}
         onNewConversation={() => setOpenedId(undefined)}
         history={
           <ConversationHistory
             conversations={briefs}
             currentId={openedId}
-            agentName="Briefing de campanha"
+            agentName="Campaign briefing"
             now="2026-12-10T15:00:00-03:00"
             open={historyOpen}
             onOpenChange={setHistoryOpen}
@@ -52,18 +52,18 @@ export default function ConversationHistoryControlledOpen() {
       <div className="grid flex-1 place-content-center justify-items-center gap-3 p-6 text-center text-muted-foreground">
         {opened ? (
           <p>
-            Você voltou para{" "}
+            You went back to{" "}
             <span className="text-foreground">{opened.title}</span>.
           </p>
         ) : (
           <>
-            <p>Conversa nova. Quer continuar um briefing antigo?</p>
+            <p>New conversation. Want to continue an old briefing?</p>
             <Button
               variant="outline"
               size="sm"
               onClick={() => setHistoryOpen(true)}
             >
-              Ver os 3 briefings anteriores
+              See the 3 previous briefings
             </Button>
           </>
         )}

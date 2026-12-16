@@ -42,11 +42,11 @@ type AgentDelegationStatus =
   | "refused"
 
 const defaultVerbs: Record<AgentDelegationStatus, string> = {
-  calling: "Chamando",
-  working: "Esperando",
-  returned: "Chamou",
-  failed: "Chamar",
-  refused: "Chamou",
+  calling: "Calling in",
+  working: "Waiting",
+  returned: "Called in",
+  failed: "Call in",
+  refused: "Called in",
 }
 
 const rowStatus: Record<AgentDelegationStatus, WorkRowStatus> = {
@@ -60,8 +60,8 @@ const rowStatus: Record<AgentDelegationStatus, WorkRowStatus> = {
 const words: Partial<
   Record<AgentDelegationStatus, { text: string; tone: WorkRowStatusTone }>
 > = {
-  failed: { text: "falhou", tone: "danger" },
-  refused: { text: "recusou", tone: "warning" },
+  failed: { text: "failed", tone: "danger" },
+  refused: { text: "declined", tone: "warning" },
 }
 
 function AgentName({ agent }: { agent: DelegatedAgent }) {
@@ -78,17 +78,17 @@ type AgentDelegationProps = Omit<
   "status" | "collapsible" | "children" | "title" | "tone"
 > & {
   agent: DelegatedAgent
-  /** O que foi pedido, entre parênteses: "verificar o limite". */
+  /** What was asked, in parentheses: "check the limit". */
   task?: string
   status?: AgentDelegationStatus
   startedAt?: DateInput
   duration?: number
   now?: DateInput
-  /** As linhas de trabalho do agente chamado; podem ter outra delegação dentro. */
+  /** The work rows of the called agent; they can hold another delegation. */
   children?: React.ReactNode
-  /** A resposta final (ou o motivo da recusa), em prosa de 14px. */
+  /** The final answer (or the reason for declining), in 14px prose. */
   answer?: React.ReactNode
-  /** Por que a chamada falhou. */
+  /** Why the call failed. */
   reason?: React.ReactNode
   verbs?: Partial<Record<AgentDelegationStatus, string>>
 }
@@ -98,7 +98,7 @@ type DelegationBodyProps = Pick<
   "agent" | "answer" | "reason" | "children"
 > & { working: boolean }
 
-/* As linhas do agente chamado ficam rentes à linha de 1px; a resposta vem embaixo, em prosa. */
+/* The called agent's rows sit flush with the 1px line; the answer comes below, in prose. */
 function DelegationBody({
   agent,
   working,
@@ -111,7 +111,7 @@ function DelegationBody({
       size="delegation"
       nested
       follow={working}
-      label={`Trabalho de ${agent.name}`}
+      label={`${agent.name}'s work`}
     >
       {(children || answer) && <AgentName agent={agent} />}
       {children && <WorkRowNested variant="flush">{children}</WorkRowNested>}
@@ -125,7 +125,7 @@ function DelegationBody({
   )
 }
 
-/* Abre sozinha enquanto o agente chamado trabalha; o corpo rola até 640px. */
+/* Opens by itself while the called agent works; the body scrolls past 640px. */
 function AgentDelegation({
   agent,
   task,
@@ -220,22 +220,22 @@ function AvatarPair({ agents }: { agents: DelegatedAgent[] }) {
 }
 
 type AgentHandoffProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** Quem passa a vez. Sem ele, foi a pessoa: "Você chamou…" ou, na volta, "Você voltou para…". */
+  /** Who hands over. Without it, the person did: "You called in…" or, on the way back, "You went back to…". */
   from?: DelegatedAgent
   to: DelegatedAgent
-  /** `call` passa a vez; `return` devolve para quem chamou. */
+  /** `call` hands over; `return` gives it back to whoever called. */
   kind?: "call" | "return"
-  /** A linha de baixo: o pedido ou o resultado numa frase. */
+  /** The line below: the request or the result in one sentence. */
   reason?: React.ReactNode
-  /** O que foi passado (campanha, CPA alvo, teto), aberto pelo botão. */
+  /** What was handed over (campaign, target CPA, cap), opened by the button. */
   details?: DetailItem[]
   detailsLabel?: string
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Avisa o leitor de tela que o agente entrou (ou voltou) na conversa. */
+  /** Tells screen readers that the agent joined (or came back to) the conversation. */
   announce?: boolean
-  /** O nome como gatilho do popover de identidade do agente. */
+  /** The name as the trigger of the agent's identity popover. */
   renderName?: (agent: DelegatedAgent) => React.ReactNode
 }
 
@@ -249,11 +249,11 @@ function sentence({
   const target = <b className="font-medium text-foreground">{name(to)}</b>
   if (!from)
     return kind === "return" ? (
-      <>Você voltou para {target}</>
+      <>You went back to {target}</>
     ) : (
-      <>Você chamou {target}</>
+      <>You called in {target}</>
     )
-  const verb = kind === "return" ? "devolveu para" : "chamou"
+  const verb = kind === "return" ? "handed back to" : "called in"
   return (
     <>
       {name(from)} {verb} {target}
@@ -261,14 +261,14 @@ function sentence({
   )
 }
 
-/* Divisor no nível da conversa quando quem fala muda. As linhas dos lados são o ::before e o ::after. */
+/* Conversation-level divider for when the speaker changes. The side lines are ::before and ::after. */
 function AgentHandoff({
   from,
   to,
   kind = "call",
   reason,
   details,
-  detailsLabel = "O que foi passado",
+  detailsLabel = "What was handed over",
   open,
   defaultOpen,
   onOpenChange,
@@ -280,8 +280,8 @@ function AgentHandoff({
   const { announce, region: announcer } = useAnnouncer()
   const arrival =
     kind === "return"
-      ? `${to.name} voltou para a conversa`
-      : `${to.name} entrou na conversa`
+      ? `${to.name} is back in the conversation`
+      : `${to.name} joined the conversation`
   React.useEffect(() => {
     if (announceArrival) announce(arrival)
   }, [announceArrival, arrival, announce])
@@ -338,16 +338,15 @@ function AgentHandoff({
   )
 }
 
-/* O placeholder do composer enquanto o agente chamado conduz a conversa. */
-const handoffPlaceholder = (agent: DelegatedAgent) =>
-  `Falando com ${agent.name}`
+/* The composer placeholder while the called agent leads the conversation. */
+const handoffPlaceholder = (agent: DelegatedAgent) => `Talking to ${agent.name}`
 
 type AgentReturnLinkProps = Omit<React.ComponentProps<"button">, "children"> & {
-  /** Quem volta a conduzir a conversa: o agente que foi chamado sai. */
+  /** Who leads the conversation again: the agent that was called in leaves. */
   to: DelegatedAgent
 }
 
-/* No cabeçalho, enquanto o agente chamado conduz; o app troca quem fala e devolve o foco ao composer. */
+/* In the header, while the called agent leads; the app switches the speaker and returns the focus to the composer. */
 function AgentReturnLink({ to, className, ...props }: AgentReturnLinkProps) {
   return (
     <button
@@ -365,7 +364,7 @@ function AgentReturnLink({ to, className, ...props }: AgentReturnLinkProps) {
         stroke={1.75}
         className="size-3.5 shrink-0 text-icon"
       />
-      Voltar para {to.name}
+      Back to {to.name}
     </button>
   )
 }

@@ -20,12 +20,12 @@ const currentDaily = 1_200
 const proposedDaily = 3_000
 const secondYesAbove = 2_000
 
-const brl = (value: number) => formatCurrency(value, { cents: false })
+const usd = (value: number) => formatCurrency(value, { cents: false })
 
 const records: Record<Answer, string> = {
   pending: "",
-  raised: `Verba do Kit Natal aumentada para ${brl(proposedDaily)} por dia`,
-  kept: `Verba do Kit Natal mantida em ${brl(currentDaily)} por dia`,
+  raised: `Holiday Kit budget raised to ${usd(proposedDaily)} a day`,
+  kept: `Holiday Kit budget kept at ${usd(currentDaily)} a day`,
 }
 
 export default function RequestFrameSecondConfirmation() {
@@ -33,9 +33,9 @@ export default function RequestFrameSecondConfirmation() {
   const [raise, dialog] = useConfirmedAction(
     proposedDaily > secondYesAbove
       ? {
-          title: `Aumentar a verba para ${brl(proposedDaily)} por dia?`,
-          description: `A campanha pode gastar até ${brl(proposedDaily * 7)} por semana a partir de hoje.`,
-          confirmLabel: "Aumentar a verba",
+          title: `Raise the budget to ${usd(proposedDaily)} a day?`,
+          description: `The campaign can spend up to ${usd(proposedDaily * 7)} a week starting today.`,
+          confirmLabel: "Raise the budget",
         }
       : undefined,
     () => setAnswer("raised"),
@@ -46,8 +46,8 @@ export default function RequestFrameSecondConfirmation() {
       <RequestFrame
         slot="budget-raise"
         status={answer}
-        label="Aprovação necessária"
-        summary="Aumentar a verba do Kit Natal"
+        label="Approval needed"
+        summary="Raise the Holiday Kit budget"
         resolved={answer !== "pending"}
         announcement={records[answer]}
         resolution={
@@ -57,31 +57,32 @@ export default function RequestFrameSecondConfirmation() {
           </p>
         }
       >
-        <RequestTitle>Aumentar a verba do Kit Natal</RequestTitle>
+        <RequestTitle>Raise the Holiday Kit budget</RequestTitle>
         <RequestDescription>
-          De {brl(currentDaily)} para {brl(proposedDaily)} por dia, até o Natal
+          From {usd(currentDaily)} to {usd(proposedDaily)} a day, until the
+          holidays
         </RequestDescription>
         <RequestCard className="grid grid-cols-2 gap-2 px-3 py-2.5 text-[13px]">
-          <span className="text-muted-foreground">Custo por compra hoje</span>
-          <span className="text-right tabular-nums">R$ 18,40</span>
+          <span className="text-muted-foreground">Cost per purchase today</span>
+          <span className="text-right tabular-nums">$18.40</span>
           <span className="text-muted-foreground">
-            Compras a mais, previstas
+            Extra purchases, forecast
           </span>
-          <span className="text-right tabular-nums">+ 95 por semana</span>
+          <span className="text-right tabular-nums">+ 95 a week</span>
         </RequestCard>
         <RequestNote icon={IconAlertTriangle} tone="warning" className="mt-2.5">
-          Acima de {brl(secondYesAbove)} por dia, a Lumi pede uma segunda
-          confirmação.
+          Above {usd(secondYesAbove)} a day, Lumi asks for a second
+          confirmation.
         </RequestNote>
         <RequestActions
           start={
             <RequestButton look="ghost" onClick={() => setAnswer("kept")}>
-              Manter {brl(currentDaily)}
+              Keep {usd(currentDaily)}
             </RequestButton>
           }
         >
           <RequestButton look="primary" onClick={raise}>
-            Aumentar
+            Raise
           </RequestButton>
         </RequestActions>
         {dialog}

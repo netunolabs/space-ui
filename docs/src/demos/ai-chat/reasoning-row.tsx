@@ -4,12 +4,12 @@ export default function ReasoningRowDemo() {
   return (
     <ReasoningRow className="w-full max-w-xl" duration={4} defaultOpen>
       <p>
-        A pessoa quer tom leve e até 150 caracteres. O guia da marca evita a
-        palavra barato.
+        The person wants a light tone and up to 150 characters. The brand guide
+        avoids the word cheap.
       </p>
       <p>
-        Começo pelas legendas do Kit Natal que mais salvaram em novembro: frase
-        curta, um benefício e uma pergunta no fim.
+        I'll start with the Holiday Kit captions that got the most saves in
+        November: a short sentence, one benefit and a question at the end.
       </p>
     </ReasoningRow>
   )

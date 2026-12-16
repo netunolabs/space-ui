@@ -8,8 +8,8 @@ import {
 import { ApprovalRecord } from "@/components/ui/ai-chat/request-record"
 
 const increase: BudgetLine[] = [
-  { id: "natal", name: "Natal 2026, vendas", current: 900, proposed: 1300 },
-  { id: "carrinho", name: "Carrinho abandonado", current: 300, proposed: 450 },
+  { id: "holiday", name: "Holiday 2026, sales", current: 900, proposed: 1300 },
+  { id: "cart", name: "Abandoned cart", current: 300, proposed: 450 },
 ]
 
 export default function BudgetProposalOverLimit() {
@@ -21,16 +21,16 @@ export default function BudgetProposalOverLimit() {
     <div className="w-full max-w-2xl">
       <BudgetProposal
         status={status}
-        summary="Aumentar R$ 550/dia até o Natal"
-        title="Aumentar as campanhas de Natal em R$ 550/dia até 24/12"
-        reason="As duas gastam toda a verba antes das 16h desde segunda, com CPA abaixo da meta."
+        summary="Increase by $550/day until the holidays"
+        title="Increase the holiday campaigns by $550/day until Dec 24"
+        reason="Both have spent their whole budget before 16:00 since Monday, with CPA below target."
         lines={increase}
-        totalNote="+R$ 7.700 até 24/12"
+        totalNote="+$7,700 until Dec 24"
         limit={{ monthly: 40000, usedPercent: 94 }}
         overLimit={{
           approver: "Carla Mendes",
           message:
-            "Passa do seu limite de aprovação, de até R$ 300/dia a mais. Acima disso, quem aprova é a Carla Mendes.",
+            "This is over your approval limit of up to $300/day more. Above that, Carla Mendes approves.",
         }}
         onRequestApproval={() => {
           setSentAt(new Date())
@@ -47,7 +47,7 @@ export default function BudgetProposalOverLimit() {
         resolution={
           <ApprovalRecord
             status="rejected"
-            action="aumentar as campanhas de Natal"
+            action="increase the holiday campaigns"
           />
         }
       />

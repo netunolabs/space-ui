@@ -6,39 +6,39 @@ export const guide: Guide = {
       id: "adjust-values",
       title: "Adjusting the values",
       description:
-        "Ajustar turns the Proposto column into fields: type a value, press Enter to round it and move to the next, and Escape or Concluir ajuste to finish. `value` and `onValueChange` are controlled here so the app can write the `totalNote`; the approve button always counts the lines that change.",
+        "Adjust turns the Proposed column into fields: type a value, press Enter to round it and move to the next, and Escape or Finish adjusting to finish. `value` and `onValueChange` are controlled here so the app can write the `totalNote`; the approve button always counts the lines that change.",
     },
     {
       id: "partial",
       title: "Applied in part",
       description:
-        'The first try applies only part: with `status="partial"` and a `result` on each line, the table switches to Antes, Agora and Resultado, the failed line shows its `reason`, and `error` is read assertively. Tentar de novo calls `onRetry`; Desfazer o que entrou calls `onUndo`, and here an undone receipt takes the banner\'s place.',
+        'The first try applies only part: with `status="partial"` and a `result` on each line, the table switches to Before, Now and Result, the failed line shows its `reason`, and `error` is read assertively. Try again calls `onRetry`; Undo what went in calls `onUndo`, and here an undone receipt takes the banner\'s place.',
     },
     {
       id: "stale",
       title: "Out of date",
       description:
-        "Someone changed a value after the proposal: `stale` says who and when, the line's `previous` value shows struck through, and approving stays off until Atualizar. Here `onRefresh` loads new lines and clears `stale`.",
+        "Someone changed a value after the proposal: `stale` says who and when, the line's `previous` value shows struck through, and approving stays off until Refresh. Here `onRefresh` loads new lines and clears `stale`.",
     },
     {
       id: "over-limit",
       title: "Above your limit",
       description:
-        '`overLimit` adds the warning and turns the yes into Pedir aprovação a Carla, and a `limit` at 90% or more turns amber. Here `onRequestApproval` moves to `status="waiting"` with `waitingFor`: the header reads Aguardando Carla · enviado agora with her initials, and the answers become Lembrar and Cancelar pedido, as in `ActionApproval`.',
+        '`overLimit` adds the warning and turns the yes into Ask Carla for approval, and a `limit` at 90% or more turns amber. Here `onRequestApproval` moves to `status="waiting"` with `waitingFor`: the header reads Waiting for Carla · sent now with her initials, and the answers become Remind and Cancel request, as in `ActionApproval`.',
     },
   ],
   api: [
     {
       component: "BudgetProposal",
       description:
-        'A request banner, "Proposta de orçamento", that moves daily budget between campaigns: a table with before, after and the change, the total, the impact and the limit. The approve button always says how many changes it applies.',
+        'A request banner, "Budget proposal", that moves daily budget between campaigns: a table with before, after and the change, the total, the impact and the limit. The approve button always says how many changes it applies.',
       props: [
         {
           name: "summary",
           type: "string",
           required: true,
           description:
-            'The subject in the collapsed header: "Mover R$ 400/dia para o Remarketing de carrinho".',
+            'The subject in the collapsed header: "Move $400/day to Cart remarketing".',
         },
         {
           name: "title",
@@ -66,7 +66,7 @@ export const guide: Guide = {
             {
               name: "proposed",
               description:
-                "Waiting for an answer: Recusar, Ajustar, Agendar para… with `onSchedule`, and the yes.",
+                "Waiting for an answer: Decline, Adjust, Schedule for… with `onSchedule`, and the yes.",
             },
             {
               name: "applying",
@@ -76,7 +76,7 @@ export const guide: Guide = {
             {
               name: "waiting",
               description:
-                "Someone else approves, after `onRequestApproval`: with `waitingFor`, the header names them, and the answers become Lembrar and Cancelar pedido.",
+                "Someone else approves, after `onRequestApproval`: with `waitingFor`, the header names them, and the answers become Remind and Cancel request.",
             },
             {
               name: "applied",
@@ -86,7 +86,7 @@ export const guide: Guide = {
             {
               name: "partial",
               description:
-                "Only some lines went through: the table shows the result of each changed line, `error` is read assertively, and the answers become Desfazer o que entrou and Tentar de novo.",
+                "Only some lines went through: the table shows the result of each changed line, `error` is read assertively, and the answers become Undo what went in and Try again.",
             },
             {
               name: "declined",
@@ -103,13 +103,13 @@ export const guide: Guide = {
         {
           name: "onDecline",
           type: "() => void",
-          description: "The Recusar button.",
+          description: "The Decline button.",
         },
         {
           name: "value",
           type: "BudgetValues",
           description:
-            "Only the values the person adjusted, as a `Record<string, number>` of line `id` to reais per day. The other lines keep their `proposed`.",
+            "Only the values the person adjusted, as a `Record<string, number>` of line `id` to dollars per day. The other lines keep their `proposed`.",
         },
         {
           name: "defaultValue",
@@ -125,7 +125,7 @@ export const guide: Guide = {
           name: "adjusting",
           type: "boolean",
           description:
-            "Whether the Proposto column is made of fields. Pass it with `onAdjustingChange`.",
+            "Whether the Proposed column is made of fields. Pass it with `onAdjustingChange`.",
         },
         {
           name: "defaultAdjusting",
@@ -136,104 +136,104 @@ export const guide: Guide = {
         {
           name: "onAdjustingChange",
           type: "(adjusting: boolean) => void",
-          description: "Runs on Ajustar, on Concluir ajuste and on Escape.",
+          description: "Runs on Adjust, on Finish adjusting and on Escape.",
         },
         {
           name: "totalNote",
           type: "ReactNode",
-          description: 'After "Total diário", such as "+R$ 5.600 até 24/12".',
+          description: 'After "Daily total", such as "+$5,600 until Dec 24".',
         },
         {
           name: "effect",
           type: "{ label: ReactNode; icon?: Icon }",
           description:
-            'The expected impact under the table, such as "Efeito esperado: CPA médio −8% (estimativa)". Hidden while adjusting.',
+            'The expected impact under the table, such as "Expected effect: average CPA −8% (estimate)". Hidden while adjusting.',
         },
         {
           name: "limit",
           type: "BudgetLimit",
           description:
-            'The account\'s monthly cap: "Dentro do limite mensal de R$ 40.000 (usado 78%)", in amber from 90% on.',
+            'The account\'s monthly cap: "Within the monthly limit of $40,000 (78% used)", in amber from 90% on.',
         },
         {
           name: "overLimit",
           type: "BudgetOverLimit",
           description:
-            "The change is above what the person can approve: a warning, and the yes becomes Pedir aprovação a…, which calls `onRequestApproval`.",
+            "The change is above what the person can approve: a warning, and the yes becomes Ask … for approval, which calls `onRequestApproval`.",
         },
         {
           name: "onRequestApproval",
           type: "() => void",
           description:
-            'The Pedir aprovação a… button, with `overLimit`. Move to `status="waiting"` so the request does not go out twice.',
+            'The Ask … for approval button, with `overLimit`. Move to `status="waiting"` so the request does not go out twice.',
         },
         {
           name: "waitingFor",
           type: "{ name: string; shortName?: string; sentAt: DateInput; now?: DateInput }",
           description:
-            'Who approves, for `status="waiting"`: the header shows their initials and "Aguardando Carla · enviado agora". Without it, or with an empty name, the header says Aguardando aprovação. `shortName` replaces the first name; `now` fixes the relative time, which otherwise moves every minute.',
+            'Who approves, for `status="waiting"`: the header shows their initials and "Waiting for Carla · sent now". Without it, or with an empty name, the header says Waiting for approval. `shortName` replaces the first name; `now` fixes the relative time, which otherwise moves every minute.',
         },
         {
           name: "onRemind",
           type: "() => void",
-          description: "The Lembrar button, while waiting.",
+          description: "The Remind button, while waiting.",
         },
         {
           name: "reminded",
           type: "boolean",
           description:
-            'Lembrar becomes Lembrete enviado and turns off, and screen readers hear "Lembrete enviado para Carla." unless `announcement` says something else.',
+            'Remind becomes Reminder sent and turns off, and screen readers hear "Reminder sent to Carla." unless `announcement` says something else.',
         },
         {
           name: "onCancelRequest",
           type: "() => void",
           description:
-            "The Cancelar pedido button, while waiting. Move back to `proposed`.",
+            "The Cancel request button, while waiting. Move back to `proposed`.",
         },
         {
           name: "stale",
           type: "ReactNode",
           description:
-            'The values changed since the proposal: "Ana alterou o Remarketing às 14:28." It shows a note with Atualizar, hides Ajustar, the schedule button and the total, and keeps the yes off.',
+            'The values changed since the proposal: "Ana changed Remarketing at 14:28." It shows a note with Refresh, hides Adjust, the schedule button and the total, and keeps the yes off.',
         },
         {
           name: "onRefresh",
           type: "() => void",
-          description: "The Atualizar button of the `stale` note.",
+          description: "The Refresh button of the `stale` note.",
         },
         {
           name: "onSchedule",
           type: "(value?: ScheduleValue) => void",
           description:
-            "Adds Agendar para…, hidden while adjusting or out of date. With `schedulePicker` it gets the chosen `{ date, time }`.",
+            "Adds Schedule for…, hidden while adjusting or out of date. With `schedulePicker` it gets the chosen `{ date, time }`.",
         },
         {
           name: "schedulePicker",
           type: 'Omit<SchedulePickerProps, "onSchedule">',
           description:
-            "Makes Agendar para… open the day and time picker in a popover. See Schedule picker.",
+            "Makes Schedule for… open the day and time picker in a popover. See Schedule picker.",
         },
         {
           name: "error",
           type: "ReactNode",
           description:
-            'What did not go through, when `status="partial"`. By default "Parte das alterações não entrou."',
+            'What did not go through, when `status="partial"`. By default "Some changes did not go in."',
         },
         {
           name: "onUndo",
           type: "() => void",
-          description: "Desfazer o que entrou, when partial.",
+          description: "Undo what went in, when partial.",
         },
         {
           name: "onRetry",
           type: "() => void",
-          description: "Tentar de novo, when partial.",
+          description: "Try again, when partial.",
         },
         {
           name: "confirmation",
           type: "{ title: string; description?: ReactNode; confirmLabel: string; cancelLabel?: string }",
           description:
-            'Asks for a second yes in an alert dialog before `onApprove`, such as "Vai alterar 3 campanhas no Meta Ads."',
+            'Asks for a second yes in an alert dialog before `onApprove`, such as "This will change 3 campaigns in Meta Ads."',
         },
         {
           name: "resolution",
@@ -245,7 +245,7 @@ export const guide: Guide = {
           name: "announcement",
           type: "string",
           description:
-            'What screen readers hear when it changes, such as "Orçamento alterado no Meta Ads."',
+            'What screen readers hear when it changes, such as "Budget changed in Meta Ads."',
         },
         {
           name: "announce",
@@ -280,7 +280,7 @@ export const guide: Guide = {
     },
     {
       component: "BudgetLine",
-      description: "One row of `lines`. Amounts are reais per day.",
+      description: "One row of `lines`. Amounts are dollars per day.",
       props: [
         {
           name: "id",
@@ -305,7 +305,7 @@ export const guide: Guide = {
           type: "number",
           required: true,
           description:
-            "The proposed daily budget. Equal to `current`, the line shows sem mudança.",
+            "The proposed daily budget. Equal to `current`, the line shows no change.",
         },
         {
           name: "previous",
@@ -322,7 +322,7 @@ export const guide: Guide = {
           name: "reason",
           type: "string",
           description:
-            'Why it failed: "O Meta Ads recusou: a campanha está em revisão."',
+            'Why it failed: "Meta Ads rejected it: the campaign is under review."',
         },
       ],
     },
@@ -334,7 +334,7 @@ export const guide: Guide = {
           name: "monthly",
           type: "number",
           required: true,
-          description: "The account's monthly cap, in reais.",
+          description: "The account's monthly cap, in dollars.",
         },
         {
           name: "usedPercent",
@@ -354,7 +354,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'Who approves above the person\'s limit. "Ana Ribeiro" makes the button "Pedir aprovação a Ana".',
+            'Who approves above the person\'s limit. "Ana Ribeiro" makes the button "Ask Ana for approval".',
         },
         {
           name: "message",
@@ -366,12 +366,12 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'It is a request banner named "Proposta de orçamento" or "Aguardando Carla", read when it shows up and again when the label changes. Inside a `ChatScreen`, Alt+A reaches it from the composer.',
-    "Asking for approval or cancelling the request swaps the buttons; the focus moves to the banner's header, which names the new step.",
-    'The table has a hidden caption, column headers and the campaign as the header of each row. A change is read in full, such as "+R$ 400, aumenta 400 reais por dia", and only an increase gets color, so a cut does not look like an error.',
-    'While adjusting, each field is named "Proposto para Reels do Kit Natal, em reais por dia". Enter rounds the value, announces the new daily total and moves to the next field; Escape ends the adjustment, returns the focus to the Ajustar button and announces "Ajuste concluído."',
+    'It is a request banner named "Budget proposal" or "Waiting for Carla", read when it shows up and again when the label changes. Inside a `ChatScreen`, Alt+A reaches it from the composer.',
+    "Asking for approval or canceling the request swaps the buttons; the focus moves to the banner's header, which names the new step.",
+    'The table has a hidden caption, column headers and the campaign as the header of each row. A change is read in full, such as "+$400, goes up 400 dollars a day", and only an increase gets color, so a cut does not look like an error.',
+    'While adjusting, each field is named "Proposed for Holiday Kit Reels, in dollars a day". Enter rounds the value, announces the new daily total and moves to the next field; Escape ends the adjustment, returns the focus to the Adjust button and announces "Adjustment done."',
     "When the table does not fit even in the narrow layout, it becomes a focusable region named by its caption, so the keyboard can scroll it.",
-    "A blocked yes, out of date or with nothing to apply, stays in the Tab order with `aria-disabled`; the reason to refresh is in its `title`. Atualizar leaves with the note, so it hands the focus to the yes.",
-    "A partial result reads its error assertively, and the yes turns into Tentar de novo in the same place, keeping the focus. Once applied or declined, `resolution` takes the focus if the focus was in the banner, and `announcement` is read in a polite live region.",
+    "A blocked yes, out of date or with nothing to apply, stays in the Tab order with `aria-disabled`; the reason to refresh is in its `title`. Refresh leaves with the note, so it hands the focus to the yes.",
+    "A partial result reads its error assertively, and the yes turns into Try again in the same place, keeping the focus. Once applied or declined, `resolution` takes the focus if the focus was in the banner, and `announcement` is read in a polite live region.",
   ],
 }

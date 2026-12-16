@@ -13,28 +13,28 @@ import { AgentAvatar, type AgentHue } from "./agent-avatar"
 import type { InitialScroll } from "./conversation-column"
 import { StatusDot, type StatusTone } from "./status-dot"
 
-/* Âmbar espera aprovação, azul trabalha, verde tem novidade, vermelho falhou. */
+/* Amber waits for approval, blue is working, green has something new, red failed. */
 type SidebarAgentStatus = "idle" | "waiting" | "working" | "unread" | "failed"
 
 const dots: Record<SidebarAgentStatus, { tone?: StatusTone; label: string }> = {
-  idle: { label: "Nada novo" },
-  waiting: { tone: "warning", label: "Aguardando sua aprovação" },
-  working: { tone: "info", label: "Trabalhando agora" },
-  unread: { tone: "success", label: "Tem novidade para ver" },
-  failed: { tone: "danger", label: "Falhou e precisa de atenção" },
+  idle: { label: "Nothing new" },
+  waiting: { tone: "warning", label: "Waiting for your approval" },
+  working: { tone: "info", label: "Working now" },
+  unread: { tone: "success", label: "Has something new to see" },
+  failed: { tone: "danger", label: "Failed and needs attention" },
 }
 
 type ChatLanding = {
-  /** Vai direto no `initialScroll` da `ConversationColumn`. */
+  /** Goes straight into the `initialScroll` of `ConversationColumn`. */
   initialScroll: InitialScroll
-  /** A faixa do pedido abre expandida acima do composer. */
+  /** The request banner opens expanded above the composer. */
   bannerOpen: boolean
-  /** O ponto some assim que a conversa aparece: o estado do agente vira `idle`. */
+  /** The dot goes away as soon as the conversation shows: the agent's state becomes `idle`. */
   clearsDot: boolean
 }
 
-/* `anchor` pousa no divisor de novas (verde) ou no erro (vermelho), marcados com o
-   `CONVERSATION_ANCHOR` do divisor. Âmbar, azul e sem ponto abrem no fim. */
+/* `anchor` lands on the new messages divider (green) or the error (red), marked with
+   `CONVERSATION_ANCHOR`. Amber, blue and no dot open at the end. */
 const landings: Record<SidebarAgentStatus, ChatLanding> = {
   idle: { initialScroll: "end", bannerOpen: false, clearsDot: false },
   waiting: { initialScroll: "end", bannerOpen: true, clearsDot: false },
@@ -43,7 +43,7 @@ const landings: Record<SidebarAgentStatus, ChatLanding> = {
   failed: { initialScroll: "anchor", bannerOpen: false, clearsDot: false },
 }
 
-/* Onde a conversa abre pela cor do ponto. Uma posição guardada na sessão ganha da regra. */
+/* Where the conversation opens, by the color of the dot. A position saved in the session wins over the rule. */
 function chatLanding(
   status: SidebarAgentStatus,
   savedScrollTop?: number,
@@ -65,17 +65,17 @@ type SidebarAgentItemProps = Omit<
   name: string
   hue?: AgentHue
   status?: SidebarAgentStatus
-  /** Troca o texto do tooltip e da descrição, como "Aguardando sua resposta" para uma pergunta. */
+  /** Replaces the text of the tooltip and the description, such as "Waiting for your answer" for a question. */
   statusLabel?: string
-  /** A conversa deste agente está aberta: a linha fica marcada e o ponto verde não aparece. */
+  /** This agent's conversation is open: the row is marked and the green dot doesn't show. */
   current?: boolean
-  /** Obrigatório: sem ele o `<a>` sai do Tab e perde o papel de link. */
+  /** Required: without it the `<a>` leaves the Tab order and loses its link role. */
   href: string
-  /** Outro elemento no lugar do `<a>`, como o link do roteador do app; recebe o `href` e o `data-slot`. */
+  /** Another element in place of the `<a>`, such as the app router's link; gets `href` and `data-slot`. */
   render?: React.ReactElement<{ href?: string; "data-slot"?: string }>
 }
 
-/* O tooltip descreve o link com o estado ("Aguardando sua aprovação"): o ponto é só cor. */
+/* The tooltip describes the link with the state ("Waiting for your approval"): the dot is only color. */
 function SidebarAgentItem({
   name,
   hue,
@@ -93,7 +93,7 @@ function SidebarAgentItem({
   const link = render ? (
     React.cloneElement(render, { href, "data-slot": "sidebar-agent-item" })
   ) : (
-    // biome-ignore lint/a11y/useAnchorContent: o TooltipTrigger põe o avatar e o nome dentro do <a>
+    // biome-ignore lint/a11y/useAnchorContent: the TooltipTrigger puts the avatar and the name inside the <a>
     <a href={href} data-slot="sidebar-agent-item" />
   )
   return (

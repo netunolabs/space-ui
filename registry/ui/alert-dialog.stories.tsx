@@ -17,7 +17,7 @@ import {
 import { Button, buttonVariants } from "./button"
 
 const meta = {
-  title: "Componentes/AlertDialog",
+  title: "Components/AlertDialog",
   component: AlertDialog,
   tags: ["autodocs"],
 } satisfies Meta<typeof AlertDialog>
@@ -33,57 +33,57 @@ export const Default: Story = {
       <AlertDialogTrigger
         className={buttonVariants({ variant: "destructive" })}
       >
-        Excluir campanha
+        Delete campaign
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Excluir “Verão 2027”?</AlertDialogTitle>
+          <AlertDialogTitle>Delete “Summer 2027”?</AlertDialogTitle>
           <AlertDialogDescription>
-            Os 12 anúncios da campanha param de veicular e o histórico de
-            resultados é apagado. Não dá para desfazer.
+            The campaign's 12 ads stop running and the results history is
+            deleted. This can't be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">Excluir</AlertDialogAction>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   ),
 }
 
-/* A resposta que concorda roda uma Promise: o diálogo espera e o botão pende. */
+/* The answer that agrees runs a Promise: the dialog waits and the button shows it is pending. */
 export const AsyncAction: Story = {
   render: function Render() {
-    const [status, setStatus] = React.useState("Campanha ativa")
+    const [status, setStatus] = React.useState("Campaign active")
     return (
       <div className="flex flex-col items-center gap-3">
         <AlertDialog
           onOpenChange={(open, details) => {
             if (!open && details.returnValue === "confirm") {
-              setStatus("Campanha excluída")
+              setStatus("Campaign deleted")
             }
           }}
         >
           <AlertDialogTrigger
             className={buttonVariants({ variant: "destructive" })}
           >
-            Excluir campanha
+            Delete campaign
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Excluir “Verão 2027”?</AlertDialogTitle>
+              <AlertDialogTitle>Delete “Summer 2027”?</AlertDialogTitle>
               <AlertDialogDescription>
-                Leva alguns segundos para tirar os anúncios do ar.
+                It takes a few seconds to take the ads down.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
               <AlertDialogAction
                 variant="destructive"
                 action={() => wait(1500)}
               >
-                Excluir
+                Delete
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -94,10 +94,8 @@ export const AsyncAction: Story = {
   },
 }
 
-/*
-  `confirm()` de qualquer lugar, sem marcação de diálogo. O `<ConfirmDialog />`
-  (montado uma vez no app) dá o visual da marca.
-*/
+/* `confirm()` from anywhere, with no dialog markup. `<ConfirmDialog />`
+  (mounted once in the app) gives it the brand look. */
 export const ConfirmFromAnywhere: Story = {
   render: function Render() {
     const [log, setLog] = React.useState("—")
@@ -106,16 +104,16 @@ export const ConfirmFromAnywhere: Story = {
         <Button
           variant="outline"
           onClick={async () => {
-            const sim = await confirm({
-              title: "Descartar o rascunho?",
-              description: "O texto e as imagens do post serão perdidos.",
-              confirmLabel: "Descartar",
-              cancelLabel: "Continuar editando",
+            const yes = await confirm({
+              title: "Discard the draft?",
+              description: "The post's text and images will be lost.",
+              confirmLabel: "Discard",
+              cancelLabel: "Keep editing",
             })
-            setLog(sim ? "Rascunho descartado" : "Rascunho mantido")
+            setLog(yes ? "Draft discarded" : "Draft kept")
           }}
         >
-          Descartar rascunho
+          Discard draft
         </Button>
         <p className="text-sm text-muted-foreground">{log}</p>
         <ConfirmDialog />

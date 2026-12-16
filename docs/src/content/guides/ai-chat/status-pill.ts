@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "time-zone",
       title: "Date and time zone",
       description:
-        '`at` adds the day and the time to the preset word, as in "Agendado · sex, 11 dez, 18:00". `timeZone` sets the zone of that time, here switched to Lisbon for the campaign in Portugal. Presets without `at`, such as Em veiculação, keep the word alone.',
+        '`at` adds the day and the time to the preset word, as in "Scheduled · Fri, Dec 11, 18:00". `timeZone` sets the zone of that time, here switched to Lisbon for the campaign in Portugal. Presets without `at`, such as Running, keep the word alone.',
     },
   ],
   api: [
@@ -29,49 +29,49 @@ export const guide: Guide = {
           values: [
             {
               name: "draft",
-              description: 'Gray dot, "Rascunho": not sent anywhere yet.',
+              description: 'Gray dot, "Draft": not sent anywhere yet.',
             },
             {
               name: "queued",
               description:
-                'Gray clock, "Na fila": waiting its turn, such as for the connection to come back.',
+                'Gray clock, "Queued": waiting its turn, such as for the connection to come back.',
             },
             {
               name: "pending-approval",
               description:
-                'Amber clock, "Aguardando aprovação": someone else has to approve it.',
+                'Amber clock, "Waiting for approval": someone else has to approve it.',
             },
             {
               name: "approved",
-              description: 'Green check, "Aprovado": cleared to go out.',
+              description: 'Green check, "Approved": cleared to go out.',
             },
             {
               name: "scheduled",
               description:
-                'Blue calendar, "Agendado": set to go out, with the day and time from `at`.',
+                'Blue calendar, "Scheduled": set to go out, with the day and time from `at`.',
             },
             {
               name: "published",
-              description: 'Green check, "Publicado": it is out.',
+              description: 'Green check, "Published": it is out.',
             },
             {
               name: "live",
               description:
-                'Green pulsing dot, "Em veiculação": an ad that is running.',
+                'Green pulsing dot, "Running": an ad that is running.',
             },
             {
               name: "paused",
-              description: 'Gray pause, "Pausado": stopped on purpose.',
+              description: 'Gray pause, "Paused": stopped on purpose.',
             },
             {
               name: "failed",
               description:
-                'Red triangle, "Falhou": it did not go out. A triangle, because an X reads as a close button.',
+                'Red triangle, "Failed": it did not go out. A triangle, because an X reads as a close button.',
             },
             {
               name: "needs-you",
               description:
-                'Amber dot, "Precisa de você": waiting for the person who is looking at it.',
+                'Amber dot, "Needs you": waiting for the person who is looking at it.',
             },
           ],
         },
@@ -117,7 +117,7 @@ export const guide: Guide = {
           name: "at",
           type: "string | number | Date",
           description:
-            'Adds the day and the time to the preset word: "Agendado · sex, 11 dez, 18:00". It has no effect with `children`.',
+            'Adds the day and the time to the preset word: "Scheduled · Fri, Dec 11, 18:00". It has no effect with `children`.',
         },
         {
           name: "timeZone",
@@ -129,7 +129,7 @@ export const guide: Guide = {
           name: "children",
           type: "ReactNode",
           description:
-            'The word, in place of the preset\'s, such as a shorter "Agendado · sex 18:00".',
+            'The word, in place of the preset\'s, such as a shorter "Scheduled · Fri 18:00".',
         },
         {
           name: "title",

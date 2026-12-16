@@ -1,16 +1,16 @@
 import { LongMessage } from "@/components/ui/ai-chat/long-message"
 
-const products = ["Kit Natal", "Sérum C", "Hidratante", "Necessaire"]
+const products = ["Holiday Kit", "Serum C", "Moisturizer", "Pouch"]
 const cities = ["Curitiba", "São Paulo", "Porto Alegre", "Belo Horizonte"]
 
 const orders = Array.from({ length: 400 }, (_, index) => {
   const product = products[index % products.length]
   const city = cities[(index * 3) % cities.length]
   const day = String((index % 14) + 1).padStart(2, "0")
-  return `${48_000 + index};${day}/12/2026;${product};${city};${index % 5 === 0 ? "troca" : "entregue"}`
+  return `${48_000 + index};12/${day}/2026;${product};${city};${index % 5 === 0 ? "exchange" : "delivered"}`
 })
 
-const exported = ["pedido;data;produto;cidade;status", ...orders].join("\n")
+const exported = ["order;date;product;city;status", ...orders].join("\n")
 
 export default function LongMessageHugePaste() {
   return (

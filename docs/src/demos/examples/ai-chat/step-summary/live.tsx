@@ -7,10 +7,10 @@ import { WorkRow } from "@/components/ui/ai-chat/work-row"
 import { Button } from "@/components/ui/button"
 
 const ads = [
-  "anúncio Kit Natal em vídeo",
-  "anúncio Sérum C em carrossel",
-  "anúncio Frete grátis",
-  "anúncio Últimos dias",
+  "Holiday Kit video ad",
+  "Serum C carousel ad",
+  "Free shipping ad",
+  "Last days ad",
 ]
 
 export default function StepsSummaryLive() {
@@ -43,26 +43,26 @@ export default function StepsSummaryLive() {
         status={running ? "running" : "done"}
         segments={[
           {
-            verb: { running: "Lendo", done: "Leu" },
-            object: "18 mensagens do direct",
+            verb: { running: "Reading", done: "Read" },
+            object: "18 direct messages",
           },
           {
-            verb: { running: "Consultando", done: "Consultou" },
-            object: `métricas de ${formatCount(started, "anúncio", "anúncios")}`,
+            verb: { running: "Checking", done: "Checked" },
+            object: `metrics for ${formatCount(started, "ad", "ads")}`,
           },
         ]}
       >
         <WorkRow
           icon={IconMessages}
-          verb="Leu"
-          object="18 mensagens do direct de dezembro"
+          verb="Read"
+          object="18 direct messages from December"
           duration={3}
         />
         {ads.slice(0, started).map((ad, index) => (
           <WorkRow
             key={ad}
             icon={IconChartBar}
-            verb={{ running: "Consultando o", done: "Consultou o" }}
+            verb={{ running: "Checking the", done: "Checked the" }}
             object={ad}
             status={index < finished ? "done" : "running"}
             startedAt={stepStartedAt}
@@ -77,7 +77,7 @@ export default function StepsSummaryLive() {
         focusableWhenDisabled
         onClick={restart}
       >
-        Rodar de novo
+        Run again
       </Button>
     </div>
   )

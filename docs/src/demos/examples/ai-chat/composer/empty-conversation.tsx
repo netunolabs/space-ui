@@ -5,9 +5,9 @@ import { SendButton } from "@/components/ui/ai-chat/send-button"
 import { Button } from "@/components/ui/button"
 
 const starters = [
-  "Resuma os anúncios da última semana",
-  "Sugira três Reels para o Kit Natal",
-  "Monte o calendário de posts de janeiro",
+  "Summarize last week's ads",
+  "Suggest three Reels for the Holiday Kit",
+  "Build the January post calendar",
 ]
 
 export default function ComposerEmptyConversation() {
@@ -22,14 +22,14 @@ export default function ComposerEmptyConversation() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
       <p className="text-center text-lg font-medium">
-        Por onde a Mídia paga começa hoje?
+        Where does Paid media start today?
       </p>
       <Composer
         hero
         apiRef={composer}
-        label="Mensagem para Mídia paga"
+        label="Message to Paid media"
         shortcut={null}
-        placeholder="Descreva o que você precisa"
+        placeholder="Describe what you need"
         value={request}
         onValueChange={setRequest}
         onSubmit={() => setRequest("")}

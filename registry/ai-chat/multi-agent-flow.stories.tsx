@@ -14,26 +14,26 @@ const now = new Date("2026-12-10T14:00:00")
 const secondsAgo = (seconds: number) => new Date(now.getTime() - seconds * 1000)
 
 const agents = {
-  research: { name: "Pesquisa de público", hue: "saturno" },
-  community: { name: "Community manager", hue: "urano" },
-  reviewer: { name: "Revisor de textos", hue: "aurora" },
-  paidMedia: { name: "Mídia paga", hue: "mare" },
-  budget: { name: "Controle de verba", hue: "nebulosa" },
+  research: { name: "Audience research", hue: "saturn" },
+  community: { name: "Community manager", hue: "uranus" },
+  reviewer: { name: "Copy editor", hue: "aurora" },
+  paidMedia: { name: "Paid media", hue: "tide" },
+  budget: { name: "Budget control", hue: "nebula" },
 } satisfies Record<string, FlowTask["agent"]>
 
 const research: FlowPhase = {
-  id: "pesquisa",
-  title: "Pesquisa",
+  id: "search",
+  title: "Research",
   tasks: [
     {
       agent: agents.research,
-      text: "levantou o público do Sérum C",
+      text: "mapped the Serum C audience",
       status: "done",
       duration: 38,
     },
     {
       agent: agents.research,
-      text: "comparou 3 concorrentes",
+      text: "compared 3 competitors",
       status: "done",
       duration: 41,
     },
@@ -44,25 +44,25 @@ const writing = (
   live: FlowTask["status"],
   next: FlowTask["status"],
 ): FlowPhase => ({
-  id: "textos",
-  title: "Textos",
+  id: "copy",
+  title: "Copy",
   tasks: [
     {
       agent: agents.community,
-      text: "escreveu o roteiro do Reels",
+      text: "wrote the Reels script",
       status: "done",
       duration: 54,
     },
     {
       agent: agents.reviewer,
-      text: live === "done" ? "escreveu 4 legendas" : "escrevendo 4 legendas",
+      text: live === "done" ? "wrote 4 captions" : "writing 4 captions",
       status: live,
       startedAt: secondsAgo(47),
       duration: 47,
     },
     {
       agent: agents.reviewer,
-      text: "revisar os anúncios",
+      text: "review the ads",
       status: next,
       duration: 32,
     },
@@ -73,21 +73,21 @@ const media = (
   first: FlowTask["status"],
   second: FlowTask["status"],
 ): FlowPhase => ({
-  id: "midia",
-  title: "Mídia",
+  id: "media",
+  title: "Media",
   tasks: [
     {
       agent: agents.paidMedia,
       text:
         first === "failed"
-          ? "montar 3 conjuntos: a conta do Meta Ads perdeu a permissão"
-          : "montar 3 conjuntos",
+          ? "build 3 ad sets: the Meta Ads account lost its permission"
+          : "build 3 ad sets",
       status: first,
       duration: 62,
     },
     {
       agent: agents.budget,
-      text: "dividir R$ 9.000,00 entre os conjuntos",
+      text: "split $9,000.00 across the ad sets",
       status: second,
       duration: 20,
     },
@@ -121,11 +121,11 @@ const widths = {
 }
 
 const meta = {
-  title: "AI Chat/Trabalho/Fluxo com vários agentes",
+  title: "AI Chat/Work/Multi-agent workflow",
   component: MultiAgentFlowCard,
   tags: ["autodocs"],
   args: {
-    name: "Lançamento Sérum C",
+    name: "Serum C launch",
     status: "running",
     phases: running,
     startedAt: secondsAgo(267),
@@ -166,67 +166,67 @@ const segment = (root: HTMLElement, state: string) =>
 const phase = (root: HTMLElement, title: string) =>
   within(root).getByRole("button", { name: new RegExp(`^${title}`) })
 
-/* Na conversa abre sozinha: a fase com alguém trabalhando vem aberta, as outras fechadas. */
+/* In the conversation it opens by itself: the phase with someone working is open, the others are closed. */
 export const Running: Story = {
-  name: "Rodando (fases e agentes)",
+  name: "Running (phases and agents)",
   parameters: { width: "row" },
   render: (args) => (
     <MultiAgentFlow
       {...args}
-      verb={{ running: "Montando campanha:", done: "Montou a campanha:" }}
+      verb={{ running: "Setting up campaign:", done: "Set up the campaign:" }}
     />
   ),
   play: async ({ canvas, canvasElement }) => {
-    const row = canvas.getByRole("button", { name: /^Montando campanha:/ })
+    const row = canvas.getByRole("button", { name: /^Setting up campaign:/ })
     await expect(row).toHaveAttribute("aria-expanded", "true")
-    await expect(row).toHaveTextContent(/\(3\/7 etapas\), 3 de 7 etapas/)
+    await expect(row).toHaveTextContent(/\(3\/7 steps\), 3 of 7 steps/)
     await expect(row).toHaveTextContent(/4\smin\s27\ss/)
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
     ).toHaveAttribute(
       "title",
-      "Montando campanha: Lançamento Sérum C, 3 de 7 etapas",
+      "Setting up campaign: Serum C launch, 3 of 7 steps",
     )
-    await expect(phase(canvasElement, "Pesquisa")).toHaveAccessibleName(
-      "Pesquisa , 2 de 2, concluída",
+    await expect(phase(canvasElement, "Research")).toHaveAccessibleName(
+      "Research , 2 of 2, done",
     )
-    await expect(phase(canvasElement, "Pesquisa")).toHaveAttribute(
+    await expect(phase(canvasElement, "Research")).toHaveAttribute(
       "aria-expanded",
       "false",
     )
-    await expect(phase(canvasElement, "Textos")).toHaveAttribute(
+    await expect(phase(canvasElement, "Copy")).toHaveAttribute(
       "aria-expanded",
       "true",
     )
     const live = canvasElement.querySelector(
       "[data-slot=plan-task][data-status=running]",
     ) as HTMLElement
-    await expect(live).toHaveTextContent(/em andamento$/)
+    await expect(live).toHaveTextContent(/in progress$/)
     await expect(live.querySelector("[data-slot=shine-text]")).toHaveAttribute(
       "data-active",
     )
     await expect(
-      canvas.getByText("revisar os anúncios").closest("li"),
-    ).toHaveTextContent(/na fila$/)
-    await userEvent.click(phase(canvasElement, "Pesquisa"))
+      canvas.getByText("review the ads").closest("li"),
+    ).toHaveTextContent(/queued$/)
+    await userEvent.click(phase(canvasElement, "Research"))
     await waitFor(() =>
-      expect(canvas.getByText("comparou 3 concorrentes")).toBeVisible(),
+      expect(canvas.getByText("compared 3 competitors")).toBeVisible(),
     )
-    phase(canvasElement, "Pesquisa").focus()
+    phase(canvasElement, "Research").focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
-      expect(canvas.queryByText("comparou 3 concorrentes")).toBeNull(),
+      expect(canvas.queryByText("compared 3 competitors")).toBeNull(),
     )
-    phase(canvasElement, "Pesquisa").blur()
+    phase(canvasElement, "Research").blur()
   },
 }
 
-/* No cartão acima do composer fica fechado; o clique abre as fases. */
+/* In the card above the composer it stays closed; a click opens the phases. */
 export const RunningCard: Story = {
-  name: "Rodando no cartão acima do composer",
+  name: "Running in the card above the composer",
   play: async ({ canvas, canvasElement }) => {
     const card = canvas.getByRole("button", {
-      name: "Fluxo: Lançamento Sérum C, 3 de 7 etapas",
+      name: "Workflow: Serum C launch, 3 of 7 steps",
     })
     await expect(card).toHaveAttribute("aria-expanded", "false")
     await expect(card).toHaveAttribute("data-slot", "multi-agent-flow-trigger")
@@ -241,27 +241,27 @@ export const RunningCard: Story = {
     await userEvent.click(card)
     await expect(card).toHaveAttribute("aria-expanded", "true")
     await waitFor(() =>
-      expect(canvas.getByText("escrevendo 4 legendas")).toBeVisible(),
+      expect(canvas.getByText("writing 4 captions")).toBeVisible(),
     )
     await userEvent.keyboard("{Enter}")
     await expect(card).toHaveAttribute("aria-expanded", "false")
     await waitFor(() =>
-      expect(canvas.queryByText("escrevendo 4 legendas")).toBeNull(),
+      expect(canvas.queryByText("writing 4 captions")).toBeNull(),
     )
     card.blur()
   },
 }
 
-/* Concluído: só o cabeçalho, com o selo verde, o tempo total e a faixa cheia. */
+/* Done: only the header, with the green badge, the total time and the full strip. */
 export const Done: Story = {
-  name: "Concluído",
+  name: "Done",
   args: { status: "done", phases: finished, duration: 760 },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
     await expect(
-      canvas.getByText("Fluxo: Lançamento Sérum C, concluído, 7 de 7 etapas"),
+      canvas.getByText("Workflow: Serum C launch, done, 7 of 7 steps"),
     ).toHaveClass("sr-only")
-    await expect(canvas.getByText("Concluído")).toBeInTheDocument()
+    await expect(canvas.getByText("Done")).toBeInTheDocument()
     await expect(strip(canvasElement)).toEqual(["done", "done", "done"])
     await expect(
       canvasElement.querySelector("[data-slot=multi-agent-flow-card]"),
@@ -269,60 +269,60 @@ export const Done: Story = {
   },
 }
 
-/* Falhou: abre direto e só na fase que travou, com o agente em vermelho e o seguinte parado. */
+/* Failed: opens right away and only the phase that got stuck, with the agent in red and the next one stopped. */
 export const Failed: Story = {
-  name: "Falhou",
+  name: "Failed",
   args: { status: "failed", phases: failed, duration: 545 },
   play: async ({ canvas, canvasElement }) => {
     const card = canvas.getByRole("button", {
-      name: "Fluxo: Lançamento Sérum C, falhou na etapa 6 de 7",
+      name: "Workflow: Serum C launch, failed at step 6 of 7",
     })
     await expect(card).toHaveAttribute("aria-expanded", "true")
     await expect(strip(canvasElement)).toEqual(["done", "done", "failed"])
     await expect(
       canvasElement.querySelectorAll("[data-slot=plan-phase]"),
     ).toHaveLength(1)
-    await expect(phase(canvasElement, "Mídia")).toHaveAttribute(
+    await expect(phase(canvasElement, "Media")).toHaveAttribute(
       "aria-expanded",
       "true",
     )
     const broken = canvasElement.querySelector(
       "[data-slot=plan-task][data-status=failed]",
     ) as HTMLElement
-    await expect(broken).toHaveTextContent(/perdeu a permissão/)
-    await expect(broken).toHaveTextContent(/falhou$/)
+    await expect(broken).toHaveTextContent(/lost its permission/)
+    await expect(broken).toHaveTextContent(/failed$/)
     await expect(
       canvasElement.querySelector("[data-slot=plan-task][data-status=paused]"),
-    ).toHaveTextContent(/parado$/)
+    ).toHaveTextContent(/stopped$/)
     await userEvent.click(card)
     await waitFor(() =>
       expect(canvasElement.querySelector("[data-slot=plan-phases]")).toBeNull(),
     )
     await userEvent.click(card)
     await waitFor(() =>
-      expect(canvas.getByText(/perdeu a permissão/)).toBeVisible(),
+      expect(canvas.getByText(/lost its permission/)).toBeVisible(),
     )
     card.blur()
   },
 }
 
-/* Interrompido pela pessoa: o selo neutro e a fase em que parou em cinza na faixa. */
+/* Interrupted by the person: the neutral badge and the phase where it stopped in gray on the strip. */
 export const Stopped: Story = {
-  name: "Interrompido",
+  name: "Interrupted",
   args: { status: "stopped", phases: stopped, duration: 330 },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
     await expect(
-      canvas.getByText("Fluxo: Lançamento Sérum C, cancelado na etapa 4 de 7"),
+      canvas.getByText("Workflow: Serum C launch, canceled at step 4 of 7"),
     ).toHaveClass("sr-only")
-    await expect(canvas.getByText("Cancelado")).toBeInTheDocument()
+    await expect(canvas.getByText("Canceled")).toBeInTheDocument()
     await expect(strip(canvasElement)).toEqual(["done", "stopped", "upcoming"])
   },
 }
 
-/* Com movimento reduzido o segmento ativo da faixa para de pulsar; a cor ainda diz qual fase roda. */
+/* With reduced motion the strip's active segment stops pulsing; the color still says which phase is running. */
 export const ReducedMotion: Story = {
-  name: "Faixa parada com movimento reduzido",
+  name: "Strip still with reduced motion",
   decorators: [
     (Story) => (
       <div data-motion="reduce">
@@ -341,9 +341,9 @@ export const ReducedMotion: Story = {
   },
 }
 
-/* Na fila: o cartão com o selo "Na fila" e a faixa vazia; na conversa, a linha fechada, sem brilho. */
+/* Queued: the card with the "Queued" badge and the empty strip; in the conversation, the closed row, without shine. */
 export const Queued: Story = {
-  name: "Na fila",
+  name: "Queued",
   parameters: { width: "row" },
   args: { status: "queued", phases: queued, startedAt: undefined },
   render: (args) => (
@@ -356,15 +356,15 @@ export const Queued: Story = {
     const card = canvas.getByTestId("card")
     await expect(within(card).queryByRole("button")).toBeNull()
     await expect(
-      within(card).getByText("Fluxo: Lançamento Sérum C, na fila, 7 etapas"),
+      within(card).getByText("Workflow: Serum C launch, queued, 7 steps"),
     ).toHaveClass("sr-only")
-    await expect(within(card).getByText("Na fila")).toBeVisible()
+    await expect(within(card).getByText("Queued")).toBeVisible()
     await expect(within(card).getByText("0/7")).toBeVisible()
     await expect(strip(card)).toEqual(["upcoming", "upcoming", "upcoming"])
     const row = within(canvas.getByTestId("row")).getByRole("button")
     await expect(row).toHaveAttribute("aria-expanded", "false")
     await expect(row).toHaveTextContent(
-      /^Na fila: Lançamento Sérum C\(0\/7 etapas\), 0 de 7 etapas/,
+      /^Queued: Serum C launch\(0\/7 steps\), 0 of 7 steps/,
     )
     await expect(row.querySelector("[data-slot=work-row-status]")).toBeNull()
     await expect(
@@ -372,13 +372,13 @@ export const Queued: Story = {
     ).toBeNull()
     await expect(
       row.querySelector("[data-slot=work-row-title]"),
-    ).toHaveAttribute("title", "Na fila: Lançamento Sérum C, 7 etapas")
+    ).toHaveAttribute("title", "Queued: Serum C launch, 7 steps")
   },
 }
 
-/* Na conversa, a linha que terminou vem fechada: a palavra do estado e o tempo total; abre para ver as fases. */
+/* In the conversation, a finished row comes closed: the state word and the total time; open it to see the phases. */
 export const FinishedRows: Story = {
-  name: "Concluído, falhou e interrompido na conversa",
+  name: "Done, failed and interrupted in the conversation",
   parameters: { width: "row" },
   args: { startedAt: undefined },
   render: (args) => (
@@ -408,30 +408,30 @@ export const FinishedRows: Story = {
     for (const row of [done, broken, halted])
       await expect(row).toHaveAttribute("aria-expanded", "false")
     await expect(done).toHaveTextContent(
-      /^Rodou o fluxo Lançamento Sérum C\(7\/7 etapas\), 7 de 7 etapas/,
+      /^Ran the workflow Serum C launch\(7\/7 steps\), 7 of 7 steps/,
     )
     await expect(done).toHaveTextContent(/12\smin\s40\ss/)
     await expect(done?.querySelector("[data-slot=work-row-status]")).toBeNull()
-    await expect(within(broken as HTMLElement).getByText("falhou")).toHaveClass(
+    await expect(within(broken as HTMLElement).getByText("failed")).toHaveClass(
       "text-status-danger-text",
     )
-    await expect(broken).toHaveTextContent(/^Rodar o fluxo/)
+    await expect(broken).toHaveTextContent(/^Run the workflow/)
     await expect(
-      within(halted as HTMLElement).getByText("interrompido"),
+      within(halted as HTMLElement).getByText("interrupted"),
     ).toHaveAttribute("data-tone", "neutral")
     await expect(
       canvasElement.querySelectorAll("[data-slot=work-row-title]")[2],
     ).toHaveAttribute(
       "title",
-      "Rodar o fluxo Lançamento Sérum C, cancelado na etapa 4 de 7",
+      "Run the workflow Serum C launch, canceled at step 4 of 7",
     )
     await userEvent.click(broken as HTMLElement)
     await waitFor(() =>
-      expect(canvas.getByText(/perdeu a permissão/)).toBeVisible(),
+      expect(canvas.getByText(/lost its permission/)).toBeVisible(),
     )
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
-      expect(canvas.queryByText(/perdeu a permissão/)).toBeNull(),
+      expect(canvas.queryByText(/lost its permission/)).toBeNull(),
     )
     ;(broken as HTMLElement).blur()
   },
@@ -439,16 +439,16 @@ export const FinishedRows: Story = {
 
 const showAll = fn()
 
-/* Dois rodando: o da frente, estático, com a contagem e duas bordas atrás; o clique mostra todos. */
+/* Two running: the front one, static, with the count and two edges behind; a click shows all. */
 export const Stacked: Story = {
-  name: "Vários fluxos empilhados",
+  name: "Several stacked workflows",
   render: (args) => (
     <MultiAgentFlowStack
       onShowAll={showAll}
       flows={[
         args,
         {
-          name: "Black Friday de dezembro",
+          name: "December Black Friday",
           phases: [media("running", "queued")],
           startedAt: secondsAgo(40),
           now,
@@ -459,10 +459,10 @@ export const Stacked: Story = {
   play: async ({ canvas, canvasElement }) => {
     showAll.mockClear()
     const card = canvas.getByRole("button", {
-      name: "2 fluxos rodando. Na frente: Lançamento Sérum C, 3 de 7 etapas",
+      name: "2 workflows running. In front: Serum C launch, 3 of 7 steps",
     })
     await expect(card).not.toHaveAttribute("aria-expanded")
-    await expect(card).toHaveTextContent(/\+1 fluxo/)
+    await expect(card).toHaveTextContent(/\+1 workflow/)
     const stack = canvasElement.querySelector(
       "[data-slot=multi-agent-flow-stack]",
     ) as HTMLElement
@@ -477,12 +477,12 @@ export const Stacked: Story = {
     await expect(showAll).toHaveBeenCalledOnce()
     await userEvent.keyboard("{Enter}")
     await expect(showAll).toHaveBeenCalledTimes(2)
-    await expect(canvas.queryByText("escrevendo 4 legendas")).toBeNull()
+    await expect(canvas.queryByText("writing 4 captions")).toBeNull()
     card.blur()
   },
 }
 
-/* A fase que começa a rodar abre sozinha e a que termina recolhe. */
+/* The phase that starts running opens by itself and the one that ends collapses. */
 function NextPhase(props: React.ComponentProps<typeof MultiAgentFlow>) {
   const [moved, setMoved] = React.useState(false)
   React.useEffect(() => {
@@ -502,34 +502,34 @@ function NextPhase(props: React.ComponentProps<typeof MultiAgentFlow>) {
 }
 
 export const NextPhaseStarts: Story = {
-  name: "Próxima fase começa",
+  name: "Next phase starts",
   parameters: { width: "row" },
   render: (args) => <NextPhase {...args} />,
   play: async ({ canvasElement }) => {
-    await expect(phase(canvasElement, "Textos")).toHaveAttribute(
+    await expect(phase(canvasElement, "Copy")).toHaveAttribute(
       "aria-expanded",
       "true",
     )
-    await expect(phase(canvasElement, "Mídia")).toHaveAttribute(
+    await expect(phase(canvasElement, "Media")).toHaveAttribute(
       "aria-expanded",
       "false",
     )
     await waitFor(() =>
-      expect(phase(canvasElement, "Mídia")).toHaveAttribute(
+      expect(phase(canvasElement, "Media")).toHaveAttribute(
         "aria-expanded",
         "true",
       ),
     )
-    await expect(phase(canvasElement, "Textos")).toHaveAttribute(
+    await expect(phase(canvasElement, "Copy")).toHaveAttribute(
       "aria-expanded",
       "false",
     )
   },
 }
 
-/* Em 360px o nome trunca e o resto da linha cabe: contagem, pílula, selo, tempo e faixa. */
+/* At 360px the name truncates and the rest of the row fits: count, pill, badge, time and strip. */
 export const Mobile: Story = {
-  name: "No celular",
+  name: "On a phone",
   parameters: { width: "phone" },
   render: (args) => (
     <div className="grid gap-3">
@@ -537,7 +537,7 @@ export const Mobile: Story = {
         flows={[
           args,
           {
-            name: "Black Friday de dezembro",
+            name: "December Black Friday",
             phases: [media("running", "queued")],
           },
         ]}
@@ -551,8 +551,8 @@ export const Mobile: Story = {
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("+1 fluxo")).toBeVisible()
-    await expect(canvas.getByText("Concluído")).toBeVisible()
+    await expect(canvas.getByText("+1 workflow")).toBeVisible()
+    await expect(canvas.getByText("Done")).toBeVisible()
     for (const card of canvasElement.querySelectorAll<HTMLElement>(
       "[data-slot=multi-agent-flow-card]",
     )) {

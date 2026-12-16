@@ -14,7 +14,7 @@ const now = "2026-12-12T15:00:00-03:00"
 const instagram = {
   name: "Instagram",
   icon: IconBrandInstagram,
-  directLabel: "Mandar no direct",
+  directLabel: "Send a DM",
 }
 
 const comments: ReplyItem[] = [
@@ -23,59 +23,59 @@ const comments: ReplyItem[] = [
     platform: instagram,
     author: "@mari.souza",
     postedAt: "2026-12-12T14:48:00-03:00",
-    intent: "reclamação",
+    intent: "complaint",
     intentTone: "negative",
-    comment: "Meu kit chegou sem o sérum.",
+    comment: "My kit arrived without the serum.",
     reply:
-      "Oi, Mari! Sentimos muito. Já te chamamos no direct para enviar o sérum hoje.",
+      "Hi, Mari! We're so sorry. We've messaged you in DMs to send the serum today.",
   },
   {
     id: "carol",
     platform: instagram,
     author: "@carol.lima",
     postedAt: "2026-12-12T14:40:00-03:00",
-    intent: "dúvida de preço",
-    comment: "Quanto tá o kit? Vem com nécessaire?",
+    intent: "price question",
+    comment: "How much is the kit? Does it come with the pouch?",
     reply:
-      "Oi, Carol! O Kit Natal sai por R$ 189,90 e já vem com a nécessaire. O link está na bio.",
+      "Hi, Carol! The Holiday Kit is $189.90 and already comes with the pouch. The link is in the bio.",
   },
   {
     id: "bia",
     platform: instagram,
     author: "@bia.ferraz",
     postedAt: "2026-12-12T14:26:00-03:00",
-    intent: "reação ao produto",
+    intent: "product reaction",
     intentTone: "negative",
-    comment: "Tive alergia com o sérum, meu rosto ficou todo vermelho.",
+    comment: "I had an allergic reaction to the serum, my face turned all red.",
   },
   {
-    id: "joao",
+    id: "john",
     platform: instagram,
-    author: "@joao.pedro",
+    author: "@john.peter",
     postedAt: "2026-12-12T14:00:00-03:00",
-    intent: "dúvida",
-    comment: "Vocês testam em animais?",
+    intent: "question",
+    comment: "Do you test on animals?",
     status: "queued",
     reply:
-      "Oi, João! Não testamos em animais, e todos os produtos Lumi são veganos.",
+      "Hi, John! We don't test on animals, and all Lumi products are vegan.",
   },
 ]
 
 const filters: QueueFilter[] = [
-  { value: "all", label: "Todos" },
+  { value: "all", label: "All" },
   {
     value: "negative",
-    label: "Negativos",
+    label: "Negative",
     match: (item) => item.intentTone === "negative",
   },
   {
     value: "questions",
-    label: "Perguntas",
-    match: (item) => item.intent.startsWith("dúvida"),
+    label: "Questions",
+    match: (item) => item.intent.startsWith("question"),
   },
   {
     value: "open",
-    label: "Sem resposta",
+    label: "No answer",
     match: (item) => !item.status || item.status === "suggested",
   },
 ]
@@ -105,7 +105,8 @@ export default function ReplyQueueDemo() {
   const act = (action: ReplyAction, item: ReplyItem) => {
     const status = nextStatus[action]
     if (!status) return
-    const note = action === "forward" ? "Júlia, do SAC, foi avisada" : undefined
+    const note =
+      action === "forward" ? "Julia from customer care was notified" : undefined
     update(item.id, { status, note })
   }
 
@@ -135,12 +136,12 @@ export default function ReplyQueueDemo() {
 
   return (
     <PendingRequests
-      title="4 comentários novos"
-      summary="2 precisam de atenção"
+      title="4 new comments"
+      summary="2 need attention"
       items={items}
       filters={filters}
       now={now}
-      sensitiveHint="O Community manager não sugere resposta para saúde, ameaça ou dado pessoal."
+      sensitiveHint="Community manager doesn't suggest replies about health, threats or personal data."
       onAction={act}
       onReplyChange={(id, reply) => update(id, { reply })}
       onApproveAll={approveAll}

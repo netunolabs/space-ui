@@ -12,8 +12,8 @@ import { UserMessage } from "@/components/ui/ai-chat/user-message"
 import { Button } from "@/components/ui/button"
 
 const field = {
-  label: "Mensagem para Revisor de textos",
-  placeholder: "Cole um texto para revisar…",
+  label: "Message to Copy editor",
+  placeholder: "Paste a text to review…",
 }
 
 export default function ChatScreenShortArea() {
@@ -26,7 +26,7 @@ export default function ChatScreenShortArea() {
   return (
     <div className="grid w-full max-w-xl justify-items-start gap-3">
       <Button size="compact" variant="outline" onClick={() => setShort(!short)}>
-        {short ? "Esticar para 520px" : "Encolher para 380px"}
+        {short ? "Stretch to 520px" : "Shrink to 380px"}
       </Button>
       <div
         className={cn(
@@ -37,7 +37,7 @@ export default function ChatScreenShortArea() {
         <ChatScreen
           pageShortcuts={false}
           header={
-            <AgentHeader agent={{ name: "Revisor de textos", hue: "aurora" }} />
+            <AgentHeader agent={{ name: "Copy editor", hue: "aurora" }} />
           }
           composer={({ compact }) =>
             compact ? (
@@ -59,12 +59,12 @@ export default function ChatScreenShortArea() {
             )
           }
         >
-          <ConversationColumn label="Conversa com Revisor de textos">
-            <UserMessage text="Revisa a bio nova do Instagram?" />
-            <AgentMessage agentName="Revisor de textos">
+          <ConversationColumn label="Conversation with Copy editor">
+            <UserMessage text="Can you review the new Instagram bio?" />
+            <AgentMessage agentName="Copy editor">
               <p>
-                Tirei o “à partir” e encurtei para 148 caracteres, que cabem sem
-                o “mais” no celular.
+                I fixed the “it's” that should be “its” and cut it to 148
+                characters, which fit without the “more” on phones.
               </p>
             </AgentMessage>
           </ConversationColumn>

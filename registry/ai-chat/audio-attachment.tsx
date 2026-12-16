@@ -29,13 +29,13 @@ const SEEK_STEP = 5
 type AudioSpeed = (typeof SPEEDS)[number]
 
 type AudioTranscriptLine = {
-  /** Em segundos, desde o começo do áudio. */
+  /** In seconds, from the start of the audio. */
   start: number
   text: string
 }
 
 type AudioAttachmentHandle = {
-  /** Leva o áudio a um ponto, como o "em 0:18" que o agente cita. */
+  /** Takes the audio to a point, such as the "at 0:18" the agent quotes. */
   seek: (seconds: number, options?: { play?: boolean }) => void
 }
 
@@ -46,9 +46,9 @@ type AudioAttachmentProps = Omit<
   Pick<AudioWaveformProps, "peaks"> & {
     ref?: React.Ref<AudioAttachmentHandle>
     src?: string
-    /** Em segundos, a duração que o envio mediu. */
+    /** In seconds, the duration measured on upload. */
     duration: number
-    /** O texto alternativo do áudio, em trechos com o tempo de cada um. */
+    /** The text alternative of the audio, in passages with the time of each one. */
     transcript?: AudioTranscriptLine[]
     transcribing?: boolean
     transcriptOpen?: boolean
@@ -71,7 +71,7 @@ function usePlayer(
   React.useEffect(() => {
     if (audio.current) audio.current.playbackRate = speed
   }, [speed])
-  /* O erro de antes da hidratação não passa pelo onError: o player confere ao montar. */
+  /* An error before hydration doesn't reach onError: the player checks when it mounts. */
   React.useEffect(() => {
     if (audio.current?.error) setFailed(true)
   }, [])
@@ -82,7 +82,7 @@ function usePlayer(
     setTime(next)
     if (audio.current) audio.current.currentTime = next
   }
-  /* Sem arquivo, o play() do navegador dispara o evento play e o botão fingiria tocar. */
+  /* Without a file, the browser's play() fires the play event and the button would pretend to play. */
   const play = () => {
     const element = audio.current
     if (!element || !playable) return
@@ -148,12 +148,12 @@ function Track({
     <div
       role="slider"
       tabIndex={failed ? undefined : 0}
-      aria-label="Posição no áudio"
+      aria-label="Audio position"
       aria-disabled={failed || undefined}
       aria-valuemin={0}
       aria-valuemax={Math.round(duration)}
       aria-valuenow={Math.round(player.time)}
-      aria-valuetext={`${formatClock(player.time)} de ${formatClock(duration)}`}
+      aria-valuetext={`${formatClock(player.time)} of ${formatClock(duration)}`}
       className="min-w-0 flex-1 cursor-pointer touch-none rounded-sm outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-disabled:cursor-default"
       onKeyDown={onKeyDown}
       onPointerDown={(event) => {
@@ -198,7 +198,7 @@ function Transcript({
           stroke={1.75}
           className="size-3 transition-transform duration-150 reduced-motion:transition-none"
         />
-        Transcrição
+        Transcript
       </CollapsibleTrigger>
       <CollapsiblePanel className="mt-1 grid w-80 max-w-full gap-0.5">
         {lines.map((line, index) => (
@@ -224,13 +224,13 @@ function Transcript({
   )
 }
 
-/* O áudio que não carregou troca a hora e a velocidade pelo aviso à vista; o Tocar desligado diz o motivo. */
+/* Audio that didn't load swaps the time and the speed for a visible notice; the disabled Play says why. */
 function PlayerEnd({ player, duration }: { player: Player; duration: number }) {
   if (player.failed)
     return (
       <span className="inline-flex items-center gap-1 pr-1 text-xs whitespace-nowrap text-status-danger-text">
         <IconAlertCircle aria-hidden="true" stroke={1.75} className="size-3" />
-        Não carregou
+        Didn't load
       </span>
     )
   return (
@@ -247,14 +247,14 @@ function PlayerEnd({ player, duration }: { player: Player; duration: number }) {
         className="h-5 min-w-8 rounded-sm bg-surface-recessed px-1 text-muted-foreground tabular-nums hover:bg-state-active"
         onClick={player.cycleSpeed}
       >
-        <span className="sr-only">Velocidade</span>
+        <span className="sr-only">Speed</span>
         {`${formatNumber(player.speed)}x`}
       </Button>
     </>
   )
 }
 
-/* O erro no meio do uso tira do Tab a velocidade, a barra e as linhas: o foco que estava nelas vai ao Tocar, que diz o motivo. */
+/* An error midway takes the speed, the bar and the lines out of Tab: the focus that was on them goes to Play, which says why. */
 function useFailureFocus(failed: boolean) {
   const box = React.useRef<HTMLDivElement>(null)
   const toggle = React.useRef<HTMLButtonElement>(null)
@@ -274,12 +274,12 @@ function useFailureFocus(failed: boolean) {
 }
 
 function offReason(failed: boolean, src?: string) {
-  if (failed) return "Não deu para carregar o áudio"
-  if (!src) return "O áudio ainda não está disponível"
+  if (failed) return "The audio couldn't load"
+  if (!src) return "The audio is not available yet"
   return undefined
 }
 
-/* O áudio numa mensagem enviada: player, velocidade e a transcrição, que é o texto alternativo. */
+/* The audio in a sent message: player, speed and the transcript, which is the text alternative. */
 function AudioAttachment({
   ref,
   src,
@@ -323,7 +323,7 @@ function AudioAttachment({
         <IconAction
           ref={focus.toggle}
           size="xs"
-          label={player.playing ? "Pausar áudio" : "Tocar áudio"}
+          label={player.playing ? "Pause audio" : "Play audio"}
           icon={player.playing ? IconPlayerPauseFilled : IconPlayerPlayFilled}
           className="text-foreground"
           iconClassName="size-3.5"
@@ -344,7 +344,7 @@ function AudioAttachment({
       ) : (
         transcribing && (
           <p role="status" className="mt-1.5 text-xs">
-            <ShineText>Transcrevendo…</ShineText>
+            <ShineText>Transcribing…</ShineText>
           </p>
         )
       )}
@@ -360,7 +360,7 @@ type AudioTimeLinkProps = Omit<
   onSeek: (seconds: number) => void
 }
 
-/* O tempo que o agente cita na resposta ("em 0:18"): leva o player até ele. */
+/* The time the agent quotes in the reply ("at 0:18"): takes the player to it. */
 function AudioTimeLink({
   seconds,
   onSeek,
@@ -374,7 +374,7 @@ function AudioTimeLink({
       onClick={() => onSeek(seconds)}
       {...props}
     >
-      <span className="sr-only">Ouvir a partir de</span>
+      <span className="sr-only">Listen from</span>
       {formatClock(seconds)}
     </button>
   )

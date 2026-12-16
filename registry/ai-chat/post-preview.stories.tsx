@@ -20,36 +20,36 @@ import { PostPreview } from "./post-preview"
 const [canyon, , springs, peak, , , , arch] = sampleImages
 
 const carousel: MediaItem[] = [
-  { src: peak.src, alt: "Foto 1 do Kit Natal" },
-  { src: canyon.src, alt: "Foto 2 do Kit Natal" },
-  { src: arch.src, alt: "Foto 3 do Kit Natal" },
+  { src: peak.src, alt: "Holiday Kit photo 1" },
+  { src: canyon.src, alt: "Holiday Kit photo 2" },
+  { src: arch.src, alt: "Holiday Kit photo 3" },
 ]
 
 const caption =
-  "Presente que cuida de quem você ama. Kit Natal Lumi com entrega em 2 dias úteis. #presentedenatal #skincare"
+  "A gift that cares for those you love. Lumi Holiday Kit, arriving in 2 business days. #holidaygift #skincare"
 
 const longCaption = [
-  "Presente que cuida de quem você ama. O Kit Natal Lumi traz sérum facial, hidratante e máscara de argila numa caixa pronta para presentear, com laço e cartão escrito à mão.",
-  "O sérum tem vitamina C e niacinamida e deixa a pele com viço já na primeira semana. Use de manhã, antes do protetor solar, com duas ou três gotas no rosto limpo.",
-  "O hidratante é leve, sem perfume, e funciona para pele mista e oleosa. Aplique de manhã e à noite, em movimentos de baixo para cima.",
-  "A máscara de argila verde limpa os poros e controla a oleosidade. Use uma ou duas vezes por semana, deixe agir por dez minutos e enxágue com água morna.",
-  "Tudo vegano, sem parabenos e testado por dermatologistas. As embalagens são recicláveis e a caixa do kit vira porta-joias.",
-  "Entrega em 2 dias úteis nas capitais e frete grátis acima de R$ 150. Pedidos até 20 de dezembro chegam antes do Natal em todo o Sudeste.",
-  "Quer montar o seu? No site dá para trocar o hidratante pelo protetor com cor ou pela água micelar, sem pagar a mais. E se a pessoa preferir outro presente, a troca é grátis até 15 de janeiro.",
-  "Para presentear a equipe, temos desconto progressivo a partir de 5 kits e cartão personalizado com a sua mensagem. Fale com a gente pelo direct ou pelo WhatsApp do link na bio.",
-  "Conta pra gente nos comentários: para quem você daria o Kit Natal Lumi? Vamos sortear 3 kits entre quem marcar duas amigas até domingo, 20 de dezembro. O resultado sai na segunda, 21, aqui no perfil, e a gente chama as ganhadoras pelo direct.",
-  "Regulamento completo no link da bio. Sorteio válido para todo o Brasil, para maiores de 18 anos que sigam @lumicosmeticos. Não pedimos senha nem pagamento para entregar prêmios.",
-  "Dica da nossa dermatologista: no calor, prefira texturas em gel e reaplique o protetor a cada duas horas, mesmo em dias nublados. O sérum entra antes do protetor, nunca depois, e a máscara fica para a noite, longe do sol.",
-  "E para quem pergunta todo ano: sim, o kit chega embrulhado, com nota fiscal separada e sem preço à vista. Dá para mandar direto para a casa de quem vai ganhar, com o cartão escrito do jeito que você quiser.",
-  "#presentedenatal #skincare #kitnatal #cuidadoscomapele #skincarebrasil #vitaminac #presentesdenatal #belezanatural #lumicosmeticos",
+  "A gift that cares for those you love. The Lumi Holiday Kit brings facial serum, moisturizer and a clay mask in a box ready to give, with a bow and a handwritten card.",
+  "The serum has vitamin C and niacinamide and leaves the skin glowing within the first week. Use it in the morning, before sunscreen, with two or three drops on a clean face.",
+  "The moisturizer is light, fragrance-free and works for combination and oily skin. Apply it in the morning and at night, with upward strokes.",
+  "The green clay mask clears the pores and controls oil. Use it once or twice a week, leave it on for ten minutes and rinse with lukewarm water.",
+  "All vegan, paraben-free and dermatologist-tested. The packaging is recyclable and the kit's box becomes a jewelry box.",
+  "Delivery in 2 business days to state capitals and free shipping above $150. Orders placed by December 20 arrive before the holidays across the Southeast.",
+  "Want to build your own? On the site you can swap the moisturizer for the tinted sunscreen or the micellar water at no extra cost. And if they'd rather have another gift, exchanges are free until January 15.",
+  "To gift your team, we have progressive discounts from 5 kits and a personalized card with your message. Talk to us by direct message or on the WhatsApp link in the bio.",
+  "Tell us in the comments: who would you give the Lumi Holiday Kit to? We'll give away 3 kits among those who tag two friends by Sunday, December 20. Results come out on Monday, the 21st, here on the profile, and we'll message the winners.",
+  "Full rules at the link in the bio. Giveaway valid throughout Brazil, for people over 18 who follow @lumicosmetics. We never ask for a password or payment to deliver prizes.",
+  "A tip from our dermatologist: in hot weather, choose gel textures and reapply sunscreen every two hours, even on cloudy days. The serum goes on before the sunscreen, never after, and the mask is for the night.",
+  "And for those who ask every year: yes, the kit arrives gift-wrapped, with a separate invoice and no price in sight. You can send it straight to the recipient's home, with the card written exactly the way you want.",
+  "#holidaygift #skincare #holidaykit #skincareroutine #skincarebrazil #vitaminc #holidaygifts #naturalbeauty #lumicosmetics",
 ].join("\n\n")
 
-/* A amostra do pico tem a moldura escura da pintura: o quadro do carrossel corta 4% de cada lado, como o protótipo. */
+/* The peak sample has the painting's dark frame: the carousel crops 4% on each side, as in the prototype. */
 const cropCarousel =
   "[&_[data-slot=carousel-item]]:overflow-hidden [&_[data-slot=carousel-item]_img]:scale-108"
 
 const meta = {
-  title: "AI Chat/Mídia/Prévia de post",
+  title: "AI Chat/Media/Post preview",
   component: PostPreview,
   tags: ["autodocs"],
   decorators: [
@@ -60,10 +60,10 @@ const meta = {
     ),
   ],
   args: {
-    handle: "lumicosmeticos",
+    handle: "lumicosmetics",
     media: carousel,
     defaultCaption: caption,
-    bestTime: "sex, 18h",
+    bestTime: "Fri, 18:00",
     onApprove: fn(),
     onSchedule: fn(),
     onPublishNow: fn(),
@@ -87,25 +87,25 @@ const viewportOf = (root: HTMLElement) =>
   root.querySelector<HTMLElement>('[data-slot="carousel-viewport"]')
 
 async function openedViewer() {
-  const dialog = await screen.findByRole("dialog", { name: "Mídia do post" })
+  const dialog = await screen.findByRole("dialog", { name: "Post media" })
   await waitFor(() => expect(dialog).toBeVisible())
   return within(dialog)
 }
 
 export const Draft: Story = {
-  name: "Rascunho",
+  name: "Draft",
   play: async ({ canvas, canvasElement, args }) => {
     await expect(
       canvas.getByRole("article", {
-        name: "Prévia do post no Instagram de @lumicosmeticos",
+        name: "Preview of the Instagram post by @lumicosmetics",
       }),
     ).toBeVisible()
     await expect(
       canvasElement.querySelector('[data-slot="status-dot"]'),
     ).toBeNull()
-    const formats = canvas.getByRole("radiogroup", { name: "Formato do post" })
+    const formats = canvas.getByRole("radiogroup", { name: "Post format" })
     const feed = within(formats).getByRole("radio", { name: "Feed" })
-    const carousel = within(formats).getByRole("radio", { name: "Carrossel" })
+    const carousel = within(formats).getByRole("radio", { name: "Carousel" })
     await expect(carousel).toBeChecked()
     await userEvent.click(feed)
     await expect(feed).toBeChecked()
@@ -122,204 +122,196 @@ export const Draft: Story = {
     await userEvent.keyboard("{ArrowLeft}")
     await expect(args.onFormatChange).toHaveBeenLastCalledWith("carousel")
     await expect(mediaOf(canvasElement)?.style.aspectRatio).toBe("4 / 5")
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Próxima imagem" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Next image" }))
     await expect(canvas.getByText("2/3")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Imagem anterior" }),
+      canvas.getByRole("button", { name: "Previous image" }),
     )
     await expect(canvas.getByText("1/3")).toBeVisible()
     await waitFor(() => expect(viewportOf(canvasElement)?.scrollLeft).toBe(0))
     const viewport = viewportOf(canvasElement) as HTMLElement
-    /* A mola da seta anterior pode ainda estar assentando e desfaz uma rolagem feita durante ela. */
+    /* The spring of the previous arrow may still be settling, and it undoes a scroll made meanwhile. */
     await waitFor(() => {
       viewport.scrollTo({ left: viewport.clientWidth, behavior: "instant" })
       expect(canvas.getByText("2/3")).toBeVisible()
     })
     await userEvent.click(
-      canvas.getByRole("button", { name: "Imagem anterior" }),
+      canvas.getByRole("button", { name: "Previous image" }),
     )
     await expect(canvas.getByText("1/3")).toBeVisible()
     await waitFor(() => expect(viewport.scrollLeft).toBe(0))
-    await expect(canvas.getByText(/107\/2\.200 caracteres/)).toBeVisible()
-    await expect(
-      canvas.getByText(/2 hashtags · texto alternativo ok/),
-    ).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Aprovar" }))
+    await expect(canvas.getByText(/107\/2,200 characters/)).toBeVisible()
+    await expect(canvas.getByText(/2 hashtags · alt text OK/)).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Approve" }))
     await expect(args.onApprove).toHaveBeenCalledOnce()
   },
 }
 
 export const Editing: Story = {
-  name: "Editando a legenda",
+  name: "Editing the caption",
   args: { defaultEditing: true },
   play: async ({ canvas, args }) => {
-    const field = canvas.getByRole("textbox", { name: "Legenda do post" })
+    const field = canvas.getByRole("textbox", { name: "Post caption" })
     await waitFor(() => expect(field).toHaveFocus())
-    await expect(canvas.getByText("107/2.200")).toBeVisible()
-    await userEvent.type(field, " Corre!")
-    await expect(canvas.getByText("114/2.200")).toBeVisible()
+    await expect(canvas.getByText("107/2,200")).toBeVisible()
+    await userEvent.type(field, " Hurry!")
+    await expect(canvas.getByText("114/2,200")).toBeVisible()
     await userEvent.keyboard("{Control>}{Enter}{/Control}")
-    await expect(args.onCaptionChange).toHaveBeenCalledWith(`${caption} Corre!`)
-    const edit = canvas.getByRole("button", { name: "Editar legenda" })
+    await expect(args.onCaptionChange).toHaveBeenCalledWith(`${caption} Hurry!`)
+    const edit = canvas.getByRole("button", { name: "Edit caption" })
     await waitFor(() => expect(edit).toHaveFocus())
-    await expect(canvas.getByText(/Corre!/)).toBeVisible()
+    await expect(canvas.getByText(/Hurry!/)).toBeVisible()
     await userEvent.click(edit)
     await userEvent.type(
-      canvas.getByRole("textbox", { name: "Legenda do post" }),
-      " Rascunho perdido",
+      canvas.getByRole("textbox", { name: "Post caption" }),
+      " Lost draft",
     )
     await userEvent.keyboard("{Escape}")
-    await expect(canvas.queryByText(/Rascunho perdido/)).toBeNull()
+    await expect(canvas.queryByText(/Lost draft/)).toBeNull()
     await waitFor(() =>
       expect(
-        canvas.getByRole("button", { name: "Editar legenda" }),
+        canvas.getByRole("button", { name: "Edit caption" }),
       ).toHaveFocus(),
     )
     await userEvent.keyboard("{Enter}")
     await userEvent.type(
-      canvas.getByRole("textbox", { name: "Legenda do post" }),
-      " Já!",
+      canvas.getByRole("textbox", { name: "Post caption" }),
+      " Now!",
     )
     await userEvent.keyboard("{Meta>}{Enter}{/Meta}")
     await expect(args.onCaptionChange).toHaveBeenLastCalledWith(
-      `${caption} Corre! Já!`,
+      `${caption} Hurry! Now!`,
     )
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Editar legenda" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Edit caption" }))
   },
 }
 
 export const OverLimit: Story = {
-  name: "Acima do limite de caracteres",
+  name: "Over the character limit",
   args: {
-    media: [{ src: canyon.src, alt: "Kit Natal sobre a mesa" }],
+    media: [{ src: canyon.src, alt: "Holiday Kit on the table" }],
     defaultCaption: longCaption,
     bestTime: undefined,
   },
   play: async ({ canvas, canvasElement }) => {
     const note =
-      "Passou 41 caracteres do limite do Instagram. Corte para poder aprovar."
-    const approve = canvas.getByRole("button", { name: "Aprovar" })
+      "Goes 41 characters over the limit for Instagram. Trim it to approve."
+    const approve = canvas.getByRole("button", { name: "Approve" })
     await expect(approve).toHaveAttribute("aria-disabled", "true")
     await expect(approve).toHaveAccessibleDescription(note)
     await expect(canvas.getByText(note)).toBeVisible()
-    await expect(canvas.getByText("2.241/2.200 caracteres")).toBeVisible()
-    await expect(canvas.queryByText(/#lumicosmeticos/)).toBeNull()
+    await expect(canvas.getByText("2,241/2,200 characters")).toBeVisible()
+    await expect(canvas.queryByText(/#lumicosmetics/)).toBeNull()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Ler mais da legenda" }),
+      canvas.getByRole("button", { name: "Read more of the caption" }),
     )
-    await expect(canvas.getByText("#lumicosmeticos")).toBeVisible()
+    await expect(canvas.getByText("#lumicosmetics")).toBeVisible()
     await expect(
       canvasElement.querySelector('[data-slot="post-caption"]'),
     ).toHaveFocus()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Editar legenda" }),
-    )
-    const field = canvas.getByRole("textbox", { name: "Legenda do post" })
+    await userEvent.click(canvas.getByRole("button", { name: "Edit caption" }))
+    const field = canvas.getByRole("textbox", { name: "Post caption" })
     const live = () =>
       canvasElement.querySelector(
         '[data-slot="post-caption-editor"] [data-slot=announcer]',
       )
     await userEvent.clear(field)
-    await waitFor(() => expect(live()).toHaveTextContent("Voltou ao limite"))
+    await waitFor(() =>
+      expect(live()).toHaveTextContent("Back within the limit"),
+    )
     await userEvent.paste(longCaption)
     await waitFor(() =>
-      expect(live()).toHaveTextContent("Passou do limite em 41 caracteres"),
+      expect(live()).toHaveTextContent("Over the limit by 41 characters"),
     )
-    await expect(canvas.getByText("2.241/2.200")).toBeVisible()
+    await expect(canvas.getByText("2,241/2,200")).toBeVisible()
     await userEvent.keyboard("{Escape}")
     await expect(
-      canvas.getByRole("button", { name: "Aprovar" }),
+      canvas.getByRole("button", { name: "Approve" }),
     ).toHaveAttribute("aria-disabled", "true")
   },
 }
 
 export const MissingAlt: Story = {
-  name: "Sem texto alternativo",
+  name: "No alt text",
   args: { media: [{ src: arch.src, alt: "" }] },
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByText("Sem texto alternativo")).toBeVisible()
-    await expect(canvas.queryByText(/texto alternativo ok/)).toBeNull()
+    await expect(canvas.getByText("No alt text")).toBeVisible()
+    await expect(canvas.queryByText(/alt text OK/)).toBeNull()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Escrever texto alternativo" }),
+      canvas.getByRole("button", { name: "Write alt text" }),
     )
     await expect(args.onWriteAlt).toHaveBeenCalledOnce()
   },
 }
 
 export const Pending: Story = {
-  name: "Aguardando aprovação",
+  name: "Waiting for approval",
   args: {
     status: "pending",
-    note: "Publica agora no Instagram de @lumicosmeticos, para 48,2 mil seguidores.",
+    note: "Publishes now on Instagram @lumicosmetics, to 48.2K followers.",
   },
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByText("Aguardando aprovação")).toBeVisible()
+    await expect(canvas.getByText("Waiting for approval")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Aprovar e publicar" }),
+      canvas.getByRole("button", { name: "Approve and publish" }),
     )
     await expect(args.onApprove).toHaveBeenCalledOnce()
-    await userEvent.click(canvas.getByRole("button", { name: "Pedir ajuste" }))
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Request changes" }),
+    )
     await expect(args.onRequestChanges).toHaveBeenCalledOnce()
-    const more = canvas.getByRole("button", { name: "Mais ações do post" })
+    const more = canvas.getByRole("button", { name: "More post actions" })
     await userEvent.click(more)
     const download = await screen.findByRole("menuitem", {
-      name: "Baixar mídia",
+      name: "Download media",
     })
     await waitFor(() => expect(download).toBeVisible())
     await expect(
-      screen.queryByRole("menuitem", { name: "Pedir ajuste" }),
+      screen.queryByRole("menuitem", { name: "Request changes" }),
     ).toBeNull()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     await expect(
-      canvas.queryByRole("button", { name: "Editar legenda" }),
+      canvas.queryByRole("button", { name: "Edit caption" }),
     ).toBeNull()
   },
 }
 
 export const Approved: Story = {
-  name: "Aprovado",
+  name: "Approved",
   args: {
     status: "approved",
-    media: [{ src: canyon.src, alt: "Kit Natal sobre a mesa" }],
-    note: "Aprovado por você hoje às 14:32. Falta escolher quando publicar.",
+    media: [{ src: canyon.src, alt: "Holiday Kit on the table" }],
+    note: "Approved by you today at 14:32. You still need to choose when to publish.",
   },
   play: async ({ canvas, args }) => {
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
-    await expect(canvas.getByText("Aprovado")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Agendar" }))
+    await expect(canvas.getByText("Approved")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Schedule" }))
     await expect(args.onSchedule).toHaveBeenCalledOnce()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Publicar agora" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Publish now" }))
     await expect(args.onPublishNow).toHaveBeenCalledOnce()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Copiar legenda" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Copy caption" }))
     await expect(write).toHaveBeenCalledWith(caption)
     await expect(
-      await canvas.findByRole("button", { name: "Legenda copiada" }),
+      await canvas.findByRole("button", { name: "Caption copied" }),
     ).toBeVisible()
     write.mockRestore()
   },
 }
 
 export const Scheduled: Story = {
-  name: "Agendado",
+  name: "Scheduled",
   args: {
     status: "scheduled",
     scheduledAt: "2026-12-11T18:00:00-03:00",
-    note: "Sai sex, 11 dez, às 18:00 (horário de Brasília). Dá para mudar até 17:45.",
+    note: "Goes out Fri, Dec 11, at 18:00 (Brasília time). You can change it until 17:45.",
   },
   play: async ({ canvas, canvasElement, args }) => {
     await expect(
-      canvas.getByText("Agendado · sex, 11 dez, 18:00"),
+      canvas.getByText("Scheduled · Fri, Dec 11, 18:00"),
     ).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Mudar horário" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Change time" }))
     await expect(args.onSchedule).toHaveBeenCalledOnce()
     viewportOf(canvasElement)?.focus()
     await userEvent.keyboard("{ArrowRight}")
@@ -336,9 +328,9 @@ export const Scheduled: Story = {
   },
 }
 
-/* Com o foco no viewport, o anel vem do ::after da moldura, desenhado por cima das fotos. */
+/* With the focus on the viewport, the ring comes from the frame's ::after, drawn on top of the photos. */
 export const MediaFocusRing: Story = {
-  name: "Anel de foco por cima das fotos",
+  name: "Focus ring on top of the photos",
   play: async ({ canvasElement }) => {
     const frame = mediaOf(canvasElement) as HTMLElement
     const ring = () => getComputedStyle(frame, "::after").boxShadow
@@ -354,57 +346,57 @@ export const MediaFocusRing: Story = {
 }
 
 export const Published: Story = {
-  name: "Publicado com as primeiras métricas",
+  name: "Published with the first metrics",
   args: {
     status: "published",
-    media: [{ src: springs.src, alt: "Kit Natal com vapor e luz suave" }],
+    media: [{ src: springs.src, alt: "Holiday Kit with steam and soft light" }],
     now: "2026-12-11T14:00:00-03:00",
     publishedAt: "2026-12-11T12:00:00-03:00",
     updatedAt: "2026-12-11T13:40:00-03:00",
     metrics: [
-      { label: "curtidas", value: 1200 },
-      { label: "comentários", value: 86 },
-      { label: "salvamentos", value: 14 },
-      { label: "de alcance", value: 9800 },
+      { label: "likes", value: 1200 },
+      { label: "comments", value: 86 },
+      { label: "saves", value: 14 },
+      { label: "reach", value: 9800 },
     ],
-    postUrl: "https://www.instagram.com/lumicosmeticos/",
+    postUrl: "https://www.instagram.com/lumicosmetics/",
   },
   play: async ({ canvas, canvasElement, args }) => {
     await expect(
       canvasElement.querySelector('[data-slot="status-label"]'),
-    ).toHaveTextContent("Publicado")
-    await expect(canvas.getByText("1,2 mil")).toBeVisible()
-    await expect(canvas.getByText("9,8 mil")).toBeVisible()
-    await expect(canvas.getByText(/há 20/)).toBeVisible()
+    ).toHaveTextContent("Published")
+    await expect(canvas.getByText("1.2K")).toBeVisible()
+    await expect(canvas.getByText("9.8K")).toBeVisible()
+    await expect(canvas.getByText(/20 min ago/)).toBeVisible()
     const link = canvas.getByRole("link", {
-      name: "Ver no Instagram (abre numa aba nova)",
+      name: "View on Instagram (opens in a new tab)",
     })
     await expect(link).toHaveAttribute("target", "_blank")
     await expect(link).toHaveAttribute("rel", "noopener noreferrer")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Mais ações do post" }),
+      canvas.getByRole("button", { name: "More post actions" }),
     )
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Baixar mídia" }),
+      await screen.findByRole("menuitem", { name: "Download media" }),
     )
     await expect(args.onDownloadMedia).toHaveBeenCalledOnce()
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     await userEvent.click(
-      canvas.getByRole("button", { name: "Mais ações do post" }),
+      canvas.getByRole("button", { name: "More post actions" }),
     )
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Abrir no painel" }),
+      await screen.findByRole("menuitem", { name: "Open in the panel" }),
     )
     await expect(args.onOpenPanel).toHaveBeenCalledOnce()
   },
 }
 
-/* Um `postUrl` que não é da web, como `javascript:`, não vira o botão de ver na rede. */
+/* A `postUrl` that isn't a web address, such as `javascript:`, doesn't become the button to view it on the network. */
 export const PublishedUnsafeUrl: Story = {
-  name: "Publicado com endereço inseguro",
+  name: "Published with an unsafe address",
   args: {
     status: "published",
-    media: [{ src: springs.src, alt: "Kit Natal com vapor e luz suave" }],
+    media: [{ src: springs.src, alt: "Holiday Kit with steam and soft light" }],
     now: "2026-12-11T14:00:00-03:00",
     publishedAt: "2026-12-11T12:00:00-03:00",
     postUrl: "javascript:alert(1)",
@@ -412,130 +404,132 @@ export const PublishedUnsafeUrl: Story = {
   play: async ({ canvas, canvasElement }) => {
     await expect(
       canvasElement.querySelector('[data-slot="status-label"]'),
-    ).toHaveTextContent("Publicado")
-    await expect(canvas.queryByRole("link", { name: /Ver no/ })).toBeNull()
-    await expect(canvas.queryByText(/Ver no/)).toBeNull()
+    ).toHaveTextContent("Published")
+    await expect(canvas.queryByRole("link", { name: /View on/ })).toBeNull()
+    await expect(canvas.queryByText(/View on/)).toBeNull()
   },
 }
 
-/* A aba nova vem do host, como no ChatProseLink: o link do próprio app abre ali, sem o ícone nem o aviso. */
+/* The new tab comes from the host, as in ChatProseLink: the app's own link opens in place, with no icon or notice. */
 export const PublishedOwnLink: Story = {
-  name: "Publicado com link do próprio app",
+  name: "Published with a link to the app itself",
   args: {
     status: "published",
-    media: [{ src: springs.src, alt: "Kit Natal com vapor e luz suave" }],
+    media: [{ src: springs.src, alt: "Holiday Kit with steam and soft light" }],
     now: "2026-12-11T14:00:00-03:00",
     publishedAt: "2026-12-11T12:00:00-03:00",
-    postUrl: "/posts/kit-natal",
+    postUrl: "/posts/holiday-kit",
   },
   play: async ({ canvas }) => {
-    const link = canvas.getByRole("link", { name: "Ver no Instagram" })
-    await expect(link).toHaveAttribute("href", "/posts/kit-natal")
+    const link = canvas.getByRole("link", { name: "View on Instagram" })
+    await expect(link).toHaveAttribute("href", "/posts/holiday-kit")
     await expect(link).not.toHaveAttribute("target")
     await expect(link.querySelector(".tabler-icon-external-link")).toBeNull()
   },
 }
 
-/* O anúncio leva "Patrocinado" ao lado do @, como na rede. */
+/* An ad has "Sponsored" next to the @, as on the network. */
 export const Sponsored: Story = {
-  name: "Anúncio patrocinado",
+  name: "Sponsored ad",
   args: {
     sponsored: true,
     status: "pending",
-    media: [{ src: canyon.src, alt: "Kit Natal sobre a mesa" }],
-    note: "Anúncio de R$ 40/dia por 7 dias, para mulheres de 25 a 44 anos em São Paulo.",
+    media: [{ src: canyon.src, alt: "Holiday Kit on the table" }],
+    note: "$40/day ad for 7 days, for women aged 25 to 44 in São Paulo.",
   },
   play: async ({ canvas }) => {
-    const label = canvas.getByText("Patrocinado")
+    const label = canvas.getByText("Sponsored")
     await expect(label).toBeVisible()
     await expect(label.previousElementSibling).toHaveTextContent(
-      "lumicosmeticos",
+      "lumicosmetics",
     )
   },
 }
 
 export const Failed: Story = {
-  name: "Falhou ao publicar",
+  name: "Failed to publish",
   args: {
     status: "failed",
-    retryLabel: "Reconectar e publicar",
-    media: [{ src: arch.src, alt: "Kit Natal na pedra, com o mar ao fundo" }],
-    note: "O Instagram recusou a publicação: a conexão com a conta expirou ontem.",
+    retryLabel: "Reconnect and publish",
+    media: [
+      { src: arch.src, alt: "Holiday Kit on a rock, with the sea behind it" },
+    ],
+    note: "Instagram rejected the post: the account connection expired yesterday.",
   },
   play: async ({ canvas, canvasElement, args }) => {
-    await expect(canvas.getByText("Falhou")).toBeVisible()
+    await expect(canvas.getByText("Failed")).toBeVisible()
     await expect(
       canvasElement.querySelector(
         '[data-slot="status-label"] .tabler-icon-alert-triangle',
       ),
     ).not.toBeNull()
     await expect(
-      canvas.getByText(/a conexão com a conta expirou/),
+      canvas.getByText(/the account connection expired/),
     ).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Reconectar e publicar" }),
+      canvas.getByRole("button", { name: "Reconnect and publish" }),
     )
     await expect(args.onRetry).toHaveBeenCalledOnce()
-    await userEvent.click(canvas.getByRole("button", { name: "Ver detalhes" }))
+    await userEvent.click(canvas.getByRole("button", { name: "View details" }))
     await expect(args.onShowDetails).toHaveBeenCalledOnce()
   },
 }
 
 export const MediaLoading: Story = {
-  name: "Mídia carregando",
+  name: "Media loading",
   args: { mediaPending: true, defaultFormat: "feed" },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("img", { name: "Carregando mídia" }),
+      canvas.getByRole("img", { name: "Loading media" }),
     ).toBeVisible()
-    const approve = canvas.getByRole("button", { name: "Aprovar" })
+    const approve = canvas.getByRole("button", { name: "Approve" })
     await expect(approve).toHaveAttribute("aria-disabled", "true")
     await expect(approve).toHaveAccessibleDescription(
-      "Dá para aprovar quando a mídia terminar de carregar.",
+      "You can approve once the media finishes loading.",
     )
-    await expect(canvas.getByRole("button", { name: "Agendar" })).toBeEnabled()
+    await expect(canvas.getByRole("button", { name: "Schedule" })).toBeEnabled()
   },
 }
 
-/* Um caractere a mais: a nota e o anúncio falam no singular. */
+/* One character over: the note and the announcement use the singular. */
 export const OverLimitByOne: Story = {
-  name: "Um caractere acima do limite",
+  name: "One character over the limit",
   args: { limit: 106 },
   play: async ({ canvas, canvasElement }) => {
     await expect(
       canvas.getByText(
-        "Passou 1 caractere do limite do Instagram. Corte para poder aprovar.",
+        "Goes 1 character over the limit for Instagram. Trim it to approve.",
       ),
     ).toBeVisible()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Editar legenda" }),
-    )
-    const field = canvas.getByRole("textbox", { name: "Legenda do post" })
+    await userEvent.click(canvas.getByRole("button", { name: "Edit caption" }))
+    const field = canvas.getByRole("textbox", { name: "Post caption" })
     const live = () =>
       canvasElement.querySelector(
         '[data-slot="post-caption-editor"] [data-slot=announcer]',
       )
     await waitFor(() => expect(field).toHaveFocus())
     await userEvent.keyboard("{Backspace}")
-    await waitFor(() => expect(live()).toHaveTextContent("Voltou ao limite"))
+    await waitFor(() =>
+      expect(live()).toHaveTextContent("Back within the limit"),
+    )
     await userEvent.keyboard("s")
     await waitFor(() =>
-      expect(live()).toHaveTextContent("Passou do limite em 1 caractere"),
+      expect(live()).toHaveTextContent("Over the limit by 1 character"),
     )
-    await expect(live()).not.toHaveTextContent("caracteres")
+    await expect(live()).not.toHaveTextContent("characters")
     await userEvent.keyboard("{Escape}")
   },
 }
 
-/* Sem `defaultFormat`, o formato inicial é uma das abas que a prévia oferece. */
+/* Without `defaultFormat`, the initial format is one of the tabs the preview offers. */
 export const VerticalFormats: Story = {
-  name: "Só formatos verticais",
+  name: "Vertical formats only",
   args: {
     formats: ["reels", "tiktok"],
-    media: [{ src: springs.src, alt: "Kit Natal com vapor e luz suave" }],
+    media: [{ src: springs.src, alt: "Holiday Kit with steam and soft light" }],
   },
   play: async ({ canvas, canvasElement }) => {
-    const formats = canvas.getByRole("radiogroup", { name: "Formato do post" })
+    const formats = canvas.getByRole("radiogroup", { name: "Post format" })
     await expect(
       within(formats).getByRole("radio", { name: "Reels" }),
     ).toBeChecked()
@@ -543,7 +537,7 @@ export const VerticalFormats: Story = {
   },
 }
 
-/* Só da story: o app tira a última foto do carrossel, como quando ela é refeita. */
+/* Story only: the app removes the last photo of the carousel, as when it is redone. */
 function Shrinking(args: React.ComponentProps<typeof PostPreview>) {
   const [media, setMedia] = React.useState(carousel)
   return (
@@ -553,25 +547,25 @@ function Shrinking(args: React.ComponentProps<typeof PostPreview>) {
         size="sm"
         onClick={() => setMedia(media.slice(0, -1))}
       >
-        Tirar a última foto
+        Remove the last photo
       </Button>
       <PostPreview {...args} media={media} />
     </div>
   )
 }
 
-/* Na última foto, o carrossel encolhe: o contador, os pontos e o clique seguem a foto que sobrou no fim. */
+/* On the last photo, the carousel shrinks: the counter, the dots and the click follow the photo left at the end. */
 export const MediaShrinks: Story = {
-  name: "Carrossel perde a foto aberta",
+  name: "Carousel loses the open photo",
   args: { onOpenMedia: fn() },
   render: (args) => <Shrinking {...args} />,
   play: async ({ canvas, canvasElement, args }) => {
-    const next = canvas.getByRole("button", { name: "Próxima imagem" })
+    const next = canvas.getByRole("button", { name: "Next image" })
     await userEvent.click(next)
     await userEvent.click(next)
     await expect(canvas.getByText("3/3")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Tirar a última foto" }),
+      canvas.getByRole("button", { name: "Remove the last photo" }),
     )
     await expect(canvas.getByText("2/2")).toBeVisible()
     const dots = canvasElement.querySelectorAll(
@@ -583,17 +577,17 @@ export const MediaShrinks: Story = {
   },
 }
 
-/* Só da story: o app refaz a mídia com o visualizador aberto, e o botão de fora a entrega de volta. */
+/* Story only: the app redoes the media with the viewer open, and the outside button delivers it back. */
 function Redoing(args: React.ComponentProps<typeof PostPreview>) {
   const [pending, setPending] = React.useState(false)
   return (
     <div className="grid justify-items-start gap-3">
       <div className="flex gap-2">
         <Button variant="raised" size="sm" onClick={() => setPending(true)}>
-          Refazer a mídia
+          Redo the media
         </Button>
         <Button variant="raised" size="sm" onClick={() => setPending(false)}>
-          Entregar a mídia
+          Deliver the media
         </Button>
       </div>
       <PostPreview {...args} mediaPending={pending} />
@@ -601,21 +595,21 @@ function Redoing(args: React.ComponentProps<typeof PostPreview>) {
   )
 }
 
-/* A mídia sai do visualizador aberto: ele fecha, o foco espera no quadro e volta ao carrossel, sem cair no body. */
+/* The media leaves the open viewer: it closes, the focus waits on the frame and returns to the carousel, never to the body. */
 export const MediaRedoneWhileOpen: Story = {
-  name: "Mídia refeita com o visualizador aberto",
+  name: "Media redone with the viewer open",
   render: (args) => <Redoing {...args} />,
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(viewportOf(canvasElement) as HTMLElement)
     await openedViewer()
     fireEvent.click(
-      canvas.getByRole("button", { name: "Refazer a mídia", hidden: true }),
+      canvas.getByRole("button", { name: "Redo the media", hidden: true }),
     )
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
-    const waiting = canvas.getByRole("img", { name: "Carregando mídia" })
+    const waiting = canvas.getByRole("img", { name: "Loading media" })
     await expect(waiting).toBeVisible()
     await waitFor(() => expect(waiting).toHaveFocus())
-    fireEvent.click(canvas.getByRole("button", { name: "Entregar a mídia" }))
+    fireEvent.click(canvas.getByRole("button", { name: "Deliver the media" }))
     await waitFor(() => expect(viewportOf(canvasElement)).toBeVisible())
     await waitFor(() => expect(viewportOf(canvasElement)).toHaveFocus())
     await new Promise(requestAnimationFrame)
@@ -628,7 +622,7 @@ type PublishingProps = React.ComponentProps<typeof PostPreview> & {
   delay?: number
 }
 
-/* Só da story: o app publica quando a pessoa aprova, como faria o servidor; com `delay`, a resposta demora. */
+/* Story only: the app publishes when the person approves, as the server would; with `delay`, the response takes a while. */
 function Publishing({ delay, ...args }: PublishingProps) {
   const [status, setStatus] = React.useState(args.status)
   const publish = () => {
@@ -647,28 +641,28 @@ async function expectPublishedWithFocus(root: HTMLElement) {
   await expect(post).toHaveFocus()
 }
 
-/* Aprovar troca os botões do post: o foco que estava em "Aprovar e publicar" fica no post, e não cai no body. */
+/* Approving swaps the post's buttons: the focus that was on "Approve and publish" stays on the post, not on the body. */
 export const ApprovedByKeyboard: Story = {
-  name: "Aprovado pelo teclado",
+  name: "Approved with the keyboard",
   args: { status: "pending" },
   render: (args) => <Publishing {...args} />,
   play: async ({ canvas, canvasElement }) => {
-    canvas.getByRole("button", { name: "Aprovar e publicar" }).focus()
+    canvas.getByRole("button", { name: "Approve and publish" }).focus()
     await userEvent.keyboard("{Enter}")
     await expectPublishedWithFocus(canvasElement)
     await expect(
-      canvas.queryByRole("button", { name: "Aprovar e publicar" }),
+      canvas.queryByRole("button", { name: "Approve and publish" }),
     ).toBeNull()
   },
 }
 
-/* Com o Promise do `onApprove` correndo, o botão fica pendente: o segundo Enter não aprova de novo. */
+/* While the `onApprove` Promise runs, the button stays pending: a second Enter doesn't approve again. */
 export const SlowApproval: Story = {
-  name: "Aprovação demorada, com Enter duas vezes",
+  name: "Slow approval, with Enter pressed twice",
   args: { status: "pending" },
   render: (args) => <Publishing {...args} delay={300} />,
   play: async ({ args, canvas, canvasElement }) => {
-    const approve = canvas.getByRole("button", { name: "Aprovar e publicar" })
+    const approve = canvas.getByRole("button", { name: "Approve and publish" })
     approve.focus()
     await userEvent.keyboard("{Enter}")
     await userEvent.keyboard("{Enter}")

@@ -34,24 +34,24 @@ type SchedulePickerProps = {
   defaultValue?: ScheduleValue | null
   onValueChange?: (value: ScheduleValue | null) => void
   suggestions?: ScheduleSuggestion[]
-  /** As sugestões ainda vêm: linhas vazias no lugar, e o calendário já funciona. */
+  /** The suggestions are still coming: empty rows in their place, and the calendar already works. */
   loadingSuggestions?: boolean
-  /** Agora, para saber o que já passou. */
+  /** Now, to know what has already passed. */
   now: string | Date | number
-  /** O fuso da conta. Fica escrito embaixo da hora, sempre. */
+  /** The account's time zone. Always written below the time. */
   timeZone?: string
   timeZoneLabel?: string
-  /** Os outros posts marcados: cair na mesma hora pede confirmação. */
+  /** The other scheduled posts: landing on the same time asks for confirmation. */
   conflicts?: ScheduleConflict[]
   onSchedule?: (value: ScheduleValue) => void
-  /** O agendamento está indo: o botão gira. */
+  /** The schedule is being sent: the button spins. */
   scheduling?: boolean
   submitLabel?: string
   label?: string
   className?: string
 }
 
-/* Aceita "18h" ou "18:00". O texto só vale (e só é conferido) ao sair do campo ou no Enter; inválido, fica com o erro. */
+/* Takes "18h" or "18:00". The text only counts (and is only checked) on blur or Enter; when invalid, it stays with the error. */
 function TimeField({
   value,
   onChange,
@@ -86,7 +86,7 @@ function TimeField({
   return (
     <div className="flex items-center gap-2 px-2 pt-2 pb-0.5">
       <label htmlFor={id} className="text-[13px] text-muted-foreground">
-        Hora
+        Time
       </label>
       <Input
         id={id}
@@ -112,13 +112,13 @@ function TimeField({
 const NO_SUGGESTIONS: ScheduleSuggestion[] = []
 const NO_CONFLICTS: ScheduleConflict[] = []
 
-/* Dia e hora de um post, com as sugestões do público em cima e o aviso de conflito embaixo. */
+/* Day and time of a post, with the audience suggestions above and the conflict notice below. */
 function SchedulePicker({
   timeZone = "America/Sao_Paulo",
-  timeZoneLabel = "Horário de Brasília",
+  timeZoneLabel = "Brasília time",
   suggestions = NO_SUGGESTIONS,
   conflicts = NO_CONFLICTS,
-  label = "Agendar publicação",
+  label = "Schedule post",
   ...props
 }: SchedulePickerProps) {
   const ids = React.useId()
@@ -198,14 +198,10 @@ function SchedulePicker({
           look="primary"
           disabled={!ready}
           busy={props.scheduling}
-          title={
-            ready
-              ? undefined
-              : "Escolha um dia e um horário que ainda não passou"
-          }
+          title={ready ? undefined : "Pick a day and time still ahead"}
           onClick={() => value && props.onSchedule?.(value)}
         >
-          {conflict ? "Agendar mesmo assim" : (props.submitLabel ?? "Agendar")}
+          {conflict ? "Schedule anyway" : (props.submitLabel ?? "Schedule")}
         </RequestButton>
       </div>
     </section>
@@ -215,21 +211,21 @@ function SchedulePicker({
 type SchedulePostProps = SchedulePickerProps & {
   open?: boolean
   defaultOpen?: boolean
-  /** Agendar chama o `onSchedule` e logo pede `false`. Para esperar a confirmação, controle o `open` e passe o `scheduling`. */
+  /** Scheduling calls `onSchedule` and then asks for `false`. To wait for confirmation, control `open` and pass `scheduling`. */
   onOpenChange?: (open: boolean) => void
-  /** O texto do botão que abre: "Agendar", "Enviar depois…". */
+  /** The text of the button that opens it: "Schedule", "Send later…". */
   triggerLabel?: string
-  /** O pedido em volta está respondendo: o botão desliga, e gira se foi ele o escolhido. */
+  /** The request around it is responding: the button turns off, and spins if it was the one chosen. */
   busy?: boolean
   disabled?: boolean
 }
 
-/* O seletor num popover a partir do botão; agendar fecha o popover. */
+/* The picker in a popover opened by the button; scheduling closes the popover. */
 function SchedulePost({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
-  triggerLabel = "Agendar",
+  triggerLabel = "Schedule",
   busy,
   disabled,
   onSchedule,
@@ -256,7 +252,7 @@ function SchedulePost({
         {triggerLabel}
       </PopoverTrigger>
       <PopoverContent
-        aria-label={picker.label ?? "Agendar publicação"}
+        aria-label={picker.label ?? "Schedule post"}
         className="w-auto gap-0 overflow-visible rounded-xl border-0 bg-transparent p-0 shadow-none"
       >
         <SchedulePicker
@@ -273,7 +269,7 @@ function SchedulePost({
 
 type ScheduleActionProps = {
   label: string
-  /** Com ele, o botão abre o seletor num popover; sem ele, só chama o `onSchedule`. */
+  /** With it, the button opens the picker in a popover; without it, it only calls `onSchedule`. */
   picker?: Omit<SchedulePickerProps, "onSchedule">
   onSchedule?: (value?: ScheduleValue) => void
   busy?: boolean
@@ -308,7 +304,7 @@ function ScheduleAction({
 
 type ScheduledPostProps = Omit<React.ComponentProps<"div">, "children"> & {
   value: ScheduleValue
-  /** O post: "Carrossel do Kit Natal". */
+  /** The post: "Holiday Kit carousel". */
   title: React.ReactNode
   icon?: Icon
   image?: { src: string; alt: string }
@@ -316,7 +312,7 @@ type ScheduledPostProps = Omit<React.ComponentProps<"div">, "children"> & {
   onCancel?: () => void
 }
 
-/* O que fica no post depois de agendar: a etiqueta com o dia e a hora, editar e cancelar. */
+/* What stays on the post after scheduling: the label with the day and time, edit and cancel. */
 function ScheduledPost({
   value,
   title,
@@ -356,17 +352,17 @@ function ScheduledPost({
           <span className="truncate">{title}</span>
         </p>
         <StatusLabel status="scheduled">
-          Agendado · {formatDay(value.date)}, {value.time}
+          Scheduled · {formatDay(value.date)}, {value.time}
         </StatusLabel>
         <div className="-ms-1.5 flex gap-0.5">
           {onEdit && (
             <RequestButton look="ghost" className={ghost} onClick={onEdit}>
-              Editar<span className="sr-only"> horário</span>
+              Edit<span className="sr-only"> time</span>
             </RequestButton>
           )}
           {onCancel && (
             <RequestButton look="ghost" className={ghost} onClick={onCancel}>
-              Cancelar<span className="sr-only"> agendamento</span>
+              Cancel<span className="sr-only"> schedule</span>
             </RequestButton>
           )}
         </div>

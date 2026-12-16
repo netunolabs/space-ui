@@ -16,44 +16,44 @@ const lastSeenAt = "2026-12-11T19:10:00-03:00"
 
 const messages: Message[] = [
   {
-    id: "pedido",
+    id: "request",
     own: true,
     createdAt: "2026-12-11T18:50:00-03:00",
-    text: "Monta o calendário da semana do Natal?",
+    text: "Can you build the calendar for the holiday week?",
   },
   {
-    id: "inicio",
+    id: "start",
     createdAt: "2026-12-11T18:52:00-03:00",
-    text: "Monto sim. Começo pelos posts do Kit Natal e encaixo os Stories depois.",
+    text: "Sure. I'll start with the Holiday Kit posts and fit the Stories in after.",
   },
   {
-    id: "segunda",
+    id: "monday",
     createdAt: "2026-12-11T19:05:00-03:00",
-    text: "Segunda vai um Reels de bastidores, e terça o carrossel de presentes.",
+    text: "Monday gets a behind-the-scenes Reel, and Tuesday the gift carousel.",
   },
   {
-    id: "quarta",
+    id: "wednesday",
     createdAt: "2026-12-11T19:06:00-03:00",
-    text: "Quarta entra uma enquete nos Stories, e quinta o depoimento de uma cliente.",
+    text: "Wednesday gets a poll in Stories, and Thursday a customer testimonial.",
   },
   {
-    id: "pronto",
+    id: "ready",
     createdAt: "2026-12-12T08:15:00-03:00",
-    text: "Bom dia! Terminei o calendário: 7 posts e 12 Stories, todos em rascunho.",
+    text: "Good morning! I finished the calendar: 7 posts and 12 Stories, all as drafts.",
   },
   {
-    id: "aprovar",
+    id: "approve",
     createdAt: "2026-12-12T08:17:00-03:00",
-    text: "Ficou assim. Aprove os de segunda e terça primeiro, que saem antes:",
+    text: "Here it is. Approve Monday and Tuesday first, since they go out sooner:",
   },
 ]
 
 const week = [
-  "Segunda: Reels de bastidores",
-  "Terça: carrossel de presentes",
-  "Quarta: enquete nos Stories",
-  "Quinta: depoimento de cliente",
-  "Sexta: agradecimento de fim de ano",
+  "Monday: behind-the-scenes Reel",
+  "Tuesday: gift carousel",
+  "Wednesday: poll in Stories",
+  "Thursday: customer testimonial",
+  "Friday: year-end thank you",
 ]
 
 const cutoff = findNewMessagesCutoff(messages, { lastSeenAt })
@@ -68,12 +68,12 @@ export default function UnreadDividerOpenAtDivider() {
         variant="outline"
         onClick={() => setVisit(visit + 1)}
       >
-        Abrir a conversa de novo
+        Reopen the conversation
       </Button>
       <div className="flex h-44 w-full flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
         <ConversationColumn
           key={visit}
-          label="Conversa com Calendário editorial"
+          label="Conversation with Editorial calendar"
           initialScroll="anchor"
         >
           {messages.map((message) => (
@@ -82,13 +82,13 @@ export default function UnreadDividerOpenAtDivider() {
               {message.own ? (
                 <UserMessage text={message.text} />
               ) : (
-                <AgentMessage agentName="Calendário editorial">
+                <AgentMessage agentName="Editorial calendar">
                   <p>{message.text}</p>
                 </AgentMessage>
               )}
             </Fragment>
           ))}
-          <AgentMessage agentName="Calendário editorial">
+          <AgentMessage agentName="Editorial calendar">
             <ol>
               {week.map((day) => (
                 <li key={day}>{day}</li>

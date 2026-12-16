@@ -1,11 +1,11 @@
-// Código morto (passo 5). "!" marca o que vai para quem consome o kit.
+// Dead code (step 5). "!" marks what ships to the kit's consumers.
 {
   "$schema": "../../../node_modules/knip/schema-jsonc.json",
   "ignoreExportsUsedInFile": true,
   "workspaces": {
     ".": {
       "entry": ["scripts/**/*.{mjs,cjs}"],
-      // Rodam pelo justfile e pelo .releaserc.json, que o knip não lê.
+      // They run from the justfile and .releaserc.json, which knip does not read.
       "ignoreDependencies": [
         "@ast-grep/cli",
         "@biomejs/biome",
@@ -27,12 +27,12 @@
         ".storybook/*.{ts,tsx}"
       ],
       "project": ["{ui,ai-chat,lib,setup}/**/*.{ts,tsx,css}!"],
-      // O `@import "tailwindcss"` do CSS do Storybook, que o knip não lê.
+      // The `@import "tailwindcss"` in the Storybook CSS, which knip does not read.
       "ignoreDependencies": ["tailwindcss"]
     },
     "docs": {
       "project": ["src/**/*.{ts,tsx,css}!"],
-      // Quem importa é o kit, lido pelos `paths`; a doc declara as dependências dele como um app.
+      // The kit imports them, read through `paths`; the docs declare its dependencies like an app.
       "ignoreDependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react",

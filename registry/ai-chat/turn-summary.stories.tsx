@@ -11,7 +11,7 @@ import { WorkRow } from "./work-row"
 const surface = "rounded-xl p-3 ring-1 ring-border"
 
 const meta = {
-  title: "AI Chat/Trabalho/Resumo do turno",
+  title: "AI Chat/Work/Turn summary",
   component: TurnSummary,
   tags: ["autodocs"],
   argTypes: {
@@ -39,24 +39,24 @@ const header = (root: HTMLElement) =>
 const announcer = (root: HTMLElement) =>
   root.querySelector<HTMLElement>("[data-slot=turn-summary-announcer]")
 
-const loadingName = { name: "Carregando os detalhes" }
+const loadingName = { name: "Loading the details" }
 
 const answer = (
   <p className="mt-1 px-2 text-sm leading-[22px] text-foreground">
-    Pronto. Montei o calendário de 14 a 20 de dezembro com 6 posts.
+    Done. I built the calendar for December 14 to 20 with 6 posts.
   </p>
 )
 
 const readPosts = {
-  verb: { running: "Lendo", done: "Leu" },
-  object: "32 posts do @lumicosmeticos",
+  verb: { running: "Reading", done: "Read" },
+  object: "32 posts from @lumicosmetics",
 }
 
 const calendar = (
   <WorkRow
     icon={IconCalendarTime}
-    verb="Montou"
-    object="o calendário de 14 a 20 dez"
+    verb="Built"
+    object="the calendar for Dec 14 – 20"
     duration={21}
   />
 )
@@ -65,32 +65,32 @@ const turnRows = (
   <>
     <ReasoningRow duration={4}>
       <p>
-        Seis posts na semana, sem repetir formato dois dias seguidos. Quinta e
-        sexta à noite rendem mais salvamentos.
+        Six posts in the week, without repeating a format two days in a row.
+        Thursday and Friday evenings bring more saves.
       </p>
     </ReasoningRow>
     <StepsSummary
       segments={[
         readPosts,
         {
-          verb: { running: "Consultando", done: "Consultou" },
-          object: "métricas de 12 posts",
+          verb: { running: "Checking", done: "Checked" },
+          object: "metrics for 12 posts",
         },
       ]}
     />
     <StepsSummary
       segments={[
-        { verb: "Pesquisou", object: "3 termos" },
-        { verb: "Abriu", object: "5 páginas" },
+        { verb: "Searched", object: "3 terms" },
+        { verb: "Opened", object: "5 pages" },
       ]}
     />
     {calendar}
   </>
 )
 
-/* O tempo corre na tinta do objeto e o verbo brilha. */
+/* The time ticks in the object's ink and the verb shines. */
 export const Running: Story = {
-  name: "Trabalhando · 12 s (brilho)",
+  name: "Working · 12 s (shine)",
   render: function Render(args) {
     const [startedAt] = React.useState(() => Date.now() - 12_000)
     return (
@@ -100,7 +100,7 @@ export const Running: Story = {
           status="running"
           current={{
             icon: IconChartBar,
-            verb: "Consultando métricas de",
+            verb: "Checking metrics for",
             object: "12 posts",
           }}
           segments={[]}
@@ -109,7 +109,7 @@ export const Running: Story = {
     )
   },
   play: async ({ canvas, canvasElement }) => {
-    const button = canvas.getByRole("button", { name: /^Trabalhando 12/ })
+    const button = canvas.getByRole("button", { name: /^Working 12/ })
     await expect(button).toHaveAttribute("aria-expanded", "false")
     await expect(button).toHaveAttribute("data-tone", "live")
     await expect(
@@ -125,9 +125,9 @@ export const Running: Story = {
   },
 }
 
-/* Apagado, só a resposta fica aberta. O mouse parado 80 ms sobre a linha pede o detalhe; de passagem, não. */
+/* Faded, only the reply stays open. The mouse resting 80 ms on the line asks for the detail; passing by, it doesn't. */
 export const Done: Story = {
-  name: "Trabalhou por 1 min 28 s (apagado)",
+  name: "Worked for 1 min 28 s (faded)",
   args: { duration: 88, onLoad: fn() },
   render: function Render(args) {
     const [detail, setDetail] = React.useState<TurnDetail>("idle")
@@ -149,13 +149,13 @@ export const Done: Story = {
   },
   play: async ({ args, canvas, canvasElement }) => {
     const button = canvas.getByRole("button", {
-      name: "Trabalhou por 1 minuto e 28 segundos",
+      name: "Worked for 1 minute and 28 seconds",
     })
     await expect(button).toHaveAttribute("aria-expanded", "false")
     await expect(header(canvasElement)).toHaveAttribute("data-tone", "finished")
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
-    ).toHaveAttribute("title", "Trabalhou por 1 minuto e 28 segundos")
+    ).toHaveAttribute("title", "Worked for 1 minute and 28 seconds")
     await userEvent.hover(button)
     await userEvent.unhover(button)
     await new Promise((resolve) => window.setTimeout(resolve, 200))
@@ -168,21 +168,21 @@ export const Done: Story = {
 }
 
 export const NoDuration: Story = {
-  name: "Trabalhou (sem tempo)",
+  name: "Worked (without a time)",
   args: {
-    children: <StepsSummary segments={[{ verb: "Leu", object: "12 posts" }]} />,
+    children: (
+      <StepsSummary segments={[{ verb: "Read", object: "12 posts" }]} />
+    ),
   },
   play: async ({ canvas, canvasElement }) => {
-    await expect(
-      canvas.getByRole("button", { name: "Trabalhou" }),
-    ).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Worked" })).toBeVisible()
     await expect(canvasElement.querySelector("time")).toBeNull()
   },
 }
 
-/* Esqueleto mudo com nome para o leitor de tela, nunca o texto "Carregando…". */
+/* A silent skeleton with a name for screen readers, never the text "Loading…". */
 export const Loading: Story = {
-  name: "Expandido carregando",
+  name: "Expanded while loading",
   args: { duration: 88, defaultOpen: true, detail: "loading" },
   play: async ({ canvas, canvasElement }) => {
     const skeleton = canvas.getByRole("status", loadingName)
@@ -191,14 +191,14 @@ export const Loading: Story = {
     await expect(
       skeleton.querySelectorAll("[data-slot=skeleton]"),
     ).toHaveLength(3)
-    await expect(canvas.queryByText(/Carregando/)).toBeNull()
+    await expect(canvas.queryByText(/Loading/)).toBeNull()
     await expect(announcer(canvasElement)).toBeEmptyDOMElement()
   },
 }
 
-/* Abrir pelo teclado com o detalhe ainda `idle` pede o detalhe; o leitor ouve o carregamento e a chegada. */
+/* Opening by keyboard with the detail still `idle` asks for it; the screen reader hears the loading and the arrival. */
 export const LoadsOnOpen: Story = {
-  name: "Abre e carrega o detalhe",
+  name: "Opens and loads the detail",
   args: { duration: 88, onLoad: fn() },
   render: function Render(args) {
     const [detail, setDetail] = React.useState<TurnDetail>("idle")
@@ -218,7 +218,7 @@ export const LoadsOnOpen: Story = {
   },
   play: async ({ args, canvas, canvasElement }) => {
     const button = canvas.getByRole("button", {
-      name: "Trabalhou por 1 minuto e 28 segundos",
+      name: "Worked for 1 minute and 28 seconds",
     })
     const live = announcer(canvasElement) as HTMLElement
     await expect(live).toHaveAttribute("aria-live", "polite")
@@ -229,22 +229,20 @@ export const LoadsOnOpen: Story = {
     await waitFor(() =>
       expect(canvas.getByRole("status", loadingName)).toBeVisible(),
     )
+    await waitFor(() => expect(live).toHaveTextContent("Loading the details"))
     await waitFor(() =>
-      expect(live).toHaveTextContent("Carregando os detalhes"),
+      expect(canvas.getByText("the calendar for Dec 14 – 20")).toBeVisible(),
     )
-    await waitFor(() =>
-      expect(canvas.getByText("o calendário de 14 a 20 dez")).toBeVisible(),
-    )
-    await waitFor(() => expect(live).toHaveTextContent("Detalhes carregados"))
+    await waitFor(() => expect(live).toHaveTextContent("Details loaded"))
     await expect(button).toHaveFocus()
     await expect(args.onLoad).toHaveBeenCalledOnce()
     button.blur()
   },
 }
 
-/* A linha aninhada com os resumos e as linhas do turno; o Tab entra nas linhas que abrem. Abre e fecha em 150 ms. */
+/* The nested line with the turn's summaries and rows; Tab enters the rows that open. It opens and closes in 150 ms. */
 export const Expanded: Story = {
-  name: "Expandido",
+  name: "Expanded",
   args: { duration: 88, defaultOpen: true },
   render: (args) => (
     <>
@@ -259,7 +257,7 @@ export const Expanded: Story = {
       "[data-slot=work-row-nested]",
     )
     await expect(getComputedStyle(nested as HTMLElement).rowGap).toBe("8px")
-    await expect(canvas.getByText("o calendário de 14 a 20 dez")).toBeVisible()
+    await expect(canvas.getByText("the calendar for Dec 14 – 20")).toBeVisible()
     const panelOf = () =>
       row.parentElement?.querySelector<HTMLElement>(
         ":scope > [data-slot$=panel]",
@@ -278,28 +276,28 @@ export const Expanded: Story = {
     await waitFor(() => expect(panelOf()).toBeNull())
     await userEvent.click(row)
     await waitFor(() =>
-      expect(canvas.getByText("o calendário de 14 a 20 dez")).toBeVisible(),
+      expect(canvas.getByText("the calendar for Dec 14 – 20")).toBeVisible(),
     )
     await expect(row).toHaveFocus()
     await userEvent.tab()
     await expect(
-      canvas.getByRole("button", { name: "Pensou por 4 segundos" }),
+      canvas.getByRole("button", { name: "Thought for 4 seconds" }),
     ).toHaveFocus()
     ;(document.activeElement as HTMLElement).blur()
   },
 }
 
-/* O botão elevado de 28px: o anel do --control-shadow e o ícone na cor --icon. */
+/* The raised 28px button: the --control-shadow ring and the icon in the --icon color. */
 export const LoadFailed: Story = {
-  name: "Falhou ao carregar, com 'Tentar de novo'",
+  name: "Failed to load, with 'Try again'",
   args: { duration: 88, defaultOpen: true, detail: "error", onRetry: fn() },
   play: async ({ args, canvas }) => {
     await expect(
-      canvas.getByText("Não deu para carregar os detalhes.").parentElement,
+      canvas.getByText("The details couldn't load.").parentElement,
     ).toHaveClass("text-status-danger-text")
-    const retry = canvas.getByRole("button", { name: "Tentar de novo" })
+    const retry = canvas.getByRole("button", { name: "Try again" })
     await expect(retry).toHaveAccessibleDescription(
-      "Não deu para carregar os detalhes.",
+      "The details couldn't load.",
     )
     await expect(retry.getBoundingClientRect().height).toBe(28)
     await expect(retry).toHaveAttribute("data-variant", "raised")
@@ -317,9 +315,9 @@ export const LoadFailed: Story = {
   },
 }
 
-/* "Tentar de novo" carrega de verdade; o foco passa ao esqueleto e, com o detalhe, à lista. */
+/* "Try again" really loads; the focus moves to the skeleton and, with the detail, to the list. */
 export const Retry: Story = {
-  name: "Tentar de novo carrega o detalhe",
+  name: "Try again loads the detail",
   args: { duration: 88, defaultOpen: true },
   render: function Render(args) {
     const [detail, setDetail] = React.useState<TurnDetail>("error")
@@ -338,14 +336,12 @@ export const Retry: Story = {
     )
   },
   play: async ({ canvas, canvasElement }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await waitFor(() =>
       expect(canvas.getByRole("status", loadingName)).toHaveFocus(),
     )
     await waitFor(() =>
-      expect(canvas.getByText("o calendário de 14 a 20 dez")).toBeVisible(),
+      expect(canvas.getByText("the calendar for Dec 14 – 20")).toBeVisible(),
     )
     await expect(
       canvasElement.querySelector("[data-slot=work-row-nested]"),
@@ -354,9 +350,9 @@ export const Retry: Story = {
   },
 }
 
-/* A nova tentativa falha de novo: o foco volta para o novo "Tentar de novo", nunca para o body. */
+/* The new attempt fails again: the focus goes back to the new "Try again", never to the body. */
 export const RetryFails: Story = {
-  name: "Tentar de novo falha outra vez",
+  name: "Try again fails once more",
   args: { duration: 88, defaultOpen: true },
   render: function Render(args) {
     const [detail, setDetail] = React.useState<TurnDetail>("error")
@@ -374,42 +370,36 @@ export const RetryFails: Story = {
     )
   },
   play: async ({ canvas }) => {
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await waitFor(() =>
       expect(canvas.getByRole("status", loadingName)).toHaveFocus(),
     )
     await waitFor(() =>
-      expect(
-        canvas.getByRole("button", { name: "Tentar de novo" }),
-      ).toHaveFocus(),
+      expect(canvas.getByRole("button", { name: "Try again" })).toHaveFocus(),
     )
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
       expect(canvas.getByRole("status", loadingName)).toHaveFocus(),
     )
     await waitFor(() =>
-      expect(
-        canvas.getByRole("button", { name: "Tentar de novo" }),
-      ).toHaveFocus(),
+      expect(canvas.getByRole("button", { name: "Try again" })).toHaveFocus(),
     )
     ;(document.activeElement as HTMLElement).blur()
   },
 }
 
 export const Older: Story = {
-  name: "Atividade anterior para carregar",
+  name: "Earlier activity to load",
   args: { duration: 400, defaultOpen: true, onLoadOlder: fn() },
   render: (args) => (
     <TurnSummary {...args}>
-      <StepsSummary segments={[{ verb: "Escreveu", object: "6 legendas" }]} />
+      <StepsSummary segments={[{ verb: "Wrote", object: "6 captions" }]} />
       {calendar}
     </TurnSummary>
   ),
   play: async ({ args, canvas }) => {
     const more = canvas.getByRole("button", {
-      name: "Carregar atividade anterior",
+      name: "Load earlier activity",
     })
     await expect(more.getBoundingClientRect().height).toBe(24)
     await expect(
@@ -421,9 +411,9 @@ export const Older: Story = {
   },
 }
 
-/* Enquanto a Promise corre, o botão fica ocupado e desligado; as linhas antigas entram e o foco vai para elas. */
+/* While the Promise runs, the button is busy and disabled; the older rows come in and the focus goes to them. */
 export const OlderLoads: Story = {
-  name: "Carrega a atividade anterior",
+  name: "Loads the earlier activity",
   args: { duration: 400, defaultOpen: true, onLoadOlder: fn() },
   render: function Render(args) {
     const [older, setOlder] = React.useState(false)
@@ -447,19 +437,19 @@ export const OlderLoads: Story = {
         {older && (
           <StepsSummary
             segments={[
-              { verb: "Leu", object: "148 comentários" },
-              { verb: "Consultou", object: "métricas de 20 posts" },
+              { verb: "Read", object: "148 comments" },
+              { verb: "Checked", object: "metrics for 20 posts" },
             ]}
           />
         )}
-        <StepsSummary segments={[{ verb: "Escreveu", object: "6 legendas" }]} />
+        <StepsSummary segments={[{ verb: "Wrote", object: "6 captions" }]} />
         {calendar}
       </TurnSummary>
     )
   },
   play: async ({ args, canvas, canvasElement }) => {
     const more = canvas.getByRole("button", {
-      name: "Carregar atividade anterior",
+      name: "Load earlier activity",
     })
     await userEvent.click(more)
     await waitFor(() => expect(more).toHaveAttribute("aria-busy", "true"))
@@ -468,10 +458,8 @@ export const OlderLoads: Story = {
     await userEvent.click(more)
     await userEvent.keyboard("{Enter}")
     await expect(args.onLoadOlder).toHaveBeenCalledOnce()
-    await waitFor(() =>
-      expect(canvas.getByText("148 comentários")).toBeVisible(),
-    )
-    await expect(canvas.queryByRole("button", { name: /Carregar/ })).toBeNull()
+    await waitFor(() => expect(canvas.getByText("148 comments")).toBeVisible())
+    await expect(canvas.queryByRole("button", { name: /Load/ })).toBeNull()
     await expect(
       canvasElement.querySelector("[data-slot=work-row-nested]"),
     ).toHaveFocus()

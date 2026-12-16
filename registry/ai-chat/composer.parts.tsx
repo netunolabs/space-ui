@@ -10,13 +10,13 @@ import { IconAction } from "./icon-action"
 
 const oneLineTip = "max-w-none px-2 py-1 font-medium whitespace-nowrap"
 
-/* Os menus do composer viram folha no celular; numa tela larga, a folha não passa de 28rem. */
+/* The composer menus become a sheet on phones; on a wide screen, the sheet stops at 28rem. */
 const menuPanel = cn(
   "min-w-56 rounded-xl border-0 p-1 shadow-popover",
   "data-[presentation=sheet]:mx-auto data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-md data-[presentation=sheet]:rounded-t-xl data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:px-2 data-[presentation=sheet]:pt-2 data-[presentation=sheet]:pb-5",
 )
 
-/* O `!` vence o size-4 que o Menu do kit dá aos ícones sem classe de tamanho. */
+/* The `!` beats the size-4 the kit's Menu gives to icons without a size class. */
 const sheetItem =
   "in-data-[presentation=sheet]:h-11 in-data-[presentation=sheet]:gap-3 in-data-[presentation=sheet]:px-3 in-data-[presentation=sheet]:text-base in-data-[presentation=sheet]:[&_svg]:size-5!"
 
@@ -30,7 +30,7 @@ function ComposerCorner({ onCollapse, hint }: CornerProps) {
     <>
       {onCollapse && (
         <IconAction
-          label="Recolher"
+          label="Collapse"
           icon={IconChevronDown}
           aria-expanded="true"
           onClick={onCollapse}
@@ -52,7 +52,7 @@ type ActionsProps = {
   end?: React.ReactNode
   overlay?: React.ReactNode
   touch?: boolean
-  /** A região viva do composer, que diz o enviar que vira parar, a gravação e os anexos. */
+  /** The composer's live region, which announces send turning into stop, the recording and the attachments. */
   live: React.ReactNode
 }
 
@@ -105,7 +105,7 @@ function DropOverlay() {
       className="pointer-events-none absolute inset-0 z-15 flex items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-ring bg-background/90 text-sm font-medium text-foreground"
     >
       <IconUpload aria-hidden="true" stroke={1.75} className="size-5" />
-      Solte para anexar
+      Drop to attach
     </div>
   )
 }

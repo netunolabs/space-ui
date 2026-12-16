@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "live-search",
       title: "While the agent searches",
       description:
-        'With `status="running"` and `startedAt`, the verb shines in the present ("Pesquisando", "Abrindo") and the time runs. When the step ends, pass `status="done"` and the `duration` it took: the verb turns past and the line dims. Each click here moves to the next step.',
+        'With `status="running"` and `startedAt`, the verb shines in the present ("Searching", "Opening") and the time runs. When the step ends, pass `status="done"` and the `duration` it took: the verb turns past and the line dims. Each click here moves to the next step.',
     },
     {
       id: "when-it-fails",
       title: "When a step does not finish",
       description:
-        '`error` and `stopped` put the verb in the infinitive ("Abrir", "Pesquisar") with "falhou" in red or "interrompido" after it. An address that is not http(s) stays as plain text, so a `javascript:` or `ftp:` link from the model never becomes clickable.',
+        '`error` and `stopped` put the verb in the infinitive ("Open", "Search") with "failed" in red or "interrupted" after it. An address that is not http(s) stays as plain text, so a `javascript:` or `ftp:` link from the model never becomes clickable.',
     },
     {
       id: "in-a-summary",
@@ -48,22 +48,22 @@ export const guide: Guide = {
             {
               name: "running",
               description:
-                '"Pesquisando" or "Abrindo", with shine, and the time running from `startedAt`.',
+                '"Searching" or "Opening", with shine, and the time running from `startedAt`.',
             },
             {
               name: "done",
               description:
-                '"Pesquisou" or "Abriu", dimmed, with the `duration`.',
+                '"Searched" or "Opened", dimmed, with the `duration`.',
             },
             {
               name: "error",
               description:
-                '"Pesquisar" or "Abrir" with "falhou" in red, for a search or page that failed.',
+                '"Search" or "Open" with "failed" in red, for a search or page that failed.',
             },
             {
               name: "stopped",
               description:
-                'The infinitive with "interrompido", for a step the person stopped.',
+                'The infinitive with "interrupted", for a step the person stopped.',
             },
           ],
         },
@@ -96,9 +96,9 @@ export const guide: Guide = {
   ],
   accessibility: [
     "The line is static text, not a button: there is nothing to open, and Tab only stops on the page link.",
-    'The page link opens in a new tab and says so to screen readers: its name is the domain followed by "(abre numa aba nova)".',
-    "The state is never only color: the verb changes tense, and a failed or stopped step adds the word falhou or interrompido.",
-    'The duration is a `time` element that screen readers hear in full, "12 segundos", while the screen shows "12 s".',
+    'The page link opens in a new tab and says so to screen readers: its name is the domain followed by "(opens in a new tab)".',
+    "The state is never only color: the verb changes tense, and a failed or stopped step adds the word failed or interrupted.",
+    'The duration is a `time` element that screen readers hear in full, "12 seconds", while the screen shows "12 s".',
     "The full sentence, cut with an ellipsis when it does not fit, stays in the `title` of the text.",
     "The shine of a running verb stops with reduced motion and while the line is off screen.",
   ],

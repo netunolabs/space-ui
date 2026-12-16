@@ -5,7 +5,7 @@ import {
   ContentCalendar,
 } from "@/components/ui/ai-chat/content-calendar"
 
-const agent = { name: "Social media", hue: "saturno" as const }
+const agent = { name: "Social media", hue: "saturn" as const }
 
 type Draft = [
   id: string,
@@ -16,12 +16,12 @@ type Draft = [
 ]
 
 const drafts: Draft[] = [
-  ["ceia", "2026-12-28", "19:00", "instagram", "A ceia"],
-  ["deque", "2026-12-29", "18:30", "instagram", "O deque"],
-  ["trilha", "2026-12-30", "08:00", "tiktok", "A trilha"],
-  ["quartos", "2026-12-31", "12:00", "instagram", "3 quartos"],
-  ["fogos", "2027-01-01", "11:00", "tiktok", "Os fogos"],
-  ["cafe", "2027-01-02", "09:00", "facebook", "O café"],
+  ["dinner", "2026-12-28", "19:00", "instagram", "The dinner"],
+  ["deck", "2026-12-29", "18:30", "instagram", "The deck"],
+  ["trail", "2026-12-30", "08:00", "tiktok", "The trail"],
+  ["rooms", "2026-12-31", "12:00", "instagram", "3 rooms"],
+  ["fireworks", "2027-01-01", "11:00", "tiktok", "The fireworks"],
+  ["breakfast", "2027-01-02", "09:00", "facebook", "The breakfast"],
 ]
 
 const firstPosts: CalendarPost[] = drafts.map(
@@ -38,7 +38,7 @@ const firstPosts: CalendarPost[] = drafts.map(
 
 const APPROVE_MS = 220
 
-/* A aprovação corre de post em post, para a pessoa ver a semana virar. */
+/* The approval runs from post to post, so the person sees the week turn. */
 export function WeekResult() {
   const [posts, setPosts] = useState(firstPosts)
   const timers = useRef<number[]>([])

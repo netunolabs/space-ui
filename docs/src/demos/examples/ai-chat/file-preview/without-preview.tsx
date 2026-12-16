@@ -5,12 +5,12 @@ const subtitles = new Blob(
   [
     [
       "1",
-      "00:00:00,000 --> 00:00:03,000",
-      "Três passos para a pele de verão",
+      "00:00:00.000 --> 00:00:03.000",
+      "Three steps for summer skin",
       "",
       "2",
-      "00:00:03,000 --> 00:00:06,500",
-      "Primeiro, o sérum de vitamina C",
+      "00:00:03.000 --> 00:00:06.500",
+      "First, the vitamin C serum",
     ].join("\n"),
   ],
   { type: "application/x-subrip" },
@@ -20,7 +20,7 @@ function saveSubtitles() {
   const url = URL.createObjectURL(subtitles)
   const link = document.createElement("a")
   link.href = url
-  link.download = "legendas-reels.srt"
+  link.download = "reels-captions.srt"
   link.click()
   URL.revokeObjectURL(url)
 }
@@ -30,7 +30,7 @@ export default function FilePreviewWithoutPreview() {
     <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
       <div className="h-[260px] overflow-hidden rounded-xl border">
         <FilePreview
-          name="legendas-reels.srt"
+          name="reels-captions.srt"
           kind="text"
           state="unsupported"
           size={formatBytes(subtitles.size)}
@@ -39,9 +39,9 @@ export default function FilePreviewWithoutPreview() {
       </div>
       <div className="h-[260px] overflow-hidden rounded-xl border">
         <FilePreview
-          name="fotos-natal-2025.zip"
+          name="holiday-photos-2025.zip"
           state="not-found"
-          message="Esse arquivo saiu da pasta Campanhas em 3 de dezembro."
+          message="This file left the Campaigns folder on December 3."
         />
       </div>
     </div>

@@ -7,25 +7,25 @@ import {
 } from "@/components/ui/ai-chat/agent-header"
 
 const paidMedia: AgentProfile = {
-  name: "Mídia paga",
-  hue: "mare",
+  name: "Paid media",
+  hue: "tide",
   description:
-    "Cuido das suas campanhas no Meta Ads e no Google Ads: leio os números, sugiro verba e público e ajusto anúncios.",
+    "I take care of your Meta Ads and Google Ads campaigns: I read the numbers, suggest budget and audience, and adjust ads.",
   can: [
-    "Ler as métricas das campanhas",
-    "Sugerir orçamento e público",
-    "Pausar anúncios, com a sua aprovação",
+    "Read campaign metrics",
+    "Suggest budget and audience",
+    "Pause ads, with your approval",
   ],
-  cannot: ["Publicar posts orgânicos"],
+  cannot: ["Publish organic posts"],
   accounts: [
-    { icon: IconBrandMeta, label: "Lumi Cosméticos" },
+    { icon: IconBrandMeta, label: "Lumi Cosmetics" },
     { icon: IconBrandGoogle, label: "example.com" },
   ],
-  autonomy: "Pede aprovação antes de publicar ou gastar",
+  autonomy: "Asks for approval before publishing or spending",
 }
 
 export default function AgentHeaderDemo() {
-  const [title, setTitle] = useState("Campanha de Natal")
+  const [title, setTitle] = useState("Holiday campaign")
 
   return (
     <div className="w-full max-w-xl overflow-hidden rounded-xl bg-background ring-1 ring-border">
@@ -34,7 +34,7 @@ export default function AgentHeaderDemo() {
         status="working"
         title={title}
         onTitleChange={setTitle}
-        onNewConversation={() => setTitle("Nova conversa")}
+        onNewConversation={() => setTitle("New conversation")}
         defaultFavorite={false}
         folded={false}
         className="border-b-0"

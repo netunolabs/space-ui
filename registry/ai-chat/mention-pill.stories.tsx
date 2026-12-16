@@ -9,14 +9,14 @@ import { IconBox } from "./icon-box"
 import { copyCleanText, MentionPill } from "./mention-pill"
 
 const meta = {
-  title: "AI Chat/Mensagens/Pílula de menção",
+  title: "AI Chat/Messages/Mention pill",
   component: MentionPill,
   tags: ["autodocs"],
   args: {
     kind: "campaign",
-    label: "Natal 2026",
+    label: "Holiday 2026",
     status: "active",
-    href: "#campanha-natal-2026",
+    href: "#campaign-holiday-2026",
     onClick: fn(),
     onOpen: fn(),
   },
@@ -51,7 +51,7 @@ function Reply({
   )
 }
 
-/* O link da story não sai da página: o clique só chega ao `onClick` dos args. */
+/* The story's link doesn't leave the page: the click only reaches the `onClick` from the args. */
 const stay =
   (spy?: React.MouseEventHandler<HTMLElement>) =>
   (event: React.MouseEvent<HTMLElement>) => {
@@ -68,9 +68,9 @@ function selectContents(node: Node) {
   return selection
 }
 
-/* O exemplo do catálogo num balão da pessoa. Copiar a frase leva as menções serializadas. */
+/* The catalog example in the person's bubble. Copying the sentence takes the serialized mentions. */
 export const InSentence: Story = {
-  name: "Numa frase da pessoa (o exemplo)",
+  name: "In a person's sentence (the example)",
   render: (args) => (
     <div className="flex w-[min(792px,calc(100vw-2rem))] justify-end p-4">
       <div
@@ -81,24 +81,24 @@ export const InSentence: Story = {
         Compare{" "}
         <MentionPill
           kind="campaign"
-          label="Natal 2026"
+          label="Holiday 2026"
           status="active"
-          href="#campanha-natal-2026"
+          href="#campaign-holiday-2026"
           onClick={stay(args.onClick)}
         />{" "}
-        com{" "}
+        with{" "}
         <MentionPill
           kind="campaign"
           label="Black Friday 2026"
           status="ended"
-          href="#campanha-black-friday-2026"
+          href="#black-friday-2026-campaign"
           onClick={stay(args.onClick)}
         />{" "}
-        e siga o{" "}
+        and follow{" "}
         <span className="whitespace-nowrap">
           <MentionPill
             kind="file"
-            label="guia-da-marca-2026.pdf"
+            label="brand-guide-2026.pdf"
             onOpen={args.onOpen}
           />
           .
@@ -118,46 +118,46 @@ export const InSentence: Story = {
       }),
     )
     await expect(clipboard.getData("text/plain")).toBe(
-      "Compare @campanha:Natal 2026 com @campanha:Black Friday 2026 e siga o @arquivo:guia-da-marca-2026.pdf.",
+      "Compare @campaign:Holiday 2026 with @campaign:Black Friday 2026 and follow @file:brand-guide-2026.pdf.",
     )
     selection?.removeAllRanges()
     await expect(
       canvas.getByRole("link", {
-        description: "Campanha: Black Friday 2026 · encerrada",
+        description: "Campaign: Black Friday 2026 · ended",
       }),
     ).toBeVisible()
   },
 }
 
-/* O avatar do agente na frente; Enter e Espaço levam até ele. */
+/* The agent's avatar in front; Enter and Space lead to it. */
 export const Agent: Story = {
-  name: "Agente",
+  name: "Agent",
   render: (args) => (
     <Reply>
-      Pedi para o{" "}
+      I asked the{" "}
       <MentionPill
         kind="agent"
-        label="Revisor de textos"
+        label="Copy editor"
         hue="aurora"
-        href="#agente-revisor"
+        href="#agent-reviewer"
         onClick={stay(args.onClick)}
       />{" "}
-      olhar as legendas antes de agendar, e o{" "}
+      to check the captions before scheduling, and the{" "}
       <MentionPill
         kind="agent"
-        label="Controle de verba"
-        hue="nebulosa"
-        href="#agente-verba"
+        label="Budget control"
+        hue="nebula"
+        href="#agent-budget"
         onClick={stay(args.onClick)}
       />{" "}
-      confirma a verba.
+      confirms the budget.
     </Reply>
   ),
   play: async ({ args, canvas }) => {
     const reviewer = canvas.getByRole("link", {
-      description: "Agente: Revisor de textos",
+      description: "Agent: Copy editor",
     })
-    await expect(reviewer).toHaveAttribute("title", "Agente: Revisor de textos")
+    await expect(reviewer).toHaveAttribute("title", "Agent: Copy editor")
     await expect(
       reviewer.querySelector("[data-slot=agent-avatar]"),
     ).toHaveAttribute("data-hue", "aurora")
@@ -173,19 +173,19 @@ export const Agent: Story = {
   },
 }
 
-/* O ponto só aparece quando diz algo: ativa em verde, com problema em vermelho. */
+/* The dot only shows when it says something: active in green, with a problem in red. */
 export const Campaign: Story = {
-  name: "Campanha (com ponto de status)",
+  name: "Campaign (with status dot)",
   render: (args) => (
     <Reply>
       <MentionPill
         kind="campaign"
-        label="Natal 2026"
+        label="Holiday 2026"
         status="active"
-        href="#natal"
+        href="#holiday"
         onClick={stay(args.onClick)}
       />{" "}
-      está ativa,{" "}
+      is active,{" "}
       <MentionPill
         kind="campaign"
         label="Black Friday 2026"
@@ -193,26 +193,26 @@ export const Campaign: Story = {
         href="#black-friday"
         onClick={stay(args.onClick)}
       />{" "}
-      teve um problema no pagamento e{" "}
+      had a payment problem and{" "}
       <MentionPill
         kind="campaign"
-        label="Dia das Mães 2026"
+        label="Mother's Day 2026"
         status="paused"
-        href="#dia-das-maes"
+        href="#mothers-day"
         onClick={stay(args.onClick)}
       />{" "}
-      está pausada.
+      is paused.
     </Reply>
   ),
   play: async ({ canvas }) => {
     const active = canvas.getByRole("link", {
-      description: "Campanha: Natal 2026 · ativa",
+      description: "Campaign: Holiday 2026 · active",
     })
     const problem = canvas.getByRole("link", {
-      description: "Campanha: Black Friday 2026 · com problema",
+      description: "Campaign: Black Friday 2026 · has a problem",
     })
     const paused = canvas.getByRole("link", {
-      description: "Campanha: Dia das Mães 2026 · pausada",
+      description: "Campaign: Mother's Day 2026 · paused",
     })
     await expect(
       active.querySelector("[data-slot=status-dot]"),
@@ -228,29 +228,29 @@ export const Post: Story = {
   name: "Post",
   render: (args) => (
     <Reply>
-      O{" "}
+      The{" "}
       <MentionPill
         kind="post"
         platform="instagram"
-        label="Carrossel Kit Natal"
-        href="#post-carrossel"
+        label="Holiday Kit carousel"
+        href="#carousel-post"
         onClick={stay(args.onClick)}
       />{" "}
-      e o{" "}
+      and the{" "}
       <MentionPill
         kind="post"
         platform="tiktok"
-        label="Unboxing do kit"
+        label="Kit unboxing"
         href="#post-unboxing"
         onClick={stay(args.onClick)}
       />{" "}
-      trouxeram mais cliques que o{" "}
+      brought more clicks than the{" "}
       <span className="whitespace-nowrap">
         <MentionPill
           kind="post"
           platform="linkedin"
-          label="Balanço de 2026"
-          href="#post-balanco"
+          label="2026 recap"
+          href="#post-recap"
           onClick={stay(args.onClick)}
         />
         .
@@ -259,9 +259,9 @@ export const Post: Story = {
   ),
   play: async ({ canvas }) => {
     for (const name of [
-      "Post no Instagram: Carrossel Kit Natal",
-      "Post no TikTok: Unboxing do kit",
-      "Post no LinkedIn: Balanço de 2026",
+      "Post on Instagram: Holiday Kit carousel",
+      "Post on TikTok: Kit unboxing",
+      "Post on LinkedIn: 2026 recap",
     ])
       await expect(
         canvas.getByRole("link", { description: name }),
@@ -269,30 +269,30 @@ export const Post: Story = {
   },
 }
 
-/* Um arquivo abre na prévia, não navega: é um botão. A imagem ganha o ícone de foto. */
+/* A file opens in the preview, it doesn't navigate: it is a button. An image gets the photo icon. */
 export const BrandFile: Story = {
-  name: "Arquivo da marca",
+  name: "Brand file",
   render: (args) => (
     <Reply>
-      Segui o{" "}
+      I followed{" "}
       <MentionPill
         kind="file"
-        label="guia-da-marca-2026.pdf"
+        label="brand-guide-2026.pdf"
         onOpen={args.onOpen}
       />{" "}
-      e usei a{" "}
-      <MentionPill kind="file" label="kit-natal-1.jpg" onOpen={args.onOpen} />{" "}
-      como capa.
+      and used{" "}
+      <MentionPill kind="file" label="holiday-kit-1.jpg" onOpen={args.onOpen} />{" "}
+      as the cover.
     </Reply>
   ),
   play: async ({ args, canvas }) => {
     const guide = canvas.getByRole("button", {
-      description: "Arquivo da marca: guia-da-marca-2026.pdf",
+      description: "Brand file: brand-guide-2026.pdf",
     })
     await userEvent.click(guide)
     await expect(args.onOpen).toHaveBeenCalledTimes(1)
     const cover = canvas.getByRole("button", {
-      description: "Arquivo da marca: kit-natal-1.jpg",
+      description: "Brand file: holiday-kit-1.jpg",
     })
     cover.focus()
     await userEvent.keyboard(" ")
@@ -303,22 +303,22 @@ export const BrandFile: Story = {
 }
 
 export const PersonAndConversation: Story = {
-  name: "Pessoa e conversa",
+  name: "Person and conversation",
   render: (args) => (
     <Reply>
       A{" "}
       <MentionPill
         kind="person"
         label="Marina Alves"
-        href="#pessoa-marina"
+        href="#person-marina"
         onClick={stay(args.onClick)}
       />{" "}
-      aprovou o texto na conversa{" "}
+      approved the text in the conversation{" "}
       <span className="whitespace-nowrap">
         <MentionPill
           kind="conversation"
-          label="Legendas do Kit Natal"
-          href="#conversa-legendas"
+          label="Holiday Kit captions"
+          href="#captions-conversation"
           onClick={stay(args.onClick)}
         />
         .
@@ -327,39 +327,39 @@ export const PersonAndConversation: Story = {
   ),
   play: async ({ canvas }) => {
     const person = canvas.getByRole("link", {
-      description: "Pessoa: Marina Alves",
+      description: "Person: Marina Alves",
     })
     await expect(
       person.querySelector("[data-slot=person-avatar]"),
     ).toHaveTextContent(/^M$/)
     await expect(
       canvas.getByRole("link", {
-        description: "Conversa: Legendas do Kit Natal",
+        description: "Conversation: Holiday Kit captions",
       }),
     ).toBeVisible()
   },
 }
 
-/* O Tab passa de pílula em pílula, e o foco do teclado ganha o anel da marca. */
+/* Tab goes from pill to pill, and keyboard focus gets the brand ring. */
 export const KeyboardFocus: Story = {
-  name: "Foco do teclado",
+  name: "Keyboard focus",
   render: (args) => (
     <Reply>
-      A verba está em{" "}
+      The budget is in{" "}
       <MentionPill
         kind="campaign"
-        label="Natal 2026"
+        label="Holiday 2026"
         status="active"
-        href="#natal"
+        href="#holiday"
         onClick={stay(args.onClick)}
       />{" "}
-      e o post em{" "}
+      and the post in{" "}
       <span className="whitespace-nowrap">
         <MentionPill
           kind="post"
           platform="instagram"
-          label="Carrossel Kit Natal"
-          href="#carrossel"
+          label="Holiday Kit carousel"
+          href="#carousel"
           onClick={stay(args.onClick)}
         />
         .
@@ -368,10 +368,10 @@ export const KeyboardFocus: Story = {
   ),
   play: async ({ canvas }) => {
     const campaign = canvas.getByRole("link", {
-      description: "Campanha: Natal 2026 · ativa",
+      description: "Campaign: Holiday 2026 · active",
     })
     const post = canvas.getByRole("link", {
-      description: "Post no Instagram: Carrossel Kit Natal",
+      description: "Post on Instagram: Holiday Kit carousel",
     })
     await userEvent.tab()
     await expect(campaign).toHaveFocus()
@@ -384,7 +384,7 @@ export const KeyboardFocus: Story = {
   },
 }
 
-/* O editor seleciona a pílula sob o cursor e lhe dá o foco; o Backspace apaga a menção inteira. */
+/* The editor selects the pill under the cursor and gives it focus; Backspace deletes the whole mention. */
 function MentionEditor() {
   const [mentioned, setMentioned] = React.useState(true)
   const field = React.useRef<HTMLDivElement>(null)
@@ -400,7 +400,7 @@ function MentionEditor() {
         {mentioned && (
           <MentionPill
             kind="campaign"
-            label="Natal 2026"
+            label="Holiday 2026"
             status="active"
             selected
             onRemove={() => {
@@ -413,13 +413,13 @@ function MentionEditor() {
           aria-hidden="true"
           className="mx-px inline-block h-[18px] w-[1.5px] bg-foreground align-[-4px]"
         />{" "}
-        com a Black Friday
+        with Black Friday
       </div>
     </div>
   )
 }
 
-/* A cor que o token dá a um elemento solto, para comparar com a da pílula. */
+/* The color the token gives a loose element, to compare with the pill's. */
 function tokenColor(
   className: string,
   property: "backgroundColor" | "borderTopColor",
@@ -433,14 +433,14 @@ function tokenColor(
 }
 
 export const InEditor: Story = {
-  name: "No editor (selecionada)",
+  name: "In the editor (selected)",
   render: () => <MentionEditor />,
   play: async ({ canvas }) => {
-    const pill = canvas.getByTitle("Campanha: Natal 2026 · ativa")
+    const pill = canvas.getByTitle("Campaign: Holiday 2026 · active")
     await expect(pill).toHaveAttribute("data-selected")
     await expect(pill.tagName).toBe("SPAN")
-    await expect(pill).toHaveAttribute("data-mention", "@campanha:Natal 2026")
-    await expect(pill).toHaveTextContent("Natal 2026 · ativa")
+    await expect(pill).toHaveAttribute("data-mention", "@campaign:Holiday 2026")
+    await expect(pill).toHaveTextContent("Holiday 2026 · active")
     const look = getComputedStyle(pill)
     await expect(look.backgroundColor).toBe(
       tokenColor("bg-state-active", "backgroundColor"),
@@ -452,67 +452,69 @@ export const InEditor: Story = {
   },
 }
 
-/* Com a pílula selecionada e focada, o Backspace tira a menção inteira e o foco volta ao editor. */
+/* With the pill selected and focused, Backspace removes the whole mention and focus goes back to the editor. */
 export const BackspaceRemoves: Story = {
-  name: "No editor, o Backspace apaga a menção inteira",
+  name: "In the editor, Backspace deletes the whole mention",
   render: () => <MentionEditor />,
   play: async ({ canvas }) => {
-    const pill = canvas.getByTitle("Campanha: Natal 2026 · ativa")
+    const pill = canvas.getByTitle("Campaign: Holiday 2026 · active")
     pill.focus()
     await userEvent.keyboard("{ArrowLeft}")
     await expect(pill).toBeInTheDocument()
     await userEvent.keyboard("{Backspace}")
-    await expect(canvas.queryByTitle("Campanha: Natal 2026 · ativa")).toBeNull()
+    await expect(
+      canvas.queryByTitle("Campaign: Holiday 2026 · active"),
+    ).toBeNull()
     const editor = canvas.getByTestId("editor")
-    await expect(editor).toHaveTextContent("Compare com a Black Friday")
+    await expect(editor).toHaveTextContent("Compare with Black Friday")
     await expect(editor).toHaveFocus()
     editor.blur()
   },
 }
 
-/* Numa prévia (cabeçalho de rotina, cartão), a pílula só mostra: sem foco e sem hover. */
+/* In a preview (routine header, card), the pill only shows: no focus and no hover. */
 export const Static: Story = {
-  name: "Não interativa",
+  name: "Not interactive",
   render: () => (
     <div className="w-[min(500px,calc(100vw-2rem))] p-4">
       <div className="flex h-7 items-center gap-1.5 px-2 text-sm">
         <IconBox icon={IconRepeat} />
         <span className="text-muted-foreground">
-          Rotina semanal · seg, 09:00
+          Weekly routine · Mon, 09:00
         </span>
-        <MentionPill kind="agent" label="Pesquisa de pauta" hue="saturno" />
+        <MentionPill kind="agent" label="Topic research" hue="saturn" />
       </div>
     </div>
   ),
   play: async ({ canvas }) => {
-    const pill = canvas.getByTitle("Agente: Pesquisa de pauta")
+    const pill = canvas.getByTitle("Agent: Topic research")
     await expect(pill.tagName).toBe("SPAN")
     await expect(pill).not.toHaveAttribute("tabindex")
     await expect(canvas.queryByRole("link")).toBeNull()
   },
 }
 
-/* Item excluído: riscado, sem link, com o aviso no `title`. */
+/* Deleted item: struck through, no link, with the notice in the `title`. */
 export const Removed: Story = {
-  name: "Item removido",
+  name: "Removed item",
   render: (args) => (
     <Reply>
-      O post{" "}
+      The post{" "}
       <MentionPill
         kind="post"
         platform="instagram"
-        label="Story da Black Friday"
+        label="Black Friday Story"
         href="#story-black-friday"
         onClick={stay(args.onClick)}
         removed
       />{" "}
-      saiu do ar no dia 30.
+      went offline on the 30th.
     </Reply>
   ),
   play: async ({ canvas }) => {
-    const pill = canvas.getByTitle("Não existe mais")
+    const pill = canvas.getByTitle("No longer exists")
     await expect(pill).toHaveTextContent(
-      "Story da Black Friday (não existe mais)",
+      "Black Friday Story (no longer exists)",
     )
     await expect(getComputedStyle(pill).textDecorationLine).toBe("line-through")
     await expect(canvas.queryByRole("link")).toBeNull()

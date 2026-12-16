@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "server-error",
       title: "Errors from your code",
       description:
-        "When the server says no, pass `invalid` and render a `FieldError` with `match` set to `true`, so it shows right away. Clear the error when the value changes, and drop an answer that arrives after it; `invalid` left undefined gives validation back to the browser. Try @lojaaurora.",
+        "When the server says no, pass `invalid` and render a `FieldError` with `match` set to `true`, so it shows right away. Clear the error when the value changes, and drop an answer that arrives after it; `invalid` left undefined gives validation back to the browser. Try @aurorastore.",
     },
   ],
   api: [

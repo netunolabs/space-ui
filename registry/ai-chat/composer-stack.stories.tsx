@@ -13,36 +13,36 @@ import {
 
 const tasks: StackTask[] = [
   {
-    id: "ler",
-    label: "Ler os comentários dos últimos 30 dias",
+    id: "read",
+    label: "Read the comments from the last 30 days",
     status: "done",
   },
   {
-    id: "datas",
-    label: "Checar as datas comemorativas de dezembro",
+    id: "dates",
+    label: "Check the key dates in December",
     status: "pending",
   },
   {
-    id: "pautas",
-    label: "Separar 3 pautas para a semana do Natal",
+    id: "ideas",
+    label: "Pick 3 ideas for the holiday week",
     status: "running",
   },
   {
-    id: "salvos",
-    label: "Levantar os posts com mais salvamentos",
+    id: "saved",
+    label: "Find the posts with the most saves",
     status: "done",
   },
   {
-    id: "motivo",
-    label: "Escrever o motivo de cada pauta",
+    id: "reason",
+    label: "Write the reason for each idea",
     status: "pending",
   },
 ]
 
-/* O composer é de outro lote: a caixa só marca onde a pilha se apoia. */
+/* The composer comes from another batch: the box only marks where the stack rests. */
 function Scene({
   children,
-  hint = "Mande mais instruções ou espere terminar",
+  hint = "Send more instructions or wait for it to finish",
 }: {
   children?: React.ReactNode
   hint?: string
@@ -57,11 +57,11 @@ function Scene({
   )
 }
 
-/* A captura sai sem o anel de foco, como no protótipo; o foco já foi conferido antes. */
+/* The screenshot has no focus ring, as in the prototype; focus is already checked before it. */
 const blur = () => (document.activeElement as HTMLElement | null)?.blur()
 
 const meta = {
-  title: "AI Chat/Composer/Pilha acima do composer",
+  title: "AI Chat/Composer/Stack above the composer",
   component: ComposerStack,
   tags: ["autodocs"],
   args: { onStackedChange: fn() },
@@ -77,47 +77,47 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const OneCollapsed: Story = {
-  name: "Um cartão recolhido",
+  name: "One collapsed card",
   args: {
-    children: <TasksCard label="Tarefas da Pesquisa de pauta" tasks={tasks} />,
+    children: <TasksCard label="Topic research tasks" tasks={tasks} />,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const card = canvas.getByRole("region", {
-      name: "Tarefas da Pesquisa de pauta",
+      name: "Topic research tasks",
     })
-    const header = within(card).getByRole("button", { name: /Tarefas/ })
+    const header = within(card).getByRole("button", { name: /Tasks/ })
     await expect(header).toHaveAttribute("aria-expanded", "false")
-    await expect(header).toHaveTextContent("2/5 concluídas")
+    await expect(header).toHaveTextContent("2/5 done")
     await expect(within(card).queryByRole("list")).toBeNull()
     await expect(header.getBoundingClientRect().height).toBe(36)
   },
 }
 
 export const Open: Story = {
-  name: "Aberto",
+  name: "Open",
   args: {
-    children: <TasksCard label="Tarefas da Pesquisa de pauta" tasks={tasks} />,
+    children: <TasksCard label="Topic research tasks" tasks={tasks} />,
   },
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement)
-    const header = canvas.getByRole("button", { name: /Tarefas/ })
+    const header = canvas.getByRole("button", { name: /Tasks/ })
     await expect(header).toHaveAttribute("data-slot", "stack-card-header")
-    await step("abre e o foco desce para a linha de recolher", async () => {
+    await step("opens and focus moves down to the collapse row", async () => {
       await userEvent.click(header)
       await expect(header).toHaveAttribute("aria-expanded", "true")
       await waitFor(() =>
         expect(
-          canvas.getByRole("button", { name: "Recolher tarefas" }),
+          canvas.getByRole("button", { name: "Collapse tasks" }),
         ).toHaveFocus(),
       )
     })
-    await step("recolhe e o foco volta ao cabeçalho", async () => {
+    await step("collapses and focus returns to the header", async () => {
       await userEvent.keyboard("{Enter}")
       await expect(header).toHaveAttribute("aria-expanded", "false")
       await waitFor(() => expect(header).toHaveFocus())
     })
-    await step("abre de novo pelo teclado", async () => {
+    await step("opens again from the keyboard", async () => {
       await userEvent.keyboard("{Enter}")
       await waitFor(() =>
         expect(canvas.getAllByRole("listitem")).toHaveLength(5),
@@ -130,29 +130,29 @@ export const Open: Story = {
 const stackedCards = [
   <StackCard
     key="approval"
-    label="Aprovação necessária"
+    label="Approval needed"
     icon={IconHandStop}
     iconTone="warning"
-    title="Aprovação necessária"
-    summary="Publicar o carrossel Kit Natal no Instagram"
+    title="Approval needed"
+    summary="Publish the Holiday Kit carousel on Instagram"
   />,
-  <TasksCard key="tasks" label="Tarefas da Pesquisa de pauta" tasks={tasks} />,
+  <TasksCard key="tasks" label="Topic research tasks" tasks={tasks} />,
   <ModelFallbackCard key="model" from="Opus 5.5" to="Sonnet 4.6" />,
 ]
 
 export const PeekingEdges: Story = {
-  name: "Vários com bordas aparecendo atrás",
+  name: "Several with edges showing behind",
   args: { defaultStacked: true, children: stackedCards },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const cards = canvas.getAllByRole("region")
     await expect(cards).toHaveLength(1)
     await expect(cards[0]).toHaveAccessibleName(
-      "Aprovação necessária e mais 2 cartões",
+      "Approval needed and 2 more cards",
     )
     const header = within(cards[0]).getByRole("button")
     await expect(header).toHaveAccessibleName(
-      "Aprovação necessária Publicar o carrossel Kit Natal no Instagram e mais 2 cartões",
+      "Approval needed Publish the Holiday Kit carousel on Instagram and 2 more cards",
     )
     await expect(
       canvasElement.querySelectorAll(
@@ -162,28 +162,26 @@ export const PeekingEdges: Story = {
   },
 }
 
-/* Com um cartão atrás, a contagem falada fica no singular. */
+/* With one card behind, the spoken count is singular. */
 export const PeekingOne: Story = {
-  name: "Dois, com um cartão atrás",
+  name: "Two, with one card behind",
   args: { defaultStacked: true, children: stackedCards.slice(0, 2) },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const card = canvas.getByRole("region")
-    await expect(card).toHaveAccessibleName(
-      "Aprovação necessária e mais 1 cartão",
-    )
+    await expect(card).toHaveAccessibleName("Approval needed and 1 more card")
     await expect(within(card).getByRole("button")).toHaveAccessibleName(
-      "Aprovação necessária Publicar o carrossel Kit Natal no Instagram e mais 1 cartão",
+      "Approval needed Publish the Holiday Kit carousel on Instagram and 1 more card",
     )
   },
 }
 
 export const StackExpanded: Story = {
-  name: "Vários, abertos com um clique",
+  name: "Several, opened with one click",
   args: { defaultStacked: true, children: stackedCards },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const header = canvas.getByRole("button", { name: /mais 2/ })
+    const header = canvas.getByRole("button", { name: /2 more/ })
     const controlled = (header.getAttribute("aria-controls") ?? "").split(" ")
     await expect(controlled).toHaveLength(2)
     for (const id of controlled)
@@ -199,13 +197,13 @@ export const StackExpanded: Story = {
     await waitFor(() =>
       expect(
         within(
-          canvas.getByRole("region", { name: "Aprovação necessária" }),
-        ).getByText("Publicar o carrossel Kit Natal no Instagram")
+          canvas.getByRole("region", { name: "Approval needed" }),
+        ).getByText("Publish the Holiday Kit carousel on Instagram")
           .parentElement,
       ).toHaveFocus(),
     )
     await expect(
-      canvas.getByRole("status", { name: "Modelo trocado" }),
+      canvas.getByRole("status", { name: "Model switched" }),
     ).toBeVisible()
     await expect(canvas.queryByText("+2")).toBeNull()
     blur()
@@ -213,14 +211,10 @@ export const StackExpanded: Story = {
 }
 
 export const AgentTasks: Story = {
-  name: "Tarefas do agente (2/5)",
+  name: "Agent tasks (2/5)",
   args: {
     children: (
-      <TasksCard
-        label="Tarefas da Pesquisa de pauta"
-        tasks={tasks}
-        defaultOpen
-      />
+      <TasksCard label="Topic research tasks" tasks={tasks} defaultOpen />
     ),
   },
   play: async ({ canvasElement }) => {
@@ -234,9 +228,9 @@ export const AgentTasks: Story = {
       "done",
     ])
     await expect(items[0]).toHaveTextContent(
-      "Separar 3 pautas para a semana do Natal, em andamento",
+      "Pick 3 ideas for the holiday week, in progress",
     )
-    await expect(items[4]).toHaveTextContent(/, feita$/)
+    await expect(items[4]).toHaveTextContent(/, done$/)
     await expect(
       canvasElement.querySelector("[data-slot=shine-icon]"),
     ).not.toBeNull()
@@ -244,16 +238,16 @@ export const AgentTasks: Story = {
 }
 
 export const PlanMode: Story = {
-  name: "Modo planejamento ativo",
+  name: "Plan mode on",
   args: { children: <PlanModeCard onExit={fn()} /> },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const card = canvas.getByRole("region", { name: "Modo planejamento" })
+    const card = canvas.getByRole("region", { name: "Plan mode" })
     await expect(card).toHaveTextContent(
-      "Propõe o plano e espera o seu ok antes de agir",
+      "Proposes the plan and waits for your OK before it acts",
     )
     const exit = within(card).getByRole("button", {
-      name: "Sair do modo planejamento",
+      name: "Leave plan mode",
     })
     await expect(exit.getBoundingClientRect().width).toBe(36)
     await userEvent.click(exit)
@@ -265,7 +259,7 @@ export const PlanMode: Story = {
 }
 
 export const ModelFallback: Story = {
-  name: "Aviso de troca de modelo",
+  name: "Model switch notice",
   args: {
     children: (
       <ModelFallbackCard from="Opus 5.5" to="Sonnet 4.6" onDismiss={fn()} />
@@ -275,10 +269,10 @@ export const ModelFallback: Story = {
     const canvas = within(canvasElement)
     const status = canvas.getByRole("status")
     await expect(status).toHaveTextContent(
-      "Modelo trocado O Opus 5.5 está sobrecarregado, então usei o Sonnet 4.6 neste pedido",
+      "Model switched Opus 5.5 is overloaded, so this request used Sonnet 4.6",
     )
     await userEvent.click(
-      within(status).getByRole("button", { name: "Dispensar" }),
+      within(status).getByRole("button", { name: "Dismiss" }),
     )
     const onDismiss = (
       args.children as React.ReactElement<{ onDismiss: () => void }>
@@ -291,41 +285,37 @@ export const ModelFallback: Story = {
 const manyTasks: StackTask[] = [
   ...tasks,
   {
-    id: "horarios",
-    label: "Ver os melhores horários de dezembro",
+    id: "times",
+    label: "See the best times in December",
     status: "pending",
   },
   {
-    id: "concorrentes",
-    label: "Olhar os posts de Natal dos concorrentes",
+    id: "competitors",
+    label: "Look at competitors' holiday posts",
     status: "pending",
   },
   {
     id: "hashtags",
-    label: "Separar as hashtags de cada pauta",
+    label: "Pick the hashtags for each idea",
     status: "pending",
   },
-  { id: "resumo", label: "Mandar o resumo para a Ana", status: "pending" },
+  { id: "summary", label: "Send the summary to Ana", status: "pending" },
 ]
 
-/* Com mais tarefas do que cabem, a lista rola e o Tab chega nela. */
+/* With more tasks than fit, the list scrolls and Tab reaches it. */
 export const ManyTasks: Story = {
-  name: "Muitas tarefas (a lista rola)",
+  name: "Many tasks (the list scrolls)",
   args: {
     children: (
-      <TasksCard
-        label="Tarefas da Pesquisa de pauta"
-        tasks={manyTasks}
-        defaultOpen
-      />
+      <TasksCard label="Topic research tasks" tasks={manyTasks} defaultOpen />
     ),
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const list = await canvas.findByRole("region", { name: "Lista de tarefas" })
+    const list = await canvas.findByRole("region", { name: "Task list" })
     await expect(list.scrollHeight).toBeGreaterThan(list.clientHeight)
     await expect(canvas.getAllByRole("listitem")).toHaveLength(9)
-    canvas.getByRole("button", { name: /Tarefas/ }).focus()
+    canvas.getByRole("button", { name: /Tasks/ }).focus()
     await userEvent.tab()
     await expect(list).toHaveFocus()
     blur()
@@ -333,10 +323,10 @@ export const ManyTasks: Story = {
 }
 
 export const Empty: Story = {
-  name: "Sem cartões (some)",
+  name: "No cards (disappears)",
   args: { children: null },
   render: (args) => (
-    <Scene hint="Peça algo à Mídia paga. Use @ para citar campanhas e posts">
+    <Scene hint="Ask Paid media for something. Use @ to mention campaigns and posts">
       <ComposerStack {...args} />
     </Scene>
   ),

@@ -9,21 +9,25 @@ import { Button } from "@/components/ui/button"
 
 const steps = [
   {
-    id: "datas",
-    text: "Ler as datas do varejo de 14 a 20 de dezembro",
-    summary: "Ler as datas do varejo",
+    id: "dates",
+    text: "Read the retail dates from December 14 to 20",
+    summary: "Read the retail dates",
   },
   {
-    id: "prontos",
-    text: "Separar os posts que já estão aprovados",
-    summary: "Separar os aprovados",
+    id: "ready",
+    text: "Set aside the posts that are already approved",
+    summary: "Set aside the approved ones",
   },
   {
-    id: "legendas",
-    text: "Escrever as legendas que ainda faltam",
-    summary: "Escrever as legendas",
+    id: "captions",
+    text: "Write the captions that are still missing",
+    summary: "Write the captions",
   },
-  { id: "agendar", text: "Agendar os 6 posts", summary: "Agendar os posts" },
+  {
+    id: "schedule",
+    text: "Schedule the 6 posts",
+    summary: "Schedule the posts",
+  },
 ]
 
 function statusAt(index: number, current: number): PlanItemStatus {
@@ -46,8 +50,8 @@ export default function PlanChecklistInProgress() {
         items={items}
         status={finished ? "done" : "running"}
         verb={{
-          running: "Montando o calendário",
-          done: "Montou o calendário",
+          running: "Building the calendar",
+          done: "Built the calendar",
         }}
       />
       <Button
@@ -55,7 +59,7 @@ export default function PlanChecklistInProgress() {
         variant="outline"
         onClick={() => setCurrent((step) => (finished ? 0 : step + 1))}
       >
-        {finished ? "Montar de novo" : "Concluir etapa"}
+        {finished ? "Build again" : "Finish step"}
       </Button>
     </div>
   )

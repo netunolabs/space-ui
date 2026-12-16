@@ -23,29 +23,29 @@ type ContentIdeaFit = "high" | "medium" | "low"
 type ContentIdeaEvidence = {
   label: string
   icon?: Icon
-  /** O número da fonte, o mesmo das citações da resposta. */
+  /** The source number, the same as in the reply's citations. */
   source?: number
 }
 
 type ContentIdea = {
   id: string
   title: string
-  /** O porquê de agora, numa linha. */
+  /** Why now, in one line. */
   reason?: string
   evidence?: ContentIdeaEvidence[]
   fit?: ContentIdeaFit
-  /** A pauta esfriando: "Em queda desde ontem: buscas caíram 28%". */
+  /** The idea is cooling off: "Falling since yesterday: searches down 28%". */
   cooling?: string
-  /** Com valor, saved, discarded e postRequested vêm do app; sem ele, a linha guarda o estado depois do clique. */
+  /** With a value, saved, discarded and postRequested come from the app; without one, the row keeps the state after the click. */
   saved?: boolean
   discarded?: boolean
   postRequested?: boolean
-  /** O post que nasceu da pauta. Com ele, as ações somem. */
+  /** The post that came out of the idea. With it, the actions disappear. */
   post?: { title: string; scheduledAt?: DateInput }
 }
 
 type ContentIdeasActions = {
-  /** Começa o pedido do post com a pauta anexada. */
+  /** Starts the post request with the idea attached. */
   onCreatePost?: (idea: ContentIdea) => void
   onSavedChange?: (idea: ContentIdea, saved: boolean) => void
   onDiscardedChange?: (idea: ContentIdea, discarded: boolean) => void
@@ -58,9 +58,9 @@ type ContentIdeasProps = Omit<React.ComponentProps<"ol">, "children"> &
   }
 
 const fits: Record<ContentIdeaFit, { level: number; text: string }> = {
-  high: { level: 3, text: "Aderência alta" },
-  medium: { level: 2, text: "Aderência média" },
-  low: { level: 1, text: "Aderência baixa" },
+  high: { level: 3, text: "Strong fit" },
+  medium: { level: 2, text: "Medium fit" },
+  low: { level: 1, text: "Weak fit" },
 }
 
 function Fit({ fit }: { fit: ContentIdeaFit }) {
@@ -91,7 +91,7 @@ function Evidence({ label, icon: Glyph, source }: ContentIdeaEvidence) {
       {label}
       {source !== undefined && (
         <sup className="top-0 text-[10px] leading-none text-muted-foreground">
-          <span className="sr-only">fonte </span>
+          <span className="sr-only">source </span>
           {source}
         </sup>
       )}
@@ -117,7 +117,7 @@ function UsedIn({
     <p className="mt-1.5 flex items-center gap-1.5 text-[13px] leading-[18px] text-muted-foreground">
       <IconLink aria-hidden="true" stroke={1.75} className="size-3.5" />
       <span>
-        Virou o post{" "}
+        Became the post{" "}
         <button
           ref={postRef}
           type="button"
@@ -127,7 +127,7 @@ function UsedIn({
           {title}
         </button>
         {scheduledAt !== undefined &&
-          ` · agendado ${formatDayTime(scheduledAt)}`}
+          ` · scheduled ${formatDayTime(scheduledAt)}`}
       </span>
     </p>
   )
@@ -163,9 +163,9 @@ function IdeaActions({
         onClick={onCreate}
       >
         <IconPencilPlus aria-hidden="true" stroke={1.75} />
-        {requested ? "Pedido enviado" : "Criar post"}
+        {requested ? "Request sent" : "Create post"}
         <span className="sr-only">
-          {requested ? "do post" : ""} sobre {idea.title}
+          {requested ? "for the post" : ""} about {idea.title}
         </span>
       </Button>
       <Button
@@ -180,8 +180,8 @@ function IdeaActions({
         ) : (
           <IconBookmark aria-hidden="true" stroke={1.75} />
         )}
-        <span aria-hidden="true">{saved ? "Salva" : "Salvar pauta"}</span>
-        <span className="sr-only">Salvar pauta {idea.title}</span>
+        <span aria-hidden="true">{saved ? "Saved" : "Save idea"}</span>
+        <span className="sr-only">Save idea {idea.title}</span>
       </Button>
       <Button
         ref={discardRef}
@@ -191,7 +191,7 @@ function IdeaActions({
         onClick={onDiscard}
       >
         <IconX aria-hidden="true" stroke={1.75} />
-        Descartar<span className="sr-only"> pauta {idea.title}</span>
+        Discard<span className="sr-only"> idea {idea.title}</span>
       </Button>
     </div>
   )
@@ -287,15 +287,15 @@ function IdeaRow({ idea, number, ...actions }: RowProps) {
       {discarded ? (
         <p className="flex min-w-0 items-center gap-2 text-[13px] leading-5 text-faint-foreground">
           <s className="truncate decoration-faint-foreground">{idea.title}</s>
-          <span className="shrink-0">· descartada</span>
+          <span className="shrink-0">· discarded</span>
           <button
             ref={undoRef}
             type="button"
             className={cn(textLink, "shrink-0 text-inherit")}
             onClick={() => discard(false)}
           >
-            Desfazer
-            <span className="sr-only"> o descarte de {idea.title}</span>
+            Undo
+            <span className="sr-only"> the dismissal of {idea.title}</span>
           </button>
         </p>
       ) : (
@@ -319,7 +319,7 @@ function IdeaRow({ idea, number, ...actions }: RowProps) {
   )
 }
 
-/* Uma lista numerada: o leitor de tela ouve a posição pelo <ol>, e o número visível fica mudo. */
+/* A numbered list: the screen reader hears the position from the <ol>, and the visible number stays silent. */
 function ContentIdeas({
   ideas,
   start = 1,

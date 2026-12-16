@@ -28,9 +28,9 @@ type CopyReviewProps = Omit<
   React.ComponentProps<"section">,
   "ref" | "children" | "defaultValue" | "onKeyDown"
 > & {
-  /** O nome da região: "Revisão da legenda do Kit Natal". */
+  /** The name of the region: "Holiday Kit caption review". */
   label: string
-  /** O texto em trechos: o que fica igual é texto; a sugestão traz o que sai, o que entra e o motivo. */
+  /** The text in segments: what stays the same is text; a suggestion has what goes out, what goes in and the reason. */
   segments: CopySegment[]
   value?: CopyDecisions
   defaultValue?: CopyDecisions
@@ -40,11 +40,11 @@ type CopyReviewProps = Omit<
   onModeChange?: (mode: CopyReviewMode) => void
   agentName?: string
   agentHue?: AgentHue
-  /** Recebe o texto final. Uma Promise deixa o botão girando até terminar. */
+  /** Receives the final text. A Promise keeps the button spinning until it settles. */
   onApply?: (text: string) => unknown
-  /** Quando o texto entrou no post; troca o botão pela confirmação. */
+  /** When the text went into the post; swaps the button for the confirmation. */
   appliedAt?: DateInput
-  /** O post mudou depois da revisão. */
+  /** The post changed after the review. */
   stale?: boolean
   onReviewAgain?: () => void
 }
@@ -54,21 +54,21 @@ function tally(ids: string[], decisions: CopyDecisions) {
   const rejected = ids.filter((id) => decisions[id] === "rejected").length
   const pending = ids.filter((id) => !decisions[id])
   const done = [
-    accepted && formatCount(accepted, "aceita", "aceitas"),
-    rejected && formatCount(rejected, "recusada", "recusadas"),
+    accepted && formatCount(accepted, "accepted", "accepted"),
+    rejected && formatCount(rejected, "declined", "declined"),
   ].filter(Boolean)
   const head = pending.length
-    ? formatCount(pending.length, "sugestão", "sugestões")
-    : "Tudo revisado"
+    ? formatCount(pending.length, "suggestion", "suggestions")
+    : "All reviewed"
   return { pending, head, done: done.join(", ") }
 }
 
 const remaining = (count: number) =>
   count
-    ? `${count === 1 ? "Falta" : "Faltam"} ${formatCount(count, "sugestão", "sugestões")}.`
-    : "Todas as sugestões foram revisadas."
+    ? `${formatCount(count, "suggestion", "suggestions")} left.`
+    : "All suggestions were reviewed."
 
-/* A próxima pendente na direção pedida, voltando ao começo (ou ao fim) da lista. */
+/* The next pending one in the given direction, wrapping to the start (or the end) of the list. */
 function nextPending(ids: string[], open: string[], from: number, dir: 1 | -1) {
   const ahead = open.filter((id) =>
     dir > 0 ? ids.indexOf(id) > from : from >= 0 && ids.indexOf(id) < from,
@@ -138,7 +138,7 @@ function useReview({
   const open = (id: string) => {
     if (!quiet.current) setActive(id)
   }
-  /* Fecha a barra e devolve o foco à mudança sem que o foco a reabra. */
+  /* Closes the bar and returns focus to the change without that focus reopening it. */
   const close = () => {
     const node = active ? nodes.current.get(active) : undefined
     setActive(null)
@@ -181,7 +181,7 @@ type StaleOptions = {
   onReviewAgain?: () => void
 }
 
-/* O aviso some com o Revisar de novo: o foco que caiu no body vai para o começo da revisão nova, ou para a região quando nada ali recebe foco. */
+/* The notice leaves with Review again: focus lost to the body goes to the start of the new review, or to the region when nothing takes it. */
 function useStaleNotice({ stale, review, root, onReviewAgain }: StaleOptions) {
   const pressed = React.useRef(false)
   useChange(stale, (now) => {
@@ -199,7 +199,7 @@ function useStaleNotice({ stale, review, root, onReviewAgain }: StaleOptions) {
   }
 }
 
-/* As sugestões do Revisor de textos: clique ou foco numa mudança abre Aceitar e Recusar; J, K, A e R no bloco. */
+/* The Copy editor's suggestions: clicking or focusing a change opens Accept and Decline; J, K, A and R work in the block. */
 function CopyReview({
   label,
   segments,
@@ -209,7 +209,7 @@ function CopyReview({
   mode: modeProp,
   defaultMode = "changes",
   onModeChange,
-  agentName = "Revisor de textos",
+  agentName = "Copy editor",
   agentHue = "aurora",
   onApply,
   appliedAt,

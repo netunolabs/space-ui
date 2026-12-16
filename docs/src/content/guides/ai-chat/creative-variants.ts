@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "generating",
       title: "While the variants are written",
       description:
-        'A variant with `generating` shows a skeleton in its column, with no checkbox or actions, and each column fills in on its own. When one is ready, screen readers hear "Variação B pronta". Here Refazer todas sets them all back to `generating`.',
+        'A variant with `generating` shows a skeleton in its column, with no checkbox or actions, and each column fills in on its own. When one is ready, screen readers hear "Variation B ready". Here Redo all sets them all back to `generating`.',
     },
     {
       id: "search-ad-limits",
@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "recommended",
       title: "Selection driven by the app",
       description:
-        "With `selected` and `compare` in your state, the agent's advice can select A and C and turn on Comparar, which marks each variant's `changes`. The person still changes both, and you hear it through `onSelectedChange` and `onCompareChange`.",
+        "With `selected` and `compare` in your state, the agent's advice can select A and C and turn on Compare, which marks each variant's `changes`. The person still changes both, and you hear it through `onSelectedChange` and `onCompareChange`.",
     },
   ],
   api: [
@@ -55,18 +55,18 @@ export const guide: Guide = {
           name: "compare",
           type: "boolean",
           description:
-            "Whether Comparar is on and the `changes` of each variant are marked, when you control it.",
+            "Whether Compare is on and the `changes` of each variant are marked, when you control it.",
         },
         {
           name: "defaultCompare",
           type: "boolean",
           default: "false",
-          description: "Whether Comparar starts on, when uncontrolled.",
+          description: "Whether Compare starts on, when uncontrolled.",
         },
         {
           name: "onCompareChange",
           type: "(compare: boolean) => void",
-          description: "Runs when the person turns Comparar on or off.",
+          description: "Runs when the person turns Compare on or off.",
         },
         {
           name: "headlineLimit",
@@ -90,18 +90,19 @@ export const guide: Guide = {
           values: [
             {
               name: "shorter",
-              description: "Mais curto: the same idea, with fewer words.",
+              description: "Shorter: the same idea, with fewer words.",
             },
             {
               name: "angle",
-              description: "Outro ângulo: a new argument for the same product.",
+              description:
+                "Another angle: a new argument for the same product.",
             },
           ],
         },
         {
           name: "onRedoAll",
           type: "() => void",
-          description: "Runs when the person clicks Refazer todas.",
+          description: "Runs when the person clicks Redo all.",
         },
         {
           name: "onHeadlineChange",
@@ -113,13 +114,13 @@ export const guide: Guide = {
           name: "onCreateTest",
           type: "(ids: string[]) => void",
           description:
-            "Runs when the person clicks Criar teste A/B, with the selected variants that are not generating. The button stays off until there are two.",
+            "Runs when the person clicks Create A/B test, with the selected variants that are not generating. The button stays off until there are two.",
         },
         {
           name: "test",
           type: "CreativeTest",
           description:
-            "The test that was created. The footer, with Comparar, gives way to its summary.",
+            "The test that was created. The footer, with Compare, gives way to its summary.",
         },
       ],
     },
@@ -144,7 +145,7 @@ export const guide: Guide = {
         {
           name: "angle",
           type: "string",
-          description: 'The argument, shown as "Ângulo: emoção".',
+          description: 'The argument, shown as "Angle: emotion".',
         },
         {
           name: "image",
@@ -172,7 +173,7 @@ export const guide: Guide = {
           name: "changes",
           type: "string[]",
           description:
-            "Passages of `headline` and `text` that set this variant apart. With Comparar on, each becomes a `<mark>`.",
+            "Passages of `headline` and `text` that set this variant apart. With Compare on, each becomes a `<mark>`.",
         },
         {
           name: "generating",
@@ -183,7 +184,7 @@ export const guide: Guide = {
         {
           name: "inTest",
           type: "boolean",
-          description: 'Adds the "No teste" label to the column.',
+          description: 'Adds the "In the test" label to the column.',
         },
       ],
     },
@@ -201,7 +202,7 @@ export const guide: Guide = {
         {
           name: "actionLabel",
           type: "string",
-          default: '"Ver o teste"',
+          default: '"View the test"',
           description: "The text of the button next to the summary.",
         },
         {
@@ -213,11 +214,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Each variant is a `fieldset` named after it, such as "Variação B", with ", selecionada" or ", gerando" added to the name. A column that is generating is `aria-busy`, and its skeleton is hidden from screen readers.',
-    'The checkbox reads "Selecionar a variação B". With the focus on it, ← and → move to the checkbox of the previous or next ready variant, and Space selects.',
-    'Criar teste A/B stays in the tab order while it is off, and its text says what is missing, such as "Selecione 2 ou 3 para testar".',
-    "Comparar is a toggle button with `aria-pressed`, and the passages it marks are `<mark>` elements.",
-    'The redo button, "Refazer a variação B", opens a menu. While that column is generating, the focus waits on the column, and a live region announces "Variação B pronta" when it comes back.',
-    'Editing a headline opens a field named "Título da variação B". Enter saves and Escape cancels, and both return the focus to the pencil. Over its limit, the headline counter adds "acima do limite" for screen readers.',
+    'Each variant is a `fieldset` named after it, such as "Variation B", with ", selected" or ", generating" added to the name. A column that is generating is `aria-busy`, and its skeleton is hidden from screen readers.',
+    'The checkbox reads "Select variation B". With the focus on it, ← and → move to the checkbox of the previous or next ready variant, and Space selects.',
+    'Create A/B test stays in the tab order while it is off, and its text says what is missing, such as "Select 2 or 3 to test".',
+    "Compare is a toggle button with `aria-pressed`, and the passages it marks are `<mark>` elements.",
+    'The redo button, "Redo variation B", opens a menu. While that column is generating, the focus waits on the column, and a live region announces "Variation B ready" when it comes back.',
+    'Editing a headline opens a field named "Variation B headline". Enter saves and Escape cancels, and both return the focus to the pencil. Over its limit, the headline counter adds "over the limit" for screen readers.',
   ],
 }

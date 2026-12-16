@@ -6,18 +6,18 @@ import {
 export default function RequestLogRowDemo() {
   return (
     <div className="grid w-full max-w-md gap-0.5">
-      <ApprovalRecord status="approved" action="publicar no Instagram" />
+      <ApprovalRecord status="approved" action="publish to Instagram" />
       <QuestionRecord
         status="answered"
-        question="Qual o objetivo da campanha?"
+        question="What is the campaign goal?"
         answers={[
           {
-            question: "Qual o objetivo da campanha de Natal?",
-            answer: "Vendas no site",
+            question: "What's the goal of the holiday campaign?",
+            answer: "Website sales",
           },
         ]}
       />
-      <ApprovalRecord status="waiting" action="responder 4 comentários" />
+      <ApprovalRecord status="waiting" action="reply to 4 comments" />
     </div>
   )
 }

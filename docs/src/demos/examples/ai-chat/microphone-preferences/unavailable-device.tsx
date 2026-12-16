@@ -10,12 +10,12 @@ import {
 const devices: MicDevice[] = [
   {
     id: "yeti",
-    label: "Blue Yeti do estúdio",
+    label: "Studio Blue Yeti",
     kind: "microphone",
     available: false,
   },
-  { id: "default", label: "Padrão do sistema", kind: "system" },
-  { id: "earbuds", label: "Fones Galaxy Buds", kind: "headset" },
+  { id: "default", label: "System default", kind: "system" },
+  { id: "earbuds", label: "Galaxy Buds earbuds", kind: "headset" },
 ]
 
 const levels = [0.3, 0.55, 0.8, 0.6, 0.35, 0.7, 0.9, 0.5, 0.25, 0.45].flatMap(
@@ -27,7 +27,7 @@ export default function MicrophonePreferencesUnavailableDevice() {
 
   return (
     <div className="flex items-center gap-2 rounded-xl border border-border py-1.5 pr-1.5 pl-3 text-sm">
-      Ditado por voz
+      Voice dictation
       <MicPreferences
         devices={devices}
         defaultValue="default"
@@ -37,7 +37,7 @@ export default function MicrophonePreferencesUnavailableDevice() {
         onOpenChange={setOpen}
       >
         <IconAction
-          label="Escolher o microfone"
+          label="Choose the microphone"
           icon={IconSettings}
           onClick={() => setOpen(true)}
         />

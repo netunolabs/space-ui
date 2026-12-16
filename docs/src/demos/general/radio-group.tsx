@@ -13,7 +13,7 @@ export default function RadioGroupDemo() {
       <FieldLabel>Approval</FieldLabel>
       <RadioGroup name="approval" defaultValue="ads-only">
         {approvals.map((approval) => (
-          // biome-ignore lint/a11y/noLabelWithoutControl: o Radio dentro do label é o controle
+          // biome-ignore lint/a11y/noLabelWithoutControl: the Radio inside the label is the control
           <label
             key={approval.value}
             className="flex items-center gap-2.5 text-sm"

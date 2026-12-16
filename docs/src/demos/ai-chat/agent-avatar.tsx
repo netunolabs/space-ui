@@ -15,22 +15,22 @@ type Agent = {
 
 const agents: Agent[] = [
   {
-    hue: "mare",
-    name: "Mídia paga",
-    activity: "Lendo as campanhas do Kit Natal",
+    hue: "tide",
+    name: "Paid media",
+    activity: "Reading the Holiday Kit campaigns",
     status: "info",
     working: true,
   },
   {
-    hue: "urano",
+    hue: "uranus",
     name: "Community manager",
-    activity: "Espera a sua aprovação",
+    activity: "Waiting for your approval",
     status: "warning",
   },
   {
     hue: "aurora",
-    name: "Revisor de textos",
-    activity: "Revisou 3 legendas",
+    name: "Copy editor",
+    activity: "Reviewed 3 captions",
     status: "success",
   },
 ]

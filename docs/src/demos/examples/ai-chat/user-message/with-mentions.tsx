@@ -5,7 +5,7 @@ import {
 } from "@/components/ui/ai-chat/user-message"
 
 const sent =
-  "Revisa a legenda do @post:Carrossel Kit Natal com o @arquivo:guia-da-marca-2026.pdf antes de mandar para a @pessoa:Marina Costa."
+  "Review the caption of @post:Holiday Kit carousel against @file:brand-guide-2026.pdf before you send it to @person:Marina Costa."
 
 export default function UserMessageWithMentions() {
   return (
@@ -14,20 +14,20 @@ export default function UserMessageWithMentions() {
       text={sent}
       actions={<UserMessageActions reveal="always" text={sent} />}
     >
-      Revisa a legenda do{" "}
+      Review the caption of{" "}
       <MentionPill
         kind="post"
         platform="instagram"
-        label="Carrossel Kit Natal"
-        href="#post-carrossel-kit-natal"
+        label="Holiday Kit carousel"
+        href="#post-holiday-kit-carousel"
       />{" "}
-      com o{" "}
+      against{" "}
       <MentionPill
         kind="file"
-        label="guia-da-marca-2026.pdf"
-        href="#guia-da-marca"
+        label="brand-guide-2026.pdf"
+        href="#brand-guide"
       />{" "}
-      antes de mandar para a <MentionPill kind="person" label="Marina Costa" />.
+      before you send it to <MentionPill kind="person" label="Marina Costa" />.
     </UserMessage>
   )
 }

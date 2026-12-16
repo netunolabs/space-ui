@@ -22,26 +22,26 @@ type PlanReviewProps = Pick<
   RequestBannerProps,
   "open" | "defaultOpen" | "onOpenChange" | "className" | "announce"
 > & {
-  /** O assunto da faixa recolhida: "Campanha Natal 2026, 3 conjuntos". */
+  /** The subject of the collapsed banner: "Holiday 2026 campaign, 3 ad sets". */
   summary: string
-  /** O motivo do agente; por padrão, "Posso seguir com este plano?". */
+  /** The agent's reason; by default, "Can I go ahead with this plan?". */
   title?: React.ReactNode
-  /** O plano em markdown (ChatProse). Rola dentro do cartão. */
+  /** The plan in markdown (ChatProse). Scrolls inside the card. */
   children: React.ReactNode
-  /** O nome da área do plano para o leitor de tela. */
+  /** The name of the plan area for screen readers. */
   planLabel?: string
-  /** O que o plano mexe: "Vai criar 3 conjuntos de anúncios e usar até R$ 1.200/dia". */
+  /** What the plan changes: "Will create 3 ad sets and use up to $1,200/day". */
   impact?: React.ReactNode
   status?: PlanStatus
   approveLabel?: string
   adjustLabel?: string
   onApprove?: () => void
-  /** O app leva o foco ao composer com "Mude no plano: "; a faixa recolhe e, sem isso, o foco vai à seta. */
+  /** The app moves the focus to the composer with "Change in the plan: "; the banner collapses and, without that, the focus goes to the chevron. */
   onAdjust?: () => void
   onRetry?: () => void
   error?: React.ReactNode
   confirmation?: RequestConfirmation
-  /** O que fica na conversa com o plano aprovado: o registro e o trabalho que começa. */
+  /** What stays in the conversation once the plan is approved: the record and the work that starts. */
   resolution?: React.ReactNode
   announcement?: string
 }
@@ -61,7 +61,7 @@ function PlanActions(
           disabled={resolving}
           onClick={props.onAdjust}
         >
-          {props.adjustLabel ?? "Ajustar o plano"}
+          {props.adjustLabel ?? "Adjust the plan"}
         </RequestButton>
       }
     >
@@ -71,18 +71,16 @@ function PlanActions(
         busy={resolving}
         onClick={props.failed ? (props.onRetry ?? approve) : approve}
       >
-        {props.failed
-          ? "Tentar de novo"
-          : (props.approveLabel ?? "Aprovar plano")}
+        {props.failed ? "Try again" : (props.approveLabel ?? "Approve plan")}
       </RequestButton>
       {dialog}
     </RequestActions>
   )
 }
 
-/* Pede o sim para um plano antes de o agente executar. Ajustar não responde: devolve a vez ao composer. */
+/* Asks for a yes to a plan before the agent carries it out. Adjusting does not answer: it hands the turn to the composer. */
 function PlanReview(props: PlanReviewProps) {
-  const { status = "pending", planLabel = "Plano" } = props
+  const { status = "pending", planLabel = "Plan" } = props
   const [open, setOpen] = useControllableState({
     value: props.open,
     defaultValue: props.defaultOpen ?? status !== "adjusting",
@@ -100,12 +98,14 @@ function PlanReview(props: PlanReviewProps) {
       resolved={status === "approved"}
       resolution={props.resolution}
       announcement={props.announcement}
-      label="Plano para aprovar"
-      summary={status === "adjusting" ? "esperando seu ajuste" : props.summary}
+      label="Plan to approve"
+      summary={
+        status === "adjusting" ? "waiting for your change" : props.summary
+      }
       error={
         props.error ||
         (status === "error"
-          ? "Não deu para enviar a resposta ao plano."
+          ? "The answer to the plan couldn't be sent."
           : undefined)
       }
       busy={status === "resolving"}
@@ -115,11 +115,11 @@ function PlanReview(props: PlanReviewProps) {
       className={props.className}
     >
       <RequestTitle>
-        {props.title ?? "Posso seguir com este plano?"}
+        {props.title ?? "Can I go ahead with this plan?"}
       </RequestTitle>
       <RequestCard>
         <section
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: o plano rola, e a área precisa do foco para rolar pelo teclado
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: the plan scrolls, and the area needs focus to scroll with the keyboard
           tabIndex={0}
           aria-label={planLabel}
           data-slot="plan-review-plan"

@@ -16,9 +16,9 @@ import { IconBox } from "./icon-box"
 const MAX_DURATION = 600
 
 type WaveformProps = {
-  /** Os picos do áudio, de 0 a 1, um por barra. */
+  /** The audio peaks, from 0 to 1, one per bar. */
   peaks?: number[]
-  /** De 0 a 1: as barras antes dele ficam na cor do texto. */
+  /** From 0 to 1: the bars before it take the text color. */
   progress?: number
   mini?: boolean
 }
@@ -57,9 +57,9 @@ type AudioChipProps = Omit<React.ComponentProps<"div">, "children"> &
   Pick<WaveformProps, "peaks"> & {
     name: string
     status?: AudioChipStatus
-    /** De 0 a 100, enquanto envia. */
+    /** From 0 to 100, while sending. */
     progress?: number
-    /** Em segundos. Acima de `maxDuration`, o chip fica âmbar. */
+    /** In seconds. Above `maxDuration`, the chip turns amber. */
     duration?: number
     maxDuration?: number
     onRemove?: () => void
@@ -81,7 +81,7 @@ function ChipStatus({
     return (
       <span
         role="progressbar"
-        aria-label={`Enviando ${name}`}
+        aria-label={`Sending ${name}`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress}
@@ -93,7 +93,7 @@ function ChipStatus({
   if (status === "failed")
     return (
       <span className="text-xs whitespace-nowrap text-status-danger-text">
-        Não enviou
+        Not sent
       </span>
     )
   if (duration === undefined) return null
@@ -114,14 +114,14 @@ function ChipStatus({
       {formatClock(duration)}
       {long && (
         <span className="sr-only">
-          , acima do limite de {formatDuration(maxDuration)}
+          , over the limit of {formatDuration(maxDuration)}
         </span>
       )}
     </span>
   )
 }
 
-/* O chip do áudio no composer. Acima do limite ele só avisa: quem impede o envio é o composer. */
+/* The audio chip in the composer. Above the limit it only warns: the composer is what blocks sending. */
 function AudioChip({
   name,
   status = "ready",
@@ -140,7 +140,7 @@ function AudioChip({
   const armRetry = useRetryFocus(status, { target: () => remove.current })
   const { announce, region } = useAnnouncer()
   React.useEffect(() => {
-    if (status === "failed") announce(`${name} não foi enviado`)
+    if (status === "failed") announce(`${name} was not sent`)
   }, [status, name, announce])
   return (
     <div
@@ -182,15 +182,15 @@ function AudioChip({
             onRetry()
           }}
         >
-          Tentar de novo<span className="sr-only"> o envio de {name}</span>
+          Try again<span className="sr-only"> sending {name}</span>
         </Button>
       )}
       {onRemove && (
         <IconAction
           ref={remove}
           size="xs"
-          label={`Remover ${name}`}
-          tooltip="Remover"
+          label={`Remove ${name}`}
+          tooltip="Remove"
           icon={IconX}
           iconClassName="size-3"
           onClick={onRemove}
@@ -226,8 +226,9 @@ function AudioLimitNotice({
         className="mt-0.5 size-3.5 shrink-0"
       />
       <span>
-        Áudio de até {formatDuration(maxDuration)}. Este tem{" "}
-        {formatClock(duration)}: corte o trecho que importa ou envie em partes.
+        Audio up to {formatDuration(maxDuration)}. This one is{" "}
+        {formatClock(duration)}: trim it to the part that matters or send it in
+        parts.
       </span>
     </p>
   )

@@ -1,11 +1,11 @@
-# Agentes no space-ui
+# Agents in space-ui
 
 ## ui-sdk
 
-Os componentes de `ui/` são construídos sobre o [ui-sdk](https://ui-sdk.dev) (`@ui-sdk/react` e `@ui-sdk/core`). Antes de mexer neles:
+The components in `ui/` are built on the [ui-sdk](https://ui-sdk.dev) (`@ui-sdk/react` and `@ui-sdk/core`). Before you change them:
 
-1. Siga a skill do ui-sdk se ela estiver instalada. Se não estiver, ela vem no pacote: `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`.
-2. Leia `node_modules/@ui-sdk/react/docs/llms.txt`.
-3. Para construir um componente novo (sem equivalente no catálogo), busque em `node_modules/@ui-sdk/react/docs/core.md` pelo título da seção (o arquivo é grande, não leia inteiro) e leia `rendering.md` ao lado dele.
+1. Follow the ui-sdk skill if it is installed. If it is not, it ships in the package: `node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md`.
+2. Read `node_modules/@ui-sdk/react/docs/llms.txt`.
+3. To build a new component (with no equivalent in the catalog), search `node_modules/@ui-sdk/react/docs/core.md` for the section title (the file is large, don't read all of it) and read `rendering.md` next to it.
 
-Cada componente do catálogo tem a sua página em `node_modules/@ui-sdk/react/docs/components/<nome>.md`, com as partes, os atributos `data-*` de estado e as variáveis CSS que dá para estilizar.
+Each component in the catalog has its page in `node_modules/@ui-sdk/react/docs/components/<name>.md`, with the parts, the `data-*` state attributes and the CSS variables you can style.

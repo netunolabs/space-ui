@@ -14,20 +14,20 @@ export default function TextSelectionMenuDemo() {
       <SelectionMenu
         onQuote={(text) => setDraft((current) => quote(text) + current)}
         onAdjust={(text) =>
-          setDraft((current) => `${quote(text)}Ajuste este trecho: ${current}`)
+          setDraft((current) => `${quote(text)}Change this excerpt: ${current}`)
         }
       >
         <AgentMessage agentName="Community manager">
           <p>
-            Para o Kit Natal, destaquei a entrega em até 2 dias úteis nas
-            capitais e o frete grátis acima de R$ 150,00 até 20 de dezembro. O
-            brinde vale para as primeiras 500 compras.
+            For the Holiday Kit, I highlighted delivery within 2 business days
+            in state capitals and free shipping over $150.00 until December 20.
+            The free gift is for the first 500 purchases.
           </p>
         </AgentMessage>
       </SelectionMenu>
       <Textarea
-        aria-label="Mensagem para o Community manager"
-        placeholder="Escreva para o Community manager"
+        aria-label="Message to the Community manager"
+        placeholder="Write to Community manager"
         rows={3}
         value={draft}
         onValueChange={setDraft}

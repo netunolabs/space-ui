@@ -1,5 +1,4 @@
 import { IconArrowRight } from "@tabler/icons-react"
-import { cn } from "cn"
 import { Link } from "react-router"
 import { buttonVariants } from "@/components/ui/button"
 import { author } from "~/content/author"
@@ -13,44 +12,34 @@ export function Home() {
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
       <SiteHeader className="sticky top-0 z-30" />
-      <main className="site-column w-full flex-1 border-rule xl:border-x">
-        <section className="flex flex-col items-center px-5 pt-16 pb-14 text-center sm:pt-24 sm:pb-18">
-          <h1 className="max-w-[14ch] text-[2.75rem] leading-[1.04] font-medium tracking-[-0.045em] text-balance sm:text-[4.5rem]">
+      <main className="site-column w-full flex-1 px-5 pt-10 pb-16 sm:px-6 lg:pt-14">
+        <header className="relative isolate">
+          <div aria-hidden="true" className="hero-dots hidden md:block" />
+          <p className="eyebrow mb-4 text-eyebrow">space-ui</p>
+          <h1 className="text-[2.25rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance sm:text-[3rem]">
             UI components for the AI age
           </h1>
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-pretty text-muted-foreground">
+          <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-pretty text-muted-foreground">
             Chat, agent work, approvals and the building blocks around them.
             React components that you copy into your app and own.
           </p>
-          <div className="mt-9 grid grid-cols-2 gap-3 sm:flex">
-            <Link
-              to="/components"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "max-sm:col-span-2",
-              )}
-            >
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <Link to="/components" className={buttonVariants()}>
               View components
               <IconArrowRight aria-hidden="true" />
             </Link>
             <Link
               to="/introduction"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
+              className={buttonVariants({ variant: "outline" })}
             >
               Docs
             </Link>
-            <Link
-              to="/demo"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
+            <Link to="/demo" className={buttonVariants({ variant: "outline" })}>
               Demo
             </Link>
           </div>
-        </section>
-        <section
-          aria-label="space-ui in motion"
-          className="site-rule border-rule p-2 sm:p-3"
-        >
+        </header>
+        <section aria-label="space-ui in motion" className="mt-10">
           <HomeVideo />
         </section>
       </main>
@@ -60,7 +49,7 @@ export function Home() {
 }
 
 function SiteFooter() {
-  const painting = paintingNamed("calm-sea")
+  const painting = paintingNamed("twilight")
   return (
     <footer className="border-t border-rule">
       <div className="site-column flex flex-col gap-2 px-5 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">

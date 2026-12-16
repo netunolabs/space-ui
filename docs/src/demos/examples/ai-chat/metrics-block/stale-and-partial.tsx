@@ -8,10 +8,10 @@ import {
 const now = "2026-12-14T09:10:00-03:00"
 
 const metaOnly: MetricStat[] = [
-  { label: "Investimento", value: 3280, previous: 3010, kind: "currency" },
-  { label: "Vendas", value: 141, previous: 118, better: "up" },
+  { label: "Investment", value: 3280, previous: 3010, kind: "currency" },
+  { label: "Sales", value: 141, previous: 118, better: "up" },
   {
-    label: "Custo por venda",
+    label: "Cost per sale",
     value: 23.26,
     previous: 25.51,
     kind: "currency-cents",
@@ -20,10 +20,10 @@ const metaOnly: MetricStat[] = [
 ]
 
 const withGoogle: MetricStat[] = [
-  { label: "Investimento", value: 5170, previous: 4630, kind: "currency" },
-  { label: "Vendas", value: 233, previous: 196, better: "up" },
+  { label: "Investment", value: 5170, previous: 4630, kind: "currency" },
+  { label: "Sales", value: 233, previous: 196, better: "up" },
   {
-    label: "Custo por venda",
+    label: "Cost per sale",
     value: 22.19,
     previous: 23.62,
     kind: "currency-cents",
@@ -48,13 +48,13 @@ export default function MetricsBlockStaleAndPartial() {
   return (
     <MetricsBlock
       className="w-full max-w-xl"
-      title="Conta Lumi Cosméticos"
+      title="Lumi Cosmetics account"
       platforms={["meta", "google"]}
       stats={complete ? withGoogle : metaOnly}
       partial={
         complete
           ? undefined
-          : "Não veio o Google Ads · os números abaixo são só do Meta Ads"
+          : "Google Ads didn't come through · the numbers below are only from Meta Ads"
       }
       onRetry={() => setRefreshing(true)}
       updatedAt={updatedAt}

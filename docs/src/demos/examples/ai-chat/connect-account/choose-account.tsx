@@ -8,9 +8,9 @@ import {
 } from "@/components/ui/ai-chat/connect-account"
 
 const adAccounts = [
-  { value: "act_1042", label: "Lumi Cosméticos", detail: "4 campanhas ativas" },
-  { value: "act_2177", label: "Lumi Franquias", detail: "2 campanhas ativas" },
-  { value: "act_0093", label: "Lumi Teste", detail: "pausada desde março" },
+  { value: "act_1042", label: "Lumi Cosmetics", detail: "4 active campaigns" },
+  { value: "act_2177", label: "Lumi Franchises", detail: "2 active campaigns" },
+  { value: "act_0093", label: "Lumi Test", detail: "paused since March" },
 ]
 
 export default function ConnectAccountChooseAccount() {
@@ -23,18 +23,20 @@ export default function ConnectAccountChooseAccount() {
       className="w-full max-w-md"
       platform={{ name: "Meta Ads", icon: IconBrandMeta, brand: "meta" }}
       status={status}
-      title="Qual conta de anúncios a Mídia paga deve usar?"
-      description="Seu login no Facebook dá acesso a 3 contas."
-      actionLabel="Usar esta conta"
+      title="Which ad account should Paid media use?"
+      description="Your Facebook login gives access to 3 accounts."
+      actionLabel="Use this account"
       dismissLabel={null}
       account={chosen?.label}
-      announcement={chosen && `Meta Ads conectado com a conta ${chosen.label}.`}
+      announcement={
+        chosen && `Meta Ads connected with the ${chosen.label} account.`
+      }
       onAction={() => {
         if (chosen) setStatus("connected")
       }}
     >
       <ConnectAccountPicker
-        label="Contas de anúncios"
+        label="Ad accounts"
         options={adAccounts}
         value={accountId}
         onValueChange={setAccountId}

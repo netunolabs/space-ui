@@ -3,34 +3,34 @@ import { CopyBlock } from "@/components/ui/ai-chat/copy-block"
 import { MentionPill } from "@/components/ui/ai-chat/mention-pill"
 
 const replyToComments =
-  "Oi! O Kit Natal chega em até 2 dias úteis nas capitais e já vai embrulhado. Qualquer dúvida, chama no direct 💛"
+  "Hi! The Holiday Kit arrives within 2 business days in the state capitals and already comes gift-wrapped. Any questions, send us a DM 💛"
 
 export default function MessageMarkdownWithKitComponents() {
   return (
     <ChatProse className="w-full max-w-xl">
-      <h3>Plano para a última semana antes do Natal</h3>
+      <h3>Plan for the last week before the holidays</h3>
       <p>
-        Juntei o que a{" "}
-        <MentionPill kind="campaign" label="Natal 2026" status="active" /> ainda
-        precisa, em ordem de urgência:
+        I gathered what{" "}
+        <MentionPill kind="campaign" label="Holiday 2026" status="active" />{" "}
+        still needs, in order of urgency:
       </p>
       <ol>
         <li>
-          <strong>Hoje:</strong> responder os 38 comentários que perguntam o
-          prazo.
+          <strong>Today:</strong> reply to the 38 comments asking about delivery
+          time.
         </li>
         <li>
-          <strong>Quarta:</strong> subir o Reels de embrulho com o áudio em
-          alta.
+          <strong>Wednesday:</strong> post the gift-wrapping Reels with the
+          trending audio.
         </li>
         <li>
-          <strong>Sexta:</strong> trocar o anúncio de frete grátis pelo de
-          retirada na loja.
+          <strong>Friday:</strong> swap the free shipping ad for the in-store
+          pickup one.
         </li>
       </ol>
       <hr />
-      <h4>Resposta para os comentários de prazo</h4>
-      <CopyBlock label="Resposta" text={replyToComments} />
+      <h4>Reply to the comments about delivery time</h4>
+      <CopyBlock label="Reply" text={replyToComments} />
     </ChatProse>
   )
 }

@@ -8,19 +8,19 @@ import {
 
 const attached: ComposerAttachment[] = [
   {
-    id: "capa",
-    name: "capa-reels-natal.jpg",
+    id: "cover",
+    name: "holiday-reels-cover.jpg",
     kind: "image",
     src: "/scenery/kanab-canyon.jpg",
   },
   {
     id: "unboxing",
-    name: "unboxing-kit-natal.mp4",
+    name: "holiday-kit-unboxing.mp4",
     kind: "video",
     src: "/scenery/twilight.jpg",
     duration: 42,
   },
-  { id: "roteiro", name: "roteiro-do-reels.docx", kind: "file" },
+  { id: "script", name: "reels-script.docx", kind: "file" },
 ]
 
 export default function AttachmentPreviewUndoRemove() {
@@ -39,10 +39,10 @@ export default function AttachmentPreviewUndoRemove() {
   return (
     <Composer
       className="w-full max-w-xl"
-      label="Mensagem para Vídeos"
+      label="Message to Videos"
       shortcut={null}
-      placeholder="Diga o que fazer com o material"
-      defaultValue="Edita um Reels de 30 s com essas peças"
+      placeholder="Say what to do with the material"
+      defaultValue="Edit a 30 s Reel with these pieces"
       tray={
         <ComposerAttachments
           items={items}

@@ -22,7 +22,7 @@ export function App() {
       <Routes>
         <Route element={<Root />}>
           <Route index element={<Home />} />
-          <Route path="demo" element={<DemoPage />} />
+          <Route path="demo/:slug?" element={<DemoPage />} />
           <Route element={<Shell />}>
             <Route path="introduction" element={<Introduction />} />
             <Route path="quick-start" element={<QuickStart />} />

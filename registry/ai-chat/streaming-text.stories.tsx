@@ -29,26 +29,26 @@ import {
   useFollowEnd,
 } from "./streaming-text"
 
-const LEGENDS = `Separei as 3 legendas:
+const LEGENDS = `Here are the 3 captions:
 
-1. **Afetiva:** Natal é cuidar de quem a gente ama. O Kit Natal da Lumi chega com hidratante, sérum e espaço para um bilhete seu.
-2. **Direta:** Kit Natal Lumi: 3 produtos, 1 presente pronto. Frete grátis até 18 dez.
-3. **Divertida:** Amigo secreto resolvido em 1 clique. O Kit Natal já vem embrulhado.`
+1. **Warm:** The holidays are about caring for the people we love. The Lumi Holiday Kit comes with moisturizer, serum and room for a note from you.
+2. **Direct:** Lumi Holiday Kit: 3 products, 1 present ready to give. Free shipping until Dec 18.
+3. **Playful:** Secret Santa solved in 1 click. The Holiday Kit comes already wrapped.`
 
 const HASHTAGS =
-  "Para as hashtags, sugiro `#KitNatalLumi`, `#PresenteDeNatal` e `#SkincareBrasil`."
+  "For the hashtags, I suggest `#LumiHolidayKit`, `#HolidayGift` and `#SkincareBrazil`."
 
 const at = (iso: string) => formatDayTime(`2026-12-${iso}:00-03:00`)
 
-const TABLE = `Comparei as 3 opções:
+const TABLE = `I compared the 3 options:
 
-| Opção | Caracteres | Melhor horário |
+| Option | Characters | Best time |
 | --- | ---: | --- |
-| Afetiva | 113 | ${at("10T19:00")} |
-| Direta | 71 | ${at("11T12:00")} |
-| Divertida | 67 | ${at("12T18:00")} |`
+| Warm | 113 | ${at("10T19:00")} |
+| Direct | 71 | ${at("11T12:00")} |
+| Playful | 67 | ${at("12T18:00")} |`
 
-const FULL = `${LEGENDS}\n\n${TABLE}\n\n${HASHTAGS} Os detalhes do kit estão na [página do Kit Natal](https://example.com/kit-natal). Quer que eu monte a prévia do post com a opção 1?`
+const FULL = `${LEGENDS}\n\n${TABLE}\n\n${HASHTAGS} The kit details are on the [Holiday Kit page](https://example.com/holiday-kit). Do you want me to build the post preview with option 1?`
 
 const upTo = (text: string, end: string) => text.indexOf(end) + end.length
 
@@ -90,8 +90,8 @@ const kindOf = (text: string): Kind => {
   return text.startsWith("|") ? "table" : "p"
 }
 
-/* A posição da linha no bloco é a chave: a linha que cresce não remonta. Linha em branco entre
-   itens e linha recuada continuam a lista. */
+/* The line's position in the block is the key: a growing line doesn't remount. A blank line between
+   items and an indented line continue the list. */
 function groupsOf(markdown: string) {
   const groups: Group[] = []
   let at = 0
@@ -130,7 +130,7 @@ function table([head, delimiter, ...rows]: Line[]) {
     align: aligns[position]?.endsWith(":") ? ("right" as const) : undefined,
   }))
   return (
-    <ChatProseTable variant="framed" label="Tabela: as 3 opções de legenda">
+    <ChatProseTable variant="framed" label="Table: the 3 caption options">
       <thead>
         <tr>
           {columns.map((column) => (
@@ -176,7 +176,7 @@ function renderGroup({ kind, lines }: Group) {
   return <p key={key}>{inline(lines.map((line) => line.text).join(" "))}</p>
 }
 
-/* O renderizador mínimo da story; o app passa o react-markdown com o GFM. */
+/* The story's minimal renderer; the app passes react-markdown with GFM. */
 const renderMarkdown: RenderMarkdown = (markdown) =>
   groupsOf(markdown).map(renderGroup)
 
@@ -187,7 +187,7 @@ type StreamOptions = {
   paused?: boolean
 }
 
-/* Solta o texto aos pedaços, como o modelo, até `stopAt`. */
+/* Releases the text in chunks, like the model, up to `stopAt`. */
 function useStream(
   full: string,
   { stopAt = full.length, step = 9, every = 30, paused }: StreamOptions = {},
@@ -239,7 +239,7 @@ function TurnHeader({
     return (
       <p className="flex min-h-7 items-center px-2 text-sm text-faint-foreground">
         <ShineText>
-          Trabalhando há <Duration seconds={elapsed} />
+          Working for <Duration seconds={elapsed} />
         </ShineText>
       </p>
     )
@@ -249,7 +249,7 @@ function TurnHeader({
       aria-expanded="false"
       className="flex min-h-7 w-fit items-center gap-0.5 rounded-lg px-2 text-sm text-faint-foreground outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring"
     >
-      Trabalhou por <Duration seconds={elapsed} />
+      Worked for <Duration seconds={elapsed} />
       <IconChevronRight aria-hidden="true" stroke={1.75} className="size-3.5" />
     </button>
   )
@@ -258,11 +258,11 @@ function TurnHeader({
 function Actions({ text }: { text: string }) {
   return (
     <div className="mt-0.5 flex items-center px-0.5">
-      <CopyAction text={text} announcement="Resposta copiada" />
-      <IconAction label="Tentar de novo" icon={IconRefresh} />
-      <IconAction label="Gostei" icon={IconThumbUp} />
-      <IconAction label="Não gostei" icon={IconThumbDown} />
-      <IconAction label="Mais ações" icon={IconDots} />
+      <CopyAction text={text} announcement="Reply copied" />
+      <IconAction label="Try again" icon={IconRefresh} />
+      <IconAction label="Good reply" icon={IconThumbUp} />
+      <IconAction label="Bad reply" icon={IconThumbDown} />
+      <IconAction label="More actions" icon={IconDots} />
       <ChatTime date="2026-12-10T14:32:00-03:00" className="ml-1.5" />
     </div>
   )
@@ -277,13 +277,13 @@ type TurnProps = {
   ask?: string
 }
 
-/* No lugar da mensagem do agente, do resumo do turno e do indicador de trabalho. */
+/* Stands in for the agent's message, the turn summary and the working indicator. */
 function Turn({ text, streaming, render, seconds, startedAt, ask }: TurnProps) {
   return (
     <div className="grid gap-3.5">
       {ask && <Bubble>{ask}</Bubble>}
       <article aria-busy={streaming || undefined} className="grid gap-1">
-        <h4 className="sr-only">Community manager disse</h4>
+        <h4 className="sr-only">Community manager said</h4>
         <TurnHeader
           streaming={streaming}
           seconds={seconds}
@@ -300,17 +300,17 @@ function Turn({ text, streaming, render, seconds, startedAt, ask }: TurnProps) {
       </article>
       {streaming && (
         <p className="flex min-h-7 items-center px-2 text-sm text-muted-foreground">
-          <ShineText>Trabalhando…</ShineText>
+          <ShineText>Working…</ShineText>
         </p>
       )}
     </div>
   )
 }
 
-const ASK = "Cria 3 legendas pro Kit Natal"
+const ASK = "Create 3 captions for the Holiday Kit"
 
 const meta = {
-  title: "AI Chat/Estados/Texto chegando",
+  title: "AI Chat/States/Streaming text",
   component: StreamingText,
   tags: ["autodocs"],
   args: { text: LEGENDS, streaming: true, renderMarkdown: fn(renderMarkdown) },
@@ -333,9 +333,9 @@ const calls = (spy: unknown, markdown: string) =>
   (spy as ReturnType<typeof fn>).mock.calls.filter(([md]) => md === markdown)
     .length
 
-/* Sem cursor e sem fade por token: o sinal de vida é o brilho do turno e do "Trabalhando…". */
+/* No cursor and no fade per token: the sign of life is the shine of the turn and of "Working…". */
 export const Writing: Story = {
-  name: "Escrevendo bloco a bloco",
+  name: "Writing block by block",
   render: function Render(args) {
     const stream = useStream(LEGENDS, { stopAt: upTo(LEGENDS, "1 pres") })
     return (
@@ -351,7 +351,7 @@ export const Writing: Story = {
   play: async ({ args, canvas, canvasElement }) => {
     await waitFor(() => expect(canvas.getByText(/1 pres$/)).toBeVisible())
     await expect(canvas.getAllByRole("listitem")).toHaveLength(2)
-    await expect(calls(args.renderMarkdown, "Separei as 3 legendas:")).toBe(1)
+    await expect(calls(args.renderMarkdown, "Here are the 3 captions:")).toBe(1)
     const prose = canvasElement.querySelector("[data-slot=chat-prose]")
     await expect(prose?.querySelector("[aria-live]")).toBeNull()
     await expect(canvasElement.querySelector(".animate-blink")).toBeNull()
@@ -360,9 +360,9 @@ export const Writing: Story = {
   },
 }
 
-const RAW_BOLD = "3. **Divertida:** Amigo secreto resolvido em **1 cli"
+const RAW_BOLD = "3. **Playful:** Secret Santa solved in **1 cli"
 const RAW_LINK =
-  "Os detalhes estão na [página do Kit Natal](https://example.com/kit-na"
+  "The details are on the [Holiday Kit page](https://example.com/holiday-ki"
 
 function Repair({ raw, render }: { raw: string; render: RenderMarkdown }) {
   return (
@@ -378,14 +378,16 @@ function Repair({ raw, render }: { raw: string; render: RenderMarkdown }) {
 }
 
 export const Repaired: Story = {
-  name: "Markdown incompleto consertado",
+  name: "Incomplete markdown repaired",
   render: (args) => (
     <>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] items-start gap-x-4 gap-y-2">
         <h4 className="px-2 text-xs text-muted-foreground">
-          Chegou do modelo até agora
+          Received from the model so far
         </h4>
-        <h4 className="px-2 text-xs text-muted-foreground">Aparece na tela</h4>
+        <h4 className="px-2 text-xs text-muted-foreground">
+          Shown on the screen
+        </h4>
         <Repair raw={RAW_BOLD} render={args.renderMarkdown} />
         <Repair raw={RAW_LINK} render={args.renderMarkdown} />
       </div>
@@ -395,8 +397,8 @@ export const Repaired: Story = {
           stroke={1.75}
           className="size-3 text-status-success-text"
         />
-        Negrito aberto é fechado na hora; link pela metade vira texto até a URL
-        terminar.
+        Open bold is closed right away; a half link becomes text until the URL
+        ends.
       </p>
     </>
   ),
@@ -406,29 +408,33 @@ export const Repaired: Story = {
     await expect(bold.querySelectorAll("strong")[1]).toHaveTextContent("1 cli")
     await expect(bold.textContent).not.toContain("*")
     await expect(link).toHaveTextContent(
-      "Os detalhes estão na página do Kit Natal",
+      "The details are on the Holiday Kit page",
     )
     await expect(link.querySelector("a")).toBeNull()
     await expect(repairMarkdown("Use `meta_api")).toBe("Use `meta_api`")
-    await expect(repairMarkdown("Texto *em")).toBe("Texto *em*")
-    await expect(repairMarkdown("erro meta_api 503")).toBe("erro meta_api 503")
-    await expect(repairMarkdown("1. Afetiva\n2.")).toBe("1. Afetiva")
+    await expect(repairMarkdown("Text *em")).toBe("Text *em*")
+    await expect(repairMarkdown("error meta_api 503")).toBe(
+      "error meta_api 503",
+    )
+    await expect(repairMarkdown("1. Warm\n2.")).toBe("1. Warm")
     await expect(repairMarkdown("```ts\nconst a = **b")).toBe(
       "```ts\nconst a = **b",
     )
-    await expect(repairMarkdown("O custo foi 2 * 3")).toBe("O custo foi 2 * 3")
-    await expect(repairMarkdown("**Afetiva:** Natal é **cui")).toBe(
-      "**Afetiva:** Natal é **cui**",
+    await expect(repairMarkdown("The cost was 2 * 3")).toBe(
+      "The cost was 2 * 3",
+    )
+    await expect(repairMarkdown("**Warm:** The holidays are **car")).toBe(
+      "**Warm:** The holidays are **car**",
     )
   },
 }
 
-const STOP_AT = upTo(LEGENDS, "3. **Divert")
-const FINE_PRINT = "Kit Natal por R$ 149*\n\n*Frete grátis acima de R$ 199"
+const STOP_AT = upTo(LEGENDS, "3. **Playf")
+const FINE_PRINT = "Holiday Kit for $149*\n\n*Free shipping over $199"
 
-/* Parar no meio mantém a cauda consertada, e a reaberta do histórico também; a resposta completa vai como está. */
+/* Stopping midway keeps the tail repaired, and so does one reopened from history; a complete reply goes as it is. */
 export const Stopped: Story = {
-  name: "Resposta interrompida",
+  name: "Interrupted reply",
   render: function Render(args) {
     const [stopped, setStopped] = React.useState(false)
     const cut = LEGENDS.slice(0, STOP_AT)
@@ -448,7 +454,7 @@ export const Stopped: Story = {
           className="w-fit"
           onClick={() => setStopped(true)}
         >
-          Parar
+          Stop
         </Button>
         <ChatProse data-testid="history" className="px-2">
           <StreamingText
@@ -470,33 +476,33 @@ export const Stopped: Story = {
     const live = canvas.getByTestId("live")
     const lastBold = (node: HTMLElement) =>
       [...node.querySelectorAll("strong")].at(-1)
-    await expect(lastBold(live)).toHaveTextContent("Divert")
-    const stop = canvas.getByRole("button", { name: "Parar" })
+    await expect(lastBold(live)).toHaveTextContent("Playf")
+    const stop = canvas.getByRole("button", { name: "Stop" })
     await userEvent.click(stop)
-    await expect(lastBold(live)).toHaveTextContent("Divert")
+    await expect(lastBold(live)).toHaveTextContent("Playf")
     await expect(live.textContent).not.toContain("*")
     const history = canvas.getByTestId("history")
-    await expect(lastBold(history)).toHaveTextContent("Divert")
+    await expect(lastBold(history)).toHaveTextContent("Playf")
     await expect(history.textContent).not.toContain("*")
     const complete = canvas.getByTestId("complete")
-    await expect(complete).toHaveTextContent("Kit Natal por R$ 149*")
-    await expect(complete).toHaveTextContent("*Frete grátis acima de R$ 199")
+    await expect(complete).toHaveTextContent("Holiday Kit for $149*")
+    await expect(complete).toHaveTextContent("*Free shipping over $199")
     await expect(complete.querySelector("em")).toBeNull()
     stop.blur()
   },
 }
 
-const TABLE_CUT = upTo(TABLE, "| Divertida | 6")
+const TABLE_CUT = upTo(TABLE, "| Playful | 6")
 
 const LOOSE =
-  "1. Afetiva\n\n2. Direta\n\n   Frete grátis até 18 dez.\n\n3. Divertida\n\nFim.\n"
+  "1. Warm\n\n2. Direct\n\n   Free shipping until Dec 18.\n\n3. Playful\n\nEnd.\n"
 
 const REFERENCED =
-  "Veja a [página do kit][kit].\n\nMais.\n\n[kit]: https://example.com/kit-natal\n"
+  "See the [kit page][kit].\n\nMore.\n\n[kit]: https://example.com/holiday-kit\n"
 
-/* A linha nova entra com o que já chegou; antes da linha de traços, o cabeçalho já é tabela. */
+/* The new line comes in with what has arrived; before the dashes row, the header is already a table. */
 export const Growing: Story = {
-  name: "Lista ou tabela crescendo",
+  name: "List or table growing",
   render: function Render(args) {
     const stream = useStream(TABLE, { stopAt: TABLE_CUT })
     return (
@@ -513,10 +519,10 @@ export const Growing: Story = {
     const last = canvas.getAllByRole("row")[3]
     await waitFor(() =>
       expect(Array.from(last.children).map((cell) => cell.textContent)).toEqual(
-        ["Divertida", "6", ""],
+        ["Playful", "6", ""],
       ),
     )
-    const header = canvas.getByRole("columnheader", { name: "Caracteres" })
+    const header = canvas.getByRole("columnheader", { name: "Characters" })
     await expect(header).toBeVisible()
     const box = canvasElement.querySelector<HTMLElement>(
       "[data-chat-prose=table]",
@@ -537,31 +543,31 @@ export const Growing: Story = {
     await expect(getComputedStyle(header).textAlign).toBe("right")
     const prose = canvasElement.querySelector("[data-slot=chat-prose]")
     await expect(prose?.textContent).not.toContain("|")
-    await expect(repairMarkdown("| Opção | Caracteres |")).toBe(
-      "| Opção | Caracteres |\n| --- | --- |",
+    await expect(repairMarkdown("| Option | Characters |")).toBe(
+      "| Option | Characters |\n| --- | --- |",
     )
-    await expect(repairMarkdown("| Opção | Caracteres |\n| --- | -")).toBe(
-      "| Opção | Caracteres |\n| --- | - |",
+    await expect(repairMarkdown("| Option | Characters |\n| --- | -")).toBe(
+      "| Option | Characters |\n| --- | - |",
     )
     const loose = splitMarkdown(LOOSE)
     await expect(loose.settled.map((chunk) => chunk.markdown)).toEqual([
-      LOOSE.slice(0, LOOSE.indexOf("\n\nFim")),
+      LOOSE.slice(0, LOOSE.indexOf("\n\nEnd")),
     ])
-    await expect(loose.tail.markdown).toBe("Fim.\n")
+    await expect(loose.tail.markdown).toBe("End.\n")
     await expect(
-      splitMarkdown("1. Afetiva\n\n- Direta\n").settled.map(
+      splitMarkdown("1. Warm\n\n- Direct\n").settled.map(
         (chunk) => chunk.markdown,
       ),
-    ).toEqual(["1. Afetiva"])
+    ).toEqual(["1. Warm"])
     await expect(splitMarkdown(REFERENCED).settled).toEqual([])
   },
 }
 
 const DONE_TEXT = `${LEGENDS}\n\n${HASHTAGS}`
 
-/* O turno recolhe em "Trabalhou por" e a barra de ações só aparece no fim. */
+/* The turn collapses into "Worked for" and the action bar only shows at the end. */
 export const Finished: Story = {
-  name: "Terminado (ações aparecem)",
+  name: "Finished (actions show)",
   render: function Render(args) {
     const stream = useStream(DONE_TEXT, { step: 14 })
     return (
@@ -575,21 +581,21 @@ export const Finished: Story = {
     )
   },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByRole("button", { name: "Copiar" })).toBeNull()
+    await expect(canvas.queryByRole("button", { name: "Copy" })).toBeNull()
     const copy = await canvas.findByRole(
       "button",
-      { name: "Copiar" },
+      { name: "Copy" },
       { timeout: 4000 },
     )
-    await expect(canvas.queryByText("Trabalhando…")).toBeNull()
+    await expect(canvas.queryByText("Working…")).toBeNull()
     await expect(
-      canvas.getByRole("button", { name: /Trabalhou por 38/ }),
+      canvas.getByRole("button", { name: /Worked for 38/ }),
     ).toBeVisible()
     await expect(canvas.getAllByRole("listitem")).toHaveLength(3)
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
     await userEvent.click(copy)
     await expect(write).toHaveBeenCalledWith(DONE_TEXT)
-    await waitFor(() => expect(copy).toHaveAccessibleName("Copiado"))
+    await waitFor(() => expect(copy).toHaveAccessibleName("Copied"))
     write.mockRestore()
     copy.blur()
     await userEvent.unhover(copy)
@@ -613,8 +619,8 @@ function JumpToEnd({
       size="icon-sm"
       aria-label={
         streaming
-          ? "Ir para o fim. O agente ainda está escrevendo."
-          : "Ir para o fim"
+          ? "Go to the end. The agent is still writing."
+          : "Go to the end"
       }
       onClick={onClick}
       className="absolute bottom-3.5 left-1/2 -translate-x-1/2 rounded-full border-0 bg-background shadow-control hover:bg-accent"
@@ -652,7 +658,7 @@ function useSeen<T extends HTMLElement>() {
   return [setNode, seen] as const
 }
 
-/* A vista com rolagem, no lugar da coluna da conversa; o anunciador lê a primeira frase no fim. */
+/* The scrolling view, in place of the conversation column; the announcer reads the first sentence at the end. */
 function LiveConversation({
   text,
   stopAt,
@@ -680,10 +686,10 @@ function LiveConversation({
         <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
           <Button variant="outline" size="sm" onClick={stream.restart}>
             <IconPlayerPlay aria-hidden="true" stroke={1.75} />
-            Reproduzir
+            Play
           </Button>
           <span className="text-xs text-muted-foreground">
-            Começa sozinho quando aparece na tela.
+            Starts on its own when it shows on the screen.
           </span>
         </div>
       )}
@@ -695,8 +701,8 @@ function LiveConversation({
           }}
           role="log"
           aria-live="off"
-          aria-label="Conversa com o Community manager"
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: a vista que rola precisa do foco para rolar pelo teclado
+          aria-label="Conversation with Community manager"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: the scrolling view needs focus to scroll by keyboard
           tabIndex={0}
           className={cn(
             "overflow-y-auto overscroll-contain rounded-xl p-4 outline-ring focus-visible:outline-2",
@@ -738,9 +744,9 @@ function touch(viewport: HTMLElement, type: string, clientY: number) {
 const polite = (canvasElement: HTMLElement) =>
   canvasElement.querySelector("[data-slot=live-region][data-priority=polite]")
 
-/* Presa ao fim, a vista segue o texto; a seleção feita durante a escrita não se perde. */
+/* Pinned to the end, the view follows the text; a selection made during the writing isn't lost. */
 export const FollowingEnd: Story = {
-  name: "Seguindo o fim",
+  name: "Following the end",
   parameters: { width: 640, bare: true },
   render: (args) => (
     <LiveConversation
@@ -753,7 +759,7 @@ export const FollowingEnd: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     const viewport = canvas.getByRole("log")
-    const first = await canvas.findByText("Separei as 3 legendas:")
+    const first = await canvas.findByText("Here are the 3 captions:")
     await waitFor(
       () => expect(canvas.getAllByRole("listitem")).toHaveLength(2),
       { timeout: 4000 },
@@ -771,42 +777,42 @@ export const FollowingEnd: Story = {
     )
     await expect(distanceToEnd(viewport)).toBeLessThanOrEqual(8)
     await expect(window.getSelection()?.toString()).toBe(
-      "Separei as 3 legendas:",
+      "Here are the 3 captions:",
     )
     await expect(first.isConnected).toBe(true)
     window.getSelection()?.removeAllRanges()
     scrollUp(viewport)
     const jump = await canvas.findByRole("button", {
-      name: "Ir para o fim. O agente ainda está escrevendo.",
+      name: "Go to the end. The agent is still writing.",
     })
     await userEvent.click(jump)
     await waitFor(() => expect(distanceToEnd(viewport)).toBeLessThanOrEqual(8))
     await waitFor(() =>
       expect(
-        canvas.queryByRole("button", { name: /Ir para o fim/ }),
+        canvas.queryByRole("button", { name: /Go to the end/ }),
       ).toBeNull(),
     )
     await expect(viewport).toHaveFocus()
-    await canvas.findByRole("button", { name: "Copiar" }, { timeout: 8000 })
+    await canvas.findByRole("button", { name: "Copy" }, { timeout: 8000 })
     await waitFor(() => expect(distanceToEnd(viewport)).toBeLessThanOrEqual(8))
     await waitFor(() =>
       expect(polite(canvasElement)).toHaveTextContent(
-        "Resposta pronta: Separei as 3 legendas.",
+        "Reply ready: Here are the 3 captions.",
       ),
     )
     viewport.blur()
   },
 }
 
-/* Rolar para cima solta a vista: o texto continua chegando embaixo, e a seta brilha. No toque,
-   arrastar o dedo para cima já no fim não solta. */
+/* Scrolling up unpins the view: the text keeps arriving below and the arrow shines. On touch,
+   dragging the finger up when already at the end doesn't unpin. */
 export const ScrolledUp: Story = {
-  name: "Pessoa rolou para cima",
+  name: "Person scrolled up",
   parameters: { width: 360, bare: true },
   render: (args) => (
     <LiveConversation
       text={FULL}
-      stopAt={upTo(FULL, "| Direta | 71 |")}
+      stopAt={upTo(FULL, "| Direct | 71 |")}
       step={6}
       height="h-[300px]"
       render={args.renderMarkdown}
@@ -824,9 +830,9 @@ export const ScrolledUp: Story = {
     touch(viewport, "touchmove", 120)
     await waitFor(() => expect(distanceToEnd(viewport)).toBeLessThanOrEqual(8))
     await expect(
-      canvas.queryByRole("button", { name: /Ir para o fim/ }),
+      canvas.queryByRole("button", { name: /Go to the end/ }),
     ).toBeNull()
-    // O topo só fica longe do fim quando o texto já passou da vista: numa máquina lenta, ainda não passou.
+    // The top is only far from the end once the text outgrows the view: on a slow machine, it may not have yet.
     await waitFor(
       () =>
         expect(viewport.scrollHeight - viewport.clientHeight).toBeGreaterThan(
@@ -839,7 +845,7 @@ export const ScrolledUp: Story = {
     viewport.scrollTop = 0
     await expect(
       await canvas.findByRole("button", {
-        name: "Ir para o fim. O agente ainda está escrevendo.",
+        name: "Go to the end. The agent is still writing.",
       }),
     ).toBeVisible()
     await waitFor(() => expect(canvas.getAllByRole("row")).toHaveLength(3), {

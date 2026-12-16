@@ -21,9 +21,9 @@ import { RequestButton } from "./request-frame"
 
 type ConnectPermission = {
   label: string
-  /** `missing` é o que falta pedir: fica com o X e em âmbar. */
+  /** `missing` is what is left to ask for: it gets the X, in amber. */
   state?: "granted" | "missing"
-  /** O complemento apagado: "já tem", "falta". */
+  /** The faint note: "already granted", "missing". */
   note?: string
 }
 
@@ -67,7 +67,7 @@ function ConnectAccountPermissions({
               )}
               {item.state && !item.note && (
                 <span className="sr-only">
-                  {missing ? " (falta)" : " (já tem)"}
+                  {missing ? " (missing)" : " (already granted)"}
                 </span>
               )}
             </span>
@@ -89,7 +89,7 @@ type ConnectAccountPickerProps = {
   className?: string
 }
 
-/* A lista de contas é um grupo de rádios: setas trocam, Tab entra e sai numa parada só. */
+/* The account list is a radio group: arrows switch, Tab enters and leaves in a single stop. */
 function ConnectAccountPicker({
   label,
   options,
@@ -127,15 +127,15 @@ type ConnectAccountTokenProps = Omit<
   "className" | "children"
 > & {
   label: string
-  /** O nome do botão que mostra o valor; fica igual, quem muda é o `aria-pressed`. */
+  /** The name of the button that shows the value; it stays the same, `aria-pressed` is what changes. */
   revealLabel?: string
   className?: string
 }
 
-/* O valor fica no campo e vai direto para o cofre: o agente nunca o recebe. */
+/* The value stays in the field and goes straight to the vault: the agent never gets it. */
 function ConnectAccountToken({
   label,
-  revealLabel = "Mostrar token",
+  revealLabel = "Show token",
   className,
   ...props
 }: ConnectAccountTokenProps) {
@@ -174,9 +174,9 @@ type ConnectAccountBannerProps = React.ComponentProps<"section"> & {
   onAction?: () => void
 }
 
-/* Acima do composer, quando sem a conta o agente não trabalha. */
+/* Above the composer, when the agent cannot work without the account. */
 function ConnectAccountBanner({
-  actionLabel = "Conectar",
+  actionLabel = "Connect",
   onAction,
   className,
   children,
@@ -184,7 +184,7 @@ function ConnectAccountBanner({
 }: ConnectAccountBannerProps) {
   return (
     <section
-      aria-label="Conta necessária"
+      aria-label="Account required"
       data-slot="connect-account-banner"
       className={cn(
         "flex min-h-11 min-w-0 items-center gap-2 rounded-xl bg-surface-raised py-1.5 pr-1.5 pl-3 text-sm text-foreground ring-1 ring-border",

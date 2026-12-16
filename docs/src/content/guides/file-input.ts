@@ -180,9 +180,9 @@ export const guide: Guide = {
         {
           name: "locale",
           type: "string",
-          default: '"pt-BR"',
+          default: '"en-US"',
           description:
-            'The language of the file size. The kit sets Brazilian Portuguese, `1,2 MB`; pass `"en-US"` for `1.2 MB`.',
+            'The language of the file size: `1.2 MB` by default; pass `"pt-BR"` for `1,2 MB`.',
         },
       ],
     },

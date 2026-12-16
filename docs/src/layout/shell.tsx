@@ -9,7 +9,7 @@ import { Sidebar } from "./sidebar"
 export function Shell() {
   const { pathname } = useLocation()
   const [menuAt, setMenuAt] = useState<string>()
-  // O menu guarda a rota em que abriu e esquece ao sair dela: voltar ou escolher na busca o fecha, e ele não reabre sozinho.
+  // The menu keeps the route it opened on and forgets it on leaving: going back or picking a search result closes it, and it stays closed.
   if (menuAt !== undefined && menuAt !== pathname) setMenuAt(undefined)
 
   return (

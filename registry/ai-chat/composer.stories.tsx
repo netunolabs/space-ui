@@ -19,46 +19,46 @@ import { type ModelOption, ModelPicker } from "./model-picker"
 import { SendButton } from "./send-button"
 import { VoiceButton } from "./voice-recorder"
 
-const LABEL = "Mensagem para Mídia paga"
-const PLACEHOLDER = "Peça algo à Mídia paga. Use @ para citar campanhas e posts"
-const WORKING = "Mande mais instruções ou espere terminar"
-const DRAFT =
-  "Pausa os anúncios com CPA acima de R$ 30 e me mostra o que sobrou."
+const LABEL = "Message to Paid media"
+const PLACEHOLDER =
+  "Ask Paid media for something. Use @ to mention campaigns and posts"
+const WORKING = "Send more instructions or wait for it to finish"
+const DRAFT = "Pause the ads with a CPA above $30 and show me what's left."
 const BRIEFING = [
-  "Briefing do Kit Natal 2026",
+  "Holiday Kit 2026 briefing",
   "",
-  "Objetivo: vender 1.200 kits até 24 de dezembro, com CPA abaixo de R$ 28.",
-  "Público: mulheres de 25 a 44 anos que compraram nos últimos 180 dias e seguidoras que salvaram posts de skincare.",
-  "Orçamento: R$ 1.200 por dia até 20 de dezembro, depois R$ 600 por dia até o Natal.",
-  "Criativos: carrossel com as 4 peças do kit, Reels de unboxing com a Carla e um estático com o preço de R$ 189,90.",
-  "Tom: caloroso, sem exagero, sem a palavra “imperdível”.",
-  "Não usar: fotos com fundo vermelho, que ficam para a campanha de Ano Novo.",
-  "Medir: CPA, ROAS e salvamentos por dia, com relatório toda segunda às 9h.",
+  "Goal: sell 1,200 kits by December 24, with a CPA below $28.",
+  "Audience: women aged 25 to 44 who bought in the last 180 days and followers who saved skincare posts.",
+  "Budget: $1,200 a day until December 20, then $600 a day until the holidays.",
+  "Creatives: a carousel with the 4 pieces of the kit, an unboxing Reel with Carla and a static with the $189.90 price.",
+  "Tone: warm, no exaggeration, without the word “unmissable”.",
+  "Do not use: photos with a red background, which are for the New Year campaign.",
+  "Measure: CPA, ROAS and saves per day, with a report every Monday at 9:00.",
   "",
-  "Calendário: carrossel na qui, 10 dez, Reels no sáb, 12 dez, e o estático no seg, 14 dez, sempre às 19h.",
-  "Aprovação: tudo passa por mim antes de publicar.",
+  "Calendar: carousel on Thu, Dec 10, Reel on Sat, Dec 12, and the static on Mon, Dec 14, always at 19:00.",
+  "Approval: everything goes through me before it is published.",
 ].join("\n")
 
 const models: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Melhor para estratégia e textos longos",
+    description: "Best for strategy and long texts",
   },
   {
     value: "sonnet-4.6",
     name: "Sonnet 4.6",
-    description: "Equilíbrio entre qualidade e velocidade",
+    description: "Balance between quality and speed",
   },
-  { value: "haiku-4.5", name: "Haiku 4.5", description: "Respostas rápidas" },
+  { value: "haiku-4.5", name: "Haiku 4.5", description: "Quick replies" },
 ]
 
 const manyModels: ModelOption[] = [
   ...models,
-  { value: "opus-5", name: "Opus 5", description: "Para textos longos" },
-  { value: "sonnet-5", name: "Sonnet 5", description: "Rápido e preciso" },
-  { value: "haiku-4", name: "Haiku 4", description: "O mais barato" },
-  { value: "sonnet-4", name: "Sonnet 4", description: "Para comparar" },
+  { value: "opus-5", name: "Opus 5", description: "For long texts" },
+  { value: "sonnet-5", name: "Sonnet 5", description: "Fast and precise" },
+  { value: "haiku-4", name: "Haiku 4", description: "The cheapest" },
+  { value: "sonnet-4", name: "Sonnet 4", description: "For comparison" },
 ]
 
 type DemoProps = ComposerProps & {
@@ -69,7 +69,7 @@ type DemoProps = ComposerProps & {
   onConnect?: () => void
 }
 
-/* O composer montado como no app: menu +, modelo, microfone e enviar, com o rascunho no estado. */
+/* The composer assembled as in the app: + menu, model, microphone and send, with the draft in state. */
 function Demo({
   working,
   pendingRequest,
@@ -110,7 +110,7 @@ function Demo({
             hasDraft={text.trim() !== ""}
             working={working}
             pendingRequest={pendingRequest}
-            stopHint="Parar a Mídia paga"
+            stopHint="Stop Paid media"
             touch={touch}
             onSend={() => send(text.trim())}
             onStop={onStop}
@@ -123,7 +123,7 @@ function Demo({
 }
 
 const meta = {
-  title: "AI Chat/Composer/Caixa do composer",
+  title: "AI Chat/Composer/Composer box",
   component: Composer,
   tags: ["autodocs"],
   args: { label: LABEL, onSubmit: fn(), onFiles: fn() },
@@ -146,28 +146,26 @@ const field = () =>
 const liveRegion = (canvasElement: HTMLElement) =>
   canvasElement.querySelector("[data-slot=composer-live]") as HTMLElement
 
-/* Vazio, o enviar fica a 50%; apertá-lo diz o que falta na região viva das ações. */
+/* When empty, send sits at 50%; pressing it says what is missing in the actions' live region. */
 export const Empty: Story = {
-  name: "Vazio com placeholder",
+  name: "Empty with placeholder",
   play: async ({ canvasElement }) => {
     await expect(field()).toHaveAttribute("placeholder", PLACEHOLDER)
     await expect(field().getBoundingClientRect().height).toBe(68)
-    const send = screen.getByRole("button", { name: "Enviar" })
+    const send = screen.getByRole("button", { name: "Send" })
     await expect(send).toHaveAttribute("aria-disabled", "true")
     await userEvent.click(send)
     await waitFor(() =>
-      expect(liveRegion(canvasElement)).toHaveTextContent(
-        "Escreva uma mensagem",
-      ),
+      expect(liveRegion(canvasElement)).toHaveTextContent("Write a message"),
     )
     await userEvent.unhover(send)
     send.blur()
   },
 }
 
-/* Um clique na moldura vazia leva o cursor ao fim do texto; a moldura não ganha anel. */
+/* A click on the empty frame moves the cursor to the end of the text; the frame gets no ring. */
 export const Focused: Story = {
-  name: "Focado",
+  name: "Focused",
   play: async ({ canvasElement }) => {
     const form = canvasElement.querySelector("[data-slot=composer]") as Element
     const shadow = getComputedStyle(form).boxShadow
@@ -177,26 +175,26 @@ export const Focused: Story = {
     await userEvent.click(row)
     await expect(field()).toHaveFocus()
     await expect(getComputedStyle(form).boxShadow).toBe(shadow)
-    await userEvent.keyboard("Usa a foto 2")
+    await userEvent.keyboard("Use photo 2")
     field().setSelectionRange(0, 0)
     field().blur()
     await userEvent.click(row)
-    await expect(field().selectionStart).toBe("Usa a foto 2".length)
+    await expect(field().selectionStart).toBe("Use photo 2".length)
     await userEvent.clear(field())
     await expect(field()).toHaveFocus()
   },
 }
 
-/* O campo cresce com uma linha a mais e volta ao apagá-la; o enviar acende com o segmento das opções. */
+/* The field grows with one more line and shrinks when it is deleted; send lights up with the options segment. */
 export const Typing: Story = {
-  name: "Digitando (cresce)",
+  name: "Typing (grows)",
   play: async () => {
     await userEvent.click(field())
     await userEvent.keyboard(
-      "Pausa os anúncios com CPA acima de R$ 30 e me mostra o que sobrou.{Shift>}{Enter}{/Shift}Depois sobe 20% no conjunto de recompra, se o CPA dele estiver abaixo de R$ 18.",
+      "Pause the ads with a CPA above $30 and show me what's left.{Shift>}{Enter}{/Shift}Then raise the repeat-buyer ad set by 20%, if its CPA is below $18.",
     )
     const twoLines = field().getBoundingClientRect().height
-    await userEvent.keyboard("{Shift>}{Enter}{/Shift}E me avisa.")
+    await userEvent.keyboard("{Shift>}{Enter}{/Shift}Let me know")
     await waitFor(() =>
       expect(field().getBoundingClientRect().height).toBeGreaterThan(twoLines),
     )
@@ -204,39 +202,39 @@ export const Typing: Story = {
     await waitFor(() =>
       expect(field().getBoundingClientRect().height).toBe(twoLines),
     )
-    const send = screen.getByRole("button", { name: "Enviar" })
+    const send = screen.getByRole("button", { name: "Send" })
     await expect(send).not.toHaveAttribute("aria-disabled")
     await expect(
-      screen.getByRole("button", { name: "Mais opções de envio" }),
+      screen.getByRole("button", { name: "More send options" }),
     ).not.toHaveAttribute("inert")
   },
 }
 
-/* As peças da linha de ações levam o próprio data-slot até o botão, mesmo dentro dos gatilhos do ui-sdk. */
+/* The action row parts carry their own data-slot to the button, even inside ui-sdk triggers. */
 export const Slots: Story = {
-  name: "Peças com data-slot",
+  name: "Parts with data-slot",
   args: { defaultValue: DRAFT },
   play: async ({ canvasElement }) => {
     const slot = (name: string) =>
       canvasElement.querySelector(`[data-slot=${name}]`)
     await expect(slot("composer-menu")).toBe(
-      screen.getByRole("button", { name: "Adicionar ao pedido" }),
+      screen.getByRole("button", { name: "Add to the request" }),
     )
     await expect(slot("model-picker")).toBe(
-      screen.getByRole("button", { name: /^Modelo e raciocínio/ }),
+      screen.getByRole("button", { name: /^Model and reasoning/ }),
     )
     await expect(slot("voice-button")).toBe(
-      screen.getByRole("button", { name: "Ditar" }),
+      screen.getByRole("button", { name: "Dictate" }),
     )
     await expect(slot("send-options")).toBe(
-      screen.getByRole("button", { name: "Mais opções de envio" }),
+      screen.getByRole("button", { name: "More send options" }),
     )
   },
 }
 
-/* Na metade do painel (aqui 240px) o texto rola por dentro e a borda de cima esmaece. */
+/* At half the panel (240px here) the text scrolls inside and the top edge fades. */
 export const MaxHeight: Story = {
-  name: "Na altura máxima (rola)",
+  name: "At maximum height (scrolls)",
   args: {
     defaultValue: BRIEFING,
     style: { "--composer-max-height": "240px" } as React.CSSProperties,
@@ -260,32 +258,31 @@ const dragWith = (target: Element, type: string, files: File[]) => {
   )
 }
 
-const photo = () => new File(["foto"], "foto-kit-1.jpg", { type: "image/jpeg" })
+const photo = () =>
+  new File(["photo"], "kit-photo-1.jpg", { type: "image/jpeg" })
 
-/* Só um arrasto com arquivo acende a área; sair apaga e soltar entrega os arquivos. */
+/* Only a drag with a file lights up the area; leaving turns it off and dropping delivers the files. */
 export const Dragging: Story = {
-  name: "Arrastando arquivo por cima",
+  name: "Dragging a file over",
   args: { defaultValue: DRAFT },
   play: async ({ canvasElement, args }) => {
     const form = canvasElement.querySelector("[data-slot=composer]") as Element
     dragWith(form, "dragenter", [photo()])
-    await expect(await screen.findByText("Solte para anexar")).toBeVisible()
+    await expect(await screen.findByText("Drop to attach")).toBeVisible()
     dragWith(form, "dragleave", [photo()])
-    await waitFor(() =>
-      expect(screen.queryByText("Solte para anexar")).toBeNull(),
-    )
+    await waitFor(() => expect(screen.queryByText("Drop to attach")).toBeNull())
     dragWith(form, "dragenter", [photo()])
     dragWith(form, "drop", [photo()])
     await waitFor(() => expect(args.onFiles).toHaveBeenCalledOnce())
-    await expect(screen.queryByText("Solte para anexar")).toBeNull()
+    await expect(screen.queryByText("Drop to attach")).toBeNull()
     dragWith(form, "dragenter", [photo()])
-    await screen.findByText("Solte para anexar")
+    await screen.findByText("Drop to attach")
   },
 }
 
-/* Os handlers que o app passa ao form rodam junto com os do composer: foco, dica do atalho e arrasto seguem. */
+/* The handlers the app passes to the form run along with the composer's: focus, shortcut hint and drag still work. */
 export const OwnHandlers: Story = {
-  name: "Com handlers do app no form",
+  name: "With the app's handlers on the form",
   args: {
     onPointerDown: fn(),
     onFocus: fn(),
@@ -310,7 +307,7 @@ export const OwnHandlers: Story = {
     await user.keyboard(`{/${mod}}`)
     const form = canvasElement.querySelector("[data-slot=composer]") as Element
     dragWith(form, "dragenter", [photo()])
-    await expect(await screen.findByText("Solte para anexar")).toBeVisible()
+    await expect(await screen.findByText("Drop to attach")).toBeVisible()
     await expect(args.onDragEnter).toHaveBeenCalled()
     dragWith(form, "drop", [photo()])
     await waitFor(() => expect(args.onFiles).toHaveBeenCalledOnce())
@@ -320,13 +317,13 @@ export const OwnHandlers: Story = {
   },
 }
 
-/* O texto de ajuda muda e o enviar vira parar, que para o trabalho. */
+/* The help text changes and send becomes stop, which stops the work. */
 export const Working: Story = {
-  name: "Agente trabalhando",
+  name: "Agent working",
   args: { working: true, onStop: fn() },
   play: async ({ args }) => {
     await expect(field()).toHaveAttribute("placeholder", WORKING)
-    await userEvent.click(screen.getByRole("button", { name: "Parar" }))
+    await userEvent.click(screen.getByRole("button", { name: "Stop" }))
     await expect(args.onStop).toHaveBeenCalledOnce()
   },
 }
@@ -334,26 +331,26 @@ export const Working: Story = {
 function PendingCard() {
   return (
     <section
-      aria-label="Pedido pendente"
+      aria-label="Pending request"
       className="mb-2 flex h-9 items-center gap-2 rounded-xl bg-surface-raised px-3 text-[13px] shadow-composer"
     >
       <IconHandStop
         aria-hidden="true"
         className="size-3.5 text-status-warning-text"
       />
-      <b className="font-medium">Aprovação necessária</b>
+      <b className="font-medium">Approval needed</b>
       <span className="truncate text-muted-foreground">
-        Publicar o carrossel Kit Natal no Instagram @lumicosmeticos
+        Publish the Holiday Kit carousel on Instagram @lumicosmetics
       </span>
     </section>
   )
 }
 
-/* Com um pedido esperando, o que se escreve vai depois da resposta. */
+/* With a request waiting, what is written goes out after the answer. */
 export const PendingRequest: Story = {
-  name: "Com pedido pendente (enfileira)",
+  name: "With a pending request (queues)",
   args: {
-    defaultValue: "Usa a foto 2, não a 1",
+    defaultValue: "Use photo 2, not 1",
     pendingRequest: true,
   },
   decorators: [
@@ -365,24 +362,24 @@ export const PendingRequest: Story = {
     ),
   ],
   play: async () => {
-    const send = screen.getByRole("button", { name: "Enviar quando terminar" })
+    const send = screen.getByRole("button", { name: "Send when it finishes" })
     await userEvent.hover(send)
     const tip = await screen.findByRole("tooltip", {
-      name: "Enviar depois que você responder o pedido (Enter)",
+      name: "Send after you answer the request (Enter)",
     })
     await waitFor(() => expect(tip).toBeVisible())
   },
 }
 
-/* Sem a conta do Meta Ads o campo fica cinza e o único caminho é conectar. */
+/* Without the Meta Ads account the field turns gray and the only way forward is to connect. */
 export const Disabled: Story = {
-  name: "Desabilitado (agente sem conta)",
+  name: "Disabled (agent without an account)",
   args: { onConnect: fn() },
   render: (args) => (
     <Composer
       label={LABEL}
       disabled
-      placeholder="A Mídia paga precisa do Meta Ads conectado para conversar"
+      placeholder="Paid media needs Meta Ads connected to chat"
       end={
         <Button
           variant="raised"
@@ -391,7 +388,7 @@ export const Disabled: Story = {
           className="px-2.5 text-[13px]"
         >
           <IconBrandMeta aria-hidden="true" className="size-3.5" />
-          Conectar o Meta Ads
+          Connect Meta Ads
         </Button>
       }
     />
@@ -399,34 +396,33 @@ export const Disabled: Story = {
   play: async ({ args }) => {
     await expect(field()).toBeDisabled()
     await userEvent.click(
-      screen.getByRole("button", { name: "Conectar o Meta Ads" }),
+      screen.getByRole("button", { name: "Connect Meta Ads" }),
     )
     await expect(args.onConnect).toHaveBeenCalledOnce()
   },
 }
 
-/* Enter envia, Shift+Enter quebra a linha, ⌘↩ manda agora, ↑ no vazio traz a última e Esc sai.
-   A troca entre parar e enfileirar é dita na região viva. */
+/* Enter sends, Shift+Enter breaks the line, ⌘↩ sends now, ↑ when empty brings back the last and Esc leaves.
+   The live region says stop or queue. */
 export const Keyboard: Story = {
-  name: "Teclado",
+  name: "Keyboard",
   args: { onRecall: () => DRAFT, working: true },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(field())
-    await userEvent.keyboard("Usa a foto 2{Shift>}{Enter}{/Shift}não a 1")
-    await expect(field().value).toBe("Usa a foto 2\nnão a 1")
+    await userEvent.keyboard("Use photo 2{Shift>}{Enter}{/Shift}not 1")
+    await expect(field().value).toBe("Use photo 2\nnot 1")
     await waitFor(() =>
       expect(liveRegion(canvasElement)).toHaveTextContent(
-        "Enviar quando terminar",
+        "Send when it finishes",
       ),
     )
     await userEvent.keyboard("{Enter}")
-    await expect(args.onSubmit).toHaveBeenLastCalledWith(
-      "Usa a foto 2\nnão a 1",
-      { now: false },
-    )
+    await expect(args.onSubmit).toHaveBeenLastCalledWith("Use photo 2\nnot 1", {
+      now: false,
+    })
     await expect(field().value).toBe("")
     await waitFor(() =>
-      expect(liveRegion(canvasElement)).toHaveTextContent("Parar"),
+      expect(liveRegion(canvasElement)).toHaveTextContent("Stop"),
     )
     await userEvent.keyboard("{ArrowUp}")
     await expect(field().value).toBe(DRAFT)
@@ -437,14 +433,14 @@ export const Keyboard: Story = {
   },
 }
 
-/* Com ⌘ apertado e o foco fora, aparece a dica; ⌘L leva ao editor, e a dica some com o foco dentro. */
+/* With ⌘ held and focus elsewhere, the hint shows; ⌘L goes to the editor, and the hint leaves once focus is inside. */
 export const Shortcut: Story = {
-  name: "Atalho para focar",
+  name: "Shortcut to focus",
   play: async ({ canvasElement }) => {
     const user = userEvent.setup()
     const hint = () =>
       within(canvasElement).queryByText(/L/, { selector: "kbd" })
-    // `mod` é ⌘ no Mac e Ctrl no Linux da CI: a tecla sai do aria-keyshortcuts que o campo anuncia.
+    // `mod` is ⌘ on Mac and Ctrl on the CI's Linux: the key comes from the aria-keyshortcuts the field announces.
     const mod = field().getAttribute("aria-keyshortcuts")?.split("+")[0]
     await expect(mod).toMatch(/^(Meta|Control)$/)
     await user.keyboard(`{${mod}>}`)
@@ -460,38 +456,38 @@ export const Shortcut: Story = {
   },
 }
 
-/* Pedir um plano troca o comando do começo sem apagar um caminho que a pessoa escreveu nem a quebra de linha depois dele. */
+/* Asking for a plan swaps the command at the start without erasing a path the person wrote or the line break after it. */
 export const CommandAtStart: Story = {
-  name: "Comando no começo do pedido",
-  args: { defaultValue: "/briefing Ver @" },
+  name: "Command at the start of the request",
+  args: { defaultValue: "/briefing See @" },
   play: async () => {
     const askPlan = async () => {
       await userEvent.click(
-        screen.getByRole("button", { name: "Adicionar ao pedido" }),
+        screen.getByRole("button", { name: "Add to the request" }),
       )
       await userEvent.click(
-        await screen.findByRole("menuitem", { name: "Pedir um plano antes" }),
+        await screen.findByRole("menuitem", { name: "Ask for a plan first" }),
       )
       await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     }
     await askPlan()
-    await expect(field()).toHaveValue("/plano Ver @")
+    await expect(field()).toHaveValue("/plan See @")
     await userEvent.clear(field())
-    await userEvent.type(field(), "/usr/bin ficou sem espaço")
+    await userEvent.type(field(), "/usr/bin ran out of space")
     await askPlan()
-    await expect(field()).toHaveValue("/plano /usr/bin ficou sem espaço")
+    await expect(field()).toHaveValue("/plan /usr/bin ran out of space")
     await userEvent.clear(field())
-    await userEvent.type(field(), "/briefing{Shift>}{Enter}{/Shift}Ver")
+    await userEvent.type(field(), "/briefing{Shift>}{Enter}{/Shift}See")
     await askPlan()
-    await expect(field()).toHaveValue("/plano \nVer")
+    await expect(field()).toHaveValue("/plan \nSee")
     field().blur()
   },
 }
 
-/* Texto colado de 5.000 caracteres ou mais vira arquivo, e arquivo colado vira anexo; desfazer é tirar
-   o anexo, com o `onRestore` da bandeja. */
+/* Pasted text of 5,000 characters or more becomes a file, and a pasted file becomes an attachment;
+   undoing is removing it, with the tray's `onRestore`. */
 export const LongPaste: Story = {
-  name: "Colar texto longo",
+  name: "Paste long text",
   play: async ({ args }) => {
     await userEvent.click(field())
     await userEvent.paste("a".repeat(5000))
@@ -499,20 +495,20 @@ export const LongPaste: Story = {
     const calls = (args.onFiles as ReturnType<typeof fn>).mock.calls as [
       File[],
     ][]
-    await expect(calls[0]?.[0][0]?.name).toBe("Texto colado.txt")
+    await expect(calls[0]?.[0][0]?.name).toBe("Pasted text.txt")
     const clipboard = new DataTransfer()
     clipboard.items.add(photo())
     await userEvent.paste(clipboard)
-    await expect(calls[1]?.[0][0]?.name).toBe("foto-kit-1.jpg")
+    await expect(calls[1]?.[0][0]?.name).toBe("kit-photo-1.jpg")
     await expect(field().value).toBe("")
-    await userEvent.paste("Pausa o remarketing")
-    await expect(field().value).toBe("Pausa o remarketing")
+    await userEvent.paste("Pause remarketing")
+    await expect(field().value).toBe("Pause remarketing")
   },
 }
 
-/* Sem `onFiles`, um texto colado enorme continua texto e arrastar um arquivo não acende a área. */
+/* Without `onFiles`, huge pasted text stays text and dragging a file does not light up the area. */
 export const WithoutFiles: Story = {
-  name: "Sem anexos (colar e soltar desligados)",
+  name: "Without attachments (paste and drop off)",
   render: ({ onFiles: _, ...args }) => <Demo {...args} />,
   play: async ({ canvasElement }) => {
     await userEvent.click(field())
@@ -522,13 +518,13 @@ export const WithoutFiles: Story = {
     const form = canvasElement.querySelector("[data-slot=composer]") as Element
     dragWith(form, "dragenter", [photo()])
     await expect(form).not.toHaveAttribute("data-dragging")
-    await expect(screen.queryByText("Solte para anexar")).toBeNull()
+    await expect(screen.queryByText("Drop to attach")).toBeNull()
   },
 }
 
-/* As props do textarea chegam a ele, e o handler de quem chama roda antes: um preventDefault no Enter segura o envio. */
+/* The textarea props reach it, and the caller's handler runs first: a preventDefault on Enter holds the send. */
 export const EditorProps: Story = {
-  name: "Props do editor",
+  name: "Editor props",
   args: {
     defaultValue: DRAFT,
     editorProps: {
@@ -542,7 +538,7 @@ export const EditorProps: Story = {
     (Story) => (
       <>
         <p id="composer-help" hidden>
-          Enter quebra a linha nesta conversa
+          Enter breaks the line in this conversation
         </p>
         <Story />
       </>
@@ -550,7 +546,7 @@ export const EditorProps: Story = {
   ],
   play: async ({ args }) => {
     await expect(field()).toHaveAccessibleDescription(
-      "Enter quebra a linha nesta conversa",
+      "Enter breaks the line in this conversation",
     )
     await userEvent.click(field())
     await userEvent.keyboard("{Enter}")
@@ -561,60 +557,58 @@ export const EditorProps: Story = {
   },
 }
 
-/* Enter na busca do seletor escolhe o primeiro modelo e não manda o rascunho do composer. */
+/* Enter in the picker's search chooses the first model and does not send the composer's draft. */
 export const SearchInside: Story = {
-  name: "Buscar modelo sem enviar",
+  name: "Search for a model without sending",
   args: { defaultValue: DRAFT, pickerModels: manyModels },
   play: async ({ args }) => {
     await userEvent.click(
-      screen.getByRole("button", { name: /^Modelo e raciocínio/ }),
+      screen.getByRole("button", { name: /^Model and reasoning/ }),
     )
     const search = await screen.findByRole("searchbox", {
-      name: "Buscar modelo",
+      name: "Search models",
     })
     await userEvent.type(search, "sonnet{Enter}")
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await expect(args.onSubmit).not.toHaveBeenCalled()
     await expect(field()).toHaveValue(DRAFT)
     await expect(
-      screen.getByRole("button", { name: /^Modelo e raciocínio/ }),
-    ).toHaveAccessibleName("Modelo e raciocínio: Sonnet 4.6, médio")
+      screen.getByRole("button", { name: /^Model and reasoning/ }),
+    ).toHaveAccessibleName("Model and reasoning: Sonnet 4.6, medium")
   },
 }
 
 const insertApi = React.createRef<ComposerApi>()
 
-/* O insert separa o trecho da palavra seguinte, sem dobrar o espaço de um trecho que já termina nele. */
+/* Insert sets the text apart from the next word, without doubling the space of text that already ends in one. */
 export const InsertFromApi: Story = {
-  name: "Inserir pela API",
-  args: { defaultValue: "Compara com a semana passada", apiRef: insertApi },
+  name: "Insert through the API",
+  args: { defaultValue: "Compare with last week", apiRef: insertApi },
   play: async () => {
     field().focus()
     field().setSelectionRange(8, 8)
-    insertApi.current?.insert("Natal 2026 ")
-    await expect(field()).toHaveValue("Compara Natal 2026 com a semana passada")
+    insertApi.current?.insert("Holiday 26 ")
+    await expect(field()).toHaveValue("Compare Holiday 26 with last week")
     await expect(field().selectionStart).toBe(19)
-    insertApi.current?.insert("de")
-    await expect(field()).toHaveValue(
-      "Compara Natal 2026 de com a semana passada",
-    )
+    insertApi.current?.insert("of")
+    await expect(field()).toHaveValue("Compare Holiday 26 of with last week")
     await expect(field().selectionStart).toBe(21)
     field().blur()
   },
 }
 
-/* Na conversa vazia o campo começa mais alto. */
+/* In an empty conversation the field starts taller. */
 export const Hero: Story = {
-  name: "Na conversa vazia",
+  name: "In an empty conversation",
   args: { hero: true },
   play: async () => {
     await expect(field().getBoundingClientRect().height).toBe(88)
   },
 }
 
-/* No toque, Enter quebra a linha e o texto tem 16px (o iOS não dá zoom); ⌘↩ ou Ctrl+Enter ainda mandam. */
+/* On touch, Enter breaks the line and the text is 16px (iOS does not zoom); ⌘↩ or Ctrl+Enter still send. */
 export const Touch: Story = {
-  name: "No celular (Enter quebra a linha)",
+  name: "On a phone (Enter breaks the line)",
   args: { touch: true },
   decorators: [
     (Story) => (
@@ -627,30 +621,29 @@ export const Touch: Story = {
     await expect(getComputedStyle(field()).fontSize).toBe("16px")
     await expect(field().offsetHeight).toBeGreaterThanOrEqual(64)
     await userEvent.click(field())
-    await userEvent.keyboard("Usa a foto 2{Enter}não a 1")
-    await expect(field().value).toBe("Usa a foto 2\nnão a 1")
+    await userEvent.keyboard("Use photo 2{Enter}not 1")
+    await expect(field().value).toBe("Use photo 2\nnot 1")
     await expect(args.onSubmit).not.toHaveBeenCalled()
     await userEvent.keyboard("{Control>}{Enter}{/Control}")
-    await expect(args.onSubmit).toHaveBeenLastCalledWith(
-      "Usa a foto 2\nnão a 1",
-      { now: true },
-    )
+    await expect(args.onSubmit).toHaveBeenLastCalledWith("Use photo 2\nnot 1", {
+      now: true,
+    })
     await userEvent.keyboard(DRAFT)
     field().blur()
   },
 }
 
-/* Enter durante a composição de um IME (japonês, chinês, acentos montados) confirma a palavra, não envia. */
+/* Enter during IME composition (Japanese, Chinese, composed accents) confirms the word, it does not send. */
 export const Ime: Story = {
-  name: "Compondo com IME",
+  name: "Composing with an IME",
   play: async ({ args }) => {
     await userEvent.click(field())
-    await userEvent.keyboard("Pausa o remarketing")
+    await userEvent.keyboard("Pause remarketing")
     fireEvent.keyDown(field(), { key: "Enter", isComposing: true })
     await expect(args.onSubmit).not.toHaveBeenCalled()
-    await expect(field()).toHaveValue("Pausa o remarketing")
+    await expect(field()).toHaveValue("Pause remarketing")
     await userEvent.keyboard("{Enter}")
-    await expect(args.onSubmit).toHaveBeenCalledWith("Pausa o remarketing", {
+    await expect(args.onSubmit).toHaveBeenCalledWith("Pause remarketing", {
       now: false,
     })
   },

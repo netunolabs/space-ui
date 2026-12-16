@@ -15,15 +15,15 @@ export default function PlanReviewConfirmation() {
     <div className="w-full max-w-xl">
       <PlanReview
         status={status}
-        summary="Google Ads de janeiro, R$ 36 mil"
-        planLabel="Plano de Google Ads"
-        impact="Vai criar 2 campanhas no Google Ads e usar até R$ 1.200/dia"
+        summary="Google Ads for January, $36K"
+        planLabel="Google Ads plan"
+        impact="Will create 2 campaigns in Google Ads and use up to $1,200/day"
         confirmation={{
-          title: "Aprovar R$ 36 mil em janeiro?",
+          title: "Approve $36K in January?",
           description:
-            "São 2 campanhas novas no Google Ads, de 1º a 31 de janeiro, com até R$ 1.200 por dia.",
-          confirmLabel: "Aprovar e criar",
-          cancelLabel: "Revisar de novo",
+            "These are 2 new campaigns in Google Ads, from January 1 to 31, with up to $1,200 a day.",
+          confirmLabel: "Approve and create",
+          cancelLabel: "Review again",
         }}
         onApprove={() => setStatus("approved")}
         onAdjust={() => setStatus("adjusting")}
@@ -31,17 +31,17 @@ export default function PlanReviewConfirmation() {
           <WorkRow
             icon={IconBrandGoogle}
             status="running"
-            verb="Criando"
-            object="2 campanhas no Google Ads"
+            verb="Creating"
+            object="2 campaigns in Google Ads"
           />
         }
       >
         <ChatProse>
           <ol>
-            <li>Pesquisa por “kit skincare presente”: R$ 700/dia</li>
-            <li>Shopping com os 20 produtos mais vendidos: R$ 500/dia</li>
+            <li>Search for “skincare gift kit”: $700/day</li>
+            <li>Shopping with the 20 best-selling products: $500/day</li>
           </ol>
-          <p>As duas param sozinhas se o custo por compra passar de R$ 45.</p>
+          <p>Both stop on their own if the cost per purchase goes above $45.</p>
         </ChatProse>
       </PlanReview>
     </div>

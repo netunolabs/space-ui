@@ -7,12 +7,12 @@ import {
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Slider, SliderControl, SliderValue } from "@/components/ui/slider"
 
-const reply = `Revisei a legenda do **Kit Natal**:
+const reply = `I reviewed the **Holiday Kit** caption:
 
-- Troquei "compre já" por "garanta o seu"
-- Tirei a hashtag \`#natal\` repetida
+- Changed "buy now" to "get yours"
+- Removed the repeated \`#holiday\` hashtag
 
-Confira a [versão final](https://example.com/kit-natal) antes de agendar.`
+Check the [final version](https://example.com/holiday-kit) before you schedule it.`
 
 const markdownBox =
   "min-h-9 rounded-lg bg-surface-recessed px-3 py-2 font-mono text-xs leading-5 whitespace-pre-wrap"
@@ -22,7 +22,7 @@ const showBlock: RenderMarkdown = (markdown) => (
 )
 
 export default function StreamingMarkdownRendererInput() {
-  const [length, setLength] = useState(reply.indexOf("natal`") + 3)
+  const [length, setLength] = useState(reply.indexOf("holiday`") + 3)
   const received = reply.slice(0, length)
 
   return (
@@ -35,7 +35,7 @@ export default function StreamingMarkdownRendererInput() {
           max={reply.length}
         >
           <div className="flex items-baseline justify-between">
-            <FieldLabel>Caracteres que chegaram</FieldLabel>
+            <FieldLabel>Characters received</FieldLabel>
             <SliderValue />
           </div>
           <SliderControl />
@@ -43,12 +43,12 @@ export default function StreamingMarkdownRendererInput() {
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid content-start gap-2">
-          <p className="text-xs text-muted-foreground">O texto até agora</p>
+          <p className="text-xs text-muted-foreground">The text so far</p>
           <pre className={markdownBox}>{received}</pre>
         </div>
         <div className="grid content-start gap-2">
           <p className="text-xs text-muted-foreground">
-            Cada chamada do renderMarkdown
+            Each renderMarkdown call
           </p>
           <StreamingText
             text={received}

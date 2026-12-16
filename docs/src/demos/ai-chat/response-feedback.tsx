@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/ai-chat/response-feedback"
 
 const caption =
-  "Kit Natal Lumi: presente que cuida de quem você ama, com frete grátis e entrega em até 2 dias úteis. #presentedenatal"
+  "Lumi Holiday Kit: a gift that takes care of the people you love, with free shipping and delivery within 2 business days. #holidaygift"
 
 function sendFeedback(_feedback: FeedbackSubmission) {
   return new Promise<void>((resolve) => window.setTimeout(resolve, 800))
@@ -19,9 +19,9 @@ function sendFeedback(_feedback: FeedbackSubmission) {
 export default function ResponseFeedbackDemo() {
   return (
     <div className="w-full max-w-xl">
-      <ResponseFeedback onSubmit={sendFeedback} brandGuideHref="#guia-da-marca">
+      <ResponseFeedback onSubmit={sendFeedback} brandGuideHref="#brand-guide">
         <AgentMessage
-          agentName="Revisor de textos"
+          agentName="Copy editor"
           actions={
             <AgentMessageActions
               reveal="always"

@@ -28,7 +28,7 @@ import { useChange } from "./chat-hooks"
 import { IconBox } from "./icon-box"
 import { RequestBanner, type RequestBannerProps } from "./request-banner"
 
-/* Fala o texto quando ele muda; o que já vem na montagem, como um pedido do histórico, fica calado. */
+/* Reads the text when it changes; what is there on mount, such as a request from the history, stays silent. */
 function useLiveText(text: string | undefined, slot = "request-live") {
   const { announce, region } = useAnnouncer(slot)
   useChange(text, (next) => {
@@ -66,7 +66,7 @@ function RequestDescription({
   )
 }
 
-/* O conteúdo do pedido fica no `--card`; `clip`, e não `hidden`, para o foco não rolar o cartão de lado. */
+/* The request content sits on `--card`; `clip`, not `hidden`, so that focus doesn't scroll the card sideways. */
 function RequestCard({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -86,11 +86,11 @@ type RequestButtonProps = Omit<ButtonProps, "variant" | "size" | "children"> & {
   children?: React.ReactNode
   look?: RequestButtonLook
   icon?: Icon
-  /** A resposta escolhida indo para o agente: a volta toma o lugar do ícone. */
+  /** The chosen answer on its way to the agent: the spinner takes the icon's place. */
   busy?: boolean
 }
 
-/* Desligado continua no Tab (`aria-disabled`): o foco não cai no body quando a resposta sai. */
+/* Disabled, it stays in the Tab order (`aria-disabled`): the focus doesn't fall to the body when the answer goes out. */
 function RequestButton({
   look = "raised",
   icon: Glyph,
@@ -124,7 +124,7 @@ function RequestButton({
 }
 
 type RequestActionsProps = React.ComponentProps<"div"> & {
-  /** O botão da esquerda, o de recusar; os outros quebram juntos, à direita. */
+  /** The button on the left, the one that declines; the others wrap together, on the right. */
   start?: React.ReactNode
 }
 
@@ -183,7 +183,7 @@ type RequestConfirmation = {
   cancelLabel?: string
 }
 
-/* Acima de um valor, aprovar pede um segundo sim que repete a mudança. */
+/* Above an amount, approving asks for a second yes that repeats the change. */
 function useConfirmedAction(
   confirmation: RequestConfirmation | undefined,
   action: () => void,
@@ -209,7 +209,7 @@ function useConfirmedAction(
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>
-            {confirmation.cancelLabel ?? "Voltar"}
+            {confirmation.cancelLabel ?? "Back"}
           </AlertDialogCancel>
           <AlertDialogAction>{confirmation.confirmLabel}</AlertDialogAction>
         </AlertDialogFooter>
@@ -220,11 +220,11 @@ function useConfirmedAction(
 }
 
 type RequestResolutionProps = Omit<React.ComponentProps<"div">, "ref"> & {
-  /** Verdadeiro quando o foco estava na faixa que saiu: o registro o recebe uma vez e, ao sair com ele, o devolve. */
+  /** True when the focus was in the banner that left: the record takes it once and, if it leaves with it, gives it back. */
   focusFrom?: React.RefObject<boolean>
 }
 
-/* O que fica na conversa depois da resposta. Montado já resolvido (o histórico), não toma o foco. */
+/* What stays in the conversation after the answer. Mounted already resolved (the history), it doesn't take the focus. */
 function RequestResolution({
   focusFrom,
   className,
@@ -258,19 +258,19 @@ function RequestResolution({
 }
 
 type RequestFrameProps = Omit<RequestBannerProps, "ref"> & {
-  /** O tipo do pedido (`data-request`), na faixa e no que fica depois dela. */
+  /** The request type (`data-request`), on the banner and on what stays after it. */
   slot: string
   status: string
-  /** Respondido: a faixa sai e fica o `resolution`, o registro na conversa. */
+  /** Answered: the banner leaves and the `resolution`, the record in the conversation, stays. */
   resolved?: boolean
   resolution?: React.ReactNode
-  /** O que o leitor de tela ouve quando o pedido muda de estado. */
+  /** What the screen reader hears when the request changes status. */
   announcement?: string
 }
 
 const BANNER_TOGGLE = "[data-slot=request-banner-toggle]"
 
-/* A faixa enquanto o pedido espera, o registro depois; a região viva fica montada entre os dois. */
+/* The banner while the request waits, the record afterwards; the live region stays mounted across both. */
 function RequestFrame({
   slot,
   status,
@@ -281,7 +281,7 @@ function RequestFrame({
 }: RequestFrameProps) {
   const handoff = React.useRef(false)
   const live = useLiveText(announcement)
-  /* O foco vai e volta entre a faixa e o registro: a limpeza do ref roda antes de o nó sair do DOM, quando ainda dá para ver o foco. */
+  /* The focus moves between banner and record: the ref cleanup runs before the node leaves the DOM, while the focus can still be read. */
   const watch = React.useCallback((node: HTMLElement | null) => {
     if (!node) return
     if (handoff.current) {
@@ -327,7 +327,7 @@ type QuietToggleProps<T extends string> = {
   className?: string
 }
 
-/* O segmentado sem trilho dos cabeçalhos: 28px, 13px, o escolhido em `--state-active`. */
+/* The trackless segmented control of the headers: 28px, 13px, the selected one in `--state-active`. */
 function QuietToggle<T extends string>({
   label,
   value,

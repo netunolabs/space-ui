@@ -8,10 +8,10 @@ import { WorkRow } from "@/components/ui/ai-chat/work-row"
 import { Button } from "@/components/ui/button"
 
 const earlier = [
-  "Gerei 4 capas para o carrossel do Kit Natal: duas com fundo claro e duas com a embalagem em close.",
-  "A capa 2 tem o melhor contraste para o texto do título, até nas telas pequenas.",
-  "Usei a paleta da embalagem: verde-musgo, creme e o dourado do laço.",
-  "Se quiser, faço uma versão em vídeo curto com a mesma paleta.",
+  "I made 4 covers for the Holiday Kit carousel: two with a light background and two with the package in close-up.",
+  "Cover 2 has the best contrast for the headline text, even on small screens.",
+  "I used the package palette: moss green, cream and the gold of the bow.",
+  "If you want, I can make a short video version with the same palette.",
 ]
 
 export default function ScrollToBottomRepliesOnly() {
@@ -32,17 +32,17 @@ export default function ScrollToBottomRepliesOnly() {
   return (
     <div className="grid w-full max-w-xl justify-items-start gap-2">
       <Button size="compact" variant="outline" onClick={deliver}>
-        Chegar uma variação
+        Add a variation
       </Button>
       <div className="flex h-48 w-full flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
         <ConversationColumn
-          label="Conversa com Estúdio de criação"
+          label="Conversation with Creative studio"
           newCount={unseenReplies}
           onPinnedChange={followPinned}
         >
-          <UserMessage text="Cria capas para o carrossel do Kit Natal" />
+          <UserMessage text="Create covers for the Holiday Kit carousel" />
           {earlier.map((text) => (
-            <AgentMessage key={text} agentName="Estúdio de criação">
+            <AgentMessage key={text} agentName="Creative studio">
               <p>{text}</p>
             </AgentMessage>
           ))}
@@ -51,11 +51,14 @@ export default function ScrollToBottomRepliesOnly() {
               <Fragment key={turn}>
                 <WorkRow
                   icon={IconPhoto}
-                  verb="Gerou"
-                  object={`a variação ${turn} da capa`}
+                  verb="Generated"
+                  object={`variation ${turn} of the cover`}
                 />
-                <AgentMessage agentName="Estúdio de criação">
-                  <p>Pronta a variação {turn}, com o logo menor no canto.</p>
+                <AgentMessage agentName="Creative studio">
+                  <p>
+                    Here's variation {turn}, with the smaller logo in the
+                    corner.
+                  </p>
                 </AgentMessage>
               </Fragment>
             ),

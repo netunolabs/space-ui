@@ -1,11 +1,11 @@
-# Lido por `just secrets-scan` e pelo job `repo / secrets`. Sem o `useDefault`,
-# este arquivo substitui as regras padrão, e a varredura não acha nada.
+# Read by `just secrets-scan` and by the `repo / secrets` job. Without `useDefault`,
+# this file replaces the default rules, and the scan finds nothing.
 [extend]
 useDefault = true
 
-# O config padrão (v8.30.1) não conhece a chave do AI Gateway da Vercel.
+# The default config (v8.30.1) does not know the Vercel AI Gateway key.
 [[rules]]
 id = "vercel-ai-gateway-key"
-description = "Chave do AI Gateway da Vercel"
+description = "Vercel AI Gateway key"
 regex = '''\bvck_[A-Za-z0-9_-]{56}\b'''
 keywords = ["vck_"]

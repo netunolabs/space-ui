@@ -8,21 +8,21 @@ import { Button } from "@/components/ui/button"
 const conversations = [
   {
     id: "reels",
-    title: "Ideias de Reels",
-    network: "rede rápida, 150 ms",
+    title: "Reels ideas",
+    network: "fast network, 150 ms",
     responseMs: 150,
-    ask: "Me dá 3 ideias de Reels com o sérum novo",
+    ask: "Give me 3 Reels ideas with the new serum",
     reply:
-      "Um antes e depois de 7 dias, uma rotina da noite em 30 segundos e os bastidores do envase na fábrica.",
+      "A 7-day before and after, a night routine in 30 seconds and a behind-the-scenes look at bottling in the factory.",
   },
   {
     id: "stories",
-    title: "Enquete nos stories",
-    network: "rede lenta, 2,5 s",
+    title: "Stories poll",
+    network: "slow network, 2.5 s",
     responseMs: 2500,
-    ask: "Monta uma enquete para os stories de sexta",
+    ask: "Put together a poll for Friday's stories",
     reply:
-      "Que tal “Qual kit você daria de presente?”, com o Kit Natal e o Kit Verão como opções.",
+      "How about “Which kit would you give as a gift?”, with the Holiday Kit and the Summer Kit as options.",
   },
 ]
 
@@ -57,7 +57,7 @@ export default function ConversationLoadingFastNetwork() {
       </div>
       <div className="min-h-72 rounded-xl bg-background p-4 ring-1 ring-border">
         {loading ? (
-          <ConversationSkeleton label={`Carregando ${open.title}`} />
+          <ConversationSkeleton label={`Loading ${open.title}`} />
         ) : (
           <div className="grid gap-4">
             <UserMessage text={open.ask} />

@@ -32,12 +32,12 @@ type GeneratedImage = {
   id: string
   src?: string
   alt: string
-  /** Todas as versões, da primeira à atual, depois de refazer: o visualizador troca entre elas com ‹ 1/2 ›. */
+  /** Every version, from the first to the current one, after a redo: the viewer switches between them with ‹ 1/2 ›. */
   versions?: GeneratedImageVersion[]
   state?: GeneratedImageState
-  /** De 0 a 100, na barra de 2px do quadro ocupado. */
+  /** From 0 to 100, on the 2px bar of the busy tile. */
   progress?: number
-  /** As medidas depois de ampliar, como "2160×2700": vira o selo "2x · 2160×2700". */
+  /** The dimensions after upscaling, such as "2160×2700": becomes the "2x · 2160×2700" badge. */
   upscaled?: string
 }
 
@@ -50,21 +50,21 @@ type TileHandlers = {
 }
 
 const busyWords: Partial<Record<GeneratedImageState, string>> = {
-  queued: "Na fila",
-  generating: "Gerando",
-  redoing: "Refazendo",
-  upscaling: "Ampliando 2x",
+  queued: "Queued",
+  generating: "Generating",
+  redoing: "Redoing",
+  upscaling: "Upscaling 2x",
 }
 
 function tileLabel(image: GeneratedImage, place: string, selected: boolean) {
   const state = image.state ?? "ready"
-  if (state === "failed") return `${place}, não deu para gerar`
+  if (state === "failed") return `${place}, couldn't be generated`
   const busy = busyWords[state]
-  if (busy) return `${place}, ${busy.toLocaleLowerCase("pt-BR")}`
-  return selected ? `${place}, selecionada` : place
+  if (busy) return `${place}, ${busy.toLocaleLowerCase("en-US")}`
+  return selected ? `${place}, selected` : place
 }
 
-/* O ampliar corre sobre a imagem, com o texto branco do token de mídia; os outros cobrem o quadro com o brilho. */
+/* Upscaling runs over the image, with the white text of the media token; the others cover the tile with the shimmer. */
 function BusyCover({ image }: { image: GeneratedImage }) {
   const state = image.state ?? "ready"
   const over = state === "upscaling"
@@ -111,10 +111,10 @@ function FailedCover({ onRetry }: { onRetry?: () => void }) {
         stroke={1.75}
         className="size-4 text-status-warning-text"
       />
-      Não deu para gerar
+      Couldn't generate
       {onRetry && (
         <Button variant="raised" size="xs" onClick={onRetry}>
-          Tentar de novo
+          Try again
         </Button>
       )}
     </span>
@@ -145,15 +145,15 @@ function ActionBar({
   const run = (handler?: (id: string) => void) =>
     handler && (() => handler(image.id))
   const actions: [string, string, Icon, (() => void) | undefined][] = [
-    ["Refazer", `imagem ${number}`, IconRefresh, run(handlers.onRedo)],
-    ["Variações", `da imagem ${number}`, IconWand, run(handlers.onVariations)],
+    ["Redo", `image ${number}`, IconRefresh, run(handlers.onRedo)],
+    ["Variations", `of image ${number}`, IconWand, run(handlers.onVariations)],
     [
-      "Ampliar 2x",
-      `a imagem ${number}`,
+      "Upscale 2x",
+      `image ${number}`,
       IconArrowsMaximize,
       run(handlers.onUpscale),
     ],
-    ["Baixar", `imagem ${number}`, IconDownload, run(handlers.onDownload)],
+    ["Download", `image ${number}`, IconDownload, run(handlers.onDownload)],
   ]
   const look = below
     ? "aria-pressed:bg-state-active"
@@ -169,8 +169,8 @@ function ActionBar({
       )}
     >
       <IconAction
-        label={`Selecionar imagem ${number}`}
-        tooltip="Selecionar"
+        label={`Select image ${number}`}
+        tooltip="Select"
         icon={IconCheck}
         pressed={selected}
         onPressedChange={onToggle}
@@ -233,7 +233,7 @@ type GeneratedImageTileProps = TileHandlers & {
   selected: boolean
   focusable: boolean
   below: boolean
-  /** O id do texto "Espaço seleciona, Enter amplia", comum a todos os quadros. */
+  /** The id of the text "Space selects, Enter enlarges", shared by every tile. */
   hintId: string
   onToggle: () => void
   onOpen: () => void
@@ -267,7 +267,7 @@ function TileContent({
   )
 }
 
-/* Refazer, Ampliar 2x e Tentar de novo somem quando o app troca o estado da imagem: o foco fica no quadro. */
+/* Redo, Upscale 2x and Try again go away when the app changes the image state: focus stays on the tile. */
 function useArmedHandlers(props: GeneratedImageTileProps, state: string) {
   const box = React.useRef<HTMLDivElement>(null)
   const arm = useRetryFocus(state, { container: box })
@@ -285,7 +285,7 @@ function useArmedHandlers(props: GeneratedImageTileProps, state: string) {
   return { box, handlers }
 }
 
-/* O quadro é um grupo que recebe foco: Espaço seleciona, Enter abre; os botões de dentro seguem no Tab. */
+/* The tile is a group that takes focus: Space selects, Enter opens; the buttons inside stay in the Tab order. */
 function GeneratedImageTile(props: GeneratedImageTileProps) {
   const { image, index, total, ratio, selected, focusable, below } = props
   const state = image.state ?? "ready"
@@ -293,11 +293,11 @@ function GeneratedImageTile(props: GeneratedImageTileProps) {
   const ready = state === "ready" || state === "upscaling"
   const { box, handlers } = useArmedHandlers(props, state)
   const tile = (
-    // biome-ignore lint/a11y/useSemanticElements: um grupo com foco itinerante, que abre e seleciona a imagem, não é um fieldset.
+    // biome-ignore lint/a11y/useSemanticElements: a group with roving focus, which opens and selects the image, is not a fieldset.
     <div
       ref={box}
       role="group"
-      aria-label={tileLabel(image, `Imagem ${number} de ${total}`, selected)}
+      aria-label={tileLabel(image, `Image ${number} of ${total}`, selected)}
       aria-describedby={ready ? props.hintId : undefined}
       tabIndex={focusable ? 0 : -1}
       data-slot="generated-image"

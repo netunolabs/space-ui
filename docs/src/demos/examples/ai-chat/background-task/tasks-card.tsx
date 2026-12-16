@@ -13,20 +13,20 @@ const secondsAgo = (seconds: number) => Date.now() - seconds * 1000
 
 const initialTasks = (): Task[] => [
   {
-    id: "carrossel",
-    text: "Gerando o carrossel de presentes",
+    id: "carousel",
+    text: "Generating the gift carousel",
     startedAt: secondsAgo(95),
   },
   {
-    id: "relatorio",
-    text: "Relatórios: exportando novembro em planilha",
-    agent: { hue: "saturno" },
+    id: "report",
+    text: "Reports: exporting November to a spreadsheet",
+    agent: { hue: "saturn" },
     startedAt: secondsAgo(40),
   },
   {
-    id: "caixinha",
-    text: "Community manager: respondendo 18 perguntas da caixinha",
-    agent: { hue: "urano" },
+    id: "question-box",
+    text: "Community manager: answering 18 questions from the question box",
+    agent: { hue: "uranus" },
     startedAt: secondsAgo(12),
   },
 ]
@@ -59,13 +59,13 @@ export default function BackgroundTaskTasksCard() {
             composer.current?.focus()
           }}
         >
-          Recomeçar as tarefas
+          Restart the tasks
         </Button>
       )}
       <Composer
         apiRef={composer}
-        label="Mensagem para Community manager"
-        placeholder="Peça algo enquanto as tarefas rodam"
+        label="Message to Community manager"
+        placeholder="Ask for something while the tasks run"
       />
     </div>
   )

@@ -36,19 +36,19 @@ import { firstSentence, readyAnnouncement } from "./live-announcer.text"
 import { StatusDot, type StatusTone } from "./status-dot"
 import { WorkingIndicator } from "./working-indicator"
 
-const BUDGET = `${formatCurrency(400)} por dia`
-const REQUEST = `aumentar o orçamento da campanha Kit Natal em ${BUDGET}`
-const APPLIED = `Apliquei a mudança. O Kit Natal passa a gastar ${formatCurrency(1200)} por dia.`
-const APPLIED_FULL = `${APPLIED.slice(0, -1)} a partir de hoje, 15:00. Vou acompanhar o custo por compra até domingo.`
-const REFUSED = `Tudo bem, não mexi no orçamento. O Kit Natal continua com ${formatCurrency(800)} por dia.`
-const LOST = "a Órbita perdeu o acesso ao Meta Ads"
+const BUDGET = `${formatCurrency(400)} a day`
+const REQUEST = `increase the Holiday Kit campaign budget by ${BUDGET}`
+const APPLIED = `Applied the change. The Holiday Kit now spends ${formatCurrency(1200)} a day.`
+const APPLIED_FULL = `${APPLIED.slice(0, -1)} as of today, 15:00. I'll track the cost per purchase until Sunday.`
+const REFUSED = `All right, I left the budget alone. The Holiday Kit stays at ${formatCurrency(800)} a day.`
+const LOST = "Orbit lost access to Meta Ads"
 
 const meta = {
-  title: "AI Chat/Estados/Anúncios para leitor de tela",
+  title: "AI Chat/States/Screen reader announcements",
   component: LiveAnnouncer,
   tags: ["autodocs"],
   args: {
-    agentName: "Mídia paga",
+    agentName: "Paid media",
     status: "idle",
     onAnnounce: fn(),
     onLatestReply: fn(),
@@ -59,26 +59,26 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* No lugar do item do agente na barra lateral. */
+/* In place of the agent item in the sidebar. */
 function AgentRow({ dot, pulse }: { dot?: StatusTone; pulse?: boolean }) {
   return (
     <div className="flex h-8 items-center gap-2 rounded-lg bg-surface-recessed px-2.5 text-sm">
-      <AgentAvatar hue="mare" size={16} />
-      <span className="flex-1">Mídia paga</span>
+      <AgentAvatar hue="tide" size={16} />
+      <span className="flex-1">Paid media</span>
       {dot && <StatusDot tone={dot} pulse={pulse} className="mr-1" />}
     </div>
   )
 }
 
-/* No lugar do pedido de aprovação, que é de outro lote. */
+/* In place of the approval request, which belongs to another batch. */
 function Approval({ children }: { children?: React.ReactNode }) {
   return (
     <div className="grid gap-0.5 rounded-[14px] bg-surface-raised px-3 py-2 text-[13px] leading-[18px] ring-1 ring-border">
       <p className="flex items-center gap-1.5 font-medium text-status-warning-text">
         <StatusDot tone="warning" />
-        Aprovação necessária
+        Approval needed
       </p>
-      <p>Aumentar o orçamento do Kit Natal em {BUDGET}</p>
+      <p>Increase the Holiday Kit budget by {BUDGET}</p>
       {children}
     </div>
   )
@@ -88,8 +88,8 @@ function Spoken({ last }: { last?: Announcement }) {
   return (
     <div className="grid gap-1.5 border-t border-border-subtle bg-surface-raised px-3 pt-2.5 pb-3">
       <p className="flex items-center gap-1.5 text-xs leading-4 text-muted-foreground">
-        <IconVolume aria-hidden="true" stroke={1.75} className="size-3.5" />O
-        leitor de tela fala
+        <IconVolume aria-hidden="true" stroke={1.75} className="size-3.5" />
+        The screen reader says
         <AnnouncementBadge
           priority={last?.priority ?? "none"}
           className="ml-auto"
@@ -98,7 +98,7 @@ function Spoken({ last }: { last?: Announcement }) {
       <p data-slot="spoken" className="text-[13px] leading-[18px]">
         {last
           ? `“${last.text}”`
-          : "Silêncio. O texto da conversa nunca é lido enquanto chega."}
+          : "Silence. The conversation text is never read while it arrives."}
       </p>
     </div>
   )
@@ -110,7 +110,7 @@ type CardProps = LiveAnnouncerProps & {
   pulse?: boolean
 }
 
-/* Abre parado e passa ao estado da story: só uma mudança é anunciada, como na conversa. */
+/* Opens idle and moves to the story's state: only a change is announced, as in the conversation. */
 function StateCard({
   status,
   screen,
@@ -162,13 +162,13 @@ const press = (target: Element, init: KeyboardEventInit) => {
 }
 
 export const Idle: Story = {
-  name: "Parado",
+  name: "Stopped",
   render: (args) => (
     <StateCard
       {...args}
       screen={
         <p className="px-0.5 text-sm leading-[22px] text-faint-foreground">
-          Trabalhou por <Duration seconds={88} />
+          Worked for <Duration seconds={88} />
         </p>
       }
     />
@@ -178,8 +178,8 @@ export const Idle: Story = {
     expect(args.onAnnounce).not.toHaveBeenCalled()
     expect(region(canvasElement, "polite")).toBe("")
     expect(region(canvasElement, "assertive")).toBe("")
-    expect(spoken(canvasElement)).toContain("Silêncio")
-    const inside = within(canvasElement).getByText(/Trabalhou por/)
+    expect(spoken(canvasElement)).toContain("Silence")
+    const inside = within(canvasElement).getByText(/Worked for/)
     expect(press(inside, { code: "KeyA", key: "å" }).defaultPrevented).toBe(
       false,
     )
@@ -194,16 +194,16 @@ export const Idle: Story = {
 const mainReply = fn()
 const sideReply = fn()
 
-/* Duas conversas na página e o foco no body: o Alt+End age numa só. */
+/* Two conversations on the page and focus on the body: Alt+End acts on only one. */
 export const TwoConversations: Story = {
-  name: "Duas conversas na mesma página",
+  name: "Two conversations on the same page",
   render: (args) => (
     <div className="flex gap-4 text-sm">
       <LiveAnnouncer {...args} reply={APPLIED} onLatestReply={mainReply}>
-        <p>Conversa principal</p>
+        <p>Main conversation</p>
       </LiveAnnouncer>
       <LiveAnnouncer {...args} reply={REFUSED} onLatestReply={sideReply}>
-        <p>Conversa do painel</p>
+        <p>Panel conversation</p>
       </LiveAnnouncer>
     </div>
   ),
@@ -218,7 +218,7 @@ export const TwoConversations: Story = {
 }
 
 export const Working: Story = {
-  name: "Trabalhando (anunciado uma vez)",
+  name: "Working (announced once)",
   args: { status: "working" },
   render: (args) => (
     <StateCard
@@ -227,32 +227,30 @@ export const Working: Story = {
       pulse
       screen={
         <p className="px-0.5 text-sm leading-[22px]">
-          <ShineText>Trabalhando…</ShineText>
+          <ShineText>Working…</ShineText>
         </p>
       }
     />
   ),
   play: async ({ args, canvasElement }) => {
     await waitFor(() =>
-      expect(region(canvasElement, "polite")).toBe(
-        "Mídia paga está trabalhando.",
-      ),
+      expect(region(canvasElement, "polite")).toBe("Paid media is working."),
     )
     await wait(300)
     expect(args.onAnnounce).toHaveBeenCalledOnce()
     expect(args.onAnnounce).toHaveBeenCalledWith(
       expect.objectContaining({ priority: "polite" }),
     )
-    expect(within(canvasElement).getByText("Espera a vez")).toBeVisible()
+    expect(within(canvasElement).getByText("Waits its turn")).toBeVisible()
   },
 }
 
 export const StillWorking: Story = {
-  name: "Ainda trabalhando (a cada 30 s)",
+  name: "Still working (every 30 s)",
   args: { status: "working", stillWorkingInterval: 1000 },
   parameters: {
     docs: {
-      description: { story: "Aqui o intervalo é de 1 s; o padrão é 30 s." },
+      description: { story: "Here the interval is 1 s; the default is 30 s." },
     },
   },
   render: (args) => (
@@ -263,7 +261,7 @@ export const StillWorking: Story = {
       screen={
         <p className="flex items-center gap-2 px-0.5 text-sm leading-[22px]">
           <ShineIcon icon={IconChartBar} />
-          <ShineText>Consultando o Meta Ads</ShineText>
+          <ShineText>Checking Meta Ads</ShineText>
           <Duration seconds={34} className="text-faint-foreground" />
         </p>
       }
@@ -273,46 +271,46 @@ export const StillWorking: Story = {
     await waitFor(
       () =>
         expect(region(canvasElement, "polite")).toBe(
-          "Mídia paga ainda está trabalhando.",
+          "Paid media is still working.",
         ),
       { timeout: 3000 },
     )
     expect(args.onAnnounce).toHaveBeenNthCalledWith(
       1,
-      expect.objectContaining({ text: "Mídia paga está trabalhando." }),
+      expect.objectContaining({ text: "Paid media is working." }),
     )
-    expect(spoken(canvasElement)).toBe("“Mídia paga ainda está trabalhando.”")
+    expect(spoken(canvasElement)).toBe("“Paid media is still working.”")
   },
 }
 
-const COST = `O custo caiu ${formatPercent(2.4)} vs. a semana passada.`
+const COST = `The cost fell ${formatPercent(2.4)} vs. last week.`
 
-/* O que a primeira frase lê de cada resposta: a marcação do markdown e os títulos ficam de fora. */
+/* What the first sentence reads from each reply: the markdown marks and the headings stay out. */
 const FIRST_SENTENCES = [
   [
-    "Separei as 3 legendas:\n\n1. **Afetiva:** Natal é cuidar.",
-    "Separei as 3 legendas.",
+    "I put together the 3 captions:\n\n1. **Warm:** The holidays are about care.",
+    "I put together the 3 captions.",
   ],
-  [`**Apliquei a mudança.** ${APPLIED.slice(20)}`, "Apliquei a mudança."],
-  ["**Apliquei a mudança.**\n\nO resto segue.", "Apliquei a mudança."],
+  [`**Applied the change.** ${APPLIED.slice(20)}`, "Applied the change."],
+  ["**Applied the change.**\n\nThe rest keeps running.", "Applied the change."],
   [
-    "## Resumo\n\nPausei os 2 conjuntos mais caros. O resto segue.",
-    "Pausei os 2 conjuntos mais caros.",
+    "## Summary\n\nI paused the 2 most expensive ad sets. The rest keeps running.",
+    "I paused the 2 most expensive ad sets.",
   ],
-  ["Resumo\n======\n\nPausei os 2 conjuntos.", "Pausei os 2 conjuntos."],
-  ["**Resumo**\n\nPausei os 2 conjuntos.", "Pausei os 2 conjuntos."],
-  ["***\n\nPausei os 2 conjuntos.", "Pausei os 2 conjuntos."],
-  ["```js\nconst x = 1\n```\n\nRodei o código.", "Rodei o código."],
-  [`${COST} Mantive.`, COST],
+  ["Summary\n======\n\nI paused the 2 ad sets.", "I paused the 2 ad sets."],
+  ["**Summary**\n\nI paused the 2 ad sets.", "I paused the 2 ad sets."],
+  ["***\n\nI paused the 2 ad sets.", "I paused the 2 ad sets."],
+  ["```js\nconst x = 1\n```\n\nI ran the code.", "I ran the code."],
+  [`${COST} I kept it.`, COST],
   [
-    "- Pausei o [conjunto 2](https://example.com) e o `meta_api`\n- Mantive o resto",
-    "Pausei o conjunto 2 e o meta_api.",
+    "- I paused [ad set 2](https://example.com) and `meta_api`\n- I kept the rest",
+    "I paused ad set 2 and meta_api.",
   ],
-  ["O custo foi 2 * 3 por clique", "O custo foi 2 * 3 por clique."],
+  ["The cost was 2 * 3 per click", "The cost was 2 * 3 per click."],
 ] as const
 
 export const Ready: Story = {
-  name: "Resposta pronta",
+  name: "Reply ready",
   args: { status: "done", reply: APPLIED, suggestions: 2 },
   render: (args) => (
     <StateCard
@@ -324,18 +322,18 @@ export const Ready: Story = {
   play: async ({ canvasElement }) => {
     await waitFor(() =>
       expect(region(canvasElement, "polite")).toBe(
-        "Resposta pronta: Apliquei a mudança. 2 sugestões.",
+        "Reply ready: Applied the change. 2 suggestions.",
       ),
     )
     expect(region(canvasElement, "assertive")).toBe("")
     for (const [reply, said] of FIRST_SENTENCES)
       expect(firstSentence(reply)).toBe(said)
     expect(
-      readyAnnouncement("Separei:\n\n1. **Afetiva**\n2. Direta", {
+      readyAnnouncement("My picks:\n\n1. **Warm**\n2. Direct", {
         mode: "full",
         suggestions: 1,
       }),
-    ).toBe("Resposta pronta: Separei. Afetiva. Direta. 1 sugestão.")
+    ).toBe("Reply ready: My picks. Warm. Direct. 1 suggestion.")
     await waitFor(() => expect(region(canvasElement, "polite")).toBe(""), {
       timeout: 6500,
     })
@@ -343,25 +341,25 @@ export const Ready: Story = {
 }
 
 export const NeedsApproval: Story = {
-  name: "Aprovação necessária",
+  name: "Approval needed",
   args: { status: "waiting", request: REQUEST },
   render: (args) => <StateCard {...args} dot="warning" screen={<Approval />} />,
   play: async ({ canvasElement }) => {
     await waitFor(() =>
       expect(region(canvasElement, "assertive")).toBe(
-        `Aprovação necessária: ${REQUEST}.`,
+        `Approval needed: ${REQUEST}.`,
       ),
     )
     expect(region(canvasElement, "polite")).toBe("")
-    expect(within(canvasElement).getByText("Interrompe")).toBeVisible()
+    expect(within(canvasElement).getByText("Interrupts")).toBeVisible()
   },
 }
 
 export const Blocked: Story = {
-  name: "Erro bloqueante",
+  name: "Blocking error",
   args: {
     status: "error",
-    error: `${LOST}. Reconecte a conta para continuar.`,
+    error: `${LOST}. Reconnect the account to continue.`,
   },
   render: (args) => (
     <StateCard
@@ -369,8 +367,8 @@ export const Blocked: Story = {
       dot="danger"
       screen={
         <p className="flex items-center gap-2.5 px-0.5 text-sm leading-[22px]">
-          <IconBox icon={IconAlertCircle} tone="danger" />A Órbita perdeu o
-          acesso ao Meta Ads
+          <IconBox icon={IconAlertCircle} tone="danger" />
+          Orbit lost access to Meta Ads
         </p>
       }
     />
@@ -378,16 +376,16 @@ export const Blocked: Story = {
   play: async ({ canvasElement }) => {
     await waitFor(() =>
       expect(region(canvasElement, "assertive")).toBe(
-        `Erro: ${LOST}. Reconecte a conta para continuar.`,
+        `Error: ${LOST}. Reconnect the account to continue.`,
       ),
     )
-    expect(within(canvasElement).getByText("Interrompe")).toBeVisible()
+    expect(within(canvasElement).getByText("Interrupts")).toBeVisible()
   },
 }
 
-/* Dentro do LiveAnnouncer, o useCopy (e qualquer useAnnouncer) fala pela mesma região, sem montar outra. */
+/* Inside LiveAnnouncer, useCopy (and any useAnnouncer) speaks through the same region, without mounting another. */
 export const SharedRegion: Story = {
-  name: "Outro componente fala pela mesma região",
+  name: "Another component speaks through the same region",
   args: { status: "done", reply: APPLIED },
   render: (args) => (
     <StateCard
@@ -399,8 +397,8 @@ export const SharedRegion: Story = {
           <CopyAction
             size="xs"
             text={APPLIED}
-            label="Copiar resposta"
-            announcement="Resposta copiada"
+            label="Copy reply"
+            announcement="Reply copied"
             className="-ml-1"
           />
         </div>
@@ -411,17 +409,17 @@ export const SharedRegion: Story = {
     const canvas = within(canvasElement)
     await waitFor(() =>
       expect(region(canvasElement, "polite")).toBe(
-        "Resposta pronta: Apliquei a mudança.",
+        "Reply ready: Applied the change.",
       ),
     )
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
-    const copy = canvas.getByRole("button", { name: "Copiar resposta" })
+    const copy = canvas.getByRole("button", { name: "Copy reply" })
     await userEvent.click(copy)
     expect(write).toHaveBeenCalledWith(APPLIED)
     await waitFor(() =>
-      expect(region(canvasElement, "polite")).toBe("Resposta copiada."),
+      expect(region(canvasElement, "polite")).toBe("Reply copied."),
     )
-    expect(spoken(canvasElement)).toBe("“Resposta copiada.”")
+    expect(spoken(canvasElement)).toBe("“Reply copied.”")
     expect(canvasElement.querySelector("[data-slot=copy-announcer]")).toBeNull()
     expect(canvas.queryByRole("status")).toBeNull()
     write.mockRestore()
@@ -434,7 +432,7 @@ export const SharedRegion: Story = {
   },
 }
 
-/* No lugar da conversa: o indicador de trabalho e um botão que fala pela mesma região. */
+/* In place of the conversation: the working indicator and a button that speaks through the same region. */
 function IndicatorScreen() {
   const [visible, setVisible] = React.useState(true)
   const [turn, setTurn] = React.useState(1)
@@ -443,7 +441,7 @@ function IndicatorScreen() {
     <div className="grid gap-2 px-0.5 text-sm leading-[22px]">
       <WorkingIndicator
         visible={visible}
-        announcement="Mídia paga está trabalhando"
+        announcement="Paid media is working"
         turnId={turn}
       />
       <div className="flex flex-wrap gap-1.5">
@@ -453,50 +451,48 @@ function IndicatorScreen() {
           aria-pressed={!visible}
           onClick={() => setVisible((shown) => !shown)}
         >
-          Esconder o indicador
+          Hide the indicator
         </Button>
         <Button variant="outline" size="xs" onClick={() => setTurn(turn + 1)}>
-          Próximo turno
+          Next turn
         </Button>
         <Button
           variant="outline"
           size="xs"
-          onClick={() => announce("Rascunho salvo")}
+          onClick={() => announce("Draft saved")}
         >
-          Salvar rascunho
+          Save draft
         </Button>
       </div>
     </div>
   )
 }
 
-/* O indicador que some desfaz a própria frase na região do app, sem esperar os 5 s; o que outro componente disse depois fica. */
+/* The indicator that hides clears its own sentence from the app's region, without waiting 5 s; what another component said later stays. */
 export const IndicatorHidden: Story = {
-  name: "O indicador some e a região esvazia",
+  name: "The indicator hides and the region empties",
   render: (args) => (
     <StateCard {...args} dot="info" screen={<IndicatorScreen />} />
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const said = "Mídia paga está trabalhando."
+    const said = "Paid media is working."
     await waitFor(() => expect(region(canvasElement, "polite")).toBe(said))
-    const toggle = canvas.getByRole("button", { name: "Esconder o indicador" })
+    const toggle = canvas.getByRole("button", { name: "Hide the indicator" })
     await userEvent.click(toggle)
     await waitFor(() => expect(region(canvasElement, "polite")).toBe(""), {
       timeout: 300,
     })
     await userEvent.click(toggle)
-    await userEvent.click(canvas.getByRole("button", { name: "Próximo turno" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Next turn" }))
     await waitFor(() => expect(region(canvasElement, "polite")).toBe(said))
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Salvar rascunho" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Save draft" }))
     await waitFor(() =>
-      expect(region(canvasElement, "polite")).toBe("Rascunho salvo."),
+      expect(region(canvasElement, "polite")).toBe("Draft saved."),
     )
     await userEvent.click(toggle)
     await wait(200)
-    expect(region(canvasElement, "polite")).toBe("Rascunho salvo.")
+    expect(region(canvasElement, "polite")).toBe("Draft saved.")
     toggle.blur()
   },
 }
@@ -532,10 +528,10 @@ function TurnView({ turn, approve, answer, onDecide }: ViewProps) {
       <Approval>
         <span className="mt-1.5 flex gap-1.5">
           <Button ref={approve} size="xs" onClick={() => onDecide(true)}>
-            Aprovar
+            Approve
           </Button>
           <Button variant="ghost" size="xs" onClick={() => onDecide(false)}>
-            Recusar
+            Decline
           </Button>
         </span>
       </Approval>
@@ -550,7 +546,7 @@ function TurnView({ turn, approve, answer, onDecide }: ViewProps) {
         {turn.reply}
       </p>
     )
-  return <p className="text-faint-foreground">Nenhum trabalho em andamento</p>
+  return <p className="text-faint-foreground">No work in progress</p>
 }
 
 type ScriptProps = {
@@ -561,8 +557,8 @@ type ScriptProps = {
   answer: React.RefObject<HTMLParagraphElement | null>
 }
 
-/* O turno acelerado: as passagens de vez e os recibos vão pelo useAnnouncer da base, que fala pela
-   região do LiveAnnouncer. */
+/* The turn sped up: handoffs and receipts go through the base useAnnouncer, which speaks through
+   the LiveAnnouncer region. */
 function TurnScreen({ turn, onTurn, onStart, approve, answer }: ScriptProps) {
   const { announce, region } = useAnnouncer()
   const timers = React.useRef<number[]>([])
@@ -575,21 +571,21 @@ function TurnScreen({ turn, onTurn, onStart, approve, answer }: ScriptProps) {
     onTurn((t) => ({
       status: "working",
       turnId: t.turnId + 1,
-      label: "Trabalhando…",
+      label: "Working…",
     }))
     later(400, () => {
-      onTurn((t) => ({ ...t, label: "Consultando o Meta Ads" }))
-      announce("Controle de verba entrou na conversa.")
+      onTurn((t) => ({ ...t, label: "Checking Meta Ads" }))
+      announce("Budget control joined the conversation.")
     })
     later(2600, () => onTurn((t) => ({ ...t, status: "waiting" })))
   }
   const decide = (approved: boolean) => {
     if (approved) {
-      announce("Aprovado. Mídia paga voltou a trabalhar.")
+      announce("Approved. Paid media is back at work.")
       onTurn((t) => ({
         ...t,
         status: "working",
-        label: "Alterando o orçamento",
+        label: "Changing the budget",
       }))
       later(900, () =>
         onTurn((t) => ({
@@ -600,7 +596,7 @@ function TurnScreen({ turn, onTurn, onStart, approve, answer }: ScriptProps) {
         })),
       )
     } else {
-      announce("Recusado.")
+      announce("Declined.")
       onTurn((t) => ({ ...t, status: "done", reply: REFUSED, suggestions: 1 }))
     }
   }
@@ -608,7 +604,7 @@ function TurnScreen({ turn, onTurn, onStart, approve, answer }: ScriptProps) {
     <div className="grid content-start gap-2.5 p-4">
       <p className="flex items-center gap-1.5 text-xs leading-4 text-muted-foreground">
         <IconEye aria-hidden="true" stroke={1.75} className="size-3.5" />
-        Na tela
+        On screen
       </p>
       <AgentRow dot={dots[turn.status]} pulse={turn.status === "working"} />
       <div className="grid min-h-[120px] content-start gap-2 px-0.5 text-sm leading-[22px]">
@@ -626,7 +622,7 @@ function TurnScreen({ turn, onTurn, onStart, approve, answer }: ScriptProps) {
         onClick={start}
       >
         <IconPlayerPlay aria-hidden="true" />
-        Simular um turno
+        Simulate a turn
       </Button>
       {region}
     </div>
@@ -635,7 +631,7 @@ function TurnScreen({ turn, onTurn, onStart, approve, answer }: ScriptProps) {
 
 const SCALE = 15
 
-/* Um turno inteiro e o registro do que foi lido; o registro mostra o tempo de verdade × 15. */
+/* A whole turn and the log of what was read; the log shows real time × 15. */
 function LiveTurn({
   onAnnounce,
   onLatestReply,
@@ -691,13 +687,13 @@ function LiveTurn({
             at: since + (entry.at - since) * SCALE,
           }))}
           since={since}
-          empty="Nada ainda. Aperte “Simular um turno”."
+          empty="Nothing yet. Press “Simulate a turn”."
           className="border-t border-border-subtle bg-surface-raised p-4 sm:border-t-0 sm:border-l"
         />
       </div>
       <div className="grid gap-2 border-t border-border-subtle px-4 py-3 text-[13px] text-muted-foreground">
         <div className="flex flex-wrap items-center gap-3">
-          <span id={modeLabel}>Quando a resposta termina:</span>
+          <span id={modeLabel}>When the reply finishes:</span>
           <SegmentedControl<ReplyMode>
             aria-labelledby={modeLabel}
             value={mode}
@@ -705,10 +701,10 @@ function LiveTurn({
             className="h-8"
           >
             <SegmentedControlItem value="first-sentence">
-              Avisar com a primeira frase
+              Announce the first sentence
             </SegmentedControlItem>
             <SegmentedControlItem value="full">
-              Ler a resposta inteira
+              Read the whole reply
             </SegmentedControlItem>
           </SegmentedControl>
         </div>
@@ -718,14 +714,14 @@ function LiveTurn({
               <Kbd>⌥</Kbd>
               <Kbd>End</Kbd>
             </KbdGroup>
-            vai para a última resposta
+            goes to the latest reply
           </span>
           <span className="flex items-center gap-1.5">
             <KbdGroup>
               <Kbd>⌥</Kbd>
               <Kbd>A</Kbd>
             </KbdGroup>
-            vai para o pedido pendente
+            goes to the pending request
           </span>
         </p>
       </div>
@@ -742,23 +738,23 @@ const logged = (canvas: HTMLElement) =>
   )
 
 export const Live: Story = {
-  name: "Ao vivo: um turno inteiro e o registro do que foi lido",
+  name: "Live: a whole turn and the log of what was read",
   render: (args) => <LiveTurn {...args} />,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(
-      canvas.getByRole("button", { name: "Simular um turno" }),
+      canvas.getByRole("button", { name: "Simulate a turn" }),
     )
     const approve = await canvas.findByRole(
       "button",
-      { name: "Aprovar" },
+      { name: "Approve" },
       { timeout: 4000 },
     )
     expect(logged(canvasElement)).toEqual([
-      "Mídia paga está trabalhando.",
-      "Controle de verba entrou na conversa.",
-      "Mídia paga ainda está trabalhando.",
-      `Aprovação necessária: ${REQUEST}.`,
+      "Paid media is working.",
+      "Budget control joined the conversation.",
+      "Paid media is still working.",
+      `Approval needed: ${REQUEST}.`,
     ])
     expect(canvasElement.querySelector("[data-slot=announcer]")).toBeNull()
     await userEvent.keyboard("{Alt>}a{/Alt}")
@@ -767,32 +763,30 @@ export const Live: Story = {
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
       expect(logged(canvasElement).at(-1)).toBe(
-        "Resposta pronta: Apliquei a mudança. 2 sugestões.",
+        "Reply ready: Applied the change. 2 suggestions.",
       ),
     )
     expect(
-      logged(canvasElement).filter(
-        (text) => text === "Mídia paga está trabalhando.",
-      ),
+      logged(canvasElement).filter((text) => text === "Paid media is working."),
     ).toHaveLength(1)
     await userEvent.keyboard("{Alt>}{End}{/Alt}")
     expect(args.onLatestReply).toHaveBeenCalledOnce()
-    expect(canvas.getByText(/Vou acompanhar o custo por compra/)).toHaveFocus()
+    expect(canvas.getByText(/I'll track the cost per purchase/)).toHaveFocus()
     const heard = logged(canvasElement).length
     await userEvent.click(
-      canvas.getByRole("radio", { name: "Ler a resposta inteira" }),
+      canvas.getByRole("radio", { name: "Read the whole reply" }),
     )
     await wait(300)
     expect(logged(canvasElement)).toHaveLength(heard)
     await userEvent.click(
-      canvas.getByRole("button", { name: "Simular um turno" }),
+      canvas.getByRole("button", { name: "Simulate a turn" }),
     )
     await userEvent.click(
-      await canvas.findByRole("button", { name: "Recusar" }, { timeout: 4000 }),
+      await canvas.findByRole("button", { name: "Decline" }, { timeout: 4000 }),
     )
     await waitFor(() =>
       expect(region(canvasElement, "polite")).toBe(
-        `Recusado. Resposta pronta: ${REFUSED} 1 sugestão.`,
+        `Declined. Reply ready: ${REFUSED} 1 suggestion.`,
       ),
     )
     const log = canvasElement.querySelector("[data-slot=announcement-log] ol")

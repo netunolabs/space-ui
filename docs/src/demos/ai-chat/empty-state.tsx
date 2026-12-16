@@ -26,40 +26,39 @@ const suggestions: EmptyConversationSuggestion[] = [
   {
     id: "weekly",
     icon: IconChartBar,
-    title: "Resumo da semana no Instagram",
-    hint: "Alcance, salvamentos e top 3 posts",
+    title: "Weekly Instagram summary",
+    hint: "Reach, saves and top 3 posts",
     prompt:
-      "Resumo da semana no Instagram: alcance, salvamentos e os 3 posts que mais renderam.",
+      "Weekly Instagram summary: reach, saves and the 3 posts that performed best.",
     requires: "Instagram",
   },
   {
     id: "comments",
     icon: IconMessageCircle,
-    title: "Responder comentários pendentes",
-    hint: "32 novos desde ontem",
+    title: "Reply to pending comments",
+    hint: "32 new since yesterday",
     prompt:
-      "Responder comentários pendentes: são 32 novos desde ontem. Me mostre as respostas antes de publicar.",
+      "Reply to pending comments: there are 32 new ones since yesterday. Show me the replies before you publish.",
     requires: "Instagram",
   },
   {
     id: "christmas",
     icon: IconBulb,
-    title: "Ideias de posts para o Natal",
-    hint: "5 pautas com legenda",
-    prompt:
-      "Ideias de posts para o Natal: 5 pautas, cada uma com legenda e hashtags.",
+    title: "Holiday post ideas",
+    hint: "5 ideas with captions",
+    prompt: "Holiday post ideas: 5 ideas, each with a caption and hashtags.",
   },
   {
     id: "caption",
     icon: IconPencil,
-    title: "Revisar a legenda de um post",
-    hint: "Cole o texto ou cite com @",
-    prompt: "Revisar a legenda de um post: ",
+    title: "Review a post caption",
+    hint: "Paste the text or mention with @",
+    prompt: "Review a post caption: ",
   },
 ]
 
 const accounts: ConnectedAccount[] = [
-  { label: "@lumicosmeticos no Instagram", platform: "Instagram" },
+  { label: "@lumicosmetics on Instagram", platform: "Instagram" },
   { label: "Meta Ads", platform: "Meta Ads" },
 ]
 
@@ -67,12 +66,12 @@ const models: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Para planejar a campanha e escrever com calma",
+    description: "For planning the campaign and writing without hurry",
   },
   {
     value: "haiku-4.5",
     name: "Haiku 4.5",
-    description: "Respostas curtas em segundos",
+    description: "Short answers in seconds",
   },
 ]
 
@@ -80,7 +79,7 @@ export default function EmptyStateDemo() {
   const [draft, setDraft] = useState("")
   const [sent, setSent] = useState<string | null>(null)
   const [working, setWorking] = useState(false)
-  // Ao abrir, o foco fica onde a página o deixou; ao recomeçar, o botão sai do DOM e o foco vai ao composer.
+  // On load, focus stays where the page left it; on restart, the button leaves the DOM and focus goes to the composer.
   const [restarted, setRestarted] = useState(false)
   const field = useRef<HTMLTextAreaElement>(null)
 
@@ -95,8 +94,8 @@ export default function EmptyStateDemo() {
     <Composer
       editorRef={field}
       hero={sent === null}
-      label="Mensagem para o Community manager"
-      placeholder="Peça algo ao Community manager…"
+      label="Message to the Community manager"
+      placeholder="Ask the Community manager for something…"
       value={draft}
       onValueChange={setDraft}
       onSubmit={send}
@@ -132,12 +131,12 @@ export default function EmptyStateDemo() {
           }}
         >
           <IconPlus aria-hidden="true" />
-          Nova conversa
+          New conversation
         </Button>
         <UserMessage text={sent} />
         <WorkingIndicator
           visible={working}
-          announcement="Community manager está trabalhando"
+          announcement="Community manager is working"
         />
         {composer}
       </div>
@@ -147,7 +146,7 @@ export default function EmptyStateDemo() {
     <div className="flex w-full max-w-160 rounded-xl bg-background ring-1 ring-border">
       <EmptyConversation
         name="Community manager"
-        description="Cuida do Instagram da Lumi: posts, comentários e mensagens."
+        description="Takes care of Lumi's Instagram: posts, comments and messages."
         suggestions={suggestions}
         accounts={accounts}
         typing={draft.trim() !== ""}

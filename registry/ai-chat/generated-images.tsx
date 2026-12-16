@@ -61,21 +61,21 @@ function GenerationHeader({
   done,
   queueAhead,
 }: HeaderProps) {
-  const object = `${formatCount(count, "imagem", "imagens")} · ${ratio}`
+  const what = `${formatCount(count, "image", "images")} · ${ratio}`
   const rows = {
-    queued: { icon: IconClock, text: `Na fila: ${object}`, tone: "live" },
-    generating: { icon: IconPalette, text: `Gerando ${object}`, tone: "live" },
+    queued: { icon: IconClock, text: `Queued: ${what}`, tone: "live" },
+    generating: { icon: IconPalette, text: `Generating ${what}`, tone: "live" },
     blocked: {
       icon: IconPalette,
       text:
         count === 1
-          ? "Não gerou a imagem"
-          : `Não gerou as ${formatCount(count, "imagem", "imagens")}`,
+          ? "The image wasn't generated"
+          : `Didn't generate ${formatCount(count, "image", "images")}`,
       tone: "live",
     },
     "no-credits": {
       icon: IconCoins,
-      text: "Faltam créditos de imagem",
+      text: "Not enough image credits",
       tone: "strong",
     },
     ready: undefined,
@@ -84,9 +84,9 @@ function GenerationHeader({
   if (!row) return null
   const tally =
     status === "generating"
-      ? `${formatNumber(done)} de ${formatNumber(count)} prontas`
+      ? `${formatNumber(done)} of ${formatNumber(count)} ready`
       : status === "queued" && queueAhead !== undefined
-        ? formatCount(queueAhead, "pedido na frente", "pedidos na frente")
+        ? formatCount(queueAhead, "request ahead", "requests ahead")
         : undefined
   return (
     <WorkRowRoot
@@ -108,21 +108,21 @@ type GeneratedImagesProps = TileHandlers &
   EditHandlers & {
     images: GeneratedImage[]
     status?: GenerationStatus
-    /** "4:5": entra no texto e dá a proporção dos quadros. */
+    /** "4:5": goes into the text and sets the aspect ratio of the tiles. */
     ratio?: string
     prompt?: string
-    /** Quantas imagens o pedido tem; sem ele, as da lista. */
+    /** How many images the request has; without it, the ones in the list. */
     count?: number
     queueAhead?: number
-    /** O motivo do bloqueio ou da falta de créditos, em texto simples. */
+    /** Why it was blocked or ran out of credits, in plain text. */
     reason?: React.ReactNode
     credits?: { used: number; left: number }
-    /** Quantas dá para gerar com os créditos que restam. */
+    /** How many can be generated with the credits left. */
     affordable?: number
     selected?: string[]
     defaultSelected?: string[]
     onSelectedChange?: (ids: string[]) => void
-    /** `auto` põe as ações embaixo de cada quadro no toque e sobre a imagem com mouse. */
+    /** `auto` puts the actions below each tile on touch and over the image with a mouse. */
     actions?: "auto" | "overlay" | "below"
     onUse?: (ids: string[]) => void
     onEditPrompt?: () => void
@@ -134,7 +134,7 @@ type GeneratedImagesProps = TileHandlers &
 
 const none: string[] = []
 
-/* Fala quando tudo assenta depois de ter algo em andamento; conta só as prontas. */
+/* Speaks when everything settles after something was in progress; counts only the ready ones. */
 function useArrivalAnnouncement(images: GeneratedImage[]) {
   const { announce, region } = useAnnouncer()
   const failed = images.filter((image) => image.state === "failed").length
@@ -145,9 +145,9 @@ function useArrivalAnnouncement(images: GeneratedImage[]) {
     if (!settled) busy.current = true
     if (!settled || !busy.current) return
     busy.current = false
-    const done = formatCount(ready, "imagem pronta", "imagens prontas")
+    const done = formatCount(ready, "image ready", "images ready")
     announce(
-      failed ? `${done}, ${formatCount(failed, "falhou", "falharam")}` : done,
+      failed ? `${done}, ${formatCount(failed, "failed", "failed")}` : done,
     )
   }, [settled, ready, failed, announce])
   return region
@@ -167,12 +167,12 @@ function StatusBlock(
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
         {status === "queued" && onCancel && (
           <Button variant="quiet" size="xs" onClick={onCancel}>
-            Cancelar
+            Cancel
           </Button>
         )}
         {status === "blocked" && onEditPrompt && (
           <Button variant="raised" size="xs" onClick={onEditPrompt}>
-            Editar pedido
+            Edit request
           </Button>
         )}
         {status === "no-credits" &&
@@ -186,12 +186,12 @@ function StatusBlock(
                 props.onGenerateAffordable?.()
               }}
             >
-              Gerar {formatCount(affordable, "imagem", "imagens")}
+              Generate {formatCount(affordable, "image", "images")}
             </Button>
           )}
         {status === "no-credits" && props.onSeePlans && (
           <Button variant="quiet" size="xs" onClick={props.onSeePlans}>
-            Ver planos
+            View plans
           </Button>
         )}
       </div>
@@ -203,12 +203,13 @@ function PromptLine(props: GeneratedImagesProps & { count: number }) {
   const { prompt, ratio = "4:5", count, onEditPrompt } = props
   return (
     <p className="mt-0.5 text-[13px] leading-[18px] text-muted-foreground">
-      Gerado com: {prompt} · {ratio} · {formatCount(count, "imagem", "imagens")}
+      Generated with: {prompt} · {ratio} ·{" "}
+      {formatCount(count, "image", "images")}
       {onEditPrompt && (
         <>
           {" · "}
           <button type="button" onClick={onEditPrompt} className={textLink}>
-            Editar pedido
+            Edit request
           </button>
         </>
       )}
@@ -224,10 +225,10 @@ type FooterProps = Pick<GeneratedImagesProps, "credits" | "onUse"> & {
 function GridFooter({ chosen, credits, failed, onUse }: FooterProps) {
   const label =
     chosen.length === 0
-      ? "Usar no post"
+      ? "Use in the post"
       : chosen.length === 1
-        ? "Usar 1 no post"
-        : `Usar ${chosen.length} no carrossel`
+        ? "Use 1 in the post"
+        : `Use ${chosen.length} in the carousel`
   return (
     <div className="mt-2.5 flex flex-wrap items-center gap-3">
       {onUse && (
@@ -241,11 +242,9 @@ function GridFooter({ chosen, credits, failed, onUse }: FooterProps) {
       )}
       {credits && (
         <span className="text-xs text-muted-foreground tabular-nums">
-          Usou {formatCount(credits.used, "crédito", "créditos")} ·{" "}
-          {credits.left === 1
-            ? "resta 1"
-            : `restam ${formatNumber(credits.left)}`}
-          {failed && " · a que falhou não conta"}
+          Used {formatCount(credits.used, "credit", "credits")} ·{" "}
+          {formatNumber(credits.left)} left
+          {failed && " · the failed one doesn't count"}
         </span>
       )}
     </div>
@@ -262,7 +261,7 @@ type GridProps = GeneratedImagesProps & {
   open: (image: GeneratedImage) => void
 }
 
-/* Setas andam pela grade de verdade (2 ou 4 colunas), Espaço seleciona e Enter amplia. */
+/* The arrows move through the real grid (2 or 4 columns), Space selects and Enter enlarges. */
 function ImageGrid(props: GridProps) {
   const {
     images,
@@ -355,7 +354,7 @@ function GeneratedImages(props: GeneratedImagesProps) {
     )
   const open = (image: GeneratedImage) => openAt(viewable.indexOf(image))
   const ready = status === "ready"
-  /* "Gerar N imagens" some quando o app passa a gerar: o foco vai ao primeiro quadro, ou fica no bloco. */
+  /* "Generate N images" goes away when the app starts generating: focus goes to the first tile, or stays in the block. */
   const root = React.useRef<HTMLDivElement>(null)
   const armStatus = useRetryFocus(status, {
     container: root,
@@ -409,7 +408,7 @@ function GeneratedImages(props: GeneratedImagesProps) {
         onDownload={props.onDownload}
       />
       <span id={hintId} hidden>
-        Espaço seleciona, Enter amplia.
+        Space selects, Enter enlarges.
       </span>
       {announcer}
     </div>

@@ -5,13 +5,13 @@ import * as React from "react"
 
 import { ShineText } from "./activity-motion"
 
-/* Entra na hora e sai em 150ms, como a tinta da sidebar. */
+/* Enters at once and leaves in 150ms, like the sidebar's ink. */
 const ink =
   "transition-colors duration-150 ease-out group-hover/wr:duration-0 reduced-motion:transition-none"
 
 type WorkRowTextProps = React.HTMLAttributes<HTMLElement>
 
-/* As partes só de texto: um elemento com `data-slot` e as classes de base. */
+/* The text-only parts: an element with `data-slot` and the base classes. */
 function textPart(Tag: "span" | "div" | "p", slot: string, base: string) {
   function Part({ className, ...props }: WorkRowTextProps) {
     return <Tag data-slot={slot} className={cn(base, className)} {...props} />
@@ -21,18 +21,18 @@ function textPart(Tag: "span" | "div" | "p", slot: string, base: string) {
 
 const TitleShineContext = React.createContext(false)
 
-/* `{cond && linhas}` falso, [] e texto vazio ou só de espaços não contam: o Children.count conta booleanos e abriria um painel vazio. */
+/* A false `{cond && rows}`, [] and empty or blank text don't count: Children.count counts booleans and would open an empty panel. */
 const hasContent = (node: React.ReactNode) =>
   React.Children.toArray(node).some(
     (child) => typeof child !== "string" || child.trim() !== "",
   )
 
 type WorkRowTitleProps = WorkRowTextProps & {
-  /** O título inteiro brilha, e não só o verbo: verbo, objeto e o resto herdam a mesma faixa. */
+  /** The whole title shines, not just the verb: verb, object and the rest inherit the same band. */
   shine?: boolean
 }
 
-/* A única parte que trunca. O `title` vai aqui, e não no botão: o leitor não ouve o texto duas vezes. */
+/* The only part that truncates. The `title` goes here, not on the button, so screen readers don't hear the text twice. */
 function WorkRowTitle({
   shine = false,
   className,
@@ -61,21 +61,21 @@ const WorkRowObject = textPart(
   cn("font-medium text-(--wr-obj)", ink),
 )
 
-/* O objeto em pílula, com o ícone do post ou o AgentAvatar do agente chamado como primeiro filho. */
+/* The object as a pill, with the post icon or the called agent's AgentAvatar as the first child. */
 const WorkRowPill = textPart(
   "span",
   "work-row-pill",
   "inline-flex h-5 items-center gap-[5px] rounded-sm bg-surface-recessed pr-1.5 pl-1 align-top font-medium text-(--wr-obj) [&>svg]:size-3.5 [&>svg]:shrink-0 [&>svg]:stroke-[1.75] [&>svg]:text-(--wr-icon)",
 )
 
-/* Uma contagem ou troca de valor: "+2 hashtags", "R$ 1.200 → R$ 1.600/dia". */
+/* A count or a change of value: "+2 hashtags", "$1,200 → $1,600/day". */
 const WorkRowTally = textPart(
   "span",
   "work-row-tally",
   "shrink-0 text-[13px] whitespace-nowrap text-(--wr-meta) tabular-nums",
 )
 
-/* O detalhe mais comum: linhas de 13px, com o nome em negrito. */
+/* The most common detail: 13px lines, with the name in bold. */
 const WorkRowLines = textPart(
   "div",
   "work-row-lines",
