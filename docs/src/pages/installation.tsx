@@ -43,7 +43,7 @@ function RegistrySection() {
         </li>
         <li>
           <strong>The version is the tag in the URL</strong> (
-          <code>v0.3.0</code>). To update, change the tag, see what changes with{" "}
+          <code>v1.0.0</code>). To update, change the tag, see what changes with{" "}
           <code>add @space-ui/&lt;item&gt; --diff</code> (it writes nothing),
           then write it with <code>--overwrite</code>. A plain <code>add</code>{" "}
           asks before replacing each file that changed. Release notes live in
