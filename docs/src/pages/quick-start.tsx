@@ -37,7 +37,9 @@ export function QuickStart() {
       <Section id="wire" title="3. Wire Vite and the CSS">
         <p>
           The setup only writes files. Register the plugin, which pre-bundles
-          the ui-sdk entries:
+          the ui-sdk entries, and point <code>@</code> to <code>src</code>, as
+          in the <code>paths</code> of your{" "}
+          <Link to="/installation#vite">tsconfig</Link>:
         </p>
         <CodeBlock file="vite.config.ts" code={viteConfig} />
         <p>

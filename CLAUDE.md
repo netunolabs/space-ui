@@ -1,6 +1,6 @@
 # space-ui
 
-A UI kit for AI apps, built on the ui-sdk and delivered as a shadcn registry (`shadcn add @space-ui/<name>`). See the [README](README.md) for the map of the folders and the steps for a new component.
+A UI kit for AI apps, built on the ui-sdk and delivered as a shadcn registry (`shadcn add @space-ui/<name>`). See [CONTRIBUTING](CONTRIBUTING.md#how-the-repository-works) for the map of the folders and the steps for a new component. The README is for the people who use the kit: keep technical details out of it.
 
 The repo is public: no secret, internal URL, customer data or private repository name in the code, commits, PRs or issues. Examples use `example.com`, also in place of the brand's domain.
 
