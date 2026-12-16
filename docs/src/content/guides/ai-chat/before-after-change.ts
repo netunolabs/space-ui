@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "numbers",
       title: "Numbers, times and no change",
       description:
-        '`value` shows one value as before and after: the old one struck through, an arrow and the new one. `kind` picks the icon. `unchanged` records a review that changed nothing, with your own sentence in place of "Sem mudança".',
+        '`value` shows one value as before and after: the old one struck through, an arrow and the new one. `kind` picks the icon. `unchanged` records a review that changed nothing, with your own sentence in place of "No change".',
     },
     {
       id: "approval",
       title: "A proposal to approve",
       description:
-        '`waiting` keeps the proposal at full strength with an amber icon until the person decides. Approved, the row runs and then reads "Ampliou"; declined, `refused` fades it and adds "recusada". The `text` parts show what was removed and what was added.',
+        '`waiting` keeps the proposal at full strength with an amber icon until the person decides. Approved, the row runs and then reads "Widened"; declined, `refused` fades it and adds "declined". The `text` parts show what was removed and what was added.',
     },
     {
       id: "object-panel",
@@ -32,7 +32,7 @@ export const guide: Guide = {
           type: "string | { running: string; done: string; failed?: string }",
           required: true,
           description:
-            '"Alterando a legenda do", "Alterou a legenda do", "Alterar a legenda do". The failed form is used for `error`, `stopped` and `refused`.',
+            '"Changing the caption of the", "Changed the caption of the", "Change the caption of the". The failed form is used for `error`, `stopped` and `refused`.',
         },
         {
           name: "object",
@@ -77,7 +77,7 @@ export const guide: Guide = {
           name: "tally",
           type: "ReactNode",
           description:
-            'The change at the right of the title, such as "+2 hashtags" or "R$ 300 → R$ 450/dia". It is cut before the title.',
+            'The change at the right of the title, such as "+2 hashtags" or "$300 → $450/day". It is cut before the title.',
         },
         {
           name: "status",
@@ -92,9 +92,9 @@ export const guide: Guide = {
             { name: "done", description: "Changed, faded." },
             {
               name: "error",
-              description: 'Failed: "falhou" in red, with the `reason` inside.',
+              description: 'Failed: "failed" in red, with the `reason` inside.',
             },
-            { name: "stopped", description: 'Stopped: "interrompida".' },
+            { name: "stopped", description: 'Stopped: "interrupted".' },
             {
               name: "waiting",
               description:
@@ -103,7 +103,7 @@ export const guide: Guide = {
             {
               name: "refused",
               description:
-                'A proposal the person declined: faded, with "recusada".',
+                'A proposal the person declined: faded, with "declined".',
             },
           ],
         },
@@ -129,19 +129,19 @@ export const guide: Guide = {
           name: "text",
           type: "{ before: DiffPart[]; after: DiffPart[] }",
           description:
-            'A text before and after, in parts: a string stays the same, `{ removed }` is struck through and `{ added }` is underlined. For example `["Presente ", { removed: "perfeito" }, " para você"]`.',
+            'A text before and after, in parts: a string stays the same, `{ removed }` is struck through and `{ added }` is underlined. For example `["The ", { removed: "perfect" }, " gift for you"]`.',
         },
         {
           name: "value",
           type: "{ label: string; from: ReactNode; to: ReactNode; note?: ReactNode }",
           description:
-            'One value that changed, such as a budget: the old one struck through, an arrow and the new one, with `note` after it, such as "por dia".',
+            'One value that changed, such as a budget: the old one struck through, an arrow and the new one, with `note` after it, such as "a day".',
         },
         {
           name: "unchanged",
           type: "boolean | ReactNode",
           description:
-            'The agent reviewed and changed nothing. `true` says "Sem mudança"; a text says why.',
+            'The agent reviewed and changed nothing. `true` says "No change"; a text says why.',
         },
         {
           name: "reason",
@@ -177,9 +177,9 @@ export const guide: Guide = {
   ],
   accessibility: [
     "With a detail, the header is a `button` with `aria-expanded`, and Enter or Space opens and closes it. Without one, the row is plain text.",
-    'Removed and added text are `del` and `ins` with hidden words, "removido:" and "acrescentado:", so screen readers say what changed. On screen they are struck through and underlined, not only red and green.',
-    'In a `value`, the old value is in `s` with a hidden "antes:" and the new one in `b` with "depois:". The arrow is hidden from screen readers.',
-    'Status words are text: "falhou", "interrompida", "recusada".',
+    'Removed and added text are `del` and `ins` with hidden words, "removed:" and "added:", so screen readers say what changed. On screen they are struck through and underlined, not only red and green.',
+    'In a `value`, the old value is in `s` with a hidden "before:" and the new one in `b` with "after:". The arrow is hidden from screen readers.',
+    'Status words are text: "failed", "interrupted", "declined".',
     "With `onObjectClick`, the object is a real `button` named by its text, and the row has no button of its own, so there is never a button inside a button.",
     "The icons are hidden from screen readers, and the shine stops when the system asks for reduced motion.",
   ],

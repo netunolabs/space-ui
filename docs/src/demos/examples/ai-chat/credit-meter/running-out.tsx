@@ -26,19 +26,17 @@ export default function CreditMeterRunningOut() {
         onClick={generate}
       >
         <IconPhoto aria-hidden="true" stroke={1.75} />
-        Gerar {BATCH} imagens
+        Generate {BATCH} images
       </Button>
       <span className="text-xs text-muted-foreground tabular-nums">
-        {used} de {total} imagens no mês
+        {used} of {total} images this month
       </span>
       <CreditsMeter
-        usage={[
-          { id: "images", label: "Imagens", unit: "imagem", used, total },
-        ]}
+        usage={[{ id: "images", label: "Images", unit: "image", used, total }]}
         renewsOn="2027-01-01"
-        exhaustedNote="As imagens do mês acabaram."
+        exhaustedNote="You're out of images for the month."
         blockedAction={{
-          label: `Gerar ${BATCH} imagens`,
+          label: `Generate ${BATCH} images`,
           credits: BATCH,
           icon: IconPhoto,
         }}

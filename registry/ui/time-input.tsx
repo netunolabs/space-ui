@@ -4,12 +4,12 @@ import * as TI from "@ui-sdk/react/time-input"
 import { cn } from "cn"
 import type * as React from "react"
 
-/* Sem filhos, o ui-sdk renderiza os segmentos sozinho: o estilo deles vem por
-   seletor (`[data-slot=time-input-segment]`). */
+/* Without children, ui-sdk renders the segments on its own: their style comes from
+   a selector (`[data-slot=time-input-segment]`). */
 
 function TimeInput({
   className,
-  locale = "pt-BR",
+  locale = "en-US",
   ...props
 }: React.ComponentProps<typeof TI.TimeInput>) {
   const base = cn(

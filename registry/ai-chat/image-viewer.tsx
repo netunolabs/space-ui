@@ -37,7 +37,7 @@ const PAN_STEP = 24
 const limit = (value: number, edge: number) =>
   Math.max(-edge, Math.min(edge, value))
 
-/* De 1x a 8x, e a imagem ampliada não sai da tela: o deslocamento para na borda dela. */
+/* From 1x to 8x, and the zoomed image doesn't leave the screen: panning stops at its edge. */
 function settle(view: View, media: HTMLElement | null): View {
   const scale = Math.min(8, view.scale)
   if (scale < 1.02) return FIT
@@ -68,8 +68,8 @@ const captionOf = ({ caption, alt, duration }: MediaItem) =>
 
 function describe(item: MediaItem, count: number) {
   const hints = [
-    count > 1 && "As setas trocam de item",
-    isZoomable(item) && "+ e - mudam o zoom e 0 ajusta à tela",
+    count > 1 && "The arrow keys switch items",
+    isZoomable(item) && "+ and - change the zoom and 0 fits to the screen",
   ].filter(Boolean)
   return hints.length ? `${hints.join("; ")}.` : ""
 }
@@ -82,7 +82,7 @@ type StageProps = {
   inline: boolean
 }
 
-/* Roda e pinça ampliam; com zoom, arrastar move. Dois dedos fazem as duas coisas juntas. */
+/* Wheel and pinch zoom; when zoomed, dragging pans. Two fingers do both at once. */
 function ViewerStage({ onViewChange, inline, ...media }: StageProps) {
   const stage = React.useRef<HTMLDivElement>(null)
   const pointers = React.useRef(new Map<number, Point>())
@@ -154,7 +154,7 @@ type KeyContext = {
   go: (step: number) => void
 }
 
-/* Com zoom, as setas movem a imagem; sem zoom, trocam de imagem. */
+/* When zoomed, the arrow keys pan the image; otherwise, they switch images. */
 function keyAction(key: string, context: KeyContext) {
   const { view, item, count, setView, go } = context
   const scale = (factor: number) => () =>
@@ -179,7 +179,7 @@ function keyAction(key: string, context: KeyContext) {
   return actions[key]
 }
 
-/* O vídeo, um campo e um popup aberto sobre a mídia (como o de uma ação) ficam com as próprias teclas. */
+/* The video, a field and a popup open over the media (such as an action's) keep their own keys. */
 function ownsKeys(target: Element, viewer: Element) {
   if (target.closest('[data-slot="image-viewer-video"], input, textarea'))
     return true
@@ -192,7 +192,7 @@ type ImageViewerActionProps = Omit<
   "children"
 > & { label: string; icon: Icon }
 
-/* O botão redondo de 44px sobre a mídia; `actions` do visualizador usa o mesmo. */
+/* The 44px round button over the media; the viewer's `actions` use the same one. */
 function ImageViewerAction({
   label,
   icon: Glyph,
@@ -230,15 +230,15 @@ function Controls(props: ControlsProps) {
   const side = "absolute top-1/2 z-10 -translate-y-1/2"
   return (
     <>
-      {/* Quebra linha antes do canto do botão de ajustar, e o vão entre os botões deixa o arraste passar. */}
+      {/* Wraps before the corner of the fit button, and the gap between the buttons lets a drag through. */}
       <div className="pointer-events-none absolute top-(--edge) right-(--edge) z-10 flex max-w-[calc(100%-2*var(--edge)-3.25rem)] flex-row-reverse flex-wrap gap-2 *:pointer-events-auto">
         <DialogClose
           ref={closeRef}
-          render={<ImageViewerAction label="Fechar" icon={IconX} />}
+          render={<ImageViewerAction label="Close" icon={IconX} />}
         />
         {onDownload && (
           <ImageViewerAction
-            label="Baixar"
+            label="Download"
             icon={IconDownload}
             onClick={onDownload}
           />
@@ -247,7 +247,7 @@ function Controls(props: ControlsProps) {
       </div>
       {zoomed && (
         <ImageViewerAction
-          label="Ajustar à tela"
+          label="Fit to screen"
           icon={IconArrowsMinimize}
           onClick={onFit}
           className="absolute top-(--edge) left-(--edge) z-10"
@@ -256,13 +256,13 @@ function Controls(props: ControlsProps) {
       {paging && (
         <>
           <ImageViewerAction
-            label="Imagem anterior"
+            label="Previous image"
             icon={IconChevronLeft}
             onClick={() => go(-1)}
             className={cn(side, "left-(--edge)")}
           />
           <ImageViewerAction
-            label="Próxima imagem"
+            label="Next image"
             icon={IconChevronRight}
             onClick={() => go(1)}
             className={cn(side, "right-(--edge)")}
@@ -290,7 +290,7 @@ function Footer({
             {index + 1} / {count}
           </span>
           <span className="sr-only">
-            {item.kind === "video" ? "Vídeo" : "Imagem"} {index + 1} de {count}
+            {item.kind === "video" ? "Video" : "Image"} {index + 1} of {count}
           </span>
         </span>
       )}
@@ -312,17 +312,17 @@ type ImageViewerProps = {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   onDownload?: (item: MediaItem, index: number) => void
-  /** Botões a mais ao lado de Baixar, como os de uma imagem gerada: use `ImageViewerAction`. */
+  /** More buttons next to Download, such as those of a generated image: use `ImageViewerAction`. */
   actions?: (item: MediaItem, index: number) => React.ReactNode
-  /** Abre dentro do quadro do pai (prévia, painel lateral): prende o Tab sem travar a página. */
+  /** Opens inside the parent's frame (preview, side panel): traps Tab without locking the page. */
   inline?: boolean
-  /** Inline e montado já aberto, toma o foco e prende o Tab. `false` deixa os dois livres até a próxima abertura (demo, estado restaurado). */
+  /** Inline and mounted open, it takes focus and traps Tab. `false` leaves both free until it next opens (demo, restored state). */
   autoFocus?: boolean
   title?: string
   className?: string
 }
 
-/* Esc fecha, setas trocam (ou movem, com zoom), + e - ampliam, 0 ajusta. Fechar volta o zoom. */
+/* Esc closes, arrows switch (or pan, when zoomed), + and - zoom, 0 fits. Closing resets the zoom. */
 function ImageViewer({
   items,
   index: indexProp,
@@ -335,7 +335,7 @@ function ImageViewer({
   actions,
   inline = false,
   autoFocus,
-  title = "Imagens da conversa",
+  title = "Conversation images",
   className,
 }: ImageViewerProps) {
   const mount = useMountFocus({ inline, autoFocus, open, defaultOpen })
@@ -388,7 +388,7 @@ function ImageViewer({
         className={cn(
           "m-0 block size-full max-h-none max-w-none overflow-hidden rounded-none border-0 p-0 text-white shadow-none outline-none",
           "transition-opacity duration-150 data-ending-style:translate-y-0 data-ending-style:scale-100 data-starting-style:translate-y-0 data-starting-style:scale-100 reduced-motion:transition-none",
-          /* Inline, o fundo é opaco: o véu deixaria a prévia de baixo aparecer, clara no tema claro. */
+          /* Inline, the background is opaque: the overlay would let the preview below show through, light in the light theme. */
           inline
             ? "absolute inset-0 rounded-[inherit] bg-video [--edge:12px] [--foot:14px]"
             : "fixed inset-0 bg-media-scrim [--edge:max(1rem,env(safe-area-inset-top))] [--foot:max(1rem,env(safe-area-inset-bottom))]",

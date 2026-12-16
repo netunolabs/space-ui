@@ -13,7 +13,7 @@ const keptLevels = Array.from(
 )
 
 const reply =
-  "Responde os comentários do sorteio com o link do regulamento nos stories."
+  "Reply to the giveaway comments with the link to the rules in the Stories."
 
 export default function VoiceInputTranscriptionFailed() {
   const composer = useRef<ComposerApi>(null)
@@ -46,16 +46,16 @@ export default function VoiceInputTranscriptionFailed() {
     <Composer
       className="w-full max-w-xl"
       apiRef={composer}
-      label="Mensagem para Community manager"
+      label="Message to Community manager"
       shortcut={null}
-      placeholder="Peça algo ao Community manager"
+      placeholder="Ask Community manager for something"
       value={draft}
       onValueChange={setDraft}
       onSubmit={() => setDraft("")}
       notice={
         recording === "failed" && (
           <TranscriptionError
-            reason="rede instável"
+            reason="unstable network"
             onRetry={retry}
             onDiscard={discard}
           />

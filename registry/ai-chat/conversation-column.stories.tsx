@@ -27,12 +27,12 @@ import { WorkRow } from "./work-row"
 import { WorkingIndicator } from "./working-indicator"
 
 const meta = {
-  title: "AI Chat/Tela/Coluna da conversa",
+  title: "AI Chat/Screen/Conversation column",
   component: ConversationColumn,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
   args: {
-    label: "Conversa com Pesquisa de pauta",
+    label: "Conversation with Topic research",
     onPinnedChange: fn(),
     onScrollSettle: fn(),
     onLoadOlder: fn(),
@@ -52,12 +52,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const ask = "Me traz pautas para a semana do Natal"
+const ask = "Bring me ideas for the holiday week"
 const now = new Date("2026-12-10T14:40:00-03:00")
 const yesterday = "2026-12-09T18:40:00-03:00"
 
 function Say({ children }: { children: React.ReactNode }) {
-  return <AgentMessage agentName="Pesquisa de pauta">{children}</AgentMessage>
+  return <AgentMessage agentName="Topic research">{children}</AgentMessage>
 }
 
 function Pane({
@@ -71,8 +71,8 @@ function Pane({
     <ChatScreen
       composer={
         <SceneLineComposer
-          label="Mensagem para a Pesquisa de pauta"
-          placeholder="Peça algo…"
+          label="Message to Topic research"
+          placeholder="Ask for something…"
           working={working}
         />
       }
@@ -82,29 +82,29 @@ function Pane({
   )
 }
 
-const pautas = [
+const topics = [
   {
-    lead: "Presente de última hora.",
-    text: `A busca por “presente de natal” subiu ${formatPercent(38)} nesta semana.`,
+    lead: "Last-minute gift.",
+    text: `Searches for “holiday gift” went up ${formatPercent(38)} this week.`,
   },
   {
-    lead: "Bastidores da embalagem.",
-    text: "Posts de bastidores tiveram 2,1 vezes mais salvamentos em novembro.",
+    lead: "Behind the scenes of the packaging.",
+    text: "Behind-the-scenes posts had 2.1 times more saves in November.",
   },
   {
-    lead: "Rotina de verão.",
-    text: "Protetor e hidratante aparecem juntos em 1 de cada 4 buscas de skincare.",
+    lead: "Summer routine.",
+    text: "Sunscreen and moisturizer show up together in 1 of every 4 skincare searches.",
   },
   {
-    lead: `Amigo secreto até ${formatCurrency(100, { cents: false })}.`,
-    text: "O kit menor cabe na faixa mais buscada.",
+    lead: `Secret Santa up to ${formatCurrency(100, { cents: false })}.`,
+    text: "The smaller kit fits the most searched range.",
   },
 ]
 
 const words = (text: string) => text.split(" ").length
-const pautaWords = pautas.reduce((sum, { text }) => sum + words(text), 0)
+const topicWords = topics.reduce((sum, { text }) => sum + words(text), 0)
 
-/* O texto chega de duas em duas palavras, como uma resposta em streaming. */
+/* The text arrives two words at a time, like a streaming reply. */
 function useStream(total: number, running: boolean, every = 60) {
   const [shown, setShown] = React.useState(0)
   React.useEffect(() => {
@@ -117,14 +117,14 @@ function useStream(total: number, running: boolean, every = 60) {
 
 function streamed(shown: number) {
   let left = shown
-  const out: typeof pautas = []
-  for (const pauta of pautas) {
+  const out: typeof topics = []
+  for (const topic of topics) {
     if (left <= 0) break
     out.push({
-      ...pauta,
-      text: pauta.text.split(" ").slice(0, left).join(" "),
+      ...topic,
+      text: topic.text.split(" ").slice(0, left).join(" "),
     })
-    left -= words(pauta.text)
+    left -= words(topic.text)
   }
   return out
 }
@@ -133,34 +133,34 @@ function gapOf(viewport: HTMLElement) {
   return viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight
 }
 
-const jumpName = /^Ir para a mensagem mais recente/
+const jumpName = /^Go to the latest message/
 
-/* Enquanto está a até 4px do fim, cada palavra nova mantém a conversa no fim. */
+/* While it is within 4px of the end, each new word keeps the conversation at the end. */
 export const Pinned: Story = {
-  name: "Presa ao fim (acompanha o texto novo)",
+  name: "Pinned to the end (follows new text)",
   render: function Render(args) {
-    const shown = useStream(pautaWords, true)
+    const shown = useStream(topicWords, true)
     return (
       <Pane working>
         <ConversationColumn {...args} working>
           <UserMessage text={ask} />
           <WorkRow
             icon={IconSearch}
-            verb="Leu"
-            object="120 buscas sobre presentes de Natal"
+            verb="Read"
+            object="120 searches about holiday gifts"
           />
           <WorkRow
             icon={IconBrandInstagram}
-            verb="Viu"
-            object="18 posts de marcas parecidas"
+            verb="Viewed"
+            object="18 posts from similar brands"
           />
           <Say>
-            <p>Separei 5 pautas, da mais forte para a mais fraca:</p>
+            <p>I picked 5 ideas, from strongest to weakest:</p>
             {shown > 0 && (
               <ol>
-                {streamed(shown).map((pauta) => (
-                  <li key={pauta.lead}>
-                    <b>{pauta.lead}</b> {pauta.text}
+                {streamed(shown).map((topic) => (
+                  <li key={topic.lead}>
+                    <b>{topic.lead}</b> {topic.text}
                   </li>
                 ))}
               </ol>
@@ -173,21 +173,21 @@ export const Pinned: Story = {
   },
   play: async ({ args, canvas, canvasElement }) => {
     const viewport = canvas.getByRole("log", {
-      name: "Conversa com Pesquisa de pauta",
+      name: "Conversation with Topic research",
     })
     await expect(viewport).toHaveAttribute("aria-live", "off")
     await expect(
-      within(viewport).getByRole("heading", { name: "Você disse" }),
+      within(viewport).getByRole("heading", { name: "You said" }),
     ).toBeInTheDocument()
     const start = viewport.scrollHeight
     await waitFor(() =>
       expect(viewport.scrollHeight).toBeGreaterThan(start + 40),
     )
     await waitFor(() => expect(gapOf(viewport)).toBeLessThanOrEqual(4))
-    // O stream vai de 60 em 60 ms: no runner lento da CI, a frase do fim demora mais que 5 s.
+    // The stream ticks every 60 ms: on the slow CI runner, the last sentence takes longer than 5 s.
     await waitFor(
       () =>
-        expect(canvas.getByText(/cabe na faixa mais buscada/)).toBeVisible(),
+        expect(canvas.getByText(/fits the most searched range/)).toBeVisible(),
       { timeout: 10_000 },
     )
     await waitFor(() => expect(gapOf(viewport)).toBeLessThanOrEqual(4))
@@ -200,12 +200,12 @@ export const Pinned: Story = {
 }
 
 const reply =
-  "Comecei pelas buscas de ontem: presente de última hora segue em alta e a procura por kits até cem reais dobrou."
+  "I started with yesterday's searches: last-minute gifts are still rising and demand for kits up to a hundred dollars doubled."
 
-/* Rolar para cima solta: o texto novo não puxa a vista e o botão conta as linhas novas.
-   Alt+End, como o botão, volta ao fim e segue o texto que chega. */
+/* Scrolling up lets go: new text does not pull the view and the button counts the new rows.
+   Alt+End, like the button, goes back to the end and follows the text. */
 export const Detached: Story = {
-  name: "Solta (pessoa rolou para cima)",
+  name: "Detached (the person scrolled up)",
   render: function Render(args) {
     const [started, setStarted] = React.useState(false)
     const shown = useStream(words(reply), started, 150)
@@ -227,21 +227,21 @@ export const Detached: Story = {
           />
           <Say>
             <p>
-              As pautas de bastidores foram as melhores de novembro: 3 dos 5
-              posts com mais salvamentos mostravam a embalagem sendo montada.
+              Behind-the-scenes ideas were the best of November: 3 of the 5
+              posts with the most saves showed the packaging being put together.
             </p>
           </Say>
           <UserMessage text={ask} />
           <WorkRow
             icon={IconSearch}
-            verb="Leu"
-            object="120 buscas sobre presentes de Natal"
+            verb="Read"
+            object="120 searches about holiday gifts"
           />
           {started && (
             <WorkRow
               icon={IconBrandInstagram}
-              verb="Viu"
-              object="18 posts de marcas parecidas"
+              verb="Viewed"
+              object="18 posts from similar brands"
             />
           )}
           {shown > 0 && (
@@ -264,15 +264,13 @@ export const Detached: Story = {
     await waitFor(() => expect(jump).toBeVisible())
     await waitFor(
       () =>
-        expect(jump).toHaveAccessibleName(
-          "Ir para a mensagem mais recente, 2 novas",
-        ),
+        expect(jump).toHaveAccessibleName("Go to the latest message, 2 new"),
       { timeout: 5000 },
     )
     await expect(viewport.scrollTop).toBe(0)
-    await expect(canvas.queryByText(/dobrou\.$/)).toBeNull()
+    await expect(canvas.queryByText(/doubled\.$/)).toBeNull()
     await userEvent.keyboard("{Alt>}{End}{/Alt}")
-    await waitFor(() => expect(canvas.getByText(/dobrou\.$/)).toBeVisible(), {
+    await waitFor(() => expect(canvas.getByText(/doubled\.$/)).toBeVisible(), {
       timeout: 5000,
     })
     await waitFor(() => expect(gapOf(viewport)).toBeLessThanOrEqual(4))
@@ -281,7 +279,7 @@ export const Detached: Story = {
     await expect(canvas.queryByRole("button", { name: jumpName })).toBeNull()
     viewport.scrollTo({ top: 0 })
     const again = await canvas.findByRole("button", {
-      name: "Ir para a mensagem mais recente",
+      name: "Go to the latest message",
     })
     await waitFor(() => expect(again).toBeVisible())
     await userEvent.click(again)
@@ -293,35 +291,34 @@ export const Detached: Story = {
     viewport.scrollTo({ top: 0 })
     await expect(
       await canvas.findByRole("button", {
-        name: "Ir para a mensagem mais recente",
+        name: "Go to the latest message",
       }),
     ).toBeInTheDocument()
     viewport.blur()
   },
 }
 
-/* O polegar aparece quando a pessoa rola e some 600ms depois. A volta ao fim pelo
-   botão ou Alt+End também avisa a parada, presa, e o app esquece a posição. */
+/* The thumb shows when the person scrolls and leaves 600ms later. Going back to the end with
+   the button or Alt+End reports the stop; the app drops the position. */
 export const Scrollbar: Story = {
-  name: "Barra de rolagem visível só ao rolar",
+  name: "Scrollbar visible only while scrolling",
   render: (args) => (
     <Pane>
       <ConversationColumn {...args}>
         <UserMessage text={ask} />
         <WorkRow
           icon={IconSearch}
-          verb="Leu"
-          object="120 buscas sobre presentes"
+          verb="Read"
+          object="120 searches about gifts"
         />
         <Say>
           <p>
-            Separei 5 pautas para a semana do Natal, da mais forte para a mais
-            fraca.
+            I picked 5 ideas for the holiday week, from strongest to weakest.
           </p>
           <ol>
-            {pautas.slice(0, 3).map((pauta) => (
-              <li key={pauta.lead}>
-                <b>{pauta.lead}</b> {pauta.text}
+            {topics.slice(0, 3).map((topic) => (
+              <li key={topic.lead}>
+                <b>{topic.lead}</b> {topic.text}
               </li>
             ))}
           </ol>
@@ -385,7 +382,7 @@ export const Scrollbar: Story = {
     )
     await userEvent.click(
       canvas.getByRole("textbox", {
-        name: "Mensagem para a Pesquisa de pauta",
+        name: "Message to Topic research",
       }),
     )
     await userEvent.keyboard("{Alt>}{End}{/Alt}")
@@ -410,51 +407,51 @@ function PostsRow() {
   return (
     <WorkRow
       icon={IconBrandInstagram}
-      verb="Viu"
-      object="18 posts de marcas parecidas"
+      verb="Viewed"
+      object="18 posts from similar brands"
     >
       <ul className="grid gap-0.5 text-[0.8125rem] leading-5 text-muted-foreground">
-        <li>@belezaviva · kit com laço, {formatCompact(4100)} curtidas</li>
-        <li>@casadeflor · bastidores, {formatCompact(2800)} salvamentos</li>
-        <li>@pelefeliz · amigo secreto, {formatCompact(1900)} curtidas</li>
+        <li>@livelybeauty · kit with a bow, {formatCompact(4100)} likes</li>
+        <li>@flowerhouse · behind the scenes, {formatCompact(2800)} saves</li>
+        <li>@happyskin · secret Santa, {formatCompact(1900)} likes</li>
       </ul>
     </WorkRow>
   )
 }
 
-/* Abrir ou fechar uma linha deixa o topo dela parado, mesmo presa ao fim. End no log volta ao fim. */
+/* Opening or closing a row keeps its top still, even when pinned to the end. End in the log goes back to the end. */
 export const ExpandedRow: Story = {
-  name: "Linha expandida mantém a posição",
+  name: "Expanded row holds its position",
   render: (args) => (
     <Pane>
       <ConversationColumn {...args}>
         <UserMessage text={ask} />
         <WorkRow
           icon={IconSearch}
-          verb="Leu"
-          object="120 buscas sobre presentes"
+          verb="Read"
+          object="120 searches about gifts"
         />
         <PostsRow />
         <Say>
-          <p>Separei 5 pautas para a semana do Natal.</p>
+          <p>I picked 5 ideas for the holiday week.</p>
         </Say>
       </ConversationColumn>
     </Pane>
   ),
   play: async ({ canvas }) => {
     const viewport = canvas.getByRole("log")
-    const row = canvas.getByRole("button", { name: /Viu 18 posts/ })
+    const row = canvas.getByRole("button", { name: /Viewed 18 posts/ })
     const top = () => row.getBoundingClientRect().top
     const before = top()
     await expect(row).toHaveAttribute("aria-expanded", "false")
     await userEvent.click(row)
     await expect(row).toHaveAttribute("aria-expanded", "true")
-    await waitFor(() => expect(canvas.getByText(/@belezaviva/)).toBeVisible())
+    await waitFor(() => expect(canvas.getByText(/@livelybeauty/)).toBeVisible())
     await settle()
     await expect(Math.abs(top() - before)).toBeLessThanOrEqual(1)
     await expect(gapOf(viewport)).toBeGreaterThan(4)
     await userEvent.click(row)
-    await waitFor(() => expect(canvas.queryByText(/@belezaviva/)).toBeNull())
+    await waitFor(() => expect(canvas.queryByText(/@livelybeauty/)).toBeNull())
     await expect(Math.abs(top() - before)).toBeLessThanOrEqual(1)
     row.focus()
     await userEvent.keyboard("{Enter}")
@@ -478,18 +475,18 @@ function YesterdayPage() {
       <ChatTime date={yesterday} format="relative" now={now} className="px-2" />
       <Say>
         <p>
-          As pautas de bastidores foram as melhores de novembro: 3 dos 5 posts
-          com mais salvamentos mostravam a embalagem.
+          Behind-the-scenes ideas were the best of November: 3 of the 5 posts
+          with the most saves showed the packaging.
         </p>
       </Say>
     </>
   )
 }
 
-/* O carregamento aparece na linha reservada do topo e as de ontem entram sem mexer na vista.
-   A página seguinte não chega: a captura mostra o carregamento. */
+/* Loading shows in the reserved top row and yesterday's rows come in without moving the view.
+   The next page never arrives: the screenshot shows the loading. */
 export const LoadingOlder: Story = {
-  name: "Carregando mensagens antigas no topo",
+  name: "Loading older messages at the top",
   render: function Render(args) {
     const [loaded, setLoaded] = React.useState(false)
     const [loading, setLoading] = React.useState(false)
@@ -517,13 +514,12 @@ export const LoadingOlder: Story = {
           <UserMessage text={ask} />
           <Say>
             <p>
-              Separei 5 pautas para a semana do Natal, da mais forte para a mais
-              fraca.
+              I picked 5 ideas for the holiday week, from strongest to weakest.
             </p>
             <ol>
-              {pautas.slice(0, 3).map((pauta) => (
-                <li key={pauta.lead}>
-                  <b>{pauta.lead}</b> {pauta.text}
+              {topics.slice(0, 3).map((topic) => (
+                <li key={topic.lead}>
+                  <b>{topic.lead}</b> {topic.text}
                 </li>
               ))}
             </ol>
@@ -536,10 +532,10 @@ export const LoadingOlder: Story = {
     const viewport = canvas.getByRole("log")
     const status = canvasElement.querySelector("[data-older]") as HTMLElement
     await waitFor(() =>
-      expect(status).toHaveTextContent("Carregando mensagens anteriores"),
+      expect(status).toHaveTextContent("Loading earlier messages"),
     )
     await expect(
-      within(status).getByText("Carregando mensagens anteriores"),
+      within(status).getByText("Loading earlier messages"),
     ).toHaveClass("sr-only")
     await expect(args.onLoadOlder).toHaveBeenCalledTimes(1)
     const today = canvas.getByText(ask)
@@ -547,9 +543,7 @@ export const LoadingOlder: Story = {
       today.getBoundingClientRect().top - viewport.getBoundingClientRect().top
     const before = offset()
     await waitFor(() =>
-      expect(
-        canvas.getByText(/foram as melhores de novembro/),
-      ).toBeInTheDocument(),
+      expect(canvas.getByText(/were the best of November/)).toBeInTheDocument(),
     )
     await waitFor(() =>
       expect(Math.abs(offset() - before)).toBeLessThanOrEqual(1),
@@ -558,15 +552,15 @@ export const LoadingOlder: Story = {
     await waitFor(() => expect(args.onLoadOlder).toHaveBeenCalledTimes(2))
     viewport.scrollTo({ top: 0 })
     await waitFor(() => expect(viewport.scrollTop).toBe(0))
-    await expect(status).toHaveTextContent("Carregando mensagens anteriores")
-    await expect(canvas.getByText("ontem, 18:40")).toBeVisible()
+    await expect(status).toHaveTextContent("Loading earlier messages")
+    await expect(canvas.getByText("yesterday, 18:40")).toBeVisible()
   },
 }
 
-/* As linhas chegam depois de montar, como num fetch: a coluna pousa no divisor quando a
-   primeira aparece, sem chamar `onPinnedChange` nem `onScrollSettle`. */
+/* The rows arrive after mount, as in a fetch: the column lands on the divider when the first
+   one shows, without calling `onPinnedChange` or `onScrollSettle`. */
 export const LateLanding: Story = {
-  name: "Primeira página chega depois (pousa no divisor)",
+  name: "First page arrives later (lands on the divider)",
   render: function Render(args) {
     const [arrived, setArrived] = React.useState(false)
     React.useEffect(() => {
@@ -580,11 +574,11 @@ export const LateLanding: Story = {
           {arrived && <NewMessagesDivider anchor />}
           {arrived && (
             <Say>
-              <p>Separei 5 pautas para a semana do Natal.</p>
+              <p>I picked 5 ideas for the holiday week.</p>
               <ol>
-                {pautas.map((pauta) => (
-                  <li key={pauta.lead}>
-                    <b>{pauta.lead}</b> {pauta.text}
+                {topics.map((topic) => (
+                  <li key={topic.lead}>
+                    <b>{topic.lead}</b> {topic.text}
                   </li>
                 ))}
               </ol>
@@ -597,7 +591,7 @@ export const LateLanding: Story = {
   play: async ({ args, canvas }) => {
     const viewport = canvas.getByRole("log")
     const divider = await canvas.findByRole("separator", {
-      name: "Mensagens novas",
+      name: "New messages",
     })
     const offset = () =>
       divider.getBoundingClientRect().top - viewport.getBoundingClientRect().top
@@ -613,15 +607,13 @@ export const LateLanding: Story = {
 }
 
 function DayReplies() {
-  return ["Segunda", "Terça", "Quarta"].map((day) => (
+  return ["Monday", "Tuesday", "Wednesday"].map((day) => (
     <Say key={day}>
-      <p>
-        {day}: as pautas que mais renderam, da mais forte para a mais fraca.
-      </p>
+      <p>{day}: the ideas that performed best, from strongest to weakest.</p>
       <ol>
-        {pautas.map((pauta) => (
-          <li key={pauta.lead}>
-            <b>{pauta.lead}</b> {pauta.text}
+        {topics.map((topic) => (
+          <li key={topic.lead}>
+            <b>{topic.lead}</b> {topic.text}
           </li>
         ))}
       </ol>
@@ -643,9 +635,9 @@ const frames = () =>
     requestAnimationFrame(() => requestAnimationFrame(resolve)),
   )
 
-/* Com o topo da linha acima da vista, abrir e fechar deixa parada a borda de baixo dela. */
+/* With the top of the row above the view, opening and closing keeps its bottom edge still. */
 export const ExpandedRowAbove: Story = {
-  name: "Linha cortada no topo mantém a borda de baixo",
+  name: "Row cut off at the top holds its bottom edge",
   render: (args) => (
     <Pane>
       <ConversationColumn {...args} initialScroll="top">
@@ -657,8 +649,8 @@ export const ExpandedRowAbove: Story = {
   ),
   play: async ({ canvas }) => {
     const viewport = canvas.getByRole("log")
-    const row = canvas.getByRole("button", { name: /Viu 18 posts/ })
-    const next = canvas.getByText(/^Segunda:/)
+    const row = canvas.getByRole("button", { name: /Viewed 18 posts/ })
+    const next = canvas.getByText(/^Monday:/)
     const viewTop = () => viewport.getBoundingClientRect().top
     viewport.scrollTop += row.getBoundingClientRect().top - viewTop() + 12
     await waitFor(() =>
@@ -670,7 +662,7 @@ export const ExpandedRowAbove: Story = {
     await userEvent.keyboard("{Enter}")
     await expect(row).toHaveAttribute("aria-expanded", "true")
     await waitFor(() =>
-      expect(canvas.getByText(/@belezaviva/)).toBeInTheDocument(),
+      expect(canvas.getByText(/@livelybeauty/)).toBeInTheDocument(),
     )
     await settle()
     await expect(
@@ -678,7 +670,7 @@ export const ExpandedRowAbove: Story = {
     ).toBeLessThanOrEqual(1)
     await expect(row.getBoundingClientRect().top).toBeLessThan(viewTop())
     await userEvent.keyboard("{Enter}")
-    await waitFor(() => expect(canvas.queryByText(/@belezaviva/)).toBeNull())
+    await waitFor(() => expect(canvas.queryByText(/@livelybeauty/)).toBeNull())
     await settle()
     await expect(
       Math.abs(next.getBoundingClientRect().top - before),
@@ -687,9 +679,9 @@ export const ExpandedRowAbove: Story = {
   },
 }
 
-/* No toque, a barra fica escondida mesmo durante a rolagem. */
+/* On touch, the scrollbar stays hidden even while scrolling. */
 export const TouchScrollbar: Story = {
-  name: "Sem barra de rolagem no toque",
+  name: "No scrollbar on touch",
   render: (args) => (
     <Pane>
       <ConversationColumn {...args}>
@@ -710,9 +702,9 @@ export const TouchScrollbar: Story = {
   },
 }
 
-/* PageUp, PageDown e Home ficam com o navegador: o log focado não os segura, e a rolagem que vem deles solta o fim. */
+/* PageUp, PageDown and Home stay with the browser: the focused log does not hold them, and their scrolling lets go of the end. */
 export const Keyboard: Story = {
-  name: "Teclado rola o log",
+  name: "Keyboard scrolls the log",
   render: (args) => (
     <Pane>
       <ConversationColumn {...args}>
@@ -746,9 +738,9 @@ export const Keyboard: Story = {
 
 const columnApi = React.createRef<ConversationColumnApi>()
 
-/* `scrollToBottom({ focus: false })` volta ao fim sem tirar o foco do composer; sem opções, foca o log. */
+/* `scrollToBottom({ focus: false })` goes back to the end without taking focus from the composer; without options, it focuses the log. */
 export const ScrollWithoutFocus: Story = {
-  name: "Volta ao fim sem mover o foco",
+  name: "Back to the end without moving focus",
   render: (args) => (
     <Pane>
       <ConversationColumn {...args} apiRef={columnApi}>
@@ -759,7 +751,7 @@ export const ScrollWithoutFocus: Story = {
   play: async ({ canvas }) => {
     const viewport = canvas.getByRole("log")
     const field = canvas.getByRole("textbox", {
-      name: "Mensagem para a Pesquisa de pauta",
+      name: "Message to Topic research",
     })
     await waitFor(() => expect(gapOf(viewport)).toBeLessThanOrEqual(4))
     viewport.scrollTo({ top: 0 })
@@ -777,9 +769,9 @@ export const ScrollWithoutFocus: Story = {
   },
 }
 
-/* Só pede as antigas a até max(600px, 3 alturas da vista) do topo: aqui a vista é baixa e vale 600px. */
+/* It only asks for older ones within max(600px, 3 view heights) of the top: here the view is short and 600px applies. */
 export const OlderLimit: Story = {
-  name: "Limite para pedir as antigas",
+  name: "Threshold for asking for older ones",
   render: (args) => (
     <Pane>
       <ConversationColumn {...args} hasOlder>
@@ -803,7 +795,7 @@ export const OlderLimit: Story = {
 
 const PAGE = 40
 
-/* Cresce direto no DOM a cada quadro, como uma resposta chegando: muda de tamanho antes de o app renderizar o `loadingOlder`. */
+/* Grows directly in the DOM on each frame, like a reply arriving: it changes size before the app renders `loadingOlder`. */
 function GrowingReply() {
   const ref = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {
@@ -861,7 +853,7 @@ function OlderPages({
       >
         {Array.from({ length: PAGE * pages }, (_, index) => (
           <p key={first + index} className="py-1">
-            Dia {first + index + 1}: respostas aos comentários do Kit Natal.
+            Day {first + index + 1}: replies to the Holiday Kit comments.
           </p>
         ))}
         {growing && <GrowingReply />}
@@ -870,9 +862,9 @@ function OlderPages({
   )
 }
 
-/* A página que chega empurra a vista para longe do topo: a coluna compensa antes de medir e não pede outra. */
+/* The page that arrives pushes the view away from the top: the column compensates before measuring and does not ask for another. */
 export const OlderOnePage: Story = {
-  name: "Uma página antiga por vez",
+  name: "One older page at a time",
   render: (args) => <OlderPages {...args} />,
   play: async ({ args, canvas }) => {
     const viewport = canvas.getByRole("log")
@@ -883,7 +875,7 @@ export const OlderOnePage: Story = {
     await expect(args.onLoadOlder).not.toHaveBeenCalled()
     viewport.scrollTo({ top: 40 })
     await waitFor(() => expect(args.onLoadOlder).toHaveBeenCalledTimes(1))
-    await waitFor(() => expect(canvas.getByText(/^Dia 41:/)).toBeVisible())
+    await waitFor(() => expect(canvas.getByText(/^Day 41:/)).toBeVisible())
     await new Promise((resolve) => window.setTimeout(resolve, 500))
     await expect(viewport.scrollTop).toBeGreaterThan(limit())
     await expect(args.onLoadOlder).toHaveBeenCalledTimes(1)
@@ -901,70 +893,70 @@ async function playOlderWhileGrowing({
   const limit = () => Math.max(600, viewport.clientHeight * 3)
   await waitFor(() => expect(gapOf(viewport)).toBeLessThanOrEqual(4))
   viewport.scrollTo({ top: 40 })
-  await waitFor(() => expect(canvas.getByText(/^Dia 41:/)).toBeVisible())
+  await waitFor(() => expect(canvas.getByText(/^Day 41:/)).toBeVisible())
   await new Promise((resolve) => window.setTimeout(resolve, 500))
   await expect(args.onLoadOlder).toHaveBeenCalledTimes(1)
-  await expect(canvas.queryByText(/^Dia 1:/)).toBeNull()
+  await expect(canvas.queryByText(/^Day 1:/)).toBeNull()
   await expect(viewport.scrollTop).toBeGreaterThan(limit())
   viewport.scrollTo({ top: 40 })
   await waitFor(() => expect(args.onLoadOlder).toHaveBeenCalledTimes(2))
 }
 
-/* A resposta embaixo cresce no mesmo quadro da rolagem: a trava só cai quando a página chega, e a rolagem pede uma só. */
+/* The reply below grows in the same frame as the scroll: the lock only releases when the page arrives, and the scroll asks for one. */
 export const OlderWhileGrowing: Story = {
-  name: "Uma página antiga com a resposta crescendo",
+  name: "One older page with the reply growing",
   render: (args) => <OlderPages {...args} growing />,
   play: playOlderWhileGrowing,
 }
 
-/* Sem `loadingOlder`, a trava cai quando a página aparece acima da âncora. */
+/* Without `loadingOlder`, the lock releases when the page shows above the anchor. */
 export const OlderWithoutLoading: Story = {
-  name: "Uma página antiga sem loadingOlder",
+  name: "One older page without loadingOlder",
   render: (args) => <OlderPages {...args} growing trackLoading={false} />,
   play: playOlderWhileGrowing,
 }
 
 const narrowTable = {
-  label: "Pautas da semana",
-  head: ["Pauta", "Alcance", "CTR"],
+  label: "Ideas of the week",
+  head: ["Topics", "Reach", "CTR"],
   rows: [
-    ["Presente de última hora", "48,2 mil", "2,4%"],
-    ["Bastidores da embalagem", "31,7 mil", "1,9%"],
+    ["Last-minute gift", "48.2K", "2.4%"],
+    ["Behind the scenes of the packaging", "31.7K", "1.9%"],
   ],
 }
 
 const wideTable = {
-  label: "Desempenho por pauta",
+  label: "Performance by idea",
   head: [
-    "Pauta",
-    "Formato",
-    "Alcance",
-    "Impressões",
-    "Cliques",
+    "Topics",
+    "Format",
+    "Reach",
+    "Impressions",
+    "Clicks",
     "CTR",
-    "Salvamentos",
-    "Custo por compra",
+    "Saves",
+    "Cost per purchase",
   ],
   rows: [
     [
-      "Presente de última hora",
-      "Carrossel",
-      "48,2 mil",
-      "61,4 mil",
-      "1.932",
-      "2,4%",
-      "1.320",
-      "R$ 18,40",
+      "Last-minute gift",
+      "Carousel",
+      "48.2K",
+      "61.4K",
+      "1,932",
+      "2.4%",
+      "1,320",
+      "$18.40",
     ],
     [
-      "Bastidores da embalagem",
+      "Behind the scenes of the packaging",
       "Reels",
-      "31,7 mil",
-      "40,2 mil",
-      "1.204",
-      "1,9%",
-      "2.870",
-      "R$ 22,10",
+      "31.7K",
+      "40.2K",
+      "1,204",
+      "1.9%",
+      "2,870",
+      "$22.10",
     ],
   ],
 }
@@ -992,18 +984,18 @@ function BreakoutTable({ table }: { table: typeof narrowTable }) {
   )
 }
 
-/* A tabela que cabe fica alinhada à coluna de 760px; a que não cabe cresce centrada até
-   min(1000px, largura da vista − 2rem). */
+/* A table that fits aligns to the 760px column; one that does not grows centered up to
+   min(1000px, view width − 2rem). */
 export const Breakout: Story = {
-  name: "Tabela larga sai da coluna",
+  name: "Wide table leaves the column",
   parameters: { frame: { width: 960, height: 420 } },
   render: (args) => (
     <Pane>
       <ConversationColumn {...args} initialScroll="top">
         <Say>
-          <p>As duas pautas mais fortes da semana:</p>
+          <p>The two strongest ideas of the week:</p>
           <BreakoutTable table={narrowTable} />
-          <p>E o desempenho completo de cada uma:</p>
+          <p>And the full performance of each one:</p>
           <BreakoutTable table={wideTable} />
         </Say>
       </ConversationColumn>
@@ -1015,8 +1007,9 @@ export const Breakout: Story = {
       '[data-slot="conversation-list"]',
     )
     const tables = canvasElement.querySelectorAll("table")
-    const text = canvas.getByText("As duas pautas mais fortes da semana:")
-    if (!list || tables.length !== 2) throw new Error("a coluna não renderizou")
+    const text = canvas.getByText("The two strongest ideas of the week:")
+    if (!list || tables.length !== 2)
+      throw new Error("the column did not render")
     const column = text.getBoundingClientRect()
     const area = viewport.getBoundingClientRect()
     const [narrow, wide] = [...tables].map((table) =>

@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "agent-delivery",
       title: "What the agent delivers",
       description:
-        '`from="agent"` aligns the attachments to the left with larger thumbnails. `onOpenFile` turns each file chip into a button, and `onDownload` adds "Baixar" to the viewer the thumbnails open.',
+        '`from="agent"` aligns the attachments to the left with larger thumbnails. `onOpenFile` turns each file chip into a button, and `onDownload` adds "Download" to the viewer the thumbnails open.',
     },
     {
       id: "uploading",
       title: "While the upload runs",
       description:
-        'Each `MediaItem` with `pending` shows a pulsing frame, and its name gains ", carregando". Here the bubble is `delivery="sending"` until the upload ends.',
+        'Each `MediaItem` with `pending` shows a pulsing frame, and its name gains ", loading". Here the bubble is `delivery="sending"` until the upload ends.',
     },
     {
       id: "generating-image",
@@ -81,7 +81,7 @@ export const guide: Guide = {
           name: "onDownload",
           type: "(item: MediaItem, index: number) => void",
           description:
-            'Adds "Baixar" to the built-in viewer. It has no effect with `onOpenMedia`, since the viewer is then yours.',
+            'Adds "Download" to the built-in viewer. It has no effect with `onOpenMedia`, since the viewer is then yours.',
         },
         {
           name: "className",
@@ -100,13 +100,13 @@ export const guide: Guide = {
           name: "src",
           type: "string",
           description:
-            'The image. Without it and without `pending`, or when it fails to load, the frame says "Imagem indisponível".',
+            'The image. Without it and without `pending`, or when it fails to load, the frame says "Image unavailable".',
         },
         {
           name: "alt",
           type: "string",
           description:
-            'Describes the image, as the markdown does. Without it, the image is named "Imagem".',
+            'Describes the image, as the markdown does. Without it, the image is named "Image".',
         },
         {
           name: "width",
@@ -135,7 +135,7 @@ export const guide: Guide = {
         {
           name: "onDownload",
           type: "(item: MediaItem, index: number) => void",
-          description: 'Adds "Baixar" to the built-in viewer.',
+          description: 'Adds "Download" to the built-in viewer.',
         },
         {
           name: "className",
@@ -153,7 +153,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            "The file name with its extension, such as `briefing-natal.pdf`. The extension picks the icon: PDF, spreadsheet, text, image, video, audio or archive.",
+            "The file name with its extension, such as `holiday-briefing.pdf`. The extension picks the icon: PDF, spreadsheet, text, image, video, audio or archive.",
         },
         {
           name: "size",
@@ -171,10 +171,10 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Each thumbnail is a button named after the file `name`, or the `alt` without one. The state joins the name: ", carregando", ", imagem indisponível" or ", vídeo de 0:24". The picture inside has an empty `alt`, so nothing is read twice.',
-    '`MessageImage` is a button named by its `alt`. While `pending` it is an image named "Carregando imagem", and with no image it reads "Imagem indisponível".',
+    'Each thumbnail is a button named after the file `name`, or the `alt` without one. The state joins the name: ", loading", ", image unavailable" or ", 0:24 video". The picture inside has an empty `alt`, so nothing is read twice.',
+    '`MessageImage` is a button named by its `alt`. While `pending` it is an image named "Loading image", and with no image it reads "Image unavailable".',
     "File chips are buttons only with `onOpenFile`. They read the name and the size, and a `title` keeps the full name when it is cut.",
-    'The built-in viewer is a modal dialog: focus starts on "Fechar", Esc closes it, and focus goes back to the thumbnail that opened it.',
+    'The built-in viewer is a modal dialog: focus starts on "Close", Esc closes it, and focus goes back to the thumbnail that opened it.',
     "If a `MessageImage` turns `pending` while its viewer is open, the viewer closes and focus waits on the frame, then moves back to the image when it arrives.",
     "Thumbnails, chips and the image show a focus ring on keyboard focus. With reduced motion, the loading frames stop pulsing.",
   ],

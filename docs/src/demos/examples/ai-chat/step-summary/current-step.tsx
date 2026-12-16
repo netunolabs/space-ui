@@ -6,10 +6,10 @@ import { WorkRow } from "@/components/ui/ai-chat/work-row"
 import { Button } from "@/components/ui/button"
 
 const variations = [
-  "fundo vermelho com laço",
-  "mesa posta de Natal",
-  "close no frasco do sérum",
-  "embalagem aberta na cama",
+  "red background with a bow",
+  "table set for the holidays",
+  "close-up of the serum bottle",
+  "open package on the bed",
 ]
 
 type Batch = { id: number; made: number; stepStartedAt: number }
@@ -44,16 +44,16 @@ export default function StepsSummaryCurrentStep() {
         status={running ? "running" : "done"}
         segments={[
           {
-            verb: { running: "Gerando", done: "Gerou" },
-            object: `${variations.length} variações do criativo`,
+            verb: { running: "Generating", done: "Generated" },
+            object: `${variations.length} variations of the creative`,
           },
         ]}
         current={
           running
             ? {
                 icon: IconSparkles,
-                verb: "Gerando",
-                object: `variação ${batch.made + 1} de ${variations.length}`,
+                verb: "Generating",
+                object: `variation ${batch.made + 1} of ${variations.length}`,
                 startedAt: batch.stepStartedAt,
               }
             : undefined
@@ -64,7 +64,7 @@ export default function StepsSummaryCurrentStep() {
             <WorkRow
               key={variation}
               icon={IconPhoto}
-              verb="Gerou a variação"
+              verb="Generated variation"
               object={variation}
               duration={3}
             />
@@ -77,7 +77,7 @@ export default function StepsSummaryCurrentStep() {
         focusableWhenDisabled
         onClick={() => setBatch(newBatch(batch.id + 1))}
       >
-        Gerar outra leva
+        Generate another batch
       </Button>
     </div>
   )

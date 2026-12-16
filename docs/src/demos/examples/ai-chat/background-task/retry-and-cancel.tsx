@@ -23,18 +23,18 @@ function ExportTask({
     return (
       <BackgroundTask
         status="queued"
-        verb="Na fila:"
-        object="relatório de novembro"
-        meta="começa depois do vídeo do Sérum C"
+        verb="Queued:"
+        object="November report"
+        meta="starts after the Serum C video"
         onCancel={cancel}
       />
     )
   if (status === "running")
     return (
       <BackgroundTask
-        verb="Exportando"
-        object="o relatório de novembro"
-        meta="sem previsão"
+        verb="Exporting"
+        object="the November report"
+        meta="no estimate"
         progress={{}}
         onCancel={cancel}
       />
@@ -42,10 +42,10 @@ function ExportTask({
   return (
     <BackgroundTask
       status={status}
-      verb="Exportar"
-      object="o relatório de novembro"
+      verb="Export"
+      object="the November report"
       meta={
-        status === "failed" ? "a planilha passou de 10 mil linhas" : undefined
+        status === "failed" ? "the spreadsheet went over 10K rows" : undefined
       }
       onRetry={() => onChange("queued")}
     />
@@ -70,7 +70,7 @@ export default function BackgroundTaskRetryAndCancel() {
         className="justify-self-start"
         onClick={() => setStatus("failed")}
       >
-        Voltar à falha
+        Back to the failure
       </Button>
     </div>
   )

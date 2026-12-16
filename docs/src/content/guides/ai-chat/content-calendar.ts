@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "conflict",
       title: "A time conflict",
       description:
-        "`conflict: true` puts a warning on the post, and the `conflict` prop adds a note under the week with your fix in `resolveLabel` and Manter. Here both clear the flag, and so does moving the post, through `onMove`.",
+        "`conflict: true` puts a warning on the post, and the `conflict` prop adds a note under the week with your fix in `resolveLabel` and Keep. Here both clear the flag, and so does moving the post, through `onMove`.",
     },
     {
       id: "post-details",
       title: "Opening a post",
       description:
-        "Clicking a post opens its details under the week: the image, the caption, who proposed it and the actions you pass. With `openPostId` in your state, the agent's reply can open the carousel too. `onPreview` and `onReschedule` become requests to the agent here, and Tirar do plano removes the post.",
+        "Clicking a post opens its details under the week: the image, the caption, who proposed it and the actions you pass. With `openPostId` in your state, the agent's reply can open the carousel too. `onPreview` and `onReschedule` become requests to the agent here, and Remove from the plan removes the post.",
     },
     {
       id: "add-posts",
@@ -24,7 +24,7 @@ export const guide: Guide = {
       id: "side-panel",
       title: "In a side panel",
       description:
-        "Below 640px of container the week becomes a list of the days with posts, and Aprovar todos moves to the bottom. After the click it reads Aprovação pedida until your request ends and every post is `approved`; then a label in its place says how many were scheduled. `approvalRequested` is in your state, so a failed request sets it back to `false` and Aprovar todos returns.",
+        "Below 640px of container the week becomes a list of the days with posts, and Approve all moves to the bottom. After the click it reads Approval requested until your request ends and every post is `approved`; then a label in its place says how many were scheduled. `approvalRequested` is in your state, so a failed request sets it back to `false` and Approve all returns.",
     },
   ],
   api: [
@@ -74,8 +74,7 @@ export const guide: Guide = {
         {
           name: "onViewChange",
           type: "(view: ContentCalendarView) => void",
-          description:
-            "Runs when the person switches between Semana and Lista.",
+          description: "Runs when the person switches between Week and List.",
         },
         {
           name: "openPostId",
@@ -104,13 +103,13 @@ export const guide: Guide = {
           name: "onApproveAll",
           type: "() => void",
           description:
-            "Adds Aprovar todos while any post is proposed. Clicking it turns the button into Aprovação pedida, off.",
+            "Adds Approve all while any post is proposed. Clicking it turns the button into Approval requested, off.",
         },
         {
           name: "approvalRequested",
           type: "boolean",
           description:
-            "Whether the approval was requested, when you control it. Set it to `true` in `onApproveAll` and back to `false` if the approval fails, so Aprovar todos comes back.",
+            "Whether the approval was requested, when you control it. Set it to `true` in `onApproveAll` and back to `false` if the approval fails, so Approve all comes back.",
         },
         {
           name: "defaultApprovalRequested",
@@ -127,18 +126,18 @@ export const guide: Guide = {
         {
           name: "onPreview",
           type: "(post: CalendarPost) => void",
-          description: "Adds Abrir prévia to the open post.",
+          description: "Adds Open preview to the open post.",
         },
         {
           name: "onReschedule",
           type: "(post: CalendarPost) => void",
-          description: "Adds Mudar horário to the open post.",
+          description: "Adds Change time to the open post.",
         },
         {
           name: "onRemove",
           type: "(post: CalendarPost) => void",
           description:
-            "Adds Tirar do plano to the open post. The post leaves the week at once; remove it from `posts`.",
+            "Adds Remove from the plan to the open post. The post leaves the week at once; remove it from `posts`.",
         },
         {
           name: "onAddPost",
@@ -189,7 +188,7 @@ export const guide: Guide = {
           name: "title",
           type: "string",
           required: true,
-          description: "What the post is, such as Carrossel Kit Natal.",
+          description: "What the post is, such as Holiday Kit carousel.",
         },
         {
           name: "status",
@@ -251,8 +250,8 @@ export const guide: Guide = {
         {
           name: "resolveLabel",
           type: "string",
-          default: '"Resolver"',
-          description: "The text of the fix button, such as Mover para 19:30.",
+          default: '"Resolve"',
+          description: "The text of the fix button, such as Move to 19:30.",
         },
         {
           name: "onResolve",
@@ -262,18 +261,18 @@ export const guide: Guide = {
         {
           name: "onKeep",
           type: "() => void",
-          description: "Adds Manter, to keep both posts as they are.",
+          description: "Adds Keep, to keep both posts as they are.",
         },
       ],
     },
   ],
   accessibility: [
-    'The week is a table named after its dates, such as "Semana de 14 a 20 dez", with a column header for each day. Semana and Lista are a segmented control named "Visualização".',
-    'Each post is a button whose name says it all: "Instagram, quinta, 17, 18:00, Carrossel Kit Natal, proposto", with ", conflito de horário" when it clashes. What was already scheduled is text for screen readers, not a button.',
+    'The week is a table named after its dates, such as "Week of Dec 14 – 20", with a column header for each day. Week and List are a segmented control named "View".',
+    'Each post is a button whose name says it all: "Instagram, Thursday, 17, 18:00, Holiday Kit carousel, proposed", with ", time conflict" when it clashes. What was already scheduled is text for screen readers, not a button.',
     "A proposed post describes its keys: ← and → change the day, ↑ and ↓ change the time by 30 minutes. The focus stays on the post and a live region announces the new day and time. Dragging with the mouse does the same.",
     "An open post has `aria-expanded` and points to its details with `aria-controls`. Escape closes them and returns the focus to the post.",
-    'Removing a post announces "Carrossel Kit Natal saiu do plano" and moves the focus to the plan\'s title.',
-    'The "+" of an empty day is named after it, such as "Adicionar post em sex 18", and Tab reaches it while it is hidden. When your app adds the post, the focus moves to it.',
-    "Aprovação pedida stays in the tab order while it is off. When every post is approved, the focus moves to the label that replaces it.",
+    'Removing a post announces "Holiday Kit carousel left the plan" and moves the focus to the plan\'s title.',
+    'The "+" of an empty day is named after it, such as "Add post on Fri 18", and Tab reaches it while it is hidden. When your app adds the post, the focus moves to it.',
+    "Approval requested stays in the tab order while it is off. When every post is approved, the focus moves to the label that replaces it.",
   ],
 }

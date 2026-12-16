@@ -5,13 +5,13 @@ import { NextStepSuggestions } from "@/components/ui/ai-chat/next-step-suggestio
 import { Button } from "@/components/ui/button"
 
 const answer =
-  "Os comentários de ontem falam mais de preço do que de entrega. Separei os 12 que pedem desconto e os 4 que reclamam do prazo."
+  "Yesterday's comments talk more about price than delivery. I set aside the 12 that ask for a discount and the 4 that complain about delivery time."
 
 const nextSteps = [
-  "Responder os 4 sobre o prazo",
-  "Criar um cupom de 10%",
-  "Ver os comentários por post",
-  "Exportar a lista",
+  "Reply to the 4 about delivery time",
+  "Create a 10% coupon",
+  "See the comments by post",
+  "Export the list",
 ]
 
 export default function NextStepSuggestionsAfterStreaming() {
@@ -29,8 +29,8 @@ export default function NextStepSuggestionsAfterStreaming() {
   return (
     <div className="flex w-full max-w-xl flex-col items-start gap-4">
       <div className="w-full">
-        <AgentMessage agentName="Atendimento" streaming={streaming}>
-          <p>{streaming ? "Lendo os comentários de ontem…" : answer}</p>
+        <AgentMessage agentName="Support" streaming={streaming}>
+          <p>{streaming ? "Reading yesterday's comments…" : answer}</p>
         </AgentMessage>
         <NextStepSuggestions
           key={turn}
@@ -45,7 +45,7 @@ export default function NextStepSuggestionsAfterStreaming() {
         focusableWhenDisabled
         onClick={askAgain}
       >
-        Analisar de novo
+        Analyze again
       </Button>
     </div>
   )

@@ -9,22 +9,22 @@ import {
 } from "@/components/ui/ai-chat/file-preview"
 
 const campaigns: { name: string; spend: number; conversions: number }[] = [
-  { name: "Natal 2026 · Remarketing", spend: 2310, conversions: 142 },
-  { name: "Natal 2026 · Lookalike", spend: 3480, conversions: 131 },
-  { name: "Natal 2026 · Interesses", spend: 2630.37, conversions: 87 },
+  { name: "Holiday 2026 · Remarketing", spend: 2310, conversions: 142 },
+  { name: "Holiday 2026 · Lookalike", spend: 3480, conversions: 131 },
+  { name: "Holiday 2026 · Interests", spend: 2630.37, conversions: 87 },
   { name: "Black Friday · Remarketing", spend: 4120.5, conversions: 268 },
   { name: "Black Friday · Lookalike", spend: 5890, conversions: 301 },
-  { name: "Black Friday · Vídeo", spend: 1980.4, conversions: 64 },
-  { name: "Sempre ativa · Marca", spend: 1240, conversions: 22 },
-  { name: "Sempre ativa · Catálogo", spend: 3365.8, conversions: 198 },
-  { name: "Lançamento sérum", spend: 2750, conversions: 117 },
-  { name: "Dia do Cliente", spend: 890.1, conversions: 41 },
+  { name: "Black Friday · Video", spend: 1980.4, conversions: 64 },
+  { name: "Always on · Brand", spend: 1240, conversions: 22 },
+  { name: "Always on · Catalog", spend: 3365.8, conversions: 198 },
+  { name: "Serum launch", spend: 2750, conversions: 117 },
+  { name: "Customer Day", spend: 890.1, conversions: 41 },
 ]
 
 const columns = [
-  { label: "Campanha" },
-  { label: "Gasto", numeric: true },
-  { label: "Conversões", numeric: true },
+  { label: "Campaign" },
+  { label: "Spend", numeric: true },
+  { label: "Conversions", numeric: true },
 ]
 
 const rows = campaigns.map((row) => [
@@ -34,25 +34,22 @@ const rows = campaigns.map((row) => [
 ])
 
 const csv = [
-  "Campanha;Gasto;Conversões",
-  ...campaigns.map(
-    (row) =>
-      `${row.name};${String(row.spend).replace(".", ",")};${row.conversions}`,
-  ),
+  "Campaign,Spend,Conversions",
+  ...campaigns.map((row) => `${row.name},${row.spend},${row.conversions}`),
 ].join("\n")
 
 export default function FilePreviewDemo() {
   return (
     <div className="h-[340px] w-full max-w-md overflow-hidden rounded-xl border">
       <FilePreview
-        name="relatorio-novembro.xlsx"
+        name="november-report.xlsx"
         copyText={csv}
         note={
           <>
-            Mostrando {campaigns.length} de {formatNumber(1482)} linhas · gerado
-            pela
-            <AgentAvatar hue="marte" size={14} />
-            Exportação de dados
+            Showing {campaigns.length} of {formatNumber(1482)} rows · generated
+            by
+            <AgentAvatar hue="mars" size={14} />
+            Data export
           </>
         }
       >

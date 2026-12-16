@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "topic-to-post",
       title: "From topic to post",
       description:
-        "Criar post turns into Pedido enviado at once and calls `onCreatePost`. When your post is ready, set `post` on the idea: the actions give way to a link to it, with the scheduled time, and `onOpenPost` opens it, here in a dialog.",
+        "Create post turns into Request sent at once and calls `onCreatePost`. When your post is ready, set `post` on the idea: the actions give way to a link to it, with the scheduled time, and `onOpenPost` opens it, here in a dialog.",
     },
     {
       id: "more-topics",
@@ -44,7 +44,7 @@ export const guide: Guide = {
           name: "onCreatePost",
           type: "(idea: ContentIdea) => void",
           description:
-            "Runs on Criar post, to start the post request with the topic attached. The button then reads Pedido enviado and turns off.",
+            "Runs on Create post, to start the post request with the topic attached. The button then reads Request sent and turns off.",
         },
         {
           name: "onSavedChange",
@@ -55,7 +55,7 @@ export const guide: Guide = {
         {
           name: "onDiscardedChange",
           type: "(idea: ContentIdea, discarded: boolean) => void",
-          description: "Runs on Descartar, and on Desfazer with `false`.",
+          description: "Runs on Discard, and on Undo with `false`.",
         },
         {
           name: "onOpenPost",
@@ -98,16 +98,16 @@ export const guide: Guide = {
           description:
             "How well the topic fits the brand, as three dots and a word.",
           values: [
-            { name: "high", description: "Aderência alta, three dots." },
-            { name: "medium", description: "Aderência média, two dots." },
-            { name: "low", description: "Aderência baixa, one dot." },
+            { name: "high", description: "Strong fit, three dots." },
+            { name: "medium", description: "Medium fit, two dots." },
+            { name: "low", description: "Weak fit, one dot." },
           ],
         },
         {
           name: "cooling",
           type: "string",
           description:
-            'A topic losing steam, with a falling arrow: "Em queda desde ontem: buscas caíram 28%".',
+            'A topic losing steam, with a falling arrow: "Falling since yesterday: searches down 28%".',
         },
         {
           name: "saved",
@@ -119,7 +119,7 @@ export const guide: Guide = {
           name: "discarded",
           type: "boolean",
           description:
-            "Discarded, when your app holds it: the row shrinks to the struck title and Desfazer.",
+            "Discarded, when your app holds it: the row shrinks to the struck title and Undo.",
         },
         {
           name: "postRequested",
@@ -131,7 +131,7 @@ export const guide: Guide = {
           name: "post",
           type: "{ title: string; scheduledAt?: DateInput }",
           description:
-            'The post that came from the topic. The actions give way to "Virou o post", its title as a link and, with `scheduledAt`, when it goes out.',
+            'The post that came from the topic. The actions give way to "Became the post", its title as a link and, with `scheduledAt`, when it goes out.',
         },
       ],
     },
@@ -143,7 +143,7 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           required: true,
-          description: "The fact, short, such as `buscas +340% em 7 dias`.",
+          description: "The fact, short, such as `searches +340% in 7 days`.",
         },
         {
           name: "icon",
@@ -161,10 +161,10 @@ export const guide: Guide = {
   ],
   accessibility: [
     "The topics are an `<ol>`, so screen readers say the position of each one. The number you see is hidden from them, so it is not read twice.",
-    'Every button carries the topic in its name, such as "Criar post sobre Presentes de última hora" and "Descartar pauta Presentes de última hora".',
-    'Salvar pauta is a toggle button with `aria-pressed`. Its name stays "Salvar pauta …" while the visible text changes to Salva.',
-    "Pedido enviado stays in the tab order while it is off. When `post` arrives, the focus moves from it to the link that takes its place.",
-    "Discarding moves the focus to Desfazer in the row that took its place, and Desfazer brings it back to Descartar.",
-    'The fit is read as text, such as "Aderência alta", and the dots are hidden. A source number reads as "fonte 1".',
+    'Every button carries the topic in its name, such as "Create post about Last-minute gifts" and "Discard idea Last-minute gifts".',
+    'Save idea is a toggle button with `aria-pressed`. Its name stays "Save idea …" while the visible text changes to Saved.',
+    "Request sent stays in the tab order while it is off. When `post` arrives, the focus moves from it to the link that takes its place.",
+    "Discarding moves the focus to Undo in the row that took its place, and Undo brings it back to Discard.",
+    'The fit is read as text, such as "Strong fit", and the dots are hidden. A source number reads as "source 1".',
   ],
 }

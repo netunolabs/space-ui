@@ -7,10 +7,10 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "./field"
 import { Input, InputClear, InputGroup } from "./input"
 
 const meta = {
-  title: "Componentes/Input",
+  title: "Components/Input",
   component: Input,
   tags: ["autodocs"],
-  args: { placeholder: "Nome da campanha", "aria-label": "Nome da campanha" },
+  args: { placeholder: "Campaign name", "aria-label": "Campaign name" },
   decorators: [(Story) => <div className="w-80">{Story()}</div>],
 } satisfies Meta<typeof Input>
 
@@ -22,21 +22,21 @@ export const Default: Story = {}
 export const WithField: Story = {
   render: () => (
     <Field>
-      <FieldLabel>Nome da campanha</FieldLabel>
+      <FieldLabel>Campaign name</FieldLabel>
       <Input placeholder="Black Friday 2026" />
-      <FieldDescription>Aparece só para a sua equipe.</FieldDescription>
+      <FieldDescription>Shown only to your team.</FieldDescription>
     </Field>
   ),
 }
 
 export const Controlled: Story = {
   render: function Controlled() {
-    const [value, setValue] = React.useState("Lançamento Aurora")
+    const [value, setValue] = React.useState("Aurora launch")
     const [reason, setReason] = React.useState("—")
     return (
       <div className="flex flex-col gap-2">
         <Field>
-          <FieldLabel>Nome da campanha</FieldLabel>
+          <FieldLabel>Campaign name</FieldLabel>
           <InputGroup>
             <Input
               value={value}
@@ -45,11 +45,11 @@ export const Controlled: Story = {
                 setReason(details.reason)
               }}
             />
-            <InputClear aria-label="Limpar nome" />
+            <InputClear aria-label="Clear name" />
           </InputGroup>
         </Field>
         <p className="text-sm text-muted-foreground">
-          Valor: <code>{value || "(vazio)"}</code> · motivo:{" "}
+          Value: <code>{value || "(empty)"}</code> · reason:{" "}
           <code>{reason}</code>
         </p>
       </div>
@@ -63,10 +63,10 @@ export const SearchWithClear: Story = {
       <IconSearch aria-hidden="true" />
       <Input
         type="search"
-        placeholder="Buscar posts"
-        aria-label="Buscar posts"
+        placeholder="Search posts"
+        aria-label="Search posts"
       />
-      <InputClear aria-label="Limpar busca" />
+      <InputClear aria-label="Clear search" />
     </InputGroup>
   ),
 }
@@ -77,7 +77,7 @@ export const ReadOnly: Story = {
   args: { readOnly: true, defaultValue: "ID: cmp_0142" },
 }
 
-/* Envie vazio ou com um e-mail inválido: o erro aparece e o foco volta ao campo. */
+/* Submit it empty or with an invalid email: the error shows and focus goes back to the field. */
 export const NativeValidation: Story = {
   render: function NativeValidation() {
     const [sent, setSent] = React.useState<string | null>(null)
@@ -90,17 +90,17 @@ export const NativeValidation: Story = {
         }}
       >
         <Field name="email">
-          <FieldLabel>E-mail para o relatório</FieldLabel>
-          <Input type="email" required placeholder="time@example.com" />
-          <FieldError match="valueMissing">Informe um e-mail.</FieldError>
+          <FieldLabel>Email for the report</FieldLabel>
+          <Input type="email" required placeholder="team@example.com" />
+          <FieldError match="valueMissing">Enter an email.</FieldError>
           <FieldError match="typeMismatch">
-            Use um e-mail como time@example.com.
+            Use an email such as team@example.com.
           </FieldError>
         </Field>
         <Button type="submit" className="self-start">
-          Agendar relatório
+          Schedule report
         </Button>
-        {sent && <p className="text-sm">Enviado: {sent}</p>}
+        {sent && <p className="text-sm">Sent: {sent}</p>}
       </form>
     )
   },
@@ -109,9 +109,9 @@ export const NativeValidation: Story = {
 export const InvalidFromServer: Story = {
   render: () => (
     <Field invalid>
-      <FieldLabel>Nome da campanha</FieldLabel>
+      <FieldLabel>Campaign name</FieldLabel>
       <Input defaultValue="Black Friday" />
-      <FieldError match>Já existe uma campanha com esse nome.</FieldError>
+      <FieldError match>There is already a campaign with this name.</FieldError>
     </Field>
   ),
 }

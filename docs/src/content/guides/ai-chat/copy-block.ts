@@ -24,7 +24,7 @@ export const guide: Guide = {
       id: "shared-wrap",
       title: "One wrap choice for every link",
       description:
-        '`variant="code"` sets links in mono on a single line, scrolling sideways, with a "Quebrar linhas" toggle. `wrap` and `onWrapChange` move that choice to your app: here both links wrap together.',
+        '`variant="code"` sets links in mono on a single line, scrolling sideways, with a "Wrap lines" toggle. `wrap` and `onWrapChange` move that choice to your app: here both links wrap together.',
     },
   ],
   api: [
@@ -43,7 +43,7 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           description:
-            'What it is, at the top left: "Legenda", "Hashtags", "Link com UTM", "Roteiro". Without it, there is no header and the copy button floats in the corner.',
+            'What it is, at the top left: "Caption", "Hashtags", "UTM link", "Script". Without it, there is no header and the copy button floats in the corner.',
         },
         {
           name: "variant",
@@ -59,7 +59,7 @@ export const guide: Guide = {
             {
               name: "code",
               description:
-                'Mono on a single line that scrolls sideways, with the "Quebrar linhas" toggle. For links, UTM parameters and code.',
+                'Mono on a single line that scrolls sideways, with the "Wrap lines" toggle. For links, UTM parameters and code.',
             },
           ],
         },
@@ -67,13 +67,13 @@ export const guide: Guide = {
           name: "limit",
           type: "number",
           description:
-            'The platform\'s character limit. It shows a counter such as "98/2.200", which turns red with "passou 33" past the limit.',
+            'The platform\'s character limit. It shows a counter such as "98/2,200", which turns red with "over by 33" past the limit.',
         },
         {
           name: "wrap",
           type: "boolean",
           description:
-            'Whether a `code` block wraps its lines. Pass it with `onWrapChange` to control the "Quebrar linhas" toggle.',
+            'Whether a `code` block wraps its lines. Pass it with `onWrapChange` to control the "Wrap lines" toggle.',
         },
         {
           name: "defaultWrap",
@@ -85,14 +85,14 @@ export const guide: Guide = {
         {
           name: "onWrapChange",
           type: "(wrap: boolean) => void",
-          description: 'Runs when "Quebrar linhas" is pressed.',
+          description: 'Runs when "Wrap lines" is pressed.',
         },
         {
           name: "announcement",
           type: "string",
-          default: '"Copiado"',
+          default: '"Copied"',
           description:
-            'What screen readers hear after copying, such as "Legenda copiada".',
+            'What screen readers hear after copying, such as "Caption copied".',
         },
         {
           name: "onCopy",
@@ -104,10 +104,10 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The copy button is named "Copiar". After a copy it is named "Copiado" with a check for 2 seconds, and screen readers hear the `announcement`; a failure reads "Não deu para copiar".',
-    'When the text scrolls, its box becomes a `region` with a Tab stop, named after the label, such as "Roteiro, role para ler", so the keyboard can scroll it. A block that fits adds no Tab stop.',
-    'Screen readers hear the counter as words, "313 de 280 caracteres, passou 33", instead of the visual "313/280".',
-    '"Quebrar linhas" is a toggle button that reports its state with `aria-pressed`.',
+    'The copy button is named "Copy". After a copy it is named "Copied" with a check for 2 seconds, and screen readers hear the `announcement`; a failure reads "Couldn\'t copy".',
+    'When the text scrolls, its box becomes a `region` with a Tab stop, named after the label, such as "Script, scroll to read", so the keyboard can scroll it. A block that fits adds no Tab stop.',
+    'Screen readers hear the counter as words, "313 of 280 characters, over by 33", instead of the visual "313/280".',
+    '"Wrap lines" is a toggle button that reports its state with `aria-pressed`.',
     "The header is left out of a selection, so copying by hand takes only the text.",
     "The fade at the end of a scrolling block turns off its transition when the system asks for reduced motion.",
   ],

@@ -9,8 +9,8 @@ type Mention = { id: string; kind: MentionKind; label: string }
 
 const attached: Mention[] = [
   { id: "black-friday", kind: "campaign", label: "Black Friday 2026" },
-  { id: "tabela", kind: "file", label: "tabela-de-precos.pdf" },
-  { id: "analista", kind: "agent", label: "Analista de dados" },
+  { id: "prices", kind: "file", label: "price-list.pdf" },
+  { id: "analyst", kind: "agent", label: "Data analyst" },
 ]
 
 export default function MentionPillInComposer() {
@@ -56,8 +56,8 @@ export default function MentionPillInComposer() {
       ))}
       <input
         ref={field}
-        aria-label="Mensagem para o Analista de dados"
-        placeholder="Escreva o pedido…"
+        aria-label="Message to Data analyst"
+        placeholder="Write the request…"
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         onKeyDown={selectLast}

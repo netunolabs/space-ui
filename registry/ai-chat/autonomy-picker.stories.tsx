@@ -4,16 +4,16 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { AutonomyPicker } from "./autonomy-picker"
 
 const meta = {
-  title: "AI Chat/Composer/Seletor de autonomia",
+  title: "AI Chat/Composer/Autonomy picker",
   component: AutonomyPicker,
   tags: ["autodocs"],
   args: {
-    agentName: "a Mídia paga",
+    agentName: "Paid media",
     dailyLimit: 500,
     presentation: "popover",
     onValueChange: fn(),
   },
-  /* O seletor mora à direita do rodapé do composer; o espaço acima é do menu e do tooltip. */
+  /* The picker lives on the right of the composer footer; the space above is for the menu and the tooltip. */
   render: (args) => (
     <div className="flex w-85 justify-end px-2 pt-64 pb-3">
       <AutonomyPicker {...args} />
@@ -26,14 +26,14 @@ type Story = StoryObj<typeof meta>
 
 const page = () => within(document.body)
 
-/* O foco descansa no próprio diálogo: a captura sai sem anel, como no protótipo. */
+/* The focus rests on the dialog itself: the screenshot comes out without a ring. */
 const rest = (element: HTMLElement) => element.focus()
 
 export const AsksApproval: Story = {
-  name: "Pede aprovação (padrão)",
+  name: "Asks for approval (default)",
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Autonomia: pede aprovação",
+      name: "Autonomy: asks for approval",
     })
     await expect(trigger.getBoundingClientRect().height).toBe(24)
     await expect(trigger).toHaveAttribute("aria-haspopup", "menu")
@@ -41,25 +41,25 @@ export const AsksApproval: Story = {
     const menu = await page().findByRole("menu")
     await waitFor(() =>
       expect(
-        within(menu).getByText("O que o agente pode fazer sozinho"),
+        within(menu).getByText("What the agent can do on its own"),
       ).toBeVisible(),
     )
     const options = within(menu).getAllByRole("menuitemradio")
     await expect(options).toHaveLength(3)
     await expect(options[0]).toHaveAttribute("aria-checked", "true")
     await expect(options[0]).toHaveTextContent(
-      "Pergunta antes de publicar, responder ou gastar",
+      "Asks before it publishes, replies or spends",
     )
     await expect(options[2]).toHaveAttribute("aria-checked", "false")
   },
 }
 
-/* Escolher pelo teclado: a seta desce, Enter escolhe e o foco volta ao gatilho. */
+/* Picking by keyboard: the down arrow moves, Enter picks and the focus returns to the trigger. */
 export const RepliesAlone: Story = {
-  name: "Responde comentários sozinho",
+  name: "Replies to comments on its own",
   play: async ({ args, canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Autonomia: pede aprovação",
+      name: "Autonomy: asks for approval",
     })
     trigger.focus()
     await userEvent.keyboard("{Enter}")
@@ -70,33 +70,33 @@ export const RepliesAlone: Story = {
     await userEvent.keyboard("{ArrowDown}{Enter}")
     await expect(args.onValueChange).toHaveBeenCalledWith("reply")
     const changed = canvas.getByRole("button", {
-      name: "Autonomia: responde sozinho",
+      name: "Autonomy: replies on its own",
     })
     await waitFor(() => expect(changed).toHaveFocus())
-    await expect(changed).toHaveTextContent("Responde sozinho")
+    await expect(changed).toHaveTextContent("Replies on its own")
     changed.blur()
   },
 }
 
-/* Passar a agir sozinho pede confirmação; confirmado, o gatilho fica âmbar com o alerta. */
+/* Switching to acting on its own asks for confirmation; once confirmed, the trigger turns amber with the alert. */
 export const ActsAlone: Story = {
-  name: "Age sozinho (aviso)",
+  name: "Acts on its own (warning)",
   play: async ({ args, canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Autonomia: pede aprovação" }),
+      canvas.getByRole("button", { name: "Autonomy: asks for approval" }),
     )
     await userEvent.click(
-      await page().findByRole("menuitemradio", { name: /Age sozinho/ }),
+      await page().findByRole("menuitemradio", { name: /Acts on its own/ }),
     )
     const dialog = await page().findByRole("alertdialog", {
-      name: "Deixar a Mídia paga agir sem perguntar?",
+      name: "Let Paid media act without asking?",
     })
     await userEvent.click(
-      within(dialog).getByRole("button", { name: "Deixar agir sem perguntar" }),
+      within(dialog).getByRole("button", { name: "Let it act without asking" }),
     )
     await expect(args.onValueChange).toHaveBeenCalledWith("solo")
     const trigger = canvas.getByRole("button", {
-      name: "Autonomia: age sozinho",
+      name: "Autonomy: acts on its own",
     })
     await expect(trigger).toHaveClass("text-status-warning-text")
     await expect(
@@ -114,36 +114,36 @@ export const ActsAlone: Story = {
   },
 }
 
-/* Cancelar mantém o que estava; a confirmação fica aberta na captura. */
+/* Canceling keeps what was there; the confirmation stays open in the screenshot. */
 export const ConfirmActsAlone: Story = {
-  name: "Confirmação antes de agir sozinho",
+  name: "Confirmation before acting on its own",
   play: async ({ args, canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Autonomia: pede aprovação",
+      name: "Autonomy: asks for approval",
     })
     await userEvent.click(trigger)
     await userEvent.click(
-      await page().findByRole("menuitemradio", { name: /Age sozinho/ }),
+      await page().findByRole("menuitemradio", { name: /Acts on its own/ }),
     )
     let dialog = await page().findByRole("alertdialog", {
-      name: "Deixar a Mídia paga agir sem perguntar?",
+      name: "Let Paid media act without asking?",
     })
     await expect(dialog).toHaveTextContent(
-      "Vai publicar e ajustar o orçamento até R$ 500,00 por dia sem perguntar.",
+      "It will publish and adjust the budget up to $500.00 a day without asking.",
     )
     await userEvent.click(
-      within(dialog).getByRole("button", { name: "Cancelar" }),
+      within(dialog).getByRole("button", { name: "Cancel" }),
     )
     await expect(args.onValueChange).not.toHaveBeenCalled()
     await waitFor(() => expect(trigger).toHaveFocus())
     await userEvent.click(trigger)
     await userEvent.click(
-      await page().findByRole("menuitemradio", { name: /Age sozinho/ }),
+      await page().findByRole("menuitemradio", { name: /Acts on its own/ }),
     )
     dialog = await page().findByRole("alertdialog")
     await waitFor(() =>
       expect(
-        within(dialog).getByRole("button", { name: "Cancelar" }),
+        within(dialog).getByRole("button", { name: "Cancel" }),
       ).toHaveFocus(),
     )
     rest(dialog)
@@ -151,21 +151,21 @@ export const ConfirmActsAlone: Story = {
 }
 
 export const Planning: Story = {
-  name: "Travado pelo modo planejamento",
+  name: "Locked by plan mode",
   args: { planning: true },
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Autonomia travada: planejando",
+      name: "Autonomy locked: planning",
     })
     await expect(trigger).toHaveAttribute("aria-disabled", "true")
-    await expect(trigger).toHaveTextContent("Planejando")
+    await expect(trigger).toHaveTextContent("Planning")
     await userEvent.click(trigger)
     await expect(page().queryByRole("menu")).toBeNull()
     await userEvent.tab()
     await userEvent.tab({ shift: true })
     await expect(trigger).toHaveFocus()
     const tip = await page().findByRole("tooltip", {
-      name: "Saia do modo planejamento para mudar",
+      name: "Leave plan mode to change it",
     })
     await waitFor(() => expect(tip).toBeVisible())
     trigger.blur()
@@ -175,15 +175,15 @@ export const Planning: Story = {
 }
 
 export const Disabled: Story = {
-  name: "Desabilitado",
-  args: { disabledReason: "Só quem administra a marca muda isso" },
+  name: "Disabled",
+  args: { disabledReason: "Only brand admins can change this" },
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Autonomia: pede aprovação",
+      name: "Autonomy: asks for approval",
     })
     await expect(trigger).toHaveAttribute("aria-disabled", "true")
     await expect(trigger).toHaveAccessibleDescription(
-      "Só quem administra a marca muda isso",
+      "Only brand admins can change this",
     )
     await userEvent.click(trigger)
     await expect(page().queryByRole("menu")).toBeNull()
@@ -196,9 +196,9 @@ export const Disabled: Story = {
   },
 }
 
-/* No celular o menu sobe do pé da tela; o quadro e a folha têm 360px, a largura do aparelho. */
+/* On a phone the menu slides up from the bottom of the screen; the frame and the sheet are 360px, the device width. */
 export const MobileSheet: Story = {
-  name: "Folha no celular",
+  name: "Sheet on a phone",
   args: {
     presentation: "sheet",
     contentClassName:
@@ -211,7 +211,7 @@ export const MobileSheet: Story = {
   ),
   play: async ({ args, canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Autonomia: pede aprovação",
+      name: "Autonomy: asks for approval",
     })
     await userEvent.click(trigger)
     const menu = await page().findByRole("menu")
@@ -230,7 +230,7 @@ export const MobileSheet: Story = {
     await expect(args.onValueChange).toHaveBeenCalledWith("reply")
     await waitFor(() => expect(page().queryByRole("menu")).toBeNull())
     await userEvent.click(
-      canvas.getByRole("button", { name: "Autonomia: responde sozinho" }),
+      canvas.getByRole("button", { name: "Autonomy: replies on its own" }),
     )
     const sheet = await page().findByRole("menu")
     await waitFor(() =>

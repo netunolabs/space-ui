@@ -11,13 +11,13 @@ export const foundations: ChatEntry[] = [
       "A small planet in the agent's color, from 14 to 40px, with an optional status dot. agentHueStyle paints any parent in the same color.",
     states: [
       "default",
-      "agent colors (Netuno, Maré, Nebulosa, Saturno, Aurora, Marte)",
+      "agent colors (Uranus, Tide, Nebula, Saturn, Aurora, Mars)",
       "sizes from 14 to 40px",
       "with a status dot",
       "inline with the agent's name",
     ],
     example:
-      "The 'Paid media' agent in the Maré color, with a pulsing blue dot while it reads the Christmas Kit campaigns.",
+      "The 'Paid media' agent in the Tide color, with a pulsing blue dot while it reads the Holiday Kit campaigns.",
   },
   {
     slug: "person-avatar",
@@ -26,7 +26,7 @@ export const foundations: ChatEntry[] = [
     registry: "person-avatar",
     priority: "essential",
     description:
-      "The initials of a person or a brand, from 14 to 28px. It takes an agent's tint, the Netuno color, or a square shape for a brand without a logo.",
+      "The initials of a person or a brand, from 14 to 28px. It takes an agent's tint, the default blue, or a square shape for a brand without a logo.",
     states: [
       "default (two initials)",
       "sizes from 14 to 28px",
@@ -36,7 +36,7 @@ export const foundations: ChatEntry[] = [
       "square brand logo fallback",
     ],
     example:
-      "'AR' for Ana Ribeiro next to her request, and a square 'L' for the @lumicosmeticos account.",
+      "'AR' for Ana Ribeiro next to her request, and a square 'L' for the @lumicosmetics account.",
   },
   {
     slug: "icon-box",
@@ -71,7 +71,7 @@ export const foundations: ChatEntry[] = [
       "in the sidebar",
     ],
     example:
-      "An amber dot with a halo next to 'Waiting for your approval' on the Christmas Kit budget request.",
+      "An amber dot with a halo next to 'Waiting for your approval' on the Holiday Kit budget request.",
   },
   {
     slug: "icon-action",
@@ -101,7 +101,7 @@ export const foundations: ChatEntry[] = [
       "action bar",
     ],
     example:
-      "'Copy caption' under the Christmas Kit post, which turns into a check and 'Copied' for 2 seconds.",
+      "'Copy caption' under the Holiday Kit post, which turns into a check and 'Copied' for 2 seconds.",
   },
   {
     slug: "chip",
@@ -120,7 +120,7 @@ export const foundations: ChatEntry[] = [
       "mobile",
     ],
     example:
-      "'Schedule for Friday at 6 pm' and 'See results by audience' under the Christmas Kit report.",
+      "'Schedule for Friday at 18:00' and 'See results by audience' under the Holiday Kit report.",
   },
   {
     slug: "chat-card",
@@ -141,7 +141,7 @@ export const foundations: ChatEntry[] = [
       "content that goes past the card",
     ],
     example:
-      "'Performance' with 'Meta Ads · 3 to 9 Dec' in the header, the Christmas Kit numbers in the body and a copy action on the right.",
+      "'Performance' with 'Meta Ads · Dec 3 – 9' in the header, the Holiday Kit numbers in the body and a copy action on the right.",
   },
   {
     slug: "chat-time",
@@ -150,7 +150,7 @@ export const foundations: ChatEntry[] = [
     registry: "chat-time",
     priority: "essential",
     description:
-      "Times and durations in Brazilian formats: a time element with the full date as its title, durations read in full to screen readers, and a running timer.",
+      "Times and durations: a time element with the full date as its title, durations read in full to screen readers, and a running timer.",
     states: [
       "time",
       "day",
@@ -182,7 +182,7 @@ export const foundations: ChatEntry[] = [
       "with the app's context",
     ],
     example:
-      "'Caption copied' read aloud after the person copies the Christmas Kit caption.",
+      "'Caption copied' read aloud after the person copies the Holiday Kit caption.",
   },
   {
     slug: "request-frame",

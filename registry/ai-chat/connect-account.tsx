@@ -24,7 +24,7 @@ type ConnectBrand = "meta" | "instagram"
 type ConnectPlatform = {
   name: string
   icon: Icon
-  /** A cor da marca no ícone de 20px, o único lugar do chat onde ela aparece. */
+  /** The brand color in the 20px icon, the only place in the chat where it shows. */
   brand?: ConnectBrand
 }
 
@@ -40,24 +40,24 @@ type ConnectAccountProps = Omit<React.ComponentProps<"div">, "title"> & {
   status?: ConnectAccountStatus
   title: React.ReactNode
   description?: React.ReactNode
-  /** "Conectar Meta Ads", "Reconectar", "Dar permissão", "Usar esta conta". */
+  /** "Connect Meta Ads", "Reconnect", "Grant permission", "Use this account". */
   actionLabel: string
   actionIcon?: Icon
-  /** A ação vira um link para uma aba nova, como no pop-up bloqueado. */
+  /** The action becomes a link to a new tab, as with a blocked pop-up. */
   actionHref?: string
-  /** Desliga a ação, mas a deixa no Tab; o título ou a descrição dizem o que falta. */
+  /** Turns the action off but keeps it in the Tab order; the title or description says what is missing. */
   actionDisabled?: boolean
   onAction?: () => void
-  /** "Agora não" por padrão; `null` tira o botão. */
+  /** "Not now" by default; `null` removes the button. */
   dismissLabel?: string | null
   onDismiss?: () => void
-  /** O que aparece enquanto a plataforma responde: "Aguardando o Facebook…". */
+  /** What shows while the platform responds: "Waiting for Facebook…". */
   waitingLabel?: string
-  /** A conta ligada, na linha que fica depois de conectar. */
+  /** The linked account, in the row that stays after connecting. */
   account?: string
-  /** A linha de quem seguiu sem conectar. */
+  /** The row for someone who went on without connecting. */
   dismissedLabel?: React.ReactNode
-  /** O que o leitor de tela ouve ao conectar. */
+  /** What the screen reader hears on connecting. */
   announcement?: string
 }
 
@@ -83,7 +83,7 @@ type ResultRowProps = {
   title: string
 }
 
-/* A linha que fica no lugar do cartão: recebe o foco para o leitor saber o que aconteceu. */
+/* The row that takes the card's place: it gets focus so the screen reader knows what happened. */
 function ResultRow({ ref, icon, tone, children, title }: ResultRowProps) {
   return (
     <div ref={ref} tabIndex={-1} className="outline-none">
@@ -133,13 +133,13 @@ function Actions({
         onClick={onAction}
         render={
           actionHref ? (
-            // biome-ignore lint/a11y/useAnchorContent: o Button põe o rótulo dentro do <a>
+            // biome-ignore lint/a11y/useAnchorContent: Button puts the label inside the <a>
             <a href={actionHref} target="_blank" rel="noreferrer" />
           ) : undefined
         }
       >
         {actionLabel}
-        {actionHref && <span className="sr-only"> (abre numa aba nova)</span>}
+        {actionHref && <span className="sr-only"> (opens in a new tab)</span>}
       </RequestButton>
       {dismissLabel && (
         <RequestButton look="ghost" disabled={busy} onClick={onDismiss}>
@@ -161,7 +161,7 @@ type OutcomeOptions = {
   messages: Partial<Record<ConnectAccountStatus, string>>
 }
 
-/* Cada troca de estado é anunciada; depois da janela da plataforma, o foco volta ao cartão ou à linha. */
+/* Every state change is announced; after the platform window, focus returns to the card or the row. */
 function useOutcome({ status, announce, messages }: OutcomeOptions) {
   const target = React.useRef<HTMLDivElement>(null)
   useChange(status, (next, from) => {
@@ -173,13 +173,13 @@ function useOutcome({ status, announce, messages }: OutcomeOptions) {
   return target
 }
 
-/* Pede acesso a uma plataforma; conectada ou dispensada, vira uma linha e o foco vai para ela. */
+/* Asks for access to a platform; once connected or dismissed, it becomes a row and focus goes to it. */
 function ConnectAccount({
   platform,
   status = "idle",
   title,
   description,
-  dismissLabel = "Agora não",
+  dismissLabel = "Not now",
   account,
   dismissedLabel,
   announcement,
@@ -196,8 +196,8 @@ function ConnectAccount({
 }: ConnectAccountProps) {
   const { announce, region } = useAnnouncer("request-announcer")
   const busy = status === "connecting"
-  const connectedText = `${platform.name} conectado`
-  const skippedText = `Seguindo sem o ${platform.name}`
+  const connectedText = `${platform.name} connected`
+  const skippedText = `Continuing without ${platform.name}`
   const target = useOutcome({
     status,
     announce,

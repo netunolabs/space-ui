@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea"
 export default function IconActionShortcut() {
   const [draft, setDraft] = useState("")
   const [notes, setNotes] = useState([
-    { id: 1, text: "Usar a foto da vitrine no carrossel." },
+    { id: 1, text: "Use the storefront photo in the carousel." },
   ])
 
   const save = () => {
@@ -25,7 +25,7 @@ export default function IconActionShortcut() {
 
   return (
     <div className="grid w-full max-w-md gap-3 text-sm">
-      <ul aria-label="Notas para o agente" className="grid gap-1.5">
+      <ul aria-label="Notes for the agent" className="grid gap-1.5">
         {notes.map((note) => (
           <li key={note.id} className="rounded-lg bg-state-active px-3 py-1.5">
             {note.text}
@@ -34,15 +34,15 @@ export default function IconActionShortcut() {
       </ul>
       <div className="flex items-end gap-1.5 rounded-xl border border-input p-1.5 focus-within:ring-[3px] focus-within:ring-ring">
         <Textarea
-          aria-label="Nova nota"
-          placeholder="Uma nota para o agente"
+          aria-label="New note"
+          placeholder="A note for the agent"
           value={draft}
           onValueChange={setDraft}
           onKeyDown={onKeyDown}
           className="min-h-9 resize-none border-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
         <IconAction
-          label="Salvar nota"
+          label="Save note"
           icon={IconArrowUp}
           shortcut="mod+enter"
           align="end"

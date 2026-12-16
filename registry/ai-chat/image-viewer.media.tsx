@@ -24,21 +24,21 @@ import { formatClock, formatDuration } from "./chat-format"
 import { useImageLoad } from "./image-viewer.state"
 
 type MediaItem = {
-  /** Junto do índice, identifica o item nas listas; sem ele, vale o `src`. */
+  /** Together with the index, identifies the item in lists; without it, `src` is used. */
   id?: string
   src?: string
-  /** Descreve a imagem: vira o `alt` e, sem `caption`, a legenda do visualizador. */
+  /** Describes the image: becomes the `alt` and, without `caption`, the caption in the viewer. */
   alt: string
   caption?: string
-  /** O nome do arquivo, como "foto-kit-natal-1.jpg": o nome da miniatura. */
+  /** The file name, such as "holiday-kit-photo-1.jpg": the name of the thumbnail. */
   name?: string
   kind?: "image" | "video"
   poster?: string
-  /** Segundos do vídeo. */
+  /** Seconds of video. */
   duration?: number
   width?: number
   height?: number
-  /** Ainda chegando (enviando, gerando): mostra o quadro de espera. */
+  /** Still arriving (sending, generating): shows the waiting frame. */
   pending?: boolean
 }
 
@@ -52,7 +52,7 @@ const tile =
 
 function LoadingTile() {
   return (
-    <div role="img" aria-label="Carregando imagem" className={tile}>
+    <div role="img" aria-label="Loading image" className={tile}>
       <Spinner className="size-5" />
     </div>
   )
@@ -62,11 +62,11 @@ function UnavailableTile() {
   return (
     <div
       role="img"
-      aria-label="Imagem indisponível"
+      aria-label="Image unavailable"
       className={cn(tile, "w-auto grid-flow-col px-6")}
     >
       <IconPhotoOff aria-hidden="true" stroke={1.75} className="size-5" />
-      Imagem indisponível
+      Image unavailable
     </div>
   )
 }
@@ -129,7 +129,7 @@ function BarButton({ label, icon: Glyph, onClick }: BarButtonProps) {
 
 type Playback = { playing: boolean; time: number; length: number }
 
-/* O Safari do iPhone não tem `requestFullscreen` no vídeo, só o `webkitEnterFullscreen`. */
+/* Safari on iPhone has no `requestFullscreen` on video, only `webkitEnterFullscreen`. */
 type AppleVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
 
 const fullscreen = (node: AppleVideo | null) => {
@@ -141,11 +141,11 @@ const fullscreen = (node: AppleVideo | null) => {
   try {
     node.webkitEnterFullscreen?.()
   } catch {
-    // Sem metadados, o Safari lança InvalidStateError: o toque fica sem efeito, como a promessa recusada do requestFullscreen.
+    // Without metadata, Safari throws InvalidStateError: the tap has no effect, like the rejected promise of requestFullscreen.
   }
 }
 
-/* O quadro segue a proporção dada dentro do palco (um container de tamanho); sem medidas, 16:9 sem cortar. */
+/* The frame follows the given ratio inside the stage (a size container); without dimensions, 16:9 with no cropping. */
 function ViewerVideo({ item }: { item: MediaItem }) {
   const video = React.useRef<HTMLVideoElement>(null)
   const [muted, setMuted] = React.useState(false)
@@ -207,7 +207,7 @@ function ViewerVideo({ item }: { item: MediaItem }) {
       )}
       <div className="absolute inset-x-0 bottom-0 flex h-8 items-center gap-2.5 bg-media-control px-2.5 text-xs text-white">
         <BarButton
-          label={state.playing ? "Pausar vídeo" : "Tocar vídeo"}
+          label={state.playing ? "Pause video" : "Play video"}
           icon={state.playing ? IconPlayerPauseFilled : IconPlayerPlayFilled}
           onClick={toggle}
         />
@@ -225,19 +225,19 @@ function ViewerVideo({ item }: { item: MediaItem }) {
             <SliderTrack className="relative h-0.75 w-full rounded-full bg-current/30">
               <SliderIndicator className="h-full rounded-full bg-current" />
               <SliderThumb
-                aria-label="Posição do vídeo"
+                aria-label="Video position"
                 className="top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-current has-focus-visible:ring-2 has-focus-visible:ring-ring"
               />
             </SliderTrack>
           </SliderControl>
         </Slider>
         <BarButton
-          label={muted ? "Ligar o som" : "Tirar o som"}
+          label={muted ? "Unmute" : "Mute"}
           icon={muted ? IconVolumeOff : IconVolume}
           onClick={() => setMuted(!muted)}
         />
         <BarButton
-          label="Tela cheia"
+          label="Full screen"
           icon={IconMaximize}
           onClick={() => fullscreen(video.current)}
         />
@@ -246,7 +246,7 @@ function ViewerVideo({ item }: { item: MediaItem }) {
   )
 }
 
-/* O quadro de espera vale para o que ainda chega e para a imagem que ainda carrega. */
+/* The waiting frame covers what is still arriving and the image still loading. */
 function ViewerMedia(props: ImageProps) {
   if (isWaiting(props.item)) return <LoadingTile />
   if (props.item.kind === "video") return <ViewerVideo item={props.item} />

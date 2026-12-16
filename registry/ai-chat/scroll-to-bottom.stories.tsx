@@ -15,7 +15,7 @@ import { UserMessage } from "./user-message"
 import { WorkRow } from "./work-row"
 
 const meta = {
-  title: "AI Chat/Tela/Botão ir para o fim",
+  title: "AI Chat/Screen/Scroll to bottom button",
   component: ScrollToBottom,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
@@ -36,28 +36,28 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 function Say({ children }: { children: React.ReactNode }) {
-  return <AgentMessage agentName="Mídia paga">{children}</AgentMessage>
+  return <AgentMessage agentName="Paid media">{children}</AgentMessage>
 }
 
 function Composer({ working = false }: { working?: boolean }) {
   return (
     <SceneLineComposer
-      label="Mensagem para a Mídia paga"
-      placeholder="Peça algo à Mídia paga…"
+      label="Message to Paid media"
+      placeholder="Ask Paid media for something…"
       working={working}
     />
   )
 }
 
-const label = "Conversa com Mídia paga"
-const jumpName = /^Ir para a mensagem mais recente/
+const label = "Conversation with Paid media"
+const jumpName = /^Go to the latest message/
 
 function gapOf(viewport: HTMLElement) {
   return viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight
 }
 
-/* Guarda as posições da volta ao fim: a suave passa por várias, a reduzida salta. Os dois quadros
-   deixam chegar o último evento de rolagem. */
+/* Records the positions on the way back to the end: the smooth one passes through several, the reduced
+   one jumps. Two frames let the last scroll event in. */
 async function jumpPath(viewport: HTMLElement, jump: () => Promise<void>) {
   const tops: number[] = []
   const record = () => tops.push(viewport.scrollTop)
@@ -73,24 +73,25 @@ async function jumpPath(viewport: HTMLElement, jump: () => Promise<void>) {
 function Creatives() {
   return (
     <>
-      <UserMessage text="Qual criativo do Kit Natal está melhor?" />
+      <UserMessage text="Which Holiday Kit creative is doing better?" />
       <Say>
         <p>
-          O carrossel com a embalagem aberta: CTR de {formatPercent(2.9)} contra{" "}
-          {formatPercent(1.7)} do vídeo, com o mesmo público e a mesma verba.
+          The carousel with the open package: a CTR of {formatPercent(2.9)}{" "}
+          against {formatPercent(1.7)} for the video, with the same audience and
+          the same budget.
         </p>
         <p>
-          Se quiser, passo {formatCurrency(150, { cents: false })}/dia do vídeo
-          para o carrossel.
+          If you want, I'll move {formatCurrency(150, { cents: false })}/day
+          from the video to the carousel.
         </p>
       </Say>
     </>
   )
 }
 
-/* No fim, o botão sai da tela, do Tab e do leitor de tela; rolar para cima o traz de volta. */
+/* At the end, the button leaves the screen, the Tab order and the screen reader; scrolling up brings it back. */
 export const Hidden: Story = {
-  name: "Escondido (no fim)",
+  name: "Hidden (at the end)",
   parameters: { frame: { height: 200 } },
   render: () => (
     <ChatScreen composer={<Composer />}>
@@ -102,7 +103,7 @@ export const Hidden: Story = {
   play: async ({ canvas, canvasElement }) => {
     const viewport = canvas.getByRole("log", { name: label })
     const button = canvasElement.querySelector<HTMLElement>(
-      '[aria-label^="Ir para a mensagem mais recente"]',
+      '[aria-label^="Go to the latest message"]',
     ) as HTMLElement
     await waitFor(() => expect(gapOf(viewport)).toBeLessThanOrEqual(4))
     await expect(button).not.toHaveAttribute("data-visible")
@@ -115,7 +116,7 @@ export const Hidden: Story = {
     viewport.scrollTo({ top: 0 })
     await waitFor(() => expect(button).toBeVisible())
     await expect(
-      canvas.getByRole("button", { name: "Ir para a mensagem mais recente" }),
+      canvas.getByRole("button", { name: "Go to the latest message" }),
     ).toBe(button)
     viewport.scrollTo({ top: viewport.scrollHeight })
     await waitFor(() => expect(button).not.toBeVisible())
@@ -125,19 +126,18 @@ export const Hidden: Story = {
   },
 }
 
-/* Enter ou clique voltam ao fim, rolando suave, e levam o foco para a conversa. */
+/* Enter or a click goes back to the end with a smooth scroll and moves the focus to the conversation. */
 export const Visible: Story = {
-  name: "Visível",
+  name: "Visible",
   render: () => (
     <ChatScreen composer={<Composer />}>
       <ConversationColumn label={label} initialScroll="top">
         <Creatives />
-        <UserMessage text="Pode passar" />
+        <UserMessage text="Go ahead" />
         <Say>
           <p>
-            Pronto. O carrossel agora recebe{" "}
-            {formatCurrency(450, { cents: false })}/dia e o vídeo,{" "}
-            {formatCurrency(150, { cents: false })}/dia.
+            Done. The carousel now gets {formatCurrency(450, { cents: false })}
+            /day and the video, {formatCurrency(150, { cents: false })}/day.
           </p>
         </Say>
       </ConversationColumn>
@@ -146,7 +146,7 @@ export const Visible: Story = {
   play: async ({ canvas, canvasElement }) => {
     const viewport = canvas.getByRole("log", { name: label })
     const button = await canvas.findByRole("button", {
-      name: "Ir para a mensagem mais recente",
+      name: "Go to the latest message",
     })
     await waitFor(() => expect(button).toBeVisible())
     await expect(button).toHaveAttribute("data-slot", "scroll-to-bottom")
@@ -180,34 +180,35 @@ export const Visible: Story = {
 function Analysis() {
   return (
     <>
-      <UserMessage text="Analisa os anúncios de Natal da semana" />
+      <UserMessage text="Analyze this week's holiday ads" />
       <WorkRow
         icon={IconBrandMeta}
-        verb="Leu"
-        object="3 campanhas no Meta Ads"
+        verb="Read"
+        object="3 campaigns on Meta Ads"
       />
       <Say>
         <p>
-          Começando pelo carrossel: é o que mais converte, com custo por compra
-          de {formatCurrency(16.2)}.
+          Starting with the carousel: it converts best, with a cost per purchase
+          of {formatCurrency(16.2)}.
         </p>
         <p>
-          O vídeo gasta mais e vende menos. Ainda estou olhando o público dele.
+          The video spends more and sells less. I'm still looking at its
+          audience.
         </p>
       </Say>
     </>
   )
 }
 
-/* Com o agente escrevendo embaixo, a seta brilha. */
+/* With the agent writing below, the arrow shines. */
 export const Working: Story = {
-  name: "Visível com agente trabalhando (seta com brilho)",
+  name: "Visible with the agent working (shining arrow)",
   render: () => (
     <ChatScreen composer={<Composer working />}>
       <ConversationColumn label={label} initialScroll="top" working>
         <Analysis />
         <div className="flex h-7 items-center px-2">
-          <ShineText>Trabalhando…</ShineText>
+          <ShineText>Working…</ShineText>
         </div>
       </ConversationColumn>
     </ChatScreen>
@@ -222,13 +223,13 @@ export const Working: Story = {
     await expect(getComputedStyle(arrow as Element).animationName).not.toBe(
       "none",
     )
-    await expect(button).toHaveAccessibleName("Ir para a mensagem mais recente")
+    await expect(button).toHaveAccessibleName("Go to the latest message")
   },
 }
 
-/* As linhas que chegam com a conversa solta viram a contagem; a vista não sai do lugar. */
+/* Rows that arrive while the conversation is unpinned become the count; the view stays in place. */
 export const Count: Story = {
-  name: "Com contagem de novas",
+  name: "With a count of new messages",
   render: function Render() {
     const [done, setDone] = React.useState(false)
     React.useEffect(() => {
@@ -241,11 +242,11 @@ export const Count: Story = {
           <Analysis />
           {done && (
             <>
-              <WorkRow icon={IconBrain} verb="Pensou por 5 s" />
+              <WorkRow icon={IconBrain} verb="Thought for 5 s" />
               <Say>
                 <p>
-                  Resumo: escale o carrossel e pause o vídeo de 30 s. Deixei a
-                  proposta pronta para você aprovar.
+                  In short: scale the carousel and pause the 30 s video. I left
+                  the proposal ready for you to approve.
                 </p>
               </Say>
             </>
@@ -257,10 +258,10 @@ export const Count: Story = {
   play: async ({ canvas }) => {
     const viewport = canvas.getByRole("log", { name: label })
     const button = await canvas.findByRole("button", {
-      name: "Ir para a mensagem mais recente, 2 novas",
+      name: "Go to the latest message, 2 new",
     })
     await waitFor(() => expect(button).toBeVisible())
-    await expect(within(button).getByText("2 novas")).toHaveAttribute(
+    await expect(within(button).getByText("2 new")).toHaveAttribute(
       "aria-hidden",
       "true",
     )
@@ -275,8 +276,8 @@ function Standalone(props: React.ComponentProps<typeof ScrollToBottom>) {
       <div className="relative flex-1 p-3">
         <Say>
           <p>
-            O carrossel com a embalagem aberta: CTR de {formatPercent(2.9)}{" "}
-            contra {formatPercent(1.7)} do vídeo.
+            The carousel with the open package: a CTR of {formatPercent(2.9)}{" "}
+            against {formatPercent(1.7)} for the video.
           </p>
         </Say>
         <ScrollToBottom {...props} />
@@ -285,7 +286,7 @@ function Standalone(props: React.ComponentProps<typeof ScrollToBottom>) {
   )
 }
 
-/* Evento sintético não liga o `:hover`: o play confere com o `withHover`, e a captura fica com o visual forçado pelas classes. */
+/* A synthetic event doesn't trigger `:hover`: the play checks with `withHover`, and classes force the look in the shot. */
 export const Hover: Story = {
   name: "Hover",
   parameters: { frame: { height: 180 } },
@@ -294,7 +295,7 @@ export const Hover: Story = {
   ),
   play: async ({ args, canvas }) => {
     const button = canvas.getByRole("button", {
-      name: "Ir para a mensagem mais recente",
+      name: "Go to the latest message",
     })
     const rect = button.getBoundingClientRect()
     const hit = document.elementFromPoint(
@@ -322,14 +323,14 @@ export const Hover: Story = {
   },
 }
 
-/* O Tab chega nele antes do composer, com o anel do kit, e o Enter responde. */
+/* Tab reaches it before the composer, with the kit's ring, and Enter responds. */
 export const Focus: Story = {
-  name: "Foco",
+  name: "Focus",
   parameters: { frame: { height: 180 } },
   render: (args) => <Standalone {...args} />,
   play: async ({ args, canvas }) => {
     const button = canvas.getByRole("button", {
-      name: "Ir para a mensagem mais recente",
+      name: "Go to the latest message",
     })
     const rest = getComputedStyle(button).boxShadow
     await userEvent.tab()

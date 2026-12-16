@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "twelve-hour-form",
       title: "12-hour clock in a form",
       description:
-        'With `locale="en-US"` and `hourCycle={12}` the field shows AM and PM, and still submits a 24-hour time under its `name`. `required` blocks a submit while it is empty.',
+        "`hourCycle={12}` shows AM and PM whatever the `locale`, and the field still submits a 24-hour time under its `name`. `required` blocks a submit while it is empty.",
     },
   ],
   api: [
@@ -48,9 +48,9 @@ export const guide: Guide = {
         {
           name: "locale",
           type: "string",
-          default: '"pt-BR"',
+          default: '"en-US"',
           description:
-            "The language of the separators and of the default clock. The kit sets Brazilian Portuguese, a 24-hour clock.",
+            "The language of the separators and of the AM and PM labels.",
         },
         {
           name: "hourCycle",
@@ -137,7 +137,7 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    "The root is a group named by the `FieldLabel`, or by your `aria-label`. Each segment is a spinbutton with its value and range, named by its unit in the locale's language: `hora` and `minuto` with the kit's pt-BR.",
+    "The root is a group named by the `FieldLabel`, or by your `aria-label`. Each segment is a spinbutton with its value and range, named by its unit in the locale's language: `hour` and `minute` with the kit's en-US.",
     "Typing digits fills a segment and moves to the next one on its own. ArrowUp and ArrowDown step the focused segment and wrap around; ArrowLeft and ArrowRight move between segments.",
     "Tab goes through the segments and then out. Backspace empties a segment, then moves back.",
     "A time outside `min` and `max` sets `aria-invalid` on the segments and turns the border red. Say why in a `FieldError`, since color alone does not tell.",

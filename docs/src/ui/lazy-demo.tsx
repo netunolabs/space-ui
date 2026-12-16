@@ -37,7 +37,7 @@ function DemoError({ error }: { error: Error }) {
 
 type BoundaryProps = { load: DemoLoader; children: ReactNode }
 
-/* Um demo quebrado vira um aviso no lugar dele; trocar de demo (outro `load`) tenta de novo. */
+/* A broken demo becomes a notice in its place; changing demos (another `load`) tries again. */
 class DemoBoundary extends Component<BoundaryProps, { error: Error | null }> {
   state = { error: null as Error | null }
 

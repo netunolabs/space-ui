@@ -20,16 +20,16 @@ import { AGENT, firstWeek, PlanTurn } from "./content-planning.turn"
 
 const agent: AgentProfile = {
   name: AGENT,
-  hue: "saturno",
+  hue: "saturn",
   description:
-    "Planejo e escrevo os posts da Pousada Maré Alta no Instagram e no TikTok. Nada vai ao ar sem a sua aprovação.",
+    "I plan and write the posts for High Tide Inn on Instagram and TikTok. Nothing goes live without your approval.",
 }
 
 const replies = {
   adjusted:
-    "Ajustei o plano com o que você pediu. Ele continua esperando o seu ok logo acima.",
+    "I adjusted the plan with what you asked for. It's still waiting for your OK right above.",
   noted:
-    "Combinado. Levo isso em conta no plano da primeira semana de janeiro.",
+    "Got it. I'll take that into account in the plan for the first week of January.",
 }
 
 function usePlanning() {
@@ -109,7 +109,7 @@ export default function ContentPlanningProduct() {
 
   const adjust = () => {
     planning.adjust()
-    setDraft("Mude no plano: ")
+    setDraft("Change in the plan: ")
     composer.current?.focus()
   }
 
@@ -122,29 +122,29 @@ export default function ContentPlanningProduct() {
 
   return (
     <ChatScreen
-      // A página das docs tem outros chats: fora da tela, o ⌘/Ctrl L fica com o navegador.
+      // The docs page has other chats: off screen, ⌘/Ctrl L stays with the browser.
       pageShortcuts={false}
       header={
         <AgentHeader
           agent={agent}
           status={headerStatus(working, status)}
-          defaultTitle="Posts do Réveillon"
+          defaultTitle="New Year's Eve posts"
         />
       }
       composer={
         <>
           <MessageQueue
             messages={planning.queue}
-            agentName={`o ${AGENT}`}
+            agentName={AGENT}
             onSendNow={planning.sendNow}
             onDelete={planning.drop}
             finalFocus={() => composer.current?.editor()}
           />
           <Composer
             apiRef={composer}
-            label={`Mensagem para ${AGENT}`}
+            label={`Message to ${AGENT}`}
             shortcut={null}
-            placeholder="Peça um post, uma troca de horário ou uma legenda…"
+            placeholder="Ask for a post, a new time or a caption…"
             value={draft}
             onValueChange={setDraft}
             onSubmit={(text, { now }) => send(text, now)}
@@ -152,7 +152,7 @@ export default function ContentPlanningProduct() {
               <SendButton
                 hasDraft={draft.trim() !== ""}
                 working={working}
-                stopHint={`Parar o ${AGENT}`}
+                stopHint={`Stop ${AGENT}`}
                 onSend={() => send(draft)}
                 onStop={planning.stop}
                 onOption={(option) => {
@@ -165,7 +165,7 @@ export default function ContentPlanningProduct() {
       }
     >
       <ConversationColumn
-        label={`Conversa com ${AGENT}`}
+        label={`Conversation with ${AGENT}`}
         apiRef={column}
         initialScroll="top"
         working={working}
@@ -183,7 +183,7 @@ export default function ContentPlanningProduct() {
         <TurnList turns={planning.turns} agent={agent} />
         <WorkingIndicator
           visible={working}
-          announcement={`${AGENT} está trabalhando`}
+          announcement={`${AGENT} is working`}
         />
       </ConversationColumn>
     </ChatScreen>

@@ -9,18 +9,18 @@ import { Button } from "@/components/ui/button"
 const variations: MediaItem[] = [
   {
     src: "/scenery/white-terraces.jpg",
-    alt: "Terraços brancos de calcário refletidos num lago",
-    caption: "Variação 1 do anúncio de verão",
+    alt: "White limestone terraces reflected in a lake",
+    caption: "Summer ad variation 1",
   },
   {
     src: "/scenery/sierra-nevada.jpg",
-    alt: "Cachoeira entre montanhas sob luz dourada",
-    caption: "Variação 2 do anúncio de verão",
+    alt: "Waterfall between mountains in golden light",
+    caption: "Summer ad variation 2",
   },
   {
     src: "/scenery/twilight.jpg",
-    alt: "Céu vermelho do entardecer sobre a floresta",
-    caption: "Variação 3 do anúncio de verão",
+    alt: "Red dusk sky over the forest",
+    caption: "Summer ad variation 3",
   },
 ]
 
@@ -47,13 +47,13 @@ export default function ImageViewerStillArriving() {
           setOpen(true)
         }}
       >
-        Ver as variações
+        View the variations
       </Button>
       <ImageViewer
         items={items}
         open={open}
         onOpenChange={setOpen}
-        title="Variações do anúncio de verão"
+        title="Summer ad variations"
       />
     </>
   )

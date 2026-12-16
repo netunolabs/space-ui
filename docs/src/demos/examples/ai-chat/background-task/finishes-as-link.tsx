@@ -3,17 +3,17 @@ import { useState } from "react"
 import { BackgroundTask } from "@/components/ui/ai-chat/background-task"
 import { Button } from "@/components/ui/button"
 
-const stages = ["imagens", "textos", "revisão"]
+const stages = ["images", "copy", "review"]
 
 const channels = [
-  { value: "netuno", label: "Na Netuno" },
+  { value: "app", label: "No app" },
   { value: "whatsapp", label: "No WhatsApp" },
-  { value: "email", label: "Por e-mail" },
+  { value: "email", label: "By email" },
 ]
 
 export default function BackgroundTaskFinishesAsLink() {
   const [stage, setStage] = useState(1)
-  const [notifyOn, setNotifyOn] = useState(["netuno"])
+  const [notifyOn, setNotifyOn] = useState(["app"])
   const ready = stage > stages.length
 
   return (
@@ -22,16 +22,16 @@ export default function BackgroundTaskFinishesAsLink() {
         <BackgroundTask
           className="w-full"
           status="ready"
-          object="Carrossel de presentes pronto"
-          meta="5 imagens · 1080 × 1350"
-          href="#carrossel-de-presentes"
+          object="Gift carousel ready"
+          meta="5 images · 1080 × 1350"
+          href="#gift-carousel"
         />
       ) : (
         <BackgroundTask
           className="w-full"
-          verb="Gerando"
-          object="o carrossel de presentes"
-          meta={`etapa ${stage} de ${stages.length}: ${stages[stage - 1]}`}
+          verb="Generating"
+          object="the gift carousel"
+          meta={`step ${stage} of ${stages.length}: ${stages[stage - 1]}`}
           progress={{ value: stage, max: stages.length }}
           notifyMenu={{
             channels,
@@ -45,7 +45,7 @@ export default function BackgroundTaskFinishesAsLink() {
         variant="outline"
         onClick={() => setStage((step) => (ready ? 1 : step + 1))}
       >
-        {ready ? "Gerar de novo" : "Próxima etapa"}
+        {ready ? "Generate again" : "Next step"}
       </Button>
     </div>
   )

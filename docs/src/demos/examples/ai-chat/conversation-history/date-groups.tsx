@@ -9,50 +9,50 @@ const now = "2026-12-10T15:00:00-03:00"
 
 const inbox: ConversationSummary[] = [
   {
-    id: "troca",
-    title: "Troca do hidratante",
+    id: "exchange",
+    title: "Moisturizer exchange",
     updatedAt: "2026-12-10T11:20:00-03:00",
   },
   {
-    id: "elogio",
-    title: "Elogio no post do sérum",
+    id: "compliment",
+    title: "Compliment on the serum post",
     updatedAt: "2026-12-10T09:05:00-03:00",
   },
   {
-    id: "cupom",
-    title: "Cupom que não funcionou",
+    id: "coupon",
+    title: "Coupon that didn't work",
     updatedAt: "2026-12-09T17:40:00-03:00",
-    attention: "Aguardando sua resposta",
+    attention: "Waiting for your reply",
   },
   {
-    id: "nordeste",
-    title: "Prazo para o Nordeste",
+    id: "northeast",
+    title: "Delivery time to the Northeast",
     updatedAt: "2026-12-08T14:10:00-03:00",
   },
   {
-    id: "vegano",
-    title: "Dúvida sobre o kit vegano",
+    id: "vegan",
+    title: "Question about the vegan kit",
     updatedAt: "2026-12-06T10:00:00-03:00",
   },
   {
-    id: "atraso",
-    title: "Reclamação de atraso",
+    id: "delay",
+    title: "Complaint about a delay",
     updatedAt: "2026-12-03T16:30:00-03:00",
   },
   {
-    id: "duplicado",
-    title: "Pedido cobrado duas vezes",
+    id: "double-charge",
+    title: "Order charged twice",
     updatedAt: "2026-11-20T13:15:00-03:00",
   },
   {
-    id: "inicio",
-    title: "Primeiras respostas automáticas",
+    id: "start",
+    title: "First automatic replies",
     updatedAt: "2025-10-14T09:00:00-03:00",
   },
 ]
 
 export default function ConversationHistoryDateGroups() {
-  const [currentId, setCurrentId] = useState<string | undefined>("troca")
+  const [currentId, setCurrentId] = useState<string | undefined>("exchange")
   const current = inbox.find(({ id }) => id === currentId)
 
   return (
@@ -60,14 +60,14 @@ export default function ConversationHistoryDateGroups() {
       <ConversationHistory
         conversations={inbox}
         currentId={currentId}
-        agentName="SAC do Instagram"
+        agentName="Instagram support"
         now={now}
         timeZone="America/Sao_Paulo"
         align="start"
         onSelect={setCurrentId}
         onNewConversation={() => setCurrentId(undefined)}
       />
-      <span className="truncate">{current?.title ?? "Nova conversa"}</span>
+      <span className="truncate">{current?.title ?? "New conversation"}</span>
     </div>
   )
 }

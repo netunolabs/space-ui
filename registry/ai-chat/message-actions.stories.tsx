@@ -20,7 +20,7 @@ import { FeedbackThumbs, ResponseFeedback } from "./response-feedback"
 import { UserMessage, UserMessageActions } from "./user-message"
 
 const meta = {
-  title: "AI Chat/Mensagens/Barra de ações da mensagem",
+  title: "AI Chat/Messages/Message action bar",
   component: MessageActions,
   tags: ["autodocs"],
   decorators: [
@@ -38,19 +38,19 @@ type Story = StoryObj<typeof meta>
 const NOW = "2026-12-10T14:40:00-03:00"
 const SENT = "2026-12-10T14:32:00-03:00"
 const REPLY =
-  "Revisei as três legendas. Troquei “pronto para presentear” por “embrulhado para presente” na primeira, que soa mais natural."
-const LINK = "https://example.com/c/kit-natal#m-42"
+  "I reviewed the three captions. I replaced “ready to gift” with “gift-wrapped” in the first one, which sounds more natural."
+const LINK = "https://example.com/c/holiday-kit#m-42"
 const quote = fn()
 const retry = fn()
 
 type ReplyProps = Partial<React.ComponentProps<typeof AgentMessageActions>>
 
-/* Os polegares de verdade (Avaliação da resposta): sem o painel, o "Não gostei" só marca. */
+/* The real thumbs (Response feedback): without the panel, the thumbs down only marks. */
 function Reply(props: ReplyProps) {
   return (
     <ResponseFeedback>
       <AgentMessage
-        agentName="Revisor de textos"
+        agentName="Copy editor"
         actions={
           <AgentMessageActions
             text={REPLY}
@@ -77,37 +77,37 @@ const barOf = (root: HTMLElement) =>
 
 const opacityOf = (node: HTMLElement) => getComputedStyle(node).opacity
 
-/* Fora do hover e do foco a barra some, mas o espaço dela fica: a conversa não pula. */
+/* Outside hover and focus the bar hides, but its space stays: the conversation doesn't jump. */
 export const Hidden: Story = {
-  name: "Escondida",
+  name: "Hidden",
   render: () => <Reply />,
   play: async ({ canvas, canvasElement }) => {
     const bar = barOf(canvasElement)
     await expect(opacityOf(bar)).toBe("0")
     await expect(bar.getBoundingClientRect().height).toBe(24)
     await userEvent.tab()
-    await expect(canvas.getByRole("button", { name: "Copiar" })).toHaveFocus()
+    await expect(canvas.getByRole("button", { name: "Copy" })).toHaveFocus()
     await waitFor(() => expect(opacityOf(bar)).toBe("1"))
     await userEvent.tab({ shift: true })
     await waitFor(() => expect(opacityOf(bar)).toBe("0"))
   },
 }
 
-/* O ponteiro espera 400 ms pela dica; o foco do teclado revela a barra como o hover, e a dica vem embaixo. */
+/* The pointer waits 400 ms for the tooltip; keyboard focus reveals the bar as hover does, and the tooltip comes below. */
 export const OnHover: Story = {
-  name: "Visível no hover ou no foco",
+  name: "Visible on hover or focus",
   render: () => <Reply />,
   play: async ({ canvas, canvasElement }) => {
     const bar = barOf(canvasElement)
-    const copy = canvas.getByRole("button", { name: "Copiar" })
-    /* Até 400 ms depois de um tooltip fechar (o da story anterior), o próximo abre na hora: espera esfriar. */
+    const copy = canvas.getByRole("button", { name: "Copy" })
+    /* Up to 400 ms after a tooltip closes (the previous story's), the next one opens at once: wait for it to cool down. */
     await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull())
     await new Promise((resolve) => setTimeout(resolve, 450))
     const start = performance.now()
     await userEvent.hover(copy)
     await new Promise((resolve) => setTimeout(resolve, 250))
     await expect(screen.queryByRole("tooltip")).toBeNull()
-    const late = await screen.findByRole("tooltip", { name: "Copiar" })
+    const late = await screen.findByRole("tooltip", { name: "Copy" })
     await expect(performance.now() - start).toBeGreaterThanOrEqual(400)
     await expect(late).toHaveAttribute("data-open")
     await userEvent.unhover(copy)
@@ -115,26 +115,26 @@ export const OnHover: Story = {
     await userEvent.tab()
     await userEvent.tab()
     await expect(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
+      canvas.getByRole("button", { name: "Try again" }),
     ).toHaveFocus()
     await waitFor(() => expect(opacityOf(bar)).toBe("1"))
-    const tip = await screen.findByRole("tooltip", { name: "Tentar de novo" })
+    const tip = await screen.findByRole("tooltip", { name: "Try again" })
     await waitFor(() => expect(tip).toBeVisible())
     await expect(tip.dataset.side).toBe("bottom")
   },
 }
 
-/* Marcado, o polegar fica cheio na cor do texto e sem fundo; o outro continua vazio. */
+/* When marked, the thumb is filled in the text color with no background; the other stays outlined. */
 export const Rated: Story = {
-  name: "Avaliada (polegar cheio, sem fundo)",
+  name: "Rated (filled thumb, no background)",
   render: () => <Reply reveal="always" />,
   play: async ({ canvas }) => {
-    const up = canvas.getByRole("button", { name: "Gostei" })
+    const up = canvas.getByRole("button", { name: "Good reply" })
     await userEvent.click(up)
     await expect(up).toHaveAttribute("aria-pressed", "true")
     await expect(getComputedStyle(up).backgroundColor).toBe("rgba(0, 0, 0, 0)")
     await expect(up.querySelector(".tabler-icon-thumb-up-filled")).toBeTruthy()
-    const down = canvas.getByRole("button", { name: "Não gostei" })
+    const down = canvas.getByRole("button", { name: "Bad reply" })
     await expect(down).toHaveAttribute("aria-pressed", "false")
     await userEvent.unhover(up)
     up.blur()
@@ -142,15 +142,15 @@ export const Rated: Story = {
   },
 }
 
-/* Na mensagem da pessoa a barra encosta à direita e a hora vem primeiro. */
+/* On the person's message the bar sits on the right and the time comes first. */
 export const OnUserMessage: Story = {
-  name: "Na mensagem da pessoa",
+  name: "On the person's message",
   render: () => (
     <UserMessage
-      text="Pode agendar o carrossel para sexta às 18h?"
+      text="Can you schedule the carousel for Friday at 18:00?"
       actions={
         <UserMessageActions
-          text="Pode agendar o carrossel para sexta às 18h?"
+          text="Can you schedule the carousel for Friday at 18:00?"
           time="2026-12-10T14:31:00-03:00"
           now={NOW}
           onEdit={() => {}}
@@ -166,14 +166,14 @@ export const OnUserMessage: Story = {
     await expect(bar.firstElementChild).toHaveTextContent("14:31")
     await expect(bar.firstElementChild).toHaveAttribute(
       "title",
-      "quinta-feira, 10 de dezembro de 2026, 14:31",
+      "Thursday, December 10, 2026, 14:31",
     )
     const names = within(bar)
       .getAllByRole("button")
       .map((button) => button.getAttribute("aria-label"))
-    await expect(names).toEqual(["Copiar", "Editar", "Mais ações"])
+    await expect(names).toEqual(["Copy", "Edit", "More actions"])
     const bubble = canvas
-      .getByText(/Pode agendar/)
+      .getByText(/Can you schedule/)
       .closest("[data-slot=long-message]") as HTMLElement
     await expect(bar.getBoundingClientRect().right).toBe(
       bubble.getBoundingClientRect().right - 12,
@@ -181,9 +181,9 @@ export const OnUserMessage: Story = {
   },
 }
 
-/* No toque não há hover: a barra fica sempre à vista, com alvos de 40 × 32 px e ícones de 20 px. */
+/* Touch has no hover: the bar is always in view, with 40 × 32 px targets and 20 px icons. */
 export const Touch: Story = {
-  name: "Sempre visível no toque",
+  name: "Always visible on touch",
   decorators: [
     (Story) => (
       <div className="w-[360px]">
@@ -196,7 +196,7 @@ export const Touch: Story = {
     const bar = barOf(canvasElement)
     await expect(opacityOf(bar)).toBe("1")
     await expect(bar.getBoundingClientRect().height).toBe(32)
-    const copy = canvas.getByRole("button", { name: "Copiar" })
+    const copy = canvas.getByRole("button", { name: "Copy" })
     await expect(copy.getBoundingClientRect().width).toBe(40)
     await expect(copy.getBoundingClientRect().height).toBe(32)
     await expect(copy.querySelector("svg")?.getBoundingClientRect().width).toBe(
@@ -205,30 +205,30 @@ export const Touch: Story = {
   },
 }
 
-/* Copiar troca o ícone pelo check por 2 s e o leitor de tela ouve "Copiado". */
+/* Copying swaps the icon for the check for 2 s and the screen reader hears "Copied". */
 export const Copied: Story = {
-  name: "Copiado (check por 2 s)",
+  name: "Copied (check for 2 s)",
   render: () => <Reply reveal="always" />,
   play: async ({ canvas, canvasElement }) => {
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
-    const copy = canvas.getByRole("button", { name: "Copiar" })
+    const copy = canvas.getByRole("button", { name: "Copy" })
     await userEvent.click(copy)
     await expect(write).toHaveBeenCalledWith(REPLY)
-    await waitFor(() => expect(copy).toHaveAccessibleName("Copiado"))
+    await waitFor(() => expect(copy).toHaveAccessibleName("Copied"))
     await expect(copy).toHaveAttribute("data-copy-state", "copied")
     await userEvent.hover(copy)
-    const tip = await screen.findByRole("tooltip", { name: "Copiado" })
+    const tip = await screen.findByRole("tooltip", { name: "Copied" })
     await waitFor(() => expect(tip).toBeVisible())
     await expect(
       canvasElement.querySelector("[data-slot=copy-announcer]"),
-    ).toHaveTextContent("Copiado")
+    ).toHaveTextContent("Copied")
     write.mockRestore()
   },
 }
 
-/* O "Mais" abre o menu do lado da barra; Esc fecha e devolve o foco ao botão. */
+/* "More" opens the menu on the bar's side; Esc closes it and returns focus to the button. */
 export const MoreMenuOpen: Story = {
-  name: "Menu “Mais” aberto",
+  name: "“More” menu open",
   decorators: [
     (Story) => (
       <div className="pb-44">
@@ -238,22 +238,22 @@ export const MoreMenuOpen: Story = {
   ],
   render: () => <Reply reveal="always" />,
   play: async ({ canvas }) => {
-    const more = canvas.getByRole("button", { name: "Mais ações" })
+    const more = canvas.getByRole("button", { name: "More actions" })
     await userEvent.hover(more)
     const tip = await screen.findByRole("tooltip")
     await waitFor(() => expect(tip).toBeVisible())
-    await expect(tip).toHaveTextContent(/^Mais$/)
+    await expect(tip).toHaveTextContent(/^More$/)
     await expect(tip.dataset.align).toBe("start")
-    await expect(more).toHaveAccessibleName("Mais ações")
+    await expect(more).toHaveAccessibleName("More actions")
     await userEvent.click(more)
     const menu = await screen.findByRole("menu")
     const items = within(menu).getAllByRole("menuitem")
     await expect(items.map((item) => item.textContent)).toEqual([
-      "Copiar link da mensagem",
-      "Citar na conversa",
-      "Copiar como texto simples",
+      "Copy message link",
+      "Quote in the conversation",
+      "Copy as plain text",
     ])
-    await expect(menu).toHaveTextContent("Hoje, 14:32")
+    await expect(menu).toHaveTextContent("Today, 14:32")
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(menu).not.toBeVisible())
     await expect(more).toHaveFocus()
@@ -263,7 +263,9 @@ export const MoreMenuOpen: Story = {
     await userEvent.keyboard("{ArrowDown}")
     await waitFor(() =>
       expect(
-        within(reopened).getByRole("menuitem", { name: "Citar na conversa" }),
+        within(reopened).getByRole("menuitem", {
+          name: "Quote in the conversation",
+        }),
       ).toHaveAttribute("data-highlighted"),
     )
   },
@@ -278,73 +280,73 @@ const withToaster: Story["decorators"] = [
   ),
 ]
 
-const toasts = () => screen.getByRole("region", { name: "Notificações" })
+const toasts = () => screen.getByRole("region", { name: "Notifications" })
 
-/* A cópia pelo menu confirma num toast; citar entrega a mensagem ao app. */
+/* Copying from the menu confirms in a toast; quoting hands the message to the app. */
 export const CopyFromMenu: Story = {
-  name: "Copiar pelo menu",
+  name: "Copy from the menu",
   decorators: withToaster,
   render: () => <Reply reveal="always" onQuote={quote} />,
   play: async ({ canvas }) => {
     quote.mockClear()
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
-    const more = canvas.getByRole("button", { name: "Mais ações" })
+    const more = canvas.getByRole("button", { name: "More actions" })
     await userEvent.click(more)
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Citar na conversa" }),
+      await screen.findByRole("menuitem", {
+        name: "Quote in the conversation",
+      }),
     )
     await expect(quote).toHaveBeenCalledOnce()
     await userEvent.click(more)
     await userEvent.click(
       await screen.findByRole("menuitem", {
-        name: "Copiar como texto simples",
+        name: "Copy as plain text",
       }),
     )
     await expect(write).toHaveBeenLastCalledWith(REPLY)
-    await expect(await within(toasts()).findByText("Copiado")).toBeVisible()
+    await expect(await within(toasts()).findByText("Copied")).toBeVisible()
     await userEvent.click(more)
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Copiar link da mensagem" }),
+      await screen.findByRole("menuitem", { name: "Copy message link" }),
     )
     await expect(write).toHaveBeenLastCalledWith(LINK)
     await expect(
-      await within(toasts()).findByText("Link da mensagem copiado"),
+      await within(toasts()).findByText("Message link copied"),
     ).toBeVisible()
     write.mockRestore()
   },
 }
 
-/* Sem a área de transferência, o botão e o toast do menu dizem que não deu. */
+/* Without the clipboard, the button and the menu toast say it didn't work. */
 export const CopyFailed: Story = {
-  name: "Não deu para copiar",
+  name: "Couldn't copy",
   decorators: withToaster,
   render: () => <Reply reveal="always" />,
   play: async ({ canvas }) => {
     const write = spyOn(navigator.clipboard, "writeText").mockRejectedValue(
-      new Error("negado"),
+      new Error("denied"),
     )
-    const copy = canvas.getByRole("button", { name: "Copiar" })
+    const copy = canvas.getByRole("button", { name: "Copy" })
     await userEvent.click(copy)
-    await waitFor(() =>
-      expect(copy).toHaveAccessibleName("Não deu para copiar"),
-    )
+    await waitFor(() => expect(copy).toHaveAccessibleName("Couldn't copy"))
     await expect(copy).toHaveAttribute("data-copy-state", "failed")
-    await userEvent.click(canvas.getByRole("button", { name: "Mais ações" }))
+    await userEvent.click(canvas.getByRole("button", { name: "More actions" }))
     await userEvent.click(
       await screen.findByRole("menuitem", {
-        name: "Copiar como texto simples",
+        name: "Copy as plain text",
       }),
     )
     await expect(
-      await within(toasts()).findByText("Não deu para copiar"),
+      await within(toasts()).findByText("Couldn't copy"),
     ).toBeVisible()
     write.mockRestore()
   },
 }
 
-/* Cada item do "Mais" só existe com o seu prop; sem nenhum, o botão some. Sem `onRetryWith`, não há a seta. */
+/* Each "More" item only exists with its prop; with none, the button goes away. Without `onRetryWith`, there is no arrow. */
 export const OnlyGivenItems: Story = {
-  name: "Só os itens que existem",
+  name: "Only the items that exist",
   decorators: [
     (Story) => (
       <div className="pb-24">
@@ -376,45 +378,45 @@ export const OnlyGivenItems: Story = {
     )
     const first = within(quoteOnly)
     await expect(
-      first.queryByRole("button", { name: "Tentar de novo com ajuste" }),
+      first.queryByRole("button", { name: "Try again with a change" }),
     ).toBeNull()
+    await expect(first.getByRole("button", { name: "Try again" })).toBeVisible()
     await expect(
-      first.getByRole("button", { name: "Tentar de novo" }),
-    ).toBeVisible()
-    await expect(
-      within(none).queryByRole("button", { name: "Mais ações" }),
+      within(none).queryByRole("button", { name: "More actions" }),
     ).toBeNull()
-    await userEvent.click(first.getByRole("button", { name: "Mais ações" }))
+    await userEvent.click(first.getByRole("button", { name: "More actions" }))
     const menu = await screen.findByRole("menu")
     await expect(
       within(menu)
         .getAllByRole("menuitem")
         .map((item) => item.textContent),
-    ).toEqual(["Citar na conversa"])
+    ).toEqual(["Quote in the conversation"])
   },
 }
 
-/* Desligado sem sair do Tab: o nome continua "Tentar de novo" e a dica diz por quê. */
+/* Disabled without leaving the Tab order: the name is still "Try again" and the tooltip says why. */
 export const DisabledItem: Story = {
-  name: "Item desabilitado",
+  name: "Disabled item",
   render: () => (
     <Reply
       reveal="always"
       onRetry={retry}
-      retryDisabledReason="Espere o agente terminar"
+      retryDisabledReason="Wait for the agent to finish"
     />
   ),
   play: async ({ canvas }) => {
     retry.mockClear()
     await userEvent.tab()
     await userEvent.tab()
-    const button = canvas.getByRole("button", { name: "Tentar de novo" })
+    const button = canvas.getByRole("button", { name: "Try again" })
     await expect(button).toHaveFocus()
     await expect(button).toHaveAttribute("aria-disabled", "true")
-    await expect(button).toHaveAccessibleDescription("Espere o agente terminar")
+    await expect(button).toHaveAccessibleDescription(
+      "Wait for the agent to finish",
+    )
     const tip = await screen.findByRole("tooltip")
     await waitFor(() => expect(tip).toBeVisible())
-    await expect(tip).toHaveTextContent("Espere o agente terminar")
+    await expect(tip).toHaveTextContent("Wait for the agent to finish")
     await expect(tip.dataset.align).toBe("start")
     await expect(tip.getBoundingClientRect().left).toBe(
       button.getBoundingClientRect().left,
@@ -422,7 +424,7 @@ export const DisabledItem: Story = {
     await userEvent.keyboard("{Enter}")
     await expect(retry).not.toHaveBeenCalled()
     const adjust = canvas.getByRole("button", {
-      name: "Tentar de novo com ajuste",
+      name: "Try again with a change",
     })
     await expect(adjust).toHaveAttribute("aria-disabled", "true")
     await userEvent.tab()
@@ -433,9 +435,9 @@ export const DisabledItem: Story = {
   },
 }
 
-/* No toque a 360px, com versões: setas de 28px e a hora só no menu, para a barra caber na coluna. */
+/* On touch at 360px, with versions: 28px arrows and the time only in the menu, so the bar fits the column. */
 export const TouchWithVersions: Story = {
-  name: "No toque com versões (360px)",
+  name: "On touch with versions (360px)",
   decorators: [
     (Story) => (
       <div className="w-[360px]">
@@ -458,19 +460,19 @@ export const TouchWithVersions: Story = {
       await expect(
         getComputedStyle(bar.querySelector("time") as HTMLElement).display,
       ).toBe("none")
-      const back = within(bar).getByRole("button", { name: "Versão anterior" })
+      const back = within(bar).getByRole("button", { name: "Previous version" })
       await expect(back.getBoundingClientRect().width).toBe(28)
       await expect(back.getBoundingClientRect().height).toBe(32)
       await expect(
         within(bar)
-          .getByRole("button", { name: "Copiar" })
+          .getByRole("button", { name: "Copy" })
           .getBoundingClientRect().width,
       ).toBe(40)
     }
   },
 }
 
-/* O app mostra e tira o motivo com o foco no botão: o mesmo nó continua focado. */
+/* The app shows and clears the reason with focus on the button: the same node stays focused. */
 function BusyReply() {
   const [busy, setBusy] = React.useState(true)
   React.useEffect(() => {
@@ -482,43 +484,43 @@ function BusyReply() {
     <Reply
       reveal="always"
       onRetry={retry}
-      retryDisabledReason={busy ? "Espere o agente terminar" : undefined}
+      retryDisabledReason={busy ? "Wait for the agent to finish" : undefined}
     />
   )
 }
 
 export const ReasonCleared: Story = {
-  name: "Motivo que some sem perder o foco",
+  name: "Reason that goes away without losing focus",
   render: () => <BusyReply />,
   play: async ({ canvas }) => {
     retry.mockClear()
     await userEvent.tab()
     await userEvent.tab()
-    const button = canvas.getByRole("button", { name: "Tentar de novo" })
+    const button = canvas.getByRole("button", { name: "Try again" })
     await expect(button).toHaveFocus()
     await expect(button).toHaveAttribute("aria-disabled", "true")
     window.dispatchEvent(new Event("story:busy"))
     await waitFor(() => expect(button).not.toHaveAttribute("aria-disabled"))
     await expect(button).toHaveFocus()
-    await expect(button).toBe(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await expect(button).toBe(canvas.getByRole("button", { name: "Try again" }))
     await expect(button).not.toHaveAccessibleDescription(
-      "Espere o agente terminar",
+      "Wait for the agent to finish",
     )
     await userEvent.keyboard("{Enter}")
     await expect(retry).toHaveBeenCalledOnce()
     window.dispatchEvent(new Event("story:busy"))
     await waitFor(() => expect(button).toHaveAttribute("aria-disabled", "true"))
     await expect(button).toHaveFocus()
-    await expect(button).toHaveAccessibleDescription("Espere o agente terminar")
+    await expect(button).toHaveAccessibleDescription(
+      "Wait for the agent to finish",
+    )
     button.blur()
   },
 }
 
-/* O HTML sai às 23:59:59 e a hidratação vem depois da meia-noite: sem `now`, a hora da barra e a do menu só entram no cliente. */
+/* The HTML goes out at 23:59:59 and hydration comes after midnight: without `now`, the bar and menu times only enter on the client. */
 export const Hydrated: Story = {
-  name: "Hidratada depois da meia-noite",
+  name: "Hydrated after midnight",
   decorators: [
     (Story) => (
       <div className="pb-44">
@@ -547,10 +549,10 @@ export const Hydrated: Story = {
     })
     try {
       await waitFor(() =>
-        expect(host.querySelector("time")).toHaveTextContent(/10 dez.*23:00/),
+        expect(host.querySelector("time")).toHaveTextContent(/Dec 10.*23:00/),
       )
       await expect(await screen.findByRole("menu")).toHaveTextContent(
-        /10 dez.*23:00/,
+        /Dec 10.*23:00/,
       )
       await expect(errors).toEqual([])
     } finally {

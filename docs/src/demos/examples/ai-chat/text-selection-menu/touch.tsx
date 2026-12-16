@@ -9,15 +9,15 @@ export default function TextSelectionMenuTouch() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-3">
       <SelectionMenu touch onCopy={setCopied}>
-        <AgentMessage agentName="Revisor de textos">
+        <AgentMessage agentName="Copy editor">
           <p>
-            Troquei “adquira já” por “garanta o seu” e tirei dois emojis. A
-            legenda ficou com 132 caracteres, dentro do limite que você pediu.
+            I changed “purchase now” to “get yours” and removed two emojis. The
+            caption came to 132 characters, within the limit you asked for.
           </p>
         </AgentMessage>
       </SelectionMenu>
       {copied && (
-        <p className="text-xs text-muted-foreground">Copiado: “{copied}”</p>
+        <p className="text-xs text-muted-foreground">Copied: “{copied}”</p>
       )}
     </div>
   )

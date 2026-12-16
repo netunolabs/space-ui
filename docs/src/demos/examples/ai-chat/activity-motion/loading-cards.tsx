@@ -8,9 +8,9 @@ import {
 import { Button } from "@/components/ui/button"
 
 const metrics = [
-  { label: "Alcance", value: formatCompact(61_400) },
-  { label: "Salvamentos", value: formatNumber(2_318) },
-  { label: "Cliques no link", value: formatNumber(947) },
+  { label: "Reach", value: formatCompact(61_400) },
+  { label: "Saves", value: formatNumber(2_318) },
+  { label: "Link clicks", value: formatNumber(947) },
 ]
 
 export default function ActivityMotionLoadingCards() {
@@ -27,7 +27,7 @@ export default function ActivityMotionLoadingCards() {
       {loading ? (
         <div
           role="status"
-          aria-label="Carregando as métricas da semana"
+          aria-label="Loading this week's metrics"
           className="grid w-full gap-3"
         >
           <div className="grid gap-2">
@@ -47,8 +47,8 @@ export default function ActivityMotionLoadingCards() {
       ) : (
         <div className="grid w-full gap-3">
           <p>
-            De 1 a 7 de dezembro, os Reels do Kit Natal puxaram o alcance da
-            conta para cima.
+            From Dec 1 to 7, the Holiday Kit Reels pushed the account's reach
+            up.
           </p>
           <dl className="grid grid-cols-3 gap-2">
             {metrics.map((metric) => (
@@ -74,7 +74,7 @@ export default function ActivityMotionLoadingCards() {
         focusableWhenDisabled
         onClick={() => setLoading(true)}
       >
-        Atualizar as métricas
+        Refresh metrics
       </Button>
     </div>
   )

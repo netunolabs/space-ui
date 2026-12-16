@@ -13,25 +13,25 @@ export default function TextSelectionMenuWhileWorking() {
     <div className="flex w-full max-w-xl flex-col gap-4">
       <label htmlFor={switchId} className="flex items-center gap-2 text-sm">
         <Switch id={switchId} checked={working} onCheckedChange={setWorking} />
-        Agente trabalhando
+        Agent working
       </label>
       <SelectionMenu
         disabledActions={
-          working ? { adjust: "Espere o agente terminar" } : undefined
+          working ? { adjust: "Wait for the agent to finish" } : undefined
         }
         onQuote={setQuoted}
-        onAdjust={(text) => setQuoted(`Ajuste: ${text}`)}
+        onAdjust={(text) => setQuoted(`Adjustment: ${text}`)}
       >
         <ChatProse>
           <p>
-            Para o lançamento do protetor solar, proponho três Reels por semana
-            em janeiro, sempre às 19h, e um carrossel comparando FPS 30 e FPS 50
-            no dia 8.
+            For the sunscreen launch, I suggest three Reels a week in January,
+            always at 19:00, and a carousel comparing SPF 30 and SPF 50 on the
+            8th.
           </p>
         </ChatProse>
       </SelectionMenu>
       <p className="min-h-5 text-xs text-muted-foreground">
-        {quoted && `No campo de mensagem: “${quoted}”`}
+        {quoted && `In the message field: “${quoted}”`}
       </p>
     </div>
   )

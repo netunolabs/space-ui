@@ -7,23 +7,23 @@ export default function AgentDelegationDemo() {
   return (
     <AgentDelegation
       className="w-full max-w-xl"
-      agent={{ name: "Controle de verba", hue: "nebulosa" }}
-      task="verificar o limite"
+      agent={{ name: "Budget control", hue: "nebula" }}
+      task="check the limit"
       status="returned"
       duration={38}
       defaultOpen
-      answer="Cabe. Com mais R$ 400/dia até 31 dez, dezembro fecha em R$ 27.300,00, 91% do limite de R$ 30.000,00."
+      answer="It fits. With $400/day more until Dec 31, December closes at $27,300.00, 91% of the $30,000.00 limit."
     >
       <WorkRow
         icon={IconCoin}
-        verb="Consultou"
-        object="o limite de dezembro"
+        verb="Checked"
+        object="the December limit"
         duration={2}
       />
       <WorkRow
         icon={IconCoin}
-        verb="Somou"
-        object="o gasto previsto até 31 dez"
+        verb="Added up"
+        object="the planned spend until Dec 31"
         duration={11}
       />
     </AgentDelegation>

@@ -32,7 +32,7 @@ export const guide: Guide = {
           name: "devices",
           type: "MicDevice[]",
           required: true,
-          description: 'The inputs, listed under "Entrada".',
+          description: 'The inputs, listed under "Input".',
         },
         {
           name: "value",
@@ -60,27 +60,27 @@ export const guide: Guide = {
             {
               name: "connecting",
               description:
-                'Opening the device: a spinner and "Abrindo o microfone…".',
+                'Opening the device: a spinner and "Opening the microphone…".',
             },
             {
               name: "listening",
               description:
-                'It hears: the wave of `levels` and "Fale para testar o microfone".',
+                'It hears: the wave of `levels` and "Speak to test the microphone".',
             },
             {
               name: "silent",
               description:
-                'Open but quiet, in amber: "Não ouvimos nada. Tente outro microfone".',
+                'Open but quiet, in amber: "We didn\'t hear anything. Try another microphone".',
             },
             {
               name: "denied",
               description:
-                'The browser blocked the microphone, in red, with "Sem acesso" in place of the device.',
+                'The browser blocked the microphone, in red, with "No access" in place of the device.',
             },
             {
               name: "device-error",
               description:
-                'This device failed to open, in red: "Não deu para abrir este microfone".',
+                'This device failed to open, in red: "This microphone couldn\'t open".',
             },
           ],
         },
@@ -137,7 +137,7 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           required: true,
-          description: 'The name of the device: "AirPods da Ana".',
+          description: 'The name of the device: "Ana\'s AirPods".',
         },
         {
           name: "kind",
@@ -155,17 +155,17 @@ export const guide: Guide = {
           type: "boolean",
           default: "true",
           description:
-            'With `false`, the device stays listed as "(indisponível)" and cannot be picked, as a preferred one that is unplugged.',
+            'With `false`, the device stays listed as "(unavailable)" and cannot be picked, as a preferred one that is unplugged.',
         },
       ],
     },
   ],
   accessibility: [
-    'The panel is a popover titled "Microfone", with a "Fechar" button. Escape or "Fechar" closes it and returns focus to the microphone button.',
+    'The panel is a popover titled "Microphone", with a "Close" button. Escape or "Close" closes it and returns focus to the microphone button.',
     "While the panel is open, the `VoiceButton` tooltip stays closed, so it neither covers the panel nor takes the first Escape.",
     "Opening it moves focus to the chosen device, or to the first available one.",
-    'The devices are a listbox labeled "Entrada": the arrows move and Enter or Space picks, so browsing does not switch the device under test.',
-    'An unavailable device is `aria-disabled`, and its name ends in "(indisponível)".',
+    'The devices are a listbox labeled "Input": the arrows move and Enter or Space picks, so browsing does not switch the device under test.',
+    'An unavailable device is `aria-disabled`, and its name ends in "(unavailable)".',
     "The result of the test is a `status` region, read when it changes without moving focus.",
     "The right click and Shift+F10 are hidden gestures: pass `onPreferences` to the `VoiceButton` so its tooltip says how to open the panel, or offer a visible button.",
   ],

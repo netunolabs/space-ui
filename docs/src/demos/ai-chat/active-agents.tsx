@@ -9,39 +9,35 @@ import { ChoiceQuestion } from "@/components/ui/ai-chat/choice-question"
 
 const agents: ActiveAgent[] = [
   {
-    id: "verba",
-    name: "Controle de verba",
-    hue: "nebulosa",
-    activity: "conferindo a reserva de dezembro",
+    id: "budget",
+    name: "Budget control",
+    hue: "nebula",
+    activity: "checking the December reserve",
   },
   {
-    id: "pauta",
-    name: "Pesquisa de pauta",
-    hue: "saturno",
-    activity: "buscando tendências de presentes de beleza",
+    id: "idea",
+    name: "Topic research",
+    hue: "saturn",
+    activity: "looking for beauty gift trends",
   },
 ]
 
 const options: Record<string, string[]> = {
-  reserva: [
-    "Sim, pode usar",
-    "Só metade (R$ 1.000)",
-    "Não, mantenha a reserva",
-  ],
-  cpa: ["Pode pausar", "Só me avise", "Não pause"],
+  reserve: ["Yes, go ahead", "Only half ($1,000)", "No, keep the reserve"],
+  cpa: ["You can pause it", "Just let me know", "Don't pause it"],
 }
 
 export default function ActiveAgentsDemo() {
   const [questions, setQuestions] = useState<AgentQuestion[]>([
     {
-      id: "reserva",
-      agentId: "verba",
-      text: "Posso usar a reserva de R$ 2.000?",
+      id: "reserve",
+      agentId: "budget",
+      text: "Can I use the $2,000 reserve?",
     },
     {
       id: "cpa",
-      agentId: "verba",
-      text: "Pauso o Alcance amplo se o CPA passar de R$ 60?",
+      agentId: "budget",
+      text: "Should I pause Broad reach if the CPA goes over $60?",
     },
   ])
 

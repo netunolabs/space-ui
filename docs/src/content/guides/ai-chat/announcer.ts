@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "own-region",
       title: "A region of its own",
       description:
-        'With no `AnnouncerContext` above, `useAnnouncer` returns a visually hidden live region to render next to your buttons. Saving two ideas in a row reads "Ideia salva" twice, because each announcement is a new node. Turn on a screen reader to hear it.',
+        'With no `AnnouncerContext` above, `useAnnouncer` returns a visually hidden live region to render next to your buttons. Saving two ideas in a row reads "Idea saved" twice, because each announcement is a new node. Turn on a screen reader to hear it.',
     },
     {
       id: "retract",
       title: "Taking an announcement back",
       description:
-        'The app\'s function can return an undo. `announce("")` calls it, so cancelling the reply takes "Mídia paga está escrevendo" out of the app\'s region. An app with a queue can drop a message that was not read yet.',
+        'The app\'s function can return an undo. `announce("")` calls it, so canceling the reply takes "Paid media is writing" out of the app\'s region. An app with a queue can drop a message that was not read yet.',
     },
   ],
   api: [

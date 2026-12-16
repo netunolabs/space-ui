@@ -5,21 +5,22 @@ export default function StatusDotDemo() {
     <ul className="grid w-full max-w-sm gap-2.5 text-sm">
       <li className="flex items-center gap-2">
         <StatusDot tone="warning" halo />
-        <span className="font-medium">Aguardando sua aprovação</span>
+        <span className="font-medium">Waiting for your approval</span>
         <span className="truncate text-muted-foreground">
-          Orçamento do Kit Natal
+          Holiday Kit budget
         </span>
       </li>
       <li className="flex items-center gap-2">
         <StatusDot tone="info" pulse />
-        Mídia paga está lendo as campanhas
+        Paid media is reading the campaigns
       </li>
       <li className="flex items-center gap-2">
         <StatusDot tone="success" />
-        Instagram da @lumicosmeticos conectado
+        Instagram of @lumicosmetics connected
       </li>
       <li className="flex items-center gap-2">
-        <StatusDot tone="danger" />O Reels do Kit Natal não foi publicado
+        <StatusDot tone="danger" />
+        The Holiday Kit Reel wasn't published
       </li>
     </ul>
   )

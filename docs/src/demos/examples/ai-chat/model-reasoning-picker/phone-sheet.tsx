@@ -13,9 +13,9 @@ export default function ModelPickerPhoneSheet() {
     <Composer
       touch
       className="w-full max-w-sm"
-      label="Mensagem para Atendimento"
+      label="Message to Support"
       shortcut={null}
-      placeholder="Peça algo ao Atendimento"
+      placeholder="Ask Support for something"
       start={
         <ModelPicker
           touch

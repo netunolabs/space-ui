@@ -5,7 +5,7 @@ import {
   ContentCalendar,
 } from "@/components/ui/ai-chat/content-calendar"
 
-const agent = { name: "Community manager", hue: "netuno" as const }
+const agent = { name: "Community manager", hue: "uranus" as const }
 
 const week: CalendarPost[] = [
   {
@@ -13,15 +13,15 @@ const week: CalendarPost[] = [
     date: "2026-12-14",
     time: "18:00",
     platform: "instagram",
-    title: "Reels Ritual da noite",
+    title: "Night ritual Reel",
     agent,
   },
   {
-    id: "enquete",
+    id: "poll",
     date: "2026-12-15",
     time: "12:30",
     platform: "instagram",
-    title: "Stories Enquete de presentes",
+    title: "Gift poll Stories",
     agent,
   },
   {
@@ -29,7 +29,7 @@ const week: CalendarPost[] = [
     date: "2026-12-15",
     time: "20:00",
     platform: "instagram",
-    title: "Live com a dermatologista",
+    title: "Live with the dermatologist",
     status: "existing",
   },
   {
@@ -37,21 +37,21 @@ const week: CalendarPost[] = [
     date: "2026-12-16",
     time: "19:00",
     platform: "tiktok",
-    title: "Tutorial do sérum",
+    title: "Serum tutorial",
     agent,
   },
   {
-    id: "carrossel",
+    id: "carousel",
     date: "2026-12-17",
     time: "18:00",
     platform: "instagram",
-    title: "Carrossel Kit Natal",
+    title: "Holiday Kit carousel",
     image: {
       src: "/scenery/kanab-canyon.jpg",
-      alt: "Cânion com torres de pedra na névoa e um riacho entre as rochas",
+      alt: "Canyon with stone towers in the mist and a stream between the rocks",
     },
     caption:
-      "Três fotos do kit e a legenda “Presente que cuida de quem você ama”. Melhor horário da semana para a conta.",
+      "Three photos of the kit and the caption “A gift that cares for the people you love”. Best time of the week for the account.",
     agent,
   },
   {
@@ -59,23 +59,23 @@ const week: CalendarPost[] = [
     date: "2026-12-18",
     time: "12:30",
     platform: "tiktok",
-    title: "Unboxing do kit",
+    title: "Kit unboxing",
     agent,
   },
   {
-    id: "frete",
+    id: "shipping",
     date: "2026-12-19",
     time: "10:00",
     platform: "instagram",
-    title: "Último dia de frete grátis",
+    title: "Last day of free shipping",
     agent,
   },
   {
-    id: "bastidores",
+    id: "behind-the-scenes",
     date: "2026-12-20",
     time: "11:00",
     platform: "linkedin",
-    title: "Bastidores do fim de ano",
+    title: "Year-end behind the scenes",
     status: "existing",
   },
 ]

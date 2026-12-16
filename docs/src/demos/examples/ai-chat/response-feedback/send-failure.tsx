@@ -10,7 +10,7 @@ import {
   ResponseFeedback,
 } from "@/components/ui/ai-chat/response-feedback"
 
-const hashtags = "#presentedenatal #skincare #kitnatal #lumicosmeticos"
+const hashtags = "#holidaygift #skincare #holidaykit #lumicosmetics"
 
 export default function ResponseFeedbackSendFailure() {
   const attempts = useRef(0)
@@ -20,7 +20,7 @@ export default function ResponseFeedbackSendFailure() {
     const firstAttempt = attempts.current === 1
     return new Promise<void>((resolve, reject) => {
       window.setTimeout(
-        () => (firstAttempt ? reject(new Error("Sem conexão")) : resolve()),
+        () => (firstAttempt ? reject(new Error("No connection")) : resolve()),
         600,
       )
     })
@@ -40,7 +40,7 @@ export default function ResponseFeedbackSendFailure() {
             />
           }
         >
-          <p>Hashtags para o post de amanhã:</p>
+          <p>Hashtags for tomorrow's post:</p>
           <p>{hashtags}</p>
         </AgentMessage>
         <FeedbackPanel className="mx-2" />

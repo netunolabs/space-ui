@@ -8,32 +8,32 @@ import { UserMessage } from "@/components/ui/ai-chat/user-message"
 
 const turns = [
   {
-    id: "legendas",
-    request: "Crie 3 legendas para o post do Kit Natal",
+    id: "captions",
+    request: "Write 3 captions for the Holiday Kit post",
     reply:
-      "Aqui estão as 3 opções, da mais curta para a mais longa: “Presente pronto, sem correria.”, “O Kit Natal Lumi chega em até 3 dias úteis e já vai embalado.” e “Presente pronto e sem correria: o Kit Natal Lumi chega em até 3 dias úteis, embalado para presente. Garanta o seu pelo link da bio.”",
+      "Here are the 3 options, from shortest to longest: “Gift ready, no rush.”, “The Lumi Holiday Kit arrives in up to 3 business days, already gift-wrapped.” and “Gift ready, no rush: the Lumi Holiday Kit arrives in up to 3 business days, gift-wrapped. Get yours at the link in bio.”",
   },
   {
-    id: "curta",
-    request: "Agora uma versão mais curta",
-    reply: "“Presente pronto, sem correria. Link na bio.”",
+    id: "short",
+    request: "Now a shorter version",
+    reply: "“Gift ready, no rush. Link in bio.”",
   },
   {
-    id: "agendar",
-    request: "Agende para sexta às 18h",
-    reply: `Agendado para ${formatDayTime("2026-12-11T18:00:00-03:00")}, no Instagram da Lumi Cosméticos. Te aviso quando sair.`,
+    id: "schedule",
+    request: "Schedule it for Friday at 18:00",
+    reply: `Scheduled for ${formatDayTime("2026-12-11T18:00:00-03:00")}, on the Lumi Cosmetics Instagram. I'll let you know when it goes out.`,
   },
   {
-    id: "prazo",
-    request: "Responde quem perguntou do prazo de entrega",
-    reply: "Deixei 7 respostas prontas para você aprovar.",
+    id: "deadline",
+    request: "Reply to everyone who asked about delivery time",
+    reply: "I left 7 replies ready for you to approve.",
   },
 ]
 
 const outline = turns.map((turn) => ({
-  id: `pedido-${turn.id}`,
+  id: `request-${turn.id}`,
   request: turn.request,
-  replyId: `resposta-${turn.id}`,
+  replyId: `reply-${turn.id}`,
   reply: turn.reply,
 }))
 
@@ -41,16 +41,13 @@ export default function ConversationOutlineDemo() {
   return (
     <div className="relative flex h-[360px] w-full max-w-xl flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
       <ConversationColumn
-        label="Conversa com Community manager"
+        label="Conversation with Community manager"
         listClassName="pr-10"
       >
         {turns.map((turn) => (
           <Fragment key={turn.id}>
-            <UserMessage id={`pedido-${turn.id}`} text={turn.request} />
-            <AgentMessage
-              id={`resposta-${turn.id}`}
-              agentName="Community manager"
-            >
+            <UserMessage id={`request-${turn.id}`} text={turn.request} />
+            <AgentMessage id={`reply-${turn.id}`} agentName="Community manager">
               <p>{turn.reply}</p>
             </AgentMessage>
           </Fragment>

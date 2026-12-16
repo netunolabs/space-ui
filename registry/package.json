@@ -2,7 +2,7 @@
   "name": "space-ui-registry",
   "private": true,
   "type": "module",
-  "description": "A fonte do registry do space-ui: componentes, stories e o setup.",
+  "description": "The source of the space-ui registry: components, stories and the setup.",
   "scripts": {
     "storybook": "storybook dev",
     "build-storybook": "storybook build --quiet",

@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "finished-with-failure",
       title: "Finished with a failure",
       description:
-        'A `failed` item turns red and the line counts it, "1 falhou", even when closed. `explanation` says what the agent did about it, and `duration` the time the plan took. `defaultOpen` starts it open.',
+        'A `failed` item turns red and the line counts it, "1 failed", even when closed. `explanation` says what the agent did about it, and `duration` the time the plan took. `defaultOpen` starts it open.',
     },
     {
       id: "above-composer",
@@ -47,7 +47,7 @@ export const guide: Guide = {
             {
               name: "done",
               description:
-                'Dimmed, with "2 de 4 feitos" in the header. Closes by itself.',
+                'Dimmed, with "2 of 4 done" in the header. Closes by itself.',
             },
           ],
         },
@@ -60,8 +60,7 @@ export const guide: Guide = {
         {
           name: "verb",
           type: "{ running: string; done: string }",
-          default:
-            '{ running: "Atualizando o plano", done: "Atualizou o plano" }',
+          default: '{ running: "Updating the plan", done: "Updated the plan" }',
           description: "The verb of the header in each tense.",
         },
         {
@@ -215,10 +214,10 @@ export const guide: Guide = {
   ],
   accessibility: [
     "The header is a button with `aria-expanded`, opened by Enter and Space. Closed, the list leaves the page, so Tab skips it.",
-    'Each item says its state in a visually hidden word after the text, such as "Escrever o resumo, pendente". On screen, done and failed items change the square\'s icon and the active one is raised and bold, so color is never the only sign.',
-    'The failure count in the header, "1 falhou", is text, not only a red mark.',
+    'Each item says its state in a visually hidden word after the text, such as "Write the summary, pending". On screen, done and failed items change the square\'s icon and the active one is raised and bold, so color is never the only sign.',
+    'The failure count in the header, "1 failed", is text, not only a red mark.',
     "A text cut with an ellipsis stays whole in the `title` of the item and of the header.",
-    'In `PlanPhases`, each phase is a button that says its count, "2 de 3", and ", concluída" when every task is done.',
+    'In `PlanPhases`, each phase is a button that says its count, "2 of 3", and ", done" when every task is done.',
     "The shine of the header and of the active item stops with reduced motion.",
   ],
 }

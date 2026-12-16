@@ -4,41 +4,41 @@ import * as React from "react"
 import { TimeInput } from "./time-input"
 
 const meta = {
-  title: "Componentes/TimeInput",
+  title: "Components/TimeInput",
   component: TimeInput,
   tags: ["autodocs"],
-  args: { "aria-label": "Horário de publicação", defaultValue: "09:30" },
+  args: { "aria-label": "Publishing time", defaultValue: "09:30" },
 } satisfies Meta<typeof TimeInput>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Clique na hora e digite 1430; setas sobem e descem cada parte. */
+/* Click the hour and type 1430; arrows move each part up and down. */
 export const Default: Story = {}
 
-export const Vazio: Story = { args: { defaultValue: null } }
+export const Empty: Story = { args: { defaultValue: null } }
 
-/* Fora do horário comercial fica inválido. */
-export const ForaDoIntervalo: Story = {
+/* Outside business hours it becomes invalid. */
+export const OutOfRange: Story = {
   args: { min: "08:00", max: "20:00", defaultValue: "22:15" },
 }
 
-export const Relogio12h: Story = { args: { hourCycle: 12, locale: "en-US" } }
+export const Clock24h: Story = { args: { hourCycle: 24 } }
 
-export const Desabilitado: Story = { args: { disabled: true } }
+export const Disabled: Story = { args: { disabled: true } }
 
-export const Controlado: Story = {
+export const Controlled: Story = {
   render: () => {
-    const [hora, setHora] = React.useState<string | null>("18:00")
+    const [time, setTime] = React.useState<string | null>("18:00")
     return (
       <div className="flex flex-col gap-2">
         <TimeInput
-          aria-label="Horário de publicação"
-          value={hora}
-          onValueChange={setHora}
+          aria-label="Publishing time"
+          value={time}
+          onValueChange={setTime}
         />
         <p className="font-mono text-xs text-muted-foreground">
-          value: {JSON.stringify(hora)}
+          value: {JSON.stringify(time)}
         </p>
       </div>
     )

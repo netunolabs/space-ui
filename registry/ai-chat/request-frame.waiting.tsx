@@ -9,17 +9,17 @@ import { PersonAvatar } from "./person-avatar"
 import { RequestButton } from "./request-frame"
 
 type RequestWaiting = {
-  /** Quem vai aprovar, nas iniciais do cabeçalho. */
+  /** Who will approve, as the initials in the header. */
   name: string
-  /** Como o cabeçalho chama: "Ana", "o cliente". Por padrão, o primeiro nome. */
+  /** What the header calls them: "Ana", "the client". By default, the first name. */
   shortName?: string
   sentAt: DateInput
-  /** Agora, para o "enviado há 2 h"; sem ele, o texto anda a cada minuto. */
+  /** Now, for "sent 2 h ago"; without it, the text moves every minute. */
   now?: DateInput
 }
 
 type RequestWaitingProps = {
-  /** Quem decide, com `status="waiting"`: "Aguardando Carla · enviado agora". Sem ele, o cabeçalho diz "Aguardando aprovação". */
+  /** Who decides, with `status="waiting"`: "Waiting for Carla · sent now". Without it, the header says "Waiting for approval". */
   waitingFor?: RequestWaiting
   onRemind?: () => void
   reminded?: boolean
@@ -30,13 +30,13 @@ const shortNameOf = (waiting?: RequestWaiting) =>
   waiting?.shortName?.trim() || waiting?.name.trim().split(/\s+/)[0]
 
 function waitingHead(waiting?: RequestWaiting) {
-  if (!waiting) return { label: "Aguardando aprovação" }
+  if (!waiting) return { label: "Waiting for approval" }
   const who = shortNameOf(waiting)
   return {
-    label: who ? `Aguardando ${who}` : "Aguardando aprovação",
+    label: who ? `Waiting for ${who}` : "Waiting for approval",
     meta: (
       <>
-        enviado{" "}
+        sent{" "}
         <ChatTime
           date={waiting.sentAt}
           format="relative"
@@ -57,7 +57,7 @@ function reminderAnnouncement(
 ) {
   if (!reminded) return undefined
   const who = shortNameOf(waiting)
-  return who ? `Lembrete enviado para ${who}.` : "Lembrete enviado."
+  return who ? `Reminder sent to ${who}.` : "Reminder sent."
 }
 
 type WaitingActionsProps = {
@@ -76,10 +76,10 @@ function WaitingActions({
   return (
     <ChatCardFooter ref={ref} variant="inline">
       <RequestButton look="ghost" disabled={reminded} onClick={onRemind}>
-        {reminded ? "Lembrete enviado" : "Lembrar"}
+        {reminded ? "Reminder sent" : "Remind"}
       </RequestButton>
       <RequestButton look="ghost" onClick={onCancelRequest}>
-        Cancelar pedido
+        Cancel request
       </RequestButton>
     </ChatCardFooter>
   )
@@ -88,7 +88,7 @@ function WaitingActions({
 const BANNER = "[data-slot=request-banner]"
 const TOGGLE = "[data-slot=request-banner-toggle]"
 
-/* Pedir a outra pessoa ou cancelar o pedido troca os botões com o foco num deles, ou no ⋯ aberto: ele vai ao cabeçalho, que diz a etapa nova. */
+/* Asking someone else or canceling swaps the buttons while one of them, or the open ⋯, has the focus: it moves to the header. */
 function useStepFocus() {
   const moved = React.useRef(false)
   return React.useCallback((node: HTMLDivElement | null) => {

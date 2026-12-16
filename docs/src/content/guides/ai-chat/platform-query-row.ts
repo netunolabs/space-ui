@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "partial",
       title: "A cut result",
       description:
-        '`partial` adds "Mostrando 4 de 7 linhas" to the footer, and `onShowAll` adds "Ver todos", here showing the rest. Once both go, the focus stays on the card. A `wrap` column breaks long text, such as a review. Taller than 288px, the result scrolls in a region named by `resultLabel`.',
+        '`partial` adds "Showing 4 of 7 rows" to the footer, and `onShowAll` adds "View all", here showing the rest. Once both go, the focus stays on the card. A `wrap` column breaks long text, such as a review. Taller than 288px, the result scrolls in a region named by `resultLabel`.',
     },
     {
       id: "retry",
@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "permission",
       title: "Waiting for a permission",
       description:
-        '`waiting` keeps the row at full strength with the verb shining, until the person allows the read. `icon` covers a platform outside the list. `raw` adds "Ver dados brutos", which shows the JSON of the response.',
+        '`waiting` keeps the row at full strength with the verb shining, until the person allows the read. `icon` covers a platform outside the list. `raw` adds "View raw data", which shows the JSON of the response.',
     },
   ],
   api: [
@@ -32,13 +32,13 @@ export const guide: Guide = {
           type: "string | { running: string; done: string; failed?: string }",
           required: true,
           description:
-            'The friendly title in its tenses: "Consultando métricas no Meta Ads", "Consultou…", "Consultar…".',
+            'The friendly title in its tenses: "Checking metrics on Meta Ads", "Checked…", "Check…".',
         },
         {
           name: "object",
           type: "string",
           description:
-            'What was read, after a dot: "Campanha Natal 2026, últimos 7 dias".',
+            'What was read, after a dot: "Holiday 2026 campaign, last 7 days".',
         },
         {
           name: "platform",
@@ -64,9 +64,9 @@ export const guide: Guide = {
             { name: "done", description: "Read, faded." },
             {
               name: "error",
-              description: 'Failed: "falhou" in red, with the `reason` inside.',
+              description: 'Failed: "failed" in red, with the `reason` inside.',
             },
-            { name: "stopped", description: 'Stopped: "interrompido".' },
+            { name: "stopped", description: 'Stopped: "interrupted".' },
             {
               name: "waiting",
               description:
@@ -107,32 +107,31 @@ export const guide: Guide = {
           name: "raw",
           type: "string",
           description:
-            'The JSON of the response, behind "Ver dados brutos" in the footer.',
+            'The JSON of the response, behind "View raw data" in the footer.',
         },
         {
           name: "partial",
           type: "{ shown: number; total: number }",
-          description:
-            'A cut result: "Mostrando 10 de 148 linhas" in the footer.',
+          description: 'A cut result: "Showing 10 of 148 rows" in the footer.',
         },
         {
           name: "onShowAll",
           type: "() => void",
           description:
-            'Adds "Ver todos" to the footer. Drop it once everything shows: if the button had the focus, the focus moves to the card.',
+            'Adds "View all" to the footer. Drop it once everything shows: if the button had the focus, the focus moves to the card.',
         },
         {
           name: "note",
           type: "ReactNode",
           description:
-            'Text in the footer, such as "Atualizado às 14:32". After `partial`, it follows the count.',
+            'Text in the footer, such as "Updated at 14:32". After `partial`, it follows the count.',
         },
         {
           name: "resultLabel",
           type: "string",
-          default: '"Resultado da consulta"',
+          default: '"Query result"',
           description:
-            'The name of the card\'s scrolling region: "Resultado da consulta ao Meta Ads".',
+            'The name of the card\'s scrolling region: "Meta Ads query result".',
         },
         {
           name: "reason",
@@ -188,9 +187,9 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Tabela"',
+          default: '"Table"',
           description:
-            'The name of the table when it scrolls sideways: "Tabela: conjuntos da campanha".',
+            'The name of the table when it scrolls sideways: "Table: ad sets in the campaign".',
         },
       ],
     },
@@ -199,7 +198,7 @@ export const guide: Guide = {
     "With a card or a reason, the header is a `button` with `aria-expanded`, named by the verb, the object, the time in full and the status word. Enter or Space opens and closes it.",
     "The parameters are a description list (`dl`), so each value is read with its label.",
     'The table has column headers with `scope="col"`. When it scrolls sideways, and when the card is taller than 288px, the scroller becomes a named region with a tab stop, so the keyboard can scroll it.',
-    '"Ver dados brutos" has `aria-expanded` and points to the JSON with `aria-controls` while it is open. When "Ver todos" goes away with the focus on it, the focus moves to the card.',
-    'The platform icon is hidden from screen readers, so put the platform in the verb, as in "no Meta Ads". A failure is said in words, "falhou".',
+    '"View raw data" has `aria-expanded` and points to the JSON with `aria-controls` while it is open. When "View all" goes away with the focus on it, the focus moves to the card.',
+    'The platform icon is hidden from screen readers, so put the platform in the verb, as in "on Meta Ads". A failure is said in words, "failed".',
   ],
 }

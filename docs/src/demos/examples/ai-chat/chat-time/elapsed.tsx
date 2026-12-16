@@ -29,16 +29,16 @@ export default function ChatTimeElapsed() {
           stroke={1.75}
           className="size-4 shrink-0 text-icon"
         />
-        {job.status === "idle" && "Planilha de novembro, 1.240 linhas"}
+        {job.status === "idle" && "November spreadsheet, 1,240 rows"}
         {job.status === "running" && (
           <>
-            Exportando a planilha
+            Exporting the spreadsheet
             <ElapsedTime startedAt={job.startedAt} min={1} />
           </>
         )}
         {job.status === "done" && (
           <>
-            Exportou em <Duration seconds={job.seconds} />
+            Exported in <Duration seconds={job.seconds} />
           </>
         )}
       </p>
@@ -49,7 +49,7 @@ export default function ChatTimeElapsed() {
         focusableWhenDisabled
         onClick={() => setJob({ status: "running", startedAt: Date.now() })}
       >
-        Exportar
+        Export
       </Button>
     </div>
   )

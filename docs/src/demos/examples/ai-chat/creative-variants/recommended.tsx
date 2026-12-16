@@ -9,34 +9,34 @@ import { Button } from "@/components/ui/button"
 
 const nightMask: CreativeVariation[] = [
   {
-    id: "avaliacoes",
+    id: "reviews",
     label: "A",
-    angle: "prova social",
-    headline: "4.800 avaliações com 5 estrelas",
-    text: "A Máscara Noturna Lumi é a mais bem avaliada da loja. Aplique antes de dormir e acorde com a pele macia.",
-    changes: [
-      "4.800 avaliações com 5 estrelas",
-      "é a mais bem avaliada da loja",
-    ],
+    angle: "social proof",
+    headline: "4,800 five-star reviews",
+    text: "The Lumi Night Mask is the store's top-rated product. Apply before bed and wake up with soft skin.",
+    changes: ["4,800 five-star reviews", "is the store's top-rated product"],
   },
   {
     id: "ritual",
     label: "B",
     angle: "ritual",
-    headline: "Seu ritual de 2 minutos",
-    text: "A Máscara Noturna Lumi entra depois do sérum e age enquanto você dorme. Acorde com a pele macia.",
+    headline: "Your 2-minute ritual",
+    text: "The Lumi Night Mask goes on after the serum and works while you sleep. Wake up with soft skin.",
     changes: [
-      "ritual de 2 minutos",
-      "entra depois do sérum e age enquanto você dorme",
+      "2-minute ritual",
+      "goes on after the serum and works while you sleep",
     ],
   },
   {
-    id: "oferta",
+    id: "offer",
     label: "C",
-    angle: "oferta",
-    headline: "Leve 2, pague 1 até sexta",
-    text: "A Máscara Noturna Lumi em dose dupla, só até sexta. Aplique antes de dormir e acorde com a pele macia.",
-    changes: ["Leve 2, pague 1 até sexta", "em dose dupla, só até sexta"],
+    angle: "offer",
+    headline: "Buy 1, get 1 free until Friday",
+    text: "The Lumi Night Mask, two for the price of one, only until Friday. Apply before bed and wake up with soft skin.",
+    changes: [
+      "Buy 1, get 1 free until Friday",
+      "two for the price of one, only until Friday",
+    ],
   },
 ]
 
@@ -45,20 +45,20 @@ export default function CreativeVariationsRecommended() {
   const [compare, setCompare] = useState(false)
 
   const followAdvice = () => {
-    setSelected(["avaliacoes", "oferta"])
+    setSelected(["reviews", "offer"])
     setCompare(true)
   }
 
   return (
     <div className="flex w-full max-w-3xl flex-col items-start gap-3">
-      <AgentMessage agentName="Mídia paga" className="w-full">
+      <AgentMessage agentName="Paid media" className="w-full">
         <p>
-          A e C são as que mais mudam entre si: um teste entre as duas mostra
-          mais rápido se vende melhor a prova social ou a oferta.
+          A and C differ the most: a test between the two shows sooner whether
+          social proof or the offer sells better.
         </p>
       </AgentMessage>
       <Button size="compact" variant="outline" onClick={followAdvice}>
-        Selecionar A e C
+        Select A and C
       </Button>
       <CreativeVariations
         className="w-full"

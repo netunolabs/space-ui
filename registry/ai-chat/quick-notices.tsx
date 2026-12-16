@@ -45,7 +45,7 @@ import { IconBox } from "./icon-box"
 
 const NOTICE_MS = 4000
 
-/* A fila própria dos avisos: o `toast` do kit tem a dele, e cada região mostra só a sua fila. */
+/* The notices' own queue: the kit's `toast` has its own, and each region shows only its queue. */
 const notices = createToaster({ duration: NOTICE_MS })
 
 type NoticesToaster = typeof notices
@@ -88,7 +88,7 @@ const textAction = cn(
   "text-[13px] leading-[18px] font-medium underline-offset-4",
 )
 
-/* A pilha é uma coluna de 8px entre os avisos; entra subindo 8px e apagando em 150ms. */
+/* The stack is a column with 8px between notices; they enter rising 8px and fade out in 150ms. */
 const card = cn(
   "absolute inset-x-0 flex h-(--toast-height) gap-2.5 overflow-hidden rounded-xl bg-popover py-3 pr-10 pl-4 text-sm leading-5 text-popover-foreground shadow-popover select-none",
   "[--rise:0px] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--rise)+var(--toast-swipe-y,0px))]",
@@ -140,7 +140,7 @@ function NoticeToast({
                 className={textAction}
                 onClick={() => onSeeMore(notice)}
               >
-                Ver mais
+                View more
               </button>
             )}
           </div>
@@ -148,7 +148,7 @@ function NoticeToast({
       </div>
       {notice.dismissible !== false && (
         <ToastClose
-          aria-label="Fechar aviso"
+          aria-label="Close notice"
           className={cn(
             buttonVariants({ variant: "quiet", size: "icon-xs" }),
             "absolute top-2 right-2 rounded-lg",
@@ -167,15 +167,15 @@ type QuickNoticesProps = Omit<
   ToastRegionProps,
   "children" | "toaster" | "side" | "align" | "expanded"
 > & {
-  /** A fila que mostra; por padrão, `notices`. */
+  /** The queue it shows; by default, `notices`. */
   toaster?: NoticesToaster
-  /** `auto` fica embaixo à direita e, abaixo de 640px, no topo, embaixo da barra de 48px. */
+  /** `auto` sits at the bottom right and, below 640px, at the top, under the 48px bar. */
   placement?: NoticePlacement
-  /** O "Ver mais" de um aviso cortado em 4 linhas, que abre a central. */
+  /** The "View more" of a notice cut at 4 lines, which opens the center. */
   onSeeMore?: (notice: Notice) => void
 }
 
-/* Só para o que acontece fora da conversa; o que é da conversa fica nela. */
+/* Only for what happens outside the conversation; what belongs to the conversation stays in it. */
 function QuickNotices({
   toaster = notices,
   placement = "auto",
@@ -197,8 +197,8 @@ function QuickNotices({
       align={top ? "center" : "end"}
       expanded
       maxVisible={maxVisible}
-      aria-label="Avisos"
-      pendingAnnouncement="Processando"
+      aria-label="Notices"
+      pendingAnnouncement="Processing"
       className={partClass(
         cn(
           "group/notices fixed inset-auto m-0 h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.5rem)] w-[356px] max-w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0",
@@ -250,14 +250,14 @@ function NoticeRow({ notice, now, onDismiss }: NoticeRowProps) {
         <CopyAction
           size="xs"
           text={text}
-          label="Copiar aviso"
-          announcement="Aviso copiado"
+          label="Copy notice"
+          announcement="Notice copied"
           className="hover:bg-state-active"
         />
         {onDismiss && (
           <IconAction
             size="xs"
-            label="Dispensar aviso"
+            label="Dismiss notice"
             icon={IconX}
             data-notice-dismiss=""
             onClick={onDismiss}
@@ -271,7 +271,7 @@ function NoticeRow({ notice, now, onDismiss }: NoticeRowProps) {
 
 type NoticeCenterProps = {
   notices: NoticeItem[]
-  /** Relógio do "há 2 min" (story, teste). */
+  /** Clock for "2 min ago" (story, test). */
   now?: DateInput
   onDismiss?: (id: string) => void
   onClear?: () => void
@@ -284,8 +284,8 @@ type Removal = { index: number; id?: string }
 
 const SEPARATOR = "\u0000"
 
-/* Dispensar leva o foco ao próximo aviso; sem nenhum, ao "Fechar". Só move quando o aviso saiu
-   da lista: uma remoção recusada não rouba o foco na próxima mudança. */
+/* Dismissing moves the focus to the next notice or, with none, to "Close". Only when the notice
+   left the list: a refused removal doesn't steal the focus later. */
 function useFocusAfterRemove(ids: string[]) {
   const list = React.useRef<HTMLDivElement>(null)
   const pending = React.useRef<Removal | undefined>(undefined)
@@ -312,7 +312,7 @@ function useFocusAfterRemove(ids: string[]) {
   return { list, focusAt }
 }
 
-/* A central do sino na barra do topo: o histórico dos avisos, mais novo primeiro. */
+/* The bell center in the top bar: the notice history, newest first. */
 function NoticeCenter({
   notices: items,
   now,
@@ -328,7 +328,7 @@ function NoticeCenter({
       <PopoverTrigger
         render={
           <IconAction
-            label="Avisos"
+            label="Notices"
             icon={IconBell}
             side="bottom"
             className="aria-expanded:bg-accent aria-expanded:text-foreground"
@@ -342,11 +342,11 @@ function NoticeCenter({
         <div ref={list} className="flex min-h-0 flex-col">
           <div className="flex h-11 shrink-0 items-center gap-0.5 border-b border-border-subtle pr-2 pl-3.5">
             <PopoverTitle className="flex-1 text-sm leading-5 font-semibold">
-              Avisos
+              Notices
             </PopoverTitle>
             {onClear && (
               <IconAction
-                label="Limpar tudo"
+                label="Clear all"
                 icon={IconTrash}
                 disabled={items.length === 0}
                 onClick={() => {
@@ -357,7 +357,7 @@ function NoticeCenter({
             )}
             <PopoverClose
               render={
-                <IconAction label="Fechar" icon={IconX} data-notice-close="" />
+                <IconAction label="Close" icon={IconX} data-notice-close="" />
               }
             />
           </div>
@@ -385,9 +385,9 @@ function NoticeCenter({
                 stroke={1.75}
                 className="mb-1 size-5 text-faint-foreground"
               />
-              <p>Nenhum aviso ainda</p>
+              <p>No notices yet</p>
               <p className="text-[13px] leading-[18px] text-faint-foreground">
-                O que acontecer fora da conversa aparece aqui.
+                What happens outside the conversation shows up here.
               </p>
             </div>
           )}

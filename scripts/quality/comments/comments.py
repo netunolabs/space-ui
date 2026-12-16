@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A regra de comentários do CLAUDE.md da raiz: raros, curtos e sem histórico. `--help` lista os modos."""
+"""The comment rule from the root CLAUDE.md: rare, short and with no history. `--help` lists the modes."""
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ def node_binary() -> str:
     nvm = sorted(Path.home().glob(NVM_NODE), key=node_version)
     found = str(nvm[-1]) if nvm else shutil.which("node")
     if not found:
-        raise Toolchain("não achei o node: nem um Node 26 em ~/.nvm nem um node no PATH")
+        raise Toolchain("node not found: no Node 26 in ~/.nvm and no node on the PATH")
     return found
 
 
@@ -88,17 +88,17 @@ def ts_comments(files: list[str], strip: bool = False) -> dict[str, object]:
     try:
         out = subprocess.run(args, input="\n".join(files), cwd=ROOT, capture_output=True, text=True)
     except OSError as err:
-        raise Toolchain(f"o node não rodou ({node}): {err}") from err
+        raise Toolchain(f"node did not run ({node}): {err}") from err
     if out.returncode != 0:
         detail = "\n".join([l for l in out.stderr.splitlines() if l.strip()][:6])
-        raise Toolchain(f"o extract.cjs saiu com {out.returncode} ({node}):\n{detail}")
+        raise Toolchain(f"extract.cjs exited with {out.returncode} ({node}):\n{detail}")
     result = {}
     for line in out.stdout.splitlines():
         record = json.loads(line)
         result[record["file"]] = record["code"] if strip else [tuple(c) for c in record["comments"]]
     missing = [f for f in files if f not in result]
     if missing:
-        raise Toolchain(f"o extract.cjs não leu {len(missing)} arquivo(s), como {missing[0]} ({node})")
+        raise Toolchain(f"extract.cjs did not read {len(missing)} file(s), such as {missing[0]} ({node})")
     return result
 
 
@@ -134,7 +134,7 @@ DOLLAR = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)?\$")
 
 
 def sql_comments(text: str, bodies: bool = True, i: int = 0, n: int | None = None) -> list[tuple[int, int]]:
-    """`--` e `/* */` fora de strings. Sem `bodies`, um corpo `$$` é código: o Postgres guarda o texto da função."""
+    """`--` and `/* */` outside strings. Without `bodies`, a `$$` body is code: Postgres stores the function text."""
     found, n = [], len(text) if n is None else n
     while i < n:
         ch = text[i]
@@ -186,7 +186,7 @@ YAML_SCALAR = re.compile(r"^(\s*)(-\s+)?([\w.-]+):\s*[|>][-+0-9]*\s*(#.*)?$")
 
 
 def trailing_hash(line: str) -> int:
-    """O `#` que abre um comentário no fim da linha: depois de espaço, fora de aspas e de `${…}`. -1 se não há."""
+    """The `#` that opens a comment at the end of the line: after a space, outside quotes and `${…}`. -1 if none."""
     quote, depth, blank, i = None, 0, False, 0
     while i < len(line):
         ch = line[i]
@@ -212,10 +212,10 @@ def trailing_hash(line: str) -> int:
 
 
 def hash_comments(path: str, text: str) -> list[tuple[int, int]]:
-    """Os `#` fora de heredoc e de bloco de texto do YAML. O `#!` de uma receita do just é código."""
+    """The `#` outside heredocs and YAML text blocks. The `#!` of a just recipe is code."""
     yaml = path.endswith((".yml", ".yaml"))
     just = os.path.basename(path) == JUSTFILE
-    # No .gitignore e no .dockerignore, um `#` no meio da linha é parte do padrão.
+    # In .gitignore and .dockerignore, a `#` in the middle of the line is part of the pattern.
     trailing = os.path.basename(path) not in IGNORE_FILES
     found, pos, heredoc, scalar_indent = [], 0, None, None
     for number, line in enumerate(text.split("\n"), 1):
@@ -324,7 +324,7 @@ def same_stack(a: str, b: str) -> bool:
 
 
 def blocks_of(path: str, text: str, spans: list[tuple[int, int]], lang: str) -> list[Block]:
-    """Junta os comentários de uma linha empilhados num bloco. Uma diretiva fica sozinha: ela é isenta, os vizinhos não."""
+    """Joins stacked one-line comments into a block. A directive stays alone: it is exempt, its neighbours are not."""
     starts = line_starts(text)
     result: list[Block] = []
     for s, e in spans:
@@ -389,15 +389,13 @@ def file_blocks(paths: list[str]) -> dict[str, tuple[str, list[Block]]]:
     return out
 
 
-MONTH = r"(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)"
+MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 DATE = re.compile(r"\b\d{1,2}/\d{1,2}/(?:19|20)\d\d\b|\b(?:19|20)\d\d-\d\d-\d\d\b")
 HISTORY = re.compile(
     r"\b(no longer|was removed|were removed|has been removed|have been removed|is gone now|went away|"
     r"left the product|once was|used to be|we tried|was tried|were tried|tried before|"
-    r"não existe mais|deixou de|saiu do produto|antes era|antes eram|já se tentou|"
-    r"tentou-se|já foi tentad[oa]s?|já houve|post-?mortem|round[ -]?\d+|rodadas?)\b"
-    rf"|\bsa(?:iu|íram) em (?:\d{{1,2}} de )?{MONTH}\b"
-    r"|\bsa(?:iu|íram) em (?:\d{1,2}/\d{1,2}|(?:19|20)\d\d)\b",
+    r"post-?mortem|round[ -]?\d+)\b"
+    rf"|\b(?:removed|dropped|added|moved|renamed|changed) in (?:{MONTH}|\d{{1,2}}/\d{{1,2}}|(?:19|20)\d\d)\b",
     re.I,
 )
 SEPARATOR = re.compile(r"^[\s─━═\-=*#~_+·.]{5,}$|^[─━═\-=]{3,}\s.*\s[─━═\-=]{3,}$")
@@ -420,14 +418,14 @@ class Violation:
 
 
 HINTS = {
-    "max-lines": f"no máximo {MAX_LINES} linhas: fica só o que o código não diz",
-    "max-chars": f"no máximo {MAX_CHARS} caracteres: fica só o que o código não diz",
-    "no-history": "sem data nem histórico: o que mudou, quando e o que se tentou vão na mensagem de commit",
-    "no-dead-code": "sem código comentado: o git guarda",
-    "no-separator": "sem faixa separadora: a estrutura do arquivo é o próprio código",
-    "no-caps-headline": "sem título em caixa-alta: escreva uma frase comum",
-    "todo-ref": "um TODO leva a issue que ele espera (#123 ou um link)",
-    "density": "comentário demais neste arquivo: apague o que repete o código",
+    "max-lines": f"at most {MAX_LINES} lines: keep only what the code does not say",
+    "max-chars": f"at most {MAX_CHARS} characters: keep only what the code does not say",
+    "no-history": "no dates or history: what changed, when and what was tried go in the commit message",
+    "no-dead-code": "no commented-out code: git keeps it",
+    "no-separator": "no separator lines: the code itself is the structure of the file",
+    "no-caps-headline": "no all-caps title: write a plain sentence",
+    "todo-ref": "a TODO names the issue it waits for (#123 or a link)",
+    "density": "too many comments in this file: delete what repeats the code",
 }
 
 
@@ -436,7 +434,7 @@ def long_docstrings_ok(b: Block) -> bool:
 
 
 def caps_headline(text: str) -> bool:
-    """As 3 primeiras palavras em caixa-alta, contando as de uma letra (O, A, É). Siglas e códigos (TS6189) não bastam."""
+    """The first 3 words in caps, one-letter words (A, I) included. Acronyms and codes (TS6189) are not enough."""
     words = re.findall(r"[^\s—–:,.()]+", text)[:3]
     prose = [w for w in words if len(w) > 1 and w not in ACRONYMS and not re.search(r"\d", w)]
     return len(words) == 3 and all(CAPS_WORD.match(w) for w in words) and bool(prose)
@@ -494,7 +492,7 @@ def check(paths: list[str]) -> list[Violation]:
         if nonblank >= density["min_lines"] and com / nonblank > density["max_ratio"]:
             if not any(fnmatch.fnmatch(path, g) for g in density["exempt"]):
                 pct = round(100 * com / nonblank)
-                found.append(Violation(path, 1, "density", f"{pct}% das linhas são comentário; {HINTS['density']}"))
+                found.append(Violation(path, 1, "density", f"{pct}% of the lines are comments; {HINTS['density']}"))
     return found
 
 
@@ -517,7 +515,7 @@ def code_language(path: str) -> str | None:
 
 
 def stripped_code(path: str, text: str) -> str:
-    """O código sem os comentários, linha a linha: o recuo e as quebras de linha contam."""
+    """The code without the comments, line by line: indentation and line breaks count."""
     lang = code_language(path)
     if lang == "py":
         return ast.dump(_Docstrings().visit(ast.parse(text)))
@@ -540,11 +538,11 @@ def git_show(base: str, path: str) -> bytes:
     return subprocess.run(["git", "show", f"{base}:{path}"], cwd=ROOT, capture_output=True, check=True).stdout
 
 
-GIT_STATUS = {"A": "arquivo novo", "D": "arquivo apagado", "R": "arquivo renomeado", "T": "o tipo do arquivo mudou"}
+GIT_STATUS = {"A": "new file", "D": "deleted file", "R": "renamed file", "T": "the file type changed"}
 
 
 def changed_files(base: str) -> tuple[list[str], list[str]]:
-    """Os modificados que dá para comparar e os problemas: só um comentário mudar não cria, apaga nem renomeia arquivo."""
+    """The modified files it can compare, and the problems: a comment change never creates, deletes or renames a file."""
     git = ["git", "diff", "--name-status", "-z", "-M", base]
     fields = subprocess.run(git, cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8").split("\0")
     paths, problems, i = [], [], 0
@@ -553,12 +551,12 @@ def changed_files(base: str) -> tuple[list[str], list[str]]:
         names = fields[i + 1 : i + (3 if status[:1] in "RC" else 2)]
         i += 1 + len(names)
         if status != "M":
-            reason = GIT_STATUS.get(status[:1], f"status {status} no git")
+            reason = GIT_STATUS.get(status[:1], f"git status {status}")
             problems.append(f"{' -> '.join(names)}: {reason}")
         elif code_language(names[0]):
             paths.append(names[0])
         elif not names[0].endswith(".md"):
-            problems.append(f"{names[0]}: o lint não conhece a linguagem e não separa o comentário do código")
+            problems.append(f"{names[0]}: the lint does not know the language and cannot tell comments from code")
     return paths, problems
 
 
@@ -590,12 +588,12 @@ def verify(base: str) -> int:
         if not same:
             bad.append(p)
     for p in bad:
-        print(f"{p}: o código mudou, não só os comentários")
+        print(f"{p}: the code changed, not only the comments")
     for problem in problems:
         print(problem)
     print(
-        f"verify-code-unchanged: {len(paths)} arquivos comparados, {len(bad)} com mudança de código, "
-        f"{len(problems)} fora do que a limpeza de comentários pode mudar"
+        f"verify-code-unchanged: {len(paths)} files compared, {len(bad)} with code changes, "
+        f"{len(problems)} outside what a comment cleanup may change"
     )
     return 1 if bad or problems else 0
 
@@ -622,19 +620,19 @@ def hook() -> int:
     try:
         found = check([rel])
     except Toolchain as err:
-        print(f"Regra de comentários: o lint não rodou, e {rel} ficou sem conferência: {err}", file=sys.stderr)
+        print(f"Comment rule: the lint did not run, and {rel} was not checked: {err}", file=sys.stderr)
         return 2
     if found:
-        print("Regra de comentários (CLAUDE.md da raiz, Comentários): corrija antes de seguir.", file=sys.stderr)
+        print("Comment rule (root CLAUDE.md, Comments): fix it before you continue.", file=sys.stderr)
         report(found, sys.stderr)
         return 2
     return 0
 
 
-USAGE = """uso: comments.py [ARQUIVO...]                   confere estes arquivos (sem argumento, os que o git não ignora)
-     comments.py --hook                         PostToolUse do Claude Code: confere o arquivo editado, sai com 2
-     comments.py --json [ARQUIVO...]            cada bloco de comentário, um objeto JSON por linha
-     comments.py --verify-code-unchanged BASE   os arquivos mudados desde BASE diferem só nos comentários"""
+USAGE = """usage: comments.py [FILE...]                      checks these files (with no argument, those git does not ignore)
+       comments.py --hook                         Claude Code PostToolUse: checks the edited file, exits with 2
+       comments.py --json [FILE...]               every comment block, one JSON object per line
+       comments.py --verify-code-unchanged BASE   the files changed since BASE differ only in comments"""
 
 
 def main(argv: list[str]) -> int:
@@ -645,7 +643,7 @@ def main(argv: list[str]) -> int:
         return hook()
     missing = [p for p in argv if not p.startswith("-") and not (ROOT / p).is_file()]
     if missing and argv[:1] != ["--verify-code-unchanged"]:
-        print(f"comments: não existe a partir da raiz do repositório: {', '.join(missing)}", file=sys.stderr)
+        print(f"comments: not found from the repository root: {', '.join(missing)}", file=sys.stderr)
         return 2
     try:
         if argv[:1] == ["--verify-code-unchanged"] and len(argv) == 2:
@@ -663,10 +661,10 @@ def main(argv: list[str]) -> int:
         paths = relative(argv) if argv else tracked_files()
         found = check(paths)
     except Toolchain as err:
-        print(f"comments: o lint não rodou: {err}", file=sys.stderr)
+        print(f"comments: the lint did not run: {err}", file=sys.stderr)
         return 2
     report(found, sys.stdout)
-    print(f"comments: {len(paths)} arquivos conferidos, {len(found)} violações")
+    print(f"comments: {len(paths)} files checked, {len(found)} violations")
     return 1 if found else 0
 
 

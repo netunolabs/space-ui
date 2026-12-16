@@ -12,9 +12,9 @@ import { useImageLoad, useViewerState } from "./image-viewer.state"
 
 type FileAttachment = {
   name: string
-  /** Em bytes. */
+  /** In bytes. */
   size?: number
-  /** O tipo MIME; sem ele, vale a extensão do nome. */
+  /** The MIME type; without it, the name's extension counts. */
   type?: string
 }
 
@@ -31,10 +31,10 @@ type ThumbState = "waiting" | "first-frame" | "broken" | "picture"
 
 function thumbLabel(item: MediaItem, state: ThumbState) {
   const name = item.name ?? item.alt
-  if (state === "waiting") return `${name}, carregando`
-  if (state === "broken") return `${name}, imagem indisponível`
+  if (state === "waiting") return `${name}, loading`
+  if (state === "broken") return `${name}, image unavailable`
   return item.kind === "video" && item.duration !== undefined
-    ? `${name}, vídeo de ${formatClock(item.duration)}`
+    ? `${name}, ${formatClock(item.duration)} video`
     : name
 }
 
@@ -53,7 +53,7 @@ type PictureProps = {
   load: ReturnType<typeof useImageLoad>
 }
 
-/* Vídeo sem pôster mostra o primeiro quadro do próprio arquivo. */
+/* A video without a poster shows the first frame of the file itself. */
 function ThumbPicture({ item, state, height, load }: PictureProps) {
   const picture = cn("block w-auto object-cover", height)
   if (state === "waiting")
@@ -185,11 +185,11 @@ function FileChip({
 const none: never[] = []
 
 type MessageAttachmentsProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** A pessoa alinha à direita, com miniaturas menores; o agente, à esquerda. */
+  /** The person's align right, with smaller thumbnails; the agent's, left. */
   from?: "person" | "agent"
   media?: MediaItem[]
   files?: FileAttachment[]
-  /** Abre a mídia noutro lugar, como a galeria da conversa; sem ele, abre o visualizador. */
+  /** Opens the media elsewhere, such as the conversation gallery; without it, opens the viewer. */
   onOpenMedia?: (index: number, item: MediaItem) => void
   onOpenFile?: (file: FileAttachment, index: number) => void
   onDownload?: (item: MediaItem, index: number) => void
@@ -252,14 +252,14 @@ const tallest = "max(384px,50vh)"
 
 type MessageImageProps = {
   src?: string
-  /** Vem do markdown; sem ele, a imagem se chama "Imagem". */
+  /** Comes from the markdown; without it, the image is named "Image". */
   alt?: string
-  /** Com as medidas, o espaço fica reservado e nada pula quando a imagem chega. */
+  /** With the dimensions, the space is reserved and nothing jumps when the image arrives. */
   width?: number
   height?: number
-  /** Ainda gerando ou enviando: reserva o espaço e pulsa. */
+  /** Still generating or sending: reserves the space and pulses. */
   pending?: boolean
-  /** Abre a imagem noutro lugar; sem ele, abre o visualizador de imagens. */
+  /** Opens the image elsewhere; without it, opens the image viewer. */
   onOpen?: () => void
   onDownload?: (item: MediaItem, index: number) => void
   className?: string
@@ -287,7 +287,7 @@ function MissingImage({
       ref={frameRef}
       role="img"
       tabIndex={-1}
-      aria-label="Imagem indisponível"
+      aria-label="Image unavailable"
       data-slot="message-image"
       className={cn(
         "my-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-input px-3 py-6 text-center text-[13px] leading-[18px] text-muted-foreground",
@@ -300,12 +300,12 @@ function MissingImage({
         stroke={1.75}
         className="size-4 shrink-0 text-faint-foreground"
       />
-      Imagem indisponível
+      Image unavailable
     </div>
   )
 }
 
-/* Com as medidas, o quadro fica reservado e a imagem o cobre: medida um pouco errada corta, não sobra faixa. */
+/* With the dimensions, the frame is reserved and the image covers it: slightly wrong measures crop, leaving no gap. */
 function MessageImage({
   src,
   alt,
@@ -323,7 +323,7 @@ function MessageImage({
     current.current = node
   }
   const [viewer, openAt] = useViewerState(shown ? 1 : 0, () => current.current)
-  const label = alt || "Imagem"
+  const label = alt || "Image"
   const size = reservedSize(width, height)
   if (load.state === "failed" || (!src && !pending))
     return <MissingImage className={className} frameRef={frameRef} />
@@ -333,7 +333,7 @@ function MessageImage({
         ref={frameRef}
         role="img"
         tabIndex={-1}
-        aria-label="Carregando imagem"
+        aria-label="Loading image"
         data-slot="message-image"
         style={size ?? { width: "min(100%, 307px)", aspectRatio: "4 / 5" }}
         className={cn(frame, focusRing, className)}

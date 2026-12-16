@@ -20,11 +20,11 @@ const comments: ReplyItem[] = [
     platform: tiktok,
     author: "@duda.reis",
     postedAt: "2026-12-15T18:05:00-03:00",
-    intent: "pedido de tutorial",
+    intent: "tutorial request",
     comment:
-      "Faz um vídeo mostrando a ordem certa de passar os produtos do kit?",
+      "Could you make a video showing the right order to apply the products in the kit?",
     reply:
-      "Oba, Duda! Anotamos o pedido: o tutorial do Kit Natal sai na sexta.",
+      "Yay, Duda! We've noted your request: the Holiday Kit tutorial comes out on Friday.",
     actions: allowed,
   },
   {
@@ -32,9 +32,9 @@ const comments: ReplyItem[] = [
     platform: tiktok,
     author: "@carla.m",
     postedAt: "2026-12-15T17:48:00-03:00",
-    intent: "dúvida de preço",
-    comment: "Qual o valor do kit com o sérum?",
-    reply: "Oi, Carla! O Kit Natal com o sérum sai por R$ 189,90.",
+    intent: "price question",
+    comment: "How much is the kit with the serum?",
+    reply: "Hi, Carla! The Holiday Kit with the serum is $189.90.",
     actions: allowed,
   },
 ]
@@ -57,7 +57,7 @@ export default function ReplyQueueOneByOne() {
     <PendingRequests
       items={items}
       now={now}
-      agentHue="saturno"
+      agentHue="saturn"
       onAction={(action, item) => {
         const status = after[action]
         if (!status) return

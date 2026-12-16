@@ -18,15 +18,15 @@ import { WorkRow } from "./work-row"
 const lines = [
   {
     id: "remarketing",
-    name: "Remarketing de carrinho",
+    name: "Cart remarketing",
     current: 300,
     proposed: 700,
   },
-  { id: "alcance", name: "Alcance amplo", current: 600, proposed: 200 },
-  { id: "recompra", name: "Público de recompra", current: 300, proposed: 300 },
+  { id: "reach", name: "Broad reach", current: 600, proposed: 200 },
+  { id: "repurchase", name: "Repeat buyers", current: 300, proposed: 300 },
 ]
 
-/* O recibo com desfazer é de outro lote: aqui, um marcador com o mesmo papel. */
+/* The receipt with undo lives in another component: here, a placeholder with the same role. */
 function ReceiptPlaceholder({ onUndo }: { onUndo?: () => void }) {
   return (
     <div className="grid gap-1.5 rounded-xl border border-border bg-card px-3 py-2.5 text-sm">
@@ -36,11 +36,11 @@ function ReceiptPlaceholder({ onUndo }: { onUndo?: () => void }) {
           stroke={1.75}
           className="size-3.5 text-status-success-text"
         />
-        Orçamento alterado no Meta Ads
+        Budget changed in Meta Ads
         <span className="text-faint-foreground">· 14:34</span>
       </p>
       <p className="text-[13px] leading-[18px] text-muted-foreground">
-        Remarketing de carrinho R$ 300 → R$ 700 · Alcance amplo R$ 600 → R$ 200
+        Cart remarketing $300 → $700 · Broad reach $600 → $200
       </p>
       <button
         type="button"
@@ -52,7 +52,7 @@ function ReceiptPlaceholder({ onUndo }: { onUndo?: () => void }) {
           stroke={1.75}
           className="size-3.5"
         />
-        Desfazer <span className="text-muted-foreground">(9 min)</span>
+        Undo <span className="text-muted-foreground">(9 min)</span>
       </button>
     </div>
   )
@@ -62,26 +62,26 @@ const declinedRecord = (
   <>
     <WorkRow
       icon={IconLock}
-      verb="Recusado: mover R$ 400/dia para o Remarketing de carrinho"
+      verb="Declined: move $400/day to Cart remarketing"
     />
     <p className="mr-2 mb-1 ml-[30px] border-l-2 border-border pl-2.5 text-[13px] leading-[18px] text-muted-foreground">
-      Nada mudou no Meta Ads. A Mídia paga mantém R$ 300 e R$ 600.
+      Nothing changed in Meta Ads. Paid media keeps $300 and $600.
     </p>
   </>
 )
 
 const meta = {
-  title: "AI Chat/Pedidos/Proposta de orçamento",
+  title: "AI Chat/Requests/Budget proposal",
   component: BudgetProposal,
   tags: ["autodocs"],
   args: {
-    summary: "Mover R$ 400/dia para o Remarketing de carrinho",
-    title: "Mover R$ 400/dia do Alcance amplo para o Remarketing de carrinho",
+    summary: "Move $400/day to Cart remarketing",
+    title: "Move $400/day from Broad reach to Cart remarketing",
     reason:
-      "Nos últimos 7 dias, o remarketing teve CPA de R$ 18,40, contra R$ 52,10 no alcance amplo. Dados do Meta Ads de hoje, 14:20.",
+      "In the last 7 days, remarketing had a CPA of $18.40, against $52.10 for broad reach. Meta Ads data from today, 14:20.",
     lines,
     effect: {
-      label: "Efeito esperado: CPA médio −8% (estimativa)",
+      label: "Expected effect: average CPA −8% (estimate)",
       icon: IconTrendingDown,
     },
     limit: { monthly: 40000, usedPercent: 78 },
@@ -122,7 +122,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* A captura sai depois do play: espera a camada terminar de entrar. */
+/* The screenshot comes after the play: it waits for the layer to finish entering. */
 const settle = (node: HTMLElement) =>
   waitFor(() => {
     expect(node).not.toHaveAttribute("data-starting-style")
@@ -136,121 +136,117 @@ const tableOf = (canvasElement: HTMLElement, caption: RegExp | string) =>
   within(canvasElement).getByRole("table", { name: caption })
 
 export const Proposal: Story = {
-  name: "Proposta",
+  name: "Proposal",
   play: async ({ canvas, canvasElement, args }) => {
     const table = tableOf(
       canvasElement,
-      "Orçamento diário por campanha: atual, proposto e variação",
+      "Daily budget per campaign: current, proposed and change",
     )
     const rows = within(table).getAllByRole("row")
     await expect(rows[1]).toHaveTextContent(
-      /Remarketing de carrinhoR\$ 300R\$ 700\+R\$ 400, aumenta 400 reais por dia/,
+      /Cart remarketing\$300\$700\+\$400, goes up 400 dollars a day/,
     )
-    await expect(rows[2]).toHaveTextContent(/diminui 400 reais por dia/)
-    await expect(rows[3]).toHaveTextContent("sem mudança")
-    await expect(rows[4]).toHaveTextContent(
-      /Total diárioR\$ 1\.200R\$ 1\.200igual/,
-    )
+    await expect(rows[2]).toHaveTextContent(/goes down 400 dollars a day/)
+    await expect(rows[3]).toHaveTextContent("no change")
+    await expect(rows[4]).toHaveTextContent(/Daily total\$1,200\$1,200same/)
     await expect(
-      canvas.getByText("Dentro do limite mensal de R$ 40.000 (usado 78%)"),
+      canvas.getByText("Within the monthly limit of $40,000 (78% used)"),
     ).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Aprovar e aplicar 2 alterações" }),
+      canvas.getByRole("button", { name: "Approve and apply 2 changes" }),
     )
     await expect(args.onApprove).toHaveBeenCalledWith({
       remarketing: 700,
-      alcance: 200,
-      recompra: 300,
+      reach: 200,
+      repurchase: 300,
     })
-    await userEvent.click(canvas.getByRole("button", { name: "Agendar para…" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Schedule for…" }))
     await expect(args.onSchedule).toHaveBeenCalledOnce()
   },
 }
 
 export const Adjusting: Story = {
-  name: "Ajustando valores",
+  name: "Adjusting amounts",
   args: {
     defaultAdjusting: true,
-    defaultValue: { remarketing: 650, alcance: 200, recompra: 300 },
+    defaultValue: { remarketing: 650, reach: 200, repurchase: 300 },
   },
   play: async ({ canvas, canvasElement, args }) => {
-    const table = tableOf(canvasElement, /atual, proposto e variação/)
+    const table = tableOf(canvasElement, /current, proposed and change/)
     const footer = within(table).getAllByRole("row").at(-1) as HTMLElement
     await expect(footer).toHaveTextContent(
-      /R\$ 1\.150.*diminui 50 reais por dia/,
+      /\$1,150.*goes down 50 dollars a day/,
     )
     await expect(
-      canvas.getByRole("button", { name: "Concluir ajuste" }),
+      canvas.getByRole("button", { name: "Finish adjusting" }),
     ).not.toHaveAttribute("aria-pressed")
 
     const remarketing = canvas.getByRole("textbox", {
-      name: "Proposto para Remarketing de carrinho, em reais por dia",
+      name: "Proposed for Cart remarketing, in dollars a day",
     })
     await userEvent.clear(remarketing)
-    await userEvent.type(remarketing, "700,4")
-    await expect(footer).toHaveTextContent(/igual|aumenta/)
+    await userEvent.type(remarketing, "700.4")
+    await expect(footer).toHaveTextContent(/same|goes up/)
     await userEvent.keyboard("{Enter}")
     await expect(remarketing).toHaveValue("700")
-    await expect(footer).toHaveTextContent(
-      /Total diárioR\$ 1\.200R\$ 1\.200igual/,
-    )
-    const alcance = canvas.getByRole("textbox", {
-      name: "Proposto para Alcance amplo, em reais por dia",
+    await expect(footer).toHaveTextContent(/Daily total\$1,200\$1,200same/)
+    const reach = canvas.getByRole("textbox", {
+      name: "Proposed for Broad reach, in dollars a day",
     })
-    await expect(alcance).toHaveFocus()
+    await expect(reach).toHaveFocus()
     await expect(args.onValueChange).toHaveBeenLastCalledWith({
       remarketing: 700,
-      alcance: 200,
-      recompra: 300,
+      reach: 200,
+      repurchase: 300,
     })
     const live = canvasElement.querySelectorAll("[data-slot=request-live]")
-    await expect(live[0]).toHaveTextContent("Total diário: R$ 1.200")
+    await expect(live[0]).toHaveTextContent("Daily total: $1,200")
     const said = live[0].firstElementChild
     await userEvent.keyboard("{Enter}")
-    await expect(live[0]).toHaveTextContent("Total diário: R$ 1.200")
+    await expect(live[0]).toHaveTextContent("Daily total: $1,200")
     await expect(live[0].firstElementChild).not.toBe(said)
 
     await userEvent.keyboard("{Escape}")
-    const toggle = canvas.getByRole("button", { name: "Ajustar" })
+    const toggle = canvas.getByRole("button", { name: "Adjust" })
     await expect(toggle).toHaveFocus()
-    await expect(live[0]).toHaveTextContent("Ajuste concluído.")
+    await expect(live[0]).toHaveTextContent("Adjustment done.")
     await expect(
-      canvas.getByRole("region", { name: "Proposta de orçamento" }),
+      canvas.getByRole("region", { name: "Budget proposal" }),
     ).toHaveAttribute("data-open")
 
     await userEvent.keyboard("{Enter}")
     await expect(args.onAdjustingChange).toHaveBeenLastCalledWith(true)
-    const again = canvas.getByRole("textbox", { name: /Remarketing/ })
+    const again = canvas.getByRole("textbox", { name: /remarketing/i })
     await userEvent.clear(again)
-    await userEvent.type(again, "650,4")
+    await userEvent.type(again, "650.4")
     await userEvent.tab()
     await expect(again).toHaveValue("650")
-    await expect(footer).toHaveTextContent(/R\$ 1\.150/)
+    await expect(footer).toHaveTextContent(/\$1,150/)
     blurActive()
   },
 }
 
 export const Applying: Story = {
-  name: "Aplicando",
+  name: "Applying",
   args: { status: "applying" },
   play: async ({ canvas, canvasElement, args }) => {
     await expect(
-      canvas.getByRole("region", { name: "Proposta de orçamento" }),
+      canvas.getByRole("region", { name: "Budget proposal" }),
     ).toHaveAttribute("aria-busy", "true")
-    const table = tableOf(canvasElement, /atual, proposto e variação/)
+    const table = tableOf(canvasElement, /current, proposed and change/)
     const spinners = Array.from(
       table.querySelectorAll<HTMLElement>("tbody [data-slot=spinner]"),
     )
     await expect(
       spinners.filter((node) => node.checkVisibility()),
     ).toHaveLength(2)
-    for (const name of ["Recusar", "Ajustar", "Agendar para…"])
+    for (const name of ["Decline", "Adjust", "Schedule for…"])
       await expect(canvas.getByRole("button", { name })).toHaveAttribute(
         "aria-disabled",
         "true",
       )
     const apply = canvas.getByRole("button", {
-      name: "Aprovar e aplicar 2 alterações",
+      name: "Approve and apply 2 changes",
     })
     await expect(apply).toHaveAttribute("data-busy")
     apply.focus()
@@ -259,12 +255,12 @@ export const Applying: Story = {
   },
 }
 
-/* A conversa de verdade: o app troca o status quando o Meta Ads responde. */
+/* The real conversation: the app switches the status when Meta Ads responds. */
 function Flow(args: BudgetProposalProps) {
   const [status, setStatus] = React.useState<BudgetStatus>("proposed")
   const announcements: Partial<Record<BudgetStatus, string>> = {
-    applied: "Orçamento alterado no Meta Ads. Dá para desfazer por 10 minutos.",
-    declined: "Proposta recusada. Nada mudou no Meta Ads.",
+    applied: "Budget changed in Meta Ads. You can undo it for 10 minutes.",
+    declined: "Proposal declined. Nothing changed in Meta Ads.",
   }
   return (
     <BudgetProposal
@@ -292,30 +288,30 @@ function Flow(args: BudgetProposalProps) {
 }
 
 export const Applied: Story = {
-  name: "Aplicada com desfazer",
+  name: "Applied, with undo",
   render: (args) => <Flow {...args} />,
   play: async ({ canvas, canvasElement, args }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Aprovar e aplicar 2 alterações" }),
+      canvas.getByRole("button", { name: "Approve and apply 2 changes" }),
     )
     const receipt = await waitFor(() => {
       const node = canvasElement.querySelector<HTMLElement>(
         "[data-status=applied]",
       )
-      if (!node) throw new Error("ainda aplicando")
+      if (!node) throw new Error("still applying")
       return node
     })
     await expect(receipt).toHaveFocus()
     await expect(
       canvasElement.querySelector("[data-slot=request-live]"),
-    ).toHaveTextContent("Dá para desfazer por 10 minutos.")
-    await userEvent.click(canvas.getByRole("button", { name: /Desfazer/ }))
+    ).toHaveTextContent("You can undo it for 10 minutes.")
+    await userEvent.click(canvas.getByRole("button", { name: /Undo/ }))
     await expect(args.onUndo).toHaveBeenCalledOnce()
   },
 }
 
 export const Partial: Story = {
-  name: "Aplicada em parte",
+  name: "Partly applied",
   args: {
     status: "partial",
     lines: [
@@ -323,56 +319,54 @@ export const Partial: Story = {
       {
         ...lines[1],
         result: "failed",
-        reason: "O Meta Ads recusou: a campanha está em revisão.",
+        reason: "Meta Ads rejected it: the campaign is under review.",
       },
       lines[2],
     ],
-    error: "O corte no Alcance amplo não entrou. O resto foi aplicado.",
+    error: "The cut to Broad reach didn't go in. The rest was applied.",
   },
   play: async ({ canvas, canvasElement, args }) => {
-    const table = tableOf(canvasElement, "Resultado por campanha")
+    const table = tableOf(canvasElement, "Result per campaign")
     await expect(
       within(table)
         .getAllByRole("columnheader")
         .map((head) => head.textContent),
-    ).toEqual(["Campanha", "Antes", "Agora", "Resultado"])
+    ).toEqual(["Campaign", "Before", "Now", "Result"])
     const rows = within(table).getAllByRole("row")
     await expect(rows).toHaveLength(4)
     await expect(rows[2]).toHaveTextContent(
-      /Alcance amploO Meta Ads recusou: a campanha está em revisão\.R\$ 600R\$ 600não aplicado/,
+      /Broad reachMeta Ads rejected it: the campaign is under review\.\$600\$600not applied/,
     )
     await expect(
       table.querySelector("tfoot [data-dir=up]:not(.hidden *)"),
     ).toHaveClass("text-status-warning-text")
     await expect(
-      canvas.getByText("Aplicada em parte: 1 de 2 alterações"),
+      canvas.getByText("Partly applied: 1 of 2 changes"),
     ).toBeVisible()
     await expect(
       canvas.getByText(
-        "Até o corte entrar, o total fica R$ 400 acima do planejado.",
+        "Until the cut goes in, the total stays $400 above the plan.",
       ),
     ).toBeVisible()
-    const banner = canvas.getByRole("region", { name: "Proposta de orçamento" })
+    const banner = canvas.getByRole("region", { name: "Budget proposal" })
     await expect(
       banner.querySelector("[data-slot=request-banner-error]"),
     ).toHaveAttribute("aria-live", "assertive")
     await expect(
       within(banner).getAllByRole("button", { expanded: true })[0],
-    ).toHaveAccessibleDescription(/O corte no Alcance amplo não entrou/)
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    ).toHaveAccessibleDescription(/The cut to Broad reach didn't go in/)
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await expect(args.onRetry).toHaveBeenCalledOnce()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Desfazer o que entrou" }),
+      canvas.getByRole("button", { name: "Undo what went in" }),
     )
     await expect(args.onUndo).toHaveBeenCalledOnce()
   },
 }
 
-/* Aplicar em parte troca o sim por Tentar de novo no mesmo botão: o foco não cai na página. */
+/* Applying in part turns the yes into Try again on the same button: focus doesn't fall to the page. */
 export const PartialKeepsFocus: Story = {
-  name: "Aplicada em parte, com o foco no botão",
+  name: "Partly applied, with focus on the button",
   render: function Render(args) {
     const [status, setStatus] = React.useState<BudgetStatus>("proposed")
     return (
@@ -397,116 +391,114 @@ export const PartialKeepsFocus: Story = {
   },
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Aprovar e aplicar 2 alterações" }),
+      canvas.getByRole("button", { name: "Approve and apply 2 changes" }),
     )
-    const retry = await canvas.findByRole("button", { name: "Tentar de novo" })
+    const retry = await canvas.findByRole("button", { name: "Try again" })
     await waitFor(() => expect(retry).toHaveFocus())
     blurActive()
   },
 }
 
 export const Declined: Story = {
-  name: "Recusada",
+  name: "Declined",
   render: (args) => <Flow {...args} />,
   play: async ({ canvas, canvasElement, args }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Recusar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Decline" }))
     await expect(args.onDecline).toHaveBeenCalledOnce()
     const record = canvasElement.querySelector("[data-status=declined]")
     await expect(record).toHaveFocus()
     await expect(
-      canvas.getByText(/Nada mudou no Meta Ads\. A Mídia paga mantém/),
+      canvas.getByText(/Nothing changed in Meta Ads\. Paid media keeps/),
     ).toBeVisible()
     await expect(
       canvasElement.querySelector("[data-slot=request-live]"),
-    ).toHaveTextContent("Proposta recusada. Nada mudou no Meta Ads.")
+    ).toHaveTextContent("Proposal declined. Nothing changed in Meta Ads.")
   },
 }
 
 export const Stale: Story = {
-  name: "Desatualizada",
+  name: "Outdated",
   args: {
     lines: [{ ...lines[0], current: 350, previous: 300 }, lines[1]],
     reason: undefined,
     effect: undefined,
     limit: undefined,
-    stale: "Ana alterou o Remarketing às 14:28.",
+    stale: "Ana changed Remarketing at 14:28.",
   },
   play: async ({ canvas, canvasElement, args }) => {
-    const table = tableOf(canvasElement, /com valores desatualizados/)
+    const table = tableOf(canvasElement, /with outdated amounts/)
     await expect(within(table).getAllByRole("row")).toHaveLength(3)
     await expect(within(table).getAllByRole("row")[1]).toHaveTextContent(
-      /R\$ 350, era R\$ 300R\$ 700\+R\$ 350/,
+      /\$350, was \$300\$700\+\$350/,
     )
     const apply = canvas.getByRole("button", {
-      name: "Aprovar e aplicar 2 alterações",
+      name: "Approve and apply 2 changes",
     })
     await expect(apply).toHaveAttribute("aria-disabled", "true")
     await expect(apply).toHaveAttribute(
       "title",
-      "Atualize a proposta antes de aprovar",
+      "Update the proposal before you approve",
     )
     apply.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onApprove).not.toHaveBeenCalled()
     await expect(
-      canvas.queryByRole("button", { name: "Ajustar" }),
+      canvas.queryByRole("button", { name: "Adjust" }),
     ).not.toBeInTheDocument()
-    await userEvent.click(canvas.getByRole("button", { name: "Atualizar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Refresh" }))
     await expect(args.onRefresh).toHaveBeenCalledOnce()
   },
 }
 
 export const OverLimit: Story = {
-  name: "Acima do seu limite",
+  name: "Above your limit",
   args: {
-    summary: "Aumentar R$ 400/dia",
-    title: "Aumentar o Natal 2026 em R$ 400/dia até 24/12",
+    summary: "Increase by $400/day",
+    title: "Increase Holiday 2026 by $400/day until Dec 24",
     reason:
-      "As duas campanhas estão vendendo bem e limitadas pela verba desde terça.",
+      "Both campaigns are selling well and have been limited by budget since Tuesday.",
     lines: [
       { ...lines[0], proposed: 500 },
       { ...lines[1], proposed: 600 },
       { ...lines[2], proposed: 500 },
     ],
-    totalNote: "+R$ 5.600 até 24/12",
+    totalNote: "+$5,600 until Dec 24",
     effect: undefined,
     onSchedule: undefined,
     overLimit: {
       approver: "Ana Ribeiro",
       message:
-        "Passa do seu limite de aprovação, de até R$ 300/dia a mais. Acima disso, quem aprova é a Ana Ribeiro.",
+        "This is over your approval limit of up to $300/day more. Above that, Ana Ribeiro approves.",
     },
     limit: { monthly: 40000, usedPercent: 92 },
   },
   play: async ({ canvas, args }) => {
-    const limit = canvas.getByText(
-      "Limite mensal de R$ 40.000: vai a 92% usado",
-    )
+    const limit = canvas.getByText("Monthly limit of $40,000: goes to 92% used")
     await expect(limit.closest("[data-slot=request-note]")).toHaveAttribute(
       "data-tone",
       "warning",
     )
     await userEvent.click(
-      canvas.getByRole("button", { name: "Pedir aprovação a Ana" }),
+      canvas.getByRole("button", { name: "Ask Ana for approval" }),
     )
     await expect(args.onRequestApproval).toHaveBeenCalledOnce()
     await expect(args.onApprove).not.toHaveBeenCalled()
   },
 }
 
-/* Acima do limite, a proposta velha também trava o pedido de aprovação, como trava o sim. */
+/* Above the limit, an outdated proposal also blocks the approval request, just as it blocks the yes. */
 export const OverLimitStale: Story = {
-  name: "Acima do seu limite, desatualizada",
+  name: "Above your limit, outdated",
   args: {
     ...OverLimit.args,
-    stale: "Ana alterou o Remarketing às 14:28.",
+    stale: "Ana changed Remarketing at 14:28.",
   },
   play: async ({ canvas, args }) => {
-    const ask = canvas.getByRole("button", { name: "Pedir aprovação a Ana" })
+    const ask = canvas.getByRole("button", { name: "Ask Ana for approval" })
     await expect(ask).toHaveAttribute("aria-disabled", "true")
     await expect(ask).toHaveAttribute(
       "title",
-      "Atualize a proposta antes de pedir aprovação",
+      "Update the proposal before you ask for approval",
     )
     ask.focus()
     await userEvent.keyboard("{Enter}")
@@ -515,18 +507,18 @@ export const OverLimitStale: Story = {
   },
 }
 
-/* Sem nenhuma alteração, não há o que pedir: o limite não troca o "Nada para aplicar". */
+/* With no changes, there is nothing to ask for: the limit doesn't replace "Nothing to apply". */
 export const OverLimitNothing: Story = {
-  name: "Acima do seu limite, sem alteração",
+  name: "Above your limit, no changes",
   args: {
     ...OverLimit.args,
     lines: lines.map((line) => ({ ...line, proposed: line.current })),
   },
   play: async ({ canvas, args }) => {
     await expect(
-      canvas.queryByRole("button", { name: "Pedir aprovação a Ana" }),
+      canvas.queryByRole("button", { name: "Ask Ana for approval" }),
     ).toBeNull()
-    const nothing = canvas.getByRole("button", { name: "Nada para aplicar" })
+    const nothing = canvas.getByRole("button", { name: "Nothing to apply" })
     await expect(nothing).toHaveAttribute("aria-disabled", "true")
     nothing.focus()
     await userEvent.keyboard("{Enter}")
@@ -537,9 +529,9 @@ export const OverLimitNothing: Story = {
 
 const NOW = "2026-12-10T14:32:00-03:00"
 
-/* Pedir a aprovação passa a esperar quem decide: o cabeçalho diz quem e desde quando, e o pedido não sai duas vezes. */
+/* Asking for approval then waits for the approver: the header says who and since when, and the request doesn't go out twice. */
 export const OverLimitWaiting: Story = {
-  name: "Acima do seu limite, aguardando quem decide",
+  name: "Above your limit, waiting for the approver",
   args: OverLimit.args,
   render: function Render(args) {
     const [status, setStatus] = React.useState<BudgetStatus>("proposed")
@@ -567,53 +559,53 @@ export const OverLimitWaiting: Story = {
     )
   },
   play: async ({ canvas, canvasElement, args }) => {
-    canvas.getByRole("button", { name: "Pedir aprovação a Ana" }).focus()
+    canvas.getByRole("button", { name: "Ask Ana for approval" }).focus()
     await userEvent.keyboard("{Enter}")
     const waiting = await canvas.findByRole("button", {
-      name: /Aguardando Ana/,
+      name: /Waiting for Ana/,
     })
-    await expect(waiting).toHaveTextContent("Aguardando Ana · enviado agora")
+    await expect(waiting).toHaveTextContent("Waiting for Ana · sent now")
     await waitFor(() => expect(waiting).toHaveFocus())
-    const banner = canvas.getByRole("region", { name: "Aguardando Ana" })
+    const banner = canvas.getByRole("region", { name: "Waiting for Ana" })
     await waitFor(() =>
       expect(
         banner.querySelector("[data-slot=request-banner-announcer]"),
-      ).toHaveTextContent("Aguardando Ana: Aumentar R$ 400/dia"),
+      ).toHaveTextContent("Waiting for Ana: Increase by $400/day"),
     )
     await expect(
-      canvas.queryByRole("button", { name: "Pedir aprovação a Ana" }),
+      canvas.queryByRole("button", { name: "Ask Ana for approval" }),
     ).toBeNull()
     await expect(args.onRequestApproval).toHaveBeenCalledOnce()
 
-    await userEvent.click(canvas.getByRole("button", { name: "Lembrar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Remind" }))
     await expect(args.onRemind).toHaveBeenCalledOnce()
     await expect(
-      canvas.getByRole("button", { name: "Lembrete enviado" }),
+      canvas.getByRole("button", { name: "Reminder sent" }),
     ).toHaveAttribute("aria-disabled", "true")
     const live = [...canvasElement.querySelectorAll("[data-slot=request-live]")]
     await waitFor(() =>
       expect(live.map((region) => region.textContent)).toContain(
-        "Lembrete enviado para Ana.",
+        "Reminder sent to Ana.",
       ),
     )
 
-    canvas.getByRole("button", { name: "Cancelar pedido" }).focus()
+    canvas.getByRole("button", { name: "Cancel request" }).focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onCancelRequest).toHaveBeenCalledOnce()
     await waitFor(() =>
       expect(
-        canvas.getByRole("button", { name: "Proposta de orçamento" }),
+        canvas.getByRole("button", { name: "Budget proposal" }),
       ).toHaveFocus(),
     )
     await expect(
-      canvas.getByRole("button", { name: "Pedir aprovação a Ana" }),
+      canvas.getByRole("button", { name: "Ask Ana for approval" }),
     ).not.toHaveAttribute("aria-disabled")
   },
 }
 
-/* Sem `waitingFor`, ou com o nome vazio, o cabeçalho ainda diz que espera e o lembrete é anunciado. */
+/* Without `waitingFor`, or with an empty name, the header still says it is waiting and the reminder is announced. */
 export const WaitingWithoutName: Story = {
-  name: "Aguardando, sem saber quem decide",
+  name: "Waiting, without knowing who approves",
   args: { ...OverLimit.args, status: "waiting" },
   render: function Render(args) {
     const [reminded, setReminded] = React.useState(false)
@@ -627,34 +619,34 @@ export const WaitingWithoutName: Story = {
           onRemind={() => setReminded(true)}
         />
         <button type="button" onClick={() => setNamed(true)}>
-          Nome vazio
+          Empty name
         </button>
       </>
     )
   },
   play: async ({ canvas, canvasElement }) => {
-    const head = canvas.getByRole("button", { name: /Aguardando aprovação/ })
-    await expect(head).not.toHaveTextContent("Proposta de orçamento")
-    await userEvent.click(canvas.getByRole("button", { name: "Lembrar" }))
+    const head = canvas.getByRole("button", { name: /Waiting for approval/ })
+    await expect(head).not.toHaveTextContent("Budget proposal")
+    await userEvent.click(canvas.getByRole("button", { name: "Remind" }))
     const live = [...canvasElement.querySelectorAll("[data-slot=request-live]")]
     await waitFor(() =>
       expect(live.map((region) => region.textContent)).toContain(
-        "Lembrete enviado.",
+        "Reminder sent.",
       ),
     )
-    await userEvent.click(canvas.getByRole("button", { name: "Nome vazio" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Empty name" }))
     await expect(
-      canvas.getByRole("button", { name: /Aguardando aprovação/ }),
-    ).toHaveTextContent("Aguardando aprovação · enviado agora")
+      canvas.getByRole("button", { name: /Waiting for approval/ }),
+    ).toHaveTextContent("Waiting for approval · sent now")
     await expect(live.map((region) => region.textContent)).toContain(
-      "Lembrete enviado.",
+      "Reminder sent.",
     )
   },
 }
 
-/* Atualizar traz as linhas novas: a tabela e o sim mostram os valores de agora, não os da proposta velha. */
+/* Updating brings the new rows: the table and the yes show the current amounts, not those of the old proposal. */
 export const Refreshed: Story = {
-  name: "Desatualizada, depois de atualizar",
+  name: "Outdated, after updating",
   args: {
     reason: undefined,
     effect: undefined,
@@ -670,7 +662,7 @@ export const Refreshed: Story = {
             ? [{ ...lines[0], current: 350, proposed: 750 }, lines[1]]
             : [{ ...lines[0], current: 350, previous: 300 }, lines[1]]
         }
-        stale={fresh ? undefined : "Ana alterou o Remarketing às 14:28."}
+        stale={fresh ? undefined : "Ana changed Remarketing at 14:28."}
         onRefresh={() => {
           args.onRefresh?.()
           setFresh(true)
@@ -679,43 +671,43 @@ export const Refreshed: Story = {
     )
   },
   play: async ({ canvas, canvasElement, args }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Atualizar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Refresh" }))
     await waitFor(() =>
       expect(
-        canvas.getByRole("button", { name: "Aprovar e aplicar 2 alterações" }),
+        canvas.getByRole("button", { name: "Approve and apply 2 changes" }),
       ).toHaveFocus(),
     )
-    const table = tableOf(canvasElement, /atual, proposto e variação/)
+    const table = tableOf(canvasElement, /current, proposed and change/)
     await expect(within(table).getAllByRole("row")[1]).toHaveTextContent(
-      /Remarketing de carrinhoR\$ 350R\$ 750\+R\$ 400/,
+      /Cart remarketing\$350\$750\+\$400/,
     )
     await userEvent.click(
-      canvas.getByRole("button", { name: "Aprovar e aplicar 2 alterações" }),
+      canvas.getByRole("button", { name: "Approve and apply 2 changes" }),
     )
     await expect(args.onApprove).toHaveBeenCalledWith({
       remarketing: 750,
-      alcance: 200,
+      reach: 200,
     })
   },
 }
 
-/* Um `stale` vazio (null, false) vindo do app não desatualiza a proposta: o sim continua ligado. */
+/* An empty `stale` (null, false) from the app doesn't make the proposal outdated: the yes stays on. */
 export const StaleEmpty: Story = {
-  name: "Sem mudança desde a proposta (stale vazio)",
+  name: "No change since the proposal (empty stale)",
   args: { stale: null, reason: undefined, effect: undefined, limit: undefined },
   play: async ({ canvas, canvasElement, args }) => {
     await expect(
-      canvas.queryByText(/Os valores mudaram desde a proposta/),
+      canvas.queryByText(/The amounts changed since the proposal/),
     ).toBeNull()
     await expect(
-      tableOf(canvasElement, /atual, proposto e variação/),
+      tableOf(canvasElement, /current, proposed and change/),
     ).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Ajustar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Adjust" }))
     await userEvent.click(
-      canvas.getByRole("button", { name: "Concluir ajuste" }),
+      canvas.getByRole("button", { name: "Finish adjusting" }),
     )
     const apply = canvas.getByRole("button", {
-      name: "Aprovar e aplicar 2 alterações",
+      name: "Approve and apply 2 changes",
     })
     await expect(apply).not.toHaveAttribute("aria-disabled")
     await userEvent.click(apply)
@@ -723,9 +715,9 @@ export const StaleEmpty: Story = {
   },
 }
 
-/* Um valor com centavos vai ao campo com vírgula: o Enter sem editar arredonda, não multiplica por 10. */
+/* An amount with cents goes to the field with a period: Enter without editing rounds it, it doesn't multiply by 10. */
 export const AdjustingCents: Story = {
-  name: "Ajustando um valor com centavos",
+  name: "Adjusting an amount with cents",
   args: {
     defaultAdjusting: true,
     lines: [
@@ -737,55 +729,55 @@ export const AdjustingCents: Story = {
     limit: undefined,
   },
   play: async ({ canvas, args }) => {
-    const remarketing = canvas.getByRole("textbox", { name: /Remarketing/ })
-    await expect(remarketing).toHaveValue("37,5")
+    const remarketing = canvas.getByRole("textbox", { name: /remarketing/i })
+    await expect(remarketing).toHaveValue("37.5")
     remarketing.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onValueChange).toHaveBeenLastCalledWith({
       remarketing: 38,
     })
-    const alcance = canvas.getByRole("textbox", { name: /Alcance/ })
-    await expect(alcance).toHaveFocus()
-    await userEvent.type(alcance, "0")
+    const reach = canvas.getByRole("textbox", { name: /reach/i })
+    await expect(reach).toHaveFocus()
+    await userEvent.type(reach, "0")
     await expect(args.onValueChange).toHaveBeenLastCalledWith({
       remarketing: 38,
-      alcance: 52.5,
+      reach: 52.5,
     })
     blurActive()
   },
 }
 
-/* Acima do valor combinado, aprovar abre a confirmação que repete o total; só o confirmar aplica. */
+/* Above the agreed amount, approving opens a confirmation that repeats the total; only confirming applies. */
 export const Confirmation: Story = {
-  name: "Confirmação acima do valor",
+  name: "Confirmation above an amount",
   args: {
-    summary: "Aumentar R$ 400/dia",
-    title: "Aumentar o Natal 2026 em R$ 400/dia até 24/12",
+    summary: "Increase by $400/day",
+    title: "Increase Holiday 2026 by $400/day until Dec 24",
     reason:
-      "As três campanhas estão vendendo bem e limitadas pela verba desde terça.",
+      "All three campaigns are selling well and have been limited by budget since Tuesday.",
     lines: [
       { ...lines[0], proposed: 500 },
       { ...lines[1], proposed: 650 },
       { ...lines[2], proposed: 450 },
     ],
-    totalNote: "+R$ 5.600 até 24/12",
+    totalNote: "+$5,600 until Dec 24",
     effect: undefined,
     onSchedule: undefined,
     confirmation: {
-      title: "Aplicar 3 alterações no Meta Ads?",
-      description: "Vai alterar 3 campanhas no Meta Ads. Total +R$ 400/dia.",
-      confirmLabel: "Aplicar agora",
+      title: "Apply 3 changes in Meta Ads?",
+      description: "This will change 3 campaigns in Meta Ads. Total +$400/day.",
+      confirmLabel: "Apply now",
     },
   },
   play: async ({ canvas, canvasElement, args }) => {
     const approve = canvas.getByRole("button", {
-      name: "Aprovar e aplicar 3 alterações",
+      name: "Approve and apply 3 changes",
     })
     const body = within(canvasElement.ownerDocument.body)
     await userEvent.click(approve)
     await userEvent.click(
       within(await body.findByRole("alertdialog")).getByRole("button", {
-        name: "Voltar",
+        name: "Back",
       }),
     )
     await waitFor(() => expect(body.queryByRole("alertdialog")).toBeNull())
@@ -793,19 +785,19 @@ export const Confirmation: Story = {
 
     await userEvent.click(approve)
     const dialog = await body.findByRole("alertdialog", {
-      name: "Aplicar 3 alterações no Meta Ads?",
+      name: "Apply 3 changes in Meta Ads?",
     })
     await expect(dialog).toHaveAccessibleDescription(
-      "Vai alterar 3 campanhas no Meta Ads. Total +R$ 400/dia.",
+      "This will change 3 campaigns in Meta Ads. Total +$400/day.",
     )
     await userEvent.click(
-      within(dialog).getByRole("button", { name: "Aplicar agora" }),
+      within(dialog).getByRole("button", { name: "Apply now" }),
     )
     await waitFor(() =>
       expect(args.onApprove).toHaveBeenCalledWith({
         remarketing: 500,
-        alcance: 650,
-        recompra: 450,
+        reach: 650,
+        repurchase: 450,
       }),
     )
     await waitFor(() => expect(body.queryByRole("alertdialog")).toBeNull())
@@ -830,9 +822,9 @@ const tableBox = (canvasElement: HTMLElement) =>
   canvasElement.querySelector("[data-slot=budget-table]")
     ?.parentElement as HTMLElement
 
-/* Num celular, a variação desce para baixo do valor e nada rola de lado, nem com o foco num campo. */
+/* On a phone, the change drops below the amount and nothing scrolls sideways, even with focus in a field. */
 export const Phone: Story = {
-  name: "No celular (360px)",
+  name: "On a phone (360px)",
   args: { reason: undefined, effect: undefined, limit: undefined },
   render: (args) => phone(<BudgetProposal {...args} />),
   play: async ({ canvas, canvasElement }) => {
@@ -840,15 +832,15 @@ export const Phone: Story = {
     await noSideScroll(box)
     await expect(box).not.toHaveAttribute("role")
     await expect(box.querySelector("thead th:last-child")).not.toBeVisible()
-    await expect(within(box).getAllByText("+R$ 400")[0]).toBeVisible()
+    await expect(within(box).getAllByText("+$400")[0]).toBeVisible()
 
-    await userEvent.click(canvas.getByRole("button", { name: "Ajustar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Adjust" }))
     canvas
       .getByRole("textbox", {
-        name: "Proposto para Remarketing de carrinho, em reais por dia",
+        name: "Proposed for Cart remarketing, in dollars a day",
       })
       .focus()
-    const banner = canvas.getByRole("region", { name: "Proposta de orçamento" })
+    const banner = canvas.getByRole("region", { name: "Budget proposal" })
     const body = banner.querySelector(
       "[data-slot=request-banner-body]",
     ) as HTMLElement
@@ -859,9 +851,9 @@ export const Phone: Story = {
   },
 }
 
-/* Aplicada em parte, no celular: o resultado desce para baixo do valor de agora. */
+/* Partly applied, on a phone: the result drops below the current amount. */
 export const PhonePartial: Story = {
-  name: "No celular, aplicada em parte",
+  name: "On a phone, partly applied",
   args: {
     status: "partial",
     lines: [
@@ -869,23 +861,23 @@ export const PhonePartial: Story = {
       {
         ...lines[1],
         result: "failed",
-        reason: "O Meta Ads recusou: a campanha está em revisão.",
+        reason: "Meta Ads rejected it: the campaign is under review.",
       },
       lines[2],
     ],
-    error: "O corte no Alcance amplo não entrou. O resto foi aplicado.",
+    error: "The cut to Broad reach didn't go in. The rest was applied.",
   },
   render: (args) => phone(<BudgetProposal {...args} />),
   play: async ({ canvasElement }) => {
     const box = tableBox(canvasElement)
     await noSideScroll(box)
-    await expect(within(box).getAllByText("não aplicado")[0]).toBeVisible()
+    await expect(within(box).getAllByText("not applied")[0]).toBeVisible()
   },
 }
 
-/* Ajustando, entre o cartão largo e o estreito (perto de 416px), a tabela com os campos cabe sem rolar de lado. */
+/* Adjusting, between the wide and narrow card (around 416px), the table with its fields fits without scrolling sideways. */
 export const AdjustingInBetween: Story = {
-  name: "Ajustando em larguras intermediárias",
+  name: "Adjusting at in-between widths",
   args: {
     defaultAdjusting: true,
     reason: undefined,
@@ -917,12 +909,12 @@ export const AdjustingInBetween: Story = {
   },
 }
 
-/* Um pedido que volta com a conversa passa `announce={false}` e não é lido de novo. */
+/* A request that comes back with the conversation passes `announce={false}` and is not read again. */
 export const Restored: Story = {
-  name: "Restaurado com a conversa",
+  name: "Restored with the conversation",
   args: { announce: false },
   play: async ({ canvas }) => {
-    const banner = canvas.getByRole("region", { name: "Proposta de orçamento" })
+    const banner = canvas.getByRole("region", { name: "Budget proposal" })
     await new Promise((resolve) => window.setTimeout(resolve, 400))
     await expect(
       banner.querySelector("[data-slot=request-banner-announcer]")?.textContent,

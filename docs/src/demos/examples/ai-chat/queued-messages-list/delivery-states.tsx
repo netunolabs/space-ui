@@ -11,16 +11,20 @@ const now = "2026-12-14T17:50:00-03:00"
 const initial: QueuedMessage[] = [
   {
     id: "stories",
-    text: "Posta os Stories do bastidor depois do carrossel",
+    text: "Post the behind-the-scenes Stories after the carousel",
     status: "failed",
   },
   {
-    id: "verba",
-    text: "Sobe a verba do conjunto de recompra para R$ 80",
+    id: "budget",
+    text: "Raise the budget of the repeat-buyer ad set to $80",
     status: "scheduled",
     scheduledAt: "2026-12-14T18:30:00-03:00",
   },
-  { id: "legenda", text: "Encurta a legenda do post de terça", attachments: 2 },
+  {
+    id: "caption",
+    text: "Shorten the caption of Tuesday's post",
+    attachments: 2,
+  },
 ]
 
 const anHourLater = (date: QueuedMessage["scheduledAt"]) =>
@@ -45,7 +49,7 @@ export default function QueuedMessagesListDeliveryStates() {
     <div className="w-full max-w-xl">
       <MessageQueue
         messages={queue}
-        agentName="o Community manager"
+        agentName="Community manager"
         now={now}
         defaultOpen
         onSendNow={sendNow}
@@ -58,8 +62,8 @@ export default function QueuedMessagesListDeliveryStates() {
         onDelete={(message) => remove(message.id)}
       />
       <Composer
-        label="Mensagem para Community manager"
-        placeholder="Mande mais instruções ou espere terminar"
+        label="Message to Community manager"
+        placeholder="Send more instructions or wait for it to finish"
         shortcut={null}
       />
     </div>

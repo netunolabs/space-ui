@@ -7,21 +7,21 @@ import {
 } from "@/components/ui/ai-chat/generated-images"
 
 const retakes: Record<string, GeneratedImageVersion> = {
-  arco: { src: "/scenery/zoroaster-peak.jpg", alt: "Pico de pedra num cânion" },
-  canion: { src: "/scenery/pink-terraces.jpg", alt: "Terraços rosados" },
-  lago: { src: "/scenery/white-terraces.jpg", alt: "Terraços num lago" },
-  veleiro: { src: "/scenery/twilight.jpg", alt: "Entardecer vermelho" },
+  arch: { src: "/scenery/zoroaster-peak.jpg", alt: "Rock peak in a canyon" },
+  canyon: { src: "/scenery/pink-terraces.jpg", alt: "Pink terraces" },
+  lake: { src: "/scenery/white-terraces.jpg", alt: "Terraces on a lake" },
+  sailboat: { src: "/scenery/twilight.jpg", alt: "Red dusk" },
 }
 
 const firstBatch: GeneratedImage[] = [
-  { id: "arco", src: "/scenery/natural-arch.jpg", alt: "Arco de rocha no mar" },
+  { id: "arch", src: "/scenery/natural-arch.jpg", alt: "Rock arch in the sea" },
   {
-    id: "canion",
+    id: "canyon",
     src: "/scenery/kanab-canyon.jpg",
-    alt: "Torres de pedra na névoa",
+    alt: "Rock towers in the mist",
   },
-  { id: "lago", alt: "Terraços num lago", state: "failed" },
-  { id: "veleiro", src: "/scenery/calm-sea.jpg", alt: "Veleiro no mar" },
+  { id: "lake", alt: "Terraces on a lake", state: "failed" },
+  { id: "sailboat", src: "/scenery/calm-sea.jpg", alt: "Sailboat at sea" },
 ]
 
 const isBusy = (image: GeneratedImage) =>
@@ -61,7 +61,7 @@ export default function GeneratedImagesFixOne() {
     <GeneratedImages
       className="w-full max-w-xl"
       images={images}
-      prompt="Kit Verão Lumi ao ar livre, luz de meio-dia"
+      prompt="Lumi Summer Kit outdoors, midday light"
       credits={{ used: 3, left: 33 }}
       onRedo={(id) => mark(id, "redoing")}
       onUpscale={(id) => mark(id, "upscaling")}

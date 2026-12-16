@@ -6,25 +6,25 @@ import * as React from "react"
 import { type DateInput, toDate } from "./chat-format"
 import { scrollParent, useMergedRef } from "./chat-hooks"
 
-/* A linha marcada com este atributo é onde a ConversationColumn abre com `initialScroll="anchor"`, a `ANCHOR_OFFSET` px do topo. */
+/* The row marked with this attribute is where ConversationColumn opens with `initialScroll="anchor"`, `ANCHOR_OFFSET` px from the top. */
 const CONVERSATION_ANCHOR = "data-conversation-anchor"
 const ANCHOR_OFFSET = 16
 
 type CutoffItem = {
   id: string
   createdAt: DateInput
-  /** Uma mensagem da própria pessoa nunca abre as novas. */
+  /** A message from the person never starts the new ones. */
   own?: boolean
 }
 
 type CutoffOptions = {
-  /** Quando a pessoa viu a conversa pela última vez. Sem ele, nada é novo. */
+  /** When the person last saw the conversation. Without it, nothing is new. */
   lastSeenAt?: DateInput
-  /** Há páginas antigas ainda não carregadas acima do primeiro item. */
+  /** There are older pages not loaded yet above the first item. */
   hasOlder?: boolean
 }
 
-/* O primeiro item de outra pessoa depois da última visita; com o corte em páginas não carregadas, nenhum. */
+/* The first item from someone else after the last visit; with the cut in pages not loaded, none. */
 function findNewMessagesCutoff(
   items: readonly CutoffItem[],
   { lastSeenAt, hasOlder = false }: CutoffOptions,
@@ -39,11 +39,11 @@ function findNewMessagesCutoff(
 }
 
 type UseCutoffOptions = CutoffOptions & {
-  /** A visita: trocar de conversa recalcula o corte. */
+  /** The visit: switching conversations recalculates the cut. */
   conversationId?: string
 }
 
-/* O corte vale a visita inteira: mensagens que chegam depois não o movem. */
+/* The cut holds for the whole visit: messages that arrive later do not move it. */
 function useNewMessagesCutoff(
   items: readonly CutoffItem[],
   options: UseCutoffOptions = {},
@@ -67,8 +67,8 @@ function useNewMessagesCutoff(
 
 const GESTURES = ["wheel", "touchstart", "pointerdown", "keydown"] as const
 
-/* Põe o divisor a `offset` px do topo e o mantém até a pessoa rolar. Na ConversationColumn
-   quem pousa é ela: rolar daqui soltaria o fim. */
+/* Puts the divider `offset` px from the top and keeps it until the person scrolls.
+   In ConversationColumn the column lands it: scrolling here would free the end. */
 function useLandOn(
   ref: React.RefObject<HTMLElement | null>,
   enabled: boolean,
@@ -111,16 +111,16 @@ type NewMessagesDividerProps = Omit<
   "children" | "role"
 > & {
   label?: string
-  /** O nome que o leitor de tela ouve. */
+  /** The name the screen reader hears. */
   announcement?: string
-  /** A conversa abre parada aqui: o divisor fica 16px abaixo do topo da rolagem. */
+  /** The conversation opens resting here: the divider sits 16px below the top of the scroll area. */
   anchor?: boolean
   anchorOffset?: number
 }
 
 function NewMessagesDivider({
-  label = "Novas",
-  announcement = "Mensagens novas",
+  label = "New",
+  announcement = "New messages",
   anchor = false,
   anchorOffset = ANCHOR_OFFSET,
   className,
@@ -131,7 +131,7 @@ function NewMessagesDivider({
   const mergedRef = useMergedRef(ownRef, ref)
   useLandOn(ownRef, anchor, anchorOffset)
   return (
-    // biome-ignore lint/a11y/useSemanticElements: o <hr> não aceita filhos, e o divisor tem rótulo e linha.
+    // biome-ignore lint/a11y/useSemanticElements: <hr> takes no children, and the divider has a label and a line.
     <div
       ref={mergedRef}
       role="separator"

@@ -14,10 +14,10 @@ import { SelectionMenu } from "./selection-menu"
 import { UserMessage, UserMessageActions } from "./user-message"
 
 const REPLY =
-  "Para o Kit Natal, destaquei a entrega em até 2 dias úteis nas capitais e o frete grátis acima de R$ 150,00 até 20 de dezembro. O brinde vale para as primeiras 500 compras."
+  "For the Holiday Kit, I highlighted delivery within 2 business days in state capitals and free shipping over $150.00 until December 20. The free gift is for the first 500 purchases."
 
 const meta = {
-  title: "AI Chat/Mensagens/Menu do texto selecionado",
+  title: "AI Chat/Messages/Text selection menu",
   component: SelectionMenu,
   tags: ["autodocs"],
   args: {
@@ -26,7 +26,7 @@ const meta = {
     onCopy: fn(),
     onOpenChange: fn(),
   },
-  /* A resposta do agente é de outro lote; aqui, um parágrafo. A folga em cima é do menu. */
+  /* The agent's reply has its own component; here, a paragraph. The room above is for the menu. */
   render: (args) => (
     <div className="w-[min(792px,calc(100vw-2rem))] px-6 pt-14 pb-4">
       <SelectionMenu {...args}>
@@ -41,7 +41,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* A seleção feita por código, como a do mouse: o `selectionchange` abre o menu. */
+/* A selection made by code, like the mouse one: `selectionchange` opens the menu. */
 function select(root: HTMLElement, fragment: string) {
   const paragraph = root.querySelector("p") as HTMLParagraphElement
   const node = paragraph.firstChild as Text
@@ -59,16 +59,16 @@ const bar = () => within(document.body).queryByRole("toolbar")
 
 async function opened() {
   const toolbar = await within(document.body).findByRole("toolbar", {
-    name: "Ações do trecho",
+    name: "Excerpt actions",
   })
   await Promise.all(toolbar.getAnimations().map((motion) => motion.finished))
   return toolbar
 }
 
 export const Above: Story = {
-  name: "Acima da seleção",
+  name: "Above the selection",
   play: async ({ args, canvasElement }) => {
-    const range = select(canvasElement, "entrega em até 2 dias úteis")
+    const range = select(canvasElement, "delivery within 2 business days")
     let toolbar = await opened()
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(true)
     await expect(toolbar).toHaveAttribute("data-side", "top")
@@ -81,9 +81,9 @@ export const Above: Story = {
     )
     const buttons = within(toolbar).getAllByRole("button")
     await expect(buttons.map((b) => b.textContent)).toEqual([
-      "Citar na conversa",
-      "Pedir ajuste",
-      "Copiar",
+      "Quote in the conversation",
+      "Request changes",
+      "Copy",
     ])
     await expect(buttons[0].getBoundingClientRect().height).toBe(28)
     buttons[0].focus()
@@ -91,31 +91,33 @@ export const Above: Story = {
     await expect(buttons[1]).toHaveFocus()
     await userEvent.click(buttons[1])
     await expect(args.onAdjust).toHaveBeenCalledWith(
-      "entrega em até 2 dias úteis",
+      "delivery within 2 business days",
     )
     await waitFor(() => expect(bar()).toBeNull())
     await expect(document.getSelection()?.isCollapsed).toBe(true)
     await waitFor(() =>
       expect(
         canvasElement.querySelector("[data-slot=selection-menu-announcer]"),
-      ).toHaveTextContent("Trecho citado com pedido de ajuste"),
+      ).toHaveTextContent("Excerpt quoted with a change request"),
     )
-    select(canvasElement, "entrega em até 2 dias úteis")
+    select(canvasElement, "delivery within 2 business days")
     toolbar = await opened()
     await userEvent.click(
-      within(toolbar).getByRole("button", { name: "Citar na conversa" }),
+      within(toolbar).getByRole("button", {
+        name: "Quote in the conversation",
+      }),
     )
     await expect(args.onQuote).toHaveBeenCalledWith(
-      "entrega em até 2 dias úteis",
+      "delivery within 2 business days",
     )
-    select(canvasElement, "entrega em até 2 dias úteis")
+    select(canvasElement, "delivery within 2 business days")
     await opened()
   },
 }
 
-/* No toque o menu desce 24px abaixo da última linha, longe da lupa e das alças do sistema. */
+/* On touch the menu sits 24px below the last line, away from the system's magnifier and handles. */
 export const BelowTouch: Story = {
-  name: "Abaixo da seleção (toque)",
+  name: "Below the selection (touch)",
   render: (args) => (
     <div className="w-[360px] px-3 pt-3 pb-20">
       <SelectionMenu {...args}>
@@ -127,7 +129,7 @@ export const BelowTouch: Story = {
   ),
   play: async ({ args, canvasElement }) => {
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
-    const fragment = "O brinde vale para as primeiras 500 compras."
+    const fragment = "The free gift is for the first 500 purchases."
     const area = canvasElement.querySelector(
       "[data-slot=selection-menu]",
     ) as HTMLElement
@@ -145,16 +147,14 @@ export const BelowTouch: Story = {
       ),
     ).toBe(24)
     const buttons = within(toolbar).getAllByRole("button")
-    await expect(buttons[0]).toHaveTextContent("Citar")
+    await expect(buttons[0]).toHaveTextContent("Quote")
     await expect(buttons[0].getBoundingClientRect().height).toBe(36)
-    await userEvent.click(
-      within(toolbar).getByRole("button", { name: "Copiar" }),
-    )
+    await userEvent.click(within(toolbar).getByRole("button", { name: "Copy" }))
     await waitFor(() => expect(write).toHaveBeenCalledWith(fragment))
     await waitFor(() => expect(args.onCopy).toHaveBeenCalledWith(fragment))
     await expect(
       canvasElement.querySelector("[data-slot=copy-announcer]"),
-    ).toHaveTextContent("Trecho copiado")
+    ).toHaveTextContent("Excerpt copied")
     await waitFor(() => expect(bar()).toBeNull())
     range = select(canvasElement, fragment)
     toolbar = await opened()
@@ -162,31 +162,36 @@ export const BelowTouch: Story = {
   },
 }
 
-/* Enquanto o agente trabalha, "Pedir ajuste" fica visível e focável, mas não age; o motivo vem no title. */
+/* While the agent works, "Request changes" stays visible and focusable but does nothing; the title gives the reason. */
 export const DisabledAction: Story = {
-  name: "Botão desabilitado",
-  args: { disabledActions: { adjust: "Espere o agente terminar" } },
+  name: "Disabled button",
+  args: { disabledActions: { adjust: "Wait for the agent to finish" } },
   play: async ({ args, canvasElement }) => {
-    select(canvasElement, "entrega em até 2 dias úteis")
+    select(canvasElement, "delivery within 2 business days")
     const toolbar = await opened()
-    const adjust = within(toolbar).getByRole("button", { name: "Pedir ajuste" })
+    const adjust = within(toolbar).getByRole("button", {
+      name: "Request changes",
+    })
     await expect(adjust).toHaveAttribute("aria-disabled", "true")
-    await expect(adjust).toHaveAttribute("title", "Espere o agente terminar")
+    await expect(adjust).toHaveAttribute(
+      "title",
+      "Wait for the agent to finish",
+    )
     await expect(adjust).toHaveClass("aria-disabled:opacity-45")
     await userEvent.click(adjust)
     await expect(args.onAdjust).not.toHaveBeenCalled()
     await expect(bar()).toBe(toolbar)
     await expect(
-      within(toolbar).getByRole("button", { name: "Copiar" }),
+      within(toolbar).getByRole("button", { name: "Copy" }),
     ).not.toHaveAttribute("aria-disabled")
   },
 }
 
 const areaRef = React.createRef<HTMLDivElement>()
 
-/* O ref do app chega à área sem tirar o do menu: a seleção abre o menu e o Esc nele devolve o foco à área. */
+/* The app's ref reaches the area without removing the menu's: the selection opens the menu and Esc returns the focus. */
 export const WithRef: Story = {
-  name: "Com o ref do app",
+  name: "With the app's ref",
   render: (args) => (
     <div className="w-[min(792px,calc(100vw-2rem))] px-6 pt-14 pb-4">
       <SelectionMenu ref={areaRef} {...args}>
@@ -199,9 +204,9 @@ export const WithRef: Story = {
   play: async ({ canvasElement }) => {
     const area = canvasElement.querySelector("[data-slot=selection-menu]")
     await expect(areaRef.current).toBe(area)
-    select(canvasElement, "frete grátis")
+    select(canvasElement, "free shipping")
     const toolbar = await opened()
-    within(toolbar).getByRole("button", { name: "Copiar" }).focus()
+    within(toolbar).getByRole("button", { name: "Copy" }).focus()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(bar()).toBeNull())
     await expect(document.activeElement).toBe(area)
@@ -209,14 +214,14 @@ export const WithRef: Story = {
   },
 }
 
-/* Esc tira o menu e a seleção; o clique fora e o trecho rolado para fora da vista também fecham. */
+/* Esc removes the menu and the selection; a click outside and an excerpt scrolled out of view also close it. */
 export const Dismissed: Story = {
-  name: "Dispensado (Esc, clique fora, seleção saiu da tela)",
+  name: "Dismissed (Esc, click outside, selection off screen)",
   render: (args) => (
     <div className="w-[min(792px,calc(100vw-2rem))] px-6 pt-14 pb-4">
       <section
-        aria-label="Conversa"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: a área rolável precisa do Tab para rolar pelo teclado.
+        aria-label="Conversation"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the scroll area needs Tab to scroll by keyboard.
         tabIndex={0}
         data-slot="scroller"
         className="max-h-24 overflow-y-auto outline-none"
@@ -229,18 +234,18 @@ export const Dismissed: Story = {
         <div aria-hidden="true" className="h-40" />
       </section>
       <section
-        aria-label="Outra mensagem"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: a área rolável precisa do Tab para rolar pelo teclado.
+        aria-label="Another message"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the scroll area needs Tab to scroll by keyboard.
         tabIndex={0}
         data-slot="other-scroller"
         className="mt-2 h-8 overflow-y-auto text-sm outline-none"
       >
-        <div className="h-40">Tabela de outra mensagem</div>
+        <div className="h-40">Table from another message</div>
       </section>
     </div>
   ),
   play: async ({ args, canvasElement }) => {
-    const fragment = "entrega em até 2 dias úteis"
+    const fragment = "delivery within 2 business days"
     select(canvasElement, fragment)
     let toolbar = await opened()
     await userEvent.keyboard("{Escape}")
@@ -250,7 +255,7 @@ export const Dismissed: Story = {
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
     select(canvasElement, fragment)
     toolbar = await opened()
-    within(toolbar).getByRole("button", { name: "Copiar" }).focus()
+    within(toolbar).getByRole("button", { name: "Copy" }).focus()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(bar()).toBeNull())
     await expect(document.activeElement).toBe(
@@ -289,10 +294,10 @@ export const Dismissed: Story = {
   },
 }
 
-const QUESTION = "Como foram as duas campanhas na semana?"
+const QUESTION = "How did the two campaigns do this week?"
 
 const FIRST =
-  "Comparei as duas campanhas. O Kit Natal converte melhor no feed, e a Black Friday trouxe mais seguidores novos."
+  "I compared the two campaigns. The Holiday Kit converts better in the feed, and Black Friday brought more new followers."
 
 const SENT = "2026-12-10T14:31:00-03:00"
 const NOW = "2026-12-10T14:40:00-03:00"
@@ -315,9 +320,9 @@ function copyFrom(target: Element) {
   return clipboard.getData("text/plain")
 }
 
-/* A pergunta e a resposta de verdade: a cópia leva o texto da pessoa e o solto no cartão, sem os títulos sr-only, a hora e o cabeçalho. */
+/* The real question and reply: the copy takes the person's text and the loose text in the card, without sr-only headings, time or header. */
 export const AcrossMessages: Story = {
-  name: "Cópia que cruza várias mensagens",
+  name: "Copy across several messages",
   render: (args) => (
     <div className="flex w-[min(792px,calc(100vw-2rem))] flex-col gap-4 px-6 py-4">
       <UserMessage
@@ -333,7 +338,7 @@ export const AcrossMessages: Story = {
       />
       <SelectionMenu {...args}>
         <AgentMessage
-          agentName="Analista de dados"
+          agentName="Data analyst"
           actions={
             <AgentMessageActions
               text={FIRST}
@@ -346,25 +351,21 @@ export const AcrossMessages: Story = {
           <p>{FIRST}</p>
           <ChatCard>
             <ChatCardHeader>
-              <ChatCardTitle>Desempenho · Kit Natal</ChatCardTitle>
-              <CopyAction
-                size="xs"
-                text="Alcance 48,2 mil"
-                className="ml-auto"
-              />
+              <ChatCardTitle>Performance · Holiday Kit</ChatCardTitle>
+              <CopyAction size="xs" text="Reach 48.2K" className="ml-auto" />
             </ChatCardHeader>
             <ChatCardBody>
-              Semana de 3 a 9 dez
+              Week of Dec 3 – 9
               <ul>
-                <li>Alcance: 48,2 mil</li>
-                <li>CTR: 2,4%</li>
+                <li>Reach: 48.2K</li>
+                <li>CTR: 2.4%</li>
               </ul>
             </ChatCardBody>
           </ChatCard>
           <ol>
-            <li>Repetir o carrossel na sexta.</li>
-            <li>Testar o Reels como anúncio.</li>
-            <li>Subir o orçamento do Kit Natal.</li>
+            <li>Repeat the carousel on Friday.</li>
+            <li>Test the Reels as an ad.</li>
+            <li>Raise the Holiday Kit budget.</li>
           </ol>
         </AgentMessage>
       </SelectionMenu>
@@ -383,12 +384,12 @@ export const AcrossMessages: Story = {
       [
         QUESTION,
         FIRST,
-        "Semana de 3 a 9 dez",
-        "- Alcance: 48,2 mil",
-        "- CTR: 2,4%",
-        "1. Repetir o carrossel na sexta.",
-        "2. Testar o Reels como anúncio.",
-        "3. Subir o orçamento do Kit Natal.",
+        "Week of Dec 3 – 9",
+        "- Reach: 48.2K",
+        "- CTR: 2.4%",
+        "1. Repeat the carousel on Friday.",
+        "2. Test the Reels as an ad.",
+        "3. Raise the Holiday Kit budget.",
       ].join("\n\n"),
     )
     const tail = document.createRange()
@@ -397,7 +398,7 @@ export const AcrossMessages: Story = {
     selectRange(tail)
     await opened()
     await expect(copyFrom(items[1])).toBe(
-      "2. Testar o Reels como anúncio.\n\n3. Subir o orçamento do Kit Natal.",
+      "2. Test the Reels as an ad.\n\n3. Raise the Holiday Kit budget.",
     )
     document.getSelection()?.removeAllRanges()
     await waitFor(() => expect(bar()).toBeNull())

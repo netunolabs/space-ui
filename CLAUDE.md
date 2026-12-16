@@ -1,27 +1,29 @@
 # space-ui
 
-O UI kit da Netuno, sobre o ui-sdk, entregue como um registry do shadcn (`shadcn add @space-ui/<nome>`). Veja o [README](README.md) para o mapa das pastas e o roteiro de um componente novo.
+A UI kit for AI apps, built on the ui-sdk and delivered as a shadcn registry (`shadcn add @space-ui/<name>`). See the [README](README.md) for the map of the folders and the steps for a new component.
 
-O repo é público: nada de segredo, URL interna, dado de cliente ou nome de repositório privado no código, nos commits, nas PRs ou nas issues. Exemplos usam `example.com`, inclusive no lugar do domínio da marca.
+The repo is public: no secret, internal URL, customer data or private repository name in the code, commits, PRs or issues. Examples use `example.com`, also in place of the brand's domain.
 
-Plano, spec e artifact não entram neste repo. Rascunho local pode ficar em `notes/`, que está no `.gitignore`; a pasta `docs/` é o app de documentação.
+Everything is in English: code, identifiers, interface text, examples, docs, comments, commits, PRs and issues.
 
-Os `CLAUDE.md` são mapa e regra, não diário: entra o que faria alguém agir diferente amanhã, numa linha, no lugar da que envelheceu. O porquê vai no commit e na descrição da PR.
+Plans, specs and artifacts stay out of this repo. A local draft can live in `notes/`, which is in `.gitignore`; the `docs/` folder is the documentation app.
 
-Commits, PRs e comentários em português; arquivos e identificadores em inglês. Commits em Conventional Commits (`feat:`, `fix:`, `ci:`, `docs:`). `!` só quando quebra o código de quem já copiou um componente: prop, export ou token renomeado ou removido.
+`CLAUDE.md` files are a map and a set of rules, not a diary: add what would make someone act differently tomorrow, in one line, in place of the line that aged. The why goes in the commit and in the PR description.
 
-## Comentários
+Commits follow Conventional Commits (`feat:`, `fix:`, `ci:`, `docs:`). Use `!` only when the change breaks the code of someone who already copied a component: a prop, export or token renamed or removed.
 
-O padrão é não comentar: nome, tipo e teste dizem o que o código faz. Um comentário só existe quando diz o que o código não consegue dizer:
+## Comments
 
-- uma armadilha ou fronteira invisível;
-- o porquê de algo que parece errado ou redundante (contorno de bug externo, duplicação proposital);
-- um contrato com algo fora do arquivo (o ui-sdk, o CLI do shadcn, o app que copia o componente).
+The default is no comment: names, types and tests say what the code does. A comment exists only when it says what the code cannot say:
 
-Quando existe: **no máximo 2 linhas e 160 caracteres**, em português, no presente, uma ideia só. **Nunca**: data, histórico, o que já se tentou, medições, referência a spec como enfeite, título em caixa-alta, separador, cabeçalho que repete o caminho, JSDoc que repete a assinatura, código comentado, TODO sem issue. O raciocínio longo vai na descrição da PR. Na dúvida, apague ou renomeie.
+- a trap or an invisible boundary;
+- the why of something that looks wrong or redundant (a workaround for an external bug, a deliberate duplication);
+- a contract with something outside the file (the ui-sdk, the shadcn CLI, the app that copies the component).
 
-## Comandos
+When it exists: **at most 2 lines and 160 characters**, in the present tense, one idea only. **Never**: a date, history, what was already tried, measurements, a spec reference as decoration, an all-caps title, a separator, a header that repeats the path, JSDoc that repeats the signature, commented-out code, a TODO without an issue. Long reasoning goes in the PR description. When in doubt, delete it or rename something.
 
-O `justfile` é o índice de comandos: `just` lista todos. Depois de mexer em `registry/`, rode `just registry`: o `public/r` é gerado e commitado. Antes de dar algo por pronto: `just check`, `just quality` e `just comments`. Um hook roda o lint de comentários a cada arquivo editado. Os guards do CI (`just audit`, `just ci-lint`, `just secrets-scan`) também rodam na máquina; os dois últimos pedem Docker.
+## Commands
 
-O Node vem do nvm (versão em `.nvmrc`). Em shells não interativos ele pode não estar no `PATH`; os comandos do `just` já resolvem isso.
+The `justfile` is the index of commands: `just` lists them all. After a change in `registry/`, run `just registry`: `public/r` is generated and committed. Before you call something done: `just check`, `just quality` and `just comments`. A hook runs the comment lint on every edited file. The CI guards (`just audit`, `just ci-lint`, `just secrets-scan`) also run locally; the last two need Docker.
+
+Node comes from nvm (version in `.nvmrc`). In non-interactive shells it may not be on the `PATH`; the `just` commands already handle that.

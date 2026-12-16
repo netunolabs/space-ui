@@ -18,7 +18,7 @@ const EMPHASIS_TITLE = /^\s{0,3}(\*\*?|__?)(?=[^*_\s])[^*_]*[^*_\s.!?…]\1\s*$/
 const BLOCK_MARK = /^\s*(?:#{1,6}\s+|>\s?|[-*+]\s+|\d{1,9}[.)]\s+)+/
 const STARTS_BLOCK = /^\s*(?:#{1,6}\s|>|[-*+]\s|\d{1,9}[.)]\s|\|)/
 
-/* `_` no meio da palavra (meta_api) e `*` solto (2 * 3) não são ênfase e ficam. */
+/* `_` inside a word (meta_api) and a loose `*` (2 * 3) are not emphasis and stay. */
 function inlinePlain(text: string) {
   return text
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -47,8 +47,8 @@ function lineText(line: string) {
   return inlinePlain(line.replace(BLOCK_MARK, "")).trim()
 }
 
-/* Cerca, régua e sublinhado de título não são lidos; o sublinhado (=== ou ---) logo abaixo de um
-   parágrafo faz dele um título. */
+/* Fences, rules and heading underlines are not read; an underline (=== or ---) right below a
+   paragraph makes it a heading. */
 function readMarker(reader: Reader, line: string) {
   const marker = FENCE.exec(line)?.[1]
   if (reader.fence) {
@@ -62,7 +62,7 @@ function readMarker(reader: Reader, line: string) {
   return true
 }
 
-/* Uma linha só de ênfase sem ponto final ("**Resumo**") é título, como o "## Resumo". */
+/* A line of only emphasis with no final period ("**Summary**") is a heading, like "## Summary". */
 function startUnit(reader: Reader, line: string, text: string) {
   const heading = HEADING.test(line) || EMPHASIS_TITLE.test(line)
   reader.units.push({ text, heading })
@@ -70,8 +70,8 @@ function startUnit(reader: Reader, line: string, text: string) {
   else reader.open = STARTS_BLOCK.test(line) ? "block" : "paragraph"
 }
 
-/* Cada título, item, linha de tabela e parágrafo vira uma unidade; a linha que só continua o
-   parágrafo entra na anterior. */
+/* Each heading, item, table row and paragraph becomes a unit; a line that only continues the
+   paragraph joins the previous one. */
 function speechUnits(markdown: string) {
   const reader: Reader = { units: [], fence: "", open: "" }
   for (const line of markdown.split("\n")) {
@@ -85,17 +85,17 @@ function speechUnits(markdown: string) {
   return reader.units
 }
 
-/* Dois-pontos no fim viram ponto: "Separei as 3 legendas:" antes da lista é lido como frase. */
+/* A trailing colon becomes a period: "I put together the 3 captions:" before the list is read as a sentence. */
 function asSentence(text: string) {
   const trimmed = text.trim().replace(/[\s:;,]+$/, "")
   return /[.!?…]$/.test(trimmed) ? trimmed : `${trimmed}.`
 }
 
-/* "R$ 1.200,00" e "vs. a semana" não terminam frase: o ponto vale seguido do fim, ou de espaço e
-   algo que não seja minúscula. */
+/* "$1,200.00" and "vs. last week" don't end a sentence: the period counts when followed by the end, or by
+   a space and something that isn't lowercase. */
 const SENTENCE = /^.+?[.!?…](?=\s*$|\s+[^\p{Ll}])/su
 
-/* Lê o markdown da resposta: pula o título, para no fim do primeiro parágrafo ou item. */
+/* Reads the reply's markdown: skips the heading, stops at the end of the first paragraph or item. */
 function firstSentence(markdown: string) {
   const units = speechUnits(markdown)
   const unit = units.find((candidate) => !candidate.heading) ?? units[0]
@@ -103,7 +103,7 @@ function firstSentence(markdown: string) {
   return asSentence(SENTENCE.exec(unit.text)?.[0] ?? unit.text)
 }
 
-/* A resposta inteira em texto corrido, sem a marcação do markdown. */
+/* The whole reply as running text, without the markdown marks. */
 function speakable(markdown: string) {
   return speechUnits(markdown)
     .map((unit) => asSentence(unit.text))
@@ -119,9 +119,9 @@ function readyAnnouncement(
   const body = mode === "full" ? speakable(reply) : firstSentence(reply)
   const count =
     suggestions > 0
-      ? ` ${formatCount(suggestions, "sugestão", "sugestões")}.`
+      ? ` ${formatCount(suggestions, "suggestion", "suggestions")}.`
       : ""
-  return body ? `Resposta pronta: ${body}${count}` : `Resposta pronta.${count}`
+  return body ? `Reply ready: ${body}${count}` : `Reply ready.${count}`
 }
 
 export type { ReplyMode }

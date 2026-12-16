@@ -1,5 +1,5 @@
-# O review de IA (OpenCodeReview) roda quando todos os checks do PR passam. Os gatilhos
-# workflow_run, status e check_suite só disparam com este arquivo na main.
+# The AI review (OpenCodeReview) runs when all the PR checks pass. The workflow_run,
+# status and check_suite triggers fire only with this file on main.
 
 name: review
 
@@ -15,11 +15,11 @@ on:
   workflow_dispatch:
     inputs:
       pr:
-        description: Número do PR (revisa o PR inteiro, mesmo que o commit já tenha review)
+        description: PR number (reviews the whole PR, even if the commit already has a review)
         required: true
         type: number
       sha:
-        description: Commit do diff que você leu (obrigatório para PR de fork)
+        description: Commit of the diff you read (required for a PR from a fork)
         required: false
         type: string
 
@@ -37,11 +37,11 @@ jobs:
       || (github.event_name == 'check_suite' && github.event.check_suite.conclusion == 'success')
     runs-on: ubuntu-slim
     timeout-minutes: 5
-    # Um gate por commit de cada vez: o segundo vê a marca `review` que o primeiro deixou.
+    # One gate per commit at a time: the second sees the `review` mark the first one left.
     concurrency:
       group: review-gate-${{ github.event.workflow_run.head_sha || github.event.sha || github.event.check_suite.head_sha || github.event.pull_request.head.sha || inputs.pr }}
       cancel-in-progress: false
-    # O `gh pr checks` lê o run de cada check, e isso exige `actions: read` em repositório privado.
+    # `gh pr checks` reads the run of each check, which needs `actions: read` in a private repository.
     permissions:
       actions: read
       contents: read
@@ -54,7 +54,7 @@ jobs:
       sha: ${{ steps.gate.outputs.sha }}
       base: ${{ steps.gate.outputs.base }}
     steps:
-      # O script vem sempre da main, nunca do PR.
+      # The script always comes from main, never from the PR.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
@@ -77,7 +77,7 @@ jobs:
     if: needs.gate.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # Um review já cobrado vai até o fim; o commit mais novo espera na fila, no lugar do anterior.
+    # A review already paid for runs to the end; the newest commit waits in the queue, in place of the previous one.
     concurrency:
       group: review-ocr-${{ needs.gate.outputs.pr }}
       cancel-in-progress: false
@@ -89,12 +89,12 @@ jobs:
       GH_REPO: ${{ github.repository }}
       PR: ${{ needs.gate.outputs.pr }}
       SHA: ${{ needs.gate.outputs.sha }}
-      LABEL: review-parcial
+      LABEL: review-partial
     outputs:
       skipped: ${{ steps.pre.outputs.skip }}
       terminal: ${{ steps.post.outputs.terminal }}
     steps:
-      # Na fila, o PR pode ter mudado ou ganhado a label desde o gate.
+      # While queued, the PR may have changed or got the label since the gate.
       - id: pre
         env:
           FORCE: ${{ github.event_name == 'workflow_dispatch' }}
@@ -105,9 +105,9 @@ jobs:
           [[ "$state" == OPEN && "$head" == "$SHA" ]] || skip=true
           [[ "$FORCE" == true || "$partial" == false ]] || skip=true
           echo "skip=$skip" >>"$GITHUB_OUTPUT"
-          [[ "$skip" == false ]] || echo "review pulado: o PR #$PR mudou ou tem a label $LABEL"
-      # A action lê o PR pelos objetos do git, sem rodar código dele. O checkout é o da main,
-      # ou o merge do PR no ready_for_review.
+          [[ "$skip" == false ]] || echo "review skipped: PR #$PR changed or has the $LABEL label"
+      # The action reads the PR from the git objects and runs none of its code. The checkout is
+      # main, or the PR merge on ready_for_review.
       - id: ocr
         if: steps.pre.outputs.skip == 'false'
         uses: alibaba/open-code-review@d924178d2637413fbf924d138922a59a778c2c5a # v1.14.12
@@ -119,14 +119,14 @@ jobs:
           llm_auth_header: x-api-key
           llm_auth_token: ${{ secrets.REVIEW_ANTHROPIC_API_KEY }}
           llm_model: ${{ vars.REVIEW_MODEL || 'claude-sonnet-5-5' }}
-          # O Claude 5.5 recusa thinking desligado (o padrão da action). O drop_block descarta o
-          # thinking que a compressão do OCR invalida.
+          # Claude 5.5 rejects disabled thinking (the action's default). drop_block discards the
+          # thinking that the OCR compression invalidates.
           llm_extra_body: '{"thinking":{"type":"adaptive","block_binding":{"prefix_mismatch_behavior":"drop_block"}},"output_config":{"effort":"medium"}}'
           llm_extra_headers: anthropic-beta=thinking-binding-controls-2026-08-01
-          # Sem teto: o review cobre o PR inteiro. A variável REVIEW_MAX_TOKENS põe um, se precisar.
+          # No cap: the review covers the whole PR. The REVIEW_MAX_TOKENS variable sets one, if needed.
           max_tokens_budget: ${{ vars.REVIEW_MAX_TOKENS || '0' }}
           effort: low
-          language: Brazilian Portuguese
+          language: English
           pr_number: ${{ needs.gate.outputs.pr }}
           head_sha: ${{ needs.gate.outputs.sha }}
           base_ref: ${{ needs.gate.outputs.base }}
@@ -134,7 +134,7 @@ jobs:
           checkpoint_range: "true"
           full_review: ${{ github.event_name == 'workflow_dispatch' }}
           incremental: "true"
-      # Um arquivo em failed(budget) põe a label: sem checkpoint, o push seguinte revisaria o PR inteiro.
+      # A file in failed(budget) sets the label: without a checkpoint, the next push would review the whole PR.
       - id: post
         if: always() && steps.pre.outputs.skip == 'false'
         run: |
@@ -142,17 +142,17 @@ jobs:
           terminal=$(jq -r '.manifest.terminal_state // .status // empty' "$result" 2>/dev/null || true)
           budget=$(jq -r 'any(.manifest.coverage.failed[]?; .classification == "budget")' "$result" 2>/dev/null || echo false)
           echo "terminal=$terminal" >>"$GITHUB_OUTPUT"
-          echo "review: $terminal, arquivo em failed(budget): $budget"
+          echo "review: $terminal, file in failed(budget): $budget"
           if [[ "$budget" == true ]]; then
             gh api -X POST "repos/$GH_REPO/labels" -f "name=$LABEL" -f color=fbca04 \
-              -f "description=O review de IA não cobriu o PR inteiro. Tire a label para voltar ao automático." >/dev/null 2>&1 || true
+              -f "description=The AI review did not cover the whole PR. Remove the label to make it automatic again." >/dev/null 2>&1 || true
             gh api -X POST "repos/$GH_REPO/issues/$PR/labels" -f "labels[]=$LABEL" >/dev/null ||
-              echo "::warning::não consegui pôr a label $LABEL no PR #$PR"
+              echo "::warning::could not add the $LABEL label to PR #$PR"
           elif [[ "$terminal" == complete || "$terminal" == skipped ]]; then
             gh api -X DELETE "repos/$GH_REPO/issues/$PR/labels/$LABEL" >/dev/null 2>&1 || true
           fi
 
-  # Fecha a marca `review` mesmo quando o ocr falha, é cancelado ou nem começa.
+  # Closes the `review` mark even when ocr fails, is cancelled or never starts.
   status:
     name: review / status
     needs: [gate, ocr]
@@ -172,17 +172,17 @@ jobs:
     steps:
       - run: |
           state=error
-          description="O review de IA falhou, veja o run."
+          description="The AI review failed, see the run."
           if [[ "$SKIPPED" == true ]]; then
-            description="O review de IA não rodou: o PR mudou ou ganhou a label review-parcial na fila."
+            description="The AI review did not run: the PR changed or got the review-partial label while queued."
           elif [[ "$RESULT" == cancelled ]]; then
-            description="O review de IA foi cancelado."
+            description="The AI review was cancelled."
           elif [[ "$RESULT" == success && "$TERMINAL" == partial ]]; then
             state=success
-            description="O review de IA não cobriu o PR inteiro, veja o resumo."
+            description="The AI review did not cover the whole PR, see the summary."
           elif [[ "$RESULT" == success ]]; then
             state=success
-            description="O review de IA terminou."
+            description="The AI review is done."
           fi
           gh api -X POST "repos/$GH_REPO/statuses/$SHA" -f "state=$state" -f context=review \
             -f "description=$description" -f "target_url=$RUN_URL" >/dev/null

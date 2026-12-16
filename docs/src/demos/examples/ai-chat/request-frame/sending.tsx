@@ -13,8 +13,8 @@ import { ApprovalRecord } from "@/components/ui/ai-chat/request-record"
 type Stage = "pending" | "sending" | "failed" | "approved" | "rejected"
 
 const announcements: Partial<Record<Stage, string>> = {
-  approved: "Publicado no Instagram.",
-  rejected: "Recusado. O Reels não foi publicado.",
+  approved: "Published on Instagram.",
+  rejected: "Declined. The Reel was not published.",
 }
 
 export default function RequestFrameSending() {
@@ -41,27 +41,24 @@ export default function RequestFrameSending() {
       <RequestFrame
         slot="publish-reels"
         status={stage}
-        label="Aprovação necessária"
-        summary="Publicar o Reels de presentes"
+        label="Approval needed"
+        summary="Publish the gift Reel"
         busy={sending}
         error={
           stage === "failed" &&
-          "O Instagram não respondeu e nada foi publicado. Tente de novo."
+          "Instagram didn't respond and nothing was published. Try again."
         }
         resolved={stage === "approved" || stage === "rejected"}
         announcement={announcements[stage]}
         resolution={
           (stage === "approved" || stage === "rejected") && (
-            <ApprovalRecord
-              status={stage}
-              action="publicar o Reels de presentes"
-            />
+            <ApprovalRecord status={stage} action="publish the gift Reel" />
           )
         }
       >
-        <RequestTitle>Publicar o Reels de presentes agora</RequestTitle>
+        <RequestTitle>Publish the gift Reel now</RequestTitle>
         <RequestDescription>
-          No Instagram da @lumicosmeticos, para 12,4 mil seguidores
+          On Instagram @lumicosmetics, to 12.4K followers
         </RequestDescription>
         <RequestActions
           start={
@@ -70,7 +67,7 @@ export default function RequestFrameSending() {
               disabled={sending}
               onClick={() => setStage("rejected")}
             >
-              Agora não
+              Not now
             </RequestButton>
           }
         >
@@ -80,7 +77,7 @@ export default function RequestFrameSending() {
             busy={sending}
             onClick={publish}
           >
-            {stage === "failed" ? "Tentar de novo" : "Publicar"}
+            {stage === "failed" ? "Try again" : "Publish"}
           </RequestButton>
         </RequestActions>
       </RequestFrame>

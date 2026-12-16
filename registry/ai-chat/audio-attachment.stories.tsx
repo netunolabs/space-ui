@@ -36,7 +36,7 @@ function silentWav(seconds: number) {
   return URL.createObjectURL(new Blob([view.buffer], { type: "audio/wav" }))
 }
 
-/* O play() do Chromium dos testes falha sem gesto real ou com a página ao fundo; o play simula a reprodução no próprio <audio>. */
+/* Chromium's play() fails in tests without a real gesture or with the page in the background; the play fakes playback on the <audio> itself. */
 function fakePlayback(canvasElement: HTMLElement, duration: number) {
   const audio = canvasElement.querySelector("audio")
   if (!audio) return
@@ -86,13 +86,19 @@ const voice = {
   duration: 42,
   peaks: peaks(56, 2),
   transcript: [
-    { start: 0, text: "Oi, tudo bem? Aqui é a Carla, da Lumi." },
-    { start: 5, text: "Vi a prévia do post do Kit Natal e gostei bastante." },
+    { start: 0, text: "Hi, how are you? This is Carla, from Lumi." },
+    {
+      start: 5,
+      text: "I saw the preview of the Holiday Kit post and I really liked it.",
+    },
     {
       start: 18,
-      text: "Queria que o post falasse do frete sem custo acima de R$ 150.",
+      text: "I'd like the post to mention no-cost shipping over $150.",
     },
-    { start: 29, text: "E, se der, que entrega em 2 dias úteis nas capitais." },
+    {
+      start: 29,
+      text: "And, if possible, that delivery takes 2 business days in the state capitals.",
+    },
   ],
 }
 
@@ -105,7 +111,7 @@ const player = {
 }
 
 const meta = {
-  title: "AI Chat/Mídia/Anexo de áudio",
+  title: "AI Chat/Media/Audio attachment",
   component: AudioAttachment,
   subcomponents: { AudioChip, AudioLimitNotice },
   tags: ["autodocs"],
@@ -133,7 +139,7 @@ function Composer({ children }: { children: React.ReactNode }) {
     <div className="grid gap-2 rounded-xl bg-background p-2.5 shadow-composer">
       <div>{children}</div>
       <p className="px-1 py-0.5 text-sm text-faint-foreground">
-        Peça algo ao Community manager…
+        Ask Community manager for something…
       </p>
     </div>
   )
@@ -143,7 +149,7 @@ function Sent({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-col items-end gap-2">
       <p className="rounded-xl bg-surface-recessed px-3.5 py-2 text-sm">
-        Recado da Carla sobre o post do Natal
+        Message from Carla about the holiday post
       </p>
       {children}
     </div>
@@ -151,10 +157,10 @@ function Sent({ children }: { children: React.ReactNode }) {
 }
 
 export const Uploading: ChipStory = {
-  name: "Enviando",
+  name: "Sending",
   parameters: chipControls,
   args: {
-    name: "audio-cliente-natal.m4a",
+    name: "holiday-client-audio.m4a",
     status: "uploading",
     progress: 64,
     onRemove: fn(),
@@ -171,20 +177,20 @@ export const Uploading: ChipStory = {
   ),
   play: async ({ args, canvas }) => {
     const bar = canvas.getByRole("progressbar", {
-      name: "Enviando audio-cliente-natal.m4a",
+      name: "Sending holiday-client-audio.m4a",
     })
     await expect(bar).toHaveAttribute("aria-valuenow", "64")
     await expect(bar).toHaveTextContent("64%")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Remover audio-cliente-natal.m4a" }),
+      canvas.getByRole("button", { name: "Remove holiday-client-audio.m4a" }),
     )
     await expect(args.onRemove).toHaveBeenCalledOnce()
   },
 }
 
-/* Já toca enquanto a transcrição não chega. */
+/* Already plays while the transcript is on its way. */
 export const Transcribing: Story = {
-  name: "Transcrevendo",
+  name: "Transcribing",
   args: { ...player, transcript: undefined, transcribing: true },
   render: (args) => (
     <Sent>
@@ -193,18 +199,18 @@ export const Transcribing: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     fakePlayback(canvasElement, voice.duration)
-    await expect(canvas.getByRole("status")).toHaveTextContent("Transcrevendo…")
-    const toggle = canvas.getByRole("button", { name: "Tocar áudio" })
+    await expect(canvas.getByRole("status")).toHaveTextContent("Transcribing…")
+    const toggle = canvas.getByRole("button", { name: "Play audio" })
     await userEvent.click(toggle)
-    await waitFor(() => expect(toggle).toHaveAccessibleName("Pausar áudio"))
+    await waitFor(() => expect(toggle).toHaveAccessibleName("Pause audio"))
     await userEvent.click(toggle)
-    await waitFor(() => expect(toggle).toHaveAccessibleName("Tocar áudio"))
+    await waitFor(() => expect(toggle).toHaveAccessibleName("Play audio"))
   },
 }
 
-/* Na onda: setas andam 5 s, Home e End vão às pontas. A velocidade gira entre 1x, 1,5x e 2x. */
+/* On the waveform: arrows move 5 s, Home and End go to the ends. The speed cycles through 1x, 1.5x and 2x. */
 export const Ready: Story = {
-  name: "Pronto",
+  name: "Ready",
   args: { ...player, onTranscriptOpenChange: fn() },
   render: (args) => (
     <Sent>
@@ -213,22 +219,22 @@ export const Ready: Story = {
   ),
   play: async ({ args, canvas, canvasElement }) => {
     fakePlayback(canvasElement, voice.duration)
-    const track = canvas.getByRole("slider", { name: "Posição no áudio" })
-    await expect(track).toHaveAttribute("aria-valuetext", "0:00 de 0:42")
+    const track = canvas.getByRole("slider", { name: "Audio position" })
+    await expect(track).toHaveAttribute("aria-valuetext", "0:00 of 0:42")
     track.focus()
     await userEvent.keyboard("{ArrowRight}{ArrowRight}")
     await expect(track).toHaveAttribute("aria-valuenow", "10")
     await userEvent.keyboard("{ArrowLeft}")
-    await expect(track).toHaveAttribute("aria-valuetext", "0:05 de 0:42")
+    await expect(track).toHaveAttribute("aria-valuetext", "0:05 of 0:42")
     await userEvent.keyboard("{End}")
     await expect(track).toHaveAttribute("aria-valuenow", "42")
     await userEvent.keyboard("{Home}")
     await expect(track).toHaveAttribute("aria-valuenow", "0")
-    const toggle = canvas.getByRole("button", { name: "Tocar áudio" })
+    const toggle = canvas.getByRole("button", { name: "Play audio" })
     await userEvent.keyboard(" ")
-    await waitFor(() => expect(toggle).toHaveAccessibleName("Pausar áudio"))
+    await waitFor(() => expect(toggle).toHaveAccessibleName("Pause audio"))
     await userEvent.keyboard(" ")
-    await waitFor(() => expect(toggle).toHaveAccessibleName("Tocar áudio"))
+    await waitFor(() => expect(toggle).toHaveAccessibleName("Play audio"))
     await waitFor(() =>
       expect(track.getBoundingClientRect().width).toBeGreaterThan(100),
     )
@@ -242,33 +248,33 @@ export const Ready: Story = {
     track.focus()
     await userEvent.keyboard("{Home}")
 
-    const speed = canvas.getByRole("button", { name: "Velocidade 1x" })
+    const speed = canvas.getByRole("button", { name: "Speed 1x" })
     await userEvent.click(speed)
-    await expect(speed).toHaveAccessibleName("Velocidade 1,5x")
+    await expect(speed).toHaveAccessibleName("Speed 1.5x")
     await expect(canvasElement.querySelector("audio")?.playbackRate).toBe(1.5)
     await userEvent.click(speed)
-    await expect(speed).toHaveAccessibleName("Velocidade 2x")
+    await expect(speed).toHaveAccessibleName("Speed 2x")
     await userEvent.click(speed)
-    await expect(speed).toHaveAccessibleName("Velocidade 1x")
+    await expect(speed).toHaveAccessibleName("Speed 1x")
 
-    const disclosure = canvas.getByRole("button", { name: "Transcrição" })
+    const disclosure = canvas.getByRole("button", { name: "Transcript" })
     await expect(disclosure).toHaveAttribute("aria-expanded", "false")
     await userEvent.click(disclosure)
-    await expect(canvas.getByText(/frete sem custo/)).toBeVisible()
+    await expect(canvas.getByText(/no-cost shipping/)).toBeVisible()
     await userEvent.click(disclosure)
     await expect(args.onTranscriptOpenChange).toHaveBeenLastCalledWith(false)
-    await expect(canvas.queryByText(/frete sem custo/)).not.toBeInTheDocument()
+    await expect(canvas.queryByText(/no-cost shipping/)).not.toBeInTheDocument()
   },
 }
 
-/* Dois trechos que começam no mesmo segundo são duas linhas, sem chave repetida para o React. */
+/* Two passages that start in the same second are two lines, with no repeated key for React. */
 export const SameSecond: Story = {
-  name: "Trechos no mesmo segundo",
+  name: "Passages in the same second",
   args: {
     ...player,
     transcript: [
-      { start: 0, text: "Oi, tudo bem?" },
-      { start: 0, text: "Aqui é a Carla, da Lumi." },
+      { start: 0, text: "Hi, how are you?" },
+      { start: 0, text: "This is Carla, from Lumi." },
       ...voice.transcript.slice(1),
     ],
   },
@@ -280,8 +286,8 @@ export const SameSecond: Story = {
   play: async ({ canvas }) => {
     const error = spyOn(console, "error")
     try {
-      await userEvent.click(canvas.getByRole("button", { name: "Transcrição" }))
-      await expect(canvas.getByText("Aqui é a Carla, da Lumi.")).toBeVisible()
+      await userEvent.click(canvas.getByRole("button", { name: "Transcript" }))
+      await expect(canvas.getByText("This is Carla, from Lumi.")).toBeVisible()
       const repeated = error.mock.calls.filter(([message]) =>
         String(message).includes("same key"),
       )
@@ -292,9 +298,9 @@ export const SameSecond: Story = {
   },
 }
 
-/* A onda sem largura, como num layout que recolhe no meio do arraste: o ponteiro não leva o tempo a NaN. */
+/* The waveform with no width, as in a layout that collapses mid-drag: the pointer doesn't turn the time into NaN. */
 export const NoWidth: Story = {
-  name: "Onda sem largura",
+  name: "Waveform with no width",
   args: { ...player, transcript: undefined },
   render: (args) => (
     <div className="w-0">
@@ -302,7 +308,7 @@ export const NoWidth: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const track = canvas.getByRole("slider", { name: "Posição no áudio" })
+    const track = canvas.getByRole("slider", { name: "Audio position" })
     await expect(track.getBoundingClientRect().width).toBe(0)
     const box = track.getBoundingClientRect()
     await userEvent.pointer({
@@ -311,13 +317,13 @@ export const NoWidth: Story = {
       coords: { clientX: box.left, clientY: box.top + 4 },
     })
     await expect(track).toHaveAttribute("aria-valuenow", "0")
-    await expect(track).toHaveAttribute("aria-valuetext", "0:00 de 0:42")
+    await expect(track).toHaveAttribute("aria-valuetext", "0:00 of 0:42")
   },
 }
 
-/* Sem `src` não há o que tocar: o Tocar desliga e diz o motivo, sem fingir que toca; a barra e as linhas ainda levam a um ponto. */
+/* Without `src` there is nothing to play: Play turns off and says why, without pretending; the bar and the lines still seek. */
 export const NoSource: Story = {
-  name: "Sem arquivo ainda",
+  name: "No file yet",
   args: { ...player, src: undefined, defaultTranscriptOpen: true },
   render: (args) => (
     <Sent>
@@ -325,31 +331,31 @@ export const NoSource: Story = {
     </Sent>
   ),
   play: async ({ canvas }) => {
-    const toggle = canvas.getByRole("button", { name: "Tocar áudio" })
+    const toggle = canvas.getByRole("button", { name: "Play audio" })
     await expect(toggle).toHaveAttribute("aria-disabled", "true")
     toggle.focus()
     await waitFor(() =>
       expect(toggle).toHaveAccessibleDescription(
-        "O áudio ainda não está disponível",
+        "The audio is not available yet",
       ),
     )
-    await userEvent.click(canvas.getByRole("button", { name: /Vi a prévia/ }))
-    const track = canvas.getByRole("slider", { name: "Posição no áudio" })
-    await expect(track).toHaveAttribute("aria-valuetext", "0:05 de 0:42")
+    await userEvent.click(
+      canvas.getByRole("button", { name: /I saw the preview/ }),
+    )
+    const track = canvas.getByRole("slider", { name: "Audio position" })
+    await expect(track).toHaveAttribute("aria-valuetext", "0:05 of 0:42")
     track.focus()
     await userEvent.keyboard(" ")
-    await expect(toggle).toHaveAccessibleName("Tocar áudio")
-    await expect(
-      canvas.getByRole("button", { name: "Velocidade 1x" }),
-    ).toBeVisible()
+    await expect(toggle).toHaveAccessibleName("Play audio")
+    await expect(canvas.getByRole("button", { name: "Speed 1x" })).toBeVisible()
   },
 }
 
-const brokenSrc = "data:audio/wav,nao-e-audio"
+const brokenSrc = "data:audio/wav,not-audio"
 
-/* O arquivo que não carrega desliga o Tocar, troca a hora e a velocidade pelo aviso e para a barra e as linhas; a transcrição segue para ler. */
+/* A file that doesn't load turns Play off, swaps the time and speed for the notice and stops the bar and the lines; the transcript stays. */
 export const LoadError: Story = {
-  name: "Áudio que não carrega",
+  name: "Audio that doesn't load",
   args: { ...player, src: brokenSrc },
   render: (args) => (
     <Sent>
@@ -357,21 +363,17 @@ export const LoadError: Story = {
     </Sent>
   ),
   play: async ({ canvas }) => {
-    const toggle = canvas.getByRole("button", { name: "Tocar áudio" })
+    const toggle = canvas.getByRole("button", { name: "Play audio" })
     await waitFor(() => expect(toggle).toHaveAttribute("aria-disabled", "true"))
     await expect(toggle).not.toHaveFocus()
     toggle.focus()
     await waitFor(() =>
-      expect(toggle).toHaveAccessibleDescription(
-        "Não deu para carregar o áudio",
-      ),
+      expect(toggle).toHaveAccessibleDescription("The audio couldn't load"),
     )
-    await expect(canvas.getByText("Não carregou")).toBeVisible()
+    await expect(canvas.getByText("Didn't load")).toBeVisible()
     await expect(canvas.queryByText("0:00 / 0:42")).toBeNull()
-    await expect(
-      canvas.queryByRole("button", { name: /^Velocidade/ }),
-    ).toBeNull()
-    const track = canvas.getByRole("slider", { name: "Posição no áudio" })
+    await expect(canvas.queryByRole("button", { name: /^Speed/ })).toBeNull()
+    const track = canvas.getByRole("slider", { name: "Audio position" })
     await expect(track).toHaveAttribute("aria-disabled", "true")
     await expect(track).not.toHaveAttribute("tabindex")
     await userEvent.tab()
@@ -383,16 +385,16 @@ export const LoadError: Story = {
       coords: { clientX: box.left + box.width / 2, clientY: box.top + 4 },
     })
     await expect(track).toHaveAttribute("aria-valuenow", "0")
-    await userEvent.click(canvas.getByRole("button", { name: "Transcrição" }))
-    const line = canvas.getByRole("button", { name: /Vi a prévia/ })
+    await userEvent.click(canvas.getByRole("button", { name: "Transcript" }))
+    const line = canvas.getByRole("button", { name: /I saw the preview/ })
     await expect(line).toBeVisible()
     await expect(line).toBeDisabled()
   },
 }
 
-/* No HTML do servidor, o arquivo pode falhar antes da hidratação, quando o React ainda não ouve o `error`: o Tocar desliga do mesmo jeito. */
+/* In server HTML, the file can fail before hydration, when React doesn't hear `error` yet: Play turns off all the same. */
 export const LoadErrorBeforeHydration: Story = {
-  name: "Áudio que falha antes da hidratação",
+  name: "Audio that fails before hydration",
   args: { ...player, src: brokenSrc },
   render: () => <div data-testid="ssr" />,
   play: async ({ canvas }) => {
@@ -407,7 +409,7 @@ export const LoadErrorBeforeHydration: Story = {
       root = hydrateRoot(host, tree, {
         onRecoverableError: (error) => errors.push(error),
       })
-      const toggle = within(host).getByRole("button", { name: "Tocar áudio" })
+      const toggle = within(host).getByRole("button", { name: "Play audio" })
       await waitFor(() =>
         expect(toggle).toHaveAttribute("aria-disabled", "true"),
       )
@@ -418,9 +420,9 @@ export const LoadErrorBeforeHydration: Story = {
   },
 }
 
-/* O erro no meio do uso tira a velocidade, a barra e as linhas do Tab: o foco que estava nelas vai ao Tocar, e o da Transcrição fica. */
+/* An error midway takes the speed, the bar and the lines out of Tab: their focus goes to Play, and the Transcript keeps its own. */
 export const FailsMidway: Story = {
-  name: "Áudio que falha no meio",
+  name: "Audio that fails midway",
   args: { ...player, defaultTranscriptOpen: true },
   render: (args) => (
     <Sent>
@@ -430,7 +432,7 @@ export const FailsMidway: Story = {
   play: async ({ canvas, canvasElement }) => {
     const audio = canvasElement.querySelector("audio") as HTMLAudioElement
     await waitFor(() => expect(audio.readyState).toBeGreaterThan(0))
-    const toggle = canvas.getByRole("button", { name: "Tocar áudio" })
+    const toggle = canvas.getByRole("button", { name: "Play audio" })
     const failFrom = async (target: HTMLElement) => {
       target.focus()
       audio.dispatchEvent(new Event("error"))
@@ -444,21 +446,21 @@ export const FailsMidway: Story = {
       )
       return landed
     }
-    const speed = canvas.getByRole("button", { name: /^Velocidade/ })
+    const speed = canvas.getByRole("button", { name: /^Speed/ })
     await expect(await failFrom(speed)).toBe(toggle)
-    const track = canvas.getByRole("slider", { name: "Posição no áudio" })
+    const track = canvas.getByRole("slider", { name: "Audio position" })
     await expect(await failFrom(track)).toBe(toggle)
-    const line = canvas.getByRole("button", { name: /Vi a prévia/ })
+    const line = canvas.getByRole("button", { name: /I saw the preview/ })
     await expect(await failFrom(line)).toBe(toggle)
-    const trigger = canvas.getByRole("button", { name: "Transcrição" })
+    const trigger = canvas.getByRole("button", { name: "Transcript" })
     await expect(await failFrom(trigger)).toBe(trigger)
     trigger.blur()
   },
 }
 
-/* O "0:18" da resposta leva o player ao trecho e toca; a linha do trecho fica acesa. */
+/* The "0:18" in the reply takes the player to the passage and plays; the passage's line stays lit. */
 export const Playing: Story = {
-  name: "Tocando",
+  name: "Playing",
   args: { ...player, defaultTranscriptOpen: true, defaultSpeed: 1.5 },
   render: function Render(args) {
     const player = React.useRef<AudioAttachmentHandle>(null)
@@ -468,49 +470,49 @@ export const Playing: Story = {
           <AudioAttachment {...args} ref={player} />
         </Sent>
         <p className="text-sm leading-[22px]">
-          A Carla pede o frete sem custo acima de R$ 150 (em{" "}
+          Carla asks for no-cost shipping over $150 (at{" "}
           <AudioTimeLink
             seconds={18}
             onSeek={(seconds) => player.current?.seek(seconds, { play: true })}
           />
-          ). Quer que eu ajuste a legenda?
+          ). Do you want me to adjust the caption?
         </p>
       </div>
     )
   },
   play: async ({ canvas, canvasElement }) => {
     fakePlayback(canvasElement, voice.duration)
-    const track = canvas.getByRole("slider", { name: "Posição no áudio" })
-    const line = canvas.getByRole("button", { name: /Vi a prévia/ })
+    const track = canvas.getByRole("slider", { name: "Audio position" })
+    const line = canvas.getByRole("button", { name: /I saw the preview/ })
     await userEvent.click(line)
     await waitFor(() => expect(line).toHaveAttribute("aria-current", "true"))
     const now = Number(track.getAttribute("aria-valuenow"))
     await expect(now >= 5 && now < 18).toBe(true)
     await userEvent.click(
-      canvas.getByRole("button", { name: "Ouvir a partir de 0:18" }),
+      canvas.getByRole("button", { name: "Listen from 0:18" }),
     )
-    const toggle = canvas.getByRole("button", { name: /áudio$/ })
-    await waitFor(() => expect(toggle).toHaveAccessibleName("Pausar áudio"))
+    const toggle = canvas.getByRole("button", { name: /audio$/ })
+    await waitFor(() => expect(toggle).toHaveAccessibleName("Pause audio"))
     await waitFor(
       () =>
         expect(Number(track.getAttribute("aria-valuenow"))).toBeGreaterThan(18),
       { timeout: 4000 },
     )
     await expect(
-      canvas.getByRole("button", { name: /frete sem custo/ }),
+      canvas.getByRole("button", { name: /no-cost shipping/ }),
     ).toHaveAttribute("aria-current", "true")
     await expect(
-      canvas.getByRole("button", { name: "Velocidade 1,5x" }),
+      canvas.getByRole("button", { name: "Speed 1.5x" }),
     ).toBeVisible()
   },
 }
 
-/* O app troca o estado: a nova tentativa volta a enviar e, aqui, falha de novo. O foco vai para Remover. */
+/* The app changes the status: the new try sends again and, here, fails again. The focus goes to Remove. */
 export const Failed: ChipStory = {
-  name: "Falhou",
+  name: "Failed",
   parameters: chipControls,
   args: {
-    name: "audio-cliente-natal.m4a",
+    name: "holiday-client-audio.m4a",
     status: "failed",
     onRetry: fn(),
     onRemove: fn(),
@@ -535,21 +537,21 @@ export const Failed: ChipStory = {
   play: async ({ args, canvas, canvasElement }) => {
     const chip = canvasElement.querySelector("[data-slot=audio-chip]")
     await expect(chip).toHaveAttribute("data-status", "failed")
-    await expect(canvas.getByText("Não enviou")).toBeVisible()
+    await expect(canvas.getByText("Not sent")).toBeVisible()
     await waitFor(() =>
       expect(canvas.getByRole("status")).toHaveTextContent(
-        "audio-cliente-natal.m4a não foi enviado",
+        "holiday-client-audio.m4a was not sent",
       ),
     )
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "Tentar de novo o envio de audio-cliente-natal.m4a",
+        name: "Try again sending holiday-client-audio.m4a",
       }),
     )
     await expect(args.onRetry).toHaveBeenCalledOnce()
     await expect(chip).toHaveAttribute("data-status", "uploading")
     const remove = canvas.getByRole("button", {
-      name: "Remover audio-cliente-natal.m4a",
+      name: "Remove holiday-client-audio.m4a",
     })
     await expect(remove).toHaveFocus()
     await waitFor(() => expect(chip).toHaveAttribute("data-status", "failed"))
@@ -557,12 +559,12 @@ export const Failed: ChipStory = {
   },
 }
 
-/* Pronto para enviar: a onda do áudio, o nome e a duração; Remover tira o chip. */
+/* Ready to send: the audio waveform, the name and the duration; Remove takes the chip away. */
 export const ChipReady: ChipStory = {
-  name: "Pronto no composer (chip com onda)",
+  name: "Ready in the composer (chip with a waveform)",
   parameters: chipControls,
   args: {
-    name: "audio-cliente-natal.m4a",
+    name: "holiday-client-audio.m4a",
     duration: 42,
     peaks: peaks(20, 2),
     onRemove: fn(),
@@ -578,21 +580,21 @@ export const ChipReady: ChipStory = {
     const wave = chip?.querySelector("[aria-hidden=true]")
     await expect(wave?.children).toHaveLength(20)
     await expect(canvas.getByText("0:42")).toBeVisible()
-    await expect(canvas.getByTitle("audio-cliente-natal.m4a")).toBeVisible()
+    await expect(canvas.getByTitle("holiday-client-audio.m4a")).toBeVisible()
     await expect(chip?.querySelector(".tabler-icon-alert-triangle")).toBeNull()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Remover audio-cliente-natal.m4a" }),
+      canvas.getByRole("button", { name: "Remove holiday-client-audio.m4a" }),
     )
     await expect(args.onRemove).toHaveBeenCalledOnce()
   },
 }
 
-/* Acima de 10 min o chip fica âmbar e a linha de baixo diz o que fazer, em palavra e não só em cor. */
+/* Above 10 min the chip turns amber and the line below says what to do, in words and not only in color. */
 export const TooLong: ChipStory = {
-  name: "Longo demais",
+  name: "Too long",
   parameters: chipControls,
   args: {
-    name: "reuniao-briefing.m4a",
+    name: "briefing-meeting.m4a",
     duration: 872,
     peaks: peaks(20, 3),
     onRemove: fn(),
@@ -608,13 +610,13 @@ export const TooLong: ChipStory = {
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByText("14:32")).toBeVisible()
     await expect(
-      canvas.getByText(", acima do limite de 10 min", { exact: false }),
+      canvas.getByText(", over the limit of 10 min", { exact: false }),
     ).toHaveClass("sr-only")
     await expect(
       canvasElement.querySelector("[data-slot=audio-chip]"),
     ).toHaveAttribute("data-status", "too-long")
     await expect(
-      canvas.getByText(/Áudio de até 10 min. Este tem 14:32/),
+      canvas.getByText(/Audio up to 10 min. This one is 14:32/),
     ).toBeVisible()
   },
 }

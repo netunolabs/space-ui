@@ -32,42 +32,42 @@ const raise = formatCurrency(400, { cents: false })
 
 const agents: Agent[] = [
   {
-    id: "verba",
-    name: "Controle de verba",
-    hue: "nebulosa",
+    id: "budget",
+    name: "Budget control",
+    hue: "nebula",
     status: "waiting",
-    lastMessage: `Com o custo por compra em ${formatCurrency(18.4)} nos últimos 7 dias, dá para subir a verba da campanha Natal 2026 sem perder eficiência.`,
+    lastMessage: `With the cost per purchase at ${formatCurrency(18.4)} in the last 7 days, there's room to raise the Holiday 2026 campaign budget without losing efficiency.`,
   },
   {
-    id: "midia",
-    name: "Mídia paga",
-    hue: "mare",
+    id: "media",
+    name: "Paid media",
+    hue: "tide",
     status: "working",
-    lastMessage: "Estou comparando os 6 criativos do Kit Natal no Meta Ads.",
+    lastMessage: "I'm comparing the 6 Holiday Kit creatives on Meta Ads.",
   },
   {
-    id: "pauta",
-    name: "Pesquisa de pauta",
-    hue: "saturno",
+    id: "idea",
+    name: "Topic research",
+    hue: "saturn",
     status: "unread",
     lastMessage:
-      "Encontrei 5 pautas para esta semana. A mais forte: presente de última hora.",
+      "I found 5 ideas for this week. The strongest: last-minute gifts.",
   },
   {
-    id: "revisor",
-    name: "Revisor de textos",
+    id: "editor",
+    name: "Copy editor",
     hue: "aurora",
     status: "idle",
     lastMessage:
-      "Troquei “à partir” por “a partir” e tirei uma hashtag repetida da legenda do carrossel.",
+      "I changed “it's” to “its” and removed a repeated hashtag from the carousel caption.",
   },
   {
-    id: "exportacao",
-    name: "Exportação de dados",
-    hue: "marte",
+    id: "export",
+    name: "Data export",
+    hue: "mars",
     status: "failed",
     lastMessage:
-      "A exportação parou no Google Ads: o acesso expirou. O que já li do Meta Ads está guardado.",
+      "The export stopped at Google Ads: the access expired. What I already read from Meta Ads is saved.",
   },
 ]
 
@@ -84,22 +84,22 @@ type ApprovalBannerProps = { defaultOpen: boolean; onAnswer: () => void }
 function ApprovalBanner({ defaultOpen, onAnswer }: ApprovalBannerProps) {
   return (
     <RequestBanner
-      label="Aprovação necessária"
-      summary={`Aumento de ${raise}/dia na campanha Natal 2026`}
+      label="Approval needed"
+      summary={`${raise}/day increase in the Holiday 2026 campaign`}
       defaultOpen={defaultOpen}
     >
       <p className="font-medium">
-        Aprovar aumento de {raise}/dia na campanha Natal 2026
+        Approve the {raise}/day increase in the Holiday 2026 campaign
       </p>
       <p className="text-xs text-muted-foreground tabular-nums">
-        De {formatCurrency(800)} para {formatCurrency(1200)} por dia no Meta Ads
+        From {formatCurrency(800)} to {formatCurrency(1200)} a day on Meta Ads
       </p>
       <div className="mt-2 flex justify-end gap-2">
         <Button variant="raised" size="sm" onClick={onAnswer}>
-          Recusar
+          Decline
         </Button>
         <Button size="sm" onClick={onAnswer}>
-          Aprovar
+          Approve
         </Button>
       </div>
     </RequestBanner>
@@ -109,7 +109,7 @@ function ApprovalBanner({ defaultOpen, onAnswer }: ApprovalBannerProps) {
 export default function SidebarAgentLinkDemo() {
   const [items, setItems] = useState(agents)
   const [opened, setOpened] = useState<{ id: string; landing: ChatLanding }>({
-    id: "verba",
+    id: "budget",
     landing: chatLanding("waiting"),
   })
   const agent = items.find((item) => item.id === opened.id) ?? items[0]
@@ -126,7 +126,7 @@ export default function SidebarAgentLinkDemo() {
     if (landing.clearsDot) setStatus(target.id, "idle")
   }
 
-  // A faixa sai do DOM com o botão que tinha o foco: ele passa para a conversa.
+  // The banner leaves the DOM with the button that had the focus: it moves to the conversation.
   const answer = () => {
     screen.current?.querySelector<HTMLElement>("[role=log]")?.focus()
     setStatus(agent.id, "idle")
@@ -134,7 +134,7 @@ export default function SidebarAgentLinkDemo() {
 
   return (
     <div className="flex h-[400px] w-full max-w-xl overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
-      <nav aria-label="Agentes" className="w-48 shrink-0 bg-sidebar p-1.5">
+      <nav aria-label="Agents" className="w-48 shrink-0 bg-sidebar p-1.5">
         <ul className="flex flex-col gap-px">
           {items.map((item) => (
             <li key={item.id}>
@@ -143,7 +143,7 @@ export default function SidebarAgentLinkDemo() {
                 hue={item.hue}
                 status={item.status}
                 current={item.id === agent.id}
-                href={`/agentes/${item.id}`}
+                href={`/agents/${item.id}`}
                 onClick={(event) => {
                   event.preventDefault()
                   open(item)
@@ -173,7 +173,7 @@ export default function SidebarAgentLinkDemo() {
           }
         >
           <ConversationColumn
-            label={`Conversa com ${agent.name}`}
+            label={`Conversation with ${agent.name}`}
             initialScroll={opened.landing.initialScroll}
             working={agent.status === "working"}
           >

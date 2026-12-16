@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "cover-picker",
       title: "Your own buttons on the media",
       description:
-        'Without `inline`, the viewer covers the whole screen. `actions` adds an `ImageViewerAction` for the image on screen, here "Usar como capa" with `aria-pressed`, and `onDownload` adds "Baixar". Closing returns focus to the button that opened it.',
+        'Without `inline`, the viewer covers the whole screen. `actions` adds an `ImageViewerAction` for the image on screen, here "Use as cover" with `aria-pressed`, and `onDownload` adds "Download". Closing returns focus to the button that opened it.',
     },
     {
       id: "still-arriving",
@@ -60,19 +60,19 @@ export const guide: Guide = {
           name: "onOpenChange",
           type: "(open: boolean) => void",
           description:
-            "Called by Fechar and Esc. The viewer covers its whole area, so a press on the dark background does not close it. Closing also resets the zoom.",
+            "Called by Close and Esc. The viewer covers its whole area, so a press on the dark background does not close it. Closing also resets the zoom.",
         },
         {
           name: "onDownload",
           type: "(item: MediaItem, index: number) => void",
           description:
-            'Adds "Baixar" next to "Fechar", for the item on screen.',
+            'Adds "Download" next to "Close", for the item on screen.',
         },
         {
           name: "actions",
           type: "(item: MediaItem, index: number) => ReactNode",
           description:
-            'More round buttons next to "Baixar" for the item on screen, made with `ImageViewerAction`.',
+            'More round buttons next to "Download" for the item on screen, made with `ImageViewerAction`.',
         },
         {
           name: "inline",
@@ -90,9 +90,9 @@ export const guide: Guide = {
         {
           name: "title",
           type: "string",
-          default: '"Imagens da conversa"',
+          default: '"Conversation images"',
           description:
-            "The dialog's name for screen readers, such as `Mídia do post`.",
+            "The dialog's name for screen readers, such as `Post media`.",
         },
         {
           name: "className",
@@ -105,7 +105,7 @@ export const guide: Guide = {
     {
       component: "ImageViewerAction",
       description:
-        "The 44px round button over the media, the same as Fechar and the arrows. It takes the props of `Button`, such as `onClick` and `disabled`.",
+        "The 44px round button over the media, the same as Close and the arrows. It takes the props of `Button`, such as `onClick` and `disabled`.",
       props: [
         {
           name: "label",
@@ -160,7 +160,7 @@ export const guide: Guide = {
           name: "name",
           type: "string",
           description:
-            "The file name, such as `foto-kit-natal-1.jpg`, which names the thumbnail in a message.",
+            "The file name, such as `holiday-kit-photo-1.jpg`, which names the thumbnail in a message.",
         },
         {
           name: "kind",
@@ -217,12 +217,12 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The viewer is a dialog named by `title`, and its description lists the keys: "As setas trocam de item; + e - mudam o zoom e 0 ajusta à tela."',
-    'Focus starts on "Fechar" and Tab stays inside. Full screen, the page behind is inert; `inline` only traps Tab. Esc closes, and focus returns to what opened it.',
+    'The viewer is a dialog named by `title`, and its description lists the keys: "The arrow keys switch items; + and - change the zoom and 0 fits to the screen."',
+    'Focus starts on "Close" and Tab stays inside. Full screen, the page behind is inert; `inline` only traps Tab. Esc closes, and focus returns to what opened it.',
     "Left and right arrows switch items. + or = zooms in, - zooms out and 0 fits the screen; while zoomed, the arrows pan the image instead.",
-    'With several items, a status region says "Imagem 2 de 4", or "Vídeo 2 de 4", each time the item changes.',
-    'The controls over the media are 44px buttons with pt-BR names: "Fechar", "Baixar", "Imagem anterior", "Próxima imagem" and, while zoomed, "Ajustar à tela". The video bar has "Tocar vídeo", the "Posição do vídeo" slider, "Tirar o som" and "Tela cheia".',
-    'A loading or broken image is an image named "Carregando imagem" or "Imagem indisponível".',
+    'With several items, a status region says "Image 2 of 4", or "Video 2 of 4", each time the item changes.',
+    'The controls over the media are 44px buttons with clear names: "Close", "Download", "Previous image", "Next image" and, while zoomed, "Fit to screen". The video bar has "Play video", the "Video position" slider, "Mute" and "Full screen".',
+    'A loading or broken image is an image named "Loading image" or "Image unavailable".',
     "With reduced motion, the viewer opens and closes without the fade.",
   ],
 }

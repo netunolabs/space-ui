@@ -14,18 +14,18 @@ import {
 import { hoverValue } from "./fixtures/css-rules"
 
 const usage = (images: number, videos: number): CreditUsage[] => [
-  { id: "images", label: "Imagens", unit: "imagem", used: images, total: 100 },
-  { id: "videos", label: "Vídeos", unit: "vídeo", used: videos, total: 5 },
+  { id: "images", label: "Images", unit: "image", used: images, total: 100 },
+  { id: "videos", label: "Videos", unit: "video", used: videos, total: 5 },
 ]
 
 const meta = {
-  title: "AI Chat/Composer/Medidor de créditos",
+  title: "AI Chat/Composer/Credits meter",
   component: CreditsMeter,
   tags: ["autodocs"],
   args: {
     usage: usage(72, 2),
     renewsOn: "2027-01-01",
-    planHref: "#plano",
+    planHref: "#plan",
     onUpgrade: fn(),
     onRequestUpgrade: fn(),
     onOpenChange: fn(),
@@ -42,27 +42,27 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* O foco descansa no próprio popover: a captura sai sem anel, como no protótipo. */
+/* Focus rests on the popover itself: the capture has no ring, as in the prototype. */
 const rest = (canvasElement: HTMLElement) =>
   within(canvasElement.ownerDocument.body)
-    .getByRole("dialog", { name: "Créditos do plano" })
+    .getByRole("dialog", { name: "Plan credits" })
     .focus()
 
 async function openMeter(canvasElement: HTMLElement, name: string) {
   const trigger = within(canvasElement).getByRole("button", { name })
   await userEvent.click(trigger)
   const page = within(canvasElement.ownerDocument.body)
-  const dialog = await page.findByRole("dialog", { name: "Créditos do plano" })
+  const dialog = await page.findByRole("dialog", { name: "Plan credits" })
   await waitFor(() => expect(dialog).toBeVisible())
   return { trigger, dialog: within(dialog) }
 }
 
 export const Hidden: Story = {
-  name: "Escondido (abaixo de 70%)",
+  name: "Hidden (below 70%)",
   args: { usage: usage(40, 1) },
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).queryByRole("button", { name: /Créditos/ }),
+      within(canvasElement).queryByRole("button", { name: /Credits/ }),
     ).toBeNull()
     await expect(
       canvasElement.querySelector("[data-slot=credits-meter]"),
@@ -71,28 +71,28 @@ export const Hidden: Story = {
 }
 
 export const Warning: Story = {
-  name: "Aviso (70% a 95%)",
+  name: "Warning (70% to 95%)",
   play: async ({ canvasElement, args, step }) => {
     const { trigger, dialog } = await openMeter(
       canvasElement,
-      "Créditos de imagem: 72% usados",
+      "Image credits: 72% used",
     )
-    await step("o anel é âmbar e tem 24px", async () => {
+    await step("the ring is amber and 24px", async () => {
       await expect(trigger).toHaveAttribute("data-tone", "warning")
       await expect(hoverValue(trigger, "color")).toMatch(/status-warning/)
       await expect(trigger.getBoundingClientRect().width).toBe(24)
     })
-    await step("o popover detalha cada cota", async () => {
+    await step("the popover details each quota", async () => {
       const [images, videos] = dialog.getAllByRole("meter")
-      await expect(images).toHaveAttribute("aria-valuetext", "72 de 100")
-      await expect(videos).toHaveAccessibleName("Vídeos")
-      await expect(dialog.getByText("Renova em 1º de janeiro.")).toBeVisible()
+      await expect(images).toHaveAttribute("aria-valuetext", "72 of 100")
+      await expect(videos).toHaveAccessibleName("Videos")
+      await expect(dialog.getByText("Renews on January 1.")).toBeVisible()
       await expect(
-        dialog.getByRole("link", { name: "Ver plano" }),
-      ).toHaveAttribute("href", "#plano")
+        dialog.getByRole("link", { name: "View plan" }),
+      ).toHaveAttribute("href", "#plan")
       await expect(args.onOpenChange).toHaveBeenCalledWith(true)
     })
-    await step("Esc fecha e devolve o foco", async () => {
+    await step("Esc closes it and returns focus", async () => {
       await userEvent.keyboard("{Escape}")
       await waitFor(() => expect(trigger).toHaveFocus())
       await expect(trigger).toHaveAttribute("aria-expanded", "false")
@@ -106,26 +106,26 @@ export const Warning: Story = {
 }
 
 export const Exhausted: Story = {
-  name: "Esgotado",
+  name: "Used up",
   args: {
     usage: usage(100, 4),
-    exhaustedNote: "As imagens acabaram.",
-    blockedAction: { label: "Gerar 4 imagens", credits: 4, icon: IconPhoto },
+    exhaustedNote: "You're out of images.",
+    blockedAction: { label: "Generate 4 images", credits: 4, icon: IconPhoto },
   },
   play: async ({ canvasElement, args }) => {
     const { trigger, dialog } = await openMeter(
       canvasElement,
-      "Créditos de imagem: esgotados",
+      "Image credits: used up",
     )
     await expect(trigger).toHaveAttribute("data-tone", "danger")
     await expect(hoverValue(trigger, "color")).toMatch(/status-danger/)
     await expect(
-      dialog.getByText("As imagens acabaram. Renova em 1º de janeiro."),
+      dialog.getByText("You're out of images. Renews on January 1."),
     ).toBeVisible()
     await expect(
-      dialog.getByRole("button", { name: "Gerar 4 imagens · 4 créditos" }),
+      dialog.getByRole("button", { name: "Generate 4 images · 4 credits" }),
     ).toBeDisabled()
-    const upgrade = dialog.getByRole("button", { name: "Aumentar o plano" })
+    const upgrade = dialog.getByRole("button", { name: "Upgrade the plan" })
     await expect(upgrade).toHaveFocus()
     await userEvent.click(upgrade)
     await expect(args.onUpgrade).toHaveBeenCalledOnce()
@@ -135,68 +135,58 @@ export const Exhausted: Story = {
 }
 
 export const NoBillingRights: Story = {
-  name: "Pessoa sem permissão de cobrança",
+  name: "Person without billing permission",
   args: { usage: usage(97, 2), canManageBilling: false },
   play: async ({ canvasElement, args }) => {
     const { trigger, dialog } = await openMeter(
       canvasElement,
-      "Créditos de imagem: 97% usados",
+      "Image credits: 97% used",
     )
     await expect(trigger).toHaveAttribute("data-tone", "danger")
     await expect(
       dialog.getByText(
-        "Quase no fim. Só quem administra a conta pode aumentar o plano. Renova em 1º de janeiro.",
+        "Almost out. Only an account admin can upgrade the plan. Renews on January 1.",
       ),
     ).toBeVisible()
     await expect(
-      dialog.queryByRole("button", { name: "Aumentar o plano" }),
+      dialog.queryByRole("button", { name: "Upgrade the plan" }),
     ).toBeNull()
-    await userEvent.click(
-      dialog.getByRole("button", { name: "Pedir ao administrador" }),
-    )
+    await userEvent.click(dialog.getByRole("button", { name: "Ask the admin" }))
     await expect(args.onRequestUpgrade).toHaveBeenCalledOnce()
     rest(canvasElement)
   },
 }
 
-/* Esgotado sem permissão: a frase própria do esgotado vale aqui também, antes do aviso do administrador. */
+/* Used up without permission: the app's own sentence applies here too, before the admin notice. */
 export const ExhaustedNoBillingRights: Story = {
-  name: "Esgotado, sem permissão de cobrança",
+  name: "Used up, without billing permission",
   args: {
     usage: usage(100, 4),
-    exhaustedNote: "As imagens acabaram.",
+    exhaustedNote: "You're out of images.",
     canManageBilling: false,
   },
   play: async ({ canvasElement }) => {
-    const { dialog } = await openMeter(
-      canvasElement,
-      "Créditos de imagem: esgotados",
-    )
+    const { dialog } = await openMeter(canvasElement, "Image credits: used up")
     await expect(
       dialog.getByText(
-        "As imagens acabaram. Só quem administra a conta pode aumentar o plano. Renova em 1º de janeiro.",
+        "You're out of images. Only an account admin can upgrade the plan. Renews on January 1.",
       ),
     ).toBeVisible()
     await expect(
-      dialog.getByRole("button", { name: "Pedir ao administrador" }),
+      dialog.getByRole("button", { name: "Ask the admin" }),
     ).toBeVisible()
     rest(canvasElement)
   },
 }
 
-/* Uma frase vazia do app (tradução que faltou) cai na genérica, em vez de a nota começar no "Renova". */
+/* An empty sentence from the app (a missing translation) falls back to the generic one, instead of the note starting at "Renews". */
 export const EmptyExhaustedNote: Story = {
-  name: "Esgotado, com a frase própria vazia",
+  name: "Used up, with its own sentence empty",
   args: { usage: usage(100, 4), exhaustedNote: "" },
   play: async ({ canvasElement }) => {
-    const { dialog } = await openMeter(
-      canvasElement,
-      "Créditos de imagem: esgotados",
-    )
+    const { dialog } = await openMeter(canvasElement, "Image credits: used up")
     await expect(
-      dialog.getByText(
-        "Os créditos de imagem acabaram. Renova em 1º de janeiro.",
-      ),
+      dialog.getByText("You ran out of image credits. Renews on January 1."),
     ).toBeVisible()
     rest(canvasElement)
   },
@@ -207,7 +197,7 @@ type UpgradeFlowProps = CreditsMeterProps & {
   richField?: boolean
 }
 
-/* O `onUpgrade` aumenta o plano na hora: o uso cai abaixo do limite e o medidor some com o foco dentro. */
+/* `onUpgrade` upgrades the plan at once: usage drops below the threshold and the meter disappears with focus inside. */
 function UpgradeFlow({ toComposer, richField, ...props }: UpgradeFlowProps) {
   const [used, setUsed] = React.useState(40)
   const [total, setTotal] = React.useState(40)
@@ -216,36 +206,36 @@ function UpgradeFlow({ toComposer, richField, ...props }: UpgradeFlowProps) {
     <div className="grid w-85 gap-2 px-2 pt-72 pb-3">
       <textarea
         ref={composer}
-        aria-label="Mensagem"
+        aria-label="Message"
         className="h-10 rounded-md border px-2 text-sm"
       />
       <div className="flex items-center justify-end gap-1">
         {richField ? (
           <>
-            {/* biome-ignore lint/a11y/useSemanticElements: imita o editor rico, que é um contenteditable e não um textarea. */}
-            {/* biome-ignore lint/a11y/useFocusableInteractive: o contenteditable já recebe o foco. */}
+            {/* biome-ignore lint/a11y/useSemanticElements: imitates the rich editor, which is a contenteditable and not a textarea. */}
+            {/* biome-ignore lint/a11y/useFocusableInteractive: the contenteditable already takes focus. */}
             <div
               contentEditable
               role="textbox"
-              aria-label="Legenda"
+              aria-label="Caption"
               className="h-7 min-w-24 rounded-md border px-2 text-sm"
             />
             <Button variant="ghost" size="compact" tabIndex={-1}>
-              Limpar
+              Clear
             </Button>
           </>
         ) : (
           <Button variant="outline" size="compact">
-            Gerar 4 imagens
+            Generate 4 images
           </Button>
         )}
         <span className="me-auto text-xs tabular-nums">
-          {used} de {total}
+          {used} of {total}
         </span>
         <CreditsMeter
           {...props}
           usage={[
-            { id: "images", label: "Imagens", unit: "imagem", used, total },
+            { id: "images", label: "Images", unit: "image", used, total },
           ]}
           finalFocus={toComposer ? composer : undefined}
           onUpgrade={() => {
@@ -259,52 +249,49 @@ function UpgradeFlow({ toComposer, richField, ...props }: UpgradeFlowProps) {
         size="compact"
         onClick={() => setUsed((current) => current + 70)}
       >
-        Gastar 70 imagens
+        Spend 70 images
       </Button>
     </div>
   )
 }
 
 async function upgradeFromRing(canvasElement: HTMLElement) {
-  const { dialog } = await openMeter(
-    canvasElement,
-    "Créditos de imagem: esgotados",
-  )
-  const upgrade = dialog.getByRole("button", { name: "Aumentar o plano" })
+  const { dialog } = await openMeter(canvasElement, "Image credits: used up")
+  const upgrade = dialog.getByRole("button", { name: "Upgrade the plan" })
   await expect(upgrade).toHaveFocus()
   await userEvent.keyboard("{Enter}")
   const canvas = within(canvasElement)
   await waitFor(() =>
-    expect(canvas.queryByRole("button", { name: /Créditos/ })).toBeNull(),
+    expect(canvas.queryByRole("button", { name: /Credits/ })).toBeNull(),
   )
-  await expect(canvas.getByText("40 de 140")).toBeVisible()
+  await expect(canvas.getByText("40 of 140")).toBeVisible()
 }
 
-/* Sem `finalFocus`, o foco vai ao controle anterior ao anel; o `false` sai uma vez e o popover não volta aberto. */
+/* Without `finalFocus`, focus goes to the control before the ring; `false` fires once and the popover doesn't come back open. */
 export const HidesWithFocusInside: Story = {
-  name: "Some com o foco dentro",
+  name: "Disappears with focus inside",
   render: (args) => <UpgradeFlow {...args} />,
   play: async ({ canvasElement, args, step }) => {
     const canvas = within(canvasElement)
-    await step("o foco vai ao controle anterior", async () => {
+    await step("focus goes to the previous control", async () => {
       await upgradeFromRing(canvasElement)
       await expect(args.onUpgrade).toHaveBeenCalledOnce()
       await waitFor(() =>
         expect(
-          canvas.getByRole("button", { name: "Gerar 4 imagens" }),
+          canvas.getByRole("button", { name: "Generate 4 images" }),
         ).toHaveFocus(),
       )
       await expect(args.onOpenChange).toHaveBeenCalledTimes(2)
       await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
     })
     await step(
-      "de volta acima do limite, o popover segue fechado",
+      "back above the threshold, the popover stays closed",
       async () => {
         await userEvent.click(
-          canvas.getByRole("button", { name: "Gastar 70 imagens" }),
+          canvas.getByRole("button", { name: "Spend 70 images" }),
         )
         const ring = await canvas.findByRole("button", {
-          name: "Créditos de imagem: 79% usados",
+          name: "Image credits: 79% used",
         })
         await expect(ring).toHaveAttribute("aria-expanded", "false")
         await expect(
@@ -316,57 +303,54 @@ export const HidesWithFocusInside: Story = {
   },
 }
 
-/* Com `finalFocus`, o foco vai aonde a app pediu, aqui o campo da mensagem. */
+/* With `finalFocus`, focus goes where the app asked, here the message field. */
 export const HidesWithFinalFocus: Story = {
-  name: "Some com o foco dentro, com finalFocus",
+  name: "Disappears with focus inside, with finalFocus",
   render: (args) => <UpgradeFlow {...args} toComposer />,
   play: async ({ canvasElement }) => {
     await upgradeFromRing(canvasElement)
     await waitFor(() =>
-      expect(within(canvasElement).getByLabelText("Mensagem")).toHaveFocus(),
+      expect(within(canvasElement).getByLabelText("Message")).toHaveFocus(),
     )
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* Com um campo rico antes do anel, como os editores `contenteditable`, o foco vai a ele e pula o botão fora do Tab. */
+/* With a rich field before the ring, such as `contenteditable` editors, focus goes to it and skips the button outside the Tab order. */
 export const HidesAfterRichField: Story = {
-  name: "Some com o foco dentro, depois de um campo rico",
+  name: "Disappears with focus inside, after a rich field",
   render: (args) => <UpgradeFlow {...args} richField />,
   play: async ({ canvasElement }) => {
     await upgradeFromRing(canvasElement)
     await waitFor(() =>
       expect(
-        within(canvasElement).getByRole("textbox", { name: "Legenda" }),
+        within(canvasElement).getByRole("textbox", { name: "Caption" }),
       ).toHaveFocus(),
     )
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* Some aberto com o foco fora: o foco fica onde está, e o popover também não volta aberto. */
+/* Disappears open with focus outside: focus stays where it is, and the popover doesn't come back open either. */
 export const HidesOpenWithFocusOutside: Story = {
-  name: "Some aberto, com o foco fora",
+  name: "Disappears open, with focus outside",
   render: (args) => <UpgradeFlow {...args} />,
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const { dialog } = await openMeter(
-      canvasElement,
-      "Créditos de imagem: esgotados",
-    )
-    const upgrade = dialog.getByRole("button", { name: "Aumentar o plano" })
-    /* O `click()` nativo não leva o foco ao botão, como o clique no Safari: assim o foco está fora quando o medidor some. */
+    const { dialog } = await openMeter(canvasElement, "Image credits: used up")
+    const upgrade = dialog.getByRole("button", { name: "Upgrade the plan" })
+    /* Native `click()` doesn't focus the button, like a click in Safari: so focus is outside when the meter disappears. */
     upgrade.blur()
     upgrade.click()
     await waitFor(() =>
-      expect(canvas.queryByRole("button", { name: /Créditos/ })).toBeNull(),
+      expect(canvas.queryByRole("button", { name: /Credits/ })).toBeNull(),
     )
     await expect(document.activeElement).toBe(document.body)
     await expect(args.onOpenChange).toHaveBeenCalledTimes(2)
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
-    canvas.getByRole("button", { name: "Gastar 70 imagens" }).click()
+    canvas.getByRole("button", { name: "Spend 70 images" }).click()
     const ring = await canvas.findByRole("button", {
-      name: "Créditos de imagem: 79% usados",
+      name: "Image credits: 79% used",
     })
     await expect(ring).toHaveAttribute("aria-expanded", "false")
     await expect(

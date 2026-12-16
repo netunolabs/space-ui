@@ -12,18 +12,18 @@ import { ConversationColumn } from "@/components/ui/ai-chat/conversation-column"
 import { SidePanel } from "@/components/ui/ai-chat/side-panel"
 
 const weeks = [
-  { week: "1 a 7/11", spend: 1840, roas: 3.1 },
-  { week: "8 a 14/11", spend: 2120, roas: 2.8 },
-  { week: "15 a 21/11", spend: 2960, roas: 3.6 },
-  { week: "22 a 30/11", spend: 3500, roas: 4.2 },
+  { week: "Nov 1 – 7", spend: 1840, roas: 3.1 },
+  { week: "Nov 8 – 14", spend: 2120, roas: 2.8 },
+  { week: "Nov 15 – 21", spend: 2960, roas: 3.6 },
+  { week: "Nov 22 – 30", spend: 3500, roas: 4.2 },
 ]
 
 const table = (
   <table className="w-full text-left tabular-nums">
     <thead className="text-xs text-muted-foreground">
       <tr>
-        <th className="py-1 font-normal">Semana</th>
-        <th className="py-1 font-normal">Investido</th>
+        <th className="py-1 font-normal">Week</th>
+        <th className="py-1 font-normal">Spend</th>
         <th className="py-1 font-normal">ROAS</th>
       </tr>
     </thead>
@@ -46,16 +46,16 @@ export default function ChatScreenWithPanel() {
         pageShortcuts={false}
         header={
           <AgentHeader
-            agent={{ name: "Mídia paga", hue: "mare" }}
-            title="Fechamento de novembro"
+            agent={{ name: "Paid media", hue: "tide" }}
+            title="November close"
           />
         }
         panel={
           <SidePanel
             items={[
               {
-                value: "semanas",
-                label: "Novembro por semana",
+                value: "weeks",
+                label: "November by week",
                 icon: IconTable,
                 content: table,
               },
@@ -65,18 +65,18 @@ export default function ChatScreenWithPanel() {
         panelLayout={{ defaultOpen: true }}
         composer={
           <Composer
-            label="Mensagem para Mídia paga"
-            placeholder="Pergunte sobre as campanhas…"
+            label="Message to Paid media"
+            placeholder="Ask about the campaigns…"
             shortcut={null}
           />
         }
       >
-        <ConversationColumn label="Conversa com Mídia paga">
-          <AgentMessage agentName="Mídia paga">
+        <ConversationColumn label="Conversation with Paid media">
+          <AgentMessage agentName="Paid media">
             <p>
-              Novembro fechou com {formatCurrency(10_420, { cents: false })}{" "}
-              investidos e ROAS de {formatNumber(3.5)}. A semana da Black Friday
-              puxou a média: a tabela está no painel ao lado.
+              November closed with {formatCurrency(10_420, { cents: false })} in
+              spend and a ROAS of {formatNumber(3.5)}. Black Friday week pulled
+              the average up: the table is in the side panel.
             </p>
           </AgentMessage>
         </ConversationColumn>

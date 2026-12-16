@@ -11,15 +11,15 @@ const now = "2026-12-10T14:32:00-03:00"
 const carousel: MediaItem[] = [
   {
     src: "/scenery/kanab-canyon.jpg",
-    alt: "Cânion com torres de pedra na névoa e um riacho entre as rochas",
+    alt: "Canyon with stone towers in the mist and a stream between the rocks",
   },
   {
     src: "/scenery/zoroaster-peak.jpg",
-    alt: "Cânion em tons quentes, com um rio ao fundo",
+    alt: "Canyon in warm tones, with a river in the background",
   },
   {
     src: "/scenery/natural-arch.jpg",
-    alt: "Arco de rocha à beira de um mar azul",
+    alt: "Rock arch beside a blue sea",
   },
 ]
 
@@ -27,19 +27,19 @@ const suggestions = [
   {
     date: "2026-12-11",
     time: "18:00",
-    reason: "seu público mais ativo",
+    reason: "your most active audience",
     activity: 0.92,
   },
   {
     date: "2026-12-12",
     time: "10:30",
-    reason: "sábado de manhã",
+    reason: "Saturday morning",
     activity: 0.71,
   },
   {
     date: "2026-12-13",
     time: "19:00",
-    reason: "domingo à noite",
+    reason: "Sunday night",
     activity: 0.64,
   },
 ]
@@ -52,13 +52,13 @@ export default function PostPreviewDemo() {
   return (
     <>
       <PostPreview
-        handle="lumicosmeticos"
+        handle="lumicosmetics"
         media={carousel}
-        defaultCaption="Presente que cuida de quem você ama. Kit Natal Lumi com entrega em 2 dias úteis. #presentedenatal #skincare"
+        defaultCaption="A gift that cares for those you love. Lumi Holiday Kit, arriving in 2 business days. #holidaygift #skincare"
         status="scheduled"
         scheduledAt={scheduledAt}
-        bestTime="sex, 18h"
-        note={`Sai ${formatDayTime(scheduledAt)} (horário de Brasília).`}
+        bestTime="Fri, 18:00"
+        note={`Goes out ${formatDayTime(scheduledAt)} (Brasília time).`}
         now={now}
         onSchedule={() => setRescheduling(true)}
       />
@@ -67,13 +67,13 @@ export default function PostPreviewDemo() {
           showCloseButton={false}
           className="w-fit border-0 bg-transparent p-0 shadow-none"
         >
-          <DialogTitle className="sr-only">Mudar horário do post</DialogTitle>
+          <DialogTitle className="sr-only">Change post time</DialogTitle>
           <SchedulePicker
-            label="Mudar horário do post"
+            label="Change post time"
             now={now}
             suggestions={suggestions}
             defaultValue={slot}
-            submitLabel="Mudar horário"
+            submitLabel="Change time"
             onSchedule={(next) => {
               setSlot(next)
               setRescheduling(false)

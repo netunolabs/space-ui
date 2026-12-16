@@ -17,7 +17,7 @@ import {
 } from "./chat-hooks"
 
 type OutlineItem = {
-  /** O id da mensagem do pedido, que recebe o salto. */
+  /** The id of the request's message, which the jump lands on. */
   id: string
   request: string
   replyId?: string
@@ -27,15 +27,15 @@ type OutlineItem = {
 type OutlineTab = "requests" | "replies"
 
 const TABS: [OutlineTab, string][] = [
-  ["requests", "Seus pedidos"],
-  ["replies", "Respostas"],
+  ["requests", "Your requests"],
+  ["replies", "Replies"],
 ]
 
 const rounded = new WeakSet<Element>()
 
 const LANDING_GAP = 16
 
-/* O destaque mexe na mensagem de outro componente: reinicia a cada salto e tira no fim só o que pôs. */
+/* The highlight touches another component's message: it restarts on each jump and removes only what it added. */
 function flash(element: HTMLElement) {
   if (!element.classList.contains("rounded-lg")) {
     element.classList.add("rounded-lg")
@@ -53,7 +53,7 @@ function flash(element: HTMLElement) {
   element.addEventListener("animationend", end)
 }
 
-/* Foca direto: o finalFocus do popover só age com o foco dentro dele, e um clique que não foca deixaria a mensagem sem foco. */
+/* Focuses directly: the popover's finalFocus only acts with focus inside it, and a click that doesn't focus would leave the message unfocused. */
 function land(element: HTMLElement) {
   if (!element.hasAttribute("tabindex")) {
     element.tabIndex = -1
@@ -97,9 +97,9 @@ type Target = { id: string; element: HTMLElement }
 type Watch = {
   observer: IntersectionObserver
   first: () => string | undefined
-  /** A área que rola a conversa; `null` quando é a página. */
+  /** The area that scrolls the conversation; `null` when it is the page. */
   root: HTMLElement | null
-  /** Onde um gesto solta o item escolhido: a área que rola ou, com a página, o bloco das mensagens. */
+  /** Where a gesture releases the picked item: the scroll area or, with the page, the block of messages. */
   area: Element
 }
 
@@ -110,8 +110,8 @@ function commonParent(elements: Element[]): Element {
   return parent ?? document.documentElement
 }
 
-/* O pedido à vista é o primeiro, na ordem da conversa, que aparece na área de rolagem.
-   A sobra do anterior na folga de 16 px do topo não conta. */
+/* The request in view is the first, in conversation order, visible in the scroll area.
+   What is left of the previous one in the 16 px top gap doesn't count. */
 function watchVisible(targets: Target[], onChange: () => void): Watch {
   const seen = new Set<Element>()
   const root = scrollParent(targets[0].element)
@@ -131,18 +131,18 @@ function watchVisible(targets: Target[], onChange: () => void): Watch {
   return { observer, first, root, area }
 }
 
-/* Os mesmos gestos que soltam a coluna da conversa (conversation-column.scroll). */
+/* The same gestures that release the conversation column (conversation-column.scroll). */
 const GESTURES = ["wheel", "touchstart", "keydown", "pointerdown"] as const
 
 type Follow = {
   watch?: Watch
-  /** Depois de um salto, o atual fica no item escolhido até um gesto da pessoa na área da conversa. */
+  /** After a jump, the current item stays on the picked one until the person makes a gesture in the conversation area. */
   held: boolean
-  /** Houve gesto: a próxima rolagem confere o pedido à vista, mesmo sem cruzar uma borda. */
+  /** There was a gesture: the next scroll checks the request in view, even without crossing an edge. */
   pending: boolean
 }
 
-/* A mensagem pode montar depois do sumário ou trocar de nó: as mudanças no DOM de cada quadro conferem os alvos uma vez e, se mudaram, observam de novo. */
+/* Messages can mount after the outline or change nodes: DOM changes check the targets once per frame and observe again if they changed. */
 function useVisibleRequest(
   items: OutlineItem[],
   find: Finder,
@@ -196,7 +196,7 @@ function useVisibleRequest(
   React.useEffect(() => {
     if (!enabled) return
     const state = follow.current
-    /* Com a página rolando, a tecla com o foco no body e a roda na margem também rolam a conversa. */
+    /* When the page scrolls, a key with focus on the body and the wheel over the margin also scroll the conversation. */
     const inArea = (target: EventTarget | null) => {
       const watch = state.watch
       if (!watch || !(target instanceof Node)) return false
@@ -285,7 +285,7 @@ function OutlineList({ items, current, defaultTab, onPick }: OutlineListProps) {
         ))}
       </div>
       <ol
-        aria-label={tab === "requests" ? "Seus pedidos" : "Respostas"}
+        aria-label={tab === "requests" ? "Your requests" : "Replies"}
         className="grid"
         onKeyDown={moveFocus}
       >
@@ -326,7 +326,7 @@ function Ticks({ items, current }: { items: OutlineItem[]; current?: string }) {
 
 type ConversationOutlineProps = {
   items: OutlineItem[]
-  /** O pedido marcado; sem controle, segue o que está à vista. */
+  /** The marked request; uncontrolled, it follows the one in view. */
   currentId?: string
   defaultCurrentId?: string
   onCurrentChange?: (id: string) => void
@@ -334,21 +334,21 @@ type ConversationOutlineProps = {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   defaultTab?: OutlineTab
-  /** Abaixo disso o trilho some. */
+  /** Below this, the rail disappears. */
   minItems?: number
-  /** A largura mínima da área da conversa, em px. */
+  /** The minimum width of the conversation area, in px. */
   minWidth?: number
-  /** Acha a mensagem na conversa; sem ela, pelo id no documento. */
+  /** Finds the message in the conversation; without it, by id in the document. */
   getMessage?: Finder
   onNavigate?: (id: string) => void
-  /** Sem ela, um aviso diz que a mensagem não foi encontrada. */
+  /** Without it, a notice says the message was not found. */
   onMissing?: (id: string) => void
   className?: string
 }
 
 const findById: Finder = (id) => document.getElementById(id)
 
-/* Fica no canto direito da área de rolagem, que precisa ser `relative`. */
+/* Sits in the right corner of the scroll area, which needs to be `relative`. */
 function ConversationOutline({
   items,
   currentId,
@@ -387,7 +387,7 @@ function ConversationOutline({
     setOpen(false)
     if (!element) {
       if (onMissing) onMissing(target)
-      else toast.info("Mensagem não encontrada")
+      else toast.info("Message not found")
       return
     }
     hold()
@@ -411,7 +411,7 @@ function ConversationOutline({
         >
           <PopoverTrigger
             ref={rail}
-            aria-label="Sumário da conversa"
+            aria-label="Conversation outline"
             render={<button type="button" data-slot="conversation-outline" />}
             className={cn(
               "group/rail absolute top-3 right-0 z-10 flex w-8 flex-col items-center gap-2 rounded-lg py-3 outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring",
@@ -424,7 +424,7 @@ function ConversationOutline({
             side="left"
             align="start"
             sideOffset={4}
-            aria-label="Sumário da conversa"
+            aria-label="Conversation outline"
             finalFocus={() => landing.current ?? rail.current}
             className="w-72 gap-0 border-0 p-1 font-normal shadow-popover"
           >

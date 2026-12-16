@@ -22,20 +22,20 @@ export default function ConnectAccountDemo() {
       <ConnectAccount
         platform={{ name: "Meta Ads", icon: IconBrandMeta, brand: "meta" }}
         status={status}
-        title="Preciso acessar o Meta Ads para ver suas campanhas"
-        description="Com acesso, a Mídia paga vai poder:"
-        actionLabel="Conectar Meta Ads"
-        waitingLabel="Aguardando o Facebook…"
-        account="Lumi Cosméticos"
-        announcement="Meta Ads conectado. A Mídia paga voltou ao trabalho."
-        dismissedLabel="Seguindo sem o Meta Ads: a Mídia paga vai avisar o que ficou de fora"
+        title="I need access to Meta Ads to see your campaigns"
+        description="With access, Paid media will be able to:"
+        actionLabel="Connect Meta Ads"
+        waitingLabel="Waiting for Facebook…"
+        account="Lumi Cosmetics"
+        announcement="Meta Ads connected. Paid media is back to work."
+        dismissedLabel="Continuing without Meta Ads: Paid media will tell you what was left out"
         onAction={() => setStatus("connecting")}
         onDismiss={() => setStatus("dismissed")}
       >
         <ConnectAccountPermissions
           items={[
-            { label: "Ler métricas e campanhas" },
-            { label: "Alterar orçamento, só com sua aprovação" },
+            { label: "Read metrics and campaigns" },
+            { label: "Change the budget, only with your approval" },
           ]}
         />
       </ConnectAccount>
@@ -43,8 +43,8 @@ export default function ConnectAccountDemo() {
         <WorkRow
           icon={IconBrandMeta}
           status="running"
-          verb="Lendo"
-          object="as campanhas do Meta Ads"
+          verb="Reading"
+          object="the Meta Ads campaigns"
         />
       )}
     </div>

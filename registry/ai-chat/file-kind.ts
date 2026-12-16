@@ -22,7 +22,7 @@ type FileKind =
 
 type FileLike = {
   name: string
-  /** O tipo MIME; vale quando o nome não tem extensão conhecida. */
+  /** The MIME type; used when the name has no known extension. */
   type?: string
 }
 
@@ -65,7 +65,7 @@ const byExtension: Record<string, FileKind> = {
   gz: "archive",
 }
 
-/* A ordem conta: "text/csv" é planilha antes de ser texto. */
+/* Order matters: "text/csv" is a spreadsheet before it is text. */
 function kindOfType(type: string): FileKind | undefined {
   const [family = "", subtype = ""] = type.toLowerCase().split("/")
   if (family === "image" || family === "video" || family === "audio")
@@ -78,7 +78,7 @@ function kindOfType(type: string): FileKind | undefined {
   return undefined
 }
 
-/* A extensão vem antes do MIME: o navegador manda um .csv como text/plain ou octet-stream. */
+/* The extension comes before the MIME type: the browser sends a .csv as text/plain or octet-stream. */
 function fileKind({ name, type = "" }: FileLike): FileKind {
   const dot = name.lastIndexOf(".")
   const extension = dot > 0 ? name.slice(dot + 1).toLowerCase() : ""

@@ -1,10 +1,10 @@
 import { StatusDot, type StatusTone } from "@/components/ui/ai-chat/status-dot"
 
 const campaigns: { name: string; tone: StatusTone; status: string }[] = [
-  { name: "Kit Natal, alcance amplo", tone: "success", status: "Ativa" },
-  { name: "Kit Natal, remarketing", tone: "info", status: "Em análise" },
-  { name: "Black Friday", tone: "neutral", status: "Encerrada" },
-  { name: "Sérum novo, teste A/B", tone: "danger", status: "Reprovada" },
+  { name: "Holiday Kit, broad reach", tone: "success", status: "Active" },
+  { name: "Holiday Kit, remarketing", tone: "info", status: "In review" },
+  { name: "Black Friday", tone: "neutral", status: "Ended" },
+  { name: "New serum, A/B test", tone: "danger", status: "Rejected" },
 ]
 
 export default function StatusDotTable() {
@@ -12,8 +12,8 @@ export default function StatusDotTable() {
     <table className="w-full max-w-md text-left text-sm">
       <thead className="text-xs text-muted-foreground">
         <tr>
-          <th className="py-1.5 font-normal">Campanha</th>
-          <th className="py-1.5 font-normal">Situação</th>
+          <th className="py-1.5 font-normal">Campaign</th>
+          <th className="py-1.5 font-normal">Status</th>
         </tr>
       </thead>
       <tbody>

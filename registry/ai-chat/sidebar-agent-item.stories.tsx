@@ -41,15 +41,15 @@ import { WorkRow } from "./work-row"
 import { WorkingIndicator } from "./working-indicator"
 
 const meta = {
-  title: "AI Chat/Tela/Abrir o chat pela sidebar",
+  title: "AI Chat/Screen/Open the chat from the sidebar",
   component: SidebarAgentItem,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
   args: {
-    name: "Mídia paga",
-    hue: "mare",
+    name: "Paid media",
+    hue: "tide",
     status: "working",
-    href: "/agentes/midia",
+    href: "/agents/media",
   },
   decorators: [
     (Story, { parameters }) => (
@@ -77,22 +77,22 @@ const agents: Agent[] = [
   {
     id: "community",
     name: "Community manager",
-    hue: "netuno",
+    hue: "uranus",
     status: "waiting",
   },
-  { id: "midia", name: "Mídia paga", hue: "mare", status: "working" },
+  { id: "media", name: "Paid media", hue: "tide", status: "working" },
   {
-    id: "verba",
-    name: "Controle de verba",
-    hue: "nebulosa",
+    id: "budget",
+    name: "Budget control",
+    hue: "nebula",
     status: "waiting",
   },
-  { id: "pauta", name: "Pesquisa de pauta", hue: "saturno", status: "unread" },
-  { id: "revisor", name: "Revisor de textos", hue: "aurora", status: "idle" },
+  { id: "idea", name: "Topic research", hue: "saturn", status: "unread" },
+  { id: "editor", name: "Copy editor", hue: "aurora", status: "idle" },
   {
-    id: "exportacao",
-    name: "Exportação de dados",
-    hue: "marte",
+    id: "export",
+    name: "Data export",
+    hue: "mars",
     status: "failed",
   },
 ]
@@ -102,43 +102,43 @@ const summary: Record<
   { dot: string; opens: string; after: string }
 > = {
   waiting: {
-    dot: "Âmbar: aguardando sua aprovação",
-    opens: "No fim, com a faixa de aprovação aberta",
-    after: "O ponto fica até você responder",
+    dot: "Amber: waiting for your approval",
+    opens: "At the end, with the approval banner open",
+    after: "The dot stays until you answer",
   },
   working: {
-    dot: "Azul pulsando: trabalhando agora",
-    opens: "No fim, com “Trabalhando…” à vista",
-    after: "O ponto fica enquanto ele trabalha",
+    dot: "Pulsing blue: working now",
+    opens: "At the end, with “Working…” in view",
+    after: "The dot stays while it works",
   },
   unread: {
-    dot: "Verde: tem novidade para ver",
-    opens: "No divisor “Novas”, a 16px do topo",
-    after: "O ponto verde some",
+    dot: "Green: has something new to see",
+    opens: "At the “New” divider, 16px from the top",
+    after: "The green dot goes away",
   },
   failed: {
-    dot: "Vermelho: falhou e precisa de atenção",
-    opens: "No erro, com o que fazer para resolver",
-    after: "O ponto fica até você tentar de novo ou dispensar",
+    dot: "Red: failed and needs attention",
+    opens: "At the error, with what to do to fix it",
+    after: "The dot stays until you try again or dismiss it",
   },
   idle: {
-    dot: "Sem ponto: nada novo",
-    opens: "No fim, na última resposta",
-    after: "Continua sem ponto",
+    dot: "No dot: nothing new",
+    opens: "At the end, at the last reply",
+    after: "Still no dot",
   },
 }
 
 function Landing({ agent }: { agent: Agent }) {
   const { dot, opens, after } = summary[agent.status]
   const rows = [
-    ["Ponto", dot],
-    ["A conversa abre", opens],
-    ["Depois de abrir", after],
-    ["Foco", "Vai para o composer, não para a conversa"],
+    ["Dot", dot],
+    ["The conversation opens", opens],
+    ["After it opens", after],
+    ["Focus", "Goes to the composer, not to the conversation"],
   ]
   return (
     <section
-      aria-label="Onde a conversa abre"
+      aria-label="Where the conversation opens"
       aria-live="polite"
       className="grid min-w-0 flex-1 content-start gap-3 border-l px-4 py-3.5"
     >
@@ -157,8 +157,8 @@ function Landing({ agent }: { agent: Agent }) {
         ))}
       </dl>
       <p className="text-xs text-muted-foreground">
-        Se você tinha rolado para cima nessa conversa durante a sessão, ela
-        volta para onde você parou.
+        If you had scrolled up in this conversation during the session, it goes
+        back to where you stopped.
       </p>
     </section>
   )
@@ -168,14 +168,14 @@ function RouterLink(props: React.ComponentProps<"a">) {
   return <a data-router-link="" {...props} />
 }
 
-/* O link abre a conversa; aqui o clique só marca o agente e mostra onde ela abriria. O `render`
-   faz o papel do link do roteador e recebe o `href`. */
+/* The link opens the conversation; here the click only marks the agent and shows where it would open.
+   `render` stands in for the router link and gets `href`. */
 export const Current: Story = {
-  name: "Agente atual marcado na sidebar",
+  name: "Current agent marked in the sidebar",
   parameters: { frame: { height: 340 } },
   render: function Render() {
     const [items, setItems] = React.useState(agents)
-    const [currentId, setCurrentId] = React.useState("midia")
+    const [currentId, setCurrentId] = React.useState("media")
     const [opened, setOpened] = React.useState(agents[1])
     const open = (agent: Agent) => {
       setCurrentId(agent.id)
@@ -190,14 +190,14 @@ export const Current: Story = {
     return (
       <div className="flex h-full text-sm">
         <nav
-          aria-label="Agentes"
+          aria-label="Agents"
           className="flex w-62 shrink-0 flex-col bg-sidebar px-2.5 py-1.5"
         >
           <div className="flex h-7 items-center gap-1.5 px-2 text-xs font-medium text-muted-foreground">
             <span className="flex w-4 justify-center pl-px">
               <IconChevronDown aria-hidden="true" className="size-3" />
             </span>
-            Agentes
+            Agents
           </div>
           <ul className="flex flex-col gap-px pt-px">
             {items.map((agent) => (
@@ -207,7 +207,7 @@ export const Current: Story = {
                   hue={agent.hue}
                   status={agent.status}
                   current={agent.id === currentId}
-                  href={`/agentes/${agent.id}`}
+                  href={`/agents/${agent.id}`}
                   render={<RouterLink />}
                   onClick={(event) => {
                     event.preventDefault()
@@ -223,69 +223,58 @@ export const Current: Story = {
     )
   },
   play: async ({ canvas }) => {
-    const nav = canvas.getByRole("navigation", { name: "Agentes" })
+    const nav = canvas.getByRole("navigation", { name: "Agents" })
     const link = (name: string) => within(nav).getByRole("link", { name })
-    const landing = canvas.getByRole("region", { name: "Onde a conversa abre" })
+    const landing = canvas.getByRole("region", {
+      name: "Where the conversation opens",
+    })
     await expect(within(nav).getAllByRole("link")).toHaveLength(6)
-    await expect(link("Pesquisa de pauta")).toHaveAttribute(
-      "href",
-      "/agentes/pauta",
-    )
-    await expect(link("Pesquisa de pauta")).toHaveAttribute("data-router-link")
-    await expect(link("Pesquisa de pauta")).toHaveAttribute(
+    await expect(link("Topic research")).toHaveAttribute("href", "/agents/idea")
+    await expect(link("Topic research")).toHaveAttribute("data-router-link")
+    await expect(link("Topic research")).toHaveAttribute(
       "data-slot",
       "sidebar-agent-item",
     )
-    await expect(link("Mídia paga")).toHaveAttribute("aria-current", "page")
-    await expect(link("Mídia paga")).toHaveAccessibleDescription(
-      "Trabalhando agora",
-    )
-    await expect(link("Revisor de textos")).toHaveAccessibleDescription(
-      "Nada novo",
-    )
+    await expect(link("Paid media")).toHaveAttribute("aria-current", "page")
+    await expect(link("Paid media")).toHaveAccessibleDescription("Working now")
+    await expect(link("Copy editor")).toHaveAccessibleDescription("Nothing new")
     await expect(
-      link("Revisor de textos").querySelector('[data-slot="status-dot"]'),
+      link("Copy editor").querySelector('[data-slot="status-dot"]'),
     ).toBeNull()
     const hoveredAt = performance.now()
-    await userEvent.hover(link("Controle de verba"))
+    await userEvent.hover(link("Budget control"))
     const tip = await screen.findByRole("tooltip", {}, { timeout: 2000 })
     await expect(performance.now() - hoveredAt).toBeGreaterThanOrEqual(390)
     await waitFor(() => expect(tip).toBeVisible())
-    await expect(tip).toHaveTextContent("Aguardando sua aprovação")
+    await expect(tip).toHaveTextContent("Waiting for your approval")
     await expect(tip.getBoundingClientRect().left).toBeGreaterThanOrEqual(
-      link("Controle de verba").getBoundingClientRect().right,
+      link("Budget control").getBoundingClientRect().right,
     )
-    await userEvent.unhover(link("Controle de verba"))
-    await userEvent.click(link("Controle de verba"))
-    await expect(link("Controle de verba")).toHaveAttribute(
-      "aria-current",
-      "page",
-    )
-    await expect(link("Mídia paga")).not.toHaveAttribute("aria-current")
+    await userEvent.unhover(link("Budget control"))
+    await userEvent.click(link("Budget control"))
+    await expect(link("Budget control")).toHaveAttribute("aria-current", "page")
+    await expect(link("Paid media")).not.toHaveAttribute("aria-current")
     await expect(
-      link("Controle de verba").querySelector('[data-slot="status-dot"]'),
+      link("Budget control").querySelector('[data-slot="status-dot"]'),
     ).toHaveAttribute("data-tone", "warning")
     await expect(landing).toHaveTextContent(
-      "No fim, com a faixa de aprovação aberta",
+      "At the end, with the approval banner open",
     )
     await expect(chatLanding("unread").clearsDot).toBe(true)
     await expect(chatLanding("waiting").clearsDot).toBe(false)
-    link("Exportação de dados").focus()
+    link("Data export").focus()
     await userEvent.keyboard("{Enter}")
-    await expect(link("Exportação de dados")).toHaveAttribute(
-      "aria-current",
-      "page",
-    )
+    await expect(link("Data export")).toHaveAttribute("aria-current", "page")
     await expect(
-      link("Exportação de dados").querySelector('[data-slot="status-dot"]'),
+      link("Data export").querySelector('[data-slot="status-dot"]'),
     ).toHaveAttribute("data-tone", "danger")
-    await expect(landing).toHaveTextContent("O ponto fica até você tentar")
-    await expect(window.location.pathname).not.toContain("/agentes/")
+    await expect(landing).toHaveTextContent("The dot stays until you try")
+    await expect(window.location.pathname).not.toContain("/agents/")
     await expect(chatLanding("failed", 320).initialScroll).toBe(320)
-    await userEvent.click(link("Mídia paga"))
-    await expect(landing).toHaveTextContent("Azul pulsando: trabalhando agora")
-    link("Mídia paga").blur()
-    await userEvent.unhover(link("Mídia paga"))
+    await userEvent.click(link("Paid media"))
+    await expect(landing).toHaveTextContent("Pulsing blue: working now")
+    link("Paid media").blur()
+    await userEvent.unhover(link("Paid media"))
     await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull())
   },
 }
@@ -315,8 +304,8 @@ type ChatProps = {
 
 const onScrollSettle = fn()
 
-/* A conversa como abre pelo clique na sidebar: posição pela cor do ponto e foco no composer.
-   O quadro de 512px é o desktop estreitado, por isso `mobile={false}`. */
+/* The conversation as the sidebar click opens it: placed by the dot's color, focus in the composer.
+   The 512px frame is a narrowed desktop, so `mobile={false}`. */
 function OpenedChat({
   status: initial,
   agent,
@@ -341,7 +330,7 @@ function OpenedChat({
           hue={agent.hue}
           status={status}
           current
-          href={`/agentes/${agent.id}`}
+          href={`/agents/${agent.id}`}
           onClick={(event) => event.preventDefault()}
           className="w-57 shrink-0"
         />
@@ -363,14 +352,14 @@ function OpenedChat({
           banner={banner?.(landing.bannerOpen)}
           composer={
             <SceneLineComposer
-              label={`Mensagem para ${agent.name}`}
+              label={`Message to ${agent.name}`}
               placeholder={placeholder}
               working={working}
             />
           }
         >
           <ConversationColumn
-            label={`Conversa com ${agent.name}`}
+            label={`Conversation with ${agent.name}`}
             initialScroll={landing.initialScroll}
             working={working}
             onScrollSettle={onScrollSettle}
@@ -390,12 +379,14 @@ async function opened(
   name: string,
 ) {
   const composer = canvas.getByRole("textbox", {
-    name: `Mensagem para ${name}`,
+    name: `Message to ${name}`,
   })
   await waitFor(() => expect(composer).toHaveFocus())
   const link = canvas.getByRole("link", { name })
   await expect(link).toHaveAttribute("aria-current", "page")
-  const viewport = canvas.getByRole("log", { name: `Conversa com ${name}` })
+  const viewport = canvas.getByRole("log", {
+    name: `Conversation with ${name}`,
+  })
   const gap = () =>
     viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight
   return { link, viewport, gap }
@@ -405,90 +396,91 @@ function ApprovalBanner({ defaultOpen }: { defaultOpen: boolean }) {
   const raise = formatCurrency(400, { cents: false })
   return (
     <SceneBanner
-      summary={`Aumento de ${raise}/dia na campanha Natal 2026`}
-      request={`Aprovar aumento de ${raise}/dia na campanha Natal 2026`}
-      detail={`De ${formatCurrency(800)} para ${formatCurrency(1200)} por dia no Meta Ads, a partir de hoje`}
+      summary={`${raise}/day increase in the Holiday 2026 campaign`}
+      request={`Approve the ${raise}/day increase in the Holiday 2026 campaign`}
+      detail={`From ${formatCurrency(800)} to ${formatCurrency(1200)} a day on Meta Ads, starting today`}
       defaultOpen={defaultOpen}
     />
   )
 }
 
-const verba = {
-  id: "verba",
-  name: "Controle de verba",
-  hue: "nebulosa",
+const budget = {
+  id: "budget",
+  name: "Budget control",
+  hue: "nebula",
   status: "waiting",
 } satisfies Agent
 
-/* Âmbar: no fim, com o pedido aberto acima do composer; o ponto fica até a resposta. */
+/* Amber: at the end, with the request open above the composer; the dot stays until the answer. */
 export const Waiting: Story = {
-  name: "Âmbar: abre com a faixa de aprovação aberta",
+  name: "Amber: opens with the approval banner open",
   render: () => (
     <OpenedChat
       status="waiting"
-      agent={verba}
-      title="Verba de dezembro"
-      note="O ponto fica até você responder"
-      placeholder="Peça algo ao Controle de verba…"
+      agent={budget}
+      title="December budget"
+      note="The dot stays until you answer"
+      placeholder="Ask Budget control for something…"
       banner={(open) => <ApprovalBanner defaultOpen={open} />}
     >
-      <Say who="Controle de verba">
+      <Say who="Budget control">
         <p>
-          Com o custo por compra em {formatCurrency(18.4)} nos últimos 7 dias,
-          dá para subir a verba da campanha Natal 2026 sem perder eficiência.
+          With the cost per purchase at {formatCurrency(18.4)} in the last 7
+          days, there's room to raise the Holiday 2026 campaign budget without
+          losing efficiency.
         </p>
       </Say>
     </OpenedChat>
   ),
   play: async ({ canvas }) => {
-    const { link, gap } = await opened(canvas, "Controle de verba")
+    const { link, gap } = await opened(canvas, "Budget control")
     await waitFor(() => expect(gap()).toBeLessThanOrEqual(4))
-    const toggle = canvas.getByRole("button", { name: /^Aprovação necessária/ })
+    const toggle = canvas.getByRole("button", { name: /^Approval needed/ })
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
-    await expect(canvas.getByRole("button", { name: "Aprovar" })).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Approve" })).toBeVisible()
     await expect(link).toHaveAttribute("data-status", "waiting")
-    await expect(link).toHaveAccessibleDescription("Aguardando sua aprovação")
+    await expect(link).toHaveAccessibleDescription("Waiting for your approval")
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute("aria-expanded", "false")
-    await expect(canvas.queryByRole("button", { name: "Aprovar" })).toBeNull()
+    await expect(canvas.queryByRole("button", { name: "Approve" })).toBeNull()
     await expect(link).toHaveAttribute("data-status", "waiting")
     await userEvent.click(toggle)
-    await expect(canvas.getByRole("button", { name: "Aprovar" })).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Approve" })).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("textbox", { name: "Mensagem para Controle de verba" }),
+      canvas.getByRole("textbox", { name: "Message to Budget control" }),
     )
     await waitFor(() => expect(screen.queryByRole("tooltip")).toBeNull())
   },
 }
 
-const midia = {
-  id: "midia",
-  name: "Mídia paga",
-  hue: "mare",
+const media = {
+  id: "media",
+  name: "Paid media",
+  hue: "tide",
   status: "working",
 } satisfies Agent
 
-/* Azul: no fim, com a linha que trabalha à vista; o ponto pulsa enquanto ele trabalha. */
+/* Blue: at the end, with the working row in view; the dot pulses while it works. */
 export const Working: Story = {
-  name: "Azul: abre no fim com “Trabalhando…”",
+  name: "Blue: opens at the end with “Working…”",
   render: () => (
     <OpenedChat
       status="working"
-      agent={midia}
-      title="Criativos do Kit Natal"
-      note="O ponto pulsa enquanto ele trabalha"
-      placeholder="Peça algo à Mídia paga…"
+      agent={media}
+      title="Holiday Kit creatives"
+      note="The dot pulses while it works"
+      placeholder="Ask Paid media for something…"
     >
-      <UserMessage text="Compara os criativos do Kit Natal e me diz qual escalar" />
+      <UserMessage text="Compare the Holiday Kit creatives and tell me which one to scale" />
       <WorkRow
         icon={IconBrandMeta}
-        verb="Leu"
-        object="3 campanhas no Meta Ads"
+        verb="Read"
+        object="3 campaigns on Meta Ads"
       />
       <WorkRow
         icon={IconChartBar}
-        verb={{ running: "Comparando", done: "Comparou" }}
-        object="6 criativos"
+        verb={{ running: "Comparing", done: "Compared" }}
+        object="6 creatives"
         status="running"
         duration={4}
       />
@@ -496,9 +488,9 @@ export const Working: Story = {
     </OpenedChat>
   ),
   play: async ({ canvas }) => {
-    const { link, viewport, gap } = await opened(canvas, "Mídia paga")
+    const { link, viewport, gap } = await opened(canvas, "Paid media")
     await waitFor(() => expect(gap()).toBeLessThanOrEqual(4))
-    const row = canvas.getByText("Trabalhando…")
+    const row = canvas.getByText("Working…")
     await expect(row.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       viewport.getBoundingClientRect().bottom,
     )
@@ -506,33 +498,33 @@ export const Working: Story = {
     const dot = link.querySelector('[data-slot="status-dot"]')
     await expect(dot?.className.includes("animate-pulse")).toBe(true)
     await expect(
-      canvas.getByRole("button", { name: /Mídia paga, trabalhando/ }),
+      canvas.getByRole("button", { name: /Paid media, working/ }),
     ).toBeInTheDocument()
   },
 }
 
-const pauta = {
-  id: "pauta",
-  name: "Pesquisa de pauta",
-  hue: "saturno",
+const topic = {
+  id: "idea",
+  name: "Topic research",
+  hue: "saturn",
   status: "unread",
 } satisfies Agent
 
-/* Verde: o divisor "Novas" a 16px do topo, e o ponto some assim que a conversa aparece. */
+/* Green: the "New" divider 16px from the top, and the dot goes away as soon as the conversation shows. */
 export const Unread: Story = {
-  name: "Verde: abre no divisor “Novas” e o ponto some",
+  name: "Green: opens at the “New” divider and the dot goes away",
   render: () => (
     <OpenedChat
       status="unread"
-      agent={pauta}
-      title="Pautas da semana"
-      note="O ponto verde some ao abrir"
-      placeholder="Peça algo à Pesquisa de pauta…"
+      agent={topic}
+      title="Ideas of the week"
+      note="The green dot goes away on open"
+      placeholder="Ask Topic research for something…"
     >
-      <Say who="Pesquisa de pauta">
+      <Say who="Topic research">
         <p className="text-muted-foreground">
-          Combinado. Olho as buscas e os comentários todo dia às 8h e te trago o
-          que aparecer.
+          Deal. I check searches and comments every day at 8:00 and bring you
+          whatever comes up.
         </p>
       </Say>
       <ChatTime
@@ -542,28 +534,28 @@ export const Unread: Story = {
         className="px-2"
       />
       <NewMessagesDivider anchor />
-      <Say who="Pesquisa de pauta">
-        <p>Encontrei 5 pautas para esta semana:</p>
+      <Say who="Topic research">
+        <p>I found 5 ideas for this week:</p>
         <ol>
           <li>
-            <b>Presente de última hora.</b> A busca por “presente de natal”
-            subiu {formatPercent(38)} nesta semana.
+            <b>Last-minute gift.</b> Searches for “holiday gift” rose{" "}
+            {formatPercent(38)} this week.
           </li>
           <li>
-            <b>Bastidores da embalagem.</b> Posts de bastidores tiveram 2,1
-            vezes mais salvamentos em novembro.
+            <b>Behind the scenes of the packaging.</b> Behind-the-scenes posts
+            got 2.1 times more saves in November.
           </li>
           <li>
-            <b>Rotina de verão.</b> Protetor e hidratante andam juntos nas
-            buscas.
+            <b>Summer routine.</b> Sunscreen and moisturizer go together in
+            searches.
           </li>
           <li>
-            <b>Amigo secreto até {formatCurrency(100, { cents: false })}.</b> O
-            kit menor cabe na faixa mais buscada.
+            <b>Secret Santa up to {formatCurrency(100, { cents: false })}.</b>{" "}
+            The smaller kit fits the most searched price range.
           </li>
           <li>
-            <b>Dúvidas de prazo.</b> 7 dos 48 comentários de ontem perguntavam
-            se chega antes do dia 24.
+            <b>Delivery time questions.</b> 7 of yesterday's 48 comments asked
+            if it arrives before the 24th.
           </li>
         </ol>
       </Say>
@@ -571,8 +563,8 @@ export const Unread: Story = {
   ),
   play: async ({ canvas }) => {
     onScrollSettle.mockClear()
-    const { link, viewport } = await opened(canvas, "Pesquisa de pauta")
-    const divider = canvas.getByRole("separator", { name: "Mensagens novas" })
+    const { link, viewport } = await opened(canvas, "Topic research")
+    const divider = canvas.getByRole("separator", { name: "New messages" })
     const offset = () =>
       divider.getBoundingClientRect().top - viewport.getBoundingClientRect().top
     await waitFor(() =>
@@ -580,57 +572,57 @@ export const Unread: Story = {
     )
     await waitFor(() => expect(link).toHaveAttribute("data-status", "idle"))
     await expect(link.querySelector('[data-slot="status-dot"]')).toBeNull()
-    await expect(link).toHaveAccessibleDescription("Nada novo")
+    await expect(link).toHaveAccessibleDescription("Nothing new")
     await new Promise((resolve) => window.setTimeout(resolve, 800))
     await expect(onScrollSettle).not.toHaveBeenCalled()
     await expect(Math.abs(offset() - ANCHOR_OFFSET)).toBeLessThanOrEqual(1)
   },
 }
 
-const exportacao = {
-  id: "exportacao",
-  name: "Exportação de dados",
-  hue: "marte",
+const dataExport = {
+  id: "export",
+  name: "Data export",
+  hue: "mars",
   status: "failed",
 } satisfies Agent
 
-/* As duas ações entram num fragmento no `action`, na mesma linha; "Tentar de novo" apaga o ponto. */
+/* The two actions go in a fragment in `action`, on the same row; "Try again" clears the dot. */
 function FailedChat() {
   return (
     <OpenedChat
       status="failed"
-      agent={exportacao}
-      title="Relatório de novembro"
-      note="O ponto fica até resolver"
-      placeholder="Peça algo à Exportação de dados…"
+      agent={dataExport}
+      title="November report"
+      note="The dot stays until it's fixed"
+      placeholder="Ask Data export for something…"
     >
       {(resolve) => (
         <>
-          <UserMessage text="Exporta as métricas de outubro numa planilha" />
-          <Say who="Exportação de dados">
+          <UserMessage text="Export the October metrics to a spreadsheet" />
+          <Say who="Data export">
             <p>
-              Pronto: a planilha de outubro tem uma aba por campanha e o total
-              do mês na primeira, com gasto, alcance e compras.
+              Done: the October spreadsheet has a tab per campaign and the
+              month's total on the first one, with spend, reach and purchases.
             </p>
           </Say>
-          <UserMessage text="Exporta as métricas de novembro numa planilha" />
+          <UserMessage text="Export the November metrics to a spreadsheet" />
           <WorkRow
             icon={IconBrandMeta}
-            verb="Leu"
-            object="3 campanhas no Meta Ads"
+            verb="Read"
+            object="3 campaigns on Meta Ads"
           />
           <ConversationError
             {...{ [CONVERSATION_ANCHOR]: "" }}
             severity="blocking"
-            title="Não consegui ler o Google Ads: o acesso expirou"
-            description="A exportação parou no Google Ads. O que já li do Meta Ads está guardado."
+            title="I couldn't read Google Ads: the access expired"
+            description="The export stopped at Google Ads. What I already read from Meta Ads is saved."
             action={
               <>
                 <ConversationErrorAction icon={IconPlugConnected}>
-                  Reconectar Google Ads
+                  Reconnect Google Ads
                 </ConversationErrorAction>
                 <ConversationErrorAction icon={IconRefresh} onClick={resolve}>
-                  Tentar de novo
+                  Try again
                 </ConversationErrorAction>
               </>
             }
@@ -641,25 +633,25 @@ function FailedChat() {
   )
 }
 
-/* Vermelho: rola até o erro, com a saída à vista; reconectar não apaga o ponto, que fica até tentar de novo ou dispensar. */
+/* Red: scrolls to the error, with the way out in view; reconnecting keeps the dot, which stays until a retry or a dismissal. */
 export const Failed: Story = {
-  name: "Vermelho: abre no erro e o ponto fica até resolver",
+  name: "Red: opens at the error and the dot stays until it's fixed",
   render: () => <FailedChat />,
   play: async ({ canvas }) => {
-    const { link, viewport } = await opened(canvas, "Exportação de dados")
-    const error = canvas.getByText(/Não consegui ler o Google Ads/)
+    const { link, viewport } = await opened(canvas, "Data export")
+    const error = canvas.getByText(/I couldn't read Google Ads/)
     const box = viewport.getBoundingClientRect()
     await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0))
     await expect(
-      canvas.getByText(/a planilha de outubro/).getBoundingClientRect().top,
+      canvas.getByText(/the October spreadsheet/).getBoundingClientRect().top,
     ).toBeLessThan(box.top)
     await expect(error.getBoundingClientRect().top).toBeGreaterThanOrEqual(
       box.top,
     )
     const reconnect = canvas.getByRole("button", {
-      name: "Reconectar Google Ads",
+      name: "Reconnect Google Ads",
     })
-    const retry = canvas.getByRole("button", { name: "Tentar de novo" })
+    const retry = canvas.getByRole("button", { name: "Try again" })
     await expect(reconnect).toBeVisible()
     await expect(retry.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       box.bottom,
@@ -671,11 +663,9 @@ export const Failed: Story = {
       ),
     ).toBeLessThanOrEqual(1)
     await expect(link).toHaveAttribute("data-status", "failed")
-    await expect(link).toHaveAccessibleDescription(
-      "Falhou e precisa de atenção",
-    )
+    await expect(link).toHaveAccessibleDescription("Failed and needs attention")
     await expect(
-      canvas.getByRole("button", { name: /Exportação de dados, falhou/ }),
+      canvas.getByRole("button", { name: /Data export, failed/ }),
     ).toBeInTheDocument()
     await userEvent.click(reconnect)
     await expect(link).toHaveAttribute("data-status", "failed")
@@ -683,73 +673,73 @@ export const Failed: Story = {
   },
 }
 
-/* "Tentar de novo" resolve: o ponto vermelho sai da sidebar. */
+/* "Try again" fixes it: the red dot leaves the sidebar. */
 export const FailedRetry: Story = {
-  name: "Vermelho: tentar de novo apaga o ponto",
+  name: "Red: trying again clears the dot",
   render: () => <FailedChat />,
   play: async ({ canvas }) => {
-    const { link } = await opened(canvas, "Exportação de dados")
+    const { link } = await opened(canvas, "Data export")
     await expect(link).toHaveAttribute("data-status", "failed")
-    const retry = canvas.getByRole("button", { name: "Tentar de novo" })
+    const retry = canvas.getByRole("button", { name: "Try again" })
     await userEvent.click(retry)
     await expect(link).toHaveAttribute("data-status", "idle")
     await expect(link.querySelector('[data-slot="status-dot"]')).toBeNull()
-    await expect(link).toHaveAccessibleDescription("Nada novo")
+    await expect(link).toHaveAccessibleDescription("Nothing new")
     retry.blur()
   },
 }
 
-const revisor = {
-  id: "revisor",
-  name: "Revisor de textos",
+const copyEditor = {
+  id: "editor",
+  name: "Copy editor",
   hue: "aurora",
   status: "idle",
 } satisfies Agent
 
-function RevisorTurns() {
+function CopyEditorTurns() {
   return (
     <>
-      <UserMessage text="Tem algum erro no texto do e-mail de Natal?" />
-      <Say who="Revisor de textos">
+      <UserMessage text="Are there any mistakes in the holiday email text?" />
+      <Say who="Copy editor">
         <p>
-          Dois: “pra” no assunto e uma vírgula antes do “e” no segundo
-          parágrafo. Já deixei corrigido.
+          Two: “gonna” in the subject line and a comma before “and” in the
+          second paragraph. Already fixed.
         </p>
       </Say>
-      <UserMessage text="Revisa a legenda do carrossel do Kit Natal" />
-      <WorkRow icon={IconFileText} verb="Revisou" object="1 legenda" />
-      <Say who="Revisor de textos">
+      <UserMessage text="Review the Holiday Kit carousel caption" />
+      <WorkRow icon={IconFileText} verb="Reviewed" object="1 caption" />
+      <Say who="Copy editor">
         <p>
-          Troquei “à partir” por “a partir” e tirei uma hashtag repetida. O
-          resto está ok.
+          I changed “it's” to “its” and removed a repeated hashtag. The rest is
+          fine.
         </p>
       </Say>
     </>
   )
 }
 
-/* Sem ponto: no fim, na última resposta. */
+/* No dot: at the end, at the last reply. */
 export const Idle: Story = {
-  name: "Sem ponto: abre no fim",
+  name: "No dot: opens at the end",
   render: () => (
     <OpenedChat
       status="idle"
-      agent={revisor}
-      title="Legenda do carrossel"
-      note="Nada novo"
-      placeholder="Peça algo ao Revisor de textos…"
+      agent={copyEditor}
+      title="Carousel caption"
+      note="Nothing new"
+      placeholder="Ask Copy editor for something…"
     >
-      <RevisorTurns />
+      <CopyEditorTurns />
     </OpenedChat>
   ),
   play: async ({ canvas }) => {
-    const { link, gap } = await opened(canvas, "Revisor de textos")
+    const { link, gap } = await opened(canvas, "Copy editor")
     await waitFor(() => expect(gap()).toBeLessThanOrEqual(4))
     await expect(link).toHaveAttribute("data-status", "idle")
     await expect(link.querySelector('[data-slot="status-dot"]')).toBeNull()
-    await expect(link).toHaveAccessibleDescription("Nada novo")
+    await expect(link).toHaveAccessibleDescription("Nothing new")
     await expect(
-      canvas.getByText(/tirei uma hashtag repetida/).getBoundingClientRect()
+      canvas.getByText(/removed a repeated hashtag/).getBoundingClientRect()
         .bottom,
     ).toBeLessThanOrEqual(
       canvas.getByRole("log").getBoundingClientRect().bottom,
@@ -759,33 +749,34 @@ export const Idle: Story = {
 
 const SAVED_SCROLL = 80
 
-/* Rolada para cima nesta sessão, a conversa volta para onde parou, seja qual for a cor do ponto. */
+/* Scrolled up in this session, the conversation goes back to where it stopped, whatever the color of the dot. */
 export const SavedPosition: Story = {
-  name: "Volta para onde você parou",
+  name: "Goes back to where you stopped",
   render: () => (
     <OpenedChat
       status="idle"
-      agent={revisor}
-      title="Legenda do carrossel"
-      note="Rolada para cima antes"
-      placeholder="Peça algo ao Revisor de textos…"
+      agent={copyEditor}
+      title="Carousel caption"
+      note="Scrolled up earlier"
+      placeholder="Ask Copy editor for something…"
       saved={SAVED_SCROLL}
     >
-      <UserMessage text="Revisa o roteiro do Reels de bastidores" />
-      <Say who="Revisor de textos">
+      <UserMessage text="Review the script for the behind-the-scenes Reel" />
+      <Say who="Copy editor">
         <p>
-          Cortei duas frases repetidas e troquei “a gente vamos” por “a gente
-          vai”. O roteiro ficou com 38 segundos.
+          I cut two repeated sentences, changed “we was” to “we were” and moved
+          the packaging shot to the opening, where it holds attention. The
+          script came to 38 seconds.
         </p>
       </Say>
-      <RevisorTurns />
+      <CopyEditorTurns />
     </OpenedChat>
   ),
   play: async ({ canvas }) => {
     await expect(chatLanding("unread", SAVED_SCROLL).initialScroll).toBe(
       SAVED_SCROLL,
     )
-    const { viewport, gap } = await opened(canvas, "Revisor de textos")
+    const { viewport, gap } = await opened(canvas, "Copy editor")
     await expect(
       viewport.scrollHeight - viewport.clientHeight - SAVED_SCROLL,
     ).toBeGreaterThan(40)

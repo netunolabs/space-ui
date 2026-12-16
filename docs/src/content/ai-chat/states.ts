@@ -5,7 +5,6 @@ export const states: ChatEntry[] = [
     slug: "empty-state",
     name: "Empty conversation",
     imports: ["EmptyConversation"],
-    catalogId: "conversa-vazia",
     registry: "empty-conversation",
     priority: "essential",
     description:
@@ -19,13 +18,12 @@ export const states: ChatEntry[] = [
       "hidden after the first message",
     ],
     example:
-      "For a community manager the suggestions are 'Weekly Instagram summary · Reach, saves and top 3 posts', 'Reply to pending comments · 32 new since yesterday', 'Christmas post ideas · 5 topics with captions' and 'Review a post caption · Paste the text or mention it with @'.",
+      "For a community manager the suggestions are 'Weekly Instagram summary · Reach, saves and top 3 posts', 'Reply to pending comments · 32 new since yesterday', 'Holiday post ideas · 5 topics with captions' and 'Review a post caption · Paste the text or mention it with @'.",
   },
   {
     slug: "streaming-markdown",
     name: "Streaming text",
     imports: ["StreamingText", "useFollowEnd"],
-    catalogId: "texto-chegando",
     registry: "streaming-text",
     priority: "essential",
     description:
@@ -45,7 +43,6 @@ export const states: ChatEntry[] = [
     slug: "activity-motion",
     name: "Activity motion",
     imports: ["ShineText", "ShineIcon", "Spinner", "Skeleton", "SweepBar"],
-    catalogId: "movimento-de-atividade",
     registry: "activity-motion",
     priority: "essential",
     description:
@@ -70,7 +67,6 @@ export const states: ChatEntry[] = [
       "ConversationErrorAction",
       "ConversationErrorLink",
     ],
-    catalogId: "erro-na-conversa",
     registry: "conversation-error",
     priority: "essential",
     description:
@@ -99,7 +95,6 @@ export const states: ChatEntry[] = [
       "ConversationLoadError",
       "ComposerSkeleton",
     ],
-    catalogId: "carregando-a-conversa",
     registry: "conversation-skeleton",
     priority: "important",
     description:
@@ -119,7 +114,6 @@ export const states: ChatEntry[] = [
     slug: "offline-bar",
     name: "Offline bar",
     imports: ["OfflineBanner"],
-    catalogId: "sem-conexao",
     registry: "offline-banner",
     priority: "important",
     description:
@@ -139,7 +133,6 @@ export const states: ChatEntry[] = [
     slug: "toast",
     name: "Toast notifications",
     imports: ["QuickNotices", "notices"],
-    catalogId: "avisos-rapidos",
     registry: "quick-notices",
     priority: "important",
     description:
@@ -162,7 +155,6 @@ export const states: ChatEntry[] = [
     slug: "live-announcer",
     name: "Screen reader announcements",
     imports: ["LiveAnnouncer"],
-    catalogId: "anuncios-para-leitor-de-tela",
     registry: "live-announcer",
     priority: "important",
     description:
@@ -176,13 +168,12 @@ export const states: ChatEntry[] = [
       "blocking error",
     ],
     example:
-      "The log reads 'Paid media is working.', then 'Approval needed: increase the Natal 2026 campaign budget by R$ 400 per day.', then 'Reply ready: I applied the change. 2 suggestions.'",
+      "The log reads 'Paid media is working.', then 'Approval needed: increase the Holiday 2026 campaign budget by $400 per day.', then 'Reply ready: I applied the change. 2 suggestions.'",
   },
   {
     slug: "status-pill",
     name: "Status pill",
     imports: ["StatusLabel"],
-    catalogId: "etiqueta-de-status",
     registry: "status-label",
     priority: "important",
     description:

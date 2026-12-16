@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "question-arrives",
       title: "A question arrives",
       description:
-        "With no `questions`, the card starts closed and the header shines while three agents work. Press the button below to push a question: the card opens by itself and the agent's row gets Responder. `renderQuestion` can be any controls, here two buttons; answering removes the question from the list.",
+        "With no `questions`, the card starts closed and the header shines while three agents work. Press the button below to push a question: the card opens by itself and the agent's row gets Answer. `renderQuestion` can be any controls, here two buttons; answering removes the question from the list.",
     },
     {
       id: "open-from-outside",
@@ -26,7 +26,7 @@ export const guide: Guide = {
           type: "{ id: string; name: string; hue?: AgentHue; activity: string }[]",
           required: true,
           description:
-            'Who is working. `activity` is what each one is doing, in lowercase: "conferindo a reserva de dezembro". The header stacks the first three avatars and counts them all.',
+            'Who is working. `activity` is what each one is doing, in lowercase: "checking the December reserve". The header stacks the first three avatars and counts them all.',
         },
         {
           name: "questions",
@@ -80,12 +80,12 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The card is a region named by what is going on, such as "2 agentes trabalhando, 1 precisa de você".',
+    'The card is a region named by what is going on, such as "2 agents working, 1 needs you".',
     "The header is the button that opens and closes the card, with `aria-expanded`. The avatars and the count are hidden from screen readers.",
-    'A new question opens the card and is announced in a polite live region: "Controle de verba precisa de você."',
-    "Opening a question from the list moves focus to the Agentes trabalhando button that leads back. Escape, from any control in the question, goes back to the list with focus on the row of the agent who asked.",
-    'The open question is a `fieldset` whose legend is "agent: question", so the answer controls are named by it. Pergunta anterior and Próxima pergunta stay focusable with `aria-disabled` at the ends, and "1 de 3" is a polite live region.',
-    'When an answered question leaves `questions`, "Resposta enviada para …" is announced and focus goes to the first control of the next question, or to the header when none is left.',
+    'A new question opens the card and is announced in a polite live region: "Budget control needs you."',
+    "Opening a question from the list moves focus to the Agents working button that leads back. Escape, from any control in the question, goes back to the list with focus on the row of the agent who asked.",
+    'The open question is a `fieldset` whose legend is "agent: question", so the answer controls are named by it. Previous question and Next question stay focusable with `aria-disabled` at the ends, and "1 of 3" is a polite live region.',
+    'When an answered question leaves `questions`, "Answer sent to …" is announced and focus goes to the first control of the next question, or to the header when none is left.',
     "The shine of the header stops with reduced motion.",
   ],
 }

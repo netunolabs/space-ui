@@ -16,7 +16,7 @@ const typedWhileSaving = (current: string, sent: string) => {
 
 export default function SendButtonSending() {
   const [draft, setDraft] = useState(
-    "Troca a legenda do post de sexta pela versão 2",
+    "Change Friday's post caption to version 2",
   )
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -44,9 +44,9 @@ export default function SendButtonSending() {
         <UserMessage key={message.id} text={message.text} />
       ))}
       <Composer
-        label="Mensagem para Community manager"
+        label="Message to Community manager"
         shortcut={null}
-        placeholder="Peça algo ao Community manager"
+        placeholder="Ask Community manager for something"
         value={draft}
         onValueChange={setDraft}
         canSubmit={hasDraft && !sending}
@@ -57,7 +57,7 @@ export default function SendButtonSending() {
               role="alert"
               className="mx-2 mt-2 text-[13px] text-status-danger-text"
             >
-              Não deu para enviar. A mensagem continua no campo.
+              Couldn't send. The message is still in the field.
             </p>
           )
         }

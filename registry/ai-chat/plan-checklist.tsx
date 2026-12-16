@@ -40,36 +40,36 @@ type PlanItem = {
   id?: string
   text: string
   status: PlanItemStatus
-  /** O texto curto do cabeçalho enquanto o item está em andamento. */
+  /** The short header text while the item is in progress. */
   summary?: string
 }
 
-/* O estado está na forma do ícone e numa palavra em sr-only: a cor nunca é o único sinal. */
+/* The state is in the icon's shape and in an sr-only word: color is never the only sign. */
 const looks: Record<
   PlanItemStatus,
   { icon: Icon; word: string; row: string; glyph: string }
 > = {
   pending: {
     icon: IconSquare,
-    word: "pendente",
+    word: "pending",
     row: "py-0.5 text-muted-foreground",
     glyph: "text-faint-foreground",
   },
   active: {
     icon: IconSquare,
-    word: "em andamento",
+    word: "in progress",
     row: "bg-background py-1 font-medium text-foreground shadow-control",
     glyph: "text-foreground",
   },
   done: {
     icon: IconSquareCheck,
-    word: "feito",
+    word: "done",
     row: "py-0.5 text-faint-foreground",
     glyph: "text-status-success-text",
   },
   failed: {
     icon: IconSquareX,
-    word: "falhou",
+    word: "failed",
     row: "bg-status-danger/6 py-0.5 text-status-danger-text",
     glyph: "text-status-danger-text",
   },
@@ -80,7 +80,7 @@ type PlanItemRowProps = Omit<React.ComponentProps<"li">, "children"> & {
   status: PlanItemStatus
 }
 
-/* O texto longo trunca e o `title` guarda o inteiro. */
+/* A long text truncates and the `title` keeps the whole of it. */
 function PlanItemRow({ text, status, className, ...props }: PlanItemRowProps) {
   const look = looks[status]
   const Glyph = look.icon
@@ -136,7 +136,7 @@ function PlanItemList({ items, className, ...props }: PlanItemListProps) {
 
 function failures(count: number) {
   if (count === 0) return undefined
-  return count === 1 ? "1 falhou" : `${count} falharam`
+  return count === 1 ? "1 failed" : `${count} failed`
 }
 
 type PlanChecklistProps = Omit<
@@ -144,17 +144,17 @@ type PlanChecklistProps = Omit<
   "status" | "collapsible" | "children" | "title" | "tone"
 > & {
   items: PlanItem[]
-  /** `running` brilha e mostra o item ativo; `done` apaga e mostra a contagem. */
+  /** `running` shines and shows the active item; `done` dims and shows the count. */
   status?: "running" | "done"
-  /** O porquê do plano, acima dos itens. */
+  /** The why of the plan, above the items. */
   explanation?: React.ReactNode
   verb?: { running: string; done: string }
   duration?: number
 }
 
 const defaultVerb = {
-  running: "Atualizando o plano",
-  done: "Atualizou o plano",
+  running: "Updating the plan",
+  done: "Updated the plan",
 }
 
 function PlanChecklist({
@@ -183,7 +183,7 @@ function PlanChecklist({
   const object =
     status === "running" && active
       ? (active.summary ?? active.text)
-      : `${done} de ${items.length} feitos`
+      : `${done} of ${items.length} done`
   const title = [`${verbText}: ${object}`, failed].filter(Boolean).join(", ")
   return (
     <WorkRowRoot
@@ -224,7 +224,7 @@ type PlanTaskStatus = "queued" | "running" | "done" | "failed" | "paused"
 type PlanTask = {
   id?: string
   agent: { name: string; hue: AgentHue }
-  /** O que o agente faz: "escrevendo 4 legendas", "revisar os anúncios". */
+  /** What the agent does: "writing 4 captions", "review the ads". */
   text: string
   status: PlanTaskStatus
   duration?: number
@@ -233,7 +233,7 @@ type PlanTask = {
 
 type PlanPhase = { id?: string; title: string; tasks: PlanTask[] }
 
-/* Sem `label`, o estado vem num ícone e numa palavra em sr-only ao lado da duração. */
+/* Without a `label`, the state comes as an icon and an sr-only word next to the duration. */
 const taskMarks: Record<
   PlanTaskStatus,
   { icon?: Icon; tone: string; word: string; label?: string }
@@ -241,17 +241,17 @@ const taskMarks: Record<
   queued: {
     icon: IconCircleDashed,
     tone: "text-faint-foreground",
-    word: "na fila",
-    label: "na fila",
+    word: "queued",
+    label: "queued",
   },
-  running: { tone: "text-faint-foreground", word: "em andamento" },
-  done: { icon: IconCheck, tone: "text-faint-foreground", word: "feito" },
-  failed: { icon: IconX, tone: "text-status-danger-text", word: "falhou" },
+  running: { tone: "text-faint-foreground", word: "in progress" },
+  done: { icon: IconCheck, tone: "text-faint-foreground", word: "done" },
+  failed: { icon: IconX, tone: "text-status-danger-text", word: "failed" },
   paused: {
     icon: IconPlayerPause,
     tone: "text-faint-foreground",
-    word: "parado",
-    label: "parado",
+    word: "stopped",
+    label: "stopped",
   },
 }
 
@@ -305,7 +305,7 @@ function PlanTaskLine({ task, now }: { task: PlanTask; now?: DateInput }) {
 const doneCount = (tasks: PlanTask[]) =>
   tasks.filter((task) => task.status === "done").length
 
-/* A fase com alguém trabalhando ou com a falha abre sozinha e fecha quando termina. */
+/* The phase with someone working or with the failure opens by itself and closes when it ends. */
 function PlanPhaseGroup({ phase, now }: { phase: PlanPhase; now?: DateInput }) {
   const done = doneCount(phase.tasks)
   const total = phase.tasks.length
@@ -333,8 +333,8 @@ function PlanPhaseGroup({ phase, now }: { phase: PlanPhase; now?: DateInput }) {
           {done}/{total}
         </span>
         <span className="sr-only">
-          , {done} de {total}
-          {complete ? ", concluída" : ""}
+          , {done} of {total}
+          {complete ? ", done" : ""}
         </span>
         {complete && (
           <IconCircleCheck

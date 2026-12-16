@@ -107,7 +107,7 @@ function FileInputItemRemove({
   )
 }
 
-/* Miniatura de imagem ou vídeo, com o object URL revogado ao sair. */
+/* Image or video thumbnail, with the object URL revoked on exit. */
 function FilePreview({ file, className }: { file: File; className?: string }) {
   const [url, setUrl] = React.useState<string>()
   const media = file.type.startsWith("image/")
@@ -142,8 +142,8 @@ function FilePreview({ file, className }: { file: File; className?: string }) {
   )
 }
 
-/* O item padrão: miniatura, nome, tamanho e remover. */
-function FileInputCard({ locale = "pt-BR" }: { locale?: string }) {
+/* The default item: thumbnail, name, size and remove. */
+function FileInputCard({ locale = "en-US" }: { locale?: string }) {
   return (
     <FileInputItem>
       {({ file }) => (

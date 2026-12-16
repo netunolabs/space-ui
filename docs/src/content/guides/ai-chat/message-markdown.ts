@@ -60,9 +60,9 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Tabela"',
+          default: '"Table"',
           description:
-            'The name of the scrolling region, such as "Tabela: posts de dezembro". It is used only while the table scrolls.',
+            'The name of the scrolling region, such as "Table: December posts". It is used only while the table scrolls.',
         },
         {
           name: "wide",
@@ -98,16 +98,16 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Código"',
+          default: '"Code"',
           description:
-            'The name of the scrolling region, such as "Código: link da bio com UTM". It is used only while the line scrolls.',
+            'The name of the scrolling region, such as "Code: bio link with UTM". It is used only while the line scrolls.',
         },
       ],
     },
   ],
   accessibility: [
     "The prose keeps the semantic HTML of the reply, so headings, lists, quotes and table headers reach screen readers as such.",
-    'A link that opens in a new tab says so: the icon is hidden from screen readers, and a visually hidden "(abre numa aba nova)" follows the text.',
+    'A link that opens in a new tab says so: the icon is hidden from screen readers, and a visually hidden "(opens in a new tab)" follows the text.',
     "A link with an unsafe protocol renders as plain text in a `span`, so screen readers do not announce it as a link and it has no Tab stop.",
     "A table or code block that scrolls becomes a `region` named by its `label`, with a Tab stop and a focus ring, so the keyboard can scroll it with the arrow keys. One that fits adds no Tab stop.",
     "The scroll region is measured again when the column changes width, so a table that starts to scroll gains its Tab stop.",

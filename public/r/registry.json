@@ -7,7 +7,7 @@
       "name": "setup",
       "type": "registry:lib",
       "title": "Setup",
-      "description": "Os tokens da marca, o partClass e o plugin do Vite, com as versões exatas do ui-sdk.",
+      "description": "The brand tokens, partClass and the Vite plugin, with the exact ui-sdk versions.",
       "files": [
         {
           "path": "registry/lib/part-class.ts",

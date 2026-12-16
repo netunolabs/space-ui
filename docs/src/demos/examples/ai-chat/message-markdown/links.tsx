@@ -3,33 +3,33 @@ import { ChatProse, ChatProseLink } from "@/components/ui/ai-chat/chat-prose"
 export default function MessageMarkdownLinks() {
   return (
     <ChatProse className="w-full max-w-xl">
-      <p>Antes de subir os anúncios, vale conferir:</p>
+      <p>Before the ads go live, it's worth checking:</p>
       <ul>
         <li>
-          As regras de texto em imagem na{" "}
+          The rules for text in images in the{" "}
           <ChatProseLink href="https://www.facebook.com/business/help">
-            Central de Ajuda da Meta
+            Meta Help Center
           </ChatProseLink>
           .
         </li>
         <li>
-          O orçamento da campanha na{" "}
-          <ChatProseLink href="#orcamento">aba Orçamento</ChatProseLink>.
+          The campaign budget in the{" "}
+          <ChatProseLink href="#budget">Budget tab</ChatProseLink>.
         </li>
         <li>
-          O guia de tom no{" "}
+          The voice guide in the{" "}
           <ChatProseLink
-            href="https://example.com/marca/guia-de-tom"
+            href="https://example.com/brand/voice-guide"
             external={false}
           >
-            perfil da marca
+            brand profile
           </ChatProseLink>
           .
         </li>
         <li>
-          Dúvidas sobre o boleto vão para o{" "}
-          <ChatProseLink href="mailto:financeiro@example.com">
-            financeiro
+          Questions about the payment slip go to{" "}
+          <ChatProseLink href="mailto:finance@example.com">
+            finance
           </ChatProseLink>
           .
         </li>

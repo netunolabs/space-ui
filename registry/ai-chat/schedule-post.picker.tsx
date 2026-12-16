@@ -16,32 +16,32 @@ import { type DateInput, formatDay, formatTime } from "./chat-format"
 import { RequestNote } from "./request-frame"
 
 type ScheduleValue = {
-  /** O dia, em ISO (AAAA-MM-DD). */
+  /** The day, in ISO (YYYY-MM-DD). */
   date: string
-  /** A hora, "18:00"; vazia enquanto a pessoa não escolhe. */
+  /** The time, "18:00"; empty until the person picks one. */
   time: string
 }
 
 type ScheduleSuggestion = ScheduleValue & {
-  /** Por que esse horário: "seu público mais ativo". */
+  /** Why this time: "your most active audience". */
   reason?: string
-  /** A atividade do público nesse horário, de 0 a 1, na barrinha. */
+  /** How active the audience is at this time, from 0 to 1, in the small bar. */
   activity?: number
 }
 
 type ScheduleConflict = ScheduleValue & {
-  /** O que já está marcado: "Reels do Kit Natal". */
+  /** What is already booked: "Holiday Kit Reels". */
   label: string
 }
 
 type ScheduleCheck = {
   tone: "info" | "warning" | "danger"
   text: string
-  /** Agendar continua possível: o aviso é só um conflito. */
+  /** Scheduling stays possible: the notice is only a conflict. */
   allowed: boolean
 }
 
-/* "18", "18h", "18h30", "18:30" e "1830" viram minutos do dia; o resto, `null`. */
+/* "18", "18h", "18h30", "18:30" and "1830" become minutes of the day; anything else, `null`. */
 function parseTime(text: string) {
   const clean = text.trim().toLowerCase().replace(/\s+/g, "")
   const match =
@@ -56,7 +56,7 @@ function parseTime(text: string) {
 const clock = (minutes: number) =>
   `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`
 
-/* O dia e a hora de agora no fuso da conta, não no do navegador. */
+/* The current day and time in the account's time zone, not the browser's. */
 function zonedNow(now: DateInput, timeZone: string) {
   const parts: Partial<Record<Intl.DateTimeFormatPartTypes, string>> = {}
   for (const part of new Intl.DateTimeFormat("en-CA", {
@@ -94,7 +94,7 @@ function checkSchedule(input: CheckInput): ScheduleCheck | undefined {
   if (input.typedInvalid)
     return {
       tone: "danger",
-      text: "Use um horário como 18h ou 18:00",
+      text: "Use a time such as 18:00",
       allowed: false,
     }
   if (!value?.date || !value.time) return undefined
@@ -106,20 +106,20 @@ function checkSchedule(input: CheckInput): ScheduleCheck | undefined {
   )
     return {
       tone: "danger",
-      text: `Esse horário já passou. Agora são ${formatTime(now, { timeZone })}.`,
+      text: `That time has passed. It's ${formatTime(now, { timeZone })} now.`,
       allowed: false,
     }
   const conflict = input.conflicts.find((item) => keyOf(item) === keyOf(value))
   if (conflict)
     return {
       tone: "warning",
-      text: `Já há um post às ${value.time}: ${conflict.label}`,
+      text: `There's already a post at ${value.time}: ${conflict.label}`,
       allowed: true,
     }
   if (input.suggested) return undefined
   return {
     tone: "info",
-    text: `${capitalize(formatDay(value.date))}, às ${value.time}`,
+    text: `${capitalize(formatDay(value.date))}, at ${value.time}`,
     allowed: true,
   }
 }
@@ -181,7 +181,7 @@ const skeletonRows = [
   [58, 34],
 ]
 
-/* Um grupo de rádio: as setas trocam a sugestão, e o Enter escolhe a que está com o foco (no ui-sdk ele só envia o formulário). */
+/* A radio group: arrows change the suggestion and Enter picks the focused one (in ui-sdk it only submits the form). */
 function Suggestions({
   suggestions,
   loading,
@@ -195,12 +195,12 @@ function Suggestions({
         id={id}
         className="px-2 pt-1.5 pb-1 text-xs leading-4 text-muted-foreground"
       >
-        Sugestões para o seu público
+        Suggestions for your audience
       </p>
       {loading ? (
         <div
           role="img"
-          aria-label="Buscando os horários do seu público…"
+          aria-label="Fetching the best times for your audience…"
           className="grid gap-0.5"
         >
           {skeletonRows.map(([title, reason]) => (
@@ -265,7 +265,7 @@ type DayPickerProps = {
   onPick: (date: string) => void
 }
 
-/* As setas movem o foco entre os dias e o Enter escolhe (grade do ui-sdk, padrão APG). */
+/* Arrows move the focus between days and Enter picks (ui-sdk grid, APG pattern). */
 function DayPicker({
   value,
   month,
@@ -283,7 +283,7 @@ function DayPicker({
       min={today}
       today={today}
       timeZone={timeZone}
-      locale="pt-BR"
+      locale="en-US"
       weekdayFormat="narrow"
       showOutsideDays={false}
     >

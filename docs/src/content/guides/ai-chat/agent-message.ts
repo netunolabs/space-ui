@@ -24,7 +24,7 @@ export const guide: Guide = {
       id: "collapsible",
       title: "Long replies",
       description:
-        '`collapsible` folds the reply at 15 lines with a "Mostrar mais" button, like a long message from the person.',
+        '`collapsible` folds the reply at 15 lines with a "Show more" button, like a long message from the person.',
     },
   ],
   api: [
@@ -38,7 +38,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'Who answers. It becomes the heading screen readers hear: "Community manager disse".',
+            'Who answers. It becomes the heading screen readers hear: "Community manager said".',
         },
         {
           name: "headingLevel",
@@ -82,7 +82,7 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "The agent's color, on the avatar of `showSpeaker`.",
         },
         {
@@ -107,7 +107,7 @@ export const guide: Guide = {
           name: "collapsible",
           type: "boolean",
           default: "false",
-          description: 'Folds at 15 lines with "Mostrar mais".',
+          description: 'Folds at 15 lines with "Show more".',
         },
       ],
     },
@@ -161,7 +161,7 @@ export const guide: Guide = {
           name: "retryDisabledReason",
           type: "string",
           description:
-            'Blocks retry and says why in the tooltip, such as "Espere o agente terminar".',
+            'Blocks retry and says why in the tooltip, such as "Wait for the agent to finish".',
         },
         {
           name: "feedback",
@@ -173,23 +173,23 @@ export const guide: Guide = {
           name: "moreItems",
           type: "ReactNode",
           description:
-            'Extra items in the "Mais" menu, such as a `MessageMenuCopyItem` for "Copiar com fontes".',
+            'Extra items in the "More" menu, such as a `MessageMenuCopyItem` for "Copy with sources".',
         },
         {
           name: "link",
           type: "string",
-          description: 'Adds "Copiar link da mensagem" to the menu.',
+          description: 'Adds "Copy message link" to the menu.',
         },
         {
           name: "onQuote",
           type: "() => void",
           description:
-            'Adds "Citar na conversa" to the menu; your app puts the quote in the composer.',
+            'Adds "Quote in the conversation" to the menu; your app puts the quote in the composer.',
         },
         {
           name: "plainText",
           type: "string | () => string",
-          description: 'Adds "Copiar como texto simples" to the menu.',
+          description: 'Adds "Copy as plain text" to the menu.',
         },
         {
           name: "touch",
@@ -207,11 +207,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Each reply is an `article` with a heading screen readers hear, "Community manager disse", so people can jump between messages by heading. It is an `h4` unless `headingLevel` says otherwise, and visually hidden unless `showSpeaker` is on.',
+    'Each reply is an `article` with a heading screen readers hear, "Community manager said", so people can jump between messages by heading. It is an `h4` unless `headingLevel` says otherwise, and visually hidden unless `showSpeaker` is on.',
     "With `showSpeaker`, the time stays out of the heading, which reads only the name.",
     "`streaming` sets `aria-busy` on the article, and the bar shows up only when the reply is complete.",
-    'The bar appears on hover and on focus, so Tab reaches it. Every button is named by its tooltip, such as "Copiar" and "Tentar de novo".',
-    'Copying confirms with a check and a screen reader announcement, and the button is named "Copiado" for two seconds.',
+    'The bar appears on hover and on focus, so Tab reaches it. Every button is named by its tooltip, such as "Copy" and "Try again".',
+    'Copying confirms with a check and a screen reader announcement, and the button is named "Copied" for two seconds.',
     "With the focus in the message, Alt + ← and Alt + → switch versions.",
     "`dimmed` stops at 60% opacity, the lowest that still passes AA contrast.",
   ],

@@ -33,7 +33,7 @@ type FilePreviewState =
 
 type FilePreviewMode = "preview" | "text"
 
-/* A mesma regra do `fileKind`: o ponto inicial de ".gitignore" não abre extensão. */
+/* The same rule as `fileKind`: the leading dot in ".gitignore" doesn't start an extension. */
 function extensionOf(name: string) {
   const dot = name.lastIndexOf(".")
   return dot > 0 ? name.slice(dot + 1).toLowerCase() : ""
@@ -46,23 +46,23 @@ const skeletonWidths = ["w-3/4", "w-full", "w-5/6", "w-2/3", "w-full", "w-3/5"]
 
 type FilePreviewProps = Omit<React.ComponentProps<"section">, "children"> & {
   name: string
-  /** Sai da extensão do nome. */
+  /** Comes from the name's extension. */
   kind?: FilePreviewKind
   state?: FilePreviewState
-  /** A prévia, com o arquivo aberto: FilePreviewImage, FilePreviewTable… */
+  /** The preview, with the file open: FilePreviewImage, FilePreviewTable… */
   children?: React.ReactNode
-  /** O texto extraído. Com ele, aparece o seletor Prévia / Texto. */
+  /** The extracted text. With it, the Preview / Text switch appears. */
   text?: React.ReactNode
   mode?: FilePreviewMode
   defaultMode?: FilePreviewMode
   onModeChange?: (mode: FilePreviewMode) => void
-  /** O conteúdo de um arquivo de texto ou planilha, para o botão de copiar. */
+  /** The content of a text file or spreadsheet, for the copy button. */
   copyText?: string | (() => string)
-  /** "12 MB", no arquivo sem prévia. */
+  /** "12 MB", for a file without preview. */
   size?: string
-  /** A linha de baixo: dimensões, peso, "Mostrando 200 de 1.482 linhas". */
+  /** The bottom line: dimensions, size, "Showing 200 of 1,482 rows". */
   note?: React.ReactNode
-  /** Troca a frase padrão de não encontrado ou de erro. */
+  /** Replaces the default not found or error sentence. */
   message?: React.ReactNode
   onDownload?: () => void
   onOpenExternal?: () => void
@@ -78,17 +78,17 @@ function ModeSwitch({
 }) {
   return (
     <SegmentedControl<FilePreviewMode>
-      aria-label="Modo"
+      aria-label="Mode"
       value={mode}
       onValueChange={(next) => next && onChange(next)}
       size="compact"
       className="data-[orientation=horizontal]:h-6"
     >
       <SegmentedControlItem value="preview" className="text-xs">
-        Prévia
+        Preview
       </SegmentedControlItem>
       <SegmentedControlItem value="text" className="text-xs">
-        Texto
+        Text
       </SegmentedControlItem>
     </SegmentedControl>
   )
@@ -111,7 +111,7 @@ function Unsupported({
         {facts.join(" · ")}
       </span>
       <span className="text-[13px] text-muted-foreground">
-        Este tipo de arquivo não tem prévia
+        This file type has no preview
       </span>
       {onDownload && (
         <Button
@@ -121,7 +121,7 @@ function Unsupported({
           onClick={onDownload}
         >
           <IconDownload aria-hidden="true" stroke={1.75} />
-          Baixar
+          Download
         </Button>
       )}
     </div>
@@ -149,7 +149,7 @@ function Body({ state, mode, ...props }: BodyProps) {
     return (
       <div
         role="status"
-        aria-label="Carregando a prévia"
+        aria-label="Loading the preview"
         className="grid gap-2 px-4 pt-4"
       >
         {skeletonWidths.map((width, index) => (
@@ -174,7 +174,7 @@ type HeaderProps = Pick<
 > & {
   icon: Icon
   state: FilePreviewState
-  /** Sem modo, o arquivo não tem texto e o seletor some. */
+  /** Without a mode, the file has no text and the switch is gone. */
   mode?: FilePreviewMode
   onModeChange: (mode: FilePreviewMode) => void
 }
@@ -204,7 +204,7 @@ function Header({
       {!missing && onDownload && (
         <IconAction
           size="xs"
-          label="Baixar"
+          label="Download"
           icon={IconDownload}
           onClick={onDownload}
         />
@@ -213,14 +213,14 @@ function Header({
         <CopyAction
           size="xs"
           text={copyText}
-          label="Copiar conteúdo"
-          announcement="Conteúdo copiado"
+          label="Copy content"
+          announcement="Content copied"
         />
       )}
       {!missing && onOpenExternal && (
         <IconAction
           size="xs"
-          label="Abrir fora"
+          label="Open outside"
           icon={IconExternalLink}
           onClick={onOpenExternal}
         />
@@ -229,7 +229,7 @@ function Header({
   )
 }
 
-/* Fica no painel lateral: ocupa a altura que ele der, com o cabeçalho fixo e o corpo rolando. */
+/* Sits in the side panel: takes the height it gives, with the header fixed and the body scrolling. */
 function FilePreview({
   name,
   kind,
@@ -272,7 +272,7 @@ function FilePreview({
       tabIndex={-1}
       data-slot="file-preview"
       data-state={state}
-      aria-label={`Prévia de ${name}`}
+      aria-label={`Preview of ${name}`}
       className={cn(
         "flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-background text-sm outline-none",
         className,
@@ -293,7 +293,7 @@ function FilePreview({
         ref={setBody}
         {...(scrolls && {
           role: "region",
-          "aria-label": `Conteúdo de ${name}`,
+          "aria-label": `Content of ${name}`,
           tabIndex: 0,
         })}
         className="relative min-h-0 flex-1 overflow-auto outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2"

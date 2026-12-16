@@ -23,40 +23,40 @@ function RouterLink({
 }
 
 export default function SidebarAgentLinkRouterLink() {
-  const [path, setPath] = useState("/agentes/anuncios")
+  const [path, setPath] = useState("/agents/ads")
   const link = <RouterLink navigate={setPath} />
 
   return (
     <div className="grid w-full max-w-xs gap-3 text-sm">
-      <nav aria-label="Agentes" className="rounded-xl bg-sidebar p-1.5">
+      <nav aria-label="Agents" className="rounded-xl bg-sidebar p-1.5">
         <ul className="grid gap-px">
           <li>
             <SidebarAgentItem
-              name="Anúncios"
-              hue="mare"
-              href="/agentes/anuncios"
-              current={path === "/agentes/anuncios"}
+              name="Ads"
+              hue="tide"
+              href="/agents/ads"
+              current={path === "/agents/ads"}
               render={link}
             />
           </li>
           <li>
             <SidebarAgentItem
-              name="Briefing de campanha"
-              hue="nebulosa"
+              name="Campaign briefing"
+              hue="nebula"
               status="waiting"
-              statusLabel="Aguardando sua resposta"
-              href="/agentes/briefing"
-              current={path === "/agentes/briefing"}
+              statusLabel="Waiting for your reply"
+              href="/agents/briefing"
+              current={path === "/agents/briefing"}
               render={link}
             />
           </li>
           <li>
             <SidebarAgentItem
-              name="Resumo da semana"
-              hue="saturno"
+              name="Summary of the week"
+              hue="saturn"
               status="unread"
-              href="/agentes/resumo"
-              current={path === "/agentes/resumo"}
+              href="/agents/summary"
+              current={path === "/agents/summary"}
               render={link}
             />
           </li>

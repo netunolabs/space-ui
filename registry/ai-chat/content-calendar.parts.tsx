@@ -38,13 +38,13 @@ type CalendarConflict = {
 
 type CalendarPost = {
   id: string
-  /** O dia, sem hora, no formato AAAA-MM-DD. */
+  /** The day, without a time, in the YYYY-MM-DD format. */
   date: string
-  /** HH:MM, como "09:30"; a hora de um dígito ("9:30") vira "09:30" na tela, na ordem do dia e no `onMove`. */
+  /** HH:MM, such as "09:30"; a one-digit hour ("9:30") becomes "09:30" on screen, in the order of the day and in `onMove`. */
   time: string
   platform: CalendarPlatform
   title: string
-  /** `existing` é o que já estava agendado: aparece de contexto, sem ações. */
+  /** `existing` is what was already scheduled: it shows as context, without actions. */
   status?: CalendarPostStatus
   conflict?: boolean
   image?: { src: string; alt: string }
@@ -62,9 +62,9 @@ const platforms: Record<CalendarPlatform, { label: string; icon: Icon }> = {
 }
 
 const statusWords: Record<CalendarPostStatus, string> = {
-  proposed: "proposto",
-  approved: "aprovado",
-  existing: "já agendado",
+  proposed: "proposed",
+  approved: "approved",
+  existing: "already scheduled",
 }
 
 const DAY_MS = 86_400_000
@@ -74,11 +74,11 @@ const addDays = (date: string, days: number) =>
     .toISOString()
     .slice(0, 10)
 
-/* A ordem do dia compara o texto: "9:00" viria depois de "10:00". O que não é hora fica como veio. */
+/* The order of the day compares text: "9:00" would come after "10:00". What is not a time stays as it came. */
 const padTime = (time: string) =>
   /^\d:[0-5]\d$/.test(time) ? `0${time}` : time
 
-/* Anda de 30 em 30 minutos sem sair do dia: devolve "" quando passaria da meia-noite ou a hora não é HH:MM. */
+/* Moves in 30-minute steps without leaving the day: returns "" when it would pass midnight or the time is not HH:MM. */
 function shiftTime(time: string, minutes: number) {
   const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time)
   if (!match) return ""
@@ -91,7 +91,7 @@ function shiftTime(time: string, minutes: number) {
 const statusOf = (post: CalendarPost) => post.status ?? "proposed"
 
 function slotLabel(post: CalendarPost, date = post.date) {
-  const conflict = post.conflict ? ", conflito de horário" : ""
+  const conflict = post.conflict ? ", time conflict" : ""
   return `${platforms[post.platform].label}, ${formatWeekdayDay(date, "long")}, ${post.time}, ${post.title}, ${statusWords[statusOf(post)]}${conflict}`
 }
 
@@ -142,7 +142,7 @@ function CalendarSlot({
   ...props
 }: CalendarSlotProps) {
   const status = statusOf(post)
-  const hue = agentHueStyle(post.agent?.hue ?? "netuno")
+  const hue = agentHueStyle(post.agent?.hue ?? "uranus")
   if (status === "existing")
     return (
       <div
@@ -187,12 +187,12 @@ function CalendarSlot({
   )
 }
 
-/* Onde o post vai cair: a cópia levantada e o espaço tracejado, só para quem vê. */
+/* Where the post will land: the lifted copy and the dashed space, only for people who see it. */
 function DropPreview({ post }: { post: CalendarPost }) {
   return (
     <div aria-hidden="true" className="flex flex-col gap-1">
       <div
-        style={agentHueStyle(post.agent?.hue ?? "netuno")}
+        style={agentHueStyle(post.agent?.hue ?? "uranus")}
         className={cn(
           slotClass,
           "relative z-10 translate-x-1 -translate-y-[3px] bg-popover shadow-[inset_2px_0_0_var(--agent),var(--popover-shadow)]",
@@ -213,14 +213,14 @@ function DragNote({ post, date }: { post: CalendarPost; date: string }) {
         stroke={1.75}
         className="size-4 shrink-0"
       />
-      Solte para mover {post.title} para {formatWeekdayDay(date)}, {post.time}
+      Drop to move {post.title} to {formatWeekdayDay(date)}, {post.time}
     </div>
   )
 }
 
 function ConflictNote({
   message,
-  resolveLabel = "Resolver",
+  resolveLabel = "Resolve",
   onResolve,
   onKeep,
 }: CalendarConflict) {
@@ -250,7 +250,7 @@ function ConflictNote({
             className="font-normal"
             onClick={onKeep}
           >
-            Manter
+            Keep
           </Button>
         )}
       </div>
@@ -296,7 +296,7 @@ function CalendarDetail({
           {post.agent && (
             <>
               {" "}
-              <span>· {statusWords[statusOf(post)]} pelo</span>{" "}
+              <span>· {statusWords[statusOf(post)]} by</span>{" "}
               <span className="inline-flex items-center gap-1">
                 <AgentAvatar hue={post.agent.hue} />
                 {post.agent.name}
@@ -317,7 +317,7 @@ function CalendarDetail({
               className="px-2 font-normal"
               onClick={() => onPreview(post)}
             >
-              Abrir prévia
+              Open preview
             </Button>
           )}
           {onReschedule && (
@@ -327,7 +327,7 @@ function CalendarDetail({
               className="font-normal"
               onClick={() => onReschedule(post)}
             >
-              Mudar horário
+              Change time
             </Button>
           )}
           {onRemove && (
@@ -337,7 +337,7 @@ function CalendarDetail({
               className="font-normal"
               onClick={() => onRemove(post)}
             >
-              Tirar do plano
+              Remove from the plan
             </Button>
           )}
         </div>

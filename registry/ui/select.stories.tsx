@@ -18,7 +18,7 @@ import {
 } from "./select"
 
 const meta = {
-  title: "Componentes/Select",
+  title: "Components/Select",
   component: Select,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
@@ -27,22 +27,22 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const objetivos = [
-  { value: "alcance", label: "Alcance" },
-  { value: "trafego", label: "Tráfego" },
-  { value: "engajamento", label: "Engajamento" },
-  { value: "leads", label: "Geração de leads" },
-  { value: "conversoes", label: "Conversões" },
+const goals = [
+  { value: "reach", label: "Reach" },
+  { value: "traffic", label: "Traffic" },
+  { value: "engagement", label: "Engagement" },
+  { value: "leads", label: "Lead generation" },
+  { value: "conversions", label: "Conversions" },
 ]
 
 export const Default: Story = {
   render: () => (
     <Field className="w-72">
-      <FieldLabel>Objetivo da campanha</FieldLabel>
-      <Select placeholder="Escolha um objetivo">
+      <FieldLabel>Campaign goal</FieldLabel>
+      <Select placeholder="Choose a goal">
         <SelectTrigger className="w-full" />
         <SelectContent>
-          {objetivos.map((item) => (
+          {goals.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
             </SelectItem>
@@ -56,11 +56,11 @@ export const Default: Story = {
 export const Small: Story = {
   render: () => (
     <Select defaultValue="7d">
-      <SelectTrigger size="sm" aria-label="Período" />
+      <SelectTrigger size="sm" aria-label="Period" />
       <SelectContent>
-        <SelectItem value="7d">Últimos 7 dias</SelectItem>
-        <SelectItem value="30d">Últimos 30 dias</SelectItem>
-        <SelectItem value="90d">Últimos 90 dias</SelectItem>
+        <SelectItem value="7d">Last 7 days</SelectItem>
+        <SelectItem value="30d">Last 30 days</SelectItem>
+        <SelectItem value="90d">Last 90 days</SelectItem>
       </SelectContent>
     </Select>
   ),
@@ -69,21 +69,21 @@ export const Small: Story = {
 export const Groups: Story = {
   render: () => (
     <Field className="w-72">
-      <FieldLabel>Publicar em</FieldLabel>
-      <Select placeholder="Escolha uma conta">
+      <FieldLabel>Publish to</FieldLabel>
+      <Select placeholder="Choose an account">
         <SelectTrigger className="w-full" />
         <SelectContent>
           <SelectGroup>
             <SelectGroupLabel>Instagram</SelectGroupLabel>
-            <SelectItem value="ig-netuno">@netuno.ai</SelectItem>
-            <SelectItem value="ig-loja">@netuno.loja</SelectItem>
+            <SelectItem value="ig-lumi">@lumicosmetics</SelectItem>
+            <SelectItem value="ig-store">@lumi.store</SelectItem>
           </SelectGroup>
           <SelectSeparator />
           <SelectGroup>
             <SelectGroupLabel>Facebook</SelectGroupLabel>
-            <SelectItem value="fb-netuno">Netuno</SelectItem>
-            <SelectItem value="fb-loja" disabled>
-              Netuno Loja (desconectada)
+            <SelectItem value="fb-lumi">Lumi Cosmetics</SelectItem>
+            <SelectItem value="fb-store" disabled>
+              Lumi Store (disconnected)
             </SelectItem>
           </SelectGroup>
         </SelectContent>
@@ -97,12 +97,12 @@ export const Multiple: Story = {
     const [value, setValue] = React.useState<string[]>(["instagram"])
     return (
       <Field className="w-72">
-        <FieldLabel>Redes</FieldLabel>
+        <FieldLabel>Networks</FieldLabel>
         <Select
           multiple
           value={value}
           onValueChange={setValue}
-          placeholder="Nenhuma"
+          placeholder="None"
         >
           <SelectTrigger className="w-full" />
           <SelectContent>
@@ -112,42 +112,42 @@ export const Multiple: Story = {
             <SelectItem value="linkedin">LinkedIn</SelectItem>
           </SelectContent>
         </Select>
-        <FieldDescription>{value.length} selecionada(s)</FieldDescription>
+        <FieldDescription>{value.length} selected</FieldDescription>
       </Field>
     )
   },
 }
 
-const paises = [
+const countries = [
   "Argentina",
-  "Brasil",
+  "Brazil",
   "Chile",
-  "Colômbia",
-  "Espanha",
-  "Estados Unidos",
-  "México",
+  "Colombia",
+  "Spain",
+  "United States",
+  "Mexico",
   "Portugal",
-  "Uruguai",
+  "Uruguay",
 ]
 
-/* Busca dentro do popup: o foco fica no campo e as setas andam na lista. */
+/* Search inside the popup: the focus stays in the field and the arrows move through the list. */
 export const WithSearch: Story = {
   render: () => (
     <Field className="w-72">
-      <FieldLabel>País do público</FieldLabel>
-      <Select placeholder="Escolha um país">
+      <FieldLabel>Audience country</FieldLabel>
+      <Select placeholder="Choose a country">
         <SelectTrigger className="w-full" />
         <SelectContent>
-          <SelectInput aria-label="Buscar país" placeholder="Buscar…" />
+          <SelectInput aria-label="Search countries" placeholder="Search…" />
           <SelectList>
-            {paises.map((pais) => (
-              <SelectItem key={pais} value={pais}>
-                {pais}
+            {countries.map((country) => (
+              <SelectItem key={country} value={country}>
+                {country}
               </SelectItem>
             ))}
           </SelectList>
           <SelectEmpty className="px-2 py-1.5 text-sm text-muted-foreground">
-            Nenhum país encontrado.
+            No country found.
           </SelectEmpty>
         </SelectContent>
       </Select>
@@ -157,18 +157,18 @@ export const WithSearch: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <Select disabled defaultValue="alcance">
-      <SelectTrigger aria-label="Objetivo">
+    <Select disabled defaultValue="reach">
+      <SelectTrigger aria-label="Goal">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="alcance">Alcance</SelectItem>
+        <SelectItem value="reach">Reach</SelectItem>
       </SelectContent>
     </Select>
   ),
 }
 
-/* Envie sem escolher: o erro aparece. Escolha e envie para ver o FormData. */
+/* Submit without choosing: the error shows. Choose and submit to see the FormData. */
 export const InNativeForm: Story = {
   render: function InNativeForm() {
     const [sent, setSent] = React.useState("")
@@ -177,27 +177,27 @@ export const InNativeForm: Story = {
         className="flex w-72 flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          setSent(String(new FormData(event.currentTarget).get("objetivo")))
+          setSent(String(new FormData(event.currentTarget).get("goal")))
         }}
       >
-        <Field name="objetivo">
-          <FieldLabel>Objetivo</FieldLabel>
-          <Select required placeholder="Escolha um objetivo">
+        <Field name="goal">
+          <FieldLabel>Goal</FieldLabel>
+          <Select required placeholder="Choose a goal">
             <SelectTrigger className="w-full" />
             <SelectContent>
-              {objetivos.map((item) => (
+              {goals.map((item) => (
                 <SelectItem key={item.value} value={item.value}>
                   {item.label}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          <FieldError match="valueMissing">Escolha um objetivo.</FieldError>
+          <FieldError match="valueMissing">Choose a goal.</FieldError>
         </Field>
         <Button type="submit" className="self-start">
-          Continuar
+          Continue
         </Button>
-        {sent && <p className="text-sm">objetivo = {sent}</p>}
+        {sent && <p className="text-sm">goal = {sent}</p>}
       </form>
     )
   },

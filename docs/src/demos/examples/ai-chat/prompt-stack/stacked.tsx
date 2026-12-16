@@ -15,17 +15,17 @@ import { Button } from "@/components/ui/button"
 const tasks: StackTask[] = [
   {
     id: "briefing",
-    label: "Ler o briefing da campanha de verão",
+    label: "Read the summer campaign briefing",
     status: "done",
   },
   {
-    id: "publicos",
-    label: "Montar 2 públicos de remarketing",
+    id: "audiences",
+    label: "Build 2 remarketing audiences",
     status: "running",
   },
   {
-    id: "criativos",
-    label: "Escolher 4 criativos no banco da marca",
+    id: "creatives",
+    label: "Choose 4 creatives from the brand library",
     status: "pending",
   },
 ]
@@ -44,14 +44,14 @@ export default function PromptStackStacked() {
     <div className="w-full max-w-xl">
       <ComposerStack stacked={stacked} onStackedChange={setStacked}>
         <StackCard
-          label="Aprovações pendentes"
+          label="Pending approvals"
           icon={IconHandStop}
           iconTone="warning"
-          title="Aprovações"
-          summary="Verba de verão e o post de sexta"
+          title="Approvals"
+          summary="Summer budget and Friday's post"
           count={2}
         />
-        <TasksCard label="Tarefas da Mídia paga" tasks={tasks} />
+        <TasksCard label="Paid media tasks" tasks={tasks} />
         {modelNotice && (
           <ModelFallbackCard
             from="Opus 5.5"
@@ -69,7 +69,7 @@ export default function PromptStackStacked() {
           className="aria-pressed:bg-state-active aria-pressed:text-foreground"
           onClick={() => setStacked(!stacked)}
         >
-          Empilhar os cartões
+          Stack the cards
         </Button>
       </div>
     </div>

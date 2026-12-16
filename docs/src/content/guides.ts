@@ -3,7 +3,7 @@ import { use } from "react"
 import { bySlug, loadOnce } from "./demo-files"
 import type { Demo, DemoLoader, Guide, Kit } from "./types"
 
-// Os guias são só dados, que o `just check-docs` lê no Node; o chat fica numa pasta própria porque um slug, `toast`, existe nos dois.
+// The guides are data only, which `just check-docs` reads in Node; chat has its own folder because one slug, `toast`, exists in both.
 const guides: Record<Kit, Partial<Record<string, () => Promise<Guide>>>> = {
   general: bySlug(
     import.meta.glob<Guide>("./guides/*.ts", { import: "guide" }),

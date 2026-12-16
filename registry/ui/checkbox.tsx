@@ -11,7 +11,7 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* `neutral` é o visual do chat: marcado em `--foreground`, sem a Aurora. */
+/* `neutral` is the chat look: checked in `--foreground`, without Aurora. */
 type CheckboxVariant = "default" | "neutral"
 
 const checkboxBase =

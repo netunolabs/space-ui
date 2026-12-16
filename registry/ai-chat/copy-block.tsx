@@ -8,7 +8,7 @@ import { formatNumber } from "./chat-format"
 import { useControllableState, useOverflow } from "./chat-hooks"
 import { CopyAction, IconAction } from "./icon-action"
 
-/* O fim da rolagem muda também quando o texto cresce: o filho entra no ResizeObserver. */
+/* The end of the scroll also changes when the text grows: the child joins the ResizeObserver. */
 function useAtEnd(scroller: HTMLElement | null) {
   const [atEnd, setAtEnd] = React.useState(true)
   React.useEffect(() => {
@@ -40,11 +40,11 @@ function Counter({ length, limit }: { length: number; limit: number }) {
     >
       <span aria-hidden="true">
         {formatNumber(length)}/{formatNumber(limit)}
-        {over > 0 && ` · passou ${formatNumber(over)}`}
+        {over > 0 && ` · over by ${formatNumber(over)}`}
       </span>
       <span className="sr-only">
-        {`${formatNumber(length)} de ${formatNumber(limit)} caracteres`}
-        {over > 0 && `, passou ${formatNumber(over)}`}
+        {`${formatNumber(length)} of ${formatNumber(limit)} characters`}
+        {over > 0 && `, over by ${formatNumber(over)}`}
       </span>
     </span>
   )
@@ -55,16 +55,16 @@ type CopyBlockProps = Omit<
   "children" | "onCopy"
 > & {
   text: string
-  /** O que é: "Legenda", "Hashtags", "Link com UTM", "Roteiro". */
+  /** What it is: "Caption", "Hashtags", "UTM link", "Script". */
   label?: string
-  /** `code` (link, UTM, código) usa a mono, não quebra e ganha o botão "Quebrar linhas". */
+  /** `code` (link, UTM, code) uses mono, doesn't wrap and gets the "Wrap lines" button. */
   variant?: "prose" | "code"
-  /** O limite da plataforma: mostra "98/2.200" e fica vermelho ao passar. */
+  /** The platform's limit: shows "98/2,200" and turns red when exceeded. */
   limit?: number
   wrap?: boolean
   defaultWrap?: boolean
   onWrapChange?: (wrap: boolean) => void
-  /** O que o leitor de tela ouve ao copiar, como "Legenda copiada". */
+  /** What the screen reader hears on copy, such as "Caption copied". */
   announcement?: string
   onCopy?: (text: string) => void
 }
@@ -73,12 +73,12 @@ type HeaderProps = Pick<
   CopyBlockProps,
   "text" | "label" | "limit" | "announcement" | "onCopy"
 > & {
-  /** Sem valor, o bloco não tem o botão "Quebrar linhas". */
+  /** Without a value, the block has no "Wrap lines" button. */
   wrapped?: boolean
   onWrapToggle: (wrap: boolean) => void
 }
 
-/* O cabeçalho não entra numa seleção: copiar à mão leva só o texto, também na cópia limpa (`copyCleanText`). */
+/* The header stays out of a selection: copying by hand takes only the text, also in the clean copy (`copyCleanText`). */
 function Header({
   text,
   label,
@@ -108,7 +108,7 @@ function Header({
         {wrapped !== undefined && (
           <IconAction
             size="xs"
-            label="Quebrar linhas"
+            label="Wrap lines"
             icon={IconTextWrap}
             pressed={wrapped}
             onPressedChange={onWrapToggle}
@@ -133,7 +133,7 @@ function CopyBlock({
   wrap,
   defaultWrap = false,
   onWrapChange,
-  announcement = "Copiado",
+  announcement = "Copied",
   onCopy,
   className,
   ...props
@@ -173,7 +173,7 @@ function CopyBlock({
         {...(scrolls && {
           role: "region",
           tabIndex: 0,
-          "aria-label": `${label ?? "Texto"}, role para ler`,
+          "aria-label": `${label ?? "Text"}, scroll to read`,
         })}
         className="relative max-h-[360px] overflow-auto outline-ring [scrollbar-width:thin] focus-visible:outline-2 focus-visible:-outline-offset-2"
       >

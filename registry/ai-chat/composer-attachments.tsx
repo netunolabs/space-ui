@@ -23,9 +23,9 @@ type ComposerAttachment = {
   id: string
   name: string
   kind: "image" | "video" | "file"
-  /** A miniatura da imagem ou o pôster do vídeo. */
+  /** The image thumbnail or the video poster. */
   src?: string
-  /** Duração do vídeo, em segundos. */
+  /** Video duration, in seconds. */
   duration?: number
   uploading?: boolean
 }
@@ -35,13 +35,13 @@ type ComposerAttachmentsProps = Omit<
   "children"
 > & {
   items: ComposerAttachment[]
-  /** A linha de erro embaixo: "Não deu para anexar foto.heic: formato não aceito". */
+  /** The error line below: "Couldn't attach photo.heic: format not supported". */
   error?: string
-  /** Remover não tira o foco do editor. */
+  /** Removing keeps focus in the editor. */
   onRemove?: (id: string) => void
-  /** Com ele, remover mostra um toast com Desfazer, que devolve o anexo como estava. */
+  /** With it, removing shows a toast with Undo, which brings the attachment back as it was. */
   onRestore?: (item: ComposerAttachment) => void
-  /** Abre a imagem ou o vídeo no visualizador. */
+  /** Opens the image or video in the viewer. */
   onOpen?: (id: string) => void
 }
 
@@ -62,7 +62,7 @@ function RemoveButton({
   return (
     <button
       type="button"
-      aria-label={`Remover ${item.name}`}
+      aria-label={`Remove ${item.name}`}
       data-slot="composer-attachment-remove"
       onMouseDown={keepEditorFocus}
       onClick={() => onRemove(item.id)}
@@ -83,7 +83,7 @@ function MediaTile({ item, onRemove, onOpen }: ItemProps) {
     >
       <button
         type="button"
-        aria-label={`Abrir ${item.name}`}
+        aria-label={`Open ${item.name}`}
         onClick={() => onOpen?.(item.id)}
         className={cn("absolute inset-0 cursor-zoom-in rounded-lg", focusRing)}
       >
@@ -110,7 +110,7 @@ function MediaTile({ item, onRemove, onOpen }: ItemProps) {
           className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-background/90 py-0.5 text-xs text-foreground"
         >
           <Spinner className="size-3 text-muted-foreground" />
-          Enviando
+          Sending
           <span className="sr-only"> {item.name}</span>
         </span>
       )}
@@ -147,7 +147,7 @@ function FilePill({ item, onRemove }: Omit<ItemProps, "onOpen">) {
       <span className="truncate">{item.name}</span>
       {item.uploading && (
         <span role="status" className="sr-only">
-          Enviando {item.name}
+          Sending {item.name}
         </span>
       )}
       {onRemove && (
@@ -161,7 +161,7 @@ function FilePill({ item, onRemove }: Omit<ItemProps, "onOpen">) {
   )
 }
 
-/* Nomes iguais ganham " 2", " 3" antes da extensão, para a bandeja e o leitor de tela distinguirem. */
+/* Equal names get " 2", " 3" before the extension, so the tray and the screen reader can tell them apart. */
 function withUniqueNames(items: ComposerAttachment[]) {
   const seen = new Map<string, number>()
   return items.map((item) => {
@@ -175,15 +175,15 @@ function withUniqueNames(items: ComposerAttachment[]) {
   })
 }
 
-/* Dentro do Composer, a região viva dele diz o anexo que terminou de subir e o que saiu. */
+/* Inside the Composer, its live region says which attachment is ready and which one left. */
 function useAttachmentNews(items: ComposerAttachment[]) {
   const composer = useComposer()
   const uploading = React.useRef(new Set<string>())
   const announce = React.useEffectEvent((done: ComposerAttachment[]) => {
     const [only] = done
-    if (only && done.length === 1) composer?.announce(`${only.name} anexado`)
+    if (only && done.length === 1) composer?.announce(`${only.name} attached`)
     else if (done.length > 1)
-      composer?.announce(`${done.length} anexos prontos`)
+      composer?.announce(`${done.length} attachments ready`)
   })
   React.useEffect(() => {
     const done = items.filter(
@@ -195,10 +195,10 @@ function useAttachmentNews(items: ComposerAttachment[]) {
     announce(done)
   }, [items])
   return (item: ComposerAttachment) =>
-    composer?.announce(`${item.name} removido`)
+    composer?.announce(`${item.name} removed`)
 }
 
-/* Com desfazer, o toast conta a remoção; sem ele, a região viva do Composer. */
+/* With undo, the toast announces the removal; without it, the Composer's live region does. */
 function useRemove(
   items: ComposerAttachment[],
   shown: ComposerAttachment[],
@@ -215,8 +215,8 @@ function useRemove(
     onRemove(id)
     if (!item || !name) return
     if (!onRestore) return removed({ ...item, name })
-    toast(`${name} removido`, {
-      action: { label: "Desfazer", onAction: () => onRestore(item) },
+    toast(`${name} removed`, {
+      action: { label: "Undo", onAction: () => onRestore(item) },
     })
   }
 }
@@ -228,7 +228,7 @@ const removeButtons = (tray: Element) =>
     ),
   )
 
-/* O X focado sai do DOM com o anexo: o foco vai ao X que ficou no lugar, ao anterior ou ao editor. */
+/* The focused X leaves the DOM with the attachment: focus goes to the X that took its place, the previous one or the editor. */
 function useRemoveFocus(items: ComposerAttachment[]) {
   const composer = useComposer()
   const from = React.useRef<{ tray: Element; index: number } | null>(null)
@@ -250,7 +250,7 @@ function useRemoveFocus(items: ComposerAttachment[]) {
   }
 }
 
-/* A bandeja entre o editor e as ações: miniaturas em cima, arquivos embaixo. */
+/* The tray between the editor and the actions: thumbnails on top, files below. */
 function ComposerAttachments({
   items,
   error,
@@ -316,13 +316,13 @@ type AttachmentCountProps = Omit<React.ComponentProps<"span">, "children"> & {
   items: Pick<ComposerAttachment, "uploading">[]
 }
 
-/* No composer compacto, um contador no lugar das miniaturas, com tudo dito ao leitor de tela. */
+/* In the compact composer, a counter replaces the thumbnails, with everything told to the screen reader. */
 function AttachmentCount({ items, className, ...props }: AttachmentCountProps) {
   const uploading = items.filter((item) => item.uploading).length
   if (items.length === 0) return null
   const spoken = [
-    formatCount(items.length, "anexo", "anexos"),
-    uploading > 0 && `${uploading} enviando`,
+    formatCount(items.length, "attachment", "attachments"),
+    uploading > 0 && `${uploading} sending`,
   ]
     .filter(Boolean)
     .join(", ")

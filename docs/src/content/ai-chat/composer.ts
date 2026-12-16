@@ -5,7 +5,6 @@ export const composer: ChatEntry[] = [
     slug: "composer",
     name: "Composer",
     imports: ["Composer"],
-    catalogId: "caixa-do-composer",
     registry: "composer",
     priority: "essential",
     description:
@@ -21,13 +20,12 @@ export const composer: ChatEntry[] = [
       "disabled (agent without an account)",
     ],
     example:
-      "Placeholder 'Ask Paid Media for something. Use @ to cite campaigns and posts' with the draft 'Pause the ads with CPA above R$ 30 and show me what is left.'",
+      "Placeholder 'Ask Paid media for something. Use @ to mention campaigns and posts' with the draft 'Pause the ads with CPA above $30 and show me what is left.'",
   },
   {
     slug: "send-stop-button",
     name: "Send and stop button",
     imports: ["SendButton"],
-    catalogId: "enviar-e-parar",
     registry: "send-button",
     priority: "essential",
     description:
@@ -49,7 +47,6 @@ export const composer: ChatEntry[] = [
     slug: "model-reasoning-picker",
     name: "Model reasoning picker",
     imports: ["ModelPicker"],
-    catalogId: "seletor-de-modelo",
     registry: "model-picker",
     priority: "essential",
     description:
@@ -71,7 +68,6 @@ export const composer: ChatEntry[] = [
     slug: "voice-input-button",
     name: "Voice input button",
     imports: ["VoiceButton", "RecordingBar"],
-    catalogId: "microfone-e-gravacao",
     registry: "voice-recorder",
     priority: "essential",
     description:
@@ -93,20 +89,18 @@ export const composer: ChatEntry[] = [
     slug: "composer-actions-menu",
     name: "Composer actions menu",
     imports: ["ComposerMenu"],
-    catalogId: "menu-mais",
     registry: "composer-menu",
     priority: "essential",
     description:
       "Groups what can be added to the request: files, photos, brand library items, mentions and modes such as briefing and plan.",
     states: ["idle", "open", "disabled item", "sheet on mobile"],
     example:
-      "The menu lists 'Attach file', 'Photo or video', 'From the brand library', 'Cite a campaign or post', 'Start a briefing' and 'Ask for a plan first'.",
+      "The menu lists 'Attach file', 'Photo or video', 'From the brand library', 'Mention a campaign or post', 'Start a briefing' and 'Ask for a plan first'.",
   },
   {
     slug: "attachment-preview",
     name: "Attachment preview",
     imports: ["ComposerAttachments"],
-    catalogId: "anexos-no-composer",
     registry: "composer-attachments",
     priority: "essential",
     description:
@@ -122,13 +116,12 @@ export const composer: ChatEntry[] = [
       "remove on hover",
     ],
     example:
-      "Two Kit Natal photos, one still 'Uploading', and the file 'guia-da-marca-2026.pdf'.",
+      "Two Holiday Kit photos, one still 'Uploading', and the file 'brand-guide-2026.pdf'.",
   },
   {
     slug: "mention-menu",
     name: "Mention menu",
     imports: ["MentionMenu"],
-    catalogId: "menu-de-mencoes",
     registry: "mention-menu",
     priority: "important",
     description:
@@ -143,13 +136,12 @@ export const composer: ChatEntry[] = [
       "commands with /",
     ],
     example:
-      "'@nat' shows the campaign 'Natal 2026 · active · R$ 1,200/day', the post 'Kit Natal carousel · Thu, Dec 3' and the file 'natal-moodboard.pdf'.",
+      "'@hol' shows the campaign 'Holiday 2026 · active · $1,200/day', the post 'Holiday Kit carousel · Thu, Dec 3' and the file 'holiday-moodboard.pdf'.",
   },
   {
     slug: "composer-footer",
     name: "Composer footer",
     imports: ["ComposerFooter"],
-    catalogId: "rodape-do-composer",
     registry: "composer-footer",
     priority: "important",
     description:
@@ -163,13 +155,12 @@ export const composer: ChatEntry[] = [
       "hidden in the compact composer",
     ],
     example:
-      "'Lumi Cosméticos · Instagram · Meta Ads · TikTok (expired)' on the left and 'Asks for approval' on the right.",
+      "'Lumi Cosmetics · Instagram · Meta Ads · TikTok (expired)' on the left and 'Asks for approval' on the right.",
   },
   {
     slug: "autonomy-picker",
     name: "Autonomy picker",
     imports: ["AutonomyPicker"],
-    catalogId: "seletor-de-autonomia",
     registry: "autonomy-picker",
     priority: "important",
     description:
@@ -188,7 +179,6 @@ export const composer: ChatEntry[] = [
     slug: "prompt-stack",
     name: "Prompt stack",
     imports: ["ComposerStack", "StackCard"],
-    catalogId: "pilha-acima-do-composer",
     registry: "composer-stack",
     priority: "important",
     description:
@@ -209,7 +199,6 @@ export const composer: ChatEntry[] = [
     slug: "queued-messages-list",
     name: "Queued messages list",
     imports: ["MessageQueue"],
-    catalogId: "fila-de-mensagens",
     registry: "message-queue",
     priority: "important",
     description:
@@ -225,13 +214,12 @@ export const composer: ChatEntry[] = [
       "editing one",
     ],
     example:
-      "Queue · 2: 'Use photo 2 in the carousel' and 'Then schedule it for Friday at 6 pm'.",
+      "Queue · 2: 'Use photo 2 in the carousel' and 'Then schedule it for Friday at 18:00'.",
   },
   {
     slug: "compact-composer",
     name: "Compact composer",
     imports: ["CompactComposer"],
-    catalogId: "composer-compacto",
     registry: "compact-composer",
     priority: "important",
     description:
@@ -250,7 +238,6 @@ export const composer: ChatEntry[] = [
     slug: "credit-meter",
     name: "Credit meter",
     imports: ["CreditsMeter"],
-    catalogId: "medidor-de-creditos",
     registry: "credits-meter",
     priority: "later",
     description: "Warns before the plan's image and video credits run out.",
@@ -266,7 +253,6 @@ export const composer: ChatEntry[] = [
     slug: "microphone-preferences",
     name: "Microphone preferences",
     imports: ["MicPreferences"],
-    catalogId: "preferencias-do-microfone",
     registry: "mic-preferences",
     priority: "later",
     description:

@@ -1,4 +1,4 @@
-// Órfãos, ciclos e as camadas do kit (passo 6). Roda da raiz do repositório.
+// Orphans, cycles and the layers of the kit (step 6). Runs from the repository root.
 const KIT = "^registry"
 
 /** @type {import('dependency-cruiser').IConfiguration} */
@@ -7,7 +7,7 @@ module.exports = {
     {
       name: "no-orphans",
       comment:
-        "Um arquivo que ninguém importa é código morto que ainda compila e passa no lint.",
+        "A file that nobody imports is dead code that still compiles and passes the lint.",
       severity: "error",
       from: {
         orphan: true,
@@ -30,7 +30,7 @@ module.exports = {
     {
       name: "lib-is-the-bottom",
       comment:
-        "lib/ é a base do kit: um componente usa lib/, nunca o contrário.",
+        "lib/ is the base of the kit: a component uses lib/, never the other way around.",
       severity: "error",
       from: { path: `${KIT}/lib/` },
       to: { path: `${KIT}/(ui|ai-chat|setup)/` },
@@ -38,14 +38,14 @@ module.exports = {
     {
       name: "ui-ignores-ai-chat",
       comment:
-        "O chat é feito com o kit base; um componente base nunca importa um do chat.",
+        "The chat is made with the base kit; a base component never imports one from the chat.",
       severity: "error",
       from: { path: `${KIT}/ui/` },
       to: { path: `${KIT}/ai-chat/` },
     },
     {
       name: "kit-stands-alone",
-      comment: "O kit não depende da doc: é ele que um app copia.",
+      comment: "The kit does not depend on the docs: it is what an app copies.",
       severity: "error",
       from: { path: KIT },
       to: { path: "^docs/" },
@@ -56,7 +56,7 @@ module.exports = {
     exclude: {
       path: ["node_modules", "^docs/dist/"],
     },
-    // Os `paths` da doc cobrem os dela (`~/`) e os do kit (`@/`), como num app.
+    // The docs `paths` cover their own (`~/`) and the kit's (`@/`), like in an app.
     tsConfig: { fileName: "docs/tsconfig.json" },
     tsPreCompilationDeps: true,
     combinedDependencies: true,

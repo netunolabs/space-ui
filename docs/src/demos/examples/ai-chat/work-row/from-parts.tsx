@@ -21,26 +21,27 @@ export default function WorkRowFromParts() {
     <WorkRowRoot className="w-full max-w-xl" status="done" collapsible>
       <WorkRowHeader>
         <WorkRowIcon icon={IconUsers} />
-        <WorkRowTitle title="Pediu ao Revisor de texto para revisar 3 legendas: pediu ajustes">
-          <WorkRowVerb>Pediu ao</WorkRowVerb>{" "}
+        <WorkRowTitle title="Asked the Copy editor to review 3 captions: asked for changes">
+          <WorkRowVerb>Asked</WorkRowVerb>{" "}
           <WorkRowPill>
             <AgentAvatar hue="aurora" size={14} />
-            Revisor de texto
+            Copy editor
           </WorkRowPill>{" "}
-          <WorkRowVerb>para revisar</WorkRowVerb>{" "}
-          <WorkRowObject>3 legendas</WorkRowObject>
+          <WorkRowVerb>to review</WorkRowVerb>{" "}
+          <WorkRowObject>3 captions</WorkRowObject>
         </WorkRowTitle>
         <WorkRowDuration seconds={14} />
-        <WorkRowStatusText tone="warning">pediu ajustes</WorkRowStatusText>
+        <WorkRowStatusText tone="warning">asked for changes</WorkRowStatusText>
       </WorkRowHeader>
       <WorkRowPanel>
         <WorkRowNested>
           <WorkRowLines>
             <p>
-              <b>Legenda 2</b>: trocar “imperdível” por um benefício do sérum.
+              <b>Caption 2</b>: replace “unmissable” with a benefit of the
+              serum.
             </p>
             <p>
-              <b>Legenda 3</b>: a hashtag #lumi saiu da lista da campanha.
+              <b>Caption 3</b>: the #lumi hashtag left the campaign list.
             </p>
           </WorkRowLines>
         </WorkRowNested>

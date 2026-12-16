@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "composer-upload",
       title: "Uploading from the composer",
       description:
-        "Before the message goes, `AudioChip` shows each file: `uploading` with its `progress`, then `ready` with a small waveform and the duration. The jingle failed: Tentar de novo calls `onRetry` and the focus waits on the remove button. Removing a chip is up to your app, which here returns the focus to the composer.",
+        "Before the message goes, `AudioChip` shows each file: `uploading` with its `progress`, then `ready` with a small waveform and the duration. The jingle failed: Try again calls `onRetry` and the focus waits on the remove button. Removing a chip is up to your app, which here returns the focus to the composer.",
     },
     {
       id: "over-limit",
@@ -25,7 +25,7 @@ export const guide: Guide = {
           name: "src",
           type: "string",
           description:
-            "The audio file. Without it, Tocar stays off and says the audio is not available yet.",
+            "The audio file. Without it, Play stays off and says the audio is not available yet.",
         },
         {
           name: "duration",
@@ -49,7 +49,7 @@ export const guide: Guide = {
         {
           name: "transcribing",
           type: "boolean",
-          description: "Shows Transcrevendo… until `transcript` arrives.",
+          description: "Shows Transcribing… until `transcript` arrives.",
         },
         {
           name: "transcriptOpen",
@@ -115,7 +115,7 @@ export const guide: Guide = {
     {
       component: "AudioTimeLink",
       description:
-        'A time the agent quotes in its reply, such as "em 0:18", as a link-like button.',
+        'A time the agent quotes in its reply, such as "at 0:18", as a link-like button.',
       props: [
         {
           name: "seconds",
@@ -160,7 +160,7 @@ export const guide: Guide = {
             {
               name: "failed",
               description:
-                "A red edge and Não enviou, with Tentar de novo when you pass `onRetry`.",
+                "A red edge and Not sent, with Try again when you pass `onRetry`.",
             },
           ],
         },
@@ -194,7 +194,7 @@ export const guide: Guide = {
         {
           name: "onRetry",
           type: "() => void",
-          description: "Adds Tentar de novo when `failed`.",
+          description: "Adds Try again when `failed`.",
         },
       ],
     },
@@ -219,11 +219,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Play is a button named "Tocar áudio" or "Pausar áudio". When the file fails or there is no `src`, it stays in the tab order with `aria-disabled`, and its tooltip says why.',
-    'The waveform is a slider named "Posição no áudio" that reads "0:18 de 0:42". ← and → move 5 seconds, Home and End go to the ends, and Space plays or pauses.',
-    'The speed button reads "Velocidade 1x". The transcript opens from a "Transcrição" button, each passage is a button, and the one playing has `aria-current`.',
-    '`AudioTimeLink` is read as "Ouvir a partir de 0:18". Transcrevendo… is a `status`.',
+    'Play is a button named "Play audio" or "Pause audio". When the file fails or there is no `src`, it stays in the tab order with `aria-disabled`, and its tooltip says why.',
+    'The waveform is a slider named "Audio position" that reads "0:18 of 0:42". ← and → move 5 seconds, Home and End go to the ends, and Space plays or pauses.',
+    'The speed button reads "Speed 1x". The transcript opens from a "Transcript" button, each passage is a button, and the one playing has `aria-current`.',
+    '`AudioTimeLink` is read as "Listen from 0:18". Transcribing… is a `status`.',
     "If the audio fails while in use, the focus on the speed, the bar or a passage moves to the play button.",
-    'In the chip, the upload is a progress bar named "Enviando recado-carla.m4a", and a failure is announced. Above the limit, screen readers hear ", acima do limite de 10 min" after the duration.',
+    'In the chip, the upload is a progress bar named "Sending carla-message.m4a", and a failure is announced. Above the limit, screen readers hear ", over the limit of 10 min" after the duration.',
   ],
 }

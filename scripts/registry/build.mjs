@@ -1,4 +1,4 @@
-// Gera o registry.json a partir de registry/ e roda o `shadcn build`. Com --check, gera numa pasta temporária e compara.
+// Generates registry.json from registry/ and runs `shadcn build`. With --check, generates in a temporary folder and compares.
 import { execFileSync } from "node:child_process"
 import {
   existsSync,
@@ -15,13 +15,13 @@ import { fileURLToPath } from "node:url"
 const ROOT = fileURLToPath(new URL("../..", import.meta.url))
 const NAMESPACE = "@space-ui"
 
-// Cada pasta vira itens do registry; a do chat instala numa subpasta do `ui` do app.
+// Each folder becomes registry items; the chat one installs in a subfolder of the app's `ui`.
 const FOLDERS = [
   { dir: "registry/ui", target: "@ui/" },
   { dir: "registry/ai-chat", target: "@ui/ai-chat/", category: "ai-chat" },
 ]
 
-// O que o app já tem: o CLI não declara React como dependência de um componente.
+// What the app already has: the CLI doesn't declare React as a component dependency.
 const PROVIDED = new Set(["react", "react-dom"])
 
 const SETUP = {
@@ -29,7 +29,7 @@ const SETUP = {
   type: "registry:lib",
   title: "Setup",
   description:
-    "Os tokens da marca, o partClass e o plugin do Vite, com as versões exatas do ui-sdk.",
+    "The brand tokens, partClass and the Vite plugin, with the exact ui-sdk versions.",
   packages: [
     "@ui-sdk/core",
     "@ui-sdk/react",
@@ -83,7 +83,7 @@ const packageName = (specifier) =>
 function importsOf(path) {
   const source = read(path)
   return [
-    ...source.matchAll(/(?<![\w"'$.])(?:from|import)\s*["']([^"']+)["']/g),
+    ...source.matchAll(/(?<![\w"'$.])(?:from|import)\s*["']([^"'\s]+)["']/g),
     ...source.matchAll(/import\(\s*["']([^"']+)["']\s*\)/g),
   ].map((match) => match[1])
 }
@@ -110,7 +110,7 @@ function classify(specifier, folder) {
   const sibling = specifier.match(/^\.\/([\w.-]+)$/)?.[1]
   const ui = specifier.match(/^@\/components\/ui\/([\w-]+)$/)?.[1]
   const lib = specifier.match(/^@\/lib\/([\w-]+)$/)?.[1]
-  // `./dono.parte` é um companheiro: depender dele é depender do item `dono`.
+  // `./owner.part` is a companion: depending on it is depending on the `owner` item.
   if (sibling)
     return { kind: "item", name: sibling.split(".")[0], dir: folder.dir }
   if (ui) return { kind: "item", name: ui, dir: "registry/ui" }
@@ -138,18 +138,16 @@ function itemDependencies(own, folder, itemDirs, errors) {
         if (own.some((f) => itemName(f) === found.name)) continue
         if (itemDirs.get(found.name) === found.dir)
           registryDependencies.add(`${NAMESPACE}/${found.name}`)
-        else errors.push(`${path}: "${specifier}" não é um componente do kit`)
+        else errors.push(`${path}: "${specifier}" is not a kit component`)
       } else if (found.kind === "lib" && !setupLibs.has(found.name)) {
-        errors.push(`${path}: "${specifier}" não está no setup`)
+        errors.push(`${path}: "${specifier}" is not in the setup`)
       } else if (found.kind === "outside") {
         errors.push(
-          `${path}: "${specifier}" sai do contrato (@/lib, @/components/ui ou ./irmão)`,
+          `${path}: "${specifier}" breaks the contract (@/lib, @/components/ui or ./sibling)`,
         )
       } else if (found.kind === "package") {
         if (!declared.has(found.pkg))
-          errors.push(
-            `${path}: "${found.pkg}" não está em registry/package.json`,
-          )
+          errors.push(`${path}: "${found.pkg}" is not in registry/package.json`)
         dependencies.add(found.pkg)
       }
     }
@@ -165,7 +163,7 @@ function uiItems(errors) {
     const name = itemName(file)
     if (itemDirs.has(name))
       errors.push(
-        `${dir}/${file}: o nome "${name}" já existe em ${itemDirs.get(name)}`,
+        `${dir}/${file}: the name "${name}" already exists in ${itemDirs.get(name)}`,
       )
     itemDirs.set(name, dir)
   }
@@ -201,7 +199,7 @@ function uiItems(errors) {
 function setupItem(errors) {
   const versions = catalog()
   const dependencies = SETUP.packages.map((pkg) => {
-    if (!versions[pkg]) errors.push(`setup: "${pkg}" não está no catálogo`)
+    if (!versions[pkg]) errors.push(`setup: "${pkg}" is not in the catalog`)
     return `${pkg}@${versions[pkg]}`
   })
   const { packages: _, ...item } = SETUP
@@ -213,7 +211,7 @@ function generate() {
   const items = [setupItem(errors), ...uiItems(errors)]
   for (const item of items)
     for (const file of item.files)
-      if (!file.target) errors.push(`${file.path}: sem target`)
+      if (!file.target) errors.push(`${file.path}: no target`)
   if (errors.length) {
     console.error(errors.join("\n"))
     process.exit(1)
@@ -262,11 +260,11 @@ function check() {
     }
     if (stale.length) {
       console.error(
-        `O registry está desatualizado (rode \`just registry\`):\n${stale.join("\n")}`,
+        `The registry is out of date (run \`just registry\`):\n${stale.join("\n")}`,
       )
       process.exit(1)
     }
-    console.log("[check-registry] registry.json e public/r em dia")
+    console.log("[check-registry] registry.json and public/r are up to date")
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
@@ -276,5 +274,5 @@ if (process.argv.includes("--check")) check()
 else {
   rmSync(join(ROOT, "public/r"), { recursive: true, force: true })
   build(ROOT)
-  console.log("[registry] registry.json e public/r gerados")
+  console.log("[registry] registry.json and public/r generated")
 }

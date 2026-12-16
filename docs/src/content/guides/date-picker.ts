@@ -60,9 +60,9 @@ export const guide: Guide = {
         {
           name: "locale",
           type: "string",
-          default: '"pt-BR"',
+          default: '"en-US"',
           description:
-            'The language of the input format, the hint and the month and day names. The kit sets Brazilian Portuguese; pass `"en-US"` for month-first dates.',
+            'The language of the input format, the hint and the month and day names. Pass `"pt-BR"` for day-first dates.',
         },
         {
           name: "min",
@@ -183,7 +183,7 @@ export const guide: Guide = {
     {
       component: "DatePickerTrigger",
       description:
-        "The button that opens the calendar, with a calendar icon. Its default name is “Escolher data” (“Escolher datas” in range mode), followed by the chosen date, as the kit's default labels are in Portuguese. Pass `aria-label` to name it in your app's language.",
+        "The button that opens the calendar, with a calendar icon. Its default name is “Choose date” (“Choose dates” in range mode), followed by the chosen date. Pass `aria-label` to name it in your app's language.",
       props: [
         {
           name: "children",
@@ -317,7 +317,7 @@ export const guide: Guide = {
     'Follows the WAI-ARIA date picker dialog: a plain text input, a button with `aria-haspopup="dialog"`, and a dialog that holds a grid of days.',
     "Opening moves focus to the chosen date, else today, and the arrow keys move between days. Alt+Down Arrow opens it from the input. Picking a day or Escape closes it and returns focus where it opened from: the trigger, or the input.",
     "Label the input with a `FieldLabel` or `aria-label`; `DatePickerHint` describes it. Text that isn't a date sets `aria-invalid` and keeps the previous value.",
-    "Day names come from `locale`, but some labels are fixed in Portuguese: the trigger and the popup are named “Escolher data” (the trigger adds the chosen date, read in `locale`), and the month arrows “Mês anterior” and “Próximo mês”. Pass `aria-label` to the trigger and the popup, and change the arrows in `date-picker.tsx`, to match your app.",
+    "Day names come from `locale`, but some labels are fixed in English: the trigger and the popup are named “Choose date” (the trigger adds the chosen date, read in `locale`), and the month arrows “Previous month” and “Next month”. Pass `aria-label` to the trigger and the popup, and change the arrows in `date-picker.tsx`, to match your app.",
     "Today has `aria-current` and a dot or a ring, and unavailable days stay focusable and are struck through, so neither depends on color alone.",
     "The popup animation turns off with reduced motion.",
   ],

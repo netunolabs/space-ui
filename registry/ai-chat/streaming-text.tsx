@@ -5,17 +5,17 @@ import * as React from "react"
 import { prefersReducedMotion } from "./chat-hooks"
 
 type MarkdownChunk = {
-  /** Onde o bloco começa no texto: não muda enquanto o texto cresce, e serve de chave. */
+  /** Where the block starts in the text: it doesn't change while the text grows, and serves as the key. */
   offset: number
   markdown: string
 }
 
 type MarkdownSplit = {
-  /** Os blocos que já passaram de uma fronteira segura: não mudam mais. */
+  /** The blocks past a safe boundary: they don't change anymore. */
   settled: MarkdownChunk[]
-  /** O bloco que ainda está chegando. */
+  /** The block that is still arriving. */
   tail: MarkdownChunk
-  /** A cauda está dentro de uma cerca de código aberta. */
+  /** The tail is inside an open code fence. */
   fenced: boolean
 }
 
@@ -38,8 +38,8 @@ function nextFence(fence: string, marker: string | undefined) {
   return closes ? "" : fence
 }
 
-/* Só as linhas completas contam. Lista seguida de linha em branco espera a próxima: item do
-   mesmo marcador ou linha recuada a continuam. */
+/* Only complete lines count. A list followed by a blank line waits for the next one: an item with
+   the same marker or an indented line continues it. */
 function scanBlocks(text: string): MarkdownSplit {
   const settled: MarkdownChunk[] = []
   const lines = text.split("\n")
@@ -84,7 +84,7 @@ function scanBlocks(text: string): MarkdownSplit {
   }
 }
 
-/* Link de referência e nota de rodapé resolvem no documento inteiro: com eles, não corta. */
+/* Reference links and footnotes resolve across the whole document: with them, it doesn't split. */
 function splitMarkdown(text: string): MarkdownSplit {
   const split = scanBlocks(text)
   if (!DEFINITION.test(text)) return split
@@ -100,7 +100,7 @@ const SPACE = /\s/
 
 type OpenMark = { token: string; index: number }
 
-/* `_` no meio da palavra (meta_api) não conta. */
+/* `_` in the middle of a word (meta_api) doesn't count. */
 function skipMark(text: string, token: string, index: number) {
   if (text[index - 1] === "\\") return true
   return (
@@ -110,7 +110,7 @@ function skipMark(text: string, token: string, index: number) {
   )
 }
 
-/* Seguido de espaço, `*` e `_` não abrem ênfase (2 * 3, item de lista); no fim do texto, ainda podem. */
+/* Followed by a space, `*` and `_` don't open emphasis (2 * 3, a list item); at the end of the text, they still can. */
 const opens = (text: string, token: string, index: number) =>
   token[0] === "`" || !SPACE.test(text[index + token.length] ?? "")
 
@@ -131,7 +131,7 @@ function openMarks(text: string) {
   return stack
 }
 
-/* Fecha do último aberto para o primeiro; um marcador sem nada depois some. */
+/* Closes from the last opened to the first; a marker with nothing after it goes away. */
 function closeMarks(text: string) {
   let out = text
   for (const { token, index } of openMarks(text).reverse()) {
@@ -157,7 +157,7 @@ function delimiterRow(columns: number, partial = "") {
   return `| ${row.join(" | ")} |`
 }
 
-/* Uma tabela que só tem o cabeçalho, ou a linha de traços pela metade, ganha a linha inteira. */
+/* A table with only the header, or with half of the dashes row, gets the whole row. */
 function closeTable(text: string) {
   const lines = text.split("\n")
   let start = lines.length
@@ -174,8 +174,8 @@ function closeTable(text: string) {
   return lines.join("\n")
 }
 
-/* Fecha negrito, itálico e código, e o link pela metade vira texto. Numa cerca de código
-   aberta, a cauda fica como está. */
+/* Closes bold, italic and code, and a half link becomes text. In an open code fence,
+   the tail stays as it is. */
 function repairMarkdown(tail: string) {
   if (splitMarkdown(tail).fenced) return tail
   const text = tail
@@ -190,7 +190,7 @@ type RenderMarkdown = (markdown: string) => React.ReactNode
 
 type MarkdownBlockProps = { markdown: string; render: RenderMarkdown }
 
-/* Compara só o texto: um `renderMarkdown` novo a cada render não repinta o que já assentou. */
+/* Compares only the text: a new `renderMarkdown` on each render doesn't repaint what has settled. */
 const MarkdownBlock = React.memo(
   function MarkdownBlock({ markdown, render }: MarkdownBlockProps) {
     return render(markdown)
@@ -199,18 +199,18 @@ const MarkdownBlock = React.memo(
 )
 
 type StreamingTextProps = {
-  /** O markdown que chegou até agora. */
+  /** The markdown that has arrived so far. */
   text: string
-  /** Enquanto chega, a cauda é consertada antes de aparecer. */
+  /** While it arrives, the tail is repaired before it shows. */
   streaming?: boolean
-  /** A resposta parou no meio (parada, queda, histórico): a cauda segue consertada. Sem ele, a resposta completa vai como está. */
+  /** The reply stopped midway (stopped, dropped, history): the tail stays repaired. Without it, a complete reply goes as it is. */
   stopped?: boolean
-  /** O renderizador do app, como `(md) => <ReactMarkdown components={…}>{md}</ReactMarkdown>`. */
+  /** The app's renderer, such as `(md) => <ReactMarkdown components={…}>{md}</ReactMarkdown>`. */
   renderMarkdown: RenderMarkdown
 }
 
-/* Sem embrulho e sem região viva: vai dentro do ChatProse da mensagem, e a seleção não se
-   perde, porque o bloco assentado não renderiza de novo. */
+/* No wrapper and no live region: it goes inside the message's ChatProse, and the selection
+   survives, because a settled block doesn't render again. */
 function StreamingText({
   text,
   streaming = false,
@@ -245,8 +245,8 @@ const UP_KEYS = new Set(["ArrowUp", "PageUp", "Home"])
 
 type FollowState = { pinned: boolean; auto: boolean; touchY?: number }
 
-/* Rolar para cima solta antes do evento de scroll: um texto que chega no meio não puxa de volta.
-   No toque, só o dedo descendo rola para cima. */
+/* Scrolling up lets go before the scroll event: text that arrives in between doesn't pull back.
+   On touch, only a finger moving down scrolls up. */
 function upward(event: Event, state: FollowState) {
   if (event instanceof WheelEvent) return event.deltaY < 0
   if (event instanceof KeyboardEvent) return UP_KEYS.has(event.key)
@@ -298,8 +298,8 @@ function watchEnd(
   }
 }
 
-/* `ref` vai no elemento que rola. A coluna da conversa tem a própria; esta serve a uma
-   vista solta, como um painel ou uma prévia. */
+/* `ref` goes on the element that scrolls. The conversation column has its own; this one is for
+   a standalone view, such as a panel or a preview. */
 function useFollowEnd<T extends HTMLElement>(enabled = true) {
   const [node, setNode] = React.useState<T | null>(null)
   const [pinned, setPinned] = React.useState(true)

@@ -12,8 +12,8 @@ import { partClass } from "@/lib/part-class"
 
 import { Kbd } from "./kbd"
 
-/* O conteúdo fica no DOM desde o início e dá nome a um gatilho sem texto; num
-   gatilho com texto, ele descreve. */
+/* The content is in the DOM from the start and names a trigger without text; on a
+   trigger with text, it describes it. */
 
 function Tooltip({
   delay = 300,

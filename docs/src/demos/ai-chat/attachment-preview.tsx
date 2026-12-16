@@ -12,25 +12,25 @@ import { SendButton } from "@/components/ui/ai-chat/send-button"
 
 const attached: ComposerAttachment[] = [
   {
-    id: "vitrine",
-    name: "kit-natal-vitrine.jpg",
+    id: "window-display",
+    name: "holiday-kit-window.jpg",
     kind: "image",
     src: "/scenery/pink-terraces.jpg",
   },
   {
-    id: "mesa",
-    name: "kit-natal-mesa.jpg",
+    id: "table",
+    name: "holiday-kit-table.jpg",
     kind: "image",
     src: "/scenery/calm-sea.jpg",
     uploading: true,
   },
-  { id: "guia", name: "guia-da-marca-2026.pdf", kind: "file" },
+  { id: "guide", name: "brand-guide-2026.pdf", kind: "file" },
 ]
 
 export default function AttachmentPreviewDemo() {
   const [items, setItems] = useState(attached)
   const [draft, setDraft] = useState(
-    "Usa essas fotos no carrossel e segue o guia da marca",
+    "Use these photos in the carousel and follow the brand guide",
   )
   const [viewing, setViewing] = useState<string | null>(null)
   const nextId = useRef(0)
@@ -47,7 +47,7 @@ export default function AttachmentPreviewDemo() {
 
   const toAttachment = (file: File): ComposerAttachment => {
     nextId.current += 1
-    const id = `anexo-${nextId.current}`
+    const id = `attachment-${nextId.current}`
     if (fileKind(file) !== "image") return { id, name: file.name, kind: "file" }
     const src = URL.createObjectURL(file)
     previews.current.add(src)
@@ -74,8 +74,8 @@ export default function AttachmentPreviewDemo() {
     <>
       <Composer
         className="w-full max-w-2xl"
-        label="Mensagem para Mídia paga"
-        placeholder="Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something. Use @ to mention campaigns and posts"
         value={draft}
         onValueChange={setDraft}
         canSubmit={!uploading && (draft.trim() !== "" || items.length > 0)}
@@ -105,7 +105,7 @@ export default function AttachmentPreviewDemo() {
           id: photo.id,
           src: photo.src,
           name: photo.name,
-          alt: `Foto anexada ${photo.name}`,
+          alt: `Attached photo ${photo.name}`,
         }))}
         index={Math.max(
           0,

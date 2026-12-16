@@ -35,7 +35,7 @@ type ModelOption = {
   value: string
   name: string
   description?: string
-  /** Fora do plano: a linha fica a 50% e a dica diz o motivo ("Disponível no plano Pro"). */
+  /** Not in the plan: the row goes to 50% and the tooltip says why ("Available on the Pro plan"). */
   disabledReason?: string
 }
 
@@ -44,15 +44,15 @@ type ModelEffort = "fast" | "medium" | "deep"
 type ModelPickerStatus = "ready" | "loading" | "error"
 
 const efforts: { value: ModelEffort; label: string }[] = [
-  { value: "fast", label: "Rápido" },
-  { value: "medium", label: "Médio" },
-  { value: "deep", label: "Profundo" },
+  { value: "fast", label: "Fast" },
+  { value: "medium", label: "Medium" },
+  { value: "deep", label: "Deep" },
 ]
 
 const effortLabel = (effort: ModelEffort) =>
   efforts.find((option) => option.value === effort)?.label ?? ""
 
-/* A busca filtra só a lista principal e aparece quando ela passa de 6 modelos; ignora acentos. */
+/* The search filters only the main list and shows up past 6 models; it ignores accents. */
 const SEARCH_FROM = 7
 const fold = (text: string) =>
   text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
@@ -132,14 +132,14 @@ function ModelList({
 const sectionLabel =
   "px-2 pt-1.5 pb-1 text-xs font-medium text-muted-foreground"
 
-/* Na folha do celular, o rótulo "Modelo" vira o título dela. */
+/* In the phone sheet, the "Model" label becomes its title. */
 const title = cn(
   sectionLabel,
   "in-data-[presentation=sheet]:px-3 in-data-[presentation=sheet]:pt-1 in-data-[presentation=sheet]:pb-2 in-data-[presentation=sheet]:text-base in-data-[presentation=sheet]:font-semibold in-data-[presentation=sheet]:text-foreground",
 )
 
 type MoreModelsProps = Omit<ModelListProps, "label" | "controller"> & {
-  /** Sem resultado na busca, o gatilho é o link da mensagem e a lista abre ao lado dela. */
+  /** With no search result, the trigger is the link in the message and the list opens next to it. */
   link?: boolean
   anchor?: Element | null
 }
@@ -157,7 +157,7 @@ function MoreModels({ models, value, onPick, link, anchor }: MoreModelsProps) {
           if (event.key === "ArrowRight") event.currentTarget.click()
         }}
       >
-        Mais modelos
+        More models
         {!link && (
           <IconChevronRight
             aria-hidden="true"
@@ -176,7 +176,7 @@ function MoreModels({ models, value, onPick, link, anchor }: MoreModelsProps) {
           models={models}
           value={value}
           onPick={onPick}
-          label="Mais modelos"
+          label="More models"
         />
       </PopoverContent>
     </Popover>
@@ -185,8 +185,8 @@ function MoreModels({ models, value, onPick, link, anchor }: MoreModelsProps) {
 
 function resultsSpoken(query: string, count: number) {
   if (!query.trim()) return ""
-  if (count === 0) return "Nada encontrado"
-  return formatCount(count, "modelo", "modelos")
+  if (count === 0) return "Nothing found"
+  return formatCount(count, "model", "models")
 }
 
 type SearchProps = {
@@ -197,7 +197,7 @@ type SearchProps = {
   onEnterList: () => void
 }
 
-/* Enter escolhe o primeiro resultado e ↓ entra na lista; o Enter nunca chega ao form do composer. */
+/* Enter picks the first result and ↓ moves into the list; Enter never reaches the composer's form. */
 function ModelSearch({
   query,
   onQueryChange,
@@ -213,11 +213,11 @@ function ModelSearch({
           aria-hidden="true"
           className="size-3.5 text-faint-foreground"
         />
-        <span className="sr-only">Buscar modelo</span>
+        <span className="sr-only">Search models</span>
         <input
           type="search"
           value={query}
-          placeholder="Buscar modelo"
+          placeholder="Search models"
           onChange={(event) => onQueryChange(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
@@ -257,7 +257,7 @@ function ModelChooser({ models, moreModels, value, onPick }: ChooserProps) {
   const more = moreModels.length > 0
   return (
     <>
-      <div className={cn(title, "sticky top-0 bg-popover")}>Modelo</div>
+      <div className={cn(title, "sticky top-0 bg-popover")}>Model</div>
       {models.length >= SEARCH_FROM && (
         <ModelSearch
           query={query}
@@ -272,9 +272,9 @@ function ModelChooser({ models, moreModels, value, onPick }: ChooserProps) {
           ref={setNote}
           className="px-2 pt-3 pb-3.5 text-center text-[13px] text-muted-foreground"
         >
-          Nada encontrado para “{query.trim()}”.
+          Nothing found for “{query.trim()}”.
           {more && <br />}
-          {more && "Veja em "}
+          {more && "See it in "}
           {more && (
             <MoreModels
               link
@@ -291,7 +291,7 @@ function ModelChooser({ models, moreModels, value, onPick }: ChooserProps) {
           models={shown}
           value={value}
           onPick={onPick}
-          label="Modelo"
+          label="Model"
           controller={list}
         />
       )}
@@ -312,10 +312,10 @@ const skeletonRows = [
 function ModelSkeleton() {
   return (
     <>
-      <div className={title}>Modelo</div>
+      <div className={title}>Model</div>
       <div
         role="status"
-        aria-label="Carregando modelos"
+        aria-label="Loading models"
         className="grid gap-0.5 py-0.5"
       >
         {skeletonRows.map(([name, line]) => (
@@ -338,7 +338,7 @@ type ModelErrorProps = {
 function ModelError({ errorDetails, onRetry, retryRef }: ModelErrorProps) {
   return (
     <div className="grid justify-items-start gap-1 p-2 text-[13px] text-muted-foreground">
-      <p>Não deu para carregar os modelos.</p>
+      <p>The models couldn't load.</p>
       {onRetry && (
         <button
           ref={retryRef}
@@ -346,12 +346,12 @@ function ModelError({ errorDetails, onRetry, retryRef }: ModelErrorProps) {
           onClick={onRetry}
           className={linkButton}
         >
-          Tentar de novo
+          Try again
         </button>
       )}
       {errorDetails && (
         <details className="mt-1 text-xs text-faint-foreground">
-          <summary className="w-fit cursor-default">Detalhes</summary>
+          <summary className="w-fit cursor-default">Details</summary>
           <p className="mt-1">{errorDetails}</p>
         </details>
       )}
@@ -365,9 +365,9 @@ function EffortControl({ value, onChange }: EffortProps) {
   return (
     <>
       <div className="-mx-1 my-1 h-px bg-border" />
-      <div className={sectionLabel}>Raciocínio</div>
+      <div className={sectionLabel}>Reasoning</div>
       <SegmentedControl<ModelEffort>
-        aria-label="Raciocínio"
+        aria-label="Reasoning"
         value={value}
         onValueChange={(next) => next && onChange(next)}
         size="compact"

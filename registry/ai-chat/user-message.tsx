@@ -37,12 +37,12 @@ type Delivery = "sent" | "sending" | "failed" | "queued"
 const smallIcon = "size-3 [&>svg]:size-3"
 
 const workLabels: Record<WorkStatus, string> = {
-  sent: "Enviada durante o trabalho",
-  joining: "Entrando no trabalho…",
-  rejected: "Não entrou no trabalho",
+  sent: "Sent during the work",
+  joining: "Joining the work…",
+  rejected: "Didn't join the work",
 }
 
-/* A linha é a própria região: a troca de "Entrando no trabalho…" para "Não entrou" é anunciada. */
+/* The row is the region itself: the change from "Joining the work…" to "Didn't join" is announced. */
 function WorkLabel({ status }: { status: WorkStatus }) {
   return (
     <span
@@ -78,7 +78,7 @@ function DeliveryNote({
     return (
       <p className="mt-1 flex items-center gap-1 text-xs text-status-danger-text">
         <IconBox icon={IconAlertCircle} tone="inherit" className={smallIcon} />
-        Não enviada ·
+        Not sent ·
         <button
           ref={retryRef}
           type="button"
@@ -88,7 +88,7 @@ function DeliveryNote({
             "font-medium text-current decoration-current/35",
           )}
         >
-          Tentar de novo
+          Try again
         </button>
       </p>
     )
@@ -96,13 +96,13 @@ function DeliveryNote({
     return (
       <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
         <IconBox icon={IconClock} tone="inherit" className={smallIcon} />
-        Na fila · sai quando a conexão voltar
+        Queued · goes out when the connection is back
       </p>
     )
   return null
 }
 
-/* Ao fechar o editor, o foco volta ao "Editar" se ficou sem lugar (o editor saiu do DOM). */
+/* When the editor closes, focus returns to "Edit" if it has nowhere to go (the editor left the DOM). */
 function useFocusAfterEdit(row: HTMLElement | null, editing: boolean) {
   useChange(editing, (open) => {
     const active = document.activeElement
@@ -121,7 +121,7 @@ function focusableUntilBlur(element: HTMLElement | null) {
   return element
 }
 
-/* O "Tentar de novo" sai ao reenviar: o foco fica na mensagem e volta ao botão se falhar de novo. */
+/* "Try again" goes away on resend: focus stays on the message and returns to the button if it fails again. */
 function useFocusAfterRetry(
   row: HTMLElement | null,
   delivery: Delivery,
@@ -143,30 +143,30 @@ function useFocusAfterRetry(
   return { retryRef, onRetry }
 }
 
-/* O envio otimista só esmaece se passar de 1 s: o rápido não pisca. */
+/* The optimistic send only fades after 1 s: a fast one doesn't flicker. */
 const SLOW_SEND_MS = 1000
 
 const bubble =
   "rounded-xl border bg-surface-recessed px-3.5 py-2.5 text-sm leading-[22px] font-normal whitespace-pre-wrap text-foreground [overflow-wrap:anywhere] transition-opacity duration-150 reduced-motion:transition-none"
 
 type UserMessageProps = Omit<React.ComponentProps<"article">, "children"> & {
-  /** O texto como foi enviado. */
+  /** The text as it was sent. */
   text?: string
-  /** O conteúdo rico do balão, como as pílulas de menção. Sem ele, o balão mostra o `text`. */
+  /** The rich content of the bubble, such as mention pills. Without it, the bubble shows `text`. */
   children?: React.ReactNode
   attachments?: React.ReactNode
-  /** Mandada com o agente trabalhando: a linha acima do balão diz se entrou no trabalho. */
+  /** Sent while the agent works: the line above the bubble says whether it joined the work. */
   workStatus?: WorkStatus
   delivery?: Delivery
   onRetrySend?: () => void
-  /** A barra de ações, como `<UserMessageActions />`. Só aparece depois de enviada; antes, o espaço dela fica reservado. */
+  /** The action bar, such as `<UserMessageActions />`. It only shows once sent; until then its space is kept. */
   actions?: React.ReactNode
-  /** O seletor de versões de uma mensagem editada, acima do balão. */
+  /** The version switcher of an edited message, above the bubble. */
   versions?: React.ReactNode
-  /** Troca o balão e a barra pelo `editor` (o `<MessageEditor />`). */
+  /** Replaces the bubble and the bar with the `editor` (the `<MessageEditor />`). */
   editing?: boolean
   editor?: React.ReactNode
-  /** O nível do título "Você disse" na hierarquia da página do app; padrão 4. */
+  /** The level of the "You said" heading in the app page's outline; defaults to 4. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
 }
 
@@ -190,7 +190,7 @@ function UserMessage({
   const [row, setRow] = React.useState<HTMLElement | null>(null)
   const rowRef = useMergedRef(setRow, ref)
   const slow = useDelayed(delivery === "sending", SLOW_SEND_MS)
-  /* O editor sai do DOM ao reenviar: ele anuncia o sucesso pela região da mensagem, que fica. */
+  /* The editor leaves the DOM on resend: it announces success through the message's region, which stays. */
   const { announce, region } = useAnnouncer("user-message-announcer")
   useFocusAfterEdit(row, editing)
   const retry = useFocusAfterRetry(row, delivery, onRetrySend)
@@ -209,7 +209,7 @@ function UserMessage({
       }}
       {...props}
     >
-      <Heading className="sr-only">Você disse</Heading>
+      <Heading className="sr-only">You said</Heading>
       {editing ? (
         <AnnouncerContext value={announce}>{editor}</AnnouncerContext>
       ) : (
@@ -228,7 +228,9 @@ function UserMessage({
             bodyClassName={cn(bubble, faded && "opacity-60")}
           >
             {content || (
-              <span className="text-muted-foreground">Enviou anexos</span>
+              <span className="text-muted-foreground">
+                You sent attachments
+              </span>
             )}
           </LongMessage>
           {attachments && (
@@ -237,7 +239,7 @@ function UserMessage({
             </div>
           )}
           <div aria-live="polite" data-clipboard-ignore="">
-            {slow && <span className="sr-only">Enviando</span>}
+            {slow && <span className="sr-only">Sending</span>}
             <DeliveryNote
               delivery={delivery}
               onRetrySend={retry.onRetry}
@@ -256,14 +258,14 @@ function UserMessage({
 
 type UserMessageActionsProps = Omit<MessageActionsProps, "side" | "children"> &
   Pick<MessageMoreMenuProps, "link" | "onQuote" | "plainText"> & {
-    /** O que o "Copiar" leva. */
+    /** What "Copy" takes. */
     text: string | (() => string)
     onEdit?: () => void
-    /** Bloqueia o "Editar" com o motivo: "Depois desta mensagem o agente publicou um post". */
+    /** Locks "Edit" with the reason: "After this message the agent published a post". */
     editDisabledReason?: string
   }
 
-/* A ordem da pessoa: hora, copiar, editar e mais, encostados à direita. */
+/* The order of the person's bar: time, copy, edit and more, aligned to the right. */
 function UserMessageActions({
   text,
   onEdit,
@@ -287,7 +289,7 @@ function UserMessageActions({
       <CopyAction size="xs" side="bottom" text={text} />
       {(onEdit || editDisabledReason !== undefined) && (
         <MessageAction
-          label="Editar"
+          label="Edit"
           icon={IconPencil}
           data-action="edit"
           disabledReason={editDisabledReason}

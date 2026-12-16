@@ -15,7 +15,7 @@ type InitialScroll = "end" | "top" | "anchor" | number
 type ScrollPosition = { scrollTop: number; pinned: boolean }
 
 type ScrollToBottomOptions = {
-  /** Com `false`, rola sem tirar o foco de onde está, como o composer depois de enviar. */
+  /** With `false`, it scrolls without moving focus from where it is, such as the composer after sending. */
   focus?: boolean
 }
 
@@ -42,8 +42,8 @@ function hasRows(list: HTMLElement) {
   )
 }
 
-/* A âncora é a primeira linha que começa dentro da vista: se algo acima dela cresce, a
-   rolagem compensa. A busca binária evita medir a conversa inteira. */
+/* The anchor is the first row that starts inside the view: if something above it grows,
+   scrolling makes up for it. Binary search avoids measuring every row. */
 function findAnchor(viewport: HTMLElement, list: HTMLElement) {
   const top = viewport.getBoundingClientRect().top
   const rows = list.children
@@ -81,7 +81,7 @@ function keepAnchor(viewport: HTMLElement, anchor: Anchor | undefined) {
   if (Math.abs(delta) > 0.5) viewport.scrollTop += delta
 }
 
-/* A linha que abre ou fecha fica parada pela borda de cima; com o topo dela acima da vista, pela de baixo. */
+/* The row that opens or closes holds still by its top edge; with its top above the view, by the bottom one. */
 function rowAnchor(viewport: HTMLElement, list: HTMLElement, target: Element) {
   const row = Array.from(list.children).find((child) => child.contains(target))
   if (!row) return undefined
@@ -121,7 +121,7 @@ function countAppended(records: MutationRecord[], anchor?: Element) {
   return added
 }
 
-/* A página antiga chega como linhas novas antes da âncora; o que cresce embaixo ou muda de altura não conta. */
+/* The older page arrives as new rows before the anchor; what grows below or changes height does not count. */
 function addedAbove(records: MutationRecord[], anchor?: Element) {
   return records.some((record) =>
     Array.from(record.addedNodes).some(
@@ -138,18 +138,18 @@ function addedAbove(records: MutationRecord[], anchor?: Element) {
 type ScrollState = {
   pinned: boolean
   auto: boolean
-  /** Trava do `onLoadOlder`: cai quando a página chega acima da âncora ou quando `loadingOlder` volta a `false`. */
+  /** Lock for `onLoadOlder`: released when the page arrives above the anchor or when `loadingOlder` goes back to `false`. */
   older: boolean
   anchor: Anchor | undefined
-  /** A linha aberta ou fechada pela pessoa, que segura a posição até `holdUntil`. */
+  /** The row the person opened or closed, which holds the position until `holdUntil`. */
   held: Anchor | undefined
   top: number
   holdUntil: number
-  /** Houve gesto da pessoa desde a última parada: só ele mostra a barra e chama `onScrollSettle`. */
+  /** The person has made a gesture since the last stop: only that shows the scrollbar and calls `onScrollSettle`. */
   user: boolean
-  /** A volta ao fim pelo botão ou Alt+End também chama `onScrollSettle` quando para, sem mostrar a barra. */
+  /** Going back to the end with the button or Alt+End also calls `onScrollSettle` when it stops, without showing the scrollbar. */
   jump: boolean
-  /** O pouso inicial já achou linhas, ou a pessoa já mexeu: a primeira página não pousa de novo. */
+  /** The first landing already found rows, or the person already moved: the first page does not land again. */
   landed: boolean
 }
 
@@ -172,8 +172,8 @@ const holding = (s: ScrollState) => performance.now() < s.holdUntil
 
 const anchorOf = (s: ScrollState) => (holding(s) && s.held) || s.anchor
 
-/* `data-scrolling` sai 600ms depois da última rolagem da pessoa. Abrir uma linha
-   (`aria-expanded`) segura a âncora mesmo presa ao fim. */
+/* `data-scrolling` leaves 600ms after the person's last scroll. Opening a row
+   (`aria-expanded`) holds the anchor even when pinned to the end. */
 function watch(
   viewport: HTMLElement,
   list: HTMLElement,
@@ -182,12 +182,12 @@ function watch(
 ) {
   let settle = 0
   const onScroll = () => {
-    // Um evento sem movimento novo vem de antes de uma mudança de layout: compensa antes de medir.
+    // An event without new movement comes from before a layout change: it compensates before measuring.
     if (!s.pinned && !s.auto && viewport.scrollTop === s.top)
       keepAnchor(viewport, anchorOf(s))
     const atEnd = distanceToEnd(viewport) <= PIN_DISTANCE
     if (atEnd) s.auto = false
-    // Presa, a rolagem que não subiu é o conteúdo crescendo embaixo: segue o fim. Na volta suave, não, senão o salto a corta.
+    // When pinned, a scroll that did not go up is content growing below: follow the end. Not on the smooth return, or the jump cuts it.
     if (s.pinned && !s.auto && !atEnd && viewport.scrollTop >= s.top)
       viewport.scrollTop = viewport.scrollHeight
     else if (!s.auto) hooks.setPinned(atEnd)
@@ -216,7 +216,7 @@ function watch(
   const onMutate = (records: MutationRecord[]) => {
     if (s.older && addedAbove(records, s.anchor?.el)) {
       s.older = false
-      // Compensa já: uma rolagem neste quadro mediria o topo antes do ResizeObserver e pediria outra página.
+      // Compensates right away: a scroll in this frame would measure the top before the ResizeObserver and ask for another page.
       if (!s.pinned && !s.auto) keepAnchor(viewport, anchorOf(s))
     }
     if (s.pinned || s.auto) return
@@ -262,8 +262,8 @@ function useLatest<T>(value: T) {
   return ref
 }
 
-/* Presa ao fim enquanto está a 4px dele; rolar para cima solta. `auto` é a volta animada
-   ao fim, que não solta no meio do caminho. */
+/* Pinned to the end while within 4px of it; scrolling up lets go. `auto` is the animated return
+   to the end, which does not let go midway. */
 function useConversationScroll(options: ScrollOptions) {
   const latest = useLatest(options)
   const viewportRef = React.useRef<HTMLDivElement>(null)
@@ -335,7 +335,7 @@ function useConversationScroll(options: ScrollOptions) {
     const viewport = viewportRef.current
     const s = state.current
     if (!options.loadingOlder) s.older = false
-    // A página antiga chega antes do ResizeObserver: compensa a rolagem antes de medir a distância ao topo.
+    // The older page arrives before the ResizeObserver: it compensates the scroll before measuring the distance to the top.
     if (viewport && !s.pinned && !s.auto) keepAnchor(viewport, anchorOf(s))
     loadOlder()
   }, [options.loadingOlder, options.hasOlder, loadOlder])
@@ -356,7 +356,7 @@ function useConversationScroll(options: ScrollOptions) {
     [setPinned],
   )
 
-  /* End no log focado faz o mesmo que o botão: volta ao fim e prende de novo. */
+  /* End in the focused log does the same as the button: goes back to the end and pins it again. */
   const onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     const plain = !(
       event.altKey ||

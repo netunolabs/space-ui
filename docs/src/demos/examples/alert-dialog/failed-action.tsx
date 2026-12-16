@@ -34,11 +34,11 @@ export default function AlertDialogFailedAction() {
         onOpenChange={(open) => open && setError("")}
       >
         <AlertDialogTrigger className={buttonVariants({ variant: "outline" })}>
-          Disconnect @studio.mar
+          Disconnect @studio.mars
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Disconnect @studio.mar?</AlertDialogTitle>
+            <AlertDialogTitle>Disconnect @studio.mars?</AlertDialogTitle>
             <AlertDialogDescription>
               Posts scheduled for this account go back to drafts until you
               connect it again.

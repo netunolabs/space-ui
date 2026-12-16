@@ -22,14 +22,14 @@ import { formatNumber } from "./chat-format"
 import { RequestNote } from "./request-frame"
 
 type BudgetLimit = {
-  /** O teto mensal da conta, em reais. */
+  /** The account's monthly limit, in dollars. */
   monthly: number
-  /** Quanto do teto fica usado com a proposta: a partir de 90, o aviso fica amarelo. */
+  /** How much of the limit the proposal uses: from 90 on, the note turns amber. */
   usedPercent: number
 }
 
 type BudgetOverLimit = {
-  /** Quem aprova acima do limite da pessoa: "Ana Ribeiro" vira "Pedir aprovação a Ana". */
+  /** Who approves above the person's limit: "Ana Ribeiro" becomes "Ask Ana for approval". */
   approver: string
   message: React.ReactNode
 }
@@ -42,8 +42,8 @@ function partialNote(lines: BudgetLine[], values: BudgetValues) {
   if (gap === 0) return undefined
   const failed = lines.filter((line) => line.result === "failed")
   const cuts = failed.every((line) => proposedOf(line, values) < line.current)
-  const side = gap > 0 ? "acima" : "abaixo"
-  return `Até ${cuts ? "o corte" : "o resto"} entrar, o total fica ${money(Math.abs(gap))} ${side} do planejado.`
+  const side = gap > 0 ? "above" : "below"
+  return `Until ${cuts ? "the cut" : "the rest"} goes in, the total stays ${money(Math.abs(gap))} ${side} the plan.`
 }
 
 type BudgetNotesProps = {
@@ -85,8 +85,8 @@ function BudgetNotes({ limit, effect, overLimit, ...props }: BudgetNotesProps) {
         tone={high ? "warning" : "muted"}
       >
         {high
-          ? `Limite mensal de ${monthly}: vai a ${used} usado`
-          : `Dentro do limite mensal de ${monthly} (usado ${used})`}
+          ? `Monthly limit of ${monthly}: goes to ${used} used`
+          : `Within the monthly limit of ${monthly} (${used} used)`}
       </RequestNote>
     ),
   ].filter(Boolean)
@@ -111,7 +111,7 @@ function StaleNote({ children, onRefresh, ref }: StaleNoteProps) {
         className="size-3.5 shrink-0"
       />
       <span className="min-w-0 flex-1">
-        Os valores mudaram desde a proposta: {children}
+        The amounts changed since the proposal: {children}
       </span>
       {onRefresh && (
         <Button
@@ -120,7 +120,7 @@ function StaleNote({ children, onRefresh, ref }: StaleNoteProps) {
           className="text-status-warning-text hover:text-status-warning-text"
           onClick={onRefresh}
         >
-          Atualizar
+          Refresh
         </Button>
       )}
     </div>

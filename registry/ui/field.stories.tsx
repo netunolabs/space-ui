@@ -21,7 +21,7 @@ import { Switch } from "./switch"
 import { Textarea } from "./textarea"
 
 const meta = {
-  title: "Componentes/Field",
+  title: "Components/Field",
   component: Field,
   tags: ["autodocs"],
   decorators: [(Story) => <div className="w-96">{Story()}</div>],
@@ -33,23 +33,23 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   render: () => (
     <Field>
-      <FieldLabel>Nome da campanha</FieldLabel>
+      <FieldLabel>Campaign name</FieldLabel>
       <Input placeholder="Black Friday 2026" />
-      <FieldDescription>Aparece só para a sua equipe.</FieldDescription>
+      <FieldDescription>Shown only to your team.</FieldDescription>
     </Field>
   ),
 }
 
 export const Disabled: Story = {
-  // Texto de um controle desabilitado é isento de contraste (WCAG 1.4.3).
+  // Text of a disabled control is exempt from contrast (WCAG 1.4.3).
   parameters: {
     a11y: { config: { rules: [{ id: "color-contrast", enabled: false }] } },
   },
   render: () => (
     <Field disabled>
-      <FieldLabel>Conta de anúncios</FieldLabel>
+      <FieldLabel>Ad account</FieldLabel>
       <Input defaultValue="act_2093" />
-      <FieldDescription>Conecte o Meta Business para trocar.</FieldDescription>
+      <FieldDescription>Connect Meta Business to change it.</FieldDescription>
     </Field>
   ),
 }
@@ -57,15 +57,15 @@ export const Disabled: Story = {
 export const Invalid: Story = {
   render: () => (
     <Field invalid>
-      <FieldLabel>Orçamento diário (R$)</FieldLabel>
+      <FieldLabel>Daily budget ($)</FieldLabel>
       <Input type="number" defaultValue="2" />
-      <FieldError match>O mínimo do Meta Ads é R$ 6 por dia.</FieldError>
+      <FieldError match>The Meta Ads minimum is $6 a day.</FieldError>
     </Field>
   ),
 }
 
-/* Envie vazio para ver os erros nativos; preenchido, para ver o FormData de cada
-   controle. "Limpar" é o reset nativo do form. */
+/* Submit it empty to see the native errors; filled in, to see each control's FormData.
+   "Clear" is the form's native reset. */
 export const CampaignForm: Story = {
   render: function CampaignForm() {
     const [sent, setSent] = React.useState<string[]>([])
@@ -83,63 +83,68 @@ export const CampaignForm: Story = {
         onReset={() => setSent([])}
       >
         <FieldSet>
-          <FieldLegend>Nova campanha</FieldLegend>
+          <FieldLegend>New campaign</FieldLegend>
           <FieldGroup>
-            <Field name="nome">
-              <FieldLabel>Nome</FieldLabel>
+            <Field name="name">
+              <FieldLabel>Name</FieldLabel>
               <Input required placeholder="Black Friday 2026" />
               <FieldError match="valueMissing">
-                Dê um nome à campanha.
+                Give the campaign a name.
               </FieldError>
             </Field>
-            <Field name="objetivo">
-              <FieldLabel>Objetivo</FieldLabel>
-              <Select required placeholder="Escolha um objetivo">
+            <Field name="goal">
+              <FieldLabel>Goal</FieldLabel>
+              <Select required placeholder="Choose a goal">
                 <SelectTrigger className="w-full" />
                 <SelectContent>
-                  <SelectItem value="alcance">Alcance</SelectItem>
-                  <SelectItem value="trafego">Tráfego</SelectItem>
-                  <SelectItem value="conversoes">Conversões</SelectItem>
+                  <SelectItem value="reach">Reach</SelectItem>
+                  <SelectItem value="traffic">Traffic</SelectItem>
+                  <SelectItem value="conversions">Conversions</SelectItem>
                 </SelectContent>
               </Select>
-              <FieldError match="valueMissing">Escolha um objetivo.</FieldError>
+              <FieldError match="valueMissing">Choose a goal.</FieldError>
             </Field>
-            <Field name="orcamento">
-              <FieldLabel>Orçamento diário (R$)</FieldLabel>
+            <Field name="budget">
+              <FieldLabel>Daily budget ($)</FieldLabel>
               <Input type="number" min={6} required defaultValue="50" />
-              <FieldDescription>Mínimo de R$ 6.</FieldDescription>
-              <FieldError match="rangeUnderflow">O mínimo é R$ 6.</FieldError>
-              <FieldError match="valueMissing">Informe o orçamento.</FieldError>
+              <FieldDescription>Minimum of $6.</FieldDescription>
+              <FieldError match="rangeUnderflow">The minimum is $6.</FieldError>
+              <FieldError match="valueMissing">Enter the budget.</FieldError>
             </Field>
             <Field name="briefing">
-              <FieldLabel>Briefing para o agente</FieldLabel>
-              <Textarea autoResize placeholder="Tom de voz, público, oferta…" />
+              <FieldLabel>Briefing for the agent</FieldLabel>
+              <Textarea
+                autoResize
+                placeholder="Tone of voice, audience, offer…"
+              />
             </Field>
-            <Field name="moeda">
-              <FieldLabel>Moeda (controle nativo via FieldControl)</FieldLabel>
-              <FieldControl render={<select />} defaultValue="BRL">
-                <option value="BRL">Real (BRL)</option>
-                <option value="USD">Dólar (USD)</option>
+            <Field name="currency">
+              <FieldLabel>
+                Currency (native control through FieldControl)
+              </FieldLabel>
+              <FieldControl render={<select />} defaultValue="USD">
+                <option value="USD">Dollar (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
               </FieldControl>
             </Field>
-            <Field name="aprovacao">
-              <Switch defaultChecked value="sim" />
-              <FieldLabel>Pedir aprovação antes de publicar</FieldLabel>
+            <Field name="approval">
+              <Switch defaultChecked value="yes" />
+              <FieldLabel>Ask for approval before publishing</FieldLabel>
               <FieldDescription>
-                O agente prepara os posts e espera o seu ok.
+                The agent prepares the posts and waits for your OK.
               </FieldDescription>
             </Field>
-            <Field name="termos">
-              <Checkbox required value="aceito" />
-              <FieldLabel>Li as políticas de anúncios do Meta</FieldLabel>
-              <FieldError match="valueMissing">Obrigatório.</FieldError>
+            <Field name="terms">
+              <Checkbox required value="accepted" />
+              <FieldLabel>I have read Meta's ad policies</FieldLabel>
+              <FieldError match="valueMissing">Required.</FieldError>
             </Field>
           </FieldGroup>
         </FieldSet>
         <div className="flex gap-2">
-          <Button type="submit">Criar campanha</Button>
+          <Button type="submit">Create campaign</Button>
           <Button type="reset" variant="outline">
-            Limpar
+            Clear
           </Button>
         </div>
         {sent.length > 0 && (
@@ -158,22 +163,22 @@ const textStart = (element: Element) => {
   return Math.round(range.getBoundingClientRect().left)
 }
 
-/* Na linha de um Checkbox ou Switch, a descrição começa onde começa o texto do rótulo. */
+/* On the line of a Checkbox or Switch, the description starts where the label text starts. */
 export const ToggleRows: Story = {
   render: () => (
     <FieldGroup>
       <Field>
         <Checkbox />
-        <FieldLabel>Repostar no Facebook</FieldLabel>
+        <FieldLabel>Repost to Facebook</FieldLabel>
         <FieldDescription>
-          O mesmo post vai para a página conectada.
+          The same post goes to the connected page.
         </FieldDescription>
       </Field>
       <Field>
         <Switch />
-        <FieldLabel>Pedir aprovação antes de publicar</FieldLabel>
+        <FieldLabel>Ask for approval before publishing</FieldLabel>
         <FieldDescription>
-          O agente prepara os posts e espera o seu ok.
+          The agent prepares the posts and waits for your OK.
         </FieldDescription>
       </Field>
     </FieldGroup>
@@ -184,7 +189,8 @@ export const ToggleRows: Story = {
     for (const field of fields) {
       const label = field.querySelector("[data-slot=field-label]")
       const description = field.querySelector("[data-slot=field-description]")
-      if (!label || !description) throw new Error("falta rótulo ou descrição")
+      if (!label || !description)
+        throw new Error("missing label or description")
       await expect(textStart(description)).toBe(textStart(label))
     }
   },
@@ -192,19 +198,19 @@ export const ToggleRows: Story = {
 
 const frequencies = [
   {
-    value: "na-hora",
-    label: "Na hora",
-    description: "Um e-mail a cada pedido.",
+    value: "right-away",
+    label: "Right away",
+    description: "One email per request.",
   },
-  { value: "diario", label: "Resumo diário", description: "Um e-mail às 9h." },
+  { value: "daily", label: "Daily summary", description: "One email at 9:00." },
 ]
 
-/* Cada Radio no próprio Field, como no ui-sdk: o rádio fica na linha do rótulo, e a descrição sob o texto dele. */
+/* Each Radio in its own Field, as in the ui-sdk: the radio sits on the label's line, and the description under its text. */
 export const RadioRows: Story = {
   render: () => (
     <Field>
-      <FieldLabel>Avisos de aprovação</FieldLabel>
-      <RadioGroup defaultValue="diario">
+      <FieldLabel>Approval notices</FieldLabel>
+      <RadioGroup defaultValue="daily">
         {frequencies.map((frequency) => (
           <Field key={frequency.value}>
             <Radio value={frequency.value} />
@@ -217,8 +223,8 @@ export const RadioRows: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(
-      canvas.getByRole("radio", { name: "Resumo diário" }),
-    ).toHaveAccessibleDescription("Um e-mail às 9h.")
+      canvas.getByRole("radio", { name: "Daily summary" }),
+    ).toHaveAccessibleDescription("One email at 9:00.")
     const rows = canvasElement.querySelectorAll(
       "[data-slot=radio-group] > [data-slot=field]",
     )
@@ -243,7 +249,7 @@ export const RadioRows: Story = {
 export const DisabledFieldSet: Story = {
   render: () => (
     <FieldSet disabled>
-      <FieldLegend>Faturamento (só o dono da conta edita)</FieldLegend>
+      <FieldLegend>Billing (only the account owner can edit)</FieldLegend>
       <FieldGroup>
         <Field>
           <FieldLabel>CNPJ</FieldLabel>
@@ -251,7 +257,7 @@ export const DisabledFieldSet: Story = {
         </Field>
         <Field>
           <Switch defaultChecked />
-          <FieldLabel>Nota fiscal automática</FieldLabel>
+          <FieldLabel>Automatic invoice</FieldLabel>
         </Field>
       </FieldGroup>
     </FieldSet>

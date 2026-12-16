@@ -12,13 +12,13 @@ export const guide: Guide = {
       id: "loading-suggestions",
       title: "Scheduling a change, with suggestions still loading",
       description:
-        "`loadingSuggestions` holds empty rows where the suggestions go, while the calendar and the time already work; Buscar sugestões de novo loads them again. `label` and `submitLabel` turn the picker into one for pausing a campaign.",
+        '`loadingSuggestions` holds empty rows where the suggestions go, while the calendar and the time already work. In the example, the "Fetch suggestions again" button loads them once more. `label` and `submitLabel` turn the picker into one for pausing a campaign.',
     },
     {
       id: "time-zone",
       title: "Typed time, conflicts and the account's time zone",
       description:
-        "The account is in Lisbon: `timeZone` decides what today is and what has passed, and `timeZoneLabel` stays under the time. Type 19h and press Enter for a time that already has a post in `conflicts` (the button becomes Agendar mesmo assim), 25h for an invalid time, or pick today and type 17h for one that has passed.",
+        "The account is in Lisbon: `timeZone` decides what today is and what has passed, and `timeZoneLabel` stays under the time. Type 19:00 and press Enter for a time that already has a post in `conflicts` (the button becomes Schedule anyway), 25:00 for an invalid time, or pick today and type 17:00 for one that has passed.",
     },
   ],
   api: [
@@ -30,8 +30,8 @@ export const guide: Guide = {
         {
           name: "triggerLabel",
           type: "string",
-          default: '"Agendar"',
-          description: 'The text of the button, such as "Enviar depois…".',
+          default: '"Schedule"',
+          description: 'The text of the button, such as "Send later…".',
         },
         {
           name: "open",
@@ -114,7 +114,7 @@ export const guide: Guide = {
           name: "conflicts",
           type: "ScheduleConflict[]",
           description:
-            'Other posts already booked. Landing on the same time shows a warning, and the button becomes "Agendar mesmo assim".',
+            'Other posts already booked. Landing on the same time shows a warning, and the button becomes "Schedule anyway".',
         },
         {
           name: "timeZone",
@@ -126,7 +126,7 @@ export const guide: Guide = {
         {
           name: "timeZoneLabel",
           type: "string",
-          default: '"Horário de Brasília"',
+          default: '"Brasília time"',
           description: "The time zone as written under the time, always.",
         },
         {
@@ -137,13 +137,13 @@ export const guide: Guide = {
         {
           name: "submitLabel",
           type: "string",
-          default: '"Agendar"',
+          default: '"Schedule"',
           description: "The text of the submit button.",
         },
         {
           name: "label",
           type: "string",
-          default: '"Agendar publicação"',
+          default: '"Schedule post"',
           description: "The name of the picker, and of the popover.",
         },
         {
@@ -163,13 +163,13 @@ export const guide: Guide = {
           type: "ScheduleValue",
           required: true,
           description:
-            'The day and time, shown as "Agendado · sex, 11 dez, 18:00".',
+            'The day and time, shown as "Scheduled · Fri, Dec 11, 18:00".',
         },
         {
           name: "title",
           type: "ReactNode",
           required: true,
-          description: 'The post: "Carrossel do Kit Natal".',
+          description: 'The post: "Holiday Kit carousel".',
         },
         {
           name: "icon",
@@ -184,13 +184,12 @@ export const guide: Guide = {
         {
           name: "onEdit",
           type: "() => void",
-          description: "Adds Editar, named Editar horário for screen readers.",
+          description: "Adds Edit, named Edit time for screen readers.",
         },
         {
           name: "onCancel",
           type: "() => void",
-          description:
-            "Adds Cancelar, named Cancelar agendamento for screen readers.",
+          description: "Adds Cancel, named Cancel schedule for screen readers.",
         },
       ],
     },
@@ -249,7 +248,7 @@ export const guide: Guide = {
         {
           name: "reason",
           type: "string",
-          description: 'Why this time: "seu público mais ativo".',
+          description: 'Why this time: "your audience is most active".',
         },
         {
           name: "activity",
@@ -267,16 +266,16 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           required: true,
-          description: 'What is already booked then: "Reels do Kit Natal".',
+          description: 'What is already booked then: "Holiday Kit Reels".',
         },
       ],
     },
   ],
   accessibility: [
-    'The picker is a `section` named by `label`, "Agendar publicação" by default; in `SchedulePost` the popover carries the same name.',
-    "The suggestions are a radio group named Sugestões para o seu público: the arrow keys move between them and pick, and Enter picks the focused one. While they load, the empty rows are a single image named Buscando os horários do seu público….",
+    'The picker is a `section` named by `label`, "Schedule post" by default; in `SchedulePost` the popover carries the same name.',
+    "The suggestions are a radio group named Suggestions for your audience: the arrow keys move between them and pick, and Enter picks the focused one. While they load, the empty rows are a single image named Fetching the best times for your audience….",
     "The calendar is a grid: the arrow keys move between days and Enter picks one. Days before today are off, and today is marked with `aria-current`.",
-    "The time field is labeled Hora and described by the time zone and the note. It takes 18, 18h, 18h30 or 18:30 and is checked only on Enter or when leaving the field, so the note does not interrupt typing.",
+    "The time field is labeled Time and described by the time zone and the note. It takes 18, 18h, 18h30 or 18:30 and is checked only on Enter or when leaving the field, so the note does not interrupt typing.",
     "The note, a conflict, a time that has passed or an invalid time, is read in a polite live region, and a time that cannot be scheduled sets `aria-invalid`.",
     "The submit button stays in the Tab order with `aria-disabled` while there is no valid day and time, with the reason in its `title`.",
   ],

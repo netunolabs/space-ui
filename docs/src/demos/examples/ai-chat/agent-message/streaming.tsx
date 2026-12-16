@@ -7,9 +7,9 @@ import {
 import { Button } from "@/components/ui/button"
 
 const lines = [
-  "Separei os 5 posts com mais salvamentos em novembro.",
-  "Os carrosséis de antes e depois puxam a lista, com o dobro da média da conta.",
-  "Para dezembro, sugiro repetir o formato com o Kit Natal.",
+  "I picked the 5 posts with the most saves in November.",
+  "Before and after carousels top the list, with twice the account average.",
+  "For December, I suggest repeating the format with the Holiday Kit.",
 ]
 
 export default function AgentMessageStreaming() {
@@ -39,7 +39,7 @@ export default function AgentMessageStreaming() {
         variant="outline"
         onClick={() => setStreaming((current) => !current)}
       >
-        {streaming ? "Terminar a resposta" : "Escrever de novo"}
+        {streaming ? "Finish the reply" : "Write again"}
       </Button>
     </div>
   )

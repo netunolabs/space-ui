@@ -26,43 +26,44 @@ type PendingApproval = {
 
 const pending: PendingApproval[] = [
   {
-    id: "orcamento",
+    id: "budget",
     request: {
-      agentName: "Mídia paga",
-      agentHue: "mare",
+      agentName: "Paid media",
+      agentHue: "tide",
       requestedAt: now,
       summary:
-        "Mídia paga quer aumentar o orçamento da campanha Natal 2026 de R$ 1.200 para R$ 1.600 por dia até 24/12.",
+        "Paid media wants to raise the budget of the Holiday 2026 campaign from $1,200 to $1,600 a day until Dec 24.",
       details: [
-        { label: "Hoje", value: "R$ 1.200/dia" },
-        { label: "Proposto", value: "R$ 1.600/dia" },
-        { label: "Até", value: "qui, 24 dez" },
-        { label: "No período", value: "+R$ 5.600" },
+        { label: "Today", value: "$1,200/day" },
+        { label: "Proposed", value: "$1,600/day" },
+        { label: "Until", value: "Thu, Dec 24" },
+        { label: "Over the period", value: "+$5,600" },
       ],
-      biometricHint: "Acima de R$ 1.000 por dia, a aprovação pede sua digital.",
+      biometricHint: "Above $1,000 a day, approval asks for your fingerprint.",
     },
     outcomes: {
-      approved: "O orçamento do Natal 2026 passa a R$ 1.600/dia em até 15 min.",
-      rejected: "A Mídia paga mantém R$ 1.200/dia e fica sabendo na conversa.",
+      approved: "The Holiday 2026 budget goes to $1,600/day within 15 min.",
+      rejected: "Paid media keeps $1,200/day and is told in the conversation.",
     },
   },
   {
-    id: "carrossel",
+    id: "carousel",
     request: {
       agentName: "Community manager",
-      agentHue: "netuno",
+      agentHue: "uranus",
       requestedAt: "2026-12-10T14:20:00-03:00",
       summary:
-        "Community manager quer publicar o carrossel do Kit Natal no Instagram @lumicosmeticos hoje às 18:00.",
+        "Community manager wants to publish the Holiday Kit carousel on Instagram @lumicosmetics today at 18:00.",
       details: [
-        { label: "Conta", value: "@lumicosmeticos" },
-        { label: "Formato", value: "Carrossel, 3 imagens" },
-        { label: "Quando", value: "qui, 10 dez, 18:00" },
+        { label: "Account", value: "@lumicosmetics" },
+        { label: "Format", value: "Carousel, 3 images" },
+        { label: "When", value: "Thu, Dec 10, 18:00" },
       ],
     },
     outcomes: {
-      approved: "O carrossel do Kit Natal entra no Instagram às 18:00.",
-      rejected: "Nada vai ao ar. O Community manager fica sabendo na conversa.",
+      approved: "The Holiday Kit carousel goes up on Instagram at 18:00.",
+      rejected:
+        "Nothing goes live. Community manager is told in the conversation.",
     },
   },
 ]
@@ -88,7 +89,7 @@ export default function MobileApprovalSheetDemo() {
   )
   const position = waiting.indexOf(current) + 1
 
-  // Um timer por pedido: a pessoa pode passar ao próximo antes de o anterior responder.
+  // One timer per request: the person can move to the next before the previous one answers.
   const settle = (next: MobileApprovalStatus) => {
     const { id } = current
     if (timers.current.has(id)) return undefined
@@ -122,13 +123,11 @@ export default function MobileApprovalSheetDemo() {
         className="grid w-full gap-1 rounded-2xl bg-background p-3 text-left text-sm shadow-popover outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <AgentAvatar hue="mare" size={16} />
-          Netuno · Mídia paga
-          <span className="ml-auto">agora</span>
+          <AgentAvatar hue="tide" size={16} />
+          Orbit · Paid media
+          <span className="ml-auto">now</span>
         </span>
-        <span className="font-medium text-foreground">
-          Aprovação necessária
-        </span>
+        <span className="font-medium text-foreground">Approval needed</span>
         <span className="line-clamp-2 text-foreground">
           {pending[0].request.summary}
         </span>

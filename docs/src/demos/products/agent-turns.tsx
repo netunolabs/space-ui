@@ -12,10 +12,10 @@ type Turn = {
   duringWork?: boolean
 }
 
-/* A resposta é decidida quando o trabalho termina, não quando a mensagem sai. */
+/* The reply is decided when the work ends, not when the message goes out. */
 type Job = QueuedMessage & { reply: () => string }
 
-/* Um pedido por vez: o que chega durante o trabalho espera na fila, ou entra no trabalho em curso com o "agora". */
+/* One request at a time: what arrives during the work waits in the queue, or joins the current work with "now". */
 export function useAgentTurns(workMs: number) {
   const [turns, setTurns] = useState<Turn[]>([])
   const [queue, setQueue] = useState<Job[]>([])
@@ -52,7 +52,7 @@ export function useAgentTurns(workMs: number) {
     else if (now) add("person", text, true)
     else {
       lastId.current += 1
-      line([...waiting.current, { id: `fila-${lastId.current}`, text, reply }])
+      line([...waiting.current, { id: `queue-${lastId.current}`, text, reply }])
     }
   }
   const stop = () => {

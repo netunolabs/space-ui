@@ -8,7 +8,7 @@ import {
 import { Button } from "@/components/ui/button"
 
 const caption =
-  "Presenteie quem você ama com o Kit Natal Lumi: hidratante, sérum e uma nécessaire exclusiva. #presentedenatal"
+  "Treat the ones you love to the Lumi Holiday Kit: moisturizer, serum and an exclusive pouch. #holidaygift"
 
 function CopyCaptionButton() {
   const { announce, region } = useAnnouncer()
@@ -16,14 +16,14 @@ function CopyCaptionButton() {
     void Promise.resolve()
       .then(() => navigator.clipboard.writeText(caption))
       .then(
-        () => announce("Legenda copiada"),
-        () => announce("Não deu para copiar a legenda"),
+        () => announce("Caption copied"),
+        () => announce("Couldn't copy the caption"),
       )
   }
   return (
     <>
       <Button variant="outline" size="sm" onClick={copy}>
-        Copiar legenda
+        Copy caption
       </Button>
       {region}
     </>
@@ -53,7 +53,7 @@ export default function AnnouncerDemo() {
               stroke={1.75}
               className="size-4 shrink-0 text-icon"
             />
-            <span className="text-muted-foreground">Leitor de tela:</span>
+            <span className="text-muted-foreground">Screen reader:</span>
             <span role="status" aria-live="polite" className="truncate">
               {spoken && <span key={spoken.id}>{spoken.text}</span>}
             </span>

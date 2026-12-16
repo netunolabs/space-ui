@@ -14,43 +14,43 @@ import {
 
 const index: MentionGroup[] = [
   {
-    id: "campanhas",
-    label: "Campanhas",
+    id: "campaigns",
+    label: "Campaigns",
     items: [
       {
-        value: "verao-2027",
-        label: "Verão 2027",
-        context: "ativa · R$ 900/dia",
-        kind: "Campanha",
+        value: "summer-2027",
+        label: "Summer 2027",
+        context: "active · $900/day",
+        kind: "Campaign",
         icon: IconSpeakerphone,
         status: "success",
       },
       {
-        value: "liquida-janeiro",
-        label: "Liquida de janeiro",
-        context: "começa em 2 jan",
-        kind: "Campanha",
+        value: "january-sale",
+        label: "January sale",
+        context: "starts Jan 2",
+        kind: "Campaign",
         icon: IconSpeakerphone,
         status: "info",
       },
     ],
   },
   {
-    id: "arquivos",
-    label: "Arquivos da marca",
+    id: "files",
+    label: "Brand files",
     items: [
       {
-        value: "briefing-verao",
-        label: "briefing-verao-2027.pdf",
-        context: "1,8 MB",
-        kind: "Arquivo",
+        value: "summer-briefing",
+        label: "summer-briefing-2027.pdf",
+        context: "1.8 MB",
+        kind: "File",
         icon: IconFileTypePdf,
       },
     ],
   },
 ]
 
-/* Faz as vezes da API: responde em 700 ms e falha até alguém tentar de novo. */
+/* Stands in for the API: answers in 700 ms and fails until someone tries again. */
 const searchApi = (query: string, online: boolean) =>
   new Promise<MentionGroup[]>((resolve, reject) =>
     window.setTimeout(() => {
@@ -105,7 +105,7 @@ export default function MentionMenuAsyncSearch() {
       <MentionMenu
         groups={groups}
         status={status}
-        hint="Digite para buscar campanhas e arquivos"
+        hint="Type to search campaigns and files"
         editor={editor}
         anchor={frame}
         onQueryChange={search}
@@ -115,8 +115,8 @@ export default function MentionMenuAsyncSearch() {
           ref={setFrame}
           editorRef={connect}
           shortcut={null}
-          label="Mensagem para Mídia paga"
-          placeholder="Cite uma campanha com @"
+          label="Message to Paid media"
+          placeholder="Mention a campaign with @"
         />
       </MentionMenu>
     </div>

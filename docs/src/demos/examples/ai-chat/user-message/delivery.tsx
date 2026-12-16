@@ -6,7 +6,7 @@ import {
   UserMessageActions,
 } from "@/components/ui/ai-chat/user-message"
 
-const question = "Qual foi o post com mais salvamentos em novembro?"
+const question = "Which post got the most saves in November?"
 
 function sendToServer(attempt: number) {
   return new Promise<void>((resolve, reject) => {

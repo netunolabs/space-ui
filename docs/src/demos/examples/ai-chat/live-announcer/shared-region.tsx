@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/ai-chat/live-announcer"
 
 const caption =
-  "Presente bom é o que cuida. O Kit Natal chega em 2 dias, já na caixa de presente."
+  "A good gift is one that cares. The Holiday Kit arrives in 2 days, already in its gift box."
 
 function PinCaption() {
   const [pinned, setPinned] = useState(false)
@@ -18,12 +18,16 @@ function PinCaption() {
   return (
     <>
       <IconAction
-        label="Fixar a legenda no topo"
+        label="Pin the caption to the top"
         icon={pinned ? IconPinnedFilled : IconPin}
         pressed={pinned}
         onPressedChange={(next) => {
           setPinned(next)
-          announce(next ? "Legenda fixada no topo" : "Legenda solta do topo")
+          announce(
+            next
+              ? "Caption pinned to the top"
+              : "Caption unpinned from the top",
+          )
         }}
       />
       {region}
@@ -44,7 +48,7 @@ export default function LiveAnnouncerSharedRegion() {
     >
       <div className="grid gap-1 text-sm leading-[22px]">
         <p className="text-muted-foreground">
-          Legenda para o carrossel do Kit Natal:
+          Caption for the Holiday Kit carousel:
         </p>
         <blockquote className="border-l-2 border-border pl-3">
           {caption}
@@ -52,8 +56,8 @@ export default function LiveAnnouncerSharedRegion() {
         <div className="-ml-1 flex gap-0.5">
           <CopyAction
             text={caption}
-            label="Copiar a legenda"
-            announcement="Legenda copiada"
+            label="Copy the caption"
+            announcement="Caption copied"
           />
           <PinCaption />
         </div>
@@ -61,8 +65,8 @@ export default function LiveAnnouncerSharedRegion() {
       <AnnouncementLog
         entries={heard}
         since={heard[0]?.at}
-        title="Pela região do LiveAnnouncer"
-        empty="Copie ou fixe a legenda."
+        title="Through the LiveAnnouncer region"
+        empty="Copy or pin the caption."
         className="border-t border-border-subtle pt-3"
       />
     </LiveAnnouncer>

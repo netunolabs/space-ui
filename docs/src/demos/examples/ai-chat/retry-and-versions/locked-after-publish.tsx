@@ -10,14 +10,15 @@ import {
 import { Button } from "@/components/ui/button"
 
 const options = [
-  "Faltam 10 dias para o Natal e o Kit Natal Lumi ainda chega a tempo. #presentedenatal",
-  "Dez dias para o Natal: o Kit Natal Lumi chega em até 2 dias úteis, já embrulhado. #presentedenatal",
-  "Presente garantido até o dia 24: Kit Natal Lumi com entrega em 2 dias. #presentedenatal",
+  "10 days to go until the holidays and the Lumi Holiday Kit still arrives in time. #holidaygift",
+  "Ten days until the holidays: the Lumi Holiday Kit arrives within 2 business days, already wrapped. #holidaygift",
+  "A gift guaranteed by the 24th: Lumi Holiday Kit, delivered in 2 days. #holidaygift",
 ]
 
 function retryBlockedBecause(published: boolean, count: number) {
-  if (published) return "A legenda já foi publicada"
-  if (count === options.length) return "Você já gerou as 3 versões do plano"
+  if (published) return "The caption is already published"
+  if (count === options.length)
+    return "You already generated the 3 versions in your plan"
   return undefined
 }
 
@@ -54,11 +55,11 @@ export default function RetryAndVersionsLockedAfterPublish() {
       </AgentMessage>
       {published ? (
         <p className="px-2 text-xs text-muted-foreground">
-          Publicada no Instagram com a versão {shown + 1}.
+          Published on Instagram with version {shown + 1}.
         </p>
       ) : (
         <Button size="compact" onClick={() => setPublished(true)}>
-          Publicar esta versão
+          Publish this version
         </Button>
       )}
     </div>

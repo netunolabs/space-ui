@@ -14,22 +14,22 @@ import { UserMessage } from "@/components/ui/ai-chat/user-message"
 const references: MediaItem[] = [
   {
     src: "/scenery/natural-arch.jpg",
-    alt: "Arco de rocha à beira de um mar azul",
-    name: "referencia-praia.jpg",
-    caption: "Referência 1: a praia que a cliente mandou",
+    alt: "Rock arch beside a blue sea",
+    name: "beach-reference.jpg",
+    caption: "Reference 1: the beach the client sent",
   },
   {
     src: "/scenery/calm-sea.jpg",
-    alt: "Mar calmo com um veleiro sob nuvens claras",
-    name: "referencia-veleiro.jpg",
-    caption: "Referência 2: o veleiro no fim da tarde",
+    alt: "Calm sea with a sailboat under light clouds",
+    name: "sailboat-reference.jpg",
+    caption: "Reference 2: the sailboat in the late afternoon",
   },
 ]
 
 const mockup: MediaItem = {
   src: "/scenery/white-terraces.jpg",
-  alt: "Prévia da vitrine de verão: terraços brancos refletidos num lago",
-  caption: "Prévia da vitrine de verão",
+  alt: "Summer storefront preview: white terraces reflected in a lake",
+  caption: "Summer storefront preview",
   width: 800,
   height: 489,
 }
@@ -47,13 +47,13 @@ export default function MessageAttachmentsConversationGallery() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
       <UserMessage
-        text="Duas referências para a vitrine de verão."
+        text="Two references for the summer storefront."
         attachments={
           <MessageAttachments media={references} onOpenMedia={openAt} />
         }
       />
       <AgentMessage agentName="Designer">
-        <p>Juntei as duas numa prévia da vitrine:</p>
+        <p>I combined the two in a storefront preview:</p>
         <MessageImage
           src={mockup.src}
           alt={mockup.alt}

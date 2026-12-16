@@ -10,7 +10,7 @@ import { Spinner } from "./activity-motion"
 import type { AgentHue } from "./agent-avatar"
 import { useAnnouncer } from "./announcer"
 import { ChatCard, ChatCardHeader } from "./chat-card"
-import { type DateInput, formatCount } from "./chat-format"
+import { type DateInput, formatNumber } from "./chat-format"
 import { useControllableState } from "./chat-hooks"
 import { actionsOf, PendingRequest } from "./pending-requests.item"
 import {
@@ -25,7 +25,7 @@ import { QuietToggle } from "./request-frame"
 type QueueFilter = {
   value: string
   label: string
-  /** Sem `match`, o filtro mostra todos. */
+  /** Without `match`, the filter shows all. */
   match?: (item: ReplyItem) => boolean
 }
 
@@ -33,33 +33,33 @@ type PendingRequestsProps = Omit<
   React.ComponentProps<"section">,
   "ref" | "children" | "title"
 > & {
-  /** O nome da região para o leitor de tela. */
+  /** The region name for the screen reader. */
   label?: string
-  /** O cabeçalho, como "32 comentários novos"; sem ele, a fila mostra só os itens. */
+  /** The header, such as "32 new comments"; without it, the queue shows only the items. */
   title?: string
-  /** O resto do cabeçalho, mais apagado: "5 precisam de atenção". */
+  /** The rest of the header, dimmer: "5 need attention". */
   summary?: string
   items: ReplyItem[]
   filters?: QueueFilter[]
   filter?: string
   defaultFilter?: string
   onFilterChange?: (value: string) => void
-  /** O item com a resposta aberta para editar. */
+  /** The item with its reply open for editing. */
   editing?: string | null
   defaultEditing?: string | null
   onEditingChange?: (id: string | null) => void
   onAction?: (action: ReplyAction, item: ReplyItem) => unknown
   onReplyChange?: (id: string, reply: string) => void
-  /** Marca (ou desmarca) todas as sugeridas para a fila. */
+  /** Marks (or unmarks) all the suggested ones for the queue. */
   onApproveAll?: (checked: boolean) => void
-  /** Quantas vão no envio; sem valor, conta os itens na fila. */
+  /** How many go in the send; without a value, counts the queued items. */
   approvedCount?: number
-  /** O envio em lote. Uma Promise deixa o botão girando até terminar. */
+  /** The batch send. A Promise keeps the button spinning until it ends. */
   onSendApproved?: () => unknown
   agentHue?: AgentHue
-  /** A linha sob um item sensível, como "Este agente não sugere resposta para saúde ou dado pessoal". */
+  /** The line under a sensitive item, such as "This agent doesn't suggest replies about health or personal data". */
   sensitiveHint?: string
-  /** A referência do "há 12 min"; sem ela, o relógio anda sozinho. */
+  /** The reference for "12 min ago"; without it, the clock runs by itself. */
   now?: DateInput
 }
 
@@ -82,7 +82,7 @@ function shortcutFor(item: ReplyItem, key: string) {
   return actionsOf(item).some((def) => def.action === run) ? run : undefined
 }
 
-/* J e K andam de qualquer ponto do item; E, S e Enter só com o foco no próprio item. */
+/* J and K move from anywhere in the item; E, S and Enter only with focus on the item itself. */
 function queueKey(
   event: React.KeyboardEvent,
   visible: ReplyItem[],
@@ -156,8 +156,8 @@ function useQueue(props: QueueOptions) {
   const queued = items.filter((item) => item.status === "queued").length
   const approved = props.approvedCount ?? queued
   const sendLabel = approved
-    ? `Enviar ${formatCount(approved, "aprovada", "aprovadas")}`
-    : "Nada aprovado para enviar"
+    ? `Send ${formatNumber(approved)} approved`
+    : "Nothing approved to send"
   useStatusEcho({ items, nodes, announce, touched })
 
   React.useEffect(() => {
@@ -175,7 +175,7 @@ function useQueue(props: QueueOptions) {
     props.onReplyChange?.(item.id, reply)
     setEditing(null)
     focus.current = item.id
-    announce(`Resposta para ${item.author} salva.`)
+    announce(`Reply to ${item.author} saved.`)
   }
   const act = (action: ReplyAction, item: ReplyItem) => {
     touched.current = item.id
@@ -219,7 +219,7 @@ function QueueFooter({ onApproveAll, onSendApproved, ...state }: FooterProps) {
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-3 bg-surface-raised py-2 pr-2 pl-3">
       {onApproveAll && (
-        // biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox do ui-sdk é o controle
+        // biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox is the control
         <label className="flex items-center gap-2 text-[13px] leading-[18px] text-muted-foreground">
           <Checkbox
             variant="neutral"
@@ -227,7 +227,7 @@ function QueueFooter({ onApproveAll, onSendApproved, ...state }: FooterProps) {
             disabled={!state.hasApprovable}
             onCheckedChange={(checked) => onApproveAll(checked === true)}
           />
-          Aprovar todas as sugeridas
+          Approve all suggested
         </label>
       )}
       <Button
@@ -235,7 +235,7 @@ function QueueFooter({ onApproveAll, onSendApproved, ...state }: FooterProps) {
         className="ml-auto"
         disabled={state.approved === 0}
         focusableWhenDisabled
-        pendingAnnouncement="Enviando as respostas"
+        pendingAnnouncement="Sending the replies"
         onClick={() => onSendApproved()}
       >
         <span data-show="pending">
@@ -255,7 +255,7 @@ type HeaderProps = Pick<
   onFilterChange: (value: string) => void
 }
 
-/* Sem espaço, os filtros descem para uma linha própria e rolam na horizontal. */
+/* When space is short, the filters move to their own row and scroll horizontally. */
 function QueueHeader({ title, summary, filters, ...state }: HeaderProps) {
   const choices = filters && filters.length > 1 ? filters : undefined
   if (!title && !choices) return null
@@ -275,7 +275,7 @@ function QueueHeader({ title, summary, filters, ...state }: HeaderProps) {
       {choices && (
         <div className="ml-auto flex max-w-full min-w-0 overflow-x-auto [scrollbar-width:none]">
           <QuietToggle
-            label="Filtrar"
+            label="Filter"
             value={state.filter}
             onValueChange={state.onFilterChange}
             options={choices}
@@ -286,9 +286,9 @@ function QueueHeader({ title, summary, filters, ...state }: HeaderProps) {
   )
 }
 
-/* A fila de comentários com resposta sugerida: J e K passam, E edita, S pula, Enter envia. */
+/* The queue of comments with a suggested reply: J and K move, E edits, S skips, Enter sends. */
 function PendingRequests({
-  label = "Fila de respostas",
+  label = "Reply queue",
   title,
   summary,
   items,
@@ -304,7 +304,7 @@ function PendingRequests({
   onApproveAll,
   approvedCount,
   onSendApproved,
-  agentHue = "netuno",
+  agentHue = "uranus",
   sensitiveHint,
   now,
   className,

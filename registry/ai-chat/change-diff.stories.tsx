@@ -9,19 +9,19 @@ import { formatCurrency, formatDay, formatDayTime } from "./chat-format"
 const surface = "rounded-xl p-3 ring-1 ring-border"
 
 const captionVerb = {
-  running: "Alterando a legenda do",
-  done: "Alterou a legenda do",
-  failed: "Alterar a legenda do",
+  running: "Changing the caption of the",
+  done: "Changed the caption of the",
+  failed: "Change the caption of the",
 }
 
 const meta = {
-  title: "AI Chat/Trabalho/Alteração com antes e depois",
+  title: "AI Chat/Work/Before and after change",
   component: ChangeDiff,
   tags: ["autodocs"],
   args: {
     kind: "text",
     verb: captionVerb,
-    object: "Carrossel Kit Natal",
+    object: "Holiday Kit carousel",
     objectIcon: IconPhoto,
   },
   argTypes: {
@@ -54,13 +54,13 @@ const [from, to] = [1200, 1600].map((value) =>
   formatCurrency(value, { cents: false }),
 )
 
-const budget = `${from} → ${to}/dia`
+const budget = `${from} → ${to}/day`
 
 const budgetTitle = (verb: string) =>
-  `${verb} Campanha Natal 2026, de ${from} para ${to} por dia`
+  `${verb} Holiday 2026 campaign, from ${from} to ${to} a day`
 
 export const Running: Story = {
-  name: "Alterando (brilho)",
+  name: "Changing (shimmer)",
   render: function Render(args) {
     const [startedAt] = React.useState(() => Date.now() - 16_000)
     return <ChangeDiff {...args} status="running" startedAt={startedAt} />
@@ -73,16 +73,16 @@ export const Running: Story = {
       "[data-slot=work-row-pill]",
     )
     await expect(pill?.getBoundingClientRect().height).toBe(20)
-    await expect(canvas.getByText("Carrossel Kit Natal")).toBeVisible()
+    await expect(canvas.getByText("Holiday Kit carousel")).toBeVisible()
     await expect(canvasElement.querySelector("time")).toHaveTextContent(
       /1[67] s/,
     )
   },
 }
 
-/* Os trechos trocados vêm em del e ins com "removido" e "acrescentado" para o leitor de tela. */
+/* The changed pieces come in del and ins with "removed" and "added" for screen readers. */
 export const Done: Story = {
-  name: "Alterou, com antes e depois",
+  name: "Changed, with before and after",
   args: {
     status: "done",
     defaultOpen: true,
@@ -91,127 +91,125 @@ export const Done: Story = {
         <span className="text-status-success-text">+2</span> hashtags
       </>
     ),
-    title: "Alterou a legenda do carrossel Kit Natal, mais 2 hashtags",
+    title: "Changed the caption of the Holiday Kit carousel, plus 2 hashtags",
     text: {
-      before: ["Presente ", { removed: "perfeito para" }, " quem você ama."],
+      before: ["A gift ", { removed: "perfect for" }, " the ones you love."],
       after: [
-        "Presente ",
-        { added: "que cuida de" },
-        " quem você ama. ",
-        { added: "#presentedenatal #lumicosmeticos" },
+        "A gift ",
+        { added: "that cares for" },
+        " the ones you love. ",
+        { added: "#holidaygift #lumicosmetics" },
       ],
     },
   },
   play: async ({ canvas, canvasElement }) => {
     const removed = canvasElement.querySelector("del")
-    await expect(removed).toHaveTextContent("removido: perfeito para")
+    await expect(removed).toHaveTextContent("removed: perfect for")
     await expect(removed).toHaveClass("line-through")
     const added = canvasElement.querySelectorAll("ins")
     await expect(added).toHaveLength(2)
-    await expect(added[0]).toHaveTextContent("acrescentado: que cuida de")
+    await expect(added[0]).toHaveTextContent("added: that cares for")
     await expect(getComputedStyle(added[0]).textDecorationLine).toBe(
       "underline",
     )
-    await expect(canvas.getByText("Antes")).toBeVisible()
-    await expect(canvas.getByText("Depois")).toBeVisible()
+    await expect(canvas.getByText("Before")).toBeVisible()
+    await expect(canvas.getByText("After")).toBeVisible()
     const button = canvas.getByRole("button", {
-      name: /^Alterou a legenda do Carrossel Kit Natal \+2 hashtags/,
+      name: /^Changed the caption of the Holiday Kit carousel \+2 hashtags/,
     })
     await userEvent.click(button)
     await expect(button).toHaveAttribute("aria-expanded", "false")
     await userEvent.keyboard("{Enter}")
-    await waitFor(() => expect(canvas.getByText("Depois")).toBeVisible())
+    await waitFor(() => expect(canvas.getByText("After")).toBeVisible())
     button.blur()
   },
 }
 
-/* Um número: o antigo riscado, a seta e o novo em peso 500. */
+/* A number: the old one struck through, the arrow and the new one in weight 500. */
 export const NumberChanged: Story = {
-  name: "Alterou um número",
+  name: "Changed a number",
   args: {
     kind: "budget",
-    verb: "Alterou o orçamento da",
-    object: "Campanha Natal 2026",
+    verb: "Changed the budget of the",
+    object: "Holiday 2026 campaign",
     objectIcon: undefined,
     status: "done",
     defaultOpen: true,
     tally: budget,
-    title: budgetTitle("Alterou o orçamento da"),
+    title: budgetTitle("Changed the budget of the"),
     value: {
-      label: "Orçamento diário",
+      label: "Daily budget",
       from: formatCurrency(1200),
       to: formatCurrency(1600),
-      note: `por dia, a partir de ${formatDay("2026-12-10")}`,
+      note: `a day, starting ${formatDay("2026-12-10")}`,
     },
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvasElement.querySelector("s")).toHaveTextContent(
-      "antes: R$ 1.200,00",
+      "before: $1,200.00",
     )
     await expect(canvasElement.querySelector("b")).toHaveTextContent(
-      "depois: R$ 1.600,00",
+      "after: $1,600.00",
     )
-    await expect(
-      canvas.getByText("por dia, a partir de qui, 10 dez"),
-    ).toBeVisible()
+    await expect(canvas.getByText("a day, starting Thu, Dec 10")).toBeVisible()
   },
 }
 
 export const Failed: Story = {
-  name: "Falhou",
+  name: "Failed",
   args: {
     kind: "audience",
     verb: {
-      running: "Alterando o público da",
-      done: "Alterou o público da",
-      failed: "Alterar o público da",
+      running: "Changing the audience of the",
+      done: "Changed the audience of the",
+      failed: "Change the audience of the",
     },
-    object: "Campanha Natal 2026",
+    object: "Holiday 2026 campaign",
     objectIcon: undefined,
     status: "error",
     reason:
-      "O Meta Ads recusou a idade mínima de 16 anos para cosméticos. O público continua 25 a 44.",
+      "Meta Ads rejected the minimum age of 16 for cosmetics. The audience is still 25 to 44.",
   },
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("falhou")).toHaveClass(
+    await expect(canvas.getByText("failed")).toHaveClass(
       "text-status-danger-text",
     )
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      "Alterar o público da Campanha Natal 2026: falhou",
+      "Change the audience of the Holiday 2026 campaign: failed",
     )
     const button = canvas.getByRole("button")
     await userEvent.click(button)
     await waitFor(() =>
-      expect(canvas.getByText(/idade mínima de 16 anos/)).toBeVisible(),
+      expect(canvas.getByText(/minimum age of 16/)).toBeVisible(),
     )
     await userEvent.click(button)
     button.blur()
   },
 }
 
-/* Proposta ainda sem efeito: força total e a moeda em âmbar, sem brilho. */
+/* A proposal not in effect yet: full strength and an amber coin, without the shimmer. */
 export const Waiting: Story = {
-  name: "Aguardando aprovação",
+  name: "Waiting for approval",
   args: {
     kind: "budget",
-    verb: "Aguardando aprovação para alterar o orçamento da",
-    object: "Campanha Natal 2026",
+    verb: "Waiting for approval to change the budget of the",
+    object: "Holiday 2026 campaign",
     objectIcon: undefined,
     status: "waiting",
     tally: budget,
-    title: budgetTitle("Aguardando aprovação para alterar o orçamento da"),
+    title: budgetTitle("Waiting for approval to change the budget of the"),
     value: {
-      label: "Orçamento diário proposto",
+      label: "Proposed daily budget",
       from: formatCurrency(1200),
       to: formatCurrency(1600),
-      note: "por dia",
+      note: "a day",
     },
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      budgetTitle("Aguardando aprovação para alterar o orçamento da"),
+      budgetTitle("Waiting for approval to change the budget of the"),
     )
     await expect(header(canvasElement)).toHaveAttribute("data-tone", "strong")
     await expect(
@@ -223,7 +221,7 @@ export const Waiting: Story = {
     const button = canvas.getByRole("button")
     await userEvent.click(button)
     await waitFor(() =>
-      expect(canvas.getByText("Orçamento diário proposto")).toBeVisible(),
+      expect(canvas.getByText("Proposed daily budget")).toBeVisible(),
     )
     await userEvent.click(button)
     button.blur()
@@ -231,62 +229,62 @@ export const Waiting: Story = {
 }
 
 export const Refused: Story = {
-  name: "Recusada",
+  name: "Declined",
   args: {
     kind: "schedule",
     verb: {
-      running: "Alterando o horário do",
-      done: "Alterou o horário do",
-      failed: "Alterar o horário do",
+      running: "Changing the time of the",
+      done: "Changed the time of the",
+      failed: "Change the time of the",
     },
-    object: "Reels Kit Natal",
+    object: "Holiday Kit Reel",
     objectIcon: undefined,
     status: "refused",
     tally: `${formatDayTime("2026-12-10T18:00:00-03:00")} → ${formatDayTime("2026-12-11T12:00:00-03:00")}`,
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
-    await expect(canvas.getByText("recusada")).toHaveAttribute(
+    await expect(canvas.getByText("declined")).toHaveAttribute(
       "data-tone",
       "neutral",
     )
     await expect(header(canvasElement)).toHaveAttribute("data-tone", "finished")
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      "Alterar o horário do Reels Kit Natal, qui, 10 dez, 18:00 → sex, 11 dez, 12:00: recusada",
+      "Change the time of the Holiday Kit Reel, Thu, Dec 10, 18:00 → Fri, Dec 11, 12:00: declined",
     )
     await expect(
-      canvas.getByText("qui, 10 dez, 18:00 → sex, 11 dez, 12:00"),
+      canvas.getByText("Thu, Dec 10, 18:00 → Fri, Dec 11, 12:00"),
     ).toBeVisible()
   },
 }
 
 export const Unchanged: Story = {
-  name: "Sem diferença",
+  name: "No difference",
   args: {
-    verb: "Revisou a legenda do",
-    object: "Reels Rotina da noite",
+    verb: "Reviewed the caption of the",
+    object: "Evening routine Reel",
     objectIcon: undefined,
     status: "done",
     defaultOpen: true,
-    unchanged: "Sem mudança: a legenda já seguia o guia da marca.",
+    unchanged: "No change: the caption already followed the brand guide.",
   },
   play: async ({ canvas }) => {
     const note = canvas.getByText(
-      "Sem mudança: a legenda já seguia o guia da marca.",
+      "No change: the caption already followed the brand guide.",
     )
     await expect(note).toHaveClass("bg-surface-recessed")
     await expect(getComputedStyle(note).fontSize).toBe("13px")
   },
 }
 
-/* O objeto em azul abre o painel lateral com o detalhe; a linha fica estática, sem botão dentro de botão. */
+/* The blue object opens the side panel with the detail; the row is static, with no button inside a button. */
 export const ObjectLink: Story = {
-  name: "Objeto que abre o painel",
+  name: "Object that opens the panel",
   args: {
     kind: "audience",
-    verb: "Alterou o público do",
-    object: "Conjunto Mulheres 25 a 44, SP",
+    verb: "Changed the audience of the",
+    object: "Women 25 to 44, SP ad set",
     objectIcon: undefined,
     status: "done",
     duration: 4,
@@ -294,7 +292,7 @@ export const ObjectLink: Story = {
   },
   play: async ({ args, canvas }) => {
     const object = canvas.getByRole("button")
-    await expect(object).toHaveAccessibleName("Conjunto Mulheres 25 a 44, SP")
+    await expect(object).toHaveAccessibleName("Women 25 to 44, SP ad set")
     await expect(object).toHaveClass("text-status-info-text")
     await expect(object).not.toHaveAttribute("aria-expanded")
     await userEvent.click(object)
@@ -303,31 +301,31 @@ export const ObjectLink: Story = {
   },
 }
 
-/* Com o objeto clicável a linha não abre, então o porquê da falha fica à vista embaixo, na linha aninhada. */
+/* With a clickable object the row doesn't open, so the reason for the failure stays in view below, in the nested row. */
 export const ObjectLinkFailed: Story = {
-  name: "Objeto que abre o painel, com falha",
+  name: "Object that opens the panel, failed",
   args: {
     kind: "audience",
     verb: {
-      running: "Alterando o público do",
-      done: "Alterou o público do",
-      failed: "Alterar o público do",
+      running: "Changing the audience of the",
+      done: "Changed the audience of the",
+      failed: "Change the audience of the",
     },
-    object: "Conjunto Mulheres 25 a 44, SP",
+    object: "Women 25 to 44, SP ad set",
     objectIcon: undefined,
     status: "error",
     onObjectClick: fn(),
     reason:
-      "O Meta Ads recusou a idade mínima de 16 anos para cosméticos. O público continua 25 a 44.",
+      "Meta Ads rejected the minimum age of 16 for cosmetics. The audience is still 25 to 44.",
   },
   play: async ({ args, canvas, canvasElement }) => {
     const object = canvas.getByRole("button")
-    await expect(object).toHaveAccessibleName("Conjunto Mulheres 25 a 44, SP")
+    await expect(object).toHaveAccessibleName("Women 25 to 44, SP ad set")
     await expect(object).not.toHaveAttribute("aria-expanded")
-    await expect(canvas.getByText("falhou")).toHaveClass(
+    await expect(canvas.getByText("failed")).toHaveClass(
       "text-status-danger-text",
     )
-    const reason = canvas.getByText(/idade mínima de 16 anos/)
+    const reason = canvas.getByText(/minimum age of 16/)
     await expect(reason).toBeVisible()
     await expect(
       reason.closest("[data-slot=work-row-nested]"),
@@ -342,13 +340,13 @@ export const ObjectLinkFailed: Story = {
   },
 }
 
-/* O porquê embaixo não leva o tempo junto: a duração fica no cabeçalho, e a raiz não ganha atributo solto. */
+/* The reason below doesn't carry the time: the duration stays in the header, and the root gets no stray attribute. */
 export const ObjectLinkFailedTimed: Story = {
-  name: "Objeto que abre o painel, com falha e duração",
-  args: { ...ObjectLinkFailed.args, duration: 4, id: "troca-publico" },
+  name: "Object that opens the panel, failed, with duration",
+  args: { ...ObjectLinkFailed.args, duration: 4, id: "audience-change" },
   play: async ({ canvasElement }) => {
     const root = canvasElement.querySelector("[data-slot=change-diff]")
-    await expect(root).toHaveAttribute("id", "troca-publico")
+    await expect(root).toHaveAttribute("id", "audience-change")
     await expect(root).not.toHaveAttribute("duration")
     await expect(
       header(canvasElement)?.querySelector("[data-slot=duration]"),
@@ -356,9 +354,9 @@ export const ObjectLinkFailedTimed: Story = {
   },
 }
 
-/* Em 360px a troca corta antes do título, e a palavra do estado continua dentro do cartão. */
+/* At 360px the change is cut before the title, and the status word stays inside the card. */
 export const Mobile: Story = {
-  name: "No celular",
+  name: "On a phone",
   parameters: { narrow: true },
   render: () => (
     <div className="grid gap-2">
@@ -366,27 +364,27 @@ export const Mobile: Story = {
         data-testid="refused"
         kind="schedule"
         verb={{
-          running: "Alterando o horário do",
-          done: "Alterou o horário do",
-          failed: "Alterar o horário do",
+          running: "Changing the time of the",
+          done: "Changed the time of the",
+          failed: "Change the time of the",
         }}
-        object="Reels Kit Natal"
+        object="Holiday Kit Reel"
         status="refused"
         tally={`${formatDayTime("2026-12-10T18:00:00-03:00")} → ${formatDayTime("2026-12-11T12:00:00-03:00")}`}
       />
       <ChangeDiff
         data-testid="waiting"
         kind="budget"
-        verb="Aguardando aprovação para alterar o orçamento da"
-        object="Campanha Natal 2026"
+        verb="Waiting for approval to change the budget of the"
+        object="Holiday 2026 campaign"
         status="waiting"
         tally={budget}
-        title={budgetTitle("Aguardando aprovação para alterar o orçamento da")}
+        title={budgetTitle("Waiting for approval to change the budget of the")}
         value={{
-          label: "Orçamento diário proposto",
+          label: "Proposed daily budget",
           from: formatCurrency(1200),
           to: formatCurrency(1600),
-          note: "por dia",
+          note: "a day",
         }}
       />
     </div>
@@ -406,7 +404,7 @@ export const Mobile: Story = {
         tally?.getBoundingClientRect().right ?? 0,
       ).toBeLessThanOrEqual(frame.right)
     }
-    const word = within(canvas.getByTestId("refused")).getByText("recusada")
+    const word = within(canvas.getByTestId("refused")).getByText("declined")
     await expect(word.getBoundingClientRect().right).toBeLessThanOrEqual(
       frame.right - 12,
     )

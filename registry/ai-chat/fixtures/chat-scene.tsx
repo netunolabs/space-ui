@@ -27,33 +27,33 @@ const MODELS: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Melhor para estratégia e textos longos",
+    description: "Best for strategy and long texts",
   },
   {
     value: "sonnet-4.6",
     name: "Sonnet 4.6",
-    description: "Equilíbrio entre qualidade e velocidade",
+    description: "Balance between quality and speed",
   },
 ]
 
 const BRANDS: ComposerBrand[] = [
-  { id: "lumi", name: "Lumi Cosméticos", hue: "marte", initial: "L" },
+  { id: "lumi", name: "Lumi Cosmetics", hue: "mars", initial: "L" },
 ]
 
 const accountOf = (platform: AccountPlatform): ConnectedAccount => ({
   id: platform,
   platform,
-  handle: platform === "instagram" ? "@lumicosmeticos" : "Lumi Cosméticos",
+  handle: platform === "instagram" ? "@lumicosmetics" : "Lumi Cosmetics",
   status: "connected",
 })
 
 const DEFAULT_PLATFORMS: AccountPlatform[] = ["instagram", "meta"]
 
 type SceneComposerProps = {
-  /** O nome do campo: "Mensagem para o Community manager". */
+  /** The name of the field: "Message to Community manager". */
   label: string
   placeholder: string
-  /** Com artigo, como pede o rodapé: "o Community manager". */
+  /** The agent's name, as the footer needs it: "Community manager". */
   agentName: string
   platforms?: AccountPlatform[]
   working?: boolean
@@ -80,7 +80,7 @@ type SceneFieldProps = Pick<
   editorRef?: React.Ref<HTMLTextAreaElement>
 }
 
-/* O campo como no app (menu +, modelo, microfone e enviar), com o rascunho na mão de quem usa. */
+/* The field as in the app (+ menu, model, microphone and send), with the draft controlled by the caller. */
 function SceneComposerField({
   label,
   placeholder,
@@ -124,7 +124,7 @@ function SceneComposerField({
   )
 }
 
-/* O composer inteiro, como no app: o campo e o rodapé da marca. */
+/* The whole composer, as in the app: the field and the brand footer. */
 function SceneComposer({
   label,
   placeholder,
@@ -160,7 +160,7 @@ function SceneComposer({
   )
 }
 
-/* A linha de 48px da área baixa: rascunho, microfone e enviar, ou parar com o agente trabalhando. */
+/* The 48px row for short screens: draft, microphone and send, or stop while the agent works. */
 function SceneLineComposer({
   label,
   placeholder,
@@ -193,7 +193,7 @@ type ComposerSlotProps = Pick<
   "label" | "placeholder" | "agentName" | "platforms"
 >
 
-/* O `composer` como função da `ChatScreen`: a linha só na área baixa, o composer inteiro no resto. */
+/* The `composer` as a `ChatScreen` function: just the row on short screens, the whole composer elsewhere. */
 function sceneComposer({ agentName, platforms, ...field }: ComposerSlotProps) {
   return ({ compact }: ChatScreenLayout) =>
     compact ? (
@@ -205,7 +205,7 @@ function sceneComposer({ agentName, platforms, ...field }: ComposerSlotProps) {
 
 type SceneBannerProps = {
   summary: string
-  /** O pedido inteiro, no corpo aberto. */
+  /** The whole request, in the open body. */
   request: string
   detail: string
   defaultOpen?: boolean
@@ -219,9 +219,9 @@ function SceneBanner({
 }: SceneBannerProps) {
   return (
     <RequestBanner
-      label="Aprovação necessária"
+      label="Approval needed"
       summary={summary}
-      note="1 pedido"
+      note="1 request"
       defaultOpen={defaultOpen}
       announce={false}
     >
@@ -230,10 +230,10 @@ function SceneBanner({
         <p className="text-xs text-muted-foreground tabular-nums">{detail}</p>
         <div className="mt-2 flex justify-end gap-2">
           <Button variant="raised" size="sm" className="px-2.5">
-            Recusar
+            Decline
           </Button>
           <Button size="sm" className="px-2.5">
-            Aprovar
+            Approve
           </Button>
         </div>
       </div>
@@ -244,24 +244,24 @@ function SceneBanner({
 const [, , , peak, , , , arch] = sampleImages
 
 const CAROUSEL = [
-  { src: arch.src, alt: "Foto 1 do carrossel do Kit Natal" },
-  { src: peak.src, alt: "Foto 2 do carrossel do Kit Natal" },
+  { src: arch.src, alt: "Photo 1 of the Holiday Kit carousel" },
+  { src: peak.src, alt: "Photo 2 of the Holiday Kit carousel" },
 ]
 
 const CAPTION =
-  "Presente pronto e sem correria: o Kit Natal Lumi chega em até 3 dias úteis e já vai embalado. Garanta o seu pelo link da bio. #KitNatal #PresenteDeNatal"
+  "Ready-made gift, no rush: the Lumi Holiday Kit arrives in up to 3 business days, already wrapped. Get yours through the link in bio. #HolidayKit #HolidayGift"
 
 type ScenePostProps = {
-  /** O "Abrir no painel" do menu ⋯ da prévia. */
+  /** The "Open in the panel" item of the preview's ⋯ menu. */
   onOpenPanel?: () => void
-  /** Na conversa: só o feed quadrado, em 288px, para a prévia caber na vista com o resto do turno. */
+  /** In the conversation: only the square feed, at 288px, so the preview fits in view with the rest of the turn. */
   compact?: boolean
 }
 
 function ScenePost({ onOpenPanel, compact = false }: ScenePostProps) {
   return (
     <PostPreview
-      handle="lumicosmeticos"
+      handle="lumicosmetics"
       media={compact ? CAROUSEL.slice(0, 1) : CAROUSEL}
       formats={compact ? ["feed"] : ["carousel", "feed"]}
       defaultCaption={CAPTION}
@@ -275,30 +275,28 @@ function ScenePost({ onOpenPanel, compact = false }: ScenePostProps) {
 type MetricRow = [label: string, value: string, change: string, up?: boolean]
 
 const PANEL_METRICS: MetricRow[] = [
-  ["Alcance", "48,2 mil", "subiu 18%", true],
-  ["Cliques", "1.932", "subiu 9%", true],
-  ["CTR", "2,4%", "subiu 0,3 p.p.", true],
-  ["Custo por compra", "R$ 18,40", "caiu 12%", false],
-  ["Gasto", "R$ 1.234,56", "igual"],
+  ["Reach", "48.2K", "up 18%", true],
+  ["Clicks", "1,932", "up 9%", true],
+  ["CTR", "2.4%", "up 0.3 pp", true],
+  ["Cost per purchase", "$18.40", "down 12%", false],
+  ["Spend", "$1,234.56", "same"],
 ]
 
-/* A tabela de métricas do painel, como no protótipo: Métrica, Valor e a semana passada. */
+/* The panel's metrics table, as in the prototype: Metric, Value and last week. */
 function ScenePanelMetrics() {
   return (
-    <section aria-label="Kit Natal, últimos 7 dias" className="grid gap-3">
+    <section aria-label="Holiday Kit, last 7 days" className="grid gap-3">
       <p className="flex items-baseline justify-between gap-2">
-        <span className="font-medium">Kit Natal · últimos 7 dias</span>
-        <span className="text-xs text-faint-foreground">
-          atualizado às 14:30
-        </span>
+        <span className="font-medium">Holiday Kit · last 7 days</span>
+        <span className="text-xs text-faint-foreground">updated at 14:30</span>
       </p>
       <ChatProse>
-        <ChatProseTable variant="framed" label="Métricas do Kit Natal">
+        <ChatProseTable variant="framed" label="Holiday Kit metrics">
           <thead>
             <tr>
-              <th>Métrica</th>
-              <th className="text-right!">Valor</th>
-              <th className="text-right!">Contra a semana passada</th>
+              <th>Metric</th>
+              <th className="text-right!">Value</th>
+              <th className="text-right!">Compared with last week</th>
             </tr>
           </thead>
           <tbody>
@@ -332,12 +330,12 @@ const NOW = "2026-12-10T14:40:00-03:00"
 
 type SceneReplyProps = {
   agentName: string
-  /** O que o "Copiar" da barra leva. */
+  /** What the bar's "Copy" takes. */
   text: string
   children: React.ReactNode
 }
 
-/* A última resposta, com a barra: no desktop ela aparece com o ponteiro ou o foco; no celular fica à vista. */
+/* The last reply, with the bar: on desktop it shows on pointer or focus; on mobile it stays visible. */
 function SceneReply({ agentName, text, children }: SceneReplyProps) {
   const { mobile } = useChatScreenLayout()
   return (

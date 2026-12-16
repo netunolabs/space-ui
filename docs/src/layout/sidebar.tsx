@@ -7,7 +7,7 @@ import { type NavLink as Link, type NavSubgroup, nav } from "~/content/nav"
 
 type SidebarProps = { onNavigate?: () => void }
 
-// Rola só a caixa da sidebar, e só quando o item ativo está fora dela: `scrollIntoView` rolaria a página junto.
+// Scrolls only the sidebar box, and only when the active item is outside it: `scrollIntoView` would scroll the page too.
 function reveal(item: HTMLElement) {
   const container = item.closest<HTMLElement>("[data-sidebar-scroll]")
   if (!container) return

@@ -11,13 +11,13 @@ const suggestions = [
   {
     date: "2026-12-12",
     time: "11:00",
-    reason: "sábado de compras",
+    reason: "shopping Saturday",
     activity: 0.9,
   },
   {
     date: "2026-12-13",
     time: "20:00",
-    reason: "domingo à noite",
+    reason: "Sunday night",
     activity: 0.7,
   },
 ]
@@ -50,18 +50,18 @@ export default function SchedulePickerWaitsForConfirmation() {
         className="size-4 shrink-0 text-muted-foreground"
       />
       <div className="grid min-w-0 flex-1">
-        <span className="truncate">Reels: 3 presentes até R$ 100</span>
+        <span className="truncate">Reel: 3 gifts under $100</span>
         <span className="text-xs text-muted-foreground">
           {scheduled
-            ? `Agendado para ${formatDay(scheduled.date)}, ${scheduled.time}`
-            : "Rascunho"}
+            ? `Scheduled for ${formatDay(scheduled.date)}, ${scheduled.time}`
+            : "Draft"}
         </span>
       </div>
       <SchedulePost
         now="2026-12-10T14:32:00-03:00"
         suggestions={suggestions}
-        triggerLabel={scheduled ? "Mudar horário" : "Agendar"}
-        submitLabel={scheduled ? "Salvar horário" : "Agendar"}
+        triggerLabel={scheduled ? "Change time" : "Schedule"}
+        submitLabel={scheduled ? "Save time" : "Schedule"}
         defaultValue={scheduled}
         open={open}
         onOpenChange={(next) => {

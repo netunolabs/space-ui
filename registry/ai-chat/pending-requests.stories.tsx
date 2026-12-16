@@ -19,7 +19,7 @@ const ago = (minutes: number) => new Date(NOW.getTime() - minutes * 60_000)
 const INSTAGRAM = {
   name: "Instagram",
   icon: IconBrandInstagram,
-  directLabel: "Mandar no direct",
+  directLabel: "Send a DM",
 }
 
 const MARI: ReplyItem = {
@@ -27,11 +27,11 @@ const MARI: ReplyItem = {
   platform: INSTAGRAM,
   author: "@mari.souza",
   postedAt: ago(12),
-  intent: "reclamação",
+  intent: "complaint",
   intentTone: "negative",
-  comment: "Meu kit chegou sem o sérum.",
+  comment: "My kit arrived without the serum.",
   reply:
-    "Oi, Mari! Sentimos muito. Já te chamamos no direct para enviar o sérum hoje.",
+    "Hi, Mari! We're so sorry. We've messaged you in DMs to send the serum today.",
 }
 
 const CAROL: ReplyItem = {
@@ -39,10 +39,10 @@ const CAROL: ReplyItem = {
   platform: INSTAGRAM,
   author: "@carol.lima",
   postedAt: ago(20),
-  intent: "dúvida de preço",
-  comment: "Quanto tá o kit? Vem com nécessaire?",
+  intent: "price question",
+  comment: "How much is the kit? Does it come with the pouch?",
   reply:
-    "Oi, Carol! O Kit Natal sai por R$ 189,90 e já vem com a nécessaire. O link está na bio.",
+    "Hi, Carol! The Holiday Kit is $189.90 and already comes with the pouch. The link is in the bio.",
 }
 
 const BIA: ReplyItem = {
@@ -50,37 +50,36 @@ const BIA: ReplyItem = {
   platform: INSTAGRAM,
   author: "@bia.ferraz",
   postedAt: ago(34),
-  intent: "reação ao produto",
+  intent: "product reaction",
   intentTone: "negative",
-  comment: "Tive alergia com o sérum, meu rosto ficou todo vermelho.",
+  comment: "I had an allergic reaction to the serum, my face turned all red.",
 }
 
-const JOAO: ReplyItem = {
-  id: "joao",
+const JOHN: ReplyItem = {
+  id: "john",
   platform: INSTAGRAM,
-  author: "@joao.pedro",
+  author: "@john.peter",
   postedAt: ago(60),
-  intent: "dúvida",
-  comment: "Vocês testam em animais?",
-  reply:
-    "Oi, João! Não testamos em animais, e todos os produtos Lumi são veganos.",
+  intent: "question",
+  comment: "Do you test on animals?",
+  reply: "Hi, John! We don't test on animals, and all Lumi products are vegan.",
 }
 
 const FILTERS: QueueFilter[] = [
-  { value: "all", label: "Todos" },
+  { value: "all", label: "All" },
   {
     value: "negative",
-    label: "Negativos",
+    label: "Negative",
     match: (item) => item.intentTone === "negative",
   },
   {
     value: "questions",
-    label: "Perguntas",
-    match: (item) => item.intent.startsWith("dúvida"),
+    label: "Questions",
+    match: (item) => item.intent.startsWith("question"),
   },
   {
     value: "open",
-    label: "Sem resposta",
+    label: "No answer",
     match: (item) => !item.status || item.status === "suggested",
   },
 ]
@@ -97,7 +96,7 @@ const approvable = (item: ReplyItem) =>
   item.reply !== undefined &&
   (!item.status || item.status === "suggested" || item.status === "queued")
 
-/* O papel do app: guarda os itens e troca o status quando a fila pede. */
+/* The app's role: keeps the items and changes the status when the queue asks. */
 function Inbox(args: PendingRequestsProps) {
   const [items, setItems] = React.useState(args.items)
   const update = (id: string, patch: Partial<ReplyItem>) =>
@@ -119,7 +118,9 @@ function Inbox(args: PendingRequestsProps) {
         const status = NEXT[action]
         if (!status) return
         const note =
-          action === "forward" ? "Júlia, do SAC, foi avisada" : item.note
+          action === "forward"
+            ? "Julia from customer care was notified"
+            : item.note
         update(item.id, { status, note })
       }}
       onReplyChange={(id, reply) => {
@@ -144,7 +145,7 @@ function Inbox(args: PendingRequestsProps) {
 }
 
 const meta = {
-  title: "AI Chat/Pedidos/Fila de respostas",
+  title: "AI Chat/Requests/Reply queue",
   component: PendingRequests,
   tags: ["autodocs"],
   args: {
@@ -170,14 +171,14 @@ type Story = StoryObj<typeof meta>
 const announcer = (root: HTMLElement) =>
   root.querySelector("[data-slot=request-announcer]")
 
-/* A fila inteira: filtros, J e K entre os itens, Enter manda para a fila e Desfazer volta. */
+/* The whole queue: filters, J and K between items, Enter sends to the queue and Undo brings back. */
 export const Suggested: Story = {
-  name: "Sugerida",
+  name: "Suggested",
   args: {
-    title: "32 comentários novos",
-    summary: "5 precisam de atenção",
+    title: "32 new comments",
+    summary: "5 need attention",
     filters: FILTERS,
-    items: [MARI, CAROL, BIA, JOAO],
+    items: [MARI, CAROL, BIA, JOHN],
     approvedCount: 12,
     onApproveAll: fn(),
     onSendApproved: fn(),
@@ -185,15 +186,15 @@ export const Suggested: Story = {
   },
   play: async ({ args, canvas, canvasElement }) => {
     const mari = canvas.getByRole("article", {
-      name: "@mari.souza, reclamação",
+      name: "@mari.souza, complaint",
     })
     const bia = canvas.getByRole("article", { name: /@bia.ferraz/ })
     await expect(
-      within(bia).getByRole("button", { name: "Pular" }),
+      within(bia).getByRole("button", { name: "Skip" }),
     ).toBeVisible()
-    await expect(within(bia).queryByText(/não sugere resposta/)).toBeNull()
+    await expect(within(bia).queryByText(/doesn't suggest replies/)).toBeNull()
     const carol = canvas.getByRole("article", {
-      name: "@carol.lima, dúvida de preço",
+      name: "@carol.lima, price question",
     })
     mari.focus()
     await userEvent.keyboard("j")
@@ -201,14 +202,14 @@ export const Suggested: Story = {
     await userEvent.keyboard("k")
     await expect(mari).toHaveFocus()
 
-    await userEvent.click(canvas.getByRole("radio", { name: "Negativos" }))
+    await userEvent.click(canvas.getByRole("radio", { name: "Negative" }))
     await expect(args.onFilterChange).toHaveBeenLastCalledWith("negative")
     await expect(canvas.getAllByRole("article")).toHaveLength(2)
-    await userEvent.click(canvas.getByRole("radio", { name: "Todos" }))
+    await userEvent.click(canvas.getByRole("radio", { name: "All" }))
     await expect(canvas.getAllByRole("article")).toHaveLength(4)
 
     const item = canvas.getByRole("article", {
-      name: "@carol.lima, dúvida de preço",
+      name: "@carol.lima, price question",
     })
     item.focus()
     await userEvent.keyboard("{Enter}")
@@ -216,53 +217,51 @@ export const Suggested: Story = {
       "send",
       expect.objectContaining({ id: "carol" }),
     )
-    await expect(within(item).getByText("Na fila para enviar")).toBeVisible()
+    await expect(within(item).getByText("Queued to send")).toBeVisible()
     await expect(announcer(canvasElement)).toHaveTextContent(
-      "@carol.lima: na fila para enviar.",
+      "@carol.lima: queued to send.",
     )
     await expect(item).toHaveFocus()
     await expect(
-      canvas.getByRole("button", { name: "Enviar 13 aprovadas" }),
+      canvas.getByRole("button", { name: "Send 13 approved" }),
     ).toBeVisible()
 
-    await userEvent.click(
-      within(item).getByRole("button", { name: "Desfazer" }),
-    )
+    await userEvent.click(within(item).getByRole("button", { name: "Undo" }))
     await expect(announcer(canvasElement)).toHaveTextContent(
-      "@carol.lima voltou para a fila.",
+      "@carol.lima went back to the queue.",
     )
     await expect(
-      within(item).getByRole("button", { name: "Enviar" }),
+      within(item).getByRole("button", { name: "Send" }),
     ).toBeVisible()
 
     const all = canvas.getByRole("checkbox", {
-      name: "Aprovar todas as sugeridas",
+      name: "Approve all suggested",
     })
     await expect(all).toHaveAttribute("data-variant", "neutral")
     await userEvent.click(all)
     await expect(args.onApproveAll).toHaveBeenLastCalledWith(true)
     await expect(announcer(canvasElement)).toHaveTextContent(
-      "3 respostas na fila para enviar.",
+      "3 replies queued to send.",
     )
     await expect(
-      canvas.getByRole("button", { name: "Enviar 15 aprovadas" }),
+      canvas.getByRole("button", { name: "Send 15 approved" }),
     ).toBeVisible()
     await userEvent.click(all)
     await expect(args.onApproveAll).toHaveBeenLastCalledWith(false)
     await expect(announcer(canvasElement)).toHaveTextContent(
-      "3 comentários voltaram para a fila.",
+      "3 comments went back to the queue.",
     )
     await userEvent.click(
-      canvas.getByRole("button", { name: "Enviar 12 aprovadas" }),
+      canvas.getByRole("button", { name: "Send 12 approved" }),
     )
     await expect(args.onSendApproved).toHaveBeenCalledOnce()
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* O onKeyDown do app roda antes e não tira as teclas da fila: J anda e Enter manda para a fila. */
+/* The app's onKeyDown runs first and does not take the queue's keys: J moves and Enter sends to the queue. */
 export const OwnKeyDown: Story = {
-  name: "Com onKeyDown do app",
+  name: "With the app's onKeyDown",
   args: { items: [MARI, CAROL], onKeyDown: fn() },
   play: async ({ args, canvas }) => {
     const mari = canvas.getByRole("article", { name: /@mari.souza/ })
@@ -280,13 +279,13 @@ export const OwnKeyDown: Story = {
   },
 }
 
-/* Esc fecha sem salvar; E reabre pelo teclado e Salvar troca a resposta. */
+/* Esc closes without saving; E reopens with the keyboard and Save replaces the reply. */
 export const Editing: Story = {
-  name: "Editando",
+  name: "Editing",
   args: { defaultEditing: "carol" },
   play: async ({ args, canvas, canvasElement }) => {
     const field = canvas.getByRole("textbox", {
-      name: "Editar resposta para @carol.lima",
+      name: "Edit reply to @carol.lima",
     })
     await waitFor(() => expect(field).toHaveFocus())
     await expect(field).toHaveValue(CAROL.reply)
@@ -301,111 +300,111 @@ export const Editing: Story = {
     await userEvent.clear(again)
     await userEvent.type(
       again,
-      "Oi, Carol! O Kit Natal sai por R$ 189,90, já vem com a nécessaire e tem frete sem custo até 20/12. O link está na bio.",
+      "Hi, Carol! The Holiday Kit is $189.90, already comes with the pouch and ships at no cost until Dec 20. The link is in the bio.",
     )
-    await userEvent.click(canvas.getByRole("button", { name: "Salvar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Save" }))
     await expect(args.onReplyChange).toHaveBeenLastCalledWith(
       "carol",
-      expect.stringContaining("frete sem custo"),
+      expect.stringContaining("ships at no cost"),
     )
     await expect(announcer(canvasElement)).toHaveTextContent(
-      "Resposta para @carol.lima salva.",
+      "Reply to @carol.lima saved.",
     )
-    await expect(canvas.getByText(/frete sem custo/)).toBeVisible()
+    await expect(canvas.getByText(/ships at no cost/)).toBeVisible()
     await waitFor(() => expect(item).toHaveFocus())
     await userEvent.keyboard("e")
     const reopened = (await canvas.findByRole("textbox")) as HTMLTextAreaElement
-    await expect(reopened.value).toContain("frete sem custo")
+    await expect(reopened.value).toContain("ships at no cost")
   },
 }
 
-/* Desfazer devolve as ações; Enter no item manda de novo para a fila. */
+/* Undo brings the actions back; Enter on the item sends it to the queue again. */
 export const Queued: Story = {
-  name: "Aprovada (na fila)",
-  args: { items: [{ ...JOAO, status: "queued" }] },
+  name: "Approved (queued)",
+  args: { items: [{ ...JOHN, status: "queued" }] },
   play: async ({ args, canvas }) => {
     const item = canvas.getByRole("article", {
-      name: "@joao.pedro, dúvida, na fila para enviar",
+      name: "@john.peter, question, queued to send",
     })
-    await expect(within(item).getByText("Na fila para enviar")).toBeVisible()
-    await expect(canvas.queryByRole("button", { name: "Enviar" })).toBeNull()
+    await expect(within(item).getByText("Queued to send")).toBeVisible()
+    await expect(canvas.queryByRole("button", { name: "Send" })).toBeNull()
 
-    await userEvent.click(canvas.getByRole("button", { name: "Desfazer" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Undo" }))
     await expect(args.onAction).toHaveBeenLastCalledWith(
       "undo",
-      expect.objectContaining({ id: "joao" }),
+      expect.objectContaining({ id: "john" }),
     )
-    await expect(canvas.getByRole("button", { name: "Enviar" })).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Send" })).toBeVisible()
     item.focus()
     await userEvent.keyboard("{Enter}")
-    await expect(canvas.getByText("Na fila para enviar")).toBeVisible()
+    await expect(canvas.getByText("Queued to send")).toBeVisible()
     item.blur()
   },
 }
 
 export const Sent: Story = {
-  name: "Enviada (com link)",
+  name: "Sent (with link)",
   args: {
     items: [
       {
         ...CAROL,
         status: "sent",
         sentAt: new Date(2026, 11, 12, 14, 41),
-        href: "https://www.instagram.com/lumicosmeticos/",
+        href: "https://www.instagram.com/lumicosmetics/",
       },
     ],
   },
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("article", {
-        name: "@carol.lima, dúvida de preço, respondido",
+        name: "@carol.lima, price question, replied",
       }),
     ).toBeVisible()
-    await expect(canvas.getByText(/Respondido às/)).toHaveTextContent(
-      "Respondido às 14:41",
+    await expect(canvas.getByText(/Replied at/)).toHaveTextContent(
+      "Replied at 14:41",
     )
-    const link = canvas.getByRole("link", { name: /Ver no Instagram/ })
+    const link = canvas.getByRole("link", { name: /View on Instagram/ })
     await expect(link).toHaveAttribute("target", "_blank")
-    await expect(canvas.queryByRole("button", { name: "Desfazer" })).toBeNull()
+    await expect(canvas.queryByRole("button", { name: "Undo" })).toBeNull()
   },
 }
 
-/* Pulado fica apagado; S no item pula de novo depois do Desfazer. */
+/* A skipped one is dimmed; S on the item skips it again after Undo. */
 export const Skipped: Story = {
-  name: "Pulada",
+  name: "Skipped",
   args: {
     items: [
       {
-        ...JOAO,
+        ...JOHN,
         id: "lu",
         author: "@lu.andrade",
-        intent: "elogio",
-        comment: "Amei a nécessaire!",
-        reply: "Que bom, Lu! Ela foi feita só para o Natal.",
+        intent: "compliment",
+        comment: "I loved the pouch!",
+        reply: "So glad, Lu! It was made just for the holidays.",
         status: "skipped",
       },
     ],
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Amei a nécessaire!")).toHaveClass(
+    await expect(canvas.getByText("I loved the pouch!")).toHaveClass(
       "text-muted-foreground",
     )
-    await userEvent.click(canvas.getByRole("button", { name: "Desfazer" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Undo" }))
     const item = canvas.getByRole("article")
     item.focus()
     await userEvent.keyboard("s")
-    await expect(canvas.getByText("Pulado, sem resposta")).toBeVisible()
-    await expect(item).toHaveAccessibleName("@lu.andrade, elogio, pulado")
+    await expect(canvas.getByText("Skipped, no reply")).toBeVisible()
+    await expect(item).toHaveAccessibleName("@lu.andrade, compliment, skipped")
     item.blur()
   },
 }
 
 export const Forwarded: Story = {
-  name: "Encaminhada ao atendimento",
+  name: "Handed over to support",
   args: { items: [MARI] },
   play: async ({ args, canvas, canvasElement }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Encaminhar ao atendimento" }),
+      canvas.getByRole("button", { name: "Hand over to support" }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith(
       "forward",
@@ -413,125 +412,121 @@ export const Forwarded: Story = {
     )
     await expect(
       canvas.getByText(
-        "Encaminhado ao atendimento: Júlia, do SAC, foi avisada",
+        "Handed over to support: Julia from customer care was notified",
       ),
     ).toBeVisible()
     await expect(announcer(canvasElement)).toHaveTextContent(
-      "encaminhado ao atendimento: Júlia, do SAC, foi avisada.",
+      "handed over to support: Julia from customer care was notified.",
     )
-    await expect(canvas.queryByText(/Sentimos muito/)).toBeNull()
-    await expect(canvas.getByRole("button", { name: "Desfazer" })).toBeVisible()
+    await expect(canvas.queryByText(/We're so sorry/)).toBeNull()
+    await expect(canvas.getByRole("button", { name: "Undo" })).toBeVisible()
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* Ocultar marca o comentário para sumir quando a fila for enviada; Desfazer volta. */
+/* Hide marks the comment to disappear when the queue is sent; Undo brings it back. */
 export const Hidden: Story = {
-  name: "Ocultada",
-  args: { items: [JOAO] },
+  name: "Hidden",
+  args: { items: [JOHN] },
   play: async ({ args, canvas, canvasElement }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Ocultar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Hide" }))
     await expect(args.onAction).toHaveBeenLastCalledWith(
       "hide",
-      expect.objectContaining({ id: "joao" }),
+      expect.objectContaining({ id: "john" }),
     )
     await expect(
-      canvas.getByText("Vai ser ocultado ao enviar a fila"),
+      canvas.getByText("Will be hidden when the queue is sent"),
     ).toBeVisible()
     await expect(announcer(canvasElement)).toHaveTextContent(
-      "@joao.pedro: vai ser ocultado ao enviar a fila.",
+      "@john.peter: will be hidden when the queue is sent.",
     )
-    await expect(canvas.getByRole("button", { name: "Desfazer" })).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Undo" })).toBeVisible()
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* Numa autonomia que não deixa enviar, o Enter no item não manda nada; o S ainda pula. */
+/* With an autonomy that cannot send, Enter on the item sends nothing; S still skips. */
 export const NoSendAutonomy: Story = {
-  name: "Autonomia sem envio",
+  name: "Autonomy without sending",
   args: {
     items: [{ ...CAROL, actions: ["edit", "skip", "hide", "forward"] }],
   },
   play: async ({ args, canvas }) => {
-    await expect(canvas.queryByRole("button", { name: "Enviar" })).toBeNull()
+    await expect(canvas.queryByRole("button", { name: "Send" })).toBeNull()
     const item = canvas.getByRole("article")
     item.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onAction).not.toHaveBeenCalled()
-    await expect(canvas.queryByText("Na fila para enviar")).toBeNull()
+    await expect(canvas.queryByText("Queued to send")).toBeNull()
     await userEvent.keyboard("s")
     await expect(args.onAction).toHaveBeenLastCalledWith(
       "skip",
       expect.objectContaining({ id: "carol" }),
     )
-    await expect(canvas.getByText("Pulado, sem resposta")).toBeVisible()
+    await expect(canvas.getByText("Skipped, no reply")).toBeVisible()
     item.blur()
   },
 }
 
 export const Failed: Story = {
-  name: "Falhou ao enviar",
+  name: "Failed to send",
   args: {
     items: [
       {
-        ...JOAO,
+        ...JOHN,
         id: "tati",
         author: "@tati.gomes",
         postedAt: ago(180),
-        comment: "Tem na loja de Pinheiros?",
-        reply: "Oi, Tati! Tem sim, e dá para retirar no mesmo dia.",
+        comment: "Is it in the Pinheiros store?",
+        reply: "Hi, Tati! It is, and you can pick it up the same day.",
         status: "failed",
-        note: "o comentário foi apagado.",
+        note: "the comment was deleted.",
       },
     ],
   },
   play: async ({ args, canvas }) => {
     await expect(
       within(canvas.getByRole("article")).getByRole("status"),
-    ).toHaveTextContent("Não deu para enviar: o comentário foi apagado.")
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    ).toHaveTextContent("Couldn't send: the comment was deleted.")
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await expect(args.onAction).toHaveBeenLastCalledWith(
       "retry",
       expect.objectContaining({ id: "tati" }),
     )
     await expect(
-      canvas.getByRole("button", { name: "Mandar no direct" }),
+      canvas.getByRole("button", { name: "Send a DM" }),
     ).toBeVisible()
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* Sem sugestão: só alguém da equipe responde, e o Cancelar devolve o foco ao item. */
+/* Without a suggestion, only someone from the team replies, and Cancel returns focus to the item. */
 export const Sensitive: Story = {
-  name: "Sensível (precisa de humano)",
+  name: "Sensitive (needs a person)",
   args: {
     items: [{ ...BIA, actions: ["forward", "edit"] }],
     sensitiveHint:
-      "O Community manager não sugere resposta para saúde, ameaça ou dado pessoal.",
+      "Community manager doesn't suggest replies about health, threats or personal data.",
   },
   play: async ({ canvas }) => {
     const item = canvas.getByRole("article", {
-      name: "@bia.ferraz, reação ao produto, precisa de humano",
+      name: "@bia.ferraz, product reaction, needs a person",
     })
-    await expect(within(item).getByText("Precisa de humano")).toBeVisible()
-    await expect(canvas.queryByRole("button", { name: "Enviar" })).toBeNull()
-    await expect(canvas.queryByRole("button", { name: "Pular" })).toBeNull()
+    await expect(within(item).getByText("Needs a person")).toBeVisible()
+    await expect(canvas.queryByRole("button", { name: "Send" })).toBeNull()
+    await expect(canvas.queryByRole("button", { name: "Skip" })).toBeNull()
 
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Escrever resposta" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Write a reply" }))
     const field = canvas.getByRole("textbox", {
-      name: "Escrever resposta para @bia.ferraz",
+      name: "Write reply to @bia.ferraz",
     })
     await waitFor(() => expect(field).toHaveFocus())
-    await expect(canvas.getByRole("button", { name: "Salvar" })).toBeDisabled()
-    await userEvent.click(canvas.getByRole("button", { name: "Cancelar" }))
+    await expect(canvas.getByRole("button", { name: "Save" })).toBeDisabled()
+    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }))
     await waitFor(() => expect(item).toHaveFocus())
     await expect(
       canvas.getByText(
-        "O Community manager não sugere resposta para saúde, ameaça ou dado pessoal.",
+        "Community manager doesn't suggest replies about health, threats or personal data.",
       ),
     ).toBeVisible()
     item.blur()
@@ -540,7 +535,7 @@ export const Sensitive: Story = {
 
 const batchApproved = fn()
 
-/* O envio em lote: o app pede a aprovação do lote uma vez, responde por item, e o leitor de tela ouve o resumo por status. */
+/* The batch send: the app asks to approve the batch once, replies per item, and the screen reader hears the summary by status. */
 function BatchInbox(args: PendingRequestsProps) {
   const [items, setItems] = React.useState(args.items)
   const [asking, setAsking] = React.useState<"pending" | "approved">()
@@ -568,7 +563,7 @@ function BatchInbox(args: PendingRequestsProps) {
           return settle((item) => {
             if (item.status !== "queued") return {}
             return item.id === "mari"
-              ? { status: "failed", note: "o comentário foi apagado." }
+              ? { status: "failed", note: "the comment was deleted." }
               : { status: "sent", sentAt: new Date(2026, 11, 12, 14, 41) }
           })
         }}
@@ -582,15 +577,15 @@ function BatchInbox(args: PendingRequestsProps) {
       />
       {asking && (
         <ActionApproval
-          summary="Responder 2 comentários no Instagram"
-          title="Responder 2 comentários no Instagram"
-          approveLabel="Responder 2 comentários"
-          denyLabel="Não responder"
+          summary="Reply to 2 comments on Instagram"
+          title="Reply to 2 comments on Instagram"
+          approveLabel="Reply to 2 comments"
+          denyLabel="Don't reply"
           status={asking}
           resolution={
             <WorkRow
               icon={IconLock}
-              verb="Aprovado por você: responder 2 comentários"
+              verb="Approved by you: reply to 2 comments"
             />
           }
           onApprove={() => {
@@ -604,11 +599,11 @@ function BatchInbox(args: PendingRequestsProps) {
   )
 }
 
-/* Uma enviada e uma que falhou no mesmo lote; Tentar de novo devolve o foco ao item. */
+/* One sent and one failed in the same batch; Try again returns focus to the item. */
 export const SendBatch: Story = {
-  name: "Envio em lote (enviada e falha)",
+  name: "Batch send (sent and failed)",
   args: {
-    title: "32 comentários novos",
+    title: "32 new comments",
     items: [
       { ...MARI, status: "queued" },
       { ...CAROL, status: "queued" },
@@ -618,32 +613,32 @@ export const SendBatch: Story = {
   render: (args) => <BatchInbox {...args} />,
   play: async ({ args, canvas, canvasElement }) => {
     batchApproved.mockClear()
-    const send = canvas.getByRole("button", { name: "Enviar 2 aprovadas" })
+    const send = canvas.getByRole("button", { name: "Send 2 approved" })
     await userEvent.click(send)
     await expect(args.onSendApproved).toHaveBeenCalledOnce()
     const approve = await canvas.findByRole("button", {
-      name: "Responder 2 comentários",
+      name: "Reply to 2 comments",
     })
-    await expect(canvas.queryByText(/Respondido/)).toBeNull()
+    await expect(canvas.queryByText(/Replied/)).toBeNull()
     await userEvent.click(approve)
     await expect(batchApproved).toHaveBeenCalledOnce()
     await waitFor(() =>
       expect(announcer(canvasElement)).toHaveTextContent(
-        "1 resposta não foi enviada, 1 resposta enviada.",
+        "1 reply was not sent, 1 reply sent.",
       ),
     )
     await expect(batchApproved).toHaveBeenCalledOnce()
     const sent = canvas.getByRole("button", {
-      name: "Nada aprovado para enviar",
+      name: "Nothing approved to send",
     })
     await expect(sent).toHaveAttribute("aria-disabled", "true")
     await expect(
-      canvas.getByText("Aprovado por você: responder 2 comentários"),
+      canvas.getByText("Approved by you: reply to 2 comments"),
     ).toBeVisible()
 
     const mari = canvas.getByRole("article", { name: /@mari.souza/ })
     await userEvent.click(
-      within(mari).getByRole("button", { name: "Tentar de novo" }),
+      within(mari).getByRole("button", { name: "Try again" }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith(
       "retry",
@@ -651,7 +646,7 @@ export const SendBatch: Story = {
     )
     await waitFor(() =>
       expect(announcer(canvasElement)).toHaveTextContent(
-        "@mari.souza: respondido.",
+        "@mari.souza: replied.",
       ),
     )
     await waitFor(() => expect(mari).toHaveFocus())
@@ -665,12 +660,12 @@ const within360 = (inner: Element, outer: Element) => {
   return a.left >= b.left && a.right <= b.right
 }
 
-/* Numa tela de 360px os filtros descem para uma linha própria e as etiquetas quebram sem cortar o autor. */
+/* On a 360px screen the filters move to their own row and the tags wrap without cutting the author. */
 export const Narrow: Story = {
-  name: "Celular (360px)",
+  name: "Mobile (360px)",
   args: {
-    title: "32 comentários novos",
-    summary: "5 precisam de atenção",
+    title: "32 new comments",
+    summary: "5 need attention",
     filters: FILTERS,
     items: [BIA],
   },
@@ -683,22 +678,18 @@ export const Narrow: Story = {
   ],
   play: async ({ canvas, canvasElement }) => {
     const card = canvasElement.querySelector("[data-slot=chat-card]") as Element
-    const group = canvas.getByRole("radiogroup", { name: "Filtrar" })
+    const group = canvas.getByRole("radiogroup", { name: "Filter" })
     await expect(within360(group.parentElement as Element, card)).toBe(true)
     await expect(
-      canvas.getByText("32 comentários novos").getBoundingClientRect().width,
+      canvas.getByText("32 new comments").getBoundingClientRect().width,
     ).toBeGreaterThan(100)
     await expect(
       canvas.getByText("@bia.ferraz").getBoundingClientRect().width,
     ).toBeGreaterThan(40)
-    await expect(within360(canvas.getByText("Precisa de humano"), card)).toBe(
-      true,
-    )
-    await userEvent.click(canvas.getByRole("radio", { name: "Sem resposta" }))
-    await expect(
-      canvas.getByRole("radio", { name: "Sem resposta" }),
-    ).toBeChecked()
-    await userEvent.click(canvas.getByRole("radio", { name: "Todos" }))
+    await expect(within360(canvas.getByText("Needs a person"), card)).toBe(true)
+    await userEvent.click(canvas.getByRole("radio", { name: "No answer" }))
+    await expect(canvas.getByRole("radio", { name: "No answer" })).toBeChecked()
+    await userEvent.click(canvas.getByRole("radio", { name: "All" }))
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }

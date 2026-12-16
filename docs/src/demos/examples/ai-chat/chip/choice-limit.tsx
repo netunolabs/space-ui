@@ -4,24 +4,24 @@ import { useId, useState } from "react"
 import { Chip } from "@/components/ui/ai-chat/chip"
 
 const audiences = [
-  "Mães de 25 a 40 anos",
-  "Presentes de última hora",
-  "Quem já comprou",
-  "Seguidores do perfil",
-  "Interesse em skincare",
+  "Moms aged 25 to 40",
+  "Last-minute gifts",
+  "Past buyers",
+  "Profile followers",
+  "Skincare interest",
 ]
 
 const LIMIT = 2
 
 export default function ChipChoiceLimit() {
-  const [chosen, setChosen] = useState(["Quem já comprou"])
+  const [chosen, setChosen] = useState(["Past buyers"])
   const [blocked, setBlocked] = useState<string>()
   const labelId = useId()
 
   return (
     <div className="grid w-full max-w-md gap-2.5 text-sm">
       <p id={labelId} className="font-medium">
-        Escolha até {LIMIT} públicos para o teste A/B
+        Choose up to {LIMIT} audiences for the A/B test
       </p>
       <ul aria-labelledby={labelId} className="flex flex-wrap gap-1.5">
         {audiences.map((audience) => {
@@ -55,8 +55,8 @@ export default function ChipChoiceLimit() {
         className="min-h-5 text-[13px] text-muted-foreground"
       >
         {blocked
-          ? `Já são ${LIMIT}. Para escolher ${blocked}, desmarque um.`
-          : `${chosen.length} de ${LIMIT} escolhidos`}
+          ? `That's already ${LIMIT}. To choose ${blocked}, unselect one.`
+          : `${chosen.length} of ${LIMIT} chosen`}
       </p>
     </div>
   )

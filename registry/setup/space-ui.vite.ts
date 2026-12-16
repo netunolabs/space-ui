@@ -10,7 +10,7 @@ const KIT_DEPENDENCIES = [
   "cn",
 ]
 
-// Toda entrada do ui-sdk, para o Vite pré-otimizar de uma vez; sem isso ele recarrega a página no meio da tela.
+// Every ui-sdk entry, so Vite pre-bundles them at once; without it, it reloads the page in the middle of a screen.
 function uiSdkEntries() {
   const { exports } = require("@ui-sdk/react/package.json") as {
     exports: Record<string, unknown>

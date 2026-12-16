@@ -7,8 +7,8 @@ import type * as React from "react"
 
 import { platformPicker } from "./platform-picker.primitive"
 
-/* O texto do chip escolhido fica em Aurora profunda, que passa em contraste
-   sobre o `bg-accent`. */
+/* The text of a selected chip uses deep Aurora, which passes contrast
+   over `bg-accent`. */
 
 const parts = createParts(platformPicker, { root: "div", item: "div" })
 

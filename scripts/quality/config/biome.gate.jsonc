@@ -1,5 +1,5 @@
-// O Biome do portão (passo 1). Não estende o biome.json da raiz, que é o
-// portão de correção do `just lint`: repetir as regras reportaria tudo duas vezes.
+// The gate's Biome (step 1). It does not extend the root biome.json, which is the
+// `just lint` correctness gate: repeating the rules would report everything twice.
 {
   "$schema": "../../../node_modules/@biomejs/biome/configuration_schema.json",
   "root": true,

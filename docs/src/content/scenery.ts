@@ -10,7 +10,7 @@ export type Painting = {
   focus?: string
 }
 
-/* Pinturas em domínio público da galeria da marca; o véu sai do brilho médio de cada uma. */
+/* Public domain paintings from the brand gallery; the veil comes from each one's average brightness. */
 export const paintings: Painting[] = [
   {
     id: "sierra-nevada",

@@ -6,9 +6,9 @@ import {
 } from "@/components/ui/ai-chat/agent-message"
 
 const replies = [
-  "Bom dia! O Kit Natal chega em até 2 dias úteis e já vai embalado para presente.",
-  "Oi, Marina! Chega sim: até 2 dias úteis, e o kit já vai na caixa de presente.",
-  "Pode ficar tranquila: o Kit Natal chega em até 2 dias úteis, pronto para presentear.",
+  "Good morning! The Holiday Kit arrives in up to 2 business days and comes gift-wrapped.",
+  "Hi, Marina! It will: up to 2 business days, and the kit already comes in a gift box.",
+  "Don't worry: the Holiday Kit arrives in up to 2 business days, ready to gift.",
 ]
 
 export default function AgentMessageVersions() {
@@ -37,7 +37,7 @@ export default function AgentMessageVersions() {
         />
       }
     >
-      <p>Sugestão de resposta para o comentário da @marinasilva:</p>
+      <p>Suggested reply to the comment from @marinasilva:</p>
       <blockquote>{reply}</blockquote>
     </AgentMessage>
   )

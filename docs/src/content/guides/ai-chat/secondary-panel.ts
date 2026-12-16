@@ -104,7 +104,7 @@ export const guide: Guide = {
     {
       component: "SidePanel",
       description:
-        'The panel\'s content: a tab for each open item and the "Fechar painel" button. Without items, the empty panel with its title.',
+        'The panel\'s content: a tab for each open item and the "Close panel" button. Without items, the empty panel with its title.',
       props: [
         {
           name: "items",
@@ -131,13 +131,13 @@ export const guide: Guide = {
         {
           name: "title",
           type: "string",
-          default: '"Painel lateral"',
+          default: '"Side panel"',
           description: "The title of the empty panel.",
         },
         {
           name: "emptyLabel",
           type: "string",
-          default: '"Nada aberto aqui"',
+          default: '"Nothing open here"',
           description: "The text in the dashed box of the empty panel.",
         },
         {
@@ -155,18 +155,18 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Painel lateral"',
+          default: '"Side panel"',
           description: "The button's name and tooltip.",
         },
       ],
     },
   ],
   accessibility: [
-    'Beside the conversation the panel is an `aside` named "Painel lateral"; as a drawer it is a dialog with the same name, which returns the focus to the toggle when it closes.',
+    'Beside the conversation the panel is an `aside` named "Side panel"; as a drawer it is a dialog with the same name, which returns the focus to the toggle when it closes.',
     "`SidePanelToggle` announces `aria-pressed` and points to the panel with `aria-controls` while the panel is on the page.",
-    'Esc inside the panel, or its "Fechar painel" button, closes it and returns the focus to the toggle.',
-    'The resize handle is named "Largura do painel lateral" and reads the width, "Painel com 50% da largura". ← and → move it 16px, and Home and End take the panel to its smallest and largest width.',
-    'The open items are a tab list named "Aberto no painel".',
+    'Esc inside the panel, or its "Close panel" button, closes it and returns the focus to the toggle.',
+    'The resize handle is named "Side panel width" and reads the width, "Panel at 50% of the width". ← and → move it 16px, and Home and End take the panel to its smallest and largest width.',
+    'The open items are a tab list named "Open in the panel".',
     "The width changes instantly while dragging and under reduced motion.",
   ],
 }

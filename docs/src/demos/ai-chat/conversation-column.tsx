@@ -16,39 +16,39 @@ const yesterday = "2026-12-09T18:40:00-03:00"
 
 const topics = [
   {
-    title: "Presente de última hora.",
-    text: `A busca por “presente de natal” subiu ${formatPercent(38)} nesta semana.`,
+    title: "Last-minute gift.",
+    text: `Searches for “holiday gift” went up ${formatPercent(38)} this week.`,
   },
   {
-    title: "Bastidores da embalagem.",
-    text: "Posts de bastidores tiveram 2,1 vezes mais salvamentos em novembro.",
+    title: "Behind the scenes of the packaging.",
+    text: "Behind-the-scenes posts had 2.1 times more saves in November.",
   },
   {
-    title: "Rotina de verão.",
-    text: "Protetor e hidratante aparecem juntos em 1 de cada 4 buscas de skincare.",
+    title: "Summer routine.",
+    text: "Sunscreen and moisturizer show up together in 1 of every 4 skincare searches.",
   },
   {
-    title: `Amigo secreto até ${formatCurrency(100, { cents: false })}.`,
-    text: "O kit menor cabe na faixa mais buscada.",
+    title: `Secret Santa up to ${formatCurrency(100, { cents: false })}.`,
+    text: "The smaller kit fits the most searched range.",
   },
   {
-    title: "Dúvidas de prazo.",
-    text: "7 dos 48 comentários de ontem perguntavam se chega antes do dia 24.",
+    title: "Delivery time questions.",
+    text: "7 of yesterday's 48 comments asked if it arrives before the 24th.",
   },
 ]
 
 export default function ConversationColumnDemo() {
   return (
     <div className="flex h-[440px] w-full max-w-xl flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
-      <ConversationColumn label="Conversa com Pesquisa de pauta" working>
-        <UserMessage text="Me traz pautas para a semana do Natal" />
+      <ConversationColumn label="Conversation with Topic research" working>
+        <UserMessage text="Bring me ideas for the holiday week" />
         <WorkRow
           icon={IconSearch}
-          verb="Leu"
-          object="120 buscas sobre presentes de Natal"
+          verb="Read"
+          object="120 searches about holiday gifts"
         />
-        <AgentMessage agentName="Pesquisa de pauta">
-          <p>Separei 5 pautas, da mais forte para a mais fraca:</p>
+        <AgentMessage agentName="Topic research">
+          <p>I picked 5 ideas, from strongest to weakest:</p>
           <ol>
             {topics.map((topic) => (
               <li key={topic.title}>
@@ -63,16 +63,16 @@ export default function ConversationColumnDemo() {
           now={now}
           className="px-2"
         />
-        <UserMessage text="Quais dessas rendem um Reels para sexta?" />
+        <UserMessage text="Which of these would make a Reel for Friday?" />
         <WorkRow
           icon={IconBrandInstagram}
-          verb="Viu"
-          object="18 Reels de marcas parecidas"
+          verb="Viewed"
+          object="18 Reels from similar brands"
         />
-        <AgentMessage agentName="Pesquisa de pauta">
+        <AgentMessage agentName="Topic research">
           <p>
-            Bastidores da embalagem é a mais forte para Reels: os vídeos de
-            marcas parecidas montando kits tiveram o dobro de compartilhamentos.
+            Behind the scenes of the packaging is the strongest for Reels:
+            videos of similar brands putting kits together got twice the shares.
           </p>
         </AgentMessage>
         <WorkingIndicator />

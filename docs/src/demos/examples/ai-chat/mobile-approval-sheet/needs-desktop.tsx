@@ -8,9 +8,8 @@ import {
 import { Button } from "@/components/ui/button"
 
 const replies: Partial<Record<MobileApprovalAction, string>> = {
-  "open-desktop":
-    "Combinado: o pedido abre quando você entrar pelo computador.",
-  "show-summary": "Abrindo o resumo das 8 trocas na conversa…",
+  "open-desktop": "Got it: the request opens when you sign in on the computer.",
+  "show-summary": "Opening the summary of the 8 swaps in the conversation…",
 }
 
 export default function MobileApprovalSheetNeedsDesktop() {
@@ -28,19 +27,19 @@ export default function MobileApprovalSheetNeedsDesktop() {
     <div className="grid justify-items-center gap-2 text-center">
       <Button variant="outline" onClick={() => setOpen(true)}>
         <IconDeviceMobile aria-hidden="true" />
-        Abrir o pedido no celular
+        Open the request on the phone
       </Button>
       <p role="status" className="min-h-5 text-sm text-muted-foreground">
         {note}
       </p>
       <MobileApproval
-        agentName="Estúdio de criativos"
-        agentHue="marte"
+        agentName="Creative studio"
+        agentHue="mars"
         requestedAt="2026-12-16T10:15:00-03:00"
         now="2026-12-16T10:20:00-03:00"
-        summary="Estúdio de criativos quer trocar os 8 criativos da campanha Verão 2027 por versões novas."
+        summary="Creative studio wants to swap the 8 creatives of the Summer 2027 campaign for new versions."
         status="needs-desktop"
-        outcome="São 8 imagens para comparar com as atuais, lado a lado. No celular dá para ver o resumo, mas não decidir."
+        outcome="There are 8 images to compare with the current ones, side by side. On the phone you can see the summary, but not decide."
         open={open}
         onOpenChange={setOpen}
         onAction={handle}

@@ -7,7 +7,7 @@ function isAddressBarKeys(event: KeyboardEvent): boolean {
   )
 }
 
-// Os demos registram ⌘/Ctrl+L no document; com o foco fora de um `[data-demo]`, a tecla segue para a barra de endereço.
+// The demos register ⌘/Ctrl+L on the document; with focus outside a `[data-demo]`, the key goes on to the address bar.
 export function useBrowserShortcuts() {
   useEffect(() => {
     const keep = (event: KeyboardEvent) => {

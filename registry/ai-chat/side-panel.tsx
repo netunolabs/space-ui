@@ -22,11 +22,11 @@ type SidePanelPresentation = "auto" | "inline" | "drawer"
 type SidePanelContextValue = {
   open: boolean
   setOpen: (open: boolean) => void
-  /** Abre e leva o foco à aba selecionada: é o que usa um "Abrir" no meio da conversa. */
+  /** Opens and moves the focus to the selected tab: what an "Open" in the middle of the conversation uses. */
   show: () => void
-  /** Fecha o painel e devolve o foco ao botão do topo. */
+  /** Closes the panel and returns the focus to the button at the top. */
   close: () => void
-  /** O id do painel enquanto ele está no DOM, para o `aria-controls` de quem o abre. */
+  /** The panel's id while it is in the DOM, for the `aria-controls` of whatever opens it. */
   panelId?: string
   toggleRef: React.RefObject<HTMLButtonElement | null>
 }
@@ -36,11 +36,11 @@ const SidePanelContext = React.createContext<SidePanelContextValue | null>(null)
 function useSidePanel() {
   const context = React.useContext(SidePanelContext)
   if (!context)
-    throw new Error("useSidePanel precisa de um <SidePanelLayout> em volta.")
+    throw new Error("useSidePanel needs a <SidePanelLayout> around it.")
   return context
 }
 
-/* Fora de um `SidePanelLayout`, `null`: o topo da conversa decide sozinho se mostra o botão. */
+/* Outside a `SidePanelLayout`, `null`: the conversation header decides on its own whether to show the button. */
 function useOptionalSidePanel() {
   return React.useContext(SidePanelContext)
 }
@@ -63,7 +63,7 @@ const FOCUS_TARGET =
 const focusInto = (panel: HTMLElement | null) =>
   panel?.querySelector<HTMLElement>(FOCUS_TARGET)?.focus()
 
-/* O painel sai do `inert` no quadro seguinte à abertura; aberto, o foco espera a aba que o app acabou de escolher. */
+/* The panel leaves `inert` on the frame after opening; once open, the focus waits for the tab the app just chose. */
 function useFocusOnOpen(
   ref: React.RefObject<HTMLElement | null>,
   open: boolean,
@@ -81,7 +81,7 @@ function useFocusOnOpen(
   }, [open, ref])
 }
 
-/* Acompanha o `duration-200` do PANEL_MOTION. */
+/* Matches the `duration-200` of PANEL_MOTION. */
 const MOTION_MS = 200
 
 const PANEL_MOTION =
@@ -116,10 +116,10 @@ function InlineSplit({
   const groupWidth = useWidth(ref)
   const min = Math.min(50, percentOf(minSize, groupWidth))
   const panelWidth = useWidth(panelRef)
-  /* Abrindo ou fechando, o conteúdo fica na largura do painel aberto e a borda o corta: o texto não se espreme a cada quadro. */
+  /* Opening or closing, the content keeps the open panel's width and the edge clips it: the text doesn't reflow every frame. */
   const contentWidth = open ? (groupWidth * size) / 100 : panelWidth
   const pinned = useInMotion(open, MOTION_MS) ? contentWidth : 0
-  /* O ui-sdk mede Home e End pela conversa, o primeiro painel; aqui eles vão aos limites do painel lateral. */
+  /* ui-sdk measures Home and End by the conversation, the first panel; here they go to the side panel's limits. */
   const edges: Record<string, number> = { Home: min, End: 100 - min }
   return (
     <div ref={ref} className="flex min-h-0 min-w-0 flex-1">
@@ -142,8 +142,8 @@ function InlineSplit({
           {main}
         </ResizablePanel>
         <ResizableHandle
-          aria-label="Largura do painel lateral"
-          aria-valuetext={`Painel com ${Math.round(size)}% da largura`}
+          aria-label="Side panel width"
+          aria-valuetext={`Panel at ${Math.round(size)}% of the width`}
           onKeyDown={(event) => {
             const edge = edges[event.key]
             if (edge === undefined) return
@@ -167,7 +167,7 @@ function InlineSplit({
           <aside
             ref={panelRef}
             id={panelId}
-            aria-label="Painel lateral"
+            aria-label="Side panel"
             data-slot="side-panel"
             className="flex h-full w-full flex-col bg-sidebar text-sm"
             style={pinned > 0 ? { width: pinned } : undefined}
@@ -186,27 +186,27 @@ function InlineSplit({
 }
 
 type SidePanelLayoutProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** A conversa, à esquerda. */
+  /** The conversation, on the left. */
   children: React.ReactNode
-  /** O conteúdo do painel, em geral um `SidePanel`. */
+  /** The panel's content, usually a `SidePanel`. */
   panel?: React.ReactNode
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** A largura do painel em porcentagem, aberto ao lado. */
+  /** The panel's width as a percentage, open side by side. */
   size?: number
   defaultSize?: number
-  /** A cada quadro do arraste e a cada tecla. */
+  /** On every frame of the drag and every key press. */
   onSizeChange?: (size: number) => void
-  /** Uma vez, quando o arraste ou a tecla terminam: a hora de guardar a largura. */
+  /** Once, when the drag or the key ends: the time to save the width. */
   onSizeCommit?: (size: number) => void
-  /** O mínimo de cada lado, como "320px". */
+  /** The minimum of each side, such as "320px". */
   minSize?: ResizableSize
-  /** "auto" vira gaveta abaixo de 768 px. */
+  /** "auto" becomes a drawer below 768 px. */
   presentation?: SidePanelPresentation
 }
 
-/* A conversa fica sempre na mesma árvore: trocar entre gaveta e ao lado não a remonta. */
+/* The conversation always stays in the same tree: switching between drawer and side by side doesn't remount it. */
 function SidePanelLayout({
   children,
   panel,
@@ -278,7 +278,7 @@ function SidePanelLayout({
           <Drawer side="right" open={shown} onOpenChange={setOpen}>
             <DrawerContent
               id={panelId}
-              aria-label="Painel lateral"
+              aria-label="Side panel"
               render={<div data-slot="side-panel" />}
               finalFocus={() => toggleRef.current}
               className="gap-0 bg-sidebar p-0 text-sm data-[side=right]:w-[min(85vw,420px)]"
@@ -304,7 +304,7 @@ type SidePanelProps = {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** O título do painel vazio. */
+  /** The title of the empty panel. */
   title?: string
   emptyLabel?: string
   className?: string
@@ -319,7 +319,7 @@ function CloseAction() {
   const { close } = useSidePanel()
   return (
     <IconAction
-      label="Fechar painel"
+      label="Close panel"
       icon={IconX}
       side="bottom"
       className="ml-auto"
@@ -328,14 +328,14 @@ function CloseAction() {
   )
 }
 
-/* As abas do que está aberto no painel; sem itens, um vazio tracejado. */
+/* The tabs of what is open in the panel; without items, a dashed empty state. */
 function SidePanel({
   items = NO_ITEMS,
   value,
   defaultValue,
   onValueChange,
-  title = "Painel lateral",
-  emptyLabel = "Nada aberto aqui",
+  title = "Side panel",
+  emptyLabel = "Nothing open here",
   className,
 }: SidePanelProps) {
   if (items.length === 0)
@@ -361,7 +361,7 @@ function SidePanel({
     >
       <div className={HEAD}>
         <TabsList
-          aria-label="Aberto no painel"
+          aria-label="Open in the panel"
           className="h-auto min-w-0 gap-0.5 bg-transparent p-0"
         >
           {() =>
@@ -397,9 +397,9 @@ type SidePanelToggleProps = Omit<
   "label" | "icon" | "pressed" | "onPressedChange"
 > & { label?: string }
 
-/* O botão do topo da conversa: abre e fecha, e recebe o foco quando o painel fecha. */
+/* The button at the top of the conversation: opens and closes, and gets the focus when the panel closes. */
 function SidePanelToggle({
-  label = "Painel lateral",
+  label = "Side panel",
   ref,
   ...props
 }: SidePanelToggleProps) {

@@ -6,19 +6,19 @@ export const guide: Guide = {
       id: "running-out",
       title: "As the credits run out",
       description:
-        'Generate until the end: the ring shows up at 70% and is red from 95%; at 100% the popover says `exhaustedNote`, shows the `blockedAction` disabled with its cost and offers to upgrade. Out of credits, "Gerar 4 imagens" opens that popover through `open`. `onUpgrade` here adds 100 credits, so the meter leaves again below 70%: it closes the popover and `finalFocus` sends focus back to that button.',
+        'Generate until the end: the ring shows up at 70% and is red from 95%; at 100% the popover says `exhaustedNote`, shows the `blockedAction` disabled with its cost and offers to upgrade. Out of credits, "Generate 4 images" opens that popover through `open`. `onUpgrade` here adds 100 credits, so the meter leaves again below 70%: it closes the popover and `finalFocus` sends focus back to that button.',
     },
     {
       id: "no-billing-rights",
       title: "Without billing permission",
       description:
-        '`canManageBilling={false}` swaps the upgrade for "Pedir ao administrador", which calls `onRequestUpgrade`, and the note says who can change the plan. `open` and `onOpenChange` let the app close the popover once the request goes.',
+        '`canManageBilling={false}` swaps the upgrade for "Ask the admin", which calls `onRequestUpgrade`, and the note says who can change the plan. `open` and `onOpenChange` let the app close the popover once the request goes.',
     },
     {
       id: "earlier-warning",
       title: "Several quotas, an earlier warning",
       description:
-        '`threshold={50}` shows the meter from 50%. The ring follows the most used quota, here the videos, and the popover lists every quota with its own bar. `planHref` adds the "Ver plano" link.',
+        '`threshold={50}` shows the meter from 50%. The ring follows the most used quota, here the videos, and the popover lists every quota with its own bar. `planHref` adds the "View plan" link.',
     },
   ],
   api: [
@@ -44,44 +44,44 @@ export const guide: Guide = {
         {
           name: "renewsOn",
           type: "Date | number | string",
-          description: 'When the credits renew: "Renova em 1º de janeiro."',
+          description: 'When the credits renew: "Renews on January 1."',
         },
         {
           name: "exhaustedNote",
           type: "string",
           description:
-            'The sentence for a quota that ran out, with the period: "As imagens acabaram." Without it, "Os créditos de imagem acabaram."',
+            'The sentence for a quota that ran out, with the period: "You\'re out of images." Without it, "You ran out of image credits."',
         },
         {
           name: "blockedAction",
           type: "{ label: string; credits: number; icon?: Icon }",
           description:
-            'What the person tried and could not do, shown disabled with its cost above "Aumentar o plano" when a quota runs out: "Gerar 4 imagens · 4 créditos". Not shown without billing permission.',
+            'What the person tried and could not do, shown disabled with its cost above "Upgrade the plan" when a quota runs out: "Generate 4 images · 4 credits". Not shown without billing permission.',
         },
         {
           name: "canManageBilling",
           type: "boolean",
           default: "true",
           description:
-            'Whether the person can change the plan. Without permission, the popover asks the admin with "Pedir ao administrador" instead.',
+            'Whether the person can change the plan. Without permission, the popover asks the admin with "Ask the admin" instead.',
         },
         {
           name: "onUpgrade",
           type: "() => void",
           description:
-            'Adds "Aumentar o plano" when a quota runs out and the person can manage billing.',
+            'Adds "Upgrade the plan" when a quota runs out and the person can manage billing.',
         },
         {
           name: "onRequestUpgrade",
           type: "() => void",
           description:
-            'Adds "Pedir ao administrador" for a person without billing permission.',
+            'Adds "Ask the admin" for a person without billing permission.',
         },
         {
           name: "planHref",
           type: "string",
           description:
-            'Adds a "Ver plano" link while credits are low but not over, for a person who can manage billing.',
+            'Adds a "View plan" link while credits are low but not over, for a person who can manage billing.',
         },
         {
           name: "open",
@@ -128,14 +128,14 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           required: true,
-          description: 'The name of the bar in the popover: "Imagens".',
+          description: 'The name of the bar in the popover: "Images".',
         },
         {
           name: "unit",
           type: "string",
           required: true,
           description:
-            'What one credit buys, in the singular: "imagem" makes "Créditos de imagem".',
+            'What one credit buys, in the singular: "image" makes "You ran out of image credits."',
         },
         {
           name: "used",
@@ -153,10 +153,10 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The ring is a button named after the most used quota, such as "Créditos de imagem: 72% usados" or "Créditos de imagem: esgotados", so the color is never the only sign.',
-    'It opens a popover titled "Créditos do plano"; Escape closes it and returns focus to the ring.',
+    'The ring is a button named after the most used quota, such as "Image credits: 72% used" or "Image credits: used up", so the color is never the only sign.',
+    'It opens a popover titled "Plan credits"; Escape closes it and returns focus to the ring.',
     "When usage drops below `threshold` with focus on the ring or in the popover, the popover closes and focus moves to `finalFocus`, or to the control before the ring, instead of dropping to the page. It comes back closed when usage rises again.",
-    'Each quota is a `meter` named by its `label`, with the value read as "72 de 100".',
-    'The `blockedAction` button is disabled for real, out of the Tab order, so focus lands on "Aumentar o plano" when the popover opens.',
+    'Each quota is a `meter` named by its `label`, with the value read as "72 of 100".',
+    'The `blockedAction` button is disabled for real, out of the Tab order, so focus lands on "Upgrade the plan" when the popover opens.',
   ],
 }

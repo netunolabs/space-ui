@@ -40,68 +40,68 @@ type ReplyCommand = ReplyAction | "edit"
 type ReplyPlatform = {
   name: string
   icon: Icon
-  /** A ação de levar a conversa para a mensagem privada, como "Mandar no direct"; sem ela, a ação some. */
+  /** The action that moves the conversation to a private message, such as "Send a DM"; without it, the action is gone. */
   directLabel?: string
 }
 
 type ReplyItem = {
   id: string
   platform: ReplyPlatform
-  /** Quem comentou, com a arroba: "@mari.souza". */
+  /** Who commented, with the at sign: "@mari.souza". */
   author: string
   postedAt: DateInput
-  /** A intenção que o agente leu: "dúvida de preço", "reclamação". */
+  /** The intent the agent read: "price question", "complaint". */
   intent: string
-  /** `negative` pinta a etiqueta de vermelho. */
+  /** `negative` paints the tag red. */
   intentTone?: "neutral" | "negative"
   comment: string
-  /** A resposta sugerida. Sem ela, o item é sensível e pede alguém da equipe. */
+  /** The suggested reply. Without it, the item is sensitive and needs someone from the team. */
   reply?: string
   status?: ReplyStatus
   sentAt?: DateInput
-  /** Onde ver a resposta publicada. */
+  /** Where to see the published reply. */
   href?: string
-  /** O complemento do status: quem do atendimento foi avisado, por que falhou. */
+  /** The status detail: who in support was notified, why it failed. */
   note?: string
-  /** Só estas ações aparecem, como numa autonomia que não deixa enviar; sem valor, todas as do status. */
+  /** Only these actions show, as with an autonomy that cannot send; without a value, all the status has. */
   actions?: ReplyCommand[]
 }
 
 const spoken: Record<ReplyStatus, string | undefined> = {
   suggested: undefined,
-  queued: "na fila para enviar",
-  sent: "respondido",
-  skipped: "pulado",
-  hidden: "vai ser ocultado",
-  forwarded: "encaminhado",
-  failed: "falhou ao enviar",
+  queued: "queued to send",
+  sent: "replied",
+  skipped: "skipped",
+  hidden: "will be hidden",
+  forwarded: "handed over",
+  failed: "failed to send",
 }
 
 const batchSpoken: Record<ReplyStatus, [string, string]> = {
   suggested: [
-    "comentário voltou para a fila",
-    "comentários voltaram para a fila",
+    "comment went back to the queue",
+    "comments went back to the queue",
   ],
-  queued: ["resposta na fila para enviar", "respostas na fila para enviar"],
-  sent: ["resposta enviada", "respostas enviadas"],
-  skipped: ["comentário pulado", "comentários pulados"],
-  hidden: ["comentário vai ser ocultado", "comentários vão ser ocultados"],
-  forwarded: ["comentário encaminhado", "comentários encaminhados"],
-  failed: ["resposta não foi enviada", "respostas não foram enviadas"],
+  queued: ["reply queued to send", "replies queued to send"],
+  sent: ["reply sent", "replies sent"],
+  skipped: ["comment skipped", "comments skipped"],
+  hidden: ["comment will be hidden", "comments will be hidden"],
+  forwarded: ["comment handed over", "comments handed over"],
+  failed: ["reply was not sent", "replies were not sent"],
 }
 
 const statusOf = (item: ReplyItem) => item.status ?? "suggested"
 
 const statusText = (item: ReplyItem) =>
   ({
-    queued: "Na fila para enviar",
-    skipped: "Pulado, sem resposta",
-    hidden: "Vai ser ocultado ao enviar a fila",
+    queued: "Queued to send",
+    skipped: "Skipped, no reply",
+    hidden: "Will be hidden when the queue is sent",
     forwarded: item.note
-      ? `Encaminhado ao atendimento: ${item.note}`
-      : "Encaminhado ao atendimento",
-    sent: "Respondido",
-    failed: `Não deu para enviar${item.note ? `: ${item.note}` : ""}`,
+      ? `Handed over to support: ${item.note}`
+      : "Handed over to support",
+    sent: "Replied",
+    failed: `Couldn't send${item.note ? `: ${item.note}` : ""}`,
     suggested: "",
   })[statusOf(item)]
 
@@ -117,7 +117,7 @@ const itemLabel = (item: ReplyItem) =>
   [
     item.author,
     item.intent,
-    item.reply === undefined && "precisa de humano",
+    item.reply === undefined && "needs a person",
     spoken[statusOf(item)],
   ]
     .filter(Boolean)
@@ -135,7 +135,7 @@ function batchText(changed: ReplyItem[]) {
 
 function echoText(item: ReplyItem) {
   if (statusOf(item) === "suggested")
-    return `${item.author} voltou para a fila.`
+    return `${item.author} went back to the queue.`
   const text = statusText(item)
   return `${item.author}: ${text.charAt(0).toLowerCase()}${text.slice(1)}.`
 }
@@ -144,11 +144,11 @@ type EchoOptions = {
   items: ReplyItem[]
   nodes: React.RefObject<Map<string, HTMLElement>>
   announce: (text: string) => void
-  /** O item em que a pessoa agiu por último: só ele pode receber o foco de volta. */
+  /** The item the person acted on last: only it can get the focus back. */
   touched: React.RefObject<string | null>
 }
 
-/* Fala o status novo que o app deu; o foco volta ao item só quando a troca veio de uma ação nele. */
+/* Speaks the new status the app gave; focus returns to the item only when an action on it caused the change. */
 function useStatusEcho({ items, nodes, announce, touched }: EchoOptions) {
   const previous = React.useRef(items)
   React.useEffect(() => {
@@ -194,7 +194,7 @@ function StatusLine({ item, onUndo }: StatusProps) {
         {statusText(item)}
         {sent && item.sentAt !== undefined && (
           <>
-            {" às "}
+            {" at "}
             <ChatTime date={item.sentAt} className="text-[13px] text-inherit" />
           </>
         )}
@@ -206,8 +206,8 @@ function StatusLine({ item, onUndo }: StatusProps) {
           rel="noreferrer"
           className={cn(textLink, "ml-0.5 text-inherit hover:text-foreground")}
         >
-          Ver no {item.platform.name}
-          <span className="sr-only"> (abre numa aba nova)</span>
+          View on {item.platform.name}
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       )}
       {!sent && (
@@ -217,7 +217,7 @@ function StatusLine({ item, onUndo }: StatusProps) {
           className="-my-0.5 px-1.5 font-normal"
           onClick={onUndo}
         >
-          Desfazer
+          Undo
         </Button>
       )}
     </div>

@@ -11,13 +11,13 @@ import { Button } from "@/components/ui/button"
 type Stage = Extract<AgentDelegationStatus, "calling" | "working" | "returned">
 
 const stages: Record<Stage, { next: Stage; button: string }> = {
-  calling: { next: "working", button: "Relatórios começa" },
-  working: { next: "returned", button: "Relatórios responde" },
-  returned: { next: "calling", button: "Chamar de novo" },
+  calling: { next: "working", button: "Reports starts" },
+  working: { next: "returned", button: "Reports answers" },
+  returned: { next: "calling", button: "Call again" },
 }
 
 const answer =
-  "O CPA de novembro ficou em R$ 13,20, 8% abaixo de outubro. O Kit Natal puxou a queda."
+  "November CPA was $13.20, 8% below October. The Holiday Kit drove the drop."
 
 export default function AgentDelegationLiveCall() {
   const [status, setStatus] = useState<Stage>("calling")
@@ -39,8 +39,8 @@ export default function AgentDelegationLiveCall() {
     <div className="flex w-full max-w-xl flex-col items-start gap-3">
       <AgentDelegation
         className="w-full"
-        agent={{ name: "Relatórios", hue: "saturno" }}
-        task="comparar o CPA com outubro"
+        agent={{ name: "Reports", hue: "saturn" }}
+        task="compare the CPA with October"
         status={status}
         startedAt={startedAt}
         duration={duration}
@@ -50,14 +50,14 @@ export default function AgentDelegationLiveCall() {
           <>
             <WorkRow
               icon={IconChartBar}
-              verb="Consultou"
-              object="o CPA de outubro e de novembro"
+              verb="Checked"
+              object="the October and November CPA"
               duration={3}
             />
             <WorkRow
               icon={IconChartBar}
-              verb={{ running: "Comparando", done: "Comparou" }}
-              object="as 3 campanhas"
+              verb={{ running: "Comparing", done: "Compared" }}
+              object="the 3 campaigns"
               status={status === "working" ? "running" : "done"}
             />
           </>

@@ -45,7 +45,7 @@ const steps = [
 ]
 
 export function Introduction() {
-  usePageTitle()
+  usePageTitle("Introduction")
   return (
     <article
       data-doc-article
@@ -55,17 +55,16 @@ export function Introduction() {
       <header>
         <p className="eyebrow mb-4 text-eyebrow">space-ui</p>
         <h1 className="max-w-[18ch] text-[2.25rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance sm:text-[3rem]">
-          The Netuno UI kit, for apps and agents
+          The UI kit for apps and agents
         </h1>
         <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-pretty text-muted-foreground">
-          Accessible React components on the ui-sdk, styled for the Netuno brand
-          and delivered as a shadcn registry. You copy the code into your app,
-          and it is yours.
+          Accessible React components on the ui-sdk, delivered as a shadcn
+          registry. You copy the code into your app, and it is yours.
         </p>
       </header>
 
       <ProductShowcase
-        title="Netuno · AI Chat"
+        title="AI Chat"
         caption="A conversation with a paid media agent, made only of space-ui components. Approve the ad or send a message."
         painting={paintingNamed("twilight")}
         load={products.aiChat}
@@ -73,7 +72,7 @@ export function Introduction() {
       />
 
       <ProductShowcase
-        title="Netuno · Schedule a post"
+        title="Schedule a post"
         caption="A post scheduler for the same brand, made only of the general components. Go over the X limit, change the time or schedule it."
         painting={paintingNamed("kanab-canyon")}
         load={products.schedulePost}

@@ -26,30 +26,30 @@ type PublishStatus =
   | "failed"
   | "needs-you"
 
-/* `dot` é o ponto de 6px; `pulse`, o ponto que pulsa enquanto algo está no ar. */
+/* `dot` is the 6px dot; `pulse`, the dot that pulses while something is live. */
 type StatusMark = Icon | "dot" | "pulse" | null
 
 const presets: Record<
   PublishStatus,
   { tone: StatusTone; mark: StatusMark; text: string }
 > = {
-  draft: { tone: "neutral", mark: "dot", text: "Rascunho" },
-  queued: { tone: "neutral", mark: IconClock, text: "Na fila" },
+  draft: { tone: "neutral", mark: "dot", text: "Draft" },
+  queued: { tone: "neutral", mark: IconClock, text: "Queued" },
   "pending-approval": {
     tone: "warning",
     mark: IconClock,
-    text: "Aguardando aprovação",
+    text: "Waiting for approval",
   },
-  approved: { tone: "success", mark: IconCheck, text: "Aprovado" },
-  scheduled: { tone: "info", mark: IconCalendarTime, text: "Agendado" },
-  published: { tone: "success", mark: IconCheck, text: "Publicado" },
-  live: { tone: "success", mark: "pulse", text: "Em veiculação" },
-  paused: { tone: "neutral", mark: IconPlayerPause, text: "Pausado" },
-  failed: { tone: "danger", mark: IconAlertTriangle, text: "Falhou" },
-  "needs-you": { tone: "warning", mark: "dot", text: "Precisa de você" },
+  approved: { tone: "success", mark: IconCheck, text: "Approved" },
+  scheduled: { tone: "info", mark: IconCalendarTime, text: "Scheduled" },
+  published: { tone: "success", mark: IconCheck, text: "Published" },
+  live: { tone: "success", mark: "pulse", text: "Running" },
+  paused: { tone: "neutral", mark: IconPlayerPause, text: "Paused" },
+  failed: { tone: "danger", mark: IconAlertTriangle, text: "Failed" },
+  "needs-you": { tone: "warning", mark: "dot", text: "Needs you" },
 }
 
-/* A palavra está sempre lá: a cor nunca é o único sinal. */
+/* The word is always there: color is never the only sign. */
 const statusLabelVariants = cva(
   "inline-flex h-5 max-w-60 shrink-0 items-center gap-1 overflow-hidden rounded-sm px-1.5 text-[0.6875rem] leading-5 font-medium tracking-normal whitespace-nowrap [&>svg]:size-3 [&>svg]:shrink-0",
   {
@@ -69,11 +69,11 @@ const statusLabelVariants = cva(
 const BOLD_MARKS = new Set<StatusMark>([IconCheck, IconX])
 
 type StatusLabelProps = React.ComponentProps<"span"> & {
-  /** Um estado de post, anúncio ou tarefa: dá o tom, a marca e a palavra. */
+  /** A state of a post, ad or task: sets the tone, the mark and the word. */
   status?: PublishStatus
   tone?: StatusTone
   mark?: StatusMark
-  /** Junta o dia e a hora à palavra do preset: "Agendado · sex, 11 dez, 18:00". */
+  /** Adds the day and time to the preset word: "Scheduled · Fri, Dec 11, 18:00". */
   at?: DateInput
   timeZone?: string
 }

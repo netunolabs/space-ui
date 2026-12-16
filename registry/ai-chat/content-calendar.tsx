@@ -10,7 +10,12 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control"
 
-import { formatCount, formatDateRange, formatWeekdayDay } from "./chat-format"
+import {
+  formatCount,
+  formatDateRange,
+  formatNumber,
+  formatWeekdayDay,
+} from "./chat-format"
 import { useControllableState, useRetryFocus } from "./chat-hooks"
 import { CalendarList } from "./content-calendar.list"
 import {
@@ -34,9 +39,9 @@ type CalendarMove = { date: string; time: string }
 
 type ContentCalendarProps = Omit<React.ComponentProps<"div">, "children"> & {
   posts: CalendarPost[]
-  /** O primeiro dia da semana, sem hora, no formato AAAA-MM-DD. */
+  /** The first day of the week, without a time, in the YYYY-MM-DD format. */
   weekStart: string
-  /** Sem valor, a semana vira lista abaixo de 640px do contêiner. */
+  /** Without a value, the week becomes a list below 640px of container. */
   view?: ContentCalendarView
   defaultView?: ContentCalendarView
   onViewChange?: (view: ContentCalendarView) => void
@@ -45,7 +50,7 @@ type ContentCalendarProps = Omit<React.ComponentProps<"div">, "children"> & {
   onOpenPostChange?: (id: string | null) => void
   onMove?: (post: CalendarPost, to: CalendarMove) => void
   onApproveAll?: () => void
-  /** Vira true no clique em Aprovar todos; o app volta para false se a aprovação for recusada. */
+  /** Turns true on the click on Approve all; the app sets it back to false if the approval is declined. */
   approvalRequested?: boolean
   defaultApprovalRequested?: boolean
   conflict?: CalendarConflict
@@ -53,13 +58,13 @@ type ContentCalendarProps = Omit<React.ComponentProps<"div">, "children"> & {
   onReschedule?: (post: CalendarPost) => void
   onRemove?: (post: CalendarPost) => void
   onAddPost?: (date: string) => void
-  /** O nível do título do plano na página do app; padrão 5, um abaixo do título da mensagem. */
+  /** The level of the plan title on the app page; 5 by default, one below the message title. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
 }
 
 const views: { value: ContentCalendarView; label: string }[] = [
-  { value: "week", label: "Semana" },
-  { value: "list", label: "Lista" },
+  { value: "week", label: "Week" },
+  { value: "list", label: "List" },
 ]
 
 function ViewSwitch({
@@ -71,7 +76,7 @@ function ViewSwitch({
 }) {
   return (
     <SegmentedControl<ContentCalendarView>
-      aria-label="Visualização"
+      aria-label="View"
       value={value}
       onValueChange={(next) => next && onChange(next)}
       size="compact"
@@ -109,7 +114,7 @@ function Approval({
         status="approved"
         className="outline-ring focus-visible:outline-2"
       >
-        Aprovado · {formatCount(approved, "agendado", "agendados")}
+        Approved · {formatNumber(approved)} scheduled
       </StatusLabel>
     )
   if (!pending || !onApproveAll) return null
@@ -126,7 +131,7 @@ function Approval({
         onApproveAll()
       }}
     >
-      {requested ? "Aprovação pedida" : "Aprovar todos"}
+      {requested ? "Approval requested" : "Approve all"}
     </Button>
   )
 }
@@ -162,8 +167,8 @@ function DayCell({
         {!posts.length && onAddPost && (
           <IconAction
             size="xs"
-            label={`Adicionar post em ${formatWeekdayDay(date)}`}
-            tooltip="Adicionar post"
+            label={`Add post on ${formatWeekdayDay(date)}`}
+            tooltip="Add post"
             icon={IconPlus}
             className="opacity-0 group-hover/day:opacity-100 focus-visible:opacity-100"
             onClick={() => {
@@ -191,7 +196,7 @@ function WeekTable({
   return (
     <div className={cn(scroll && "overflow-x-auto")}>
       <table
-        aria-label={`Semana de ${formatDateRange(days[0], days[6])}`}
+        aria-label={`Week of ${formatDateRange(days[0], days[6])}`}
         className={cn(
           "w-full table-fixed border-collapse",
           scroll && "min-w-[560px]",
@@ -248,7 +253,7 @@ function CalendarTitle({
       tabIndex={-1}
       className="truncate rounded-xs font-medium whitespace-nowrap outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2"
     >
-      {narrow ? "" : "Plano de "}
+      {narrow ? "" : "Plan for "}
       {formatDateRange(days[0], days[6])} ·{" "}
       {formatCount(planned, "post", "posts")}
     </Heading>
@@ -258,7 +263,7 @@ function CalendarTitle({
 const weekOf = (weekStart: string) =>
   Array.from({ length: 7 }, (_, index) => addDays(weekStart, index))
 
-/* Arrastar ou as setas movem de dia, e as setas para cima e para baixo, de hora; cada mudança é anunciada e o foco fica no post. */
+/* Dragging or the left and right arrows change the day, and up and down the time; each change is announced and focus stays on the post. */
 function ContentCalendar({
   posts,
   weekStart,
@@ -353,8 +358,8 @@ function ContentCalendar({
       )}
       {plan.announcer}
       <span id={plan.hintId} hidden>
-        Arraste ou use as setas: esquerda e direita mudam o dia, cima e baixo
-        mudam a hora em 30 minutos.
+        Drag or use the arrow keys: left and right change the day, up and down
+        change the time by 30 minutes.
       </span>
     </div>
   )

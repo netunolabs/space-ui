@@ -48,34 +48,34 @@ type QueryParam = { label: string; value: React.ReactNode }
 
 type PlatformQueryProps = Omit<WorkRootAttrs, "children"> &
   WorkOpenProps & {
-    /** Dá o ícone; outra plataforma usa IconTool ou o `icon`. */
+    /** Gives the icon; another platform uses IconTool or `icon`. */
     platform?: Platform
     icon?: Icon
-    /** O título amigável nos tempos da linha: "Consultando métricas no Meta Ads". */
+    /** The friendly title in the row's tenses: "Checking metrics on Meta Ads". */
     verb: WorkVerb
-    /** O que foi lido, depois do ponto: "Campanha Natal 2026, últimos 7 dias". */
+    /** What was read, after the dot: "Holiday 2026 campaign, last 7 days". */
     object?: string
     status?: WorkRowStatus
     duration?: number
     startedAt?: DateInput
     now?: DateInput
-    /** Os parâmetros da leitura, numa lista de chave e valor. */
+    /** The parameters of the read, as a key and value list. */
     params?: QueryParam[]
-    /** O resultado: uma `PlatformQueryTable` ou uma frase, nunca o JSON cru. */
+    /** The result: a `PlatformQueryTable` or a sentence, never the raw JSON. */
     result?: React.ReactNode
-    /** O JSON da resposta, atrás de "Ver dados brutos". */
+    /** The JSON of the response, behind "View raw data". */
     raw?: string
-    /** Um corte do resultado: "Mostrando 10 de 148 linhas". */
+    /** A cut of the result: "Showing 10 of 148 rows". */
     partial?: { shown: number; total: number }
-    /** "Ver todos" no rodapé de um resultado parcial. */
+    /** "View all" in the footer of a partial result. */
     onShowAll?: () => void
-    /** O texto do rodapé: "Atualizado às 14:32", "4 conjuntos, R$ 3.479,76 gastos". */
+    /** The footer text: "Updated at 14:32", "4 ad sets, $3,479.76 spent". */
     note?: React.ReactNode
-    /** O nome da região que rola: "Resultado da consulta ao Meta Ads". */
+    /** The name of the scrolling region: "Meta Ads query result". */
     resultLabel?: string
-    /** O texto inteiro do `title`; por padrão, verbo, objeto e estado. */
+    /** The full text of the `title`; by default, verb, object and status. */
     title?: string
-    /** O porquê de uma falha, em linhas de 13px no lugar do cartão. */
+    /** Why it failed, in 13px lines in place of the card. */
     reason?: React.ReactNode
   }
 
@@ -87,7 +87,7 @@ function footerText(
   note: React.ReactNode,
 ) {
   if (!partial) return note
-  const cut = `Mostrando ${formatNumber(partial.shown)} de ${formatNumber(partial.total)} linhas`
+  const cut = `Showing ${formatNumber(partial.shown)} of ${formatNumber(partial.total)} rows`
   return note ? (
     <>
       {cut} · {note}
@@ -114,7 +114,7 @@ function DetailCard({
   const [rawOpen, setRawOpen] = React.useState(false)
   const rawId = React.useId()
   const text = footerText(partial, note)
-  /* O "Ver todos" sai quando o resto chega: o foco passa ao cartão, e não cai na página. */
+  /* "View all" goes away once the rest arrives: the focus moves to the card instead of falling to the page. */
   const focus = useKeepFocus<HTMLDivElement>("card")
   return (
     <ChatCard
@@ -149,7 +149,7 @@ function DetailCard({
                 aria-controls={rawOpen ? rawId : undefined}
                 onClick={() => setRawOpen(!rawOpen)}
               >
-                {rawOpen ? "Esconder dados brutos" : "Ver dados brutos"}
+                {rawOpen ? "Hide raw data" : "View raw data"}
               </Button>
             )}
             {onShowAll && (
@@ -160,7 +160,7 @@ function DetailCard({
                 className={textButton}
                 onClick={onShowAll}
               >
-                Ver todos
+                View all
               </Button>
             )}
           </ChatCardActions>
@@ -170,7 +170,7 @@ function DetailCard({
   )
 }
 
-/* Uma leitura numa plataforma: a linha com o ícone dela e, aberta, os parâmetros e o resultado. */
+/* A read on a platform: the row with its icon and, when open, the parameters and the result. */
 function PlatformQuery({
   platform,
   icon,
@@ -183,7 +183,7 @@ function PlatformQuery({
   partial,
   onShowAll,
   note,
-  resultLabel = "Resultado da consulta",
+  resultLabel = "Query result",
   title,
   reason,
   ...props
@@ -235,20 +235,20 @@ function PlatformQuery({
 type QueryColumn = {
   key: string
   label: string
-  /** Números à direita. */
+  /** Numbers on the right. */
   align?: "start" | "end"
-  /** Texto longo que quebra, em tinta secundária (um comentário). */
+  /** Long text that wraps, in secondary ink (a comment). */
   wrap?: boolean
 }
 
 type PlatformQueryTableProps = {
   columns: QueryColumn[]
   rows: Array<{ id: string } & Record<string, React.ReactNode>>
-  /** O nome da tabela quando ela rola de lado: "Tabela: conjuntos da campanha". */
+  /** The name of the table when it scrolls sideways: "Table: ad sets in the campaign". */
   label?: string
 }
 
-/* No celular, o esmaecido da direita avisa a coluna cortada; a tabela entra no observer porque coluna nova não muda a caixa. */
+/* On mobile, the fade on the right signals the cut column; the table is observed because a new column doesn't change the box. */
 function useCutAtEnd(box: HTMLElement | null) {
   const [cut, setCut] = React.useState(false)
   React.useEffect(() => {
@@ -274,7 +274,7 @@ function useCutAtEnd(box: HTMLElement | null) {
 
 const cell = "h-7 px-3 @max-sm:px-2"
 
-/* O resultado compacto: linhas de 28px, cabeçalho no recuado e números tabulares. */
+/* The compact result: 28px rows, header on the recessed surface and tabular numbers. */
 function PlatformQueryTable({ columns, rows, label }: PlatformQueryTableProps) {
   const [box, setBox] = React.useState<HTMLDivElement | null>(null)
   const cut = useCutAtEnd(box)

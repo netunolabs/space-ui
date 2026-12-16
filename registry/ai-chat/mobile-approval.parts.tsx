@@ -15,7 +15,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 
-import { formatCount } from "./chat-format"
+import { formatNumber } from "./chat-format"
 
 type MobileApprovalStatus =
   | "pending"
@@ -54,51 +54,55 @@ type ResultView = {
 
 const next = (more: boolean): ActionButton =>
   more
-    ? { action: "next", label: "Próximo pendente", kind: "primary" }
-    : { action: "dismiss", label: "Fechar", kind: "primary" }
+    ? { action: "next", label: "Next pending", kind: "primary" }
+    : { action: "dismiss", label: "Close", kind: "primary" }
 
 const neutral = "bg-surface-recessed text-muted-foreground"
 
 const results: Record<Exclude<MobileApprovalStatus, "pending">, ResultView> = {
   approved: {
-    title: "Aprovado",
+    title: "Approved",
     icon: IconCircleCheck,
     tone: "bg-status-success/12 text-status-success-text",
     actions: (more) => [
       next(more),
-      { action: "undo", label: "Desfazer", kind: "raised" },
+      { action: "undo", label: "Undo", kind: "raised" },
     ],
   },
   rejected: {
-    title: "Recusado",
+    title: "Declined",
     icon: IconX,
     tone: neutral,
     actions: (more) => [
       next(more),
-      { action: "explain", label: "Dizer o motivo", kind: "ghost" },
+      { action: "explain", label: "Give the reason", kind: "ghost" },
     ],
   },
   expired: {
-    title: "Este pedido expirou",
+    title: "This request expired",
     icon: IconClock,
     tone: neutral,
     actions: () => [
-      { action: "open-conversation", label: "Abrir conversa", kind: "primary" },
-      { action: "dismiss", label: "Dispensar", kind: "ghost" },
+      {
+        action: "open-conversation",
+        label: "Open conversation",
+        kind: "primary",
+      },
+      { action: "dismiss", label: "Dismiss", kind: "ghost" },
     ],
   },
   "needs-desktop": {
-    title: "Melhor revisar no computador",
+    title: "Better reviewed on the computer",
     icon: IconDeviceDesktop,
     tone: neutral,
     actions: () => [
       {
         action: "open-desktop",
-        label: "Abrir no computador",
+        label: "Open on the computer",
         kind: "primary",
         icon: IconDeviceDesktop,
       },
-      { action: "show-summary", label: "Ver resumo", kind: "ghost" },
+      { action: "show-summary", label: "View summary", kind: "ghost" },
     ],
   },
 }
@@ -144,7 +148,7 @@ function Pager({ position, total, onAction }: PagerProps) {
       <Button
         variant="quiet"
         size="icon"
-        aria-label="Pedido anterior"
+        aria-label="Previous request"
         className="size-11"
         disabled={position <= 1}
         focusableWhenDisabled
@@ -157,12 +161,12 @@ function Pager({ position, total, onAction }: PagerProps) {
         />
       </Button>
       <span aria-live="polite">
-        {position} de {total} pendentes
+        {position} of {total} pending
       </span>
       <Button
         variant="quiet"
         size="icon"
-        aria-label="Próximo pedido"
+        aria-label="Next request"
         className="size-11"
         disabled={position >= total}
         focusableWhenDisabled
@@ -180,7 +184,7 @@ function Pager({ position, total, onAction }: PagerProps) {
 
 type SwipeStart = { x: number; y: number; id: number }
 
-/* Arrastar de lado com o dedo passa entre os pendentes; o vertical fica com a folha, que rola e fecha. */
+/* A sideways finger swipe moves between the pending ones; vertical stays with the sheet, which scrolls and closes. */
 function useSwipePager({ position, total, onAction }: Partial<PagerProps>) {
   const start = React.useRef<SwipeStart | null>(null)
   if (position === undefined || total === undefined || total < 2) return {}
@@ -267,15 +271,11 @@ function ResultPanel({
         ))}
       </div>
       {status === "approved" && more && (
-        <p className={hint}>
-          {remaining === 1 ? "Falta" : "Faltam"}{" "}
-          {formatCount(remaining, "pendente", "pendentes")}
-        </p>
+        <p className={hint}>{formatNumber(remaining)} pending left</p>
       )}
       {status === "needs-desktop" && (
         <p className={hint}>
-          A Netuno abre este pedido na próxima vez que você entrar pelo
-          computador.
+          The app opens this request the next time you sign in on the computer.
         </p>
       )}
     </div>

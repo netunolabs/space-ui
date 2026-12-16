@@ -24,16 +24,14 @@ export default function ErrorDisplayTurnStopped() {
 
   return (
     <div className="grid w-full max-w-xl gap-3">
-      <AgentMessage agentName="Mídia paga">
-        <p>
-          Comecei a montar os 3 conjuntos de anúncios do Kit Natal no Meta Ads.
-        </p>
+      <AgentMessage agentName="Paid media">
+        <p>I started building the 3 Holiday Kit ad sets in Meta Ads.</p>
       </AgentMessage>
       {turn === "done" && (
-        <AgentMessage agentName="Mídia paga">
+        <AgentMessage agentName="Paid media">
           <p>
-            Pronto: os 3 conjuntos estão criados e pausados, esperando a sua
-            aprovação.
+            Done: the 3 ad sets are created and paused, waiting for your
+            approval.
           </p>
         </AgentMessage>
       )}
@@ -41,14 +39,14 @@ export default function ErrorDisplayTurnStopped() {
       <div className="grid gap-2">
         {turn === "stopped" && (
           <TurnStoppedCard
-            reason="O Meta Ads não respondeu depois de 5 tentativas. Os 2 conjuntos já criados estão pausados."
+            reason="Meta Ads didn't respond after 5 attempts. The 2 ad sets already created are paused."
             onContinue={resume}
           />
         )}
         <Composer
           apiRef={composer}
-          label="Mensagem para Mídia paga"
-          placeholder="Peça algo à Mídia paga…"
+          label="Message to Paid media"
+          placeholder="Ask Paid media for something…"
         />
       </div>
     </div>

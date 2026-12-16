@@ -16,19 +16,19 @@ export default function SecondaryPanelEmpty() {
         onOpenChange={setOpen}
         panel={
           <SidePanel
-            title="Arquivos da conversa"
-            emptyLabel="Nenhum arquivo aberto ainda"
+            title="Conversation files"
+            emptyLabel="No files open yet"
           />
         }
       >
         <div className="flex h-12 shrink-0 items-center justify-between border-b pr-3 pl-4">
-          <span className="font-medium">Contratos com influenciadores</span>
-          <SidePanelToggle label="Arquivos da conversa" />
+          <span className="font-medium">Influencer contracts</span>
+          <SidePanelToggle label="Conversation files" />
         </div>
         <p className="p-4 text-muted-foreground">
           {open
-            ? "Os arquivos que o agente abrir aparecem ao lado."
-            : "Abra os arquivos pelo botão no canto do topo."}
+            ? "The files the agent opens show up beside the conversation."
+            : "Open the files with the button in the top corner."}
         </p>
       </SidePanelLayout>
     </div>

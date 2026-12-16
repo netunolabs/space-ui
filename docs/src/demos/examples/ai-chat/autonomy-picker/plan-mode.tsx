@@ -30,12 +30,12 @@ export default function AutonomyPickerPlanMode() {
           onClick={() => setPlanning(!planning)}
         >
           <IconListCheck aria-hidden="true" stroke={1.75} />
-          Planejar primeiro
+          Plan first
         </Button>
         <AutonomyPicker
           planning={planning}
           defaultValue="reply"
-          agentName="o Community manager"
+          agentName="Community manager"
         />
       </div>
     </div>

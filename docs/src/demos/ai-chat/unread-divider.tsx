@@ -17,27 +17,27 @@ const now = "2026-12-10T08:30:00-03:00"
 
 const messages: Message[] = [
   {
-    id: "pedido",
+    id: "request",
     own: true,
     createdAt: "2026-12-09T18:39:00-03:00",
-    text: "Me avisa quando aparecer pauta nova para a semana",
+    text: "Let me know when there are new ideas for the week",
   },
   {
-    id: "combinado",
+    id: "agreed",
     createdAt: "2026-12-09T18:40:00-03:00",
-    text: "Combinado. Olho as buscas e os comentários todo dia às 8h e te trago o que aparecer.",
+    text: "Deal. I check searches and comments every day at 8:00 and bring you whatever comes up.",
   },
   {
-    id: "pautas",
+    id: "ideas",
     createdAt: "2026-12-10T08:02:00-03:00",
-    text: `Encontrei 5 pautas para esta semana. A mais forte: presente de última hora, porque a busca por “presente de natal” subiu ${formatPercent(38)}.`,
+    text: `I found 5 ideas for this week. The strongest: last-minute gifts, because searches for “holiday gift” went up ${formatPercent(38)}.`,
   },
 ]
 
 export default function UnreadDividerDemo() {
   const cutoff = useNewMessagesCutoff(messages, {
     lastSeenAt,
-    conversationId: "pautas-da-semana",
+    conversationId: "ideas-of-the-week",
   })
 
   return (
@@ -49,7 +49,7 @@ export default function UnreadDividerDemo() {
             <UserMessage text={message.text} />
           ) : (
             <>
-              <AgentMessage agentName="Pesquisa de pauta">
+              <AgentMessage agentName="Topic research">
                 <p>{message.text}</p>
               </AgentMessage>
               <ChatTime

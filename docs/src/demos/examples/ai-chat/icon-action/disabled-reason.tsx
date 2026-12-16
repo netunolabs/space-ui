@@ -3,11 +3,11 @@ import { useEffect, useState } from "react"
 
 import { CopyAction, IconAction } from "@/components/ui/ai-chat/icon-action"
 
-const hours = "12h, 18h, 19h, 20h e 21h"
+const hours = "12:00, 18:00, 19:00, 20:00 and 21:00"
 
 export default function IconActionDisabledReason() {
   const [writing, setWriting] = useState(false)
-  const reply = `Os melhores horários para os Reels do Kit Natal são ${hours}.`
+  const reply = `The best times for the Holiday Kit Reels are ${hours}.`
 
   useEffect(() => {
     if (!writing) return
@@ -18,19 +18,19 @@ export default function IconActionDisabledReason() {
   return (
     <div className="grid w-full max-w-md gap-1 text-sm">
       <p aria-busy={writing} className={writing ? "text-muted-foreground" : ""}>
-        {writing ? "Escrevendo outra resposta…" : reply}
+        {writing ? "Writing another reply…" : reply}
       </p>
       <div className="flex items-center gap-0.5">
         <CopyAction
           size="xs"
           text={reply}
-          disabledReason={writing ? "Espere o agente terminar" : undefined}
+          disabledReason={writing ? "Wait for the agent to finish" : undefined}
         />
         <IconAction
           size="xs"
-          label="Tentar de novo"
+          label="Try again"
           icon={IconRefresh}
-          disabledReason={writing ? "Espere o agente terminar" : undefined}
+          disabledReason={writing ? "Wait for the agent to finish" : undefined}
           onClick={() => setWriting(true)}
         />
       </div>

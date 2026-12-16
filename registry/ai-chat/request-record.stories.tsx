@@ -5,10 +5,10 @@ import { formatCurrency } from "./chat-format"
 import { ApprovalRecord, QuestionRecord } from "./request-record"
 
 const meta = {
-  title: "AI Chat/Pedidos/Registro do pedido",
+  title: "AI Chat/Requests/Request record",
   component: ApprovalRecord,
   tags: ["autodocs"],
-  args: { status: "waiting", action: "publicar no Instagram" },
+  args: { status: "waiting", action: "publish to Instagram" },
   decorators: [
     (Story) => (
       <div className="w-[min(500px,calc(100vw-2rem))]">
@@ -24,28 +24,28 @@ type Story = StoryObj<typeof meta>
 const shine = (root: HTMLElement) =>
   root.querySelector("[data-slot=work-row-title]") as HTMLElement
 
-/* O título inteiro vai no `title`: a linha corta, o texto não se perde. */
+/* The full title goes in `title`: the row cuts it, the text isn't lost. */
 export const WaitingApproval: Story = {
-  name: "Aguardando aprovação (brilho)",
+  name: "Waiting for approval (shine)",
   play: async ({ canvas, canvasElement }) => {
     const title = canvas.getByTitle(
-      "Aguardando aprovação para publicar no Instagram",
+      "Waiting for approval to publish to Instagram",
     )
     await expect(title).toHaveTextContent(
-      "Aguardando aprovação para publicar no Instagram",
+      "Waiting for approval to publish to Instagram",
     )
     await expect(shine(canvasElement)).toHaveAttribute("data-active", "true")
     await expect(canvas.queryByRole("button")).toBeNull()
   },
 }
 
-/* Terminado, apaga como qualquer linha de trabalho: sem brilho, na tinta mais fraca. */
+/* Finished, it fades like any work row: no shine, in the faintest ink. */
 export const Approved: Story = {
-  name: "Aprovado",
+  name: "Approved",
   args: { status: "approved" },
   play: async ({ canvas, canvasElement }) => {
     await expect(
-      canvas.getByTitle("Aprovado por você: publicar no Instagram"),
+      canvas.getByTitle("Approved by you: publish to Instagram"),
     ).toBeVisible()
     await expect(shine(canvasElement)).not.toHaveAttribute("data-active")
     await expect(
@@ -55,43 +55,43 @@ export const Approved: Story = {
 }
 
 export const ApprovedSession: Story = {
-  name: "Aprovado nesta conversa",
-  args: { status: "approved-session", action: "responder comentários" },
+  name: "Approved in this conversation",
+  args: { status: "approved-session", action: "reply to comments" },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByTitle("Aprovado nesta conversa: responder comentários"),
+      canvas.getByTitle("Approved in this conversation: reply to comments"),
     ).toBeVisible()
   },
 }
 
 export const Rejected: Story = {
-  name: "Recusado",
+  name: "Declined",
   args: { status: "rejected" },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByTitle("Recusado: publicar no Instagram"),
+      canvas.getByTitle("Declined: publish to Instagram"),
     ).toBeVisible()
   },
 }
 
 export const Stopped: Story = {
-  name: "Interrompido",
-  args: { status: "stopped", reason: "sessão expirou" },
+  name: "Interrupted",
+  args: { status: "stopped", reason: "session expired" },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByTitle("Interrompido: publicar no Instagram (sessão expirou)"),
+      canvas.getByTitle("Interrupted: publish to Instagram (session expired)"),
     ).toBeVisible()
   },
 }
 
 export const WaitingAnswer: Story = {
-  name: "Aguardando resposta",
+  name: "Waiting for an answer",
   render: () => (
-    <QuestionRecord status="waiting" question="Qual o objetivo da campanha?" />
+    <QuestionRecord status="waiting" question="What is the campaign goal?" />
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(
-      canvas.getByTitle("Aguardando resposta: Qual o objetivo da campanha?"),
+      canvas.getByTitle("Waiting for an answer: What is the campaign goal?"),
     ).toBeVisible()
     await expect(shine(canvasElement)).toHaveAttribute("data-active", "true")
     await expect(
@@ -102,20 +102,20 @@ export const WaitingAnswer: Story = {
 
 const onOpenChange = fn()
 
-/* A linha respondida é um botão de abrir: clique ou Enter mostram a pergunta inteira e a resposta. */
+/* The answered row is a button that opens: a click or Enter shows the full question and the answer. */
 export const Answered: Story = {
-  name: "Respondida (expansível)",
+  name: "Answered (expandable)",
   beforeEach: () => {
     onOpenChange.mockClear()
   },
   render: () => (
     <QuestionRecord
       status="answered"
-      question="Qual o objetivo da campanha?"
+      question="What is the campaign goal?"
       answers={[
         {
-          question: "Qual o objetivo da campanha de Natal?",
-          answer: "Vendas no site",
+          question: "What's the goal of the holiday campaign?",
+          answer: "Website sales",
         },
       ]}
       onOpenChange={onOpenChange}
@@ -123,7 +123,7 @@ export const Answered: Story = {
   ),
   play: async ({ canvas }) => {
     const row = canvas.getByRole("button", {
-      name: "Respondeu: Qual o objetivo da campanha? · Vendas no site",
+      name: "Answered: What is the campaign goal? · Website sales",
     })
     await expect(row.closest("[data-status]")).toHaveAttribute(
       "data-slot",
@@ -131,13 +131,13 @@ export const Answered: Story = {
     )
     await expect(row).toHaveAttribute("aria-expanded", "false")
     await expect(
-      canvas.queryByText("Qual o objetivo da campanha de Natal?"),
+      canvas.queryByText("What's the goal of the holiday campaign?"),
     ).toBeNull()
     await userEvent.click(row)
     await expect(row).toHaveAttribute("aria-expanded", "true")
     await waitFor(() =>
       expect(
-        canvas.getByText("Qual o objetivo da campanha de Natal?"),
+        canvas.getByText("What's the goal of the holiday campaign?"),
       ).toBeVisible(),
     )
     await expect(onOpenChange).toHaveBeenLastCalledWith(true)
@@ -149,43 +149,43 @@ export const Answered: Story = {
   },
 }
 
-/* Várias perguntas: a linha resume, e o corpo junta as escolhas com vírgula. */
+/* Several questions: the row sums them up, and the body joins the choices with commas. */
 export const AnsweredMany: Story = {
-  name: "Respondida, aberta (várias perguntas)",
+  name: "Answered, open (several questions)",
   render: () => (
     <QuestionRecord
       status="answered"
-      summary="4 perguntas do briefing"
+      summary="4 questions from the briefing"
       defaultOpen
       answers={[
         {
-          question: "Qual o objetivo da campanha de Natal?",
-          answer: "Vendas no site",
+          question: "What's the goal of the holiday campaign?",
+          answer: "Website sales",
         },
         {
-          question: "Qual o orçamento diário?",
+          question: "What's the daily budget?",
           answer: formatCurrency(1200),
         },
         {
-          question: "Em quais posicionamentos o anúncio aparece?",
-          answer: ["Feed do Instagram", "Stories"],
+          question: "Which placements should the ad appear in?",
+          answer: ["Instagram feed", "Stories"],
         },
-        { question: "Algum público que a campanha deve evitar?" },
+        { question: "Any audience the campaign should avoid?" },
       ]}
     />
   ),
   play: async ({ canvas }) => {
     const row = canvas.getByRole("button", {
-      name: "Respondeu 4 perguntas do briefing",
+      name: "Answered 4 questions from the briefing",
     })
     await expect(row).toHaveAttribute("aria-expanded", "true")
     const panel = within(
-      canvas.getByText("Qual o orçamento diário?").closest("div")
+      canvas.getByText("What's the daily budget?").closest("div")
         ?.parentElement as HTMLElement,
     )
-    await expect(panel.getByText("R$ 1.200,00")).toBeVisible()
-    await expect(panel.getByText("Feed do Instagram, Stories")).toBeVisible()
-    await expect(panel.getByText("Sem resposta")).toHaveClass(
+    await expect(panel.getByText("$1,200.00")).toBeVisible()
+    await expect(panel.getByText("Instagram feed, Stories")).toBeVisible()
+    await expect(panel.getByText("No answer")).toHaveClass(
       "text-faint-foreground",
     )
   },
@@ -195,9 +195,9 @@ type ConsoleSpy = { mock: { calls: unknown[][] }; mockRestore: () => void }
 
 let consoleError: ConsoleSpy | undefined
 
-/* Duas perguntas com o mesmo texto aparecem as duas, sem chave repetida para o React. */
+/* Two questions with the same text both show, with no repeated key for React. */
 export const AnsweredRepeated: Story = {
-  name: "Respondida, com perguntas repetidas",
+  name: "Answered, with repeated questions",
   beforeEach: () => {
     consoleError = spyOn(console, "error")
     return () => consoleError?.mockRestore()
@@ -205,19 +205,22 @@ export const AnsweredRepeated: Story = {
   render: () => (
     <QuestionRecord
       status="answered"
-      summary="2 perguntas do briefing"
+      summary="2 questions from the briefing"
       defaultOpen
       answers={[
-        { question: "Qual o público da campanha?", answer: "Mães de 25 a 44" },
-        { question: "Qual o público da campanha?", answer: "Quem já comprou" },
+        {
+          question: "Who is the campaign's audience?",
+          answer: "Mothers aged 25 to 44",
+        },
+        { question: "Who is the campaign's audience?", answer: "Past buyers" },
       ]}
     />
   ),
   play: async ({ canvas }) => {
     await expect(
-      canvas.getAllByText("Qual o público da campanha?"),
+      canvas.getAllByText("Who is the campaign's audience?"),
     ).toHaveLength(2)
-    await expect(canvas.getByText("Quem já comprou")).toBeVisible()
+    await expect(canvas.getByText("Past buyers")).toBeVisible()
     const repeated = (consoleError?.mock.calls ?? []).filter(([message]) =>
       String(message).includes("same key"),
     )

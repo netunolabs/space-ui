@@ -13,51 +13,51 @@ const now = "2026-12-10T15:00:00-03:00"
 
 const history: Conversation[] = [
   {
-    id: "legendas",
-    title: "Legendas de Natal",
+    id: "captions",
+    title: "Holiday captions",
     updatedAt: "2026-12-10T14:32:00-03:00",
     lastReply:
-      "Deixei 3 opções de legenda para o carrossel do Kit Natal, da mais curta para a mais longa.",
+      "I left 3 caption options for the Holiday Kit carousel, from shortest to longest.",
   },
   {
-    id: "reclamacao",
-    title: "Resposta à reclamação da entrega",
+    id: "complaint",
+    title: "Reply to the delivery complaint",
     updatedAt: "2026-12-09T18:40:00-03:00",
-    attention: "Aguardando sua aprovação",
+    attention: "Waiting for your approval",
     lastReply:
-      "Escrevi a resposta para a cliente que reclamou do atraso. Ela só sai depois que você aprovar.",
+      "I wrote the reply to the customer who complained about the delay. It only goes out after you approve it.",
   },
   {
-    id: "fotos",
-    title: "Fotos do Kit Natal",
+    id: "photos",
+    title: "Holiday Kit photos",
     updatedAt: "2026-12-08T11:20:00-03:00",
-    lastReply: "Separei as 4 fotos com mais curtidas para o carrossel.",
+    lastReply: "I picked the 4 photos with the most likes for the carousel.",
   },
   {
-    id: "calendario",
-    title: "Calendário de dezembro",
+    id: "calendar",
+    title: "December calendar",
     updatedAt: "2026-12-02T10:00:00-03:00",
-    lastReply: "Montei o calendário com um post por dia até o Natal.",
+    lastReply: "I built the calendar with one post a day until the holidays.",
   },
   {
     id: "black-friday",
-    title: "Black Friday: respostas",
+    title: "Black Friday: replies",
     updatedAt: "2026-11-27T16:00:00-03:00",
-    lastReply: "Respondi as 32 perguntas sobre frete e cupom.",
+    lastReply: "I answered the 32 questions about shipping and coupons.",
   },
 ]
 
 export default function ConversationHistoryDemo() {
   const [conversations, setConversations] = useState(history)
-  const [currentId, setCurrentId] = useState("legendas")
+  const [currentId, setCurrentId] = useState("captions")
   const created = useRef(0)
   const current = conversations.find(({ id }) => id === currentId)
 
   const startConversation = () => {
     created.current += 1
-    const id = `nova-${created.current}`
+    const id = `new-${created.current}`
     setConversations((list) => [
-      { id, title: "Nova conversa", updatedAt: now },
+      { id, title: "New conversation", updatedAt: now },
       ...list,
     ])
     setCurrentId(id)
@@ -66,7 +66,7 @@ export default function ConversationHistoryDemo() {
   return (
     <div className="flex h-[440px] w-full max-w-xl flex-col overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
       <AgentHeader
-        agent={{ name: "Community manager", hue: "netuno" }}
+        agent={{ name: "Community manager", hue: "uranus" }}
         title={current?.title}
         onNewConversation={startConversation}
         history={

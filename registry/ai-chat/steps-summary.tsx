@@ -41,27 +41,27 @@ type CurrentStep = {
 
 type StepsSummaryProps = WorkRootAttrs &
   WorkOpenProps & {
-    /** Os passos contados: { verb: { running: "Lendo", done: "Leu" }, object: "48 comentários" }. */
+    /** The counted steps: { verb: { running: "Reading", done: "Read" }, object: "48 comments" }. */
     segments: StepSegment[]
     status?: StepsSummaryStatus
-    /** Quantos passos falharam: "(1 falhou)". O resumo com falha não apaga. */
+    /** How many steps failed: "(1 failed)". A summary with a failure doesn't fade. */
     failed?: number
-    /** Ao vivo, o passo atual no lugar da contagem: "Gerando imagem 2 de 4". */
+    /** Live, the current step in place of the count: "Generating image 2 of 4". */
     current?: CurrentStep
     now?: DateInput
-    /** A caixa de 240px que acompanha o fim; sai sozinha quando algum passo tem detalhe próprio. */
+    /** The 240px box that follows the end; it goes away on its own when a step has its own detail. */
     scroll?: boolean
-    /** O texto inteiro do `title`; por padrão, os segmentos quando são texto. */
+    /** The full text of the `title`; by default, the segments when they are text. */
     title?: string
-    /** As linhas de cada passo, sem recuo. */
+    /** The rows of each step, without indent. */
     children?: React.ReactNode
   }
 
 const upperFirst = (text: string) =>
-  text.charAt(0).toLocaleUpperCase("pt-BR") + text.slice(1)
+  text.charAt(0).toLocaleUpperCase("en-US") + text.slice(1)
 
 const lowerFirst = (text: string) =>
-  text.charAt(0).toLocaleLowerCase("pt-BR") + text.slice(1)
+  text.charAt(0).toLocaleLowerCase("en-US") + text.slice(1)
 
 function phrase(segments: StepSegment[], status: WorkRowStatus) {
   return segments.map(({ verb, object }, index) => {
@@ -73,8 +73,7 @@ function phrase(segments: StepSegment[], status: WorkRowStatus) {
   })
 }
 
-const failedText = (count: number) =>
-  `${count} ${count === 1 ? "falhou" : "falharam"}`
+const failedText = (count: number) => `${count} failed`
 
 function plainTitle(parts: ReturnType<typeof phrase>, failed: number) {
   const text = parts.map(({ verb, object }) => workTitle([verb, object]))
@@ -118,7 +117,7 @@ function CurrentHeader({ step, now }: { step: CurrentStep; now?: DateInput }) {
   )
 }
 
-/* Junta passos parecidos numa linha contada, sem ícone. Ao vivo fica no presente e abre sozinho. */
+/* Joins similar steps in one counted line, without an icon. Live, it uses the present tense and opens on its own. */
 function StepsSummary({
   segments,
   status = "done",
@@ -168,7 +167,7 @@ function StepsSummary({
       {detail && (
         <WorkRowPanel>
           {scroll ? (
-            <DetailBox label="Etapas" size="summary" follow={running} flatOnly>
+            <DetailBox label="Steps" size="summary" follow={running} flatOnly>
               {body}
             </DetailBox>
           ) : (

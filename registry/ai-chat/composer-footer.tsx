@@ -33,14 +33,14 @@ import { PersonAvatar } from "./person-avatar"
 type ComposerBrand = {
   id: string
   name: string
-  /** URL do logo. Sem ele, a inicial em branco sobre a cor do `hue`. */
+  /** Logo URL. Without it, the initial in white over the `hue` color. */
   logo?: string
   hue?: AgentHue
-  /** A letra do logo de reserva: "F" para "Ateliê Flor de Sal". Sem ela, a primeira do nome. */
+  /** The letter of the fallback logo: "S" for "The Sea Salt Studio". Without it, the first letter of the name. */
   initial?: string
-  /** O nome no rodapé estreito: "Lumi" para "Lumi Cosméticos". O leitor de tela segue com o nome todo. */
+  /** The name in a narrow footer: "Lumi" for "Lumi Cosmetics". The screen reader still gets the full name. */
   shortName?: string
-  /** O resumo no menu: "3 contas", "Instagram". */
+  /** The summary in the menu: "3 accounts", "Instagram". */
   accountsLabel?: string
 }
 
@@ -71,7 +71,7 @@ function BrandLogo({ brand, size }: { brand: ComposerBrand; size: 14 | 16 }) {
 }
 
 function BrandName({ brand }: { brand?: ComposerBrand }) {
-  if (!brand) return "Escolher marca"
+  if (!brand) return "Choose brand"
   if (!brand.shortName) return brand.name
   return (
     <>
@@ -121,7 +121,7 @@ function BrandPicker({
           />
         )}
         <span className="sr-only">
-          {brand ? `Marca: ${brand.name}` : "Escolher marca"}
+          {brand ? `Brand: ${brand.name}` : "Choose brand"}
         </span>
         <span aria-hidden="true" className={footerLabelClass}>
           <BrandName brand={brand} />
@@ -136,7 +136,7 @@ function BrandPicker({
       >
         <MenuGroup>
           <MenuGroupLabel className="px-2 pt-1.5 pb-1 leading-4">
-            Marcas da agência
+            Agency brands
           </MenuGroupLabel>
           <MenuRadioGroup value={value} onValueChange={(next) => onPick(next)}>
             {brands.map((item) => (
@@ -163,7 +163,7 @@ function BrandPicker({
             <MenuSeparator />
             <MenuItem onClick={onManageBrands} className="font-medium">
               <IconBuildingStore aria-hidden="true" stroke={1.75} />
-              Gerenciar marcas
+              Manage brands
             </MenuItem>
           </>
         )}
@@ -182,7 +182,7 @@ type SwitchBrandDialogProps = {
   onConfirm: (id: string) => void
 }
 
-/* Trocar de marca no meio da conversa não mistura contas: a troca abre uma conversa nova. */
+/* Switching brands mid-conversation does not mix accounts: the switch opens a new conversation. */
 function SwitchBrandDialog({
   open,
   from,
@@ -195,9 +195,9 @@ function SwitchBrandDialog({
       stacked
       open={open && to !== undefined}
       onOpenChange={onOpenChange}
-      title={`Trocar para ${to?.name}?`}
-      description={`Esta conversa continua com as contas de ${from?.name}. Para trabalhar com ${to?.name}, comece uma conversa nova.`}
-      confirmLabel="Começar uma conversa nova com esta marca"
+      title={`Switch to ${to?.name}?`}
+      description={`This conversation stays with the accounts of ${from?.name}. To work with ${to?.name}, start a new conversation.`}
+      confirmLabel="Start a new conversation with this brand"
       onConfirm={() => to && onConfirm(to.id)}
     />
   )
@@ -213,7 +213,7 @@ function BrandGuideChip({ onClick }: { onClick: () => void }) {
       className="ml-1 inline-flex h-5 items-center gap-1 rounded-md bg-surface-recessed px-1.5 whitespace-nowrap outline-ring hover:text-foreground focus-visible:outline-2 @max-[30rem]/composer-footer:hidden"
     >
       <IconBook aria-hidden="true" stroke={1.75} className="size-3 text-icon" />
-      Guia da marca
+      Brand guide
     </button>
   )
 }
@@ -226,18 +226,18 @@ type ComposerFooterProps = Omit<React.ComponentProps<"div">, "children"> & {
   accounts?: ConnectedAccount[]
   onReconnect?: (account: ConnectedAccount) => void
   onManageBrands?: () => void
-  /** Com ele, aparece o atalho "Guia da marca". */
+  /** With it, the "Brand guide" shortcut shows. */
   onOpenBrandGuide?: () => void
-  /** Já há mensagens: com `onNewConversation`, trocar de marca oferece uma conversa nova; sem ele, a marca troca direto. */
+  /** There are messages: with `onNewConversation`, switching brands offers a new conversation; without it, it switches right away. */
   conversationStarted?: boolean
   onNewConversation?: (brandId: string) => void
-  /** Quem trabalha com as contas, com artigo: "a Mídia paga". */
+  /** Who works with the accounts: "Paid media". */
   agentName?: string
-  /** Escondido no composer compacto. */
+  /** Hidden in the compact composer. */
   collapsed?: boolean
-  /** O lado direito: seletor de autonomia e medidor de créditos. */
+  /** The right side: autonomy picker and credits meter. */
   end?: React.ReactNode
-  /** O menu de marcas; `auto` vira folha em tela pequena de toque. */
+  /** The brand menu; `auto` becomes a sheet on small touch screens. */
   presentation?: MenuPresentation
 }
 
@@ -265,7 +265,7 @@ function ComposerFooter({
     onChange: (next) => next && onBrandChange?.(next),
   })
   const [switching, setSwitching] = React.useState(false)
-  /* Os nomes ficam os da escolha: o app pode trocar a marca ou a lista antes de o diálogo acabar de fechar. */
+  /* The names stay as chosen: the app may change the brand or the list before the dialog finishes closing. */
   const [swap, setSwap] = React.useState<BrandSwap>()
   const brand = brands.find((item) => item.id === current)
   const root = React.useRef<HTMLDivElement>(null)
@@ -318,7 +318,7 @@ function ComposerFooter({
               </span>
             ) : (
               <span className="truncate text-faint-foreground @max-[30rem]/composer-footer:hidden">
-                As contas aparecem depois da marca
+                Accounts show up after the brand
               </span>
             )}
             {brand && onOpenBrandGuide && (

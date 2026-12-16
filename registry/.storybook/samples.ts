@@ -8,23 +8,23 @@ import landscape6 from "./samples/landscape-6.webp"
 import landscape7 from "./samples/landscape-7.webp"
 import landscape8 from "./samples/landscape-8.webp"
 
-// As imagens de exemplo das stories: paisagens pintadas, a direção de imagem da Netuno.
+// The sample images of the stories: painted landscapes.
 export const sampleImages = [
   {
     src: landscape1,
-    alt: "Cânion alaranjado ao pôr do sol, refletido num rio",
+    alt: "Orange canyon at sunset, reflected in a river",
   },
   {
     src: landscape2,
-    alt: "Praia clara com nuvens altas e uma carroça na areia",
+    alt: "Pale beach with tall clouds and a cart on the sand",
   },
   {
     src: landscape3,
-    alt: "Fontes termais brancas descendo para um lago entre montanhas",
+    alt: "White hot springs stepping down to a lake between mountains",
   },
-  { src: landscape4, alt: "Pico rosado ao amanhecer entre pinheiros" },
-  { src: landscape5, alt: "Céu vermelho sobre um vale escuro ao entardecer" },
-  { src: landscape6, alt: "Planície verde sob um céu de fim de tarde" },
-  { src: landscape7, alt: "Duas pessoas numa pedra olhando barcos ao luar" },
-  { src: landscape8, alt: "Arco de rocha à beira de um mar azul" },
+  { src: landscape4, alt: "Pink peak at dawn among pine trees" },
+  { src: landscape5, alt: "Red sky over a dark valley at dusk" },
+  { src: landscape6, alt: "Green plain under a late afternoon sky" },
+  { src: landscape7, alt: "Two people on a rock watching boats by moonlight" },
+  { src: landscape8, alt: "Rock arch beside a blue sea" },
 ] as const

@@ -12,37 +12,37 @@ export default function ChangeDiffNumbers() {
     <div className="grid w-full max-w-xl">
       <ChangeDiff
         kind="budget"
-        verb="Alterou o orçamento do"
-        object="Remarketing dezembro"
-        tally={`${before} → ${after}/dia`}
-        title={`Alterou o orçamento do Remarketing dezembro, de ${before} para ${after} por dia`}
+        verb="Changed the budget of the"
+        object="December remarketing"
+        tally={`${before} → ${after}/day`}
+        title={`Changed the budget of the December remarketing, from ${before} to ${after} a day`}
         duration={3}
         defaultOpen
         value={{
-          label: "Orçamento diário",
+          label: "Daily budget",
           from,
           to,
-          note: "a partir de amanhã, 00:00",
+          note: "starting tomorrow, 00:00",
         }}
       />
       <ChangeDiff
         kind="schedule"
-        verb="Mudou o horário do"
-        object="Reels Embrulho em 1 minuto"
+        verb="Changed the time of the"
+        object="One-minute wrapping Reel"
         duration={2}
         value={{
-          label: "Publicação",
-          from: "qua, 17 dez, 12:00",
-          to: "qua, 17 dez, 19:00",
-          note: "quando o público mais salva",
+          label: "Publishing",
+          from: "Wed, Dec 17, 12:00",
+          to: "Wed, Dec 17, 19:00",
+          note: "when the audience saves the most",
         }}
       />
       <ChangeDiff
         kind="audience"
-        verb="Revisou o público do"
-        object="anúncio Kit Natal em vídeo"
+        verb="Reviewed the audience of the"
+        object="Holiday Kit video ad"
         duration={4}
-        unchanged="Sem mudança: o público já exclui quem comprou nos últimos 30 dias."
+        unchanged="No change: the audience already excludes people who bought in the last 30 days."
       />
     </div>
   )

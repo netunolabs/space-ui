@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "delivery",
       title: "Sending, failed and sent",
       description:
-        '`delivery` follows your request. The bubble shows up at once and only fades if sending takes more than a second; until it is `"sent"`, the action bar stays out and its space is kept. Here the first attempt fails: "Tentar de novo" calls `onRetrySend`, and the second one goes through.',
+        '`delivery` follows your request. The bubble shows up at once and only fades if sending takes more than a second; until it is `"sent"`, the action bar stays out and its space is kept. Here the first attempt fails: "Try again" calls `onRetrySend`, and the second one goes through.',
     },
     {
       id: "during-work",
       title: "Sent while the agent works",
       description:
-        '`workStatus` puts a line above the bubble for a message sent mid-task: "Entrando no trabalho…" shines until the agent picks it up, then it reads "Enviada durante o trabalho".',
+        '`workStatus` puts a line above the bubble for a message sent mid-task: "Joining the work…" shines until the agent picks it up, then it reads "Sent during the work".',
     },
     {
       id: "with-mentions",
@@ -24,20 +24,20 @@ export const guide: Guide = {
       id: "locked-edit",
       title: "Locked edit and the More menu",
       description:
-        '`editDisabledReason` keeps "Editar" in the bar but blocked, with the reason in its tooltip. `link`, `onQuote` and `plainText` fill the "Mais" menu; quoting hands the message to your app, here as a reply above the composer.',
+        '`editDisabledReason` keeps "Edit" in the bar but blocked, with the reason in its tooltip. `link`, `onQuote` and `plainText` fill the "More" menu; quoting hands the message to your app, here as a reply above the composer.',
     },
   ],
   api: [
     {
       component: "UserMessage",
       description:
-        'An `article` with the person\'s message in a gray bubble on the right, up to 75% of the column. Past 15 lines the bubble folds with "Mostrar mais".',
+        'An `article` with the person\'s message in a gray bubble on the right, up to 75% of the column. Past 15 lines the bubble folds with "Show more".',
       props: [
         {
           name: "text",
           type: "string",
           description:
-            'The message as sent. Without `text` or `children`, the bubble reads "Enviou anexos", for a message that is only attachments.',
+            'The message as sent. Without `text` or `children`, the bubble reads "You sent attachments", for a message that is only attachments.',
         },
         {
           name: "children",
@@ -70,19 +70,19 @@ export const guide: Guide = {
             {
               name: "failed",
               description:
-                'A red "Não enviada · Tentar de novo" line under the bubble, wired to `onRetrySend`.',
+                'A red "Not sent · Try again" line under the bubble, wired to `onRetrySend`.',
             },
             {
               name: "queued",
               description:
-                'Offline: faded, with "Na fila · sai quando a conexão voltar".',
+                'Offline: faded, with "Queued · goes out when the connection is back".',
             },
           ],
         },
         {
           name: "onRetrySend",
           type: "() => void",
-          description: 'Runs on "Tentar de novo" when `delivery` is `failed`.',
+          description: 'Runs on "Try again" when `delivery` is `failed`.',
         },
         {
           name: "workStatus",
@@ -93,16 +93,16 @@ export const guide: Guide = {
             {
               name: "joining",
               description:
-                '"Entrando no trabalho…", shining while the agent has not picked it up.',
+                '"Joining the work…", shining while the agent has not picked it up.',
             },
             {
               name: "sent",
-              description: '"Enviada durante o trabalho": the agent got it.',
+              description: '"Sent during the work": the agent got it.',
             },
             {
               name: "rejected",
               description:
-                '"Não entrou no trabalho", in red: the agent could not take it in.',
+                '"Didn\'t join the work", in red: the agent could not take it in.',
             },
           ],
         },
@@ -128,14 +128,14 @@ export const guide: Guide = {
           name: "editor",
           type: "ReactNode",
           description:
-            'What shows while `editing`, usually `MessageEditor`. When it closes and focus would be lost, focus goes back to "Editar".',
+            'What shows while `editing`, usually `MessageEditor`. When it closes and focus would be lost, focus goes back to "Edit".',
         },
         {
           name: "headingLevel",
           type: "2 | 3 | 4 | 5 | 6",
           default: "4",
           description:
-            'The level of the hidden "Você disse" heading, to fit the outline of your page.',
+            'The level of the hidden "You said" heading, to fit the outline of your page.',
         },
         {
           name: "onCopy",
@@ -148,7 +148,7 @@ export const guide: Guide = {
     {
       component: "UserMessageActions",
       description:
-        'The bar under the person\'s message, right-aligned in this order: the time, copy, edit and "Mais".',
+        'The bar under the person\'s message, right-aligned in this order: the time, copy, edit and "More".',
       props: [
         {
           name: "text",
@@ -161,19 +161,19 @@ export const guide: Guide = {
           name: "onEdit",
           type: "() => void",
           description:
-            'Adds the "Editar" button. Usually it sets the message\'s `editing`.',
+            'Adds the "Edit" button. Usually it sets the message\'s `editing`.',
         },
         {
           name: "editDisabledReason",
           type: "string",
           description:
-            'Shows "Editar" blocked, with this reason as its tooltip, such as "Depois desta mensagem o agente publicou o post".',
+            'Shows "Edit" blocked, with this reason as its tooltip, such as "After this message the agent published the post".',
         },
         {
           name: "time",
           type: "string | number | Date",
           description:
-            'When it was sent, at the start of the bar and at the foot of the "Mais" menu. Another day adds the weekday and date.',
+            'When it was sent, at the start of the bar and at the foot of the "More" menu. Another day adds the weekday and date.',
         },
         {
           name: "timeZone",
@@ -215,29 +215,29 @@ export const guide: Guide = {
         {
           name: "link",
           type: "string",
-          description: 'Adds "Copiar link da mensagem" to the menu.',
+          description: 'Adds "Copy message link" to the menu.',
         },
         {
           name: "onQuote",
           type: "() => void",
           description:
-            'Adds "Citar na conversa" to the menu; your app puts the quote in the composer.',
+            'Adds "Quote in the conversation" to the menu; your app puts the quote in the composer.',
         },
         {
           name: "plainText",
           type: "string | () => string",
-          description: 'Adds "Copiar como texto simples" to the menu.',
+          description: 'Adds "Copy as plain text" to the menu.',
         },
       ],
     },
   ],
   accessibility: [
-    'Each message is an `article` with a visually hidden heading, "Você disse", so screen reader users can jump between messages by heading. It is an `h4` unless `headingLevel` says otherwise.',
-    'The action bar shows on hover and when focus enters the message, so Tab reaches it. Its icon buttons have names, such as "Copiar", "Editar" and "Mais ações".',
-    'The delivery line is a polite live region: a slow send is announced as "Enviando", and a failure as "Não enviada" with a real "Tentar de novo" button. Pressing it keeps the focus on the message while it sends, and brings it back to the button if it fails again.',
-    'The `workStatus` line is its own live region, so the change from "Entrando no trabalho…" to the final state is announced.',
-    '`editDisabledReason` keeps "Editar" in the Tab order with `aria-disabled`, and the tooltip gives the reason as its description.',
-    'When the editor closes and focus has nowhere to go, it returns to the "Editar" button. A successful resend is announced through the message\'s own region, since the editor leaves the page.',
+    'Each message is an `article` with a visually hidden heading, "You said", so screen reader users can jump between messages by heading. It is an `h4` unless `headingLevel` says otherwise.',
+    'The action bar shows on hover and when focus enters the message, so Tab reaches it. Its icon buttons have names, such as "Copy", "Edit" and "More actions".',
+    'The delivery line is a polite live region: a slow send is announced as "Sending", and a failure as "Not sent" with a real "Try again" button. Pressing it keeps the focus on the message while it sends, and brings it back to the button if it fails again.',
+    'The `workStatus` line is its own live region, so the change from "Joining the work…" to the final state is announced.',
+    '`editDisabledReason` keeps "Edit" in the Tab order with `aria-disabled`, and the tooltip gives the reason as its description.',
+    'When the editor closes and focus has nowhere to go, it returns to the "Edit" button. A successful resend is announced through the message\'s own region, since the editor leaves the page.',
     "The fade of a slow send turns off its transition when the system asks for reduced motion.",
   ],
 }

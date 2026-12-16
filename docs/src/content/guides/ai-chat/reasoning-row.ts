@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "streaming",
       title: "While the model thinks",
       description:
-        'With `status="running"` the row says "Pensando…" and is a plain line until the first text arrives. Then it opens by itself and follows the text, and when it ends it closes and says "Pensou por 7 s". If the person opens or closes it meanwhile, their choice stays.',
+        'With `status="running"` the row says "Thinking…" and is a plain line until the first text arrives. Then it opens by itself and follows the text, and when it ends it closes and says "Thought for 7 s". If the person opens or closes it meanwhile, their choice stays.',
     },
     {
       id: "stretches",
       title: "Several stretches in one turn",
       description:
-        'Each stretch of reasoning is its own row, between the steps. Below 2 s the row says only "Pensou", and `stopped` adds "interrompido" when the person stops the turn. `ReasoningImage` writes an image of the reasoning as text.',
+        'Each stretch of reasoning is its own row, between the steps. Below 2 s the row says only "Thought", and `stopped` adds "interrupted" when the person stops the turn. `ReasoningImage` writes an image of the reasoning as text.',
     },
   ],
   api: [
@@ -30,15 +30,15 @@ export const guide: Guide = {
             {
               name: "running",
               description:
-                'The model is thinking: "Pensando…" shines and the row opens while the text arrives.',
+                'The model is thinking: "Thinking…" shines and the row opens while the text arrives.',
             },
             {
               name: "done",
-              description: '"Pensou por 4 s", faded and closed.',
+              description: '"Thought for 4 s", faded and closed.',
             },
             {
               name: "stopped",
-              description: 'The person stopped the turn: adds "interrompido".',
+              description: 'The person stopped the turn: adds "interrupted".',
             },
           ],
         },
@@ -46,7 +46,7 @@ export const guide: Guide = {
           name: "duration",
           type: "number",
           description:
-            'Seconds the reasoning took, inside the verb: "Pensou por 4 s". Below 2 s the row says only "Pensou".',
+            'Seconds the reasoning took, inside the verb: "Thought for 4 s". Below 2 s the row says only "Thought".',
         },
         {
           name: "startedAt",
@@ -95,13 +95,13 @@ export const guide: Guide = {
     {
       component: "ReasoningImage",
       description:
-        'An image in the reasoning, written as text: "[Imagem: …]". Pass it to your markdown renderer as the image component, such as `components.img` of react-markdown.',
+        'An image in the reasoning, written as text: "[Image: …]". Pass it to your markdown renderer as the image component, such as `components.img` of react-markdown.',
       props: [
         {
           name: "alt",
           type: "string",
           description:
-            'The description of the image. Without it, the text says "sem descrição".',
+            'The description of the image. Without it, the text says "no description".',
         },
         {
           name: "node",
@@ -114,10 +114,10 @@ export const guide: Guide = {
   ],
   accessibility: [
     "Once there is text, the header is a `button` with `aria-expanded`, and Enter or Space opens and closes it. Before that, it is a plain line.",
-    'The button is named by the verb and the time in full, such as "Pensou por 4 segundos".',
-    'Text taller than 320px scrolls in a region named "Raciocínio" with a tab stop, so the keyboard can scroll it. While the model thinks, it follows the end until the person scrolls up.',
+    'The button is named by the verb and the time in full, such as "Thought for 4 seconds".',
+    'Text taller than 320px scrolls in a region named "Reasoning" with a tab stop, so the keyboard can scroll it. While the model thinks, it follows the end until the person scrolls up.',
     "Closed, the text leaves the DOM, so Tab and screen readers skip it.",
     "An image becomes its description in text, so nothing in the reasoning is an image without a name.",
-    'The shine of "Pensando…" stops and the row opens without animation when the system asks for reduced motion.',
+    'The shine of "Thinking…" stops and the row opens without animation when the system asks for reduced motion.',
   ],
 }

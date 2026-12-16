@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "failed-to-open",
       title: "When the conversation fails to open",
       description:
-        '`ConversationLoadError` says it in red with `onRetry` as the way out, and `ComposerSkeleton` holds the place of a composer that waits for the conversation. "Tentar de novo" disappears when the retry starts, so `useRetryFocus` keeps the focus on the pane while the skeleton shows and hands it to the composer at the end.',
+        '`ConversationLoadError` says it in red with `onRetry` as the way out, and `ComposerSkeleton` holds the place of a composer that waits for the conversation. "Try again" disappears when the retry starts, so `useRetryFocus` keeps the focus on the pane while the skeleton shows and hands it to the composer at the end.',
     },
     {
       id: "fast-network",
@@ -31,7 +31,7 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Carregando a conversa"',
+          default: '"Loading the conversation"',
           description: "The name screen readers hear.",
         },
       ],
@@ -50,7 +50,7 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Buscando as mensagens mais novas…"',
+          default: '"Fetching the newest messages…"',
           description: "What the line says.",
         },
       ],
@@ -69,16 +69,16 @@ export const guide: Guide = {
             {
               name: "idle",
               description:
-                'Older messages exist: a "Carregar mensagens antigas" button.',
+                'Older messages exist: a "Load older messages" button.',
             },
             {
               name: "loading",
-              description: 'A spinner and "Buscando mensagens antigas…".',
+              description: 'A spinner and "Fetching older messages…".',
             },
             {
               name: "start",
               description:
-                'Nothing older is left: a line with "Começo da conversa" and the day. Move the focus to the first message.',
+                'Nothing older is left: a line with "Start of the conversation" and the day. Move the focus to the first message.',
             },
           ],
         },
@@ -92,7 +92,7 @@ export const guide: Guide = {
           name: "startedAt",
           type: "string | number | Date",
           description:
-            'The day of the first message, shown in `start`: "Começo da conversa · ter, 8 dez".',
+            'The day of the first message, shown in `start`: "Start of the conversation · Tue, Dec 8".',
         },
         {
           name: "timeZone",
@@ -104,19 +104,19 @@ export const guide: Guide = {
         {
           name: "loadLabel",
           type: "string",
-          default: '"Carregar mensagens antigas"',
+          default: '"Load older messages"',
           description: "The label of the button.",
         },
         {
           name: "loadingLabel",
           type: "string",
-          default: '"Buscando mensagens antigas…"',
+          default: '"Fetching older messages…"',
           description: "The text while `loading`.",
         },
         {
           name: "startLabel",
           type: "string",
-          default: '"Começo da conversa"',
+          default: '"Start of the conversation"',
           description: "The text of the `start` line, before the day.",
         },
       ],
@@ -129,14 +129,14 @@ export const guide: Guide = {
         {
           name: "title",
           type: "string",
-          default: '"Não deu para abrir a conversa"',
+          default: '"The conversation couldn\'t open"',
           description: "What failed.",
         },
         {
           name: "description",
           type: "ReactNode",
           description:
-            'What happened and whether anything was lost: "Nada se perdeu."',
+            'What happened and whether anything was lost: "Nothing was lost."',
         },
         {
           name: "onRetry",
@@ -147,7 +147,7 @@ export const guide: Guide = {
         {
           name: "retryLabel",
           type: "string",
-          default: '"Tentar de novo"',
+          default: '"Try again"',
           description: "The label of the retry button.",
         },
       ],
@@ -160,7 +160,7 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Carregando a caixa de mensagem"',
+          default: '"Loading the message box"',
           description: "The name screen readers hear.",
         },
       ],

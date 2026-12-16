@@ -1,6 +1,6 @@
 export const componentsJson = `{
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "ui-sdk-netuno",
+  "style": "ui-sdk-space",
   "tsx": true,
   "rsc": false,
   "tailwind": {
@@ -18,7 +18,7 @@ export const componentsJson = `{
     "utils": "@/lib/utils"
   },
   "registries": {
-    "@space-ui": "https://raw.githubusercontent.com/netunolabs/space-ui/v0.3.0/public/r/{name}.json"
+    "@space-ui": "https://raw.githubusercontent.com/netunolabs/space-ui/v0.4.0/public/r/{name}.json"
   }
 }`
 

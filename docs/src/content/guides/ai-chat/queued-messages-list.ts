@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "delivery-states",
       title: "Sending, failed and scheduled",
       description:
-        '`status` tells each row what to say. "Enviar agora" here marks the message `sending`, which takes its actions away, and removes it once the server answers. A `failed` one offers the same button to try again, and "Mudar horário" calls `onReschedule`, where your app opens its time picker; this one moves it an hour later. `now` fixes the clock of "em 40 min".',
+        '`status` tells each row what to say. "Send now" here marks the message `sending`, which takes its actions away, and removes it once the server answers. A `failed` one offers the same button to try again, and "Change time" calls `onReschedule`, where your app opens its time picker; this one moves it an hour later. `now` fixes the clock of "in 40 min".',
     },
     {
       id: "edit-last",
@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "touch",
       title: "On a phone",
       description:
-        '`touch` puts the actions of each row behind an "Ações" button, since there is no hover. It turns on by itself with a coarse pointer. `preview` shows the mention pills in the row, while the action names and the editor keep the plain `text`.',
+        '`touch` puts the actions of each row behind an "Actions" button, since there is no hover. It turns on by itself with a coarse pointer. `preview` shows the mention pills in the row, while the action names and the editor keep the plain `text`.',
     },
   ],
   api: [
@@ -38,30 +38,30 @@ export const guide: Guide = {
           name: "agentName",
           type: "string",
           description:
-            'Who is working, with the article. Waiting rows say "Vai quando a Mídia paga terminar".',
+            'Who is working. Waiting rows say "Goes out when Paid media finishes".',
         },
         {
           name: "onSendNow",
           type: "(message: QueuedMessage) => void",
           description:
-            'Adds "Enviar agora". Mark the message `sending` while it goes, or take it out of `messages`.',
+            'Adds "Send now". Mark the message `sending` while it goes, or take it out of `messages`.',
         },
         {
           name: "onEdit",
           type: "(message: QueuedMessage, text: string) => void",
           description:
-            'Adds "Editar", which swaps the row for a text field. Receives the new text, trimmed.',
+            'Adds "Edit", which swaps the row for a text field. Receives the new text, trimmed.',
         },
         {
           name: "onReschedule",
           type: "(message: QueuedMessage) => void",
           description:
-            'Adds "Mudar horário". Your app picks the time and updates `scheduledAt`.',
+            'Adds "Change time". Your app picks the time and updates `scheduledAt`.',
         },
         {
           name: "onDelete",
           type: "(message: QueuedMessage) => void",
-          description: 'Adds "Excluir". Take the message out of `messages`.',
+          description: 'Adds "Delete". Take the message out of `messages`.',
         },
         {
           name: "onReorder",
@@ -120,7 +120,7 @@ export const guide: Guide = {
           name: "touch",
           type: "boolean",
           description:
-            'Puts the actions behind an "Ações" button. Without it, it follows the device\'s `(pointer: coarse)`.',
+            'Puts the actions behind an "Actions" button. Without it, it follows the device\'s `(pointer: coarse)`.',
         },
       ],
     },
@@ -139,7 +139,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The message. It names the actions for screen readers, "Excluir: Usa a foto 2", and fills the editor.',
+            'The message. It names the actions for screen readers, "Delete: Use photo 2", and fills the editor.',
         },
         {
           name: "preview",
@@ -169,13 +169,12 @@ export const guide: Guide = {
             },
             {
               name: "failed",
-              description:
-                'Did not go: "Não deu para enviar. Tente de novo", in red.',
+              description: 'Did not go: "Couldn\'t send. Try again", in red.',
             },
             {
               name: "scheduled",
               description:
-                'Waits for `scheduledAt`: "Agendada para 15:00 · em 12 min".',
+                'Waits for `scheduledAt`: "Scheduled for 15:00 · in 12 min".',
             },
           ],
         },
@@ -188,12 +187,12 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The queue is a region named "Fila de mensagens". Its header is a disclosure button that reads the count, "Fila 2 mensagens", and the rows form a list.',
-    'Each action is named with the message, such as "Excluir: Usa a foto 2 no carrossel", so a list of buttons tells the rows apart. The tooltip shows only the action.',
+    'The queue is a region named "Message queue". Its header is a disclosure button that reads the count, "Queue 2 messages", and the rows form a list.',
+    'Each action is named with the message, such as "Delete: Use photo 2 in the carousel", so a list of buttons tells the rows apart. The tooltip shows only the action.',
     "The actions show on hover and on focus, so Tab reaches them. After a send or a delete, focus moves to the same action of a neighbouring row, to the header when no row can take it, and to `finalFocus` when the queue empties.",
-    'Sending and deleting are announced: "Enviando: …" and "Mensagem excluída da fila".',
-    'To reorder with the keyboard, Space on the "Mover" handle picks the message up, the arrows move it, Space drops it and Escape puts it back. Each step is announced with the position.',
-    'In the editor, Enter saves, Shift+Enter breaks the line and Escape cancels; both return focus to the row\'s "Editar" button, or to "Ações" with `touch`.',
-    'With `touch`, the "Ações" button has `aria-expanded` and reveals the actions just before it, where Shift+Tab reaches them; Escape hides them and returns focus to it.',
+    'Sending and deleting are announced: "Sending: …" and "Message deleted from the queue".',
+    'To reorder with the keyboard, Space on the "Move" handle picks the message up, the arrows move it, Space drops it and Escape puts it back. Each step is announced with the position.',
+    'In the editor, Enter saves, Shift+Enter breaks the line and Escape cancels; both return focus to the row\'s "Edit" button, or to "Actions" with `touch`.',
+    'With `touch`, the "Actions" button has `aria-expanded` and reveals the actions just before it, where Shift+Tab reaches them; Escape hides them and returns focus to it.',
   ],
 }

@@ -10,7 +10,7 @@ export const guide: Guide = {
     },
     {
       id: "more-menu",
-      title: 'Your own items in "Mais"',
+      title: 'Your own items in "More"',
       description:
         "`MessageMoreMenu` takes children between its copy items and the time at its foot. `MessageMenuCopyItem` copies and confirms with a toast, here with the sources added; any `MenuItem` of your app fits too.",
     },
@@ -117,7 +117,7 @@ export const guide: Guide = {
           name: "tooltip",
           type: "string",
           description:
-            'A shorter tooltip when the name is long, such as "Mais" for "Mais ações". The name stays `label`.',
+            'A shorter tooltip when the name is long, such as "More" for "More actions". The name stays `label`.',
         },
         {
           name: "disabledReason",
@@ -165,23 +165,23 @@ export const guide: Guide = {
     {
       component: "MessageMoreMenu",
       description:
-        'The "Mais ações" button and its menu. Each item exists only with its prop; with none and no children, the button is not rendered.',
+        'The "More actions" button and its menu. Each item exists only with its prop; with none and no children, the button is not rendered.',
       props: [
         {
           name: "link",
           type: "string",
-          description: 'Adds "Copiar link da mensagem", confirmed by a toast.',
+          description: 'Adds "Copy message link", confirmed by a toast.',
         },
         {
           name: "onQuote",
           type: "() => void",
           description:
-            'Adds "Citar na conversa"; your app puts the quote in the composer.',
+            'Adds "Quote in the conversation"; your app puts the quote in the composer.',
         },
         {
           name: "plainText",
           type: "string | () => string",
-          description: 'Adds "Copiar como texto simples".',
+          description: 'Adds "Copy as plain text".',
         },
         {
           name: "children",
@@ -193,7 +193,7 @@ export const guide: Guide = {
           name: "time",
           type: "string | number | Date",
           description:
-            'The time at the foot of the menu, as "Hoje, 14:32" or with the date.',
+            'The time at the foot of the menu, as "Today, 14:32" or with the date.',
         },
         {
           name: "timeZone",
@@ -234,7 +234,7 @@ export const guide: Guide = {
     {
       component: "MessageMenuCopyItem",
       description:
-        'A copy item for the "Mais" menu. The menu closes, so it confirms with a toast instead of a check.',
+        'A copy item for the "More" menu. The menu closes, so it confirms with a toast instead of a check.',
       props: [
         {
           name: "text",
@@ -252,9 +252,9 @@ export const guide: Guide = {
         {
           name: "done",
           type: "string",
-          default: '"Copiado"',
+          default: '"Copied"',
           description:
-            'The toast after copying, such as "Copiado com as fontes". A failure shows "Não deu para copiar".',
+            'The toast after copying, such as "Copied with the sources". A failure shows "Couldn\'t copy".',
         },
         {
           name: "children",
@@ -267,10 +267,10 @@ export const guide: Guide = {
   ],
   accessibility: [
     'With `reveal="hover"` the bar is only transparent, never removed: it stays in the Tab order and shows when focus enters the message, so the keyboard reaches every action.',
-    'Each action is an icon button named by its `label`, with the name in a tooltip; "Mais ações" has the shorter tooltip "Mais".',
+    'Each action is an icon button named by its `label`, with the name in a tooltip; "More actions" has the shorter tooltip "More".',
     "`disabledReason` sets `aria-disabled` instead of `disabled`, so the action keeps its Tab stop, and the tooltip gives the reason as its description.",
-    '"Mais ações" opens a menu: the arrow keys move between items, typing jumps to one, and Escape closes it and returns focus to the button.',
-    'Menu copies confirm with a toast, such as "Link da mensagem copiado", and a failed copy says "Não deu para copiar".',
+    '"More actions" opens a menu: the arrow keys move between items, typing jumps to one, and Escape closes it and returns focus to the button.',
+    'Menu copies confirm with a toast, such as "Message link copied", and a failed copy says "Couldn\'t copy".',
     "The fade of the bar turns off its transition when the system asks for reduced motion.",
   ],
 }

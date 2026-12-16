@@ -14,11 +14,11 @@ import { IconBox } from "./icon-box"
 
 type TurnStoppedCardProps = Omit<React.ComponentProps<"div">, "title"> & {
   title?: string
-  /** Por que parou e se algo se perdeu. Num cartão estreito quebra em até 2 linhas; largo, corta com o `title`. */
+  /** Why it stopped and whether anything was lost. In a narrow card it wraps to 2 lines; in a wide one, it truncates with the `title`. */
   reason: string
   actionLabel?: string
   onContinue?: () => void
-  /** `false` quando o cartão volta ao reabrir a conversa: aparece sem ser lido de novo. */
+  /** `false` when the card comes back on reopening the conversation: it shows without being read again. */
   live?: boolean
 }
 
@@ -31,12 +31,12 @@ const narrow = {
     "@max-[640px]:col-span-2 @max-[640px]:line-clamp-2 @max-[640px]:whitespace-normal",
 }
 
-/* A região viva cobre só título e motivo; no cartão estreito, a subgrade deixa o motivo passar
-   por baixo da ação. */
+/* The live region covers only the title and reason; in a narrow card, the subgrid lets the reason run
+   under the action. */
 function TurnStoppedCard({
-  title = "O trabalho parou",
+  title = "The work stopped",
   reason,
-  actionLabel = "Continuar",
+  actionLabel = "Continue",
   onContinue,
   live = true,
   className,

@@ -14,7 +14,7 @@ export default function ComposerActionsMenuDemo() {
   const attach = (picked: File[]) => {
     const added = picked.map((file): ComposerAttachment => {
       nextId.current += 1
-      return { id: `arquivo-${nextId.current}`, name: file.name, kind: "file" }
+      return { id: `file-${nextId.current}`, name: file.name, kind: "file" }
     })
     setFiles((current) => [...current, ...added])
   }
@@ -22,8 +22,8 @@ export default function ComposerActionsMenuDemo() {
   return (
     <div className="w-full max-w-2xl pt-40">
       <Composer
-        label="Mensagem para Mídia paga"
-        placeholder="Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something. Use @ to mention campaigns and posts"
         onFiles={attach}
         tray={
           <ComposerAttachments

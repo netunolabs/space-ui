@@ -37,14 +37,14 @@ const kindIcons: Record<ChangeKind, Icon> = {
   schedule: IconCalendarTime,
 }
 
-/* Um trecho do texto: igual, removido ou acrescentado. */
+/* A piece of the text: unchanged, removed or added. */
 type DiffPart = string | { removed: string } | { added: string }
 
 type ChangeValue = {
   label: string
   from: React.ReactNode
   to: React.ReactNode
-  /** Depois do valor novo: "por dia, a partir de qui, 10 dez". */
+  /** After the new value: "a day, starting Thu, Dec 10". */
   note?: React.ReactNode
 }
 
@@ -52,45 +52,45 @@ type ChangeDiffStatus = WorkRowStatus | "refused"
 
 type ChangeDiffProps = Omit<WorkRootAttrs, "children"> &
   WorkOpenProps & {
-    /** Dá o ícone: texto, orçamento, público ou horário. */
+    /** Sets the icon: text, budget, audience or time. */
     kind?: ChangeKind
     icon?: Icon
-    /** "Alterando a legenda do", "Alterou a legenda do", "Alterar a legenda do". */
+    /** "Changing the caption of the", "Changed the caption of the", "Change the caption of the". */
     verb: WorkVerb
     object?: React.ReactNode
-    /** O objeto vira a pílula do post, com este ícone. */
+    /** The object becomes the post pill, with this icon. */
     objectIcon?: Icon
-    /** O objeto vira o botão que abre o painel lateral: a linha fica estática, sem `open`, `defaultOpen` e `onOpenChange`, e o detalhe vai no painel. */
+    /** Makes the object a button that opens the side panel: the row is static, without `open`, `defaultOpen` or `onOpenChange`, and the detail goes there. */
     onObjectClick?: () => void
-    /** A troca à direita: "+2 hashtags", "R$ 1.200 → R$ 1.600/dia". Corta antes do título. */
+    /** The change on the right: "+2 hashtags", "$1,200 → $1,600/day". Cut before the title. */
     tally?: React.ReactNode
-    /** `refused` é a proposta que a pessoa recusou: apagada, com "recusada". */
+    /** `refused` is the proposal the person declined: faded, with "declined". */
     status?: ChangeDiffStatus
     duration?: number
     startedAt?: DateInput
     now?: DateInput
-    /** O texto antes e depois, com os trechos removidos e acrescentados. */
+    /** The text before and after, with the removed and added pieces. */
     text?: { before: DiffPart[]; after: DiffPart[] }
-    /** Um número: o antigo riscado, a seta e o novo. */
+    /** A number: the old one struck through, the arrow and the new one. */
     value?: ChangeValue
-    /** Revisou e não mudou nada; um texto troca o "Sem mudança". */
+    /** Reviewed and changed nothing; a text replaces "No change". */
     unchanged?: boolean | React.ReactNode
-    /** O porquê de uma falha, na linha aninhada. */
+    /** The reason for a failure, in the nested row. */
     reason?: React.ReactNode
-    /** O texto inteiro do `title`: "Alterou a legenda do carrossel Kit Natal, mais 2 hashtags". */
+    /** The full `title` text: "Changed the caption of the Holiday Kit carousel, plus 2 hashtags". */
     title?: string
   }
 
-/* As palavras concordam com "a alteração". */
+/* The status words describe the change. */
 const changeWords: Partial<Record<ChangeDiffStatus, string>> = {
-  error: "falhou",
-  stopped: "interrompida",
-  refused: "recusada",
+  error: "failed",
+  stopped: "interrupted",
+  refused: "declined",
 }
 
 const label = "text-xs leading-5 font-medium"
 
-/* A troca vem em `del` e `ins` com a palavra para o leitor; na tela, o risco e o sublinhado não dependem da cor. */
+/* The change comes in `del` and `ins` with a word for screen readers; on screen, the strike and underline don't depend on color. */
 function DiffText({ parts }: { parts: DiffPart[] }) {
   let offset = 0
   return (
@@ -106,7 +106,7 @@ function DiffText({ parts }: { parts: DiffPart[] }) {
               key={key}
               className="rounded-[4px] bg-status-danger/12 px-0.5 text-status-danger-text line-through"
             >
-              <span className="sr-only">removido: </span>
+              <span className="sr-only">removed: </span>
               {part.removed}
             </del>
           )
@@ -115,7 +115,7 @@ function DiffText({ parts }: { parts: DiffPart[] }) {
             key={key}
             className="rounded-[4px] bg-status-success/14 px-0.5 text-status-success-text underline decoration-status-success-text/50 underline-offset-[3px]"
           >
-            <span className="sr-only">acrescentado: </span>
+            <span className="sr-only">added: </span>
             {part.added}
           </ins>
         )
@@ -130,7 +130,7 @@ function DiffValue({ value }: { value: ChangeValue }) {
       <p className={cn(label, "text-muted-foreground")}>{value.label}</p>
       <div className="flex flex-wrap items-center gap-x-2 text-sm leading-[22px] tabular-nums">
         <s className="text-muted-foreground">
-          <span className="sr-only">antes: </span>
+          <span className="sr-only">before: </span>
           {value.from}
         </s>
         <IconArrowRight
@@ -139,7 +139,7 @@ function DiffValue({ value }: { value: ChangeValue }) {
           className="size-3 shrink-0 text-muted-foreground"
         />
         <b className="font-medium text-foreground">
-          <span className="sr-only">depois: </span>
+          <span className="sr-only">after: </span>
           {value.to}
         </b>
         {value.note && (
@@ -162,7 +162,7 @@ function Body({ text, value, unchanged, reason }: BodyProps) {
   if (unchanged)
     return (
       <p className="rounded-lg bg-surface-recessed px-3 py-2 text-[13px] leading-5 text-muted-foreground">
-        {unchanged === true ? "Sem mudança" : unchanged}
+        {unchanged === true ? "No change" : unchanged}
       </p>
     )
   return (
@@ -170,11 +170,11 @@ function Body({ text, value, unchanged, reason }: BodyProps) {
       {text && (
         <>
           <ChatCardBody className="py-2.5">
-            <p className={cn(label, "text-muted-foreground")}>Antes</p>
+            <p className={cn(label, "text-muted-foreground")}>Before</p>
             <DiffText parts={text.before} />
           </ChatCardBody>
           <ChatCardBody className="py-2.5">
-            <p className={cn(label, "text-foreground")}>Depois</p>
+            <p className={cn(label, "text-foreground")}>After</p>
             <DiffText parts={text.after} />
           </ChatCardBody>
         </>
@@ -219,7 +219,7 @@ type LooseReasonProps = Omit<WorkRootAttrs, "children"> & {
   reason: React.ReactNode
 }
 
-/* A linha com o objeto clicável fica estática, então o porquê da falha não cabe num painel: fica à vista embaixo. */
+/* A row with a clickable object is static, so the reason for a failure doesn't fit in a panel: it stays in view below. */
 function LooseReason({ row, reason, className, ...props }: LooseReasonProps) {
   return (
     <div
@@ -235,7 +235,7 @@ function LooseReason({ row, reason, className, ...props }: LooseReasonProps) {
   )
 }
 
-/* Uma mudança feita ou proposta (legenda, orçamento, público, horário) como antes e depois. */
+/* A change made or proposed (caption, budget, audience, time) as before and after. */
 function ChangeDiff({
   kind = "text",
   icon,

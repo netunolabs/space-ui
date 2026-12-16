@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
-const connectedElsewhere = ["lojaaurora", "studio.mar"]
+const connectedElsewhere = ["aurorastore", "studio.mars"]
 
 function connectAccount(handle: string) {
   return new Promise<string | null>((resolve) =>
@@ -49,7 +49,7 @@ export default function FieldServerError() {
     >
       <Field name="handle" invalid={error ? true : undefined}>
         <FieldLabel>Instagram account</FieldLabel>
-        <Input required placeholder="@studio.mar" onValueChange={edit} />
+        <Input required placeholder="@studio.mars" onValueChange={edit} />
         <FieldError match="valueMissing">
           Enter the account’s handle.
         </FieldError>

@@ -1,39 +1,39 @@
 import { AgentMessage } from "@/components/ui/ai-chat/agent-message"
 import { CopyBlock } from "@/components/ui/ai-chat/copy-block"
 
-const script = `Reels: unboxing do Kit Natal (30 s)
+const script = `Reels: Holiday Kit unboxing (30 s)
 
-Cena 1 · 0 a 3 s
-Mãos abrindo a caixa vermelha em cima da mesa de madeira.
-Texto na tela: "Abre comigo?"
-Som: papel de seda sendo desdobrado.
+Scene 1 · 0 to 3 s
+Hands opening the red box on the wooden table.
+On-screen text: "Open it with me?"
+Sound: tissue paper unfolding.
 
-Cena 2 · 3 a 8 s
-Close no sérum saindo da caixa, com a luz da janela batendo no vidro.
-Texto na tela: "Sérum facial com vitamina C"
+Scene 2 · 3 to 8 s
+Close-up on the serum coming out of the box, with window light hitting the glass.
+On-screen text: "Face serum with vitamin C"
 
-Cena 3 · 8 a 13 s
-O hidratante e a necessaire bordada lado a lado.
-Texto na tela: "Hidratante + necessaire bordada"
+Scene 3 · 8 to 13 s
+The moisturizer and the embroidered pouch side by side.
+On-screen text: "Moisturizer + embroidered pouch"
 
-Cena 4 · 13 a 20 s
-Uma gota do sérum nas costas da mão, espalhada devagar.
-Narração: "Leve, cheiroso e pronto para presentear."
+Scene 4 · 13 to 20 s
+A drop of serum on the back of the hand, spread slowly.
+Voice-over: "Light, fragrant and ready to give."
 
-Cena 5 · 20 a 26 s
-A caixa fechada de novo, com o laço, entregue a outra pessoa.
-Texto na tela: "Chega em até 2 dias úteis"
+Scene 5 · 20 to 26 s
+The box closed again, with the bow, handed to someone else.
+On-screen text: "Arrives in up to 2 business days"
 
-Cena 6 · 26 a 30 s
-Logo da Lumi sobre fundo creme.
-Texto na tela: "Kit Natal Lumi · R$ 149"
-Chamada: "Link na bio"`
+Scene 6 · 26 to 30 s
+Lumi logo on a cream background.
+On-screen text: "Lumi Holiday Kit · $149"
+Call to action: "Link in bio"`
 
 export default function CopyBlockLongScript() {
   return (
-    <AgentMessage agentName="Diretor de criação" className="w-full max-w-xl">
-      <p>O roteiro do Reels de unboxing, cena a cena:</p>
-      <CopyBlock label="Roteiro" text={script} announcement="Roteiro copiado" />
+    <AgentMessage agentName="Creative director" className="w-full max-w-xl">
+      <p>The script for the unboxing Reel, scene by scene:</p>
+      <CopyBlock label="Script" text={script} announcement="Script copied" />
     </AgentMessage>
   )
 }

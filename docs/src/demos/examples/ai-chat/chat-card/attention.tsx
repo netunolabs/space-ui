@@ -13,15 +13,15 @@ import { Button } from "@/components/ui/button"
 type Stage = "waiting" | "failed" | "published"
 
 const titles: Record<Stage, string> = {
-  waiting: "Aprovação necessária",
-  failed: "Não deu para publicar",
-  published: "Publicado no Instagram",
+  waiting: "Approval needed",
+  failed: "Couldn't publish",
+  published: "Published on Instagram",
 }
 
 const actions: Record<Stage, string> = {
-  waiting: "Publicar agora",
-  failed: "Tentar de novo",
-  published: "Publicado",
+  waiting: "Publish now",
+  failed: "Try again",
+  published: "Published",
 }
 
 export default function ChatCardAttention() {
@@ -43,14 +43,14 @@ export default function ChatCardAttention() {
         <ChatCardTitle>{titles[stage]}</ChatCardTitle>
       </ChatCardHeader>
       <ChatCardBody>
-        <p className="font-medium">Reels de presentes do Kit Natal</p>
+        <p className="font-medium">Holiday Kit gift Reel</p>
         <p className="mt-0.5 text-[13px] text-muted-foreground">
-          Visível para 12,4 mil seguidores da @lumicosmeticos
+          Visible to 12.4K followers of @lumicosmetics
         </p>
         <div aria-live="polite">
           {stage === "failed" && (
             <p className="mt-3 rounded-lg border border-status-danger/25 bg-status-danger/6 px-2.5 py-1.5 text-[13px] text-status-danger-text">
-              O Instagram não respondeu a tempo. Nada foi publicado.
+              Instagram didn't respond in time. Nothing was published.
             </p>
           )}
           {stage === "published" && (
@@ -60,7 +60,7 @@ export default function ChatCardAttention() {
         <ChatCardFooter variant="inline">
           {stage === "published" && (
             <Button size="sm" variant="ghost" onClick={restart}>
-              Recomeçar
+              Start over
             </Button>
           )}
           <Button

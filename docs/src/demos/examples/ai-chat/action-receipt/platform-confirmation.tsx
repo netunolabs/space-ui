@@ -20,33 +20,33 @@ function PublishReceipt({
     return (
       <ActionReceipt
         status="failed"
-        meta="o vídeo passa de 90 s"
-        action={{ label: "Cortar e publicar", onClick: onRetry }}
+        meta="the video is longer than 90 s"
+        action={{ label: "Trim and publish", onClick: onRetry }}
         announce
       >
-        Reels não publicado no Instagram
+        Reel not published to Instagram
       </ActionReceipt>
     )
   if (publish.status === "done")
     return (
       <ActionReceipt
         link={{
-          href: "https://www.instagram.com/reel/kit-natal-2026/",
-          label: "Ver Reels",
+          href: "https://www.instagram.com/reel/holiday-kit-2026/",
+          label: "View Reel",
         }}
-        meta="Aprovado por você"
+        meta="Approved by you"
         announce
       >
-        {`Reels publicado no Instagram às ${formatTime(publish.at)}`}
+        {`Reel published to Instagram at ${formatTime(publish.at)}`}
       </ActionReceipt>
     )
   return (
     <ActionReceipt
       status="pending"
-      meta="esperando o Instagram confirmar"
+      meta="waiting for Instagram to confirm"
       announce
     >
-      Publicando o Reels Kit Natal no Instagram
+      Publishing the Holiday Kit Reel to Instagram
     </ActionReceipt>
   )
 }
@@ -79,10 +79,10 @@ export default function ActionReceiptPlatformConfirmation() {
       <PublishReceipt publish={publish} onRetry={() => send(true)} />
       <div className="flex flex-wrap gap-2">
         <Button size="compact" variant="outline" onClick={() => send(true)}>
-          Publicar de novo
+          Publish again
         </Button>
         <Button size="compact" variant="outline" onClick={() => send(false)}>
-          Publicar a versão de 2 min
+          Publish the 2 min version
         </Button>
       </div>
     </div>

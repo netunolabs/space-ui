@@ -10,7 +10,7 @@ import {
 const facebook = {
   name: "Facebook",
   icon: IconBrandFacebook,
-  directLabel: "Mandar no Messenger",
+  directLabel: "Send on Messenger",
 }
 
 const approved: ReplyItem[] = [
@@ -19,9 +19,9 @@ const approved: ReplyItem[] = [
     platform: facebook,
     author: "Luiza Prado",
     postedAt: "2026-12-15T09:40:00-03:00",
-    intent: "elogio",
-    comment: "Amei o hidratante, já é o terceiro que compro!",
-    reply: "Que alegria, Luiza! Obrigada por escolher a Lumi de novo.",
+    intent: "compliment",
+    comment: "I loved the moisturizer, this is the third one I've bought!",
+    reply: "That makes us so happy, Luiza! Thank you for choosing Lumi again.",
     status: "queued",
   },
   {
@@ -29,10 +29,10 @@ const approved: ReplyItem[] = [
     platform: facebook,
     author: "Renata Alves",
     postedAt: "2026-12-15T09:12:00-03:00",
-    intent: "dúvida de entrega",
-    comment: "Se eu comprar hoje chega antes do Natal em Recife?",
+    intent: "delivery question",
+    comment: "If I order today, will it get to Recife before the holidays?",
     reply:
-      "Oi, Renata! Para Recife, os pedidos feitos até 18/12 chegam antes do Natal.",
+      "Hi, Renata! For Recife, orders placed by Dec 18 arrive before the holidays.",
     status: "queued",
   },
 ]
@@ -46,7 +46,7 @@ const published = (item: ReplyItem): ReplyItem => ({
   ...item,
   status: "sent",
   sentAt: now,
-  href: "https://www.facebook.com/lumicosmeticos",
+  href: "https://www.facebook.com/lumicosmetics",
 })
 
 export default function ReplyQueueFailedSend() {
@@ -63,7 +63,7 @@ export default function ReplyQueueFailedSend() {
       list.map((item) => {
         if (item.status !== "queued") return item
         return item.id === "renata"
-          ? { ...item, status: "failed", note: "o Facebook não respondeu" }
+          ? { ...item, status: "failed", note: "Facebook didn't respond" }
           : published(item)
       }),
     )
@@ -87,10 +87,10 @@ export default function ReplyQueueFailedSend() {
 
   return (
     <PendingRequests
-      title="Respostas aprovadas"
+      title="Approved replies"
       items={items}
       now={now}
-      agentHue="mare"
+      agentHue="tide"
       onAction={act}
       onSendApproved={sendQueued}
       className="w-full max-w-2xl"

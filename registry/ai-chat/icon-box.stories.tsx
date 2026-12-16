@@ -21,7 +21,7 @@ import { AgentAvatar } from "./agent-avatar"
 import { IconBox } from "./icon-box"
 
 const meta = {
-  title: "AI Chat/Base/Caixa de ícone",
+  title: "AI Chat/Base/Icon box",
   component: IconBox,
   tags: ["autodocs"],
   args: { icon: IconChartBar },
@@ -44,9 +44,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* A caixa tem 14px e o glifo 16px, traço 1,75, na cor `--icon`. */
+/* The box is 14px and the glyph 16px, stroke 1.75, in the `--icon` color. */
 export const Default: Story = {
-  name: "Padrão",
+  name: "Default",
   play: async ({ canvasElement }) => {
     const box = canvasElement.querySelector<HTMLElement>("[data-slot=icon-box]")
     const glyph = box?.querySelector("svg")
@@ -58,20 +58,20 @@ export const Default: Story = {
 }
 
 const tools = [
-  { icon: IconDatabase, label: "dados" },
-  { icon: IconChartBar, label: "métricas" },
-  { icon: IconMessageCircle, label: "comentários" },
+  { icon: IconDatabase, label: "data" },
+  { icon: IconChartBar, label: "metrics" },
+  { icon: IconMessageCircle, label: "comments" },
   { icon: IconPhoto, label: "post" },
-  { icon: IconPalette, label: "imagem gerada" },
-  { icon: IconSearch, label: "pesquisa" },
-  { icon: IconWorld, label: "página" },
-  { icon: IconCalendarTime, label: "agendar" },
-  { icon: IconSend, label: "publicar" },
-  { icon: IconLock, label: "aprovação" },
+  { icon: IconPalette, label: "generated image" },
+  { icon: IconSearch, label: "search" },
+  { icon: IconWorld, label: "page" },
+  { icon: IconCalendarTime, label: "schedule" },
+  { icon: IconSend, label: "publish" },
+  { icon: IconLock, label: "approval" },
 ]
 
 export const ToolIcons: Story = {
-  name: "Ícones das ferramentas",
+  name: "Tool icons",
   render: () => (
     <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-muted-foreground">
       {tools.map((tool) => (
@@ -93,17 +93,17 @@ export const ToolIcons: Story = {
 }
 
 const tones = [
-  { tone: "default", icon: IconChartBar, label: "Padrão (--icon)" },
-  { tone: "faint", icon: IconChartBar, label: "Apagado (etapa terminada)" },
-  { tone: "foreground", icon: IconChartBar, label: "Cabeçalho de cartão" },
-  { tone: "success", icon: IconCircleCheck, label: "Concluído" },
-  { tone: "warning", icon: IconAlertTriangle, label: "Aviso" },
-  { tone: "danger", icon: IconX, label: "Erro" },
+  { tone: "default", icon: IconChartBar, label: "Default (--icon)" },
+  { tone: "faint", icon: IconChartBar, label: "Faint (finished step)" },
+  { tone: "foreground", icon: IconChartBar, label: "Card header" },
+  { tone: "success", icon: IconCircleCheck, label: "Done" },
+  { tone: "warning", icon: IconAlertTriangle, label: "Warning" },
+  { tone: "danger", icon: IconX, label: "Error" },
 ] as const
 
-/* O tom nunca é o único sinal: a palavra vem ao lado. */
+/* The tone is never the only signal: the word sits next to it. */
 export const Tones: Story = {
-  name: "Tons",
+  name: "Tones",
   render: () => (
     <ul className="grid gap-1 text-sm">
       {tones.map((item) => (
@@ -126,28 +126,28 @@ export const Tones: Story = {
   },
 }
 
-/* Sem `icon`, o filho ocupa a caixa: brilho, giro ou o planeta do agente. */
+/* Without `icon`, the child fills the box: shimmer, spin or the agent's planet. */
 export const WithChildren: Story = {
-  name: "Com filho",
+  name: "With a child",
   render: () => (
     <ul className="grid gap-1 text-sm text-muted-foreground">
       <li className="flex h-7 items-center gap-1.5 px-2">
         <IconBox tone="inherit">
           <ShineIcon icon={IconWorld} />
         </IconBox>
-        Pesquisando tendências de skincare no Natal
+        Researching holiday skincare trends
       </li>
       <li className="flex h-7 items-center gap-1.5 px-2">
         <IconBox>
           <Spinner />
         </IconBox>
-        Gerando vídeo de 15 s para os Reels
+        Generating a 15 s video for Reels
       </li>
       <li className="flex h-7 items-center gap-1.5 px-2">
         <IconBox>
-          <AgentAvatar hue="mare" />
+          <AgentAvatar hue="tide" />
         </IconBox>
-        Mídia paga
+        Paid media
       </li>
     </ul>
   ),

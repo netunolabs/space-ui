@@ -8,8 +8,8 @@ import * as React from "react"
 import { IconBox } from "./icon-box"
 import { StatusDot } from "./status-dot"
 
-/* `attention` só troca o começo do cabeçalho pelo ponto com halo: o título diz o que falta.
-   `raised` é o cartão acima do composer. */
+/* `attention` only swaps the start of the header for the dot with a halo: the title says what's missing.
+   `raised` is the card above the composer. */
 const chatCardVariants = cva(
   "flex min-w-0 flex-col divide-y divide-border-subtle rounded-xl text-sm text-foreground ring-1 ring-border",
   {
@@ -41,9 +41,9 @@ const ChatCardContext = React.createContext<{
 
 type ChatCardProps = React.ComponentProps<"div"> & {
   variant?: ChatCardVariant
-  /** O tom do ponto do `attention`: âmbar para um pedido, vermelho para um erro. */
+  /** The tone of the `attention` dot: amber for a request, red for an error. */
   attentionTone?: AttentionTone
-  /** `visible` deixa sair o que se ancora no corpo (a barra de uma sugestão); o fundo do conteúdo não pode passar dos cantos. */
+  /** `visible` lets out what is anchored to the body (a suggestion's bar); the content background must not go past the corners. */
   overflow?: "hidden" | "visible"
 }
 
@@ -72,9 +72,9 @@ function ChatCard({
 }
 
 type ChatCardHeaderProps = React.ComponentProps<"div"> & {
-  /** Ícone à esquerda do título, na cor do texto. */
+  /** Icon to the left of the title, in the text color. */
   icon?: Icon
-  /** O começo do cabeçalho quando não é um ícone: relógio, iniciais, avatar do agente. */
+  /** The start of the header when it isn't an icon: clock, initials, agent avatar. */
   leading?: React.ReactNode
 }
 
@@ -96,7 +96,7 @@ function ChatCardHeader({
   children,
   ...props
 }: ChatCardHeaderProps) {
-  /* O cabeçalho é moldura: o `clipboardText` da mention-pill o deixa fora do texto copiado. */
+  /* The header is a frame: mention-pill's `clipboardText` leaves it out of the copied text. */
   return (
     <div
       data-slot="chat-card-header"
@@ -136,7 +136,7 @@ function ChatCardMeta({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/* Empurra as ações para a direita, no cabeçalho e no rodapé. */
+/* Pushes the actions to the right, in the header and the footer. */
 function ChatCardActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -168,7 +168,7 @@ const footerVariants = cva("flex min-w-0 flex-wrap items-center gap-2", {
 })
 
 type ChatCardFooterProps = React.ComponentProps<"div"> & {
-  /** `bar` é a faixa com a linha acima; `inline` fica dentro do corpo, sem linha (os botões de um pedido). */
+  /** `bar` is the strip with the line above; `inline` sits inside the body, without a line (the buttons of a request). */
   variant?: "bar" | "inline"
 }
 

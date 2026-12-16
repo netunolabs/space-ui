@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "undo-remove",
       title: "Remove with undo",
       description:
-        '`onRestore` turns removing into a toast with "Desfazer", which hands the item back as it was; your app puts it in place, here where it was before. A video shows its `duration` over the poster.',
+        '`onRestore` turns removing into a toast with "Undo", which hands the item back as it was; your app puts it in place, here where it was before. A video shows its `duration` over the poster.',
     },
     {
       id: "upload-check",
@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "compact-count",
       title: "A counter in the compact composer",
       description:
-        '`AttachmentCount` stands in for the tray when the composer is folded: a clip, the number and a spinner while something uploads, here the second photo. Click the field to open the full composer with the thumbnails; after removing one, "Recolher" folds it again with the new count.',
+        '`AttachmentCount` stands in for the tray when the composer is folded: a clip, the number and a spinner while something uploads, here the second photo. Click the field to open the full composer with the thumbnails; after removing one, "Collapse" folds it again with the new count.',
     },
   ],
   api: [
@@ -32,13 +32,13 @@ export const guide: Guide = {
           type: "ComposerAttachment[]",
           required: true,
           description:
-            'What goes with the message. Repeated names show as "nome 2.jpg", "nome 3.jpg".',
+            'What goes with the message. Repeated names show as "name 2.jpg", "name 3.jpg".',
         },
         {
           name: "error",
           type: "string",
           description:
-            'A red line under the tray, such as "Não deu para anexar foto.heic: formato não aceito".',
+            'A red line under the tray, such as "Couldn\'t attach photo.heic: format not supported".',
         },
         {
           name: "onRemove",
@@ -50,7 +50,7 @@ export const guide: Guide = {
           name: "onRestore",
           type: "(item: ComposerAttachment) => void",
           description:
-            'Turns removing into a toast with "Desfazer", which calls it with the item as it was.',
+            'Turns removing into a toast with "Undo", which calls it with the item as it was.',
         },
         {
           name: "onOpen",
@@ -138,17 +138,17 @@ export const guide: Guide = {
           name: "uploading",
           type: "boolean",
           description:
-            'Still uploading: a thumbnail fades to 50% under "Enviando", a pill shows a spinner.',
+            'Still uploading: a thumbnail fades to 50% under "Sending", a pill shows a spinner.',
         },
       ],
     },
   ],
   accessibility: [
-    'Each image or video is a button named "Abrir" plus the file name, and the thumbnail inside has an empty `alt`.',
-    'The X is a button named "Remover" plus the file name. On a thumbnail it shows on hover and on focus, and always on touch screens.',
+    'Each image or video is a button named "Open" plus the file name, and the thumbnail inside has an empty `alt`.',
+    'The X is a button named "Remove" plus the file name. On a thumbnail it shows on hover and on focus, and always on touch screens.',
     "A mouse press on the X keeps the focus in the editor. From the keyboard, the focus moves to the X that took its place, or to the one before when the last item left, and to the editor when none is left.",
-    'An upload in progress is a status that says "Enviando" and the name. Inside a `Composer`, its live region says "anexado" when it finishes and "removido" when an item leaves.',
+    'An upload in progress is a status that says "Sending" and the name. Inside a `Composer`, its live region says "attached" when it finishes and "removed" when an item leaves.',
     "`error` is an alert, so it is read as soon as it shows.",
-    'The number in `AttachmentCount` is hidden from screen readers, which hear "3 anexos, 1 enviando" instead.',
+    'The number in `AttachmentCount` is hidden from screen readers, which hear "3 attachments, 1 sending" instead.',
   ],
 }

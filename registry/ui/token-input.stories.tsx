@@ -15,36 +15,36 @@ import {
 
 const hashtags = [
   "blackfriday",
-  "promocao",
-  "lancamento",
-  "frete-gratis",
-  "moda",
-  "modafeminina",
-  "verao2027",
+  "sale",
+  "launch",
+  "free-shipping",
+  "fashion",
+  "womensfashion",
+  "summer2027",
 ]
 
-const perfis = [
-  { value: "netuno", label: "@netuno" },
-  { value: "lojaaurora", label: "@lojaaurora" },
-  { value: "marte.studio", label: "@marte.studio" },
-  { value: "saturno_cafe", label: "@saturno_cafe" },
+const profiles = [
+  { value: "orbit", label: "@orbit" },
+  { value: "aurorastore", label: "@aurorastore" },
+  { value: "mars.studio", label: "@mars.studio" },
+  { value: "saturn_cafe", label: "@saturn_cafe" },
 ]
 
 const triggers: TriggerDefinition[] = [
   hashtagTrigger(hashtags),
-  { char: "@", type: "mention", items: perfis },
+  { char: "@", type: "mention", items: profiles },
 ]
 
-const rascunho: TokenInputValue = [
-  "Chegou a coleção de verão com ",
-  { type: "hashtag", value: "frete-gratis", label: "#frete-gratis" },
-  " para todo o Brasil! Feito com ",
-  { type: "mention", value: "marte.studio", label: "@marte.studio" },
+const draft: TokenInputValue = [
+  "The summer collection is here with ",
+  { type: "hashtag", value: "free-shipping", label: "#free-shipping" },
+  " across Brazil! Made with ",
+  { type: "mention", value: "mars.studio", label: "@mars.studio" },
   " ",
 ]
 
 const meta = {
-  title: "Componentes/TokenInput",
+  title: "Components/TokenInput",
   component: TokenInput,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
@@ -60,55 +60,55 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Digite # para hashtags (ou crie uma nova) e @ para marcar perfis. */
-export const Legenda: Story = {
+/* Type # for hashtags (or create a new one) and @ to tag profiles. */
+export const Caption: Story = {
   render: () => (
     <Field className="flex flex-col gap-1.5">
-      <FieldLabel className="text-sm font-medium">Legenda</FieldLabel>
-      <TokenInput defaultValue={rascunho}>
-        <TokenInputEditor placeholder="Escreva a legenda… use # e @" />
+      <FieldLabel className="text-sm font-medium">Caption</FieldLabel>
+      <TokenInput defaultValue={draft}>
+        <TokenInputEditor placeholder="Write the caption… use # and @" />
         <TokenInputSuggestions triggers={triggers} />
       </TokenInput>
     </Field>
   ),
 }
 
-/* O valor é uma lista de texto e tokens; o form recebe o texto do codec. */
-export const NoFormulario: Story = {
+/* The value is a list of text and tokens; the form gets the codec text. */
+export const InForm: Story = {
   render: () => {
-    const [valor, setValor] = React.useState<TokenInputValue>(rascunho)
-    const [enviado, setEnviado] = React.useState<string | null>(null)
+    const [value, setValue] = React.useState<TokenInputValue>(draft)
+    const [submitted, setSubmitted] = React.useState<string | null>(null)
     return (
       <form
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          setEnviado(String(new FormData(event.currentTarget).get("legenda")))
+          setSubmitted(String(new FormData(event.currentTarget).get("caption")))
         }}
       >
         <Field className="flex flex-col gap-1.5">
-          <FieldLabel className="text-sm font-medium">Legenda</FieldLabel>
+          <FieldLabel className="text-sm font-medium">Caption</FieldLabel>
           <TokenInput
-            name="legenda"
+            name="caption"
             required
-            value={valor}
-            onValueChange={setValor}
+            value={value}
+            onValueChange={setValue}
             submitShortcut="mod+enter"
           >
-            <TokenInputEditor placeholder="Escreva a legenda…" />
+            <TokenInputEditor placeholder="Write the caption…" />
             <TokenInputSuggestions triggers={triggers} />
           </TokenInput>
         </Field>
         <div className="flex items-center gap-2">
-          <Button type="submit">Salvar legenda</Button>
-          <span className="text-xs text-muted-foreground">ou ⌘/Ctrl+Enter</span>
+          <Button type="submit">Save caption</Button>
+          <span className="text-xs text-muted-foreground">or ⌘/Ctrl+Enter</span>
         </div>
         <pre className="rounded-md whitespace-pre-wrap break-all bg-muted p-2 font-mono text-xs">
-          {JSON.stringify(valor, null, 1)}
+          {JSON.stringify(value, null, 1)}
         </pre>
-        {enviado && (
+        {submitted && (
           <output className="font-mono text-xs text-muted-foreground">
-            FormData: {enviado}
+            FormData: {submitted}
           </output>
         )}
       </form>
@@ -116,58 +116,60 @@ export const NoFormulario: Story = {
   },
 }
 
-/* Backspace num token primeiro o seleciona, e só apaga no segundo toque. */
-export const ApagarEmDoisToques: Story = {
+/* Backspace on a token first selects it, and only deletes it on the second press. */
+export const DeleteInTwoPresses: Story = {
   render: () => (
-    <TokenInput defaultValue={rascunho} tokenDeletion="select">
-      <TokenInputEditor aria-label="Legenda" />
+    <TokenInput defaultValue={draft} tokenDeletion="select">
+      <TokenInputEditor aria-label="Caption" />
       <TokenInputSuggestions triggers={triggers} />
     </TokenInput>
   ),
 }
 
-/* O aviso de vazio fica montado como região viva: só ocupa espaço quando nenhuma sugestão casa com o que foi digitado. */
-export const AvisoDeVazio: Story = {
+/* The empty notice stays mounted as a live region: it only takes up space when no suggestion matches what was typed. */
+export const EmptyNotice: Story = {
   render: () => (
     <TokenInput>
-      <TokenInputEditor aria-label="Legenda" />
+      <TokenInputEditor aria-label="Caption" />
       <TokenInputSuggestions triggers={triggers} />
     </TokenInput>
   ),
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("textbox", { name: "Legenda" }))
-    await userEvent.keyboard("@lo")
+    await userEvent.click(canvas.getByRole("textbox", { name: "Caption" }))
+    await userEvent.keyboard("@au")
     await waitFor(() =>
-      expect(screen.getByRole("option", { name: "@lojaaurora" })).toBeVisible(),
+      expect(
+        screen.getByRole("option", { name: "@aurorastore" }),
+      ).toBeVisible(),
     )
-    await expect(screen.queryByText("Nada encontrado.")).toBeNull()
+    await expect(screen.queryByText("Nothing found.")).toBeNull()
     const empty = document.querySelector<HTMLElement>(
       "[data-slot=trigger-menu-empty]",
     )
-    if (!empty) throw new Error("o TriggerMenuEmpty não está na página")
+    if (!empty) throw new Error("the TriggerMenuEmpty is not on the page")
     await expect(getComputedStyle(empty).display).not.toBe("none")
     await expect(empty.getBoundingClientRect().height).toBe(0)
     await userEvent.keyboard("zz")
     await waitFor(() =>
-      expect(screen.getByText("Nada encontrado.")).toBeVisible(),
+      expect(screen.getByText("Nothing found.")).toBeVisible(),
     )
     await expect(empty.getBoundingClientRect().height).toBeGreaterThan(0)
     await expect(screen.queryByRole("option")).toBeNull()
   },
 }
 
-export const SomenteLeitura: Story = {
+export const ReadOnly: Story = {
   render: () => (
-    <TokenInput defaultValue={rascunho} readOnly>
-      <TokenInputEditor aria-label="Legenda" />
+    <TokenInput defaultValue={draft} readOnly>
+      <TokenInputEditor aria-label="Caption" />
     </TokenInput>
   ),
 }
 
-export const Desabilitado: Story = {
+export const Disabled: Story = {
   render: () => (
-    <TokenInput defaultValue={rascunho} disabled>
-      <TokenInputEditor aria-label="Legenda" />
+    <TokenInput defaultValue={draft} disabled>
+      <TokenInputEditor aria-label="Caption" />
     </TokenInput>
   ),
 }

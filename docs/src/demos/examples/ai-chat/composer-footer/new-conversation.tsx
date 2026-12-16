@@ -8,15 +8,15 @@ import {
 } from "@/components/ui/ai-chat/composer-footer"
 
 const brands: ComposerBrand[] = [
-  { id: "lumi", name: "Lumi Cosméticos", hue: "marte" },
-  { id: "bravo", name: "Bravo Café", hue: "saturno" },
+  { id: "lumi", name: "Lumi Cosmetics", hue: "mars" },
+  { id: "bravo", name: "Bravo Coffee", hue: "saturn" },
 ]
 
 const accountsOf = (brandId: string): ConnectedAccount[] => [
   {
     id: `${brandId}-instagram`,
     platform: "instagram",
-    handle: brandId === "lumi" ? "@lumicosmeticos" : "@bravocafe",
+    handle: brandId === "lumi" ? "@lumicosmetics" : "@bravocafe",
     status: "connected",
   },
   { id: `${brandId}-meta`, platform: "meta", status: "connected" },
@@ -36,15 +36,15 @@ export default function ComposerFooterNewConversation() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
       <p className="text-sm text-muted-foreground">
-        Conversa {conversation.number} ·{" "}
+        Conversation {conversation.number} ·{" "}
         {started
-          ? `${messages} ${messages === 1 ? "mensagem" : "mensagens"}`
-          : "ainda vazia"}
+          ? `${messages} ${messages === 1 ? "message" : "messages"}`
+          : "still empty"}
       </p>
       <div>
         <Composer
-          label="Mensagem para Mídia paga"
-          placeholder="Peça algo à Mídia paga"
+          label="Message to Paid media"
+          placeholder="Ask Paid media for something"
           shortcut={null}
           onSubmit={() =>
             setConversation((current) => ({

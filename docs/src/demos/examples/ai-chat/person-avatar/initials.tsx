@@ -11,7 +11,7 @@ export default function PersonAvatarInitials() {
     <div className="grid w-full max-w-sm gap-4 text-sm">
       <div className="grid gap-1.5">
         <label htmlFor={inputId} className="font-medium">
-          Nome de quem aprova
+          Approver's name
         </label>
         <Input
           id={inputId}
@@ -20,13 +20,13 @@ export default function PersonAvatarInitials() {
         />
       </div>
       <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2.5">
-        <dt className="text-muted-foreground">Duas letras</dt>
+        <dt className="text-muted-foreground">Two letters</dt>
         <dd className="flex items-center gap-2">
           <PersonAvatar name={name} size={28} />
           <PersonAvatar name={name} size={20} />
           <PersonAvatar name={name} size={14} />
         </dd>
-        <dt className="text-muted-foreground">Uma letra</dt>
+        <dt className="text-muted-foreground">One letter</dt>
         <dd className="flex items-center gap-2">
           <PersonAvatar name={name} initials={1} size={28} />
           <PersonAvatar name={name} initials={1} size={20} />

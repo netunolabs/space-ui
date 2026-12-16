@@ -23,34 +23,34 @@ import {
 const [canyon, , , peak, , , moonlight, arch] = sampleImages
 
 const photos: MediaItem[] = [
-  { ...canyon, name: "foto-kit-natal-1.jpg", width: 560, height: 384 },
-  { ...arch, name: "foto-kit-natal-2.jpg", width: 560, height: 435 },
+  { ...canyon, name: "holiday-kit-photo-1.jpg", width: 560, height: 384 },
+  { ...arch, name: "holiday-kit-photo-2.jpg", width: 560, height: 435 },
 ]
 
 const delivered: MediaItem[] = [
-  { ...peak, name: "carrossel-kit-natal-1.jpg", width: 409, height: 560 },
-  { ...canyon, name: "carrossel-kit-natal-2.jpg", width: 560, height: 384 },
-  { ...arch, name: "carrossel-kit-natal-3.jpg", width: 560, height: 435 },
+  { ...peak, name: "holiday-kit-carousel-1.jpg", width: 409, height: 560 },
+  { ...canyon, name: "holiday-kit-carousel-2.jpg", width: 560, height: 384 },
+  { ...arch, name: "holiday-kit-carousel-3.jpg", width: 560, height: 435 },
 ]
 
-/* A amostra do pico tem a moldura escura da pintura nas bordas: o quadro 4:5 a corta, como o protótipo. */
+/* The peak sample has the painting's dark frame at the edges: the 4:5 tile crops it, like the prototype. */
 const cropFrame = "[&_img]:scale-108"
 
 const briefing: FileAttachment = {
-  name: "briefing-natal.pdf",
+  name: "holiday-briefing.pdf",
   size: 240 * 1024,
   type: "application/pdf",
 }
 
-/* O formatBytes separa o número da unidade com espaço não separável, e o nome acessível é comparado como está. */
-const briefingName = "briefing-natal.pdf · 240\u00a0KB"
+/* formatBytes separates the number from the unit with a non-breaking space, and the accessible name is compared as is. */
+const briefingName = "holiday-briefing.pdf · 240\u00a0KB"
 
 const budget: FileAttachment = {
-  name: "verba-dezembro.xlsx",
+  name: "december-budget.xlsx",
   size: Math.round(1.2 * 1024 * 1024),
 }
 
-/* A conversa em volta é só de mentira: o balão e o texto do agente vêm de outros componentes. */
+/* The conversation around it is make-believe: the bubble and the agent's text come from other components. */
 function Surface({
   from,
   children,
@@ -82,13 +82,13 @@ function Bubble({ children }: { children: React.ReactNode }) {
 const openCover = fn()
 
 const meta = {
-  title: "AI Chat/Mídia/Imagens e anexos na mensagem",
+  title: "AI Chat/Media/Images and attachments in the message",
   component: MessageAttachments,
   tags: ["autodocs"],
   args: { from: "person", onOpenFile: fn(), onDownload: fn() },
   render: ({ from = "person", ...args }) => (
     <Surface from={from}>
-      <Bubble>Fotos novas do Kit Natal para o carrossel</Bubble>
+      <Bubble>New Holiday Kit photos for the carousel</Bubble>
       <MessageAttachments from={from} {...args} />
     </Surface>
   ),
@@ -104,12 +104,14 @@ async function openedViewer() {
 }
 
 export const OnlyImages: Story = {
-  name: "Só imagens",
+  name: "Images only",
   args: { media: photos },
   play: async ({ canvas }) => {
-    const first = canvas.getByRole("button", { name: "foto-kit-natal-1.jpg" })
+    const first = canvas.getByRole("button", {
+      name: "holiday-kit-photo-1.jpg",
+    })
     await expect(
-      canvas.getByRole("button", { name: "foto-kit-natal-2.jpg" }),
+      canvas.getByRole("button", { name: "holiday-kit-photo-2.jpg" }),
     ).toBeVisible()
     await userEvent.click(first)
     const viewer = await openedViewer()
@@ -123,11 +125,11 @@ export const OnlyImages: Story = {
 }
 
 export const OnlyFiles: Story = {
-  name: "Só arquivos",
+  name: "Files only",
   args: { files: [briefing, budget] },
   render: (args) => (
     <Surface from="person">
-      <Bubble>Segue o briefing e a planilha de verba de dezembro</Bubble>
+      <Bubble>Here are the briefing and the December budget spreadsheet</Bubble>
       <MessageAttachments {...args} />
     </Surface>
   ),
@@ -139,7 +141,7 @@ export const OnlyFiles: Story = {
     await expect(pdf).toHaveClass("hover:bg-accent")
     await expect(pdf.querySelector(".tabler-icon-file-type-pdf")).not.toBeNull()
     const sheet = canvas.getByRole("button", {
-      name: "verba-dezembro.xlsx · 1,2\u00a0MB",
+      name: "december-budget.xlsx · 1.2\u00a0MB",
     })
     await expect(sheet).toBeVisible()
     await expect(
@@ -151,18 +153,18 @@ export const OnlyFiles: Story = {
 }
 
 export const ImagesAndFiles: Story = {
-  name: "Imagens e arquivos",
+  name: "Images and files",
   args: { media: photos, files: [briefing] },
   render: (args) => (
     <Surface from="person">
-      <Bubble>Usa essas fotos e segue o briefing</Bubble>
+      <Bubble>Use these photos, and here is the briefing</Bubble>
       <MessageAttachments {...args} />
     </Surface>
   ),
   play: async ({ canvas, args }) => {
     await userEvent.tab()
     await expect(
-      canvas.getByRole("button", { name: "foto-kit-natal-1.jpg" }),
+      canvas.getByRole("button", { name: "holiday-kit-photo-1.jpg" }),
     ).toHaveFocus()
     await userEvent.tab()
     await userEvent.tab()
@@ -175,13 +177,13 @@ export const ImagesAndFiles: Story = {
 }
 
 export const Video: Story = {
-  name: "Vídeo (miniatura com play)",
+  name: "Video (thumbnail with play)",
   args: {
     media: [
       {
         kind: "video",
-        name: "unboxing-kit-natal.mp4",
-        alt: "Vídeo do unboxing do Kit Natal",
+        name: "holiday-kit-unboxing.mp4",
+        alt: "Holiday Kit unboxing video",
         poster: moonlight.src,
         duration: 24,
         width: 560,
@@ -191,53 +193,53 @@ export const Video: Story = {
   },
   render: (args) => (
     <Surface from="person">
-      <Bubble>Esse vídeo serve para o Reels do kit?</Bubble>
+      <Bubble>Does this video work for the kit Reel?</Bubble>
       <MessageAttachments {...args} />
     </Surface>
   ),
   play: async ({ canvas }) => {
     const thumb = canvas.getByRole("button", {
-      name: "unboxing-kit-natal.mp4, vídeo de 0:24",
+      name: "holiday-kit-unboxing.mp4, 0:24 video",
     })
     await expect(thumb).toHaveTextContent("0:24")
     thumb.focus()
     await userEvent.keyboard("{Enter}")
     const viewer = await openedViewer()
     await expect(
-      viewer.getByLabelText("Vídeo do unboxing do Kit Natal"),
+      viewer.getByLabelText("Holiday Kit unboxing video"),
     ).toBeInTheDocument()
     await expect(
-      viewer.getByRole("button", { name: "Tocar vídeo" }),
+      viewer.getByRole("button", { name: "Play video" }),
     ).toBeVisible()
-    await userEvent.click(viewer.getByRole("button", { name: "Fechar" }))
+    await userEvent.click(viewer.getByRole("button", { name: "Close" }))
     await waitFor(() => expect(thumb).toHaveFocus())
   },
 }
 
 export const InlineImage: Story = {
-  name: "Imagem dentro da resposta",
+  name: "Image inside the reply",
   render: () => (
     <Surface from="agent">
       <p>
-        Montei a capa do carrossel no 4:5, com o kit em primeiro plano e luz
-        quente:
+        I put together the carousel cover in 4:5, with the kit up front and warm
+        light:
       </p>
       <MessageImage
         src={peak.src}
-        alt="Capa do carrossel do Kit Natal"
+        alt="Cover of the Holiday Kit carousel"
         width={1080}
         height={1350}
         className={cropFrame}
       />
-      <p>Se gostar, sigo com as outras duas no mesmo estilo.</p>
+      <p>If you like it, I'll do the other two in the same style.</p>
     </Surface>
   ),
   play: async ({ canvas }) => {
     const image = canvas.getByRole("img", {
-      name: "Capa do carrossel do Kit Natal",
+      name: "Cover of the Holiday Kit carousel",
     })
     const button = canvas.getByRole("button", {
-      name: "Capa do carrossel do Kit Natal",
+      name: "Cover of the Holiday Kit carousel",
     })
     await expect(button.style.aspectRatio).toBe("1080 / 1350")
     await waitFor(() => expect(button).toHaveAttribute("data-state", "ready"))
@@ -251,30 +253,34 @@ export const InlineImage: Story = {
   },
 }
 
-/* Sem `onOpenFile`, o arquivo é só texto: não promete um clique que não faz nada. */
+/* Without `onOpenFile`, the file is only text: it doesn't promise a click that does nothing. */
 export const DeliveredByAgent: Story = {
-  name: "Anexos entregues pelo agente",
+  name: "Attachments delivered by the agent",
   args: {
     from: "agent",
     onOpenFile: undefined,
     media: delivered,
-    files: [{ name: "legendas-kit-natal.txt", size: 2048, type: "text/plain" }],
+    files: [
+      { name: "holiday-kit-captions.txt", size: 2048, type: "text/plain" },
+    ],
   },
   render: (args) => (
     <Surface from="agent">
-      <p>Pronto: as três imagens do carrossel e as legendas.</p>
+      <p>Done: the three carousel images and the captions.</p>
       <MessageAttachments {...args} />
     </Surface>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const thumbs = canvas.getAllByRole("button", { name: /^carrossel-kit/ })
+    const thumbs = canvas.getAllByRole("button", {
+      name: /^holiday-kit-carousel/,
+    })
     await expect(thumbs).toHaveLength(3)
     const image = canvasElement.querySelector("img")
     await expect(image?.getBoundingClientRect().height).toBe(96)
     await expect(
-      canvas.queryByRole("button", { name: /legendas-kit-natal/ }),
+      canvas.queryByRole("button", { name: /holiday-kit-captions/ }),
     ).toBeNull()
-    const text = canvas.getByTitle("legendas-kit-natal.txt · 2 KB")
+    const text = canvas.getByTitle("holiday-kit-captions.txt · 2 KB")
     await expect(text).toBeVisible()
     await expect(text.querySelector(".tabler-icon-file-text")).not.toBeNull()
     await userEvent.click(thumbs[2])
@@ -286,61 +292,56 @@ export const DeliveredByAgent: Story = {
 }
 
 export const LoadingImage: Story = {
-  name: "Imagem carregando",
+  name: "Image loading",
   render: () => (
     <Surface from="agent">
-      <p>Montei a capa do carrossel no 4:5:</p>
+      <p>I put together the carousel cover in 4:5:</p>
       <MessageImage
         pending
-        alt="Capa do carrossel do Kit Natal"
+        alt="Cover of the Holiday Kit carousel"
         width={1080}
         height={1350}
       />
     </Surface>
   ),
   play: async ({ canvas }) => {
-    const tile = canvas.getByRole("img", { name: "Carregando imagem" })
+    const tile = canvas.getByRole("img", { name: "Loading image" })
     await expect(tile.getBoundingClientRect().height).toBeGreaterThan(300)
     await expect(canvas.queryByRole("button")).toBeNull()
   },
 }
 
-/* Sem alt no markdown, a imagem se chama "Imagem", no botão e no visualizador. */
+/* Without alt in the markdown, the image is named "Image", on the button and in the viewer. */
 export const ImageWithoutAlt: Story = {
-  name: "Imagem sem texto alternativo",
+  name: "Image without alt text",
   render: () => (
     <Surface from="agent">
-      <p>Olha a paleta que separei para o Kit Natal:</p>
+      <p>Look at the palette I picked for the Holiday Kit:</p>
       <MessageImage src={canyon.src} width={560} height={384} />
     </Surface>
   ),
   play: async ({ canvas }) => {
-    const button = canvas.getByRole("button", { name: "Imagem" })
-    await expect(canvas.getByRole("img", { name: "Imagem" })).toBeVisible()
+    const button = canvas.getByRole("button", { name: "Image" })
+    await expect(canvas.getByRole("img", { name: "Image" })).toBeVisible()
     await userEvent.click(button)
     const viewer = await openedViewer()
-    await expect(viewer.getByRole("img", { name: "Imagem" })).toBeVisible()
+    await expect(viewer.getByRole("img", { name: "Image" })).toBeVisible()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(button).toHaveFocus())
   },
 }
 
-/* Com movimento reduzido, a imagem e a miniatura que chegam ficam paradas, sem o pulso. */
+/* With reduced motion, the arriving image and thumbnail stay still, without the pulse. */
 export const LoadingReduced: Story = {
-  name: "Carregando, com movimento reduzido",
+  name: "Loading, with reduced motion",
   render: () => (
     <div data-motion="reduce" className="grid gap-3">
       <Surface from="agent">
-        <MessageImage
-          pending
-          alt="Capa do carrossel"
-          width={1080}
-          height={1350}
-        />
+        <MessageImage pending alt="Carousel cover" width={1080} height={1350} />
       </Surface>
       <Surface from="person">
         <MessageAttachments
-          media={[{ name: "foto-kit-natal-3.jpg", alt: "", pending: true }]}
+          media={[{ name: "holiday-kit-photo-3.jpg", alt: "", pending: true }]}
         />
       </Surface>
     </div>
@@ -354,42 +355,42 @@ export const LoadingReduced: Story = {
     }
     await expect(
       canvasElement.querySelector("[data-slot=message-image]"),
-    ).toHaveAccessibleName("Carregando imagem")
+    ).toHaveAccessibleName("Loading image")
   },
 }
 
 export const MissingImage: Story = {
-  name: "Imagem indisponível",
+  name: "Image unavailable",
   render: () => (
     <Surface from="agent">
-      <p>Esta é a capa que aprovamos ontem:</p>
+      <p>This is the cover we approved yesterday:</p>
       <MessageImage
         src="data:image/png;base64,AAAA"
-        alt="Capa aprovada do Kit Natal"
+        alt="Approved Holiday Kit cover"
         width={1080}
         height={1350}
       />
-      <p>Se quiser, gero de novo a partir do mesmo pedido.</p>
+      <p>If you want, I can generate it again from the same request.</p>
     </Surface>
   ),
   play: async ({ canvas }) => {
     const missing = await canvas.findByRole("img", {
-      name: "Imagem indisponível",
+      name: "Image unavailable",
     })
-    await expect(missing).toHaveTextContent("Imagem indisponível")
+    await expect(missing).toHaveTextContent("Image unavailable")
     await expect(canvas.queryByRole("button")).toBeNull()
   },
 }
 
 export const Sending: Story = {
-  name: "Enviando (miniatura carregando)",
+  name: "Sending (thumbnail loading)",
   args: {
     media: [
       ...photos,
-      { name: "foto-kit-natal-3.jpg", alt: "", pending: true },
+      { name: "holiday-kit-photo-3.jpg", alt: "", pending: true },
       {
         kind: "video",
-        name: "bastidores-kit-natal.mp4",
+        name: "holiday-kit-behind-the-scenes.mp4",
         alt: "",
         src: "data:video/mp4;base64,AAAA",
         duration: 12,
@@ -398,7 +399,7 @@ export const Sending: Story = {
   },
   play: async ({ canvas }) => {
     const video = canvas.getByRole("button", {
-      name: "bastidores-kit-natal.mp4, vídeo de 0:12",
+      name: "holiday-kit-behind-the-scenes.mp4, 0:12 video",
     })
     await expect(video).toHaveAttribute("data-state", "first-frame")
     const frame = video.querySelector("video")
@@ -407,30 +408,30 @@ export const Sending: Story = {
     await expect(frame).toHaveProperty("muted", true)
     await expect(frame).not.toHaveAttribute("controls")
     const sending = canvas.getByRole("button", {
-      name: "foto-kit-natal-3.jpg, carregando",
+      name: "holiday-kit-photo-3.jpg, loading",
     })
     await expect(sending).toHaveAttribute("data-state", "waiting")
     await expect(
-      canvas.getByRole("button", { name: "foto-kit-natal-1.jpg" }),
+      canvas.getByRole("button", { name: "holiday-kit-photo-1.jpg" }),
     ).toBeVisible()
   },
 }
 
-/* Com `onOpenMedia` e `onOpen`, o app abre a mídia na galeria da conversa: o visualizador daqui não monta. */
+/* With `onOpenMedia` and `onOpen`, the app opens the media in the conversation gallery: this viewer doesn't mount. */
 export const OpensElsewhere: Story = {
-  name: "Abrindo na galeria da conversa",
+  name: "Opening in the conversation gallery",
   args: { media: photos, onOpenMedia: fn() },
   render: (args) => (
     <div className="grid gap-3">
       <Surface from="person">
-        <Bubble>Fotos novas do Kit Natal para o carrossel</Bubble>
+        <Bubble>New Holiday Kit photos for the carousel</Bubble>
         <MessageAttachments {...args} />
       </Surface>
       <Surface from="agent">
-        <p>Esta é a capa que vou usar:</p>
+        <p>This is the cover I'm going to use:</p>
         <MessageImage
           src={canyon.src}
-          alt="Capa do carrossel do Kit Natal"
+          alt="Cover of the Holiday Kit carousel"
           width={560}
           height={384}
           onOpen={openCover}
@@ -440,28 +441,28 @@ export const OpensElsewhere: Story = {
   ),
   play: async ({ canvas, args }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "foto-kit-natal-2.jpg" }),
+      canvas.getByRole("button", { name: "holiday-kit-photo-2.jpg" }),
     )
     await expect(args.onOpenMedia).toHaveBeenCalledWith(1, photos[1])
     await userEvent.click(
-      canvas.getByRole("button", { name: "Capa do carrossel do Kit Natal" }),
+      canvas.getByRole("button", { name: "Cover of the Holiday Kit carousel" }),
     )
     await expect(openCover).toHaveBeenCalledOnce()
     await expect(screen.queryByRole("dialog")).toBeNull()
   },
 }
 
-/* Só da story: o app tira as imagens da mensagem com o visualizador aberto, e o botão de fora as devolve. */
+/* Story only: the app removes the message images with the viewer open, and the outside button brings them back. */
 function Removing(args: React.ComponentProps<typeof MessageAttachments>) {
   const [shown, setShown] = React.useState(true)
   return (
     <Surface from="person">
       <div className="flex gap-2">
         <Button variant="raised" size="sm" onClick={() => setShown(false)}>
-          Tirar as imagens
+          Remove the images
         </Button>
         <Button variant="raised" size="sm" onClick={() => setShown(true)}>
-          Devolver as imagens
+          Bring back the images
         </Button>
       </div>
       <MessageAttachments
@@ -473,22 +474,24 @@ function Removing(args: React.ComponentProps<typeof MessageAttachments>) {
   )
 }
 
-/* As imagens saem com o visualizador aberto: ele fecha e não reabre sozinho quando elas voltam. */
+/* The images leave with the viewer open: it closes and doesn't reopen on its own when they come back. */
 export const MediaRemovedWhileOpen: Story = {
-  name: "Imagens saem com o visualizador aberto",
+  name: "Images leave with the viewer open",
   render: (args) => <Removing {...args} />,
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "foto-kit-natal-1.jpg" }),
+      canvas.getByRole("button", { name: "holiday-kit-photo-1.jpg" }),
     )
     await openedViewer()
     fireEvent.click(
-      canvas.getByRole("button", { name: "Tirar as imagens", hidden: true }),
+      canvas.getByRole("button", { name: "Remove the images", hidden: true }),
     )
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
-    fireEvent.click(canvas.getByRole("button", { name: "Devolver as imagens" }))
+    fireEvent.click(
+      canvas.getByRole("button", { name: "Bring back the images" }),
+    )
     await expect(
-      canvas.getByRole("button", { name: "foto-kit-natal-1.jpg" }),
+      canvas.getByRole("button", { name: "holiday-kit-photo-1.jpg" }),
     ).toBeVisible()
     await new Promise(requestAnimationFrame)
     await new Promise(requestAnimationFrame)
@@ -496,22 +499,22 @@ export const MediaRemovedWhileOpen: Story = {
   },
 }
 
-/* Só da story: o agente refaz a imagem com o visualizador aberto, e o botão de fora a entrega de volta. */
+/* Story only: the agent redoes the image with the viewer open, and the outside button delivers it back. */
 function RedoingImage() {
   const [pending, setPending] = React.useState(false)
   return (
     <Surface from="agent">
       <div className="flex gap-2">
         <Button variant="raised" size="sm" onClick={() => setPending(true)}>
-          Refazer a imagem
+          Redo the image
         </Button>
         <Button variant="raised" size="sm" onClick={() => setPending(false)}>
-          Entregar a imagem
+          Deliver the image
         </Button>
       </div>
       <MessageImage
         src={canyon.src}
-        alt="Capa do carrossel do Kit Natal"
+        alt="Cover of the Holiday Kit carousel"
         width={560}
         height={384}
         pending={pending}
@@ -520,22 +523,22 @@ function RedoingImage() {
   )
 }
 
-/* A imagem refeita sai do visualizador aberto: ele fecha, o foco espera no quadro e volta à imagem, sem cair no body. */
+/* The redone image leaves the open viewer: it closes, focus waits on the frame and goes back to the image, never to the body. */
 export const ImageRedoneWhileOpen: Story = {
-  name: "Imagem refeita com o visualizador aberto",
+  name: "Image redone with the viewer open",
   render: () => <RedoingImage />,
   play: async ({ canvas }) => {
-    const image = { name: "Capa do carrossel do Kit Natal" }
+    const image = { name: "Cover of the Holiday Kit carousel" }
     await userEvent.click(canvas.getByRole("button", image))
     await openedViewer()
     fireEvent.click(
-      canvas.getByRole("button", { name: "Refazer a imagem", hidden: true }),
+      canvas.getByRole("button", { name: "Redo the image", hidden: true }),
     )
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
-    const waiting = canvas.getByRole("img", { name: "Carregando imagem" })
+    const waiting = canvas.getByRole("img", { name: "Loading image" })
     await expect(waiting).toBeVisible()
     await waitFor(() => expect(waiting).toHaveFocus())
-    fireEvent.click(canvas.getByRole("button", { name: "Entregar a imagem" }))
+    fireEvent.click(canvas.getByRole("button", { name: "Deliver the image" }))
     const back = await canvas.findByRole("button", image)
     await expect(back).toBeVisible()
     await waitFor(() => expect(back).toHaveFocus())
@@ -545,29 +548,29 @@ export const ImageRedoneWhileOpen: Story = {
   },
 }
 
-/* A pessoa clica noutra mensagem enquanto a imagem refaz: quando ela chega, o foco não pula para o botão. */
+/* The person clicks another message while the image is redone: when it arrives, focus doesn't jump to the button. */
 export const ImageRedoneAfterLeaving: Story = {
-  name: "Imagem refeita depois de a pessoa sair",
+  name: "Image redone after the person leaves",
   render: () => (
     <div className="grid gap-3">
-      <p className="text-sm">Pode trocar o fundo por um tom mais quente?</p>
+      <p className="text-sm">Can you change the background to a warmer tone?</p>
       <RedoingImage />
     </div>
   ),
   play: async ({ canvas }) => {
-    const image = { name: "Capa do carrossel do Kit Natal" }
+    const image = { name: "Cover of the Holiday Kit carousel" }
     await userEvent.click(canvas.getByRole("button", image))
     await openedViewer()
     fireEvent.click(
-      canvas.getByRole("button", { name: "Refazer a imagem", hidden: true }),
+      canvas.getByRole("button", { name: "Redo the image", hidden: true }),
     )
     const waiting = await canvas.findByRole("img", {
-      name: "Carregando imagem",
+      name: "Loading image",
     })
     await waitFor(() => expect(waiting).toHaveFocus())
-    await userEvent.click(canvas.getByText(/tom mais quente/))
+    await userEvent.click(canvas.getByText(/warmer tone/))
     await expect(document.body).toHaveFocus()
-    fireEvent.click(canvas.getByRole("button", { name: "Entregar a imagem" }))
+    fireEvent.click(canvas.getByRole("button", { name: "Deliver the image" }))
     const back = await canvas.findByRole("button", image)
     await expect(back).toBeVisible()
     await new Promise(requestAnimationFrame)

@@ -11,11 +11,11 @@ import {
 const sentAt = "2026-12-10T14:31:00-03:00"
 
 const request =
-  "Cria 3 opções de legenda para o carrossel do Kit Natal da @lumicosmeticos, tom leve, até 150 caracteres, com #presentedenatal."
+  "Create 3 options for the @lumicosmetics Holiday Kit carousel caption, warm tone, up to 150 characters, with #holidaygift."
 
 const replies = [
-  "Fiz três opções. A primeira puxa pelo presente, a segunda pelo frete e a terceira pela urgência.",
-  "Refiz as três opções com o tom novo. A primeira brinca com a dúvida de última hora: “Ainda sem presente? O Kit Natal Lumi resolve.”",
+  "I wrote three options. The first leans on the gift, the second on shipping and the third on urgency.",
+  "I redid the three options with the new tone. The first one plays with last-minute doubt: “Still no gift? The Lumi Holiday Kit has you covered.”",
 ]
 
 export default function InlineMessageEditorDemo() {

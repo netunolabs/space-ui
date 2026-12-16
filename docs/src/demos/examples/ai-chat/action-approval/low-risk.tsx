@@ -11,21 +11,21 @@ import { ApprovalRecord } from "@/components/ui/ai-chat/request-record"
 const spam = [
   {
     label: "@promo.followers",
-    value: "Ganhe 10 mil seguidores hoje, link na bio",
+    value: "Get 10K followers today, link in bio",
   },
-  { label: "@ganhe.ja", value: "Pix de R$ 500 para os 100 primeiros" },
-  { label: "@ofertas_br", value: "Kit Natal por R$ 19 só aqui: link" },
+  { label: "@win.now", value: "$500 in cash for the first 100" },
+  { label: "@top_deals", value: "Holiday Kit for $19 only here: link" },
 ]
 
 const announcements: Partial<Record<ApprovalStatus, string>> = {
-  approved: "Aprovado. Os 3 comentários foram ocultados.",
-  declined: "Recusado. Os comentários continuam visíveis.",
+  approved: "Approved. The 3 comments were hidden.",
+  declined: "Declined. The comments are still visible.",
 }
 
 const summary = [
-  { label: "Post", value: "Reels do Kit Natal, de ontem" },
-  { label: "Comentários", value: "3, todos com link para fora" },
-  { label: "Quem vê", value: "Só quem escreveu, depois de ocultar" },
+  { label: "Post", value: "Holiday Kit Reel, from yesterday" },
+  { label: "Comments", value: "3, all with an outside link" },
+  { label: "Who sees it", value: "Only the author, once hidden" },
 ]
 
 export default function ActionApprovalLowRisk() {
@@ -38,18 +38,18 @@ export default function ActionApprovalLowRisk() {
     <div className="w-full max-w-xl">
       <ActionApproval
         status={status}
-        summary="Ocultar 3 comentários com spam"
-        title="Ocultar 3 comentários com spam no Instagram"
-        audience="Os comentários somem para os seguidores; dá para mostrar de novo"
-        approveLabel="Ocultar 3 comentários"
-        denyLabel="Deixar como está"
+        summary="Hide 3 spam comments"
+        title="Hide 3 spam comments on Instagram"
+        audience="The comments disappear for followers; you can show them again"
+        approveLabel="Hide 3 comments"
+        denyLabel="Leave as is"
         extraAction={{
-          label: showAll ? "Ver resumo" : "Ver comentários",
+          label: showAll ? "View summary" : "View comments",
           icon: showAll ? IconListDetails : IconList,
           onClick: () => setShowAll((current) => !current),
         }}
         dontAskAgain={{
-          label: "Não perguntar de novo para ocultar spam nesta conversa",
+          label: "Don't ask again to hide spam in this conversation",
           checked: dontAsk,
           onCheckedChange: setDontAsk,
         }}
@@ -59,7 +59,7 @@ export default function ActionApprovalLowRisk() {
         resolution={
           <ApprovalRecord
             status={status === "approved" ? approvedAs : "rejected"}
-            action="ocultar comentários com spam"
+            action="hide spam comments"
           />
         }
       >

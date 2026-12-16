@@ -17,7 +17,7 @@ import {
 } from "./carousel"
 
 const meta = {
-  title: "Componentes/Carousel",
+  title: "Components/Carousel",
   component: Carousel,
   tags: ["autodocs"],
 } satisfies Meta<typeof Carousel>
@@ -25,19 +25,19 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const fotos = sampleImages.slice(0, 5)
+const photos = sampleImages.slice(0, 5)
 
-/* Com `aria-label`, o nome é o seu; sem ele, o slide se chama "1 de 5". */
+/* With `aria-label`, the name is yours; without it, the slide is called "1 of 5". */
 function Slides({ className }: { className?: string }) {
-  return fotos.map((foto, index) => (
+  return photos.map((photo, index) => (
     <CarouselItem
-      key={foto.src}
-      aria-label={`Imagem ${index + 1} de ${fotos.length}`}
+      key={photo.src}
+      aria-label={`Image ${index + 1} of ${photos.length}`}
       className={className}
     >
       <img
-        src={foto.src}
-        alt={foto.alt}
+        src={photo.src}
+        alt={photo.alt}
         draggable={false}
         className="aspect-4/5 size-full rounded-xl object-cover"
       />
@@ -55,13 +55,10 @@ const slideNames = (root: HTMLElement) =>
     slide.getAttribute("aria-label"),
   )
 
-/* Anterior e Próximo ficam no Tab nas pontas, com `aria-disabled`; no viewport, as setas, Home e End trocam o slide. */
+/* Previous and Next stay in the Tab order at the ends, with `aria-disabled`; in the viewport, arrows, Home and End change the slide. */
 export const Default: Story = {
   render: () => (
-    <Carousel
-      aria-label="Fotos do post"
-      className="flex w-96 items-center gap-2"
-    >
+    <Carousel aria-label="Post photos" className="flex w-96 items-center gap-2">
       <CarouselPrevious />
       <CarouselViewport className="flex-1 rounded-xl">
         <CarouselContent>
@@ -72,10 +69,10 @@ export const Default: Story = {
     </Carousel>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const region = canvas.getByRole("region", { name: "Fotos do post" })
-    await expect(region).toHaveAttribute("aria-roledescription", "carrossel")
-    const previous = canvas.getByRole("button", { name: "Slide anterior" })
-    const next = canvas.getByRole("button", { name: "Próximo slide" })
+    const region = canvas.getByRole("region", { name: "Post photos" })
+    await expect(region).toHaveAttribute("aria-roledescription", "carousel")
+    const previous = canvas.getByRole("button", { name: "Previous slide" })
+    const next = canvas.getByRole("button", { name: "Next slide" })
     await expect(previous).toHaveAttribute("aria-disabled", "true")
     await userEvent.click(next)
     await waitFor(() => expect(activeSlide(canvasElement)).toBe(1))
@@ -95,12 +92,12 @@ export const Default: Story = {
     await userEvent.keyboard("{Home}")
     await waitFor(() => expect(activeSlide(canvasElement)).toBe(0))
     await expect(
-      await canvas.findByRole("group", { name: "Imagem 1 de 5" }),
+      await canvas.findByRole("group", { name: "Image 1 of 5" }),
     ).toHaveAttribute("aria-roledescription", "slide")
   },
 }
 
-/* Os botões por cima da foto, como na prévia de um post: somem na ponta, a menos que tenham o foco. */
+/* The buttons over the photo, as in a post preview: hidden at the ends unless they have focus. */
 export const Overlay: Story = {
   render: function Overlay() {
     const [page, setPage] = React.useState(1)
@@ -108,7 +105,7 @@ export const Overlay: Story = {
       "absolute top-1/2 z-10 size-7 -translate-y-1/2 border-0 bg-paper text-paper-ink shadow-control hover:bg-paper hover:text-paper-ink data-disabled:not-focus:hidden"
     return (
       <div className="w-80">
-        <Carousel aria-label="Mídia do post" page={page} onPageChange={setPage}>
+        <Carousel aria-label="Post media" page={page} onPageChange={setPage}>
           <CarouselViewport>
             <CarouselContent className="gap-0">
               <Slides className="[&_img]:rounded-none" />
@@ -118,14 +115,14 @@ export const Overlay: Story = {
             aria-hidden="true"
             className="pointer-events-none absolute top-2.5 right-2.5 rounded-full bg-media-scrim px-1.75 text-[11px] leading-5 text-white tabular-nums"
           >
-            {page}/{fotos.length}
+            {page}/{photos.length}
           </span>
           <CarouselPrevious
-            aria-label="Imagem anterior"
+            aria-label="Previous image"
             className={`${arrow} left-2`}
           />
           <CarouselNext
-            aria-label="Próxima imagem"
+            aria-label="Next image"
             className={`${arrow} right-2`}
           />
         </Carousel>
@@ -136,35 +133,33 @@ export const Overlay: Story = {
     const previous = canvasElement.querySelector(
       "[data-slot=carousel-previous]",
     )
-    await expect(previous).toHaveAttribute("aria-label", "Imagem anterior")
+    await expect(previous).toHaveAttribute("aria-label", "Previous image")
     await expect(previous).not.toBeVisible()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Próxima imagem" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Next image" }))
     await waitFor(() => expect(canvas.getByText("2/5")).toBeInTheDocument())
     await expect(previous).toBeVisible()
   },
 }
 
-/* Os indicadores são uma lista de abas: uma parada de Tab, setas e Home/End mostram a página. */
+/* The indicators are a tab list: a single Tab stop, and arrows and Home/End show the page. */
 export const Indicators: Story = {
   render: () => (
-    <Carousel aria-label="Variações do criativo" className="grid w-80 gap-2">
+    <Carousel aria-label="Creative variations" className="grid w-80 gap-2">
       <CarouselViewport className="rounded-xl">
         <CarouselContent>
           <Slides />
         </CarouselContent>
       </CarouselViewport>
-      <CarouselIndicatorGroup aria-label="Escolha a variação">
-        {fotos.map((foto) => (
-          <CarouselIndicator key={foto.src} />
+      <CarouselIndicatorGroup aria-label="Choose the variation">
+        {photos.map((photo) => (
+          <CarouselIndicator key={photo.src} />
         ))}
       </CarouselIndicatorGroup>
     </Carousel>
   ),
   play: async ({ canvas, canvasElement }) => {
     const tabs = canvas.getAllByRole("tab")
-    await expect(tabs[0]).toHaveAccessibleName("Página 1")
+    await expect(tabs[0]).toHaveAccessibleName("Page 1")
     await expect(tabs[0]).toHaveAttribute("aria-selected", "true")
     await expect(tabs[0].getBoundingClientRect().width).toBe(24)
     await userEvent.click(tabs[2])
@@ -183,11 +178,11 @@ export const Indicators: Story = {
   },
 }
 
-/* Três por vez: a largura do slide desconta os dois `gap-4` do conteúdo. */
+/* Three at a time: the slide width subtracts the content's two `gap-4`. */
 export const SeveralPerView: Story = {
   render: () => (
     <Carousel
-      aria-label="Ideias de conteúdo"
+      aria-label="Content ideas"
       slidesPerPage="auto"
       className="flex w-[34rem] items-center gap-2"
     >
@@ -205,21 +200,21 @@ export const SeveralPerView: Story = {
     await waitFor(() =>
       expect(canvasElement.querySelectorAll("[data-in-view]")).toHaveLength(3),
     )
-    await userEvent.click(canvas.getByRole("button", { name: "Próximo slide" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Next slide" }))
     await waitFor(() => expect(slides[4]).toHaveAttribute("data-in-view"))
     await waitFor(() =>
       expect(
-        canvas.getByRole("button", { name: "Próximo slide" }),
+        canvas.getByRole("button", { name: "Next slide" }),
       ).toHaveAttribute("aria-disabled", "true"),
     )
   },
 }
 
-/* Com `loop`, o Próximo na última volta à primeira e nunca fica desabilitado. */
+/* With `loop`, Next on the last slide goes back to the first and is never disabled. */
 export const Loop: Story = {
   render: () => (
     <Carousel
-      aria-label="Depoimentos"
+      aria-label="Testimonials"
       loop
       defaultPage={5}
       className="flex w-96 items-center gap-2"
@@ -235,18 +230,18 @@ export const Loop: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await waitFor(() => expect(activeSlide(canvasElement)).toBe(4))
-    const next = canvas.getByRole("button", { name: "Próximo slide" })
+    const next = canvas.getByRole("button", { name: "Next slide" })
     await expect(next).not.toHaveAttribute("aria-disabled", "true")
     await userEvent.click(next)
     await waitFor(() => expect(activeSlide(canvasElement)).toBe(0))
   },
 }
 
-/* Gira sozinho; o botão pausa e o nome diz o que ele faz. O foco do teclado entrando também para. */
+/* Rotates on its own; the button pauses it and its name says what it does. Keyboard focus coming in also stops it. */
 export const Autoplay: Story = {
   render: () => (
     <Carousel
-      aria-label="Destaques da semana"
+      aria-label="Highlights of the week"
       loop
       defaultPlaying
       interval={4000}
@@ -259,35 +254,37 @@ export const Autoplay: Story = {
       </CarouselViewport>
       <div className="flex items-center justify-between">
         <CarouselPlayToggle />
-        <CarouselIndicatorGroup aria-label="Escolha o destaque">
-          {fotos.map((foto) => (
-            <CarouselIndicator key={foto.src} />
+        <CarouselIndicatorGroup aria-label="Choose the highlight">
+          {photos.map((photo) => (
+            <CarouselIndicator key={photo.src} />
           ))}
         </CarouselIndicatorGroup>
       </div>
     </Carousel>
   ),
   play: async ({ canvas }) => {
-    const region = canvas.getByRole("region", { name: "Destaques da semana" })
+    const region = canvas.getByRole("region", {
+      name: "Highlights of the week",
+    })
     await expect(region).toHaveAttribute("data-playing")
-    const toggle = canvas.getByRole("button", { name: "Pausar a rotação" })
+    const toggle = canvas.getByRole("button", { name: "Pause the rotation" })
     await userEvent.click(toggle)
     await expect(region).not.toHaveAttribute("data-playing")
-    await expect(toggle).toHaveAccessibleName("Girar os slides")
+    await expect(toggle).toHaveAccessibleName("Rotate the slides")
     await userEvent.keyboard(" ")
     await expect(region).toHaveAttribute("data-playing")
-    await expect(toggle).toHaveAccessibleName("Pausar a rotação")
+    await expect(toggle).toHaveAccessibleName("Pause the rotation")
     toggle.blur()
     await userEvent.tab()
     await waitFor(() => expect(region).not.toHaveAttribute("data-playing"))
   },
 }
 
-/* Na vertical basta a altura do viewport: cada slide ocupa a altura dele, e as setas de cima e de baixo trocam o slide. */
+/* Vertical only needs the viewport height: each slide fills it, and the up and down arrows change the slide. */
 export const Vertical: Story = {
   render: () => (
     <Carousel
-      aria-label="Stories da semana"
+      aria-label="Stories of the week"
       orientation="vertical"
       className="flex flex-col items-center gap-2"
     >
@@ -308,7 +305,7 @@ export const Vertical: Story = {
     await expect(first.getBoundingClientRect().height).toBe(
       viewport.clientHeight,
     )
-    const next = canvas.getByRole("button", { name: "Próximo slide" })
+    const next = canvas.getByRole("button", { name: "Next slide" })
     await expect(
       getComputedStyle(next.querySelector("svg") as Element).rotate,
     ).toBe("90deg")
@@ -322,20 +319,20 @@ export const Vertical: Story = {
   },
 }
 
-/* Sem `aria-label`, cada slide se chama "N de M" e o nome acompanha a troca ou a saída de um slide, quando o ui-sdk reescreve os outros em inglês. */
+/* Without `aria-label`, each slide is called "N of M" and the name follows when a slide is replaced or removed. */
 export const DefaultNames: Story = {
   render: function DefaultNames() {
-    const [order, setOrder] = React.useState(fotos)
+    const [order, setOrder] = React.useState(photos)
     return (
       <div className="grid w-80 gap-2">
-        <Carousel aria-label="Fotos do post">
+        <Carousel aria-label="Post photos">
           <CarouselViewport className="rounded-xl">
             <CarouselContent>
-              {order.map((foto) => (
-                <CarouselItem key={foto.src} data-src={foto.src}>
+              {order.map((photo) => (
+                <CarouselItem key={photo.src} data-src={photo.src}>
                   <img
-                    src={foto.src}
-                    alt={foto.alt}
+                    src={photo.src}
+                    alt={photo.alt}
                     draggable={false}
                     className="aspect-4/5 size-full rounded-xl object-cover"
                   />
@@ -356,21 +353,21 @@ export const DefaultNames: Story = {
               ])
             }
           >
-            Trocar a segunda foto
+            Replace the second photo
           </Button>
           <Button
             variant="outline"
             size="sm"
             onClick={() => setOrder((list) => list.slice(0, -1))}
           >
-            Tirar a última
+            Remove the last one
           </Button>
           <Button
             variant="outline"
             size="sm"
             onClick={() => setOrder((list) => list.slice(1))}
           >
-            Tirar a primeira
+            Remove the first one
           </Button>
         </div>
       </div>
@@ -378,29 +375,29 @@ export const DefaultNames: Story = {
   },
   play: async ({ canvas, canvasElement }) => {
     const expected = (total: number) =>
-      Array.from({ length: total }, (_, index) => `${index + 1} de ${total}`)
+      Array.from({ length: total }, (_, index) => `${index + 1} of ${total}`)
     await waitFor(() => expect(slideNames(canvasElement)).toEqual(expected(5)))
-    await expect(canvas.getByRole("group", { name: "1 de 5" })).toHaveAttribute(
+    await expect(canvas.getByRole("group", { name: "1 of 5" })).toHaveAttribute(
       "aria-roledescription",
       "slide",
     )
     await userEvent.click(
-      canvas.getByRole("button", { name: "Trocar a segunda foto" }),
+      canvas.getByRole("button", { name: "Replace the second photo" }),
     )
-    const novo = `[data-src="${sampleImages[5].src}"]`
+    const added = `[data-src="${sampleImages[5].src}"]`
     await waitFor(() =>
-      expect(canvasElement.querySelector(novo)).toHaveAttribute(
+      expect(canvasElement.querySelector(added)).toHaveAttribute(
         "aria-label",
-        "2 de 5",
+        "2 of 5",
       ),
     )
     await waitFor(() => expect(slideNames(canvasElement)).toEqual(expected(5)))
     await userEvent.click(
-      canvas.getByRole("button", { name: "Tirar a última" }),
+      canvas.getByRole("button", { name: "Remove the last one" }),
     )
     await waitFor(() => expect(slideNames(canvasElement)).toEqual(expected(4)))
     await userEvent.click(
-      canvas.getByRole("button", { name: "Tirar a primeira" }),
+      canvas.getByRole("button", { name: "Remove the first one" }),
     )
     await waitFor(() => expect(slideNames(canvasElement)).toEqual(expected(3)))
     await new Promise((resolve) => requestAnimationFrame(resolve))
@@ -408,29 +405,29 @@ export const DefaultNames: Story = {
   },
 }
 
-const slideName = (english: boolean, index: number) =>
-  english ? `${index + 1} of ${fotos.length}` : `Foto ${index + 1}`
+const slideName = (numbered: boolean, index: number) =>
+  numbered ? `${index + 1} of ${photos.length}` : `Photo ${index + 1}`
 
-/* O nome que vem no elemento do `render` é do autor, mesmo no formato "N of M": muda com ele e o "N de M" não volta por cima. */
+/* The name on the `render` element is the author's, even as "N of M": it changes with them and the default doesn't come back over it. */
 export const NameInRender: Story = {
   render: function NameInRender() {
-    const [english, setEnglish] = React.useState(false)
+    const [numbered, setNumbered] = React.useState(false)
     return (
       <div className="grid w-80 gap-2">
-        <Carousel aria-label="Fotos do post">
+        <Carousel aria-label="Post photos">
           <CarouselViewport className="rounded-xl">
             <CarouselContent>
-              {fotos.map((foto, index) => (
+              {photos.map((photo, index) => (
                 <CarouselItem
-                  key={foto.src}
+                  key={photo.src}
                   render={
-                    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: o ui-sdk põe role="group" no slide
-                    <div aria-label={slideName(english, index)} />
+                    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: the ui-sdk sets role="group" on the slide
+                    <div aria-label={slideName(numbered, index)} />
                   }
                 >
                   <img
-                    src={foto.src}
-                    alt={foto.alt}
+                    src={photo.src}
+                    alt={photo.alt}
                     draggable={false}
                     className="aspect-4/5 size-full rounded-xl object-cover"
                   />
@@ -439,17 +436,19 @@ export const NameInRender: Story = {
             </CarouselContent>
           </CarouselViewport>
         </Carousel>
-        <Button variant="outline" size="sm" onClick={() => setEnglish(true)}>
-          Trocar o nome
+        <Button variant="outline" size="sm" onClick={() => setNumbered(true)}>
+          Change the name
         </Button>
       </div>
     )
   },
   play: async ({ canvas, canvasElement }) => {
-    const names = (english: boolean) =>
-      fotos.map((_, index) => slideName(english, index))
+    const names = (numbered: boolean) =>
+      photos.map((_, index) => slideName(numbered, index))
     await waitFor(() => expect(slideNames(canvasElement)).toEqual(names(false)))
-    await userEvent.click(canvas.getByRole("button", { name: "Trocar o nome" }))
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Change the name" }),
+    )
     await waitFor(() => expect(slideNames(canvasElement)).toEqual(names(true)))
   },
 }

@@ -26,19 +26,19 @@ export default function TurnSummaryLazyDetail() {
     <div className="grid w-full max-w-xl gap-4">
       <Field>
         <Switch checked={failNext} onCheckedChange={setFailNext} />
-        <FieldLabel>Falhar na próxima busca</FieldLabel>
+        <FieldLabel>Fail on the next fetch</FieldLabel>
       </Field>
       <TurnSummary duration={203} detail={detail} onLoad={fetchDetail}>
         <StepsSummary
           segments={[
-            { verb: "Leu", object: "64 comentários" },
-            { verb: "Separou", object: "9 perguntas sobre entrega" },
+            { verb: "Read", object: "64 comments" },
+            { verb: "Picked", object: "9 questions about delivery" },
           ]}
         />
         <WorkRow
           icon={IconSend}
-          verb="Respondeu"
-          object="as 9 perguntas, com o prazo de cada região"
+          verb="Answered"
+          object="the 9 questions, with the delivery time for each region"
           duration={47}
         />
       </TurnSummary>

@@ -16,15 +16,15 @@ import { WorkRow, WorkRowLines } from "./work-row"
 const surface = "rounded-xl p-3 ring-1 ring-border"
 
 const meta = {
-  title: "AI Chat/Trabalho/Resumo de etapas",
+  title: "AI Chat/Work/Steps summary",
   component: StepsSummary,
   tags: ["autodocs"],
   args: {
     segments: [
-      { verb: { running: "Lendo", done: "Leu" }, object: "48 comentários" },
+      { verb: { running: "Reading", done: "Read" }, object: "48 comments" },
       {
-        verb: { running: "Consultando", done: "Consultou" },
-        object: "métricas de 6 posts",
+        verb: { running: "Checking", done: "Checked" },
+        object: "metrics for 6 posts",
       },
     ],
   },
@@ -54,12 +54,12 @@ const answer = (text: string) => (
 )
 
 const posts = [
-  "carrossel Kit Natal",
-  "Reels Rotina da noite",
-  "post Sérum C",
-  "Reels Presente em 3 passos",
-  "carrossel Guia de presentes",
-  "post Bastidores da fábrica",
+  "Holiday Kit carousel",
+  "Evening routine Reel",
+  "Serum C post",
+  "Gift in 3 steps Reel",
+  "Gift guide carousel",
+  "Factory tour post",
 ]
 
 const durations = [2, 2, undefined, 3, 2, undefined]
@@ -67,8 +67,8 @@ const durations = [2, 2, undefined, 3, 2, undefined]
 const commentsRow = (
   <WorkRow
     icon={IconMessageCircle}
-    verb="Leu"
-    object="48 comentários do carrossel Kit Natal"
+    verb="Read"
+    object="48 comments on the Holiday Kit carousel"
     duration={3}
   />
 )
@@ -80,7 +80,7 @@ const finishedSteps = (
       <WorkRow
         key={post}
         icon={IconChartBar}
-        verb="Consultou métricas do"
+        verb="Checked metrics for"
         object={post}
         duration={durations[index]}
       />
@@ -88,9 +88,9 @@ const finishedSteps = (
   </>
 )
 
-/* O resumo é a fronteira: abre sozinho, fica no presente e o passo atual corre. */
+/* The summary is the boundary: it opens on its own, stays in the present tense and the current step runs. */
 export const Live: Story = {
-  name: "Ao vivo no presente, com brilho",
+  name: "Live in the present tense, with shine",
   render: function Render(args) {
     const [startedAt] = React.useState(() => Date.now() - 12_000)
     return (
@@ -98,10 +98,10 @@ export const Live: Story = {
         {...args}
         status="running"
         segments={[
-          { verb: { running: "Lendo", done: "Leu" }, object: "48 comentários" },
+          { verb: { running: "Reading", done: "Read" }, object: "48 comments" },
           {
-            verb: { running: "Consultando", done: "Consultou" },
-            object: "métricas de 4 posts",
+            verb: { running: "Checking", done: "Checked" },
+            object: "metrics for 4 posts",
           },
         ]}
       >
@@ -110,7 +110,7 @@ export const Live: Story = {
           <WorkRow
             key={post}
             icon={IconChartBar}
-            verb="Consultou métricas do"
+            verb="Checked metrics for"
             object={post}
             duration={2}
           />
@@ -118,10 +118,10 @@ export const Live: Story = {
         <WorkRow
           icon={IconChartBar}
           verb={{
-            running: "Consultando métricas do",
-            done: "Consultou métricas do",
+            running: "Checking metrics for",
+            done: "Checked metrics for",
           }}
-          object="post Sérum C"
+          object="Serum C post"
           status="running"
           startedAt={startedAt}
         />
@@ -130,19 +130,19 @@ export const Live: Story = {
   },
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole("button", {
-      name: "Lendo 48 comentários, consultando métricas de 4 posts",
+      name: "Reading 48 comments, checking metrics for 4 posts",
     })
     await expect(button).toHaveAttribute("aria-expanded", "true")
     await expect(button).toHaveAttribute("data-tone", "live")
     const verbs = button.querySelectorAll("[data-slot=shine-text][data-active]")
     await expect(verbs).toHaveLength(2)
     await expect(button.querySelector("[data-slot=icon-box]")).toBeNull()
-    await expect(canvas.getByText("post Sérum C")).toBeVisible()
+    await expect(canvas.getByText("Serum C post")).toBeVisible()
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
     ).toHaveAttribute(
       "title",
-      "Lendo 48 comentários, consultando métricas de 4 posts",
+      "Reading 48 comments, checking metrics for 4 posts",
     )
   },
 }
@@ -153,9 +153,9 @@ const atEnd = (box: HTMLElement) =>
 const fade = (root: HTMLElement, side: "top" | "bottom") =>
   root.querySelector(`[data-slot=detail-box-fade][data-side=${side}]`)
 
-/* Ao vivo e mais alto que 240px: a caixa rola, acompanha o fim e solta quando a pessoa rola para cima. */
+/* Live and taller than 240px: the box scrolls, follows the end and lets go when the person scrolls up. */
 export const LiveScrolling: Story = {
-  name: "Ao vivo, rolando e acompanhando o fim",
+  name: "Live, scrolling and following the end",
   render: function Render(args) {
     const [startedAt] = React.useState(() => Date.now() - 4000)
     const [count, setCount] = React.useState(3)
@@ -167,7 +167,7 @@ export const LiveScrolling: Story = {
             <WorkRow
               key={post}
               icon={IconChartBar}
-              verb="Consultou o alcance do"
+              verb="Checked the reach of"
               object={post}
               duration={2}
             />
@@ -175,10 +175,10 @@ export const LiveScrolling: Story = {
           <WorkRow
             icon={IconChartBar}
             verb={{
-              running: "Consultando o alcance do",
-              done: "Consultou o alcance do",
+              running: "Checking the reach of",
+              done: "Checked the reach of",
             }}
-            object="Reels Presente em 3 passos"
+            object="Gift in 3 steps Reel"
             status="running"
             startedAt={startedAt}
           />
@@ -190,14 +190,14 @@ export const LiveScrolling: Story = {
           disabled={count >= posts.length}
           onClick={() => setCount(count + 1)}
         >
-          Mais um passo
+          One more step
         </Button>
       </div>
     )
   },
   play: async ({ canvas, canvasElement }) => {
     const region = await waitFor(() =>
-      canvas.getByRole("region", { name: "Etapas" }),
+      canvas.getByRole("region", { name: "Steps" }),
     )
     await expect(region.getBoundingClientRect().height).toBe(240)
     await waitFor(() => expect(atEnd(region)).toBe(true))
@@ -207,7 +207,7 @@ export const LiveScrolling: Story = {
     await expect(fade(canvasElement, "bottom")).not.toHaveAttribute(
       "data-shown",
     )
-    const more = canvas.getByRole("button", { name: "Mais um passo" })
+    const more = canvas.getByRole("button", { name: "One more step" })
     await userEvent.click(more)
     await waitFor(() =>
       expect(canvas.getAllByText(posts[3]).length).toBeGreaterThan(1),
@@ -233,9 +233,9 @@ export const LiveScrolling: Story = {
   },
 }
 
-/* Terminado, vai para o passado e apaga inteiro, logo acima da resposta. */
+/* Finished, it moves to the past tense and fades completely, right above the reply. */
 export const Done: Story = {
-  name: "Concluído no passado (apagado)",
+  name: "Done in the past tense (faded)",
   args: { status: "done" },
   render: (args) => (
     <>
@@ -243,101 +243,99 @@ export const Done: Story = {
         {commentsRow}
         <WorkRow
           icon={IconChartBar}
-          verb="Consultou métricas de"
-          object="6 posts de dezembro"
+          verb="Checked metrics for"
+          object="6 December posts"
           duration={9}
         />
       </StepsSummary>
       {answer(
-        "Os comentários do Kit Natal estão bons: 41 elogios, 5 perguntas sobre entrega e 2 reclamações de preço. Separei as 5 perguntas para responder hoje.",
+        "The Holiday Kit comments look good: 41 compliments, 5 questions about delivery and 2 complaints about price. I set the 5 questions aside to answer today.",
       )}
     </>
   ),
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole("button", {
-      name: "Leu 48 comentários, consultou métricas de 6 posts",
+      name: "Read 48 comments, checked metrics for 6 posts",
     })
     await expect(button).toHaveAttribute("aria-expanded", "false")
     await expect(header(canvasElement)).toHaveAttribute("data-tone", "finished")
     await expect(
       canvasElement.querySelector("[data-slot=shine-text][data-active]"),
     ).toBeNull()
-    await expect(canvas.queryByText("6 posts de dezembro")).toBeNull()
+    await expect(canvas.queryByText("6 December posts")).toBeNull()
   },
 }
 
 export const Failed: Story = {
-  name: "Com erro (não apaga)",
+  name: "With an error (doesn't fade)",
   args: { status: "error", failed: 1 },
   render: (args) => (
     <StepsSummary {...args}>
       {commentsRow}
       <WorkRow
         icon={IconChartBar}
-        verb="Consultou métricas de"
-        object="5 posts de dezembro"
+        verb="Checked metrics for"
+        object="5 December posts"
         duration={8}
       />
       <WorkRow
         icon={IconChartBar}
-        verb="Consultar métricas do"
-        object="Reels Presente em 3 passos"
+        verb="Check metrics for"
+        object="Gift in 3 steps Reel"
         status="error"
       />
     </StepsSummary>
   ),
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole("button", {
-      name: "Leu 48 comentários, consultou métricas de 6 posts (1 falhou)",
+      name: "Read 48 comments, checked metrics for 6 posts (1 failed)",
     })
     await expect(button).toHaveAttribute("data-tone", "live")
-    await expect(canvas.getByText("(1 falhou)")).toHaveClass(
+    await expect(canvas.getByText("(1 failed)")).toHaveClass(
       "text-status-danger-text",
     )
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
     ).toHaveAttribute(
       "title",
-      "Leu 48 comentários, consultou métricas de 6 posts: 1 falhou",
+      "Read 48 comments, checked metrics for 6 posts: 1 failed",
     )
     await userEvent.click(button)
-    await waitFor(() => expect(canvas.getByText("falhou")).toBeVisible())
+    await waitFor(() => expect(canvas.getByText("failed")).toBeVisible())
     await userEvent.click(button)
     await expect(button).toHaveAttribute("aria-expanded", "false")
-    await waitFor(() => expect(canvas.queryByText("falhou")).toBeNull())
+    await waitFor(() => expect(canvas.queryByText("failed")).toBeNull())
     button.blur()
   },
 }
 
-/* Sem linhas para mostrar, `{cond && linhas}` falso não vira um botão que abre vazio. */
+/* With no rows to show, a false `{cond && rows}` doesn't become a button that opens empty. */
 export const NoDetail: Story = {
-  name: "Sem detalhe para abrir",
+  name: "No detail to open",
   args: { status: "done", children: false },
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
-    await expect(canvas.getByText("48 comentários")).toBeVisible()
+    await expect(canvas.getByText("48 comments")).toBeVisible()
   },
 }
 
-/* Só esperando: força total, sem botão. */
+/* Only waiting: full strength, no button. */
 export const Waiting: Story = {
-  name: "Só aguardando aprovação",
+  name: "Only waiting for approval",
   args: {
     status: "waiting",
-    segments: [
-      { verb: "Aguardando aprovação para", object: "agendar 3 posts" },
-    ],
+    segments: [{ verb: "Waiting for approval to", object: "schedule 3 posts" }],
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
     await expect(header(canvasElement)).toHaveAttribute("data-tone", "strong")
-    await expect(canvas.getByText("agendar 3 posts")).toBeVisible()
+    await expect(canvas.getByText("schedule 3 posts")).toBeVisible()
   },
 }
 
-/* O passo atual no lugar da contagem, com o ícone e o tempo que corre. */
+/* The current step in place of the count, with the icon and the running time. */
 export const RollUp: Story = {
-  name: "Linha única ao vivo (mostra o passo atual)",
+  name: "Single live line (shows the current step)",
   render: function Render(args) {
     const [startedAt] = React.useState(() => Date.now() - 14_000)
     return (
@@ -346,8 +344,8 @@ export const RollUp: Story = {
         status="running"
         current={{
           icon: IconPalette,
-          verb: "Gerando",
-          object: "imagem 2 de 4",
+          verb: "Generating",
+          object: "image 2 of 4",
           startedAt,
         }}
       />
@@ -355,10 +353,10 @@ export const RollUp: Story = {
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
-    await expect(canvas.getByText("imagem 2 de 4")).toBeVisible()
+    await expect(canvas.getByText("image 2 of 4")).toBeVisible()
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
-    ).toHaveAttribute("title", "Gerando imagem 2 de 4")
+    ).toHaveAttribute("title", "Generating image 2 of 4")
     const time = canvasElement.querySelector("time") as HTMLElement
     const first = time.textContent
     await expect(first).toMatch(/^1[45]\ss/)
@@ -368,22 +366,22 @@ export const RollUp: Story = {
   },
 }
 
-/* Cada passo numa linha sem recuo, dentro da caixa de até 240px. Enter e Espaço alternam. */
+/* Each step on a row without indent, inside the box of up to 240px. Enter and Space toggle it. */
 export const Expanded: Story = {
-  name: "Expandido com cada passo",
+  name: "Expanded with each step",
   args: { status: "done", defaultOpen: true, onOpenChange: fn() },
   render: (args) => (
     <>
       <StepsSummary {...args}>{finishedSteps}</StepsSummary>
       {answer(
-        "Os comentários do Kit Natal estão bons: 41 elogios, 5 perguntas sobre entrega e 2 reclamações de preço.",
+        "The Holiday Kit comments look good: 41 compliments, 5 questions about delivery and 2 complaints about price.",
       )}
     </>
   ),
   play: async ({ args, canvas, canvasElement }) => {
     const button = header(canvasElement) as HTMLElement
     await expect(button).toHaveAttribute("aria-expanded", "true")
-    await expect(canvas.getByText("post Bastidores da fábrica")).toBeVisible()
+    await expect(canvas.getByText("Factory tour post")).toBeVisible()
     const child = canvasElement.querySelector<HTMLElement>(
       "[data-slot=work-row-nested] > [data-slot=work-row] > [data-slot=work-row-header]",
     )
@@ -399,9 +397,9 @@ export const Expanded: Story = {
   },
 }
 
-/* Um passo que abre o próprio detalhe tira a caixa de 240px: linha que abre não fica numa caixa que rola. */
+/* A step that opens its own detail removes the 240px box: a row that opens doesn't sit in a scrolling box. */
 export const ExpandableSteps: Story = {
-  name: "Com um passo que abre (sem caixa)",
+  name: "With a step that opens (no box)",
   args: { status: "done", defaultOpen: true },
   render: (args) => (
     <StepsSummary {...args}>
@@ -410,20 +408,20 @@ export const ExpandableSteps: Story = {
         <WorkRow
           key={post}
           icon={IconChartBar}
-          verb="Consultou o alcance do"
+          verb="Checked the reach of"
           object={post}
           duration={2}
         />
       ))}
       <WorkRow
         icon={IconChartBar}
-        verb="Consultou o alcance do"
-        object="Reels Presente em 3 passos"
+        verb="Checked the reach of"
+        object="Gift in 3 steps Reel"
         duration={3}
       >
         <WorkRowLines>
           <p>
-            <b>Alcance</b>: {formatCompact(31_700)}
+            <b>Reach</b>: {formatCompact(31_700)}
           </p>
         </WorkRowLines>
       </WorkRow>
@@ -431,7 +429,7 @@ export const ExpandableSteps: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(
-      canvas.getByRole("button", { name: /Reels Presente em 3 passos/ }),
+      canvas.getByRole("button", { name: /Gift in 3 steps Reel/ }),
     ).toHaveAttribute("aria-expanded", "false")
     const viewport = canvasElement.querySelector<HTMLElement>(
       "[data-slot=detail-box-scroll]",
@@ -442,9 +440,9 @@ export const ExpandableSteps: Story = {
   },
 }
 
-/* Ao terminar, recolhe sozinho; se a pessoa abriu ou fechou, a escolha dela fica. */
+/* When it ends, it collapses on its own; if the person opened or closed it, their choice stays. */
 export const SettlesClosed: Story = {
-  name: "Recolhe ao terminar",
+  name: "Collapses when it ends",
   render: function Render(args) {
     const [done, setDone] = React.useState(false)
     return (
@@ -458,19 +456,19 @@ export const SettlesClosed: Story = {
           className="justify-self-start"
           onClick={() => setDone(true)}
         >
-          Terminar
+          Finish
         </Button>
       </div>
     )
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(header(canvasElement)).toHaveAttribute("aria-expanded", "true")
-    await userEvent.click(canvas.getByRole("button", { name: "Terminar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Finish" }))
     await expect(header(canvasElement)).toHaveAttribute(
       "aria-expanded",
       "false",
     )
-    await waitFor(() => expect(canvas.getAllByText("Leu")).toHaveLength(1))
+    await waitFor(() => expect(canvas.getAllByText("Read")).toHaveLength(1))
     ;(document.activeElement as HTMLElement).blur()
   },
 }

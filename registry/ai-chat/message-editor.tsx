@@ -17,18 +17,18 @@ type MessageEditorProps = Omit<
   React.ComponentProps<"div">,
   "defaultValue" | "onSubmit"
 > & {
-  /** O texto da mensagem, carregado no editor com o cursor no fim. */
+  /** The message text, loaded into the editor with the cursor at the end. */
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** Uma Promise deixa o editor em "Reenviando"; se ela falha, um toast oferece tentar de novo. */
+  /** A Promise keeps the editor on "Resending"; if it fails, a toast offers to try again. */
   onResend: (value: string) => unknown
   onCancel?: () => void
-  /** Força o "Reenviando", para quem acompanha o envio fora daqui. Com ele e sem Promise do `onResend`, o sucesso é o editor fechar sem Cancelar. */
+  /** Forces "Resending", for sends tracked elsewhere. With it and no Promise from `onResend`, success is the editor closing without Cancel. */
   sending?: boolean
-  /** Os anexos da mensagem, entre o texto e os botões. */
+  /** The message attachments, between the text and the buttons. */
   attachments?: React.ReactNode
-  /** Leva o foco ao fim do texto quando o editor monta. `false` deixa o foco onde está: o editor que já nasce aberto. */
+  /** Moves focus to the end of the text when the editor mounts. `false` leaves focus where it is: an editor that starts open. */
   autoFocus?: boolean
 }
 
@@ -40,8 +40,8 @@ function useFailureToast() {
   }, [])
   React.useEffect(() => dismiss, [dismiss])
   const show = (onRetry: () => void) => {
-    id.current = toast.error("Não deu para editar a mensagem", {
-      action: { label: "Tentar de novo", onAction: onRetry },
+    id.current = toast.error("The message couldn't be edited", {
+      action: { label: "Try again", onAction: onRetry },
     })
   }
   return { show, dismiss }
@@ -51,7 +51,7 @@ function isThenable(value: unknown): value is PromiseLike<unknown> {
   return typeof (value as PromiseLike<unknown> | null)?.then === "function"
 }
 
-/* Com o envio no app, o editor que sai sem Cancelar é o sucesso; o `sending` que cai com ele aberto pode ser falha e não anuncia. */
+/* When the app sends, an editor that leaves without Cancel is success; `sending` dropping while it's open may be a failure and is silent. */
 function useAppSendDone(
   sending: boolean | undefined,
   closed: React.RefObject<boolean>,
@@ -69,24 +69,24 @@ function useAppSendDone(
     left.current = false
     return () => {
       left.current = true
-      if (waiting.current && !closed.current) say.current("Mensagem reenviada")
+      if (waiting.current && !closed.current) say.current("Message resent")
     }
   }, [closed])
-  /* O `sending` do app pode chegar depois do `onResend` voltar, como no React Query: sem Promise, passar a prop já basta. */
+  /* The app's `sending` may arrive after `onResend` returns, as in React Query: without a Promise, passing the prop is enough. */
   const tracks = (result: unknown) =>
     sendingNow.current === true ||
     (sendingNow.current !== undefined && !isThenable(result))
-  /* Marca antes do `await`: o app pode fechar o editor no mesmo tique do `onResend`. */
+  /* Marks before the `await`: the app may close the editor in the same tick as `onResend`. */
   const start = (result: unknown) => {
     waiting.current = tracks(result)
   }
   const settle = (result: unknown) => {
     if (left.current) {
-      if (!waiting.current) say.current("Mensagem reenviada")
+      if (!waiting.current) say.current("Message resent")
       return
     }
     waiting.current = tracks(result)
-    if (!waiting.current) say.current("Mensagem reenviada")
+    if (!waiting.current) say.current("Message resent")
   }
   const reset = () => {
     waiting.current = false
@@ -94,7 +94,7 @@ function useAppSendDone(
   return { start, settle, reset }
 }
 
-/* O toast guarda a função de quando falhou: tudo que ela consulta vem do campo e de refs, nunca do render. */
+/* The toast keeps the function from when it failed: everything it reads comes from the field and refs, never from the render. */
 function useResend({
   field,
   onResend,
@@ -111,7 +111,7 @@ function useResend({
     latest.current = onResend
   })
   const failure = useFailureToast()
-  /* Dentro do UserMessage o anúncio vai pela região dele: o editor sai do DOM ao reenviar. */
+  /* Inside UserMessage the announcement goes through its region: the editor leaves the DOM on resend. */
   const { announce, region } = useAnnouncer()
   const appSend = useAppSendDone(sending, closed, announce)
 
@@ -182,7 +182,7 @@ function useCancelOnEscape(
   }, [root, busy])
 }
 
-/* Ocupa o lugar do balão: a mesma largura, encostado à direita. Enter reenvia e Esc cancela. */
+/* Takes the place of the bubble: same width, aligned right. Enter resends and Esc cancels. */
 function MessageEditor({
   value: valueProp,
   defaultValue = "",
@@ -213,7 +213,7 @@ function MessageEditor({
   const busy = sending || pending
   const empty = !value.trim()
   useChange(busy, (next) => {
-    if (next) announce("Reenviando a mensagem")
+    if (next) announce("Resending the message")
   })
 
   useFocusAtEnd(field, autoFocus)
@@ -234,12 +234,12 @@ function MessageEditor({
             tone="inherit"
             className="size-3 [&>svg]:size-3"
           />
-          Editando · a conversa recomeça daqui
+          Editing · the conversation restarts from here
         </p>
         <div className="self-stretch rounded-xl bg-background pt-2.5 pr-2.5 pb-2 pl-3.5 shadow-composer">
           <Textarea
             ref={field}
-            aria-label="Editar mensagem"
+            aria-label="Edit message"
             autoResize
             value={value}
             onValueChange={setValue}
@@ -256,7 +256,7 @@ function MessageEditor({
               className="text-sm"
               onClick={cancel}
             >
-              Cancelar
+              Cancel
             </Button>
             <Button
               size="compact"
@@ -266,7 +266,7 @@ function MessageEditor({
               onClick={() => void resend()}
             >
               {busy && <Spinner className="size-3.5" />}
-              {busy ? "Reenviando" : "Reenviar"}
+              {busy ? "Resending" : "Resend"}
             </Button>
           </div>
         </div>

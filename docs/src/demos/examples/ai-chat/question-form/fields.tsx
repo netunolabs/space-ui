@@ -10,33 +10,33 @@ import { RequestResolution } from "@/components/ui/ai-chat/request-frame"
 import { QuestionRecord } from "@/components/ui/ai-chat/request-record"
 
 const test: ChoiceQuestionItem = {
-  id: "teste",
-  prompt: "Como fica o teste A/B dos criativos de Natal?",
+  id: "test",
+  prompt: "How should the A/B test of the holiday creatives run?",
   kind: "fields",
   fields: [
     {
-      id: "verba",
-      label: "Verba por dia",
+      id: "budget",
+      label: "Budget per day",
       type: "money",
       min: 20,
-      description: "Dividida igual entre as versões.",
+      description: "Split evenly between the versions.",
     },
     {
-      id: "versoes",
-      label: "Versões",
+      id: "versions",
+      label: "Versions",
       type: "number",
       min: 2,
       max: 4,
       placeholder: "2",
     },
     {
-      id: "fim",
-      label: "Termina em",
+      id: "end",
+      label: "Ends on",
       type: "date",
       min: "2026-12-11",
       max: "2026-12-23",
       required: false,
-      description: "Sem data, para quando houver vencedor.",
+      description: "Leave it blank to end when there is a winner.",
     },
   ],
 }
@@ -47,7 +47,7 @@ export default function QuestionFormFields() {
 
   const submit = (answers: ChoiceAnswers) => {
     handoff.current = true
-    setResult(answers.teste?.fields ?? {})
+    setResult(answers.test?.fields ?? {})
   }
 
   if (result)
@@ -55,17 +55,17 @@ export default function QuestionFormFields() {
       <RequestResolution focusFrom={handoff} className="w-full max-w-xl">
         <QuestionRecord
           status="answered"
-          summary="o teste A/B"
+          summary="the A/B test"
           defaultOpen
           answers={[
             {
-              question: "Verba por dia",
-              answer: result.verba && `R$ ${result.verba}`,
+              question: "Budget per day",
+              answer: result.budget && `$${result.budget}`,
             },
-            { question: "Versões", answer: result.versoes },
+            { question: "Versions", answer: result.versions },
             {
-              question: "Termina em",
-              answer: result.fim && formatDay(result.fim),
+              question: "Ends on",
+              answer: result.end && formatDay(result.end),
             },
           ]}
         />

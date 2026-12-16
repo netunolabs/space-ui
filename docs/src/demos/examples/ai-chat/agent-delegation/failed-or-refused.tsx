@@ -4,19 +4,19 @@ export default function AgentDelegationFailedOrRefused() {
   return (
     <div className="flex w-full max-w-xl flex-col">
       <AgentDelegation
-        agent={{ name: "Criativos", hue: "aurora" }}
-        task="gerar 3 variações do banner"
+        agent={{ name: "Creatives", hue: "aurora" }}
+        task="generate 3 variations of the banner"
         status="failed"
         duration={95}
-        reason="O gerador de imagens está fora do ar. Sigo com o banner atual e tento de novo às 15h."
+        reason="The image generator is down. I'll go on with the current banner and try again at 15:00."
       />
       <AgentDelegation
-        agent={{ name: "Controle de verba", hue: "nebulosa" }}
-        task="dobrar a verba do Remarketing"
+        agent={{ name: "Budget control", hue: "nebula" }}
+        task="double the Remarketing budget"
         status="refused"
         duration={6}
         defaultOpen
-        answer="Não dobro: com R$ 800/dia a mais, dezembro passa do limite de R$ 30.000,00 no dia 26."
+        answer="I won't double it: with $800/day more, December goes over the $30,000.00 limit on the 26th."
       />
     </div>
   )

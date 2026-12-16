@@ -18,8 +18,8 @@ type Upload = {
 
 const picked: Upload[] = [
   {
-    id: "recado",
-    name: "recado-carla.m4a",
+    id: "message",
+    name: "carla-message.m4a",
     status: "uploading",
     progress: 0,
     duration: 42,
@@ -30,7 +30,7 @@ const picked: Upload[] = [
   },
   {
     id: "jingle",
-    name: "jingle-natal.mp3",
+    name: "holiday-jingle.mp3",
     status: "failed",
     progress: 0,
     duration: 28,
@@ -41,7 +41,7 @@ const picked: Upload[] = [
   },
 ]
 
-/* Simula o envio; no app, o progresso vem do upload de verdade. */
+/* Fakes the upload; in the app, the progress comes from the real upload. */
 const advance = (upload: Upload): Upload => {
   if (upload.status !== "uploading") return upload
   const progress = Math.min(upload.progress + 20, 100)
@@ -96,8 +96,8 @@ export default function AudioAttachmentComposerUpload() {
       <Textarea
         ref={composer}
         rows={2}
-        aria-label="Mensagem para o Community manager"
-        placeholder="Peça algo sobre os áudios…"
+        aria-label="Message to the Community manager"
+        placeholder="Ask for something about the audio files…"
       />
       {uploads.length === 0 && (
         <Button
@@ -106,7 +106,7 @@ export default function AudioAttachmentComposerUpload() {
           className="self-start"
           onClick={attachAgain}
         >
-          Anexar os áudios de novo
+          Attach the audio files again
         </Button>
       )}
     </div>

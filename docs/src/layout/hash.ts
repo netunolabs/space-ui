@@ -1,4 +1,4 @@
-// Um `#` malformado (`#100%`) faz o decodeURIComponent lançar; aí vale o texto cru.
+// A malformed `#` (`#100%`) makes decodeURIComponent throw; then the raw text is used.
 export function hashId(hash: string): string {
   const raw = hash.replace(/^#/, "")
   try {

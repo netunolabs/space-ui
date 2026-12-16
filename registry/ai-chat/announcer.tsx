@@ -4,10 +4,10 @@ import * as React from "react"
 
 type AnnouncePriority = "polite" | "assertive"
 
-/* A região do app pode devolver como desfazer o anúncio, que o texto vazio do useAnnouncer chama; outro retorno fica de fora. */
+/* The app's region can return a way to undo the announcement, which useAnnouncer's empty text calls; any other return is ignored. */
 type Announce = (text: string, priority?: AnnouncePriority) => unknown
 
-/* O app que tem uma região central a entrega aqui; sem ela, cada useAnnouncer monta a sua. */
+/* An app with a central region provides it here; without one, each useAnnouncer mounts its own. */
 const AnnouncerContext = React.createContext<Announce | null>(null)
 
 const CLEAR_MS = 2000
@@ -16,7 +16,7 @@ type Spoken = { text: string; serial: number }
 
 const SILENT: Spoken = { text: "", serial: 0 }
 
-/* A `key` troca o nó a cada anúncio, e o mesmo texto volta a ser lido; o texto sai em 2 s para não ficar como conteúdo. */
+/* The `key` swaps the node on each announcement, so the same text is read again; the text leaves after 2 s so it doesn't stay as content. */
 function useAnnouncer(slot = "announcer"): {
   announce: (text: string) => void
   region: React.ReactNode
@@ -29,7 +29,7 @@ function useAnnouncer(slot = "announcer"): {
     const silence = window.setTimeout(() => setSpoken(SILENT), CLEAR_MS)
     return () => window.clearTimeout(silence)
   }, [spoken])
-  /* Texto vazio esvazia a região local na hora, como o WorkingIndicator faz ao esconder; na do app, desfaz o último anúncio. */
+  /* Empty text clears the local region right away, as WorkingIndicator does when hiding; in the app's, it undoes the last announcement. */
   const announce = React.useCallback(
     (text: string) => {
       if (!shared) {

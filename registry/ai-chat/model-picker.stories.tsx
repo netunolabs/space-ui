@@ -13,45 +13,45 @@ const models: ModelOption[] = [
   {
     value: "opus-5.5",
     name: "Opus 5.5",
-    description: "Melhor para estratégia e textos longos",
+    description: "Best for strategy and long texts",
   },
   {
     value: "sonnet-4.6",
     name: "Sonnet 4.6",
-    description: "Equilíbrio entre qualidade e velocidade",
+    description: "Balance between quality and speed",
   },
-  { value: "haiku-4.5", name: "Haiku 4.5", description: "Respostas rápidas" },
+  { value: "haiku-4.5", name: "Haiku 4.5", description: "Quick replies" },
 ]
 
 const moreModels: ModelOption[] = [
   {
     value: "opus-4.6",
     name: "Opus 4.6",
-    description: "A versão anterior do Opus",
+    description: "The previous Opus version",
   },
   {
     value: "sonnet-4.5",
     name: "Sonnet 4.5",
-    description: "Para comparar com respostas antigas",
+    description: "To compare with old replies",
   },
 ]
 
 const manyModels: ModelOption[] = [
   ...models,
-  { value: "opus-5", name: "Opus 5", description: "Para textos longos" },
-  { value: "sonnet-5", name: "Sonnet 5", description: "Rápido e preciso" },
-  { value: "haiku-5", name: "Haiku 5", description: "Para rascunhos curtos" },
-  { value: "opus-5-mini", name: "Opus 5 Mini", description: "Leve e barato" },
+  { value: "opus-5", name: "Opus 5", description: "For long texts" },
+  { value: "sonnet-5", name: "Sonnet 5", description: "Fast and precise" },
+  { value: "haiku-5", name: "Haiku 5", description: "For short drafts" },
+  { value: "opus-5-mini", name: "Opus 5 Mini", description: "Light and cheap" },
 ]
 
 const olderModels: ModelOption[] = [
   ...moreModels,
-  { value: "haiku-4", name: "Haiku 4", description: "A primeira versão leve" },
-  { value: "opus-4", name: "Opus 4", description: "Para comparar com 2025" },
+  { value: "haiku-4", name: "Haiku 4", description: "The first light version" },
+  { value: "opus-4", name: "Opus 4", description: "To compare with 2025" },
 ]
 
 const meta = {
-  title: "AI Chat/Composer/Seletor de modelo",
+  title: "AI Chat/Composer/Model picker",
   component: ModelPicker,
   tags: ["autodocs"],
   args: {
@@ -74,37 +74,35 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const trigger = (name: RegExp = /^Modelo e raciocínio/) =>
+const trigger = (name: RegExp = /^Model and reasoning/) =>
   screen.getByRole("button", { name })
 
-/* O gatilho diz o modelo e o esforço; ← e → trocam o esforço sem abrir e o leitor ouve a troca. */
+/* The trigger says the model and the effort; ← and → change the effort without opening and the reader hears it. */
 export const Normal: Story = {
-  name: "Normal ('Opus 5.5 · Médio')",
+  name: "Normal ('Opus 5.5 · Medium')",
   play: async ({ args }) => {
     const button = trigger()
     await expect(button).toHaveAttribute("data-slot", "model-picker")
-    await expect(button).toHaveTextContent("Opus 5.5· Médio")
+    await expect(button).toHaveTextContent("Opus 5.5· Medium")
     await expect(button).toHaveAttribute(
       "title",
-      "Modelo Opus 5.5 · raciocínio médio",
+      "Model Opus 5.5 · medium reasoning",
     )
     button.focus()
     await userEvent.keyboard("{ArrowRight}")
     await expect(args.onEffortChange).toHaveBeenLastCalledWith("deep")
-    await expect(
-      await screen.findByText("Raciocínio profundo"),
-    ).toBeInTheDocument()
+    await expect(await screen.findByText("Deep reasoning")).toBeInTheDocument()
     await userEvent.keyboard("{ArrowLeft}")
     await expect(args.onEffortChange).toHaveBeenLastCalledWith("medium")
     await expect(trigger()).toHaveAccessibleName(
-      "Modelo e raciocínio: Opus 5.5, médio",
+      "Model and reasoning: Opus 5.5, medium",
     )
   },
 }
 
-/* Num composer de até 480px o esforço some do gatilho; o nome continua dizendo. */
+/* In a composer up to 480px wide the effort leaves the trigger; the name still says it. */
 export const Narrow: Story = {
-  name: "Estreito (sem o esforço)",
+  name: "Narrow (without the effort)",
   decorators: [
     (Story) => (
       <div className="@container/composer w-[440px]">
@@ -113,23 +111,23 @@ export const Narrow: Story = {
     ),
   ],
   play: async () => {
-    await expect(screen.getByText("· Médio")).not.toBeVisible()
+    await expect(screen.getByText("· Medium")).not.toBeVisible()
     await expect(trigger()).toHaveAccessibleName(
-      "Modelo e raciocínio: Opus 5.5, médio",
+      "Model and reasoning: Opus 5.5, medium",
     )
   },
 }
 
-/* Enter abre com o foco no modelo escolhido; as setas andam pela lista, Esc fecha e devolve o foco. */
+/* Enter opens with focus on the chosen model; the arrows move through the list, Esc closes and returns focus. */
 export const Open: Story = {
-  name: "Aberto",
+  name: "Open",
   play: async () => {
     trigger().focus()
     await userEvent.keyboard("{Enter}")
     const dialog = await screen.findByRole("dialog", {
-      name: "Modelo e raciocínio",
+      name: "Model and reasoning",
     })
-    const list = within(dialog).getByRole("listbox", { name: "Modelo" })
+    const list = within(dialog).getByRole("listbox", { name: "Model" })
     const options = within(list).getAllByRole("option")
     await expect(options).toHaveLength(3)
     await expect(options[0]).toHaveAttribute("aria-selected", "true")
@@ -137,18 +135,18 @@ export const Open: Story = {
     await userEvent.keyboard("{ArrowDown}")
     await waitFor(() => expect(options[1]).toHaveFocus())
     await expect(
-      within(dialog).getByRole("radio", { name: "Médio" }),
+      within(dialog).getByRole("radio", { name: "Medium" }),
     ).toBeChecked()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(trigger()).toHaveFocus())
     await userEvent.click(trigger())
-    await screen.findByRole("dialog", { name: "Modelo e raciocínio" })
+    await screen.findByRole("dialog", { name: "Model and reasoning" })
   },
 }
 
-/* ↓↓ e Enter escolhem o Haiku e fecham; o leitor ouve a troca. Trocar o esforço não fecha. */
+/* ↓↓ and Enter pick Haiku and close; the reader hears the switch. Changing the effort does not close. */
 export const Choose: Story = {
-  name: "Escolher modelo e esforço",
+  name: "Pick a model and effort",
   play: async ({ args }) => {
     trigger().focus()
     await userEvent.keyboard("{Enter}")
@@ -168,37 +166,37 @@ export const Choose: Story = {
     await expect(args.onValueChange).toHaveBeenLastCalledWith("haiku-4.5")
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await expect(
-      await screen.findByText("Modelo: Haiku 4.5"),
+      await screen.findByText("Model: Haiku 4.5"),
     ).toBeInTheDocument()
     await userEvent.click(trigger())
     const again = await screen.findByRole("dialog")
-    await userEvent.click(within(again).getByRole("radio", { name: "Rápido" }))
+    await userEvent.click(within(again).getByRole("radio", { name: "Fast" }))
     await expect(args.onEffortChange).toHaveBeenLastCalledWith("fast")
     await waitFor(() => expect(again).toBeVisible())
     await expect(trigger()).toHaveAccessibleName(
-      "Modelo e raciocínio: Haiku 4.5, rápido",
+      "Model and reasoning: Haiku 4.5, fast",
     )
   },
 }
 
-/* "Mais modelos" abre ao lado, com as versões antigas. */
+/* "More models" opens to the side, with the older versions. */
 export const More: Story = {
-  name: "Mais modelos",
+  name: "More models",
   play: async ({ args }) => {
     await userEvent.click(trigger())
     await userEvent.click(
-      await screen.findByRole("button", { name: "Mais modelos" }),
+      await screen.findByRole("button", { name: "More models" }),
     )
-    const sub = await screen.findByRole("listbox", { name: "Mais modelos" })
+    const sub = await screen.findByRole("listbox", { name: "More models" })
     await userEvent.click(within(sub).getByRole("option", { name: /Opus 4.6/ }))
     await expect(args.onValueChange).toHaveBeenLastCalledWith("opus-4.6")
     await waitFor(() => expect(trigger()).toHaveTextContent("Opus 4.6"))
   },
 }
 
-/* Enquanto a lista não chega, o gatilho mostra o nome que o app já sabe, nunca o id do modelo. */
+/* Until the list arrives, the trigger shows the name the app already knows, never the model id. */
 export const Loading: Story = {
-  name: "Carregando modelos",
+  name: "Loading models",
   args: {
     status: "loading",
     models: [],
@@ -207,36 +205,36 @@ export const Loading: Story = {
     defaultOpen: true,
   },
   play: async () => {
-    await expect(trigger()).toHaveTextContent("Opus 5.5· Médio")
+    await expect(trigger()).toHaveTextContent("Opus 5.5· Medium")
     const skeleton = await screen.findByRole("status", {
-      name: "Carregando modelos",
+      name: "Loading models",
     })
     await waitFor(() => expect(skeleton).toBeVisible())
-    await expect(screen.getByRole("radio", { name: "Médio" })).toBeChecked()
+    await expect(screen.getByRole("radio", { name: "Medium" })).toBeChecked()
   },
 }
 
-/* O gatilho avisa em vermelho; dentro, tentar de novo e os detalhes. */
+/* The trigger warns in red; inside, try again and the details. */
 export const Failed: Story = {
-  name: "Falhou ao carregar",
+  name: "Failed to load",
   args: {
     status: "error",
     models: [],
     moreModels: [],
     errorDetails:
-      "O serviço de modelos não respondeu em 10 s. Seu pedido continua com o Opus 5.5.",
+      "The model service didn't answer in 10 s. Your request continues with Opus 5.5.",
   },
   play: async ({ args }) => {
-    const button = trigger(/modelos indisponíveis/)
-    await expect(button).toHaveTextContent("Modelos indisponíveis")
+    const button = trigger(/models unavailable/)
+    await expect(button).toHaveTextContent("Models unavailable")
     await userEvent.click(button)
     const dialog = await screen.findByRole("dialog")
-    await userEvent.click(within(dialog).getByText("Detalhes"))
+    await userEvent.click(within(dialog).getByText("Details"))
     await waitFor(() =>
-      expect(within(dialog).getByText(/não respondeu em 10 s/)).toBeVisible(),
+      expect(within(dialog).getByText(/didn't answer in 10 s/)).toBeVisible(),
     )
     await userEvent.click(
-      within(dialog).getByRole("button", { name: "Tentar de novo" }),
+      within(dialog).getByRole("button", { name: "Try again" }),
     )
     await expect(args.onRetry).toHaveBeenCalledOnce()
   },
@@ -244,7 +242,7 @@ export const Failed: Story = {
 
 type RetryFlowProps = ModelPickerProps & { outcome: ModelPickerStatus }
 
-/* A lista falha; Tentar de novo carrega por 300 ms e termina em `outcome`. */
+/* The list fails; Try again loads for 300 ms and ends in `outcome`. */
 function RetryFlow({ outcome, ...args }: RetryFlowProps) {
   const [status, setStatus] = React.useState<ModelPickerStatus>("error")
   React.useEffect(() => {
@@ -265,19 +263,19 @@ function RetryFlow({ outcome, ...args }: RetryFlowProps) {
 }
 
 async function retryFromKeyboard() {
-  trigger(/modelos indisponíveis/).focus()
+  trigger(/models unavailable/).focus()
   await userEvent.keyboard("{Enter}")
   const dialog = await screen.findByRole("dialog")
-  const retry = within(dialog).getByRole("button", { name: "Tentar de novo" })
+  const retry = within(dialog).getByRole("button", { name: "Try again" })
   await waitFor(() => expect(retry).toHaveFocus())
   await userEvent.keyboard("{Enter}")
-  await within(dialog).findByRole("status", { name: "Carregando modelos" })
+  await within(dialog).findByRole("status", { name: "Loading models" })
   return dialog
 }
 
-/* O botão sai durante a carga e o foco fica no painel; quando a lista chega, vai à opção marcada. */
+/* The button leaves during the load and focus stays in the panel; when the list arrives, it goes to the checked option. */
 export const RetryLoads: Story = {
-  name: "Tentar de novo traz a lista",
+  name: "Try again brings the list",
   args: { defaultValue: "sonnet-4.6" },
   render: (args) => <RetryFlow {...args} outcome="ready" />,
   play: async () => {
@@ -296,80 +294,78 @@ export const RetryLoads: Story = {
   },
 }
 
-/* Se a nova tentativa falha, o foco volta ao Tentar de novo que reaparece. */
+/* If the new attempt fails, focus returns to the Try again that shows up again. */
 export const RetryFailsAgain: Story = {
-  name: "Tentar de novo falha outra vez",
+  name: "Try again fails once more",
   render: (args) => <RetryFlow {...args} outcome="error" />,
   play: async () => {
     const dialog = await retryFromKeyboard()
     await expect(dialog).toHaveFocus()
     const retry = await within(dialog).findByRole("button", {
-      name: "Tentar de novo",
+      name: "Try again",
     })
     await waitFor(() => expect(retry).toHaveFocus())
   },
 }
 
-/* Quem já foi ao raciocínio durante a carga fica lá quando a lista chega. */
+/* Whoever moved to the reasoning control during the load stays there when the list arrives. */
 export const RetryFocusLeft: Story = {
-  name: "Tentar de novo com o foco já em outro lugar",
+  name: "Try again with focus already elsewhere",
   args: { defaultValue: "sonnet-4.6" },
   render: (args) => <RetryFlow {...args} outcome="ready" />,
   play: async () => {
     const dialog = await retryFromKeyboard()
     await userEvent.tab()
-    const effort = within(dialog).getByRole("radio", { name: "Médio" })
+    const effort = within(dialog).getByRole("radio", { name: "Medium" })
     await expect(effort).toHaveFocus()
     await within(dialog).findByRole("option", { name: /Sonnet 4.6/ })
     await expect(effort).toHaveFocus()
   },
 }
 
-/* Com mais de 6 modelos aparece a busca: ↓ entra na lista e o total é dito. Sem resultado, o link
-   "Mais modelos" abre o submenu. */
+/* Past 6 models the search shows up: ↓ moves into the list and the total is spoken.
+   With no result, the "More models" link opens the submenu. */
 export const NoResults: Story = {
-  name: "Busca sem resultado",
+  name: "Search with no result",
   args: { models: manyModels },
   play: async ({ canvasElement }) => {
     await userEvent.click(trigger())
     const dialog = await screen.findByRole("dialog")
     const search = within(dialog).getByRole("searchbox", {
-      name: "Buscar modelo",
+      name: "Search models",
     })
     await userEvent.type(search, "son")
     const found = within(dialog).getAllByRole("option")
     await expect(found).toHaveLength(2)
     await expect(within(dialog).getByRole("status")).toHaveTextContent(
-      "2 modelos",
+      "2 models",
     )
     await userEvent.keyboard("{ArrowDown}")
     await waitFor(() => expect(found[0]).toHaveFocus())
     await userEvent.clear(search)
     await userEvent.type(search, "gemini")
     await expect(
-      await within(dialog).findByText(/Nada encontrado para “gemini”/),
+      await within(dialog).findByText(/Nothing found for “gemini”/),
     ).toBeVisible()
     await expect(within(dialog).queryByRole("listbox")).toBeNull()
     await expect(within(dialog).getByRole("status")).toHaveTextContent(
-      "Nada encontrado",
+      "Nothing found",
     )
-    const link = within(dialog).getByRole("button", { name: "Mais modelos" })
+    const link = within(dialog).getByRole("button", { name: "More models" })
     await userEvent.click(link)
-    await screen.findByRole("listbox", { name: "Mais modelos" })
+    await screen.findByRole("listbox", { name: "More models" })
     await userEvent.keyboard("{Escape}")
     await waitFor(() =>
-      expect(
-        screen.queryByRole("listbox", { name: "Mais modelos" }),
-      ).toBeNull(),
+      expect(screen.queryByRole("listbox", { name: "More models" })).toBeNull(),
     )
     await userEvent.click(search)
     await expect(canvasElement.ownerDocument.activeElement).toBe(search)
   },
 }
 
-/* A busca só filtra a lista principal: com 3 modelos nela e 4 em "Mais modelos", não aparece. */
+/* The search only filters the main list: with 3 models in it and 4 in "More models", it does not show. */
 export const ShortListNoSearch: Story = {
-  name: "Lista curta, sem busca",
+  name: "Short list, no search",
   args: { moreModels: olderModels },
   play: async () => {
     await userEvent.click(trigger())
@@ -377,22 +373,22 @@ export const ShortListNoSearch: Story = {
     await expect(within(dialog).getAllByRole("option")).toHaveLength(3)
     await expect(within(dialog).queryByRole("searchbox")).toBeNull()
     await userEvent.click(
-      within(dialog).getByRole("button", { name: "Mais modelos" }),
+      within(dialog).getByRole("button", { name: "More models" }),
     )
-    const sub = await screen.findByRole("listbox", { name: "Mais modelos" })
+    const sub = await screen.findByRole("listbox", { name: "More models" })
     await expect(within(sub).getAllByRole("option")).toHaveLength(4)
   },
 }
 
-/* O modelo fora do plano fica a 50% e a dica diz o motivo; não dá para escolher. */
+/* A model out of the plan stays at 50% and the tooltip says why; it cannot be picked. */
 export const OutOfPlan: Story = {
-  name: "Modelo fora do plano",
+  name: "Model out of the plan",
   args: {
     defaultValue: "sonnet-4.6",
     models: [
       {
         ...models[0],
-        disabledReason: "Disponível no plano Pro",
+        disabledReason: "Available on the Pro plan",
       } as ModelOption,
       ...models.slice(1),
     ],
@@ -405,27 +401,27 @@ export const OutOfPlan: Story = {
     await expect(args.onValueChange).not.toHaveBeenCalled()
     await userEvent.hover(opus)
     const tip = await screen.findByRole("tooltip", {
-      name: "Disponível no plano Pro",
+      name: "Available on the Pro plan",
     })
     await waitFor(() => expect(tip).toBeVisible())
   },
 }
 
-/* Editando uma mensagem enviada, o modelo é só texto: não abre nem recebe foco. */
+/* While a sent message is edited, the model is only text: it does not open or take focus. */
 export const ReadOnly: Story = {
-  name: "Somente leitura (editando mensagem)",
+  name: "Read only (editing a message)",
   args: { readOnly: true },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).queryByRole("button")).toBeNull()
     await expect(
-      within(canvasElement).getByText("Opus 5.5 · Médio"),
+      within(canvasElement).getByText("Opus 5.5 · Medium"),
     ).toBeVisible()
   },
 }
 
-/* No celular o seletor sobe como folha: o rótulo do modelo vira o título dela e as linhas ganham 44px. */
+/* On a phone the picker rises as a sheet: the model label becomes its title and the rows get 44px. */
 export const MobileSheet: Story = {
-  name: "Folha no celular",
+  name: "Sheet on a phone",
   args: { presentation: "sheet", touch: true },
   decorators: [
     (Story) => (
@@ -438,10 +434,10 @@ export const MobileSheet: Story = {
     await expect(trigger().getBoundingClientRect().height).toBe(36)
     await userEvent.click(trigger())
     const sheet = await screen.findByRole("dialog", {
-      name: "Modelo e raciocínio",
+      name: "Model and reasoning",
     })
     await expect(sheet).toHaveAttribute("data-presentation", "sheet")
-    const heading = within(sheet).getByText("Modelo", { selector: "div" })
+    const heading = within(sheet).getByText("Model", { selector: "div" })
     await expect(getComputedStyle(heading).fontSize).toBe("16px")
     const options = within(sheet).getAllByRole("option")
     await expect(options[0].offsetHeight).toBeGreaterThanOrEqual(44)

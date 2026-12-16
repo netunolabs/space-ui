@@ -28,17 +28,17 @@ const approvalLeads: Record<
   Exclude<ApprovalRecordStatus, "waiting">,
   string
 > = {
-  approved: "Aprovado por você",
-  "approved-session": "Aprovado nesta conversa",
-  rejected: "Recusado",
-  stopped: "Interrompido",
+  approved: "Approved by you",
+  "approved-session": "Approved in this conversation",
+  rejected: "Declined",
+  stopped: "Interrupted",
 }
 
 type ApprovalRecordProps = RecordRootProps & {
   status: ApprovalRecordStatus
-  /** O que foi pedido, no infinitivo: "publicar no Instagram". */
+  /** What was requested, as a bare verb: "publish to Instagram". */
   action: string
-  /** Por que parou, entre parênteses: "sessão expirou". */
+  /** Why it stopped, in parentheses: "session expired". */
   reason?: string
 }
 
@@ -48,7 +48,7 @@ type QuietRowProps = RecordRootProps & {
   waiting: boolean
 }
 
-/* Enquanto espera, a linha brilha na tinta viva; depois apaga como qualquer trabalho feito. */
+/* While it waits, the row shines in the bright ink; then it fades like any finished work. */
 function QuietRow({ icon, text, waiting, ...props }: QuietRowProps) {
   return (
     <WorkRowRoot status={waiting ? "running" : "done"} {...props}>
@@ -62,7 +62,7 @@ function QuietRow({ icon, text, waiting, ...props }: QuietRowProps) {
   )
 }
 
-/* Os controles ficam na faixa de pedido; aqui só o registro do que se pediu e do que se decidiu. */
+/* The controls are in the request banner; here is only the record of what was asked and what was decided. */
 function ApprovalRecord({
   status,
   action,
@@ -71,7 +71,7 @@ function ApprovalRecord({
 }: ApprovalRecordProps) {
   const text =
     status === "waiting"
-      ? `Aguardando aprovação para ${action}`
+      ? `Waiting for approval to ${action}`
       : `${approvalLeads[status]}: ${action}${reason ? ` (${reason})` : ""}`
   return (
     <QuietRow
@@ -87,15 +87,15 @@ function ApprovalRecord({
 
 type QuestionAnswer = {
   question: string
-  /** Várias escolhas saem juntas, separadas por vírgula. Sem resposta, "Sem resposta". */
+  /** Several choices come out together, separated by commas. With no answer, "No answer". */
   answer?: string | string[]
 }
 
 type QuestionRecordProps = RecordRootProps & {
   status: "waiting" | "answered"
-  /** A pergunta curta da linha: "Qual o objetivo da campanha?". */
+  /** The row's short question: "What is the campaign goal?". */
   question?: string
-  /** Com várias perguntas, o resumo da linha: "4 perguntas do briefing". */
+  /** With several questions, the row's summary: "4 questions from the briefing". */
   summary?: string
   answers?: QuestionAnswer[]
   open?: boolean
@@ -121,7 +121,7 @@ function Answers({ answers }: { answers: QuestionAnswer[] }) {
                 text ? "mt-0.5 text-foreground" : "mt-0.5 text-faint-foreground"
               }
             >
-              {text ?? "Sem resposta"}
+              {text ?? "No answer"}
             </p>
           </div>
         )
@@ -132,7 +132,7 @@ function Answers({ answers }: { answers: QuestionAnswer[] }) {
 
 const NO_ANSWERS: QuestionAnswer[] = []
 
-/* Respondida, a linha é um botão de abrir: o corpo mostra cada pergunta inteira e a resposta. */
+/* Once answered, the row is a button that opens: the body shows each full question and its answer. */
 function QuestionRecord({
   status,
   question,
@@ -150,16 +150,16 @@ function QuestionRecord({
         data-slot="question-record"
         data-status={status}
         icon={IconHelpCircle}
-        text={`Aguardando resposta: ${subject}`}
+        text={`Waiting for an answer: ${subject}`}
         waiting
         {...props}
       />
     )
   const single = answers.length <= 1
-  const answer = answerText(answers[0]?.answer) ?? "Sem resposta"
+  const answer = answerText(answers[0]?.answer) ?? "No answer"
   const lead = single
-    ? `Respondeu: ${question ?? answers[0]?.question ?? ""}`
-    : `Respondeu ${summary ?? formatCount(answers.length, "pergunta", "perguntas")}`
+    ? `Answered: ${question ?? answers[0]?.question ?? ""}`
+    : `Answered ${summary ?? formatCount(answers.length, "question", "questions")}`
   return (
     <WorkRowRoot
       data-slot="question-record"

@@ -21,7 +21,7 @@ import {
 } from "./popover"
 
 const meta = {
-  title: "Componentes/Dialog",
+  title: "Components/Dialog",
   component: Dialog,
   tags: ["autodocs"],
 } satisfies Meta<typeof Dialog>
@@ -34,26 +34,26 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 const field =
   "h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring"
 
-/* O gatilho é o `Button` do space-ui via `render`. */
+/* The trigger is the space-ui `Button` through `render`. */
 export const Default: Story = {
   render: () => (
     <Dialog>
       <DialogTrigger render={<Button variant="outline" />}>
-        Editar post
+        Edit post
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Editar post</DialogTitle>
+          <DialogTitle>Edit post</DialogTitle>
           <DialogDescription>
-            As mudanças valem para todas as redes onde o post foi agendado.
+            The changes apply to every network the post was scheduled on.
           </DialogDescription>
         </DialogHeader>
         <p className="text-sm">
-          Lançamento da coleção de verão, agendado para sexta às 10h.
+          Summer collection launch, scheduled for Friday at 10:00.
         </p>
         <DialogFooter>
           <DialogClose className={buttonVariants({ variant: "outline" })}>
-            Fechar
+            Close
           </DialogClose>
         </DialogFooter>
       </DialogContent>
@@ -61,75 +61,77 @@ export const Default: Story = {
   ),
 }
 
-/* O `action` devolve uma Promise e o diálogo só fecha quando ela resolve. O foco
-   vai ao primeiro campo ao abrir e volta ao gatilho ao fechar. */
+/* `action` returns a Promise and the dialog only closes when it resolves. Focus
+   goes to the first field on open and back to the trigger on close. */
 export const WithForm: Story = {
   render: function Render() {
-    const [legenda, setLegenda] = React.useState("Chegou a coleção de verão ☀️")
-    const [salvo, setSalvo] = React.useState<string | null>(null)
+    const [caption, setCaption] = React.useState(
+      "The summer collection is here ☀️",
+    )
+    const [saved, setSaved] = React.useState<string | null>(null)
     return (
       <div className="flex flex-col items-center gap-3">
         <Dialog>
           <DialogTrigger className={buttonVariants()}>
-            Editar legenda
+            Edit caption
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Editar legenda</DialogTitle>
+              <DialogTitle>Edit caption</DialogTitle>
               <DialogDescription>
-                A legenda aparece no Instagram e no Facebook.
+                The caption appears on Instagram and Facebook.
               </DialogDescription>
             </DialogHeader>
             <label className="grid gap-2 text-sm font-medium">
-              Legenda
+              Caption
               <input
                 className={field}
-                value={legenda}
-                onChange={(event) => setLegenda(event.target.value)}
+                value={caption}
+                onChange={(event) => setCaption(event.target.value)}
               />
             </label>
             <DialogFooter>
               <DialogClose className={buttonVariants({ variant: "outline" })}>
-                Cancelar
+                Cancel
               </DialogClose>
               <DialogClose
                 className={buttonVariants()}
                 action={async () => {
                   await wait(1200)
-                  setSalvo(legenda)
+                  setSaved(caption)
                 }}
               >
-                Salvar
+                Save
               </DialogClose>
             </DialogFooter>
           </DialogContent>
         </Dialog>
-        {salvo && (
-          <p className="text-sm text-muted-foreground">Salvo: “{salvo}”</p>
+        {saved && (
+          <p className="text-sm text-muted-foreground">Saved: “{saved}”</p>
         )}
       </div>
     )
   },
 }
 
-/* Aberto controlado de fora: o estado vive no app. */
+/* Open state controlled from outside: it lives in the app. */
 export const Controlled: Story = {
   render: function Render() {
     const [open, setOpen] = React.useState(false)
     return (
       <div className="flex flex-col items-center gap-3">
-        <Button onClick={() => setOpen(true)}>Abrir pelo estado</Button>
+        <Button onClick={() => setOpen(true)}>Open through state</Button>
         <p className="text-sm text-muted-foreground">open = {String(open)}</p>
         <Dialog open={open} onOpenChange={(next) => setOpen(next)}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Campanha pausada</DialogTitle>
+              <DialogTitle>Campaign paused</DialogTitle>
               <DialogDescription>
-                O orçamento diário foi atingido às 15h.
+                The daily budget was reached at 15:00.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
-              <Button onClick={() => setOpen(false)}>Entendi</Button>
+              <Button onClick={() => setOpen(false)}>Got it</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -138,60 +140,58 @@ export const Controlled: Story = {
   },
 }
 
-/* Camadas aninhadas: um Popover dentro do Dialog. Esc fecha só o de cima. */
+/* Nested layers: a Popover inside the Dialog. Esc closes only the top one. */
 export const NestedPopover: Story = {
   render: () => (
     <Dialog>
       <DialogTrigger className={buttonVariants({ variant: "outline" })}>
-        Configurar anúncio
+        Set up ad
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Configurar anúncio</DialogTitle>
-          <DialogDescription>
-            Público, orçamento e período de veiculação.
-          </DialogDescription>
+          <DialogTitle>Set up ad</DialogTitle>
+          <DialogDescription>Audience, budget and run dates.</DialogDescription>
         </DialogHeader>
         <div className="flex items-center gap-2 text-sm">
-          Público: Brasil, 18–34 anos
+          Audience: Brazil, ages 18–34
           <Popover>
             <PopoverTrigger
               className={buttonVariants({ variant: "link", size: "sm" })}
             >
-              O que é isso?
+              What is this?
             </PopoverTrigger>
             <PopoverContent>
-              <PopoverTitle>Público</PopoverTitle>
+              <PopoverTitle>Audience</PopoverTitle>
               <PopoverDescription>
-                Quem pode ver o anúncio. A Meta estima 4,2 milhões de pessoas
-                para este recorte.
+                Who can see the ad. Meta estimates 4.2 million people for this
+                segment.
               </PopoverDescription>
             </PopoverContent>
           </Popover>
         </div>
         <DialogFooter>
-          <DialogClose className={buttonVariants()}>Concluir</DialogClose>
+          <DialogClose className={buttonVariants()}>Done</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   ),
 }
 
-/* Conteúdo longo: o painel rola e o cabeçalho fica no topo. */
+/* Long content: the panel scrolls and the header stays at the top. */
 export const LongContent: Story = {
   render: () => (
     <Dialog>
       <DialogTrigger className={buttonVariants({ variant: "outline" })}>
-        Ver termos de veiculação
+        View ad delivery terms
       </DialogTrigger>
       <DialogContent initialFocus="content">
         <DialogHeader>
-          <DialogTitle>Termos de veiculação</DialogTitle>
+          <DialogTitle>Ad delivery terms</DialogTitle>
         </DialogHeader>
-        {Array.from({ length: 12 }, (_, i) => `termo-${i + 1}`).map((id) => (
+        {Array.from({ length: 12 }, (_, i) => `term-${i + 1}`).map((id) => (
           <p key={id} className="text-sm text-muted-foreground">
-            Os anúncios passam pela revisão da plataforma antes de começar a
-            veicular. A revisão costuma levar até 24 horas.
+            Ads go through the platform's review before they start running. The
+            review usually takes up to 24 hours.
           </p>
         ))}
       </DialogContent>

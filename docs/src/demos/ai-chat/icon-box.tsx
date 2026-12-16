@@ -10,17 +10,17 @@ export default function IconBoxDemo() {
     <ul className="grid w-full max-w-sm text-sm text-muted-foreground">
       <li className={row}>
         <IconBox icon={IconChartBar} />
-        Leu as métricas de 3 campanhas
+        Read the metrics of 3 campaigns
       </li>
       <li className={row}>
         <IconBox>
           <Spinner />
         </IconBox>
-        Gerando 4 variações do criativo do Kit Natal
+        Generating 4 variations of the Holiday Kit creative
       </li>
       <li className={`${row} font-medium text-foreground`}>
         <IconBox icon={IconLock} tone="warning" />
-        Precisa da sua aprovação
+        Needs your approval
       </li>
     </ul>
   )

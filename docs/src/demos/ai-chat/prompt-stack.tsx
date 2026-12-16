@@ -10,26 +10,26 @@ import { SendButton } from "@/components/ui/ai-chat/send-button"
 
 const plan: StackTask[] = [
   {
-    id: "ler",
-    label: "Ler os comentários dos últimos 30 dias",
+    id: "read",
+    label: "Read the comments from the last 30 days",
     status: "done",
   },
   {
-    id: "salvos",
-    label: "Levantar os posts com mais salvamentos",
+    id: "saved",
+    label: "Find the posts with the most saves",
     status: "done",
   },
   {
-    id: "pautas",
-    label: "Separar 3 pautas para a semana do Natal",
+    id: "ideas",
+    label: "Pick 3 ideas for the holiday week",
     status: "running",
   },
   {
-    id: "datas",
-    label: "Checar as datas comemorativas de dezembro",
+    id: "dates",
+    label: "Check the key dates in December",
     status: "pending",
   },
-  { id: "motivo", label: "Escrever o motivo de cada pauta", status: "pending" },
+  { id: "reason", label: "Write the reason for each idea", status: "pending" },
 ]
 
 export default function PromptStackDemo() {
@@ -47,14 +47,14 @@ export default function PromptStackDemo() {
   return (
     <div className="w-full max-w-2xl">
       <ComposerStack>
-        <TasksCard label="Tarefas da Pesquisa de pauta" tasks={tasks} />
+        <TasksCard label="Topic research tasks" tasks={tasks} />
       </ComposerStack>
       <Composer
-        label="Mensagem para Pesquisa de pauta"
+        label="Message to Topic research"
         placeholder={
           working
-            ? "Mande mais instruções ou espere terminar"
-            : "Peça algo à Pesquisa de pauta"
+            ? "Send more instructions or wait for it to finish"
+            : "Ask Topic research for something"
         }
         value={draft}
         onValueChange={setDraft}
@@ -63,7 +63,7 @@ export default function PromptStackDemo() {
           <SendButton
             hasDraft={draft.trim() !== ""}
             working={working}
-            stopHint="Parar a Pesquisa de pauta"
+            stopHint="Stop Topic research"
             onSend={() => setDraft("")}
             onStop={stop}
           />

@@ -8,29 +8,29 @@ import {
 
 const januaryIdeas: ContentIdea[] = [
   {
-    id: "pos-praia",
-    title: "Cuidados com a pele depois da praia",
+    id: "after-beach",
+    title: "Skin care after the beach",
     reason:
-      "Boa parte das clientes passa janeiro no litoral, e o gel pós-sol da Lumi está com estoque alto.",
+      "Many customers spend January on the coast, and Lumi's after-sun gel has plenty of stock.",
     evidence: [
-      { icon: IconSearch, label: "“pele descascando” +65%" },
-      { icon: IconCalendarEvent, label: "férias até 31 jan" },
+      { icon: IconSearch, label: "“peeling skin” +65%" },
+      { icon: IconCalendarEvent, label: "vacation until Jan 31" },
     ],
     fit: "high",
   },
   {
-    id: "metas",
-    title: "Metas de autocuidado para 2027",
+    id: "goals",
+    title: "Self-care goals for 2027",
     reason:
-      "Listas de metas dominam a primeira semana do ano, e um checklist de rotina costuma ser salvo.",
-    evidence: [{ icon: IconHash, label: "#metas2027 em alta" }],
+      "Goal lists dominate the first week of the year, and a routine checklist tends to get saved.",
+    evidence: [{ icon: IconHash, label: "#goals2027 trending" }],
     fit: "medium",
   },
   {
-    id: "professoras",
-    title: "Lembrancinha para as professoras",
+    id: "teachers",
+    title: "Small gift for teachers",
     reason:
-      "Mães procuram presentes pequenos na volta às aulas, mas o público da Lumi compra pouco nessa data.",
+      "Moms look for small gifts at back-to-school time, but Lumi's audience buys little on that date.",
     fit: "low",
   },
 ]
@@ -48,8 +48,8 @@ export default function SuggestedTopicsUncontrolled() {
       <ContentIdeas ideas={januaryIdeas} onSavedChange={keep} />
       <p className="border-t px-2 pt-2 text-xs text-muted-foreground">
         {saved.length > 0
-          ? `Na sua lista de pautas: ${saved.join(", ")}`
-          : "Nenhuma pauta salva ainda"}
+          ? `In your idea list: ${saved.join(", ")}`
+          : "No ideas saved yet"}
       </p>
     </div>
   )

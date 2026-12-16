@@ -17,13 +17,13 @@ type WebSearchBase = Omit<WorkRootAttrs, "children"> & {
 }
 
 type SearchQuery = {
-  /** O termo pesquisado, mostrado entre aspas. */
+  /** The searched term, shown in quotes. */
   query: string
   url?: never
 }
 
 type OpenedPage = {
-  /** A página aberta: o domínio vira link e o caminho fica ao lado. */
+  /** The opened page: the domain becomes a link and the path sits beside it. */
   url: string
   query?: never
 }
@@ -31,13 +31,13 @@ type OpenedPage = {
 type WebSearchProps = WebSearchBase & (SearchQuery | OpenedPage)
 
 const SEARCH = {
-  running: "Pesquisando",
-  done: "Pesquisou",
-  failed: "Pesquisar",
+  running: "Searching",
+  done: "Searched",
+  failed: "Search",
 }
-const OPEN = { running: "Abrindo", done: "Abriu", failed: "Abrir" }
+const OPEN = { running: "Opening", done: "Opened", failed: "Open" }
 
-/* O texto comum dentro do objeto: o termo e o caminho ficam na tinta do verbo, sem peso. */
+/* Plain text inside the object: the term and the path use the verb's ink, with no weight. */
 const plain = "font-normal text-(--wr-verb)"
 
 function split(url: string) {
@@ -54,7 +54,7 @@ function split(url: string) {
   }
 }
 
-/* Só uma página da web vira link: o `javascript:` ou o endereço quebrado que vem do agente fica como texto. */
+/* Only a web page becomes a link: a `javascript:` or broken address from the agent stays as text. */
 function PageLink({ url }: { url: string }) {
   const page = split(url)
   if (!page) return <span className={plain}>{url}</span>
@@ -68,14 +68,14 @@ function PageLink({ url }: { url: string }) {
         className="rounded-xs text-inherit no-underline outline-ring hover:underline hover:underline-offset-3 focus-visible:outline-2"
       >
         {host}
-        <span className="sr-only"> (abre numa aba nova)</span>
+        <span className="sr-only"> (opens in a new tab)</span>
       </a>
       {path && <span className={plain}>{path}</span>}
     </>
   )
 }
 
-/* Uma pesquisa ou uma página aberta numa linha estática; várias seguidas viram um resumo de etapas. */
+/* A search or an opened page in a static row; several in a row become a steps summary. */
 function WebSearch({ status = "done", url, query, ...props }: WebSearchProps) {
   const verb = url === undefined ? SEARCH : OPEN
   const object: React.ReactNode =

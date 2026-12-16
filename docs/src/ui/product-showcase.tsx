@@ -13,7 +13,7 @@ type ProductShowcaseProps = {
   className?: string
 }
 
-/* A tela composta ocupa a largura toda da moldura e tem altura fixa: o esqueleto guarda o mesmo lugar enquanto o demo carrega. */
+/* The composed screen fills the frame's width at a fixed height: the skeleton holds the same space while the demo loads. */
 export function ProductShowcase({
   title,
   caption,

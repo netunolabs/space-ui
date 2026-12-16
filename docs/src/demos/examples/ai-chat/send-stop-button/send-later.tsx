@@ -11,7 +11,7 @@ type Kept = { id: number; text: string; scheduled: boolean }
 
 export default function SendButtonSendLater() {
   const [draft, setDraft] = useState(
-    "Lembra o time de revisar as artes do Ano Novo",
+    "Remind the team to review the New Year artwork",
   )
   const [kept, setKept] = useState<Kept[]>([])
 
@@ -28,9 +28,9 @@ export default function SendButtonSendLater() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
       <Composer
-        label="Mensagem para Planejamento"
+        label="Message to Planning"
         shortcut={null}
-        placeholder="Peça algo ao Planejamento"
+        placeholder="Ask Planning for something"
         value={draft}
         onValueChange={setDraft}
         onSubmit={() => setDraft("")}
@@ -50,7 +50,7 @@ export default function SendButtonSendLater() {
             ) : (
               <IconBookmark aria-hidden="true" className="size-3.5" />
             )}
-            {item.scheduled ? "Amanhã às 9h" : "Rascunho"}: {item.text}
+            {item.scheduled ? "Tomorrow at 9:00" : "Draft"}: {item.text}
           </li>
         ))}
       </ul>

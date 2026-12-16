@@ -6,21 +6,21 @@ import { cn } from "cn"
 import { Button, type ButtonProps } from "@/components/ui/button"
 
 import { ShineIcon } from "./activity-motion"
-import { formatCount } from "./chat-format"
+import { formatNumber } from "./chat-format"
 
 type ScrollToBottomProps = Omit<
   ButtonProps,
   "children" | "aria-label" | "size" | "variant"
 > & {
-  /** Escondido, sai da tela, do teclado e do leitor de tela: a conversa já está no fim. */
+  /** Hidden, it leaves the screen, the keyboard and the screen reader: the conversation is already at the end. */
   visible?: boolean
-  /** Com o agente trabalhando, a seta brilha. */
+  /** With the agent working, the arrow shines. */
   working?: boolean
-  /** Linhas que chegaram abaixo desde que a pessoa rolou para cima. */
+  /** Rows that arrived below since the person scrolled up. */
   newCount?: number
 }
 
-/* Flutua 16px acima da borda de baixo do pai, que precisa ser `relative`. */
+/* Floats 16px above the bottom edge of the parent, which must be `relative`. */
 function ScrollToBottom({
   visible = true,
   working = false,
@@ -28,8 +28,7 @@ function ScrollToBottom({
   className,
   ...props
 }: ScrollToBottomProps) {
-  const count =
-    newCount > 0 ? formatCount(newCount, "nova", "novas") : undefined
+  const count = newCount > 0 ? `${formatNumber(newCount)} new` : undefined
   return (
     <Button
       type="button"
@@ -38,8 +37,8 @@ function ScrollToBottom({
       size="icon-sm"
       aria-label={
         count
-          ? `Ir para a mensagem mais recente, ${count}`
-          : "Ir para a mensagem mais recente"
+          ? `Go to the latest message, ${count}`
+          : "Go to the latest message"
       }
       data-visible={visible || undefined}
       data-working={working || undefined}

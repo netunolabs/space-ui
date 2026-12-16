@@ -14,14 +14,14 @@ const accountSources: CitationSource[] = [
   {
     kind: "internal",
     site: "Instagram Insights",
-    origin: "Instagram Insights · @lumicosmeticos",
-    title: "Salvamentos por formato em novembro",
-    summary: "Reels e carrosséis · salvamentos",
+    origin: "Instagram Insights · @lumicosmetics",
+    title: "Saves by format in November",
+    summary: "Reels and carousels · saves",
     date: "2026-12-01",
     icon: IconBrandInstagram,
     excerpt: (
       <>
-        Reels: <mark>média de 1.940 salvamentos</mark>. Carrosséis: média de
+        Reels: <mark>an average of 1,940 saves</mark>. Carousels: an average of
         610.
       </>
     ),
@@ -29,13 +29,14 @@ const accountSources: CitationSource[] = [
   {
     kind: "internal",
     site: "Google Analytics",
-    origin: "Google Analytics · Loja Lumi",
-    title: "Receita com origem no Instagram",
+    origin: "Google Analytics · Lumi Store",
+    title: "Revenue from Instagram",
     date: "2026-12-01",
     icon: IconChartBar,
     excerpt: (
       <>
-        Novembro: <mark>R$ 48.300,00</mark> em 412 pedidos vindos do Instagram.
+        November: <mark>$48,300.00</mark> from 412 orders that came from
+        Instagram.
       </>
     ),
   },
@@ -67,14 +68,13 @@ export default function SourceCitationsAccountData() {
     <div className="flex w-full max-w-xl flex-col gap-3">
       <Citations sources={accountSources} onOpenSource={open}>
         <AgentMessage
-          agentName="Analista de dados"
+          agentName="Data analyst"
           sources={<CitationList defaultOpen className="m-0" />}
         >
           <p>
-            Em novembro, os Reels tiveram em média o triplo de salvamentos dos
-            carrosséis
-            <CitationMarker number={1} />, e o Instagram trouxe R$ 48.300,00 em
-            vendas para a loja
+            In November, Reels averaged three times as many saves as carousels
+            <CitationMarker number={1} />, and Instagram brought the store
+            $48,300.00 in sales
             <CitationMarker number={2} />.
           </p>
         </AgentMessage>
@@ -83,17 +83,17 @@ export default function SourceCitationsAccountData() {
         <aside
           ref={panel}
           tabIndex={-1}
-          aria-label="Painel da fonte"
+          aria-label="Source panel"
           className="flex items-start gap-3 rounded-xl border border-border p-3 text-sm outline-none"
         >
           <div className="min-w-0 flex-1">
             <p className="text-xs text-muted-foreground">
-              Fonte {opened.number} · {opened.source.origin}
+              Source {opened.number} · {opened.source.origin}
             </p>
             <p className="font-medium">{opened.source.title}</p>
           </div>
           <Button size="compact" variant="quiet" onClick={close}>
-            Fechar
+            Close
           </Button>
         </aside>
       )}

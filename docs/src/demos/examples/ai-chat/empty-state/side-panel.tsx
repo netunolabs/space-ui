@@ -12,26 +12,26 @@ const starters: EmptyConversationSuggestion[] = [
   {
     id: "late-orders",
     icon: IconPackage,
-    title: "Pedidos atrasados",
-    hint: "Quem perguntou nas mensagens",
+    title: "Late orders",
+    hint: "Who asked in messages",
     prompt:
-      "Liste quem perguntou de pedido atrasado nas mensagens desta semana e sugira uma resposta para cada um.",
+      "List everyone who asked about a late order in this week's messages and suggest a reply for each one.",
   },
   {
     id: "returns",
     icon: IconTruckReturn,
-    title: "Política de troca",
-    hint: "Resposta pronta para o direct",
+    title: "Exchange policy",
+    hint: "A reply ready for DMs",
     prompt:
-      "Escreva uma resposta curta sobre a política de troca para usar no direct do Instagram.",
+      "Write a short reply about the exchange policy to use in Instagram DMs.",
   },
   {
     id: "invoice",
     icon: IconReceipt,
-    title: "Segunda via de nota",
-    hint: "Passo a passo para a cliente",
+    title: "Invoice copy",
+    hint: "Step by step for the customer",
     prompt:
-      "Monte um passo a passo para a cliente pedir a segunda via da nota fiscal no site.",
+      "Put together a step-by-step guide for the customer to request a copy of the invoice on the website.",
   },
 ]
 
@@ -53,8 +53,8 @@ export default function EmptyStateSidePanel() {
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         {sent.length === 0 ? (
           <EmptyConversation
-            name="Atendimento"
-            description="Responde clientes no direct e no WhatsApp."
+            name="Support"
+            description="Answers customers in DMs and on WhatsApp."
             hue="aurora"
             suggestions={starters}
             typing={draft.trim() !== ""}
@@ -74,8 +74,8 @@ export default function EmptyStateSidePanel() {
       <div className="border-t border-border p-3">
         <Textarea
           ref={field}
-          aria-label="Mensagem para Atendimento"
-          placeholder="Pergunte ao Atendimento…"
+          aria-label="Message to Support"
+          placeholder="Ask Support…"
           value={draft}
           onValueChange={setDraft}
           submitShortcut="enter"

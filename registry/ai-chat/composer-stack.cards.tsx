@@ -22,9 +22,9 @@ type StackTask = {
 }
 
 const taskLook = {
-  running: { word: "em andamento", rank: 0 },
-  pending: { word: "pendente", rank: 1 },
-  done: { word: "feita", rank: 2 },
+  running: { word: "in progress", rank: 0 },
+  pending: { word: "pending", rank: 1 },
+  done: { word: "done", rank: 2 },
 } as const
 
 function TaskGlyph({ status }: { status: StackTask["status"] }) {
@@ -52,7 +52,7 @@ type TasksCardProps = Omit<
   tasks: StackTask[]
 }
 
-/* Só vira região com foco quando rola: uma lista que cabe não ganha parada de Tab. */
+/* It only becomes a focusable region when it scrolls: a list that fits gets no Tab stop. */
 function TaskList({ tasks }: { tasks: StackTask[] }) {
   const [box, setBox] = React.useState<HTMLDivElement | null>(null)
   const overflows = useOverflow(box, "y")
@@ -61,7 +61,7 @@ function TaskList({ tasks }: { tasks: StackTask[] }) {
       ref={setBox}
       {...(overflows && {
         role: "region",
-        "aria-label": "Lista de tarefas",
+        "aria-label": "Task list",
         tabIndex: 0,
       })}
       className="max-h-40 overflow-auto outline-ring focus-visible:-outline-offset-2 focus-visible:outline-2"
@@ -83,7 +83,7 @@ function TaskList({ tasks }: { tasks: StackTask[] }) {
   )
 }
 
-/* Em andamento primeiro, depois as pendentes, e as feitas por último. */
+/* In progress first, then pending, and done last. */
 function TasksCard({ tasks, ...props }: TasksCardProps) {
   const done = tasks.filter((task) => task.status === "done").length
   const sorted = [...tasks].sort(
@@ -93,9 +93,9 @@ function TasksCard({ tasks, ...props }: TasksCardProps) {
     <StackCard
       icon={IconListCheck}
       shine={tasks.some((task) => task.status === "running")}
-      title="Tarefas"
-      summary={`· ${done}/${tasks.length} concluídas`}
-      collapseLabel="Recolher tarefas"
+      title="Tasks"
+      summary={`· ${done}/${tasks.length} done`}
+      collapseLabel="Collapse tasks"
       {...props}
     >
       <TaskList tasks={sorted} />
@@ -109,8 +109,8 @@ type PlanModeCardProps = Omit<StackCardProps, "label" | "title" | "icon"> & {
 }
 
 function PlanModeCard({
-  label = "Modo planejamento",
-  summary = "Propõe o plano e espera o seu ok antes de agir",
+  label = "Plan mode",
+  summary = "Proposes the plan and waits for your OK before it acts",
   onExit,
   ...props
 }: PlanModeCardProps) {
@@ -118,12 +118,12 @@ function PlanModeCard({
     <StackCard
       label={label}
       icon={IconListCheck}
-      title="Modo planejamento"
+      title="Plan mode"
       summary={summary}
       action={
         onExit && (
           <IconAction
-            label="Sair do modo planejamento"
+            label="Leave plan mode"
             icon={IconX}
             iconClassName="size-3.5"
             className="h-auto w-9 shrink-0 self-stretch rounded-none border-l border-border focus-visible:ring-2 focus-visible:ring-offset-0 focus-visible:ring-inset"
@@ -140,7 +140,7 @@ type ModelFallbackCardProps = Omit<
   StackCardProps,
   "label" | "title" | "icon"
 > & {
-  /** O modelo pedido e o que respondeu: "Opus 5.5" e "Sonnet 4.6". */
+  /** The model requested and the one that answered: "Opus 5.5" and "Sonnet 4.6". */
   from: string
   to: string
   onDismiss?: () => void
@@ -156,19 +156,16 @@ function ModelFallbackCard({
   return (
     <StackCard
       role="status"
-      label="Modelo trocado"
+      label="Model switched"
       icon={IconAlertTriangle}
       iconTone="warning"
-      title="Modelo trocado"
-      summary={
-        summary ??
-        `O ${from} está sobrecarregado, então usei o ${to} neste pedido`
-      }
+      title="Model switched"
+      summary={summary ?? `${from} is overloaded, so this request used ${to}`}
       action={
         onDismiss && (
           <IconAction
             size="xs"
-            label="Dispensar"
+            label="Dismiss"
             icon={IconX}
             iconClassName="size-3.5"
             className="mr-1.5 shrink-0 self-center"

@@ -44,7 +44,7 @@ function ListRow({ post }: { post: CalendarPost }) {
 const rowClass = "flex h-9 w-full min-w-0 items-center gap-2 px-3 text-left"
 
 function ListItem({ post, plan }: { post: CalendarPost; plan: Plan }) {
-  const style = agentHueStyle(post.agent?.hue ?? "netuno")
+  const style = agentHueStyle(post.agent?.hue ?? "uranus")
   if (statusOf(post) === "existing")
     return (
       <div style={style} className={cn(rowClass, "text-faint-foreground")}>
@@ -74,7 +74,7 @@ function ListItem({ post, plan }: { post: CalendarPost; plan: Plan }) {
   )
 }
 
-/* Abaixo de 640px a semana vira esta lista: um dia por bloco, só os dias com post. */
+/* Below 640px the week becomes this list: one day per block, only the days with posts. */
 function CalendarList({ days, plan }: { days: string[]; plan: Plan }) {
   const id = React.useId()
   return (

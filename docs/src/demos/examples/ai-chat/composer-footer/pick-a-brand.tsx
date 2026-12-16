@@ -8,28 +8,28 @@ import {
 
 const brands: ComposerBrand[] = [
   {
-    id: "horta",
-    name: "Horta Viva Orgânicos",
+    id: "garden",
+    name: "Green Garden Organics",
     hue: "aurora",
-    accountsLabel: "2 contas",
+    accountsLabel: "2 accounts",
   },
   {
     id: "pedal",
-    name: "Pedal Urbano",
-    hue: "nebulosa",
+    name: "Urban Pedal",
+    hue: "nebula",
     accountsLabel: "Instagram",
   },
 ]
 
 const accountsByBrand: Record<string, ConnectedAccount[]> = {
-  horta: [
+  garden: [
     {
-      id: "horta-ig",
+      id: "garden-ig",
       platform: "instagram",
-      handle: "@hortavivaorganicos",
+      handle: "@greengardenorganics",
       status: "connected",
     },
-    { id: "horta-ads", platform: "google", status: "connected" },
+    { id: "garden-ads", platform: "google", status: "connected" },
   ],
   pedal: [
     {
@@ -53,9 +53,11 @@ export default function ComposerFooterPickABrand() {
         brandId={brandId}
         onBrandChange={setBrandId}
         accounts={brandId ? accountsByBrand[brandId] : []}
-        agentName="o Social media"
-        onOpenBrandGuide={() => setNotice(`Abrindo o guia de ${brand?.name}`)}
-        onManageBrands={() => setNotice("Abrindo as configurações de marcas")}
+        agentName="Social media"
+        onOpenBrandGuide={() =>
+          setNotice(`Opening the guide for ${brand?.name}`)
+        }
+        onManageBrands={() => setNotice("Opening the brand settings")}
       />
       <p className="px-2.5 text-xs text-muted-foreground" aria-live="polite">
         {notice}

@@ -10,25 +10,25 @@ export default function ReasoningRowStretches() {
   return (
     <div className="grid w-full max-w-xl">
       <ReasoningRow duration={1}>
-        <p>A pessoa mandou uma foto e pediu uma legenda curta para ela.</p>
+        <p>The person sent a photo and asked for a short caption for it.</p>
       </ReasoningRow>
       <WorkRow
         icon={IconPhoto}
-        verb="Abriu"
-        object="a foto anexada"
+        verb="Opened"
+        object="the attached photo"
         duration={2}
       />
       <ReasoningRow duration={6}>
         <p>
-          <ReasoningImage alt="Kit Natal na bancada, com laço vermelho e ramos de pinheiro" />
+          <ReasoningImage alt="Holiday Kit on the counter, with a red bow and pine branches" />
         </p>
         <p>
-          A foto tem cara de presente: dá para abrir a legenda falando de quem
-          vai ganhar o kit, e fechar com uma pergunta.
+          The photo feels like a gift: the caption can open by talking about who
+          will get the kit, and close with a question.
         </p>
       </ReasoningRow>
       <ReasoningRow status="stopped" duration={9}>
-        <p>Agora escolho entre as três aberturas e confiro o limite de</p>
+        <p>Now I choose between the three openings and check the limit of</p>
       </ReasoningRow>
     </div>
   )

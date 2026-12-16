@@ -8,17 +8,17 @@ import {
 import { Button } from "@/components/ui/button"
 
 const research: AgentProfile = {
-  name: "Pesquisa de pauta",
-  hue: "saturno",
+  name: "Topic research",
+  hue: "saturn",
   description:
-    "Leio buscas, comentários e o que marcas parecidas postam, e trago pautas com o porquê de cada uma.",
-  can: ["Ler buscas e comentários", "Montar as pautas da semana"],
-  cannot: ["Publicar ou agendar posts", "Responder comentários"],
+    "I read searches, comments and what similar brands post, and bring you ideas with the reason behind each one.",
+  can: ["Read searches and comments", "Put together the week's ideas"],
+  cannot: ["Publish or schedule posts", "Reply to comments"],
   accounts: [
-    { icon: IconBrandInstagram, label: "@lumicosmeticos" },
+    { icon: IconBrandInstagram, label: "@lumicosmetics" },
     { icon: IconBrandGoogle, label: "Google Trends" },
   ],
-  autonomy: "Só sugere: nada sai daqui sem você",
+  autonomy: "Only suggests: nothing leaves here without you",
 }
 
 export default function AgentHeaderControlledAbout() {
@@ -31,7 +31,7 @@ export default function AgentHeaderControlledAbout() {
       <div className="h-80 overflow-hidden rounded-xl ring-1 ring-border">
         <AgentHeader
           agent={research}
-          title="Pautas de dezembro"
+          title="December ideas"
           aboutOpen={aboutOpen}
           onAboutOpenChange={setAboutOpen}
           favorite={favorite}
@@ -39,19 +39,19 @@ export default function AgentHeaderControlledAbout() {
           onOpenSettings={() => setSettingsVisits((count) => count + 1)}
         />
         <div className="grid justify-items-center gap-2 p-6 text-center text-sm text-muted-foreground">
-          <p>Primeira conversa com a Pesquisa de pauta.</p>
+          <p>First conversation with Topic research.</p>
           <Button
             variant="outline"
             size="sm"
             onClick={() => setAboutOpen(true)}
           >
-            O que este agente faz?
+            What does this agent do?
           </Button>
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
-        {favorite ? "Nos favoritos" : "Fora dos favoritos"} · Ajustes abertos{" "}
-        {settingsVisits} {settingsVisits === 1 ? "vez" : "vezes"}
+        {favorite ? "In favorites" : "Not in favorites"} · Settings opened{" "}
+        {settingsVisits} {settingsVisits === 1 ? "time" : "times"}
       </p>
     </div>
   )

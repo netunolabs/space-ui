@@ -243,13 +243,13 @@ export const guide: Guide = {
         {
           name: "confirmLabel",
           type: "string",
-          default: '"Confirmar"',
+          default: '"Confirm"',
           description: "The text of the button that agrees.",
         },
         {
           name: "cancelLabel",
           type: "string",
-          default: '"Cancelar"',
+          default: '"Cancel"',
           description: "The text of the button that says no.",
         },
       ],
@@ -260,7 +260,7 @@ export const guide: Guide = {
     "Opening moves focus to the first button in the footer. Put `AlertDialogCancel` first, so a stray Enter says no; on small screens the footer shows it below the action and focus still starts on it.",
     "Tab and Shift+Tab stay inside, and the rest of the page is inert. A click outside never closes it; Escape does, and focus returns to the trigger.",
     "While an `action` runs, its button has `aria-busy`, neither Cancel nor Escape closes the dialog, and after a second screen readers hear `pendingAnnouncement`.",
-    "`ConfirmDialog` labels its buttons “Cancelar” and “Confirmar” when the call passes no labels, in Portuguese like the rest of the kit.",
+    "`ConfirmDialog` labels its buttons “Cancel” and “Confirm” when the call passes no labels.",
     "The open and close animations turn off with reduced motion.",
   ],
 }

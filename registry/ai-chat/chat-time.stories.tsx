@@ -21,7 +21,7 @@ const NOW = new Date("2026-12-10T14:31:00-03:00")
 const ago = (seconds: number) => new Date(NOW.getTime() - seconds * 1000)
 
 const meta = {
-  title: "AI Chat/Base/Horário",
+  title: "AI Chat/Base/Time",
   component: ChatTime,
   tags: ["autodocs"],
   args: { date: NOW, format: "time" },
@@ -36,63 +36,60 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* O `title` dá a data por extenso; o `dateTime`, o instante exato. */
+/* The `title` gives the full date; the `dateTime`, the exact instant. */
 export const Time: Story = {
-  name: "Hora",
+  name: "Time",
   play: async ({ canvasElement }) => {
     const time = canvasElement.querySelector("time")
     await expect(time).toHaveTextContent("14:31")
     await expect(time).toHaveAttribute("dateTime", "2026-12-10T17:31:00.000Z")
     await expect(time).toHaveAttribute(
       "title",
-      "quinta-feira, 10 de dezembro de 2026, 14:31",
+      "Thursday, December 10, 2026, 14:31",
     )
   },
 }
 
 export const Day: Story = {
-  name: "Dia",
+  name: "Day",
   args: { format: "day" },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector("time")).toHaveTextContent(
-      "qui, 10 dez",
+      "Thu, Dec 10",
     )
   },
 }
 
-/* Agendamentos e prazos: "sex, 11 dez, 18:00". */
+/* Schedules and deadlines: "Fri, Dec 11, 18:00". */
 export const DayTime: Story = {
-  name: "Dia e hora",
+  name: "Day and time",
   args: { date: new Date("2026-12-11T18:00:00-03:00"), format: "day-time" },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector("time")).toHaveTextContent(
-      "sex, 11 dez, 18:00",
+      "Fri, Dec 11, 18:00",
     )
   },
 }
 
-/* Uma data sem hora, como a do DatePicker, é um dia do calendário: não volta para o dia anterior. */
+/* A date without a time, like the DatePicker's, is a calendar day: it doesn't slip to the previous day. */
 export const DateOnly: Story = {
-  name: "Data sem hora",
+  name: "Date without a time",
   args: { date: "2026-12-10", format: "day" },
   play: async ({ canvasElement }) => {
     const time = canvasElement.querySelector("time")
-    await expect(time).toHaveTextContent("qui, 10 dez")
+    await expect(time).toHaveTextContent("Thu, Dec 10")
     await expect(time).toHaveAttribute("dateTime", "2026-12-10")
-    await expect(time).toHaveAttribute(
-      "title",
-      "quinta-feira, 10 de dezembro de 2026",
-    )
+    await expect(time).toHaveAttribute("title", "Thursday, December 10, 2026")
   },
 }
 
-/* Um `createdAt` ruim não derruba a lista: o horário some e o resto continua. */
+/* A bad `createdAt` doesn't break the list: the time disappears and the rest stays. */
 export const InvalidDate: Story = {
-  name: "Data inválida",
+  name: "Invalid date",
   render: () => (
     <p className="flex items-center gap-1 text-sm" data-testid="meta">
       <span className="font-medium">@carol.lima</span>
-      <ChatTime date="não é data" />
+      <ChatTime date="not a date" />
     </p>
   ),
   play: async ({ canvas }) => {
@@ -103,15 +100,15 @@ export const InvalidDate: Story = {
 }
 
 const relative = [
-  { label: "Há 20 segundos", date: ago(20), expected: "agora" },
-  { label: "Há 5 minutos", date: ago(5 * 60), expected: "há 5 min" },
-  { label: "Há 2 horas", date: ago(2 * 3600), expected: "há 2 h" },
-  { label: "Ontem", date: ago(24 * 3600), expected: "ontem, 14:31" },
-  { label: "Semana passada", date: ago(7 * 24 * 3600), expected: "qui, 3 dez" },
+  { label: "20 seconds ago", date: ago(20), expected: "now" },
+  { label: "5 minutes ago", date: ago(5 * 60), expected: "5 min ago" },
+  { label: "2 hours ago", date: ago(2 * 3600), expected: "2 h ago" },
+  { label: "Yesterday", date: ago(24 * 3600), expected: "yesterday, 14:31" },
+  { label: "Last week", date: ago(7 * 24 * 3600), expected: "Thu, Dec 3" },
 ]
 
 export const Relative: Story = {
-  name: "Relativo",
+  name: "Relative",
   render: () => (
     <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-2 text-sm">
       {relative.map((item) => (
@@ -132,9 +129,9 @@ export const Relative: Story = {
   },
 }
 
-/* Num metadado, como no pedido: "@carol.lima · há 20 min". */
+/* In metadata, as in the request: "@carol.lima · 20 min ago". */
 export const InMeta: Story = {
-  name: "Num metadado",
+  name: "In metadata",
   render: () => (
     <p className="flex items-center gap-1 text-sm">
       <span className="font-medium">@carol.lima</span>
@@ -146,19 +143,19 @@ export const InMeta: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector("time")).toHaveTextContent(
-      "há 20 min",
+      "20 min ago",
     )
   },
 }
 
-/* O tempo que corre: começou há 17 s e conta sozinho a cada segundo. */
+/* Running time: it started 17 s ago and counts by itself every second. */
 export const Elapsed: Story = {
-  name: "Tempo correndo",
+  name: "Running time",
   render: function Render() {
     const [startedAt] = React.useState(() => Date.now() - 17_000)
     return (
       <p className="text-sm text-muted-foreground">
-        Gerando vídeo de 15 s para os Reels{" "}
+        Generating a 15 s video for Reels{" "}
         <ElapsedTime startedAt={startedAt} className="text-faint-foreground" />
       </p>
     )
@@ -170,17 +167,17 @@ export const Elapsed: Story = {
       timeout: 2500,
     })
     await expect(time?.querySelector(".sr-only")).toHaveTextContent(
-      /1[89] segundos/,
+      /1[89] seconds/,
     )
   },
 }
 
-/* Com o relógio injetado o número fica parado: bom para story e teste. */
+/* With the injected clock the number stays still: good for stories and tests. */
 export const ElapsedInjected: Story = {
-  name: "Tempo com relógio injetado",
+  name: "Time with an injected clock",
   render: () => (
     <p className="text-sm text-muted-foreground">
-      Trabalhando há <ElapsedTime startedAt={ago(72)} now={NOW} />
+      Working for <ElapsedTime startedAt={ago(72)} now={NOW} />
     </p>
   ),
   play: async ({ canvasElement }) => {
@@ -188,40 +185,40 @@ export const ElapsedInjected: Story = {
     await expect(time).toHaveTextContent("1 min 12 s")
     await expect(time).toHaveAttribute("dateTime", "PT1M12S")
     await expect(time?.querySelector(".sr-only")).toHaveTextContent(
-      "1 minuto e 12 segundos",
+      "1 minute and 12 seconds",
     )
   },
 }
 
-/* Um início ou relógio inválido não mostra zero segundos nem fura o `min`: o tempo some, como na data inválida, e não conta. */
+/* An invalid start or clock doesn't show zero seconds or bypass `min`: the time disappears, as with an invalid date, and doesn't count. */
 export const ElapsedInvalid: Story = {
-  name: "Tempo com início inválido",
+  name: "Time with an invalid start",
   render: () => (
     <ul className="grid gap-1 text-sm text-muted-foreground">
-      <li data-testid="inicio">
-        Gerando vídeo <ElapsedTime startedAt="não é data" now={NOW} />
+      <li data-testid="start">
+        Generating video <ElapsedTime startedAt="not a date" now={NOW} />
       </li>
-      <li data-testid="relogio">
-        Lendo comentários <ElapsedTime startedAt={ago(30)} now="não é data" />
+      <li data-testid="clock">
+        Reading comments <ElapsedTime startedAt={ago(30)} now="not a date" />
       </li>
-      <li data-testid="minimo">
-        Abrindo o banco de imagens{" "}
-        <ElapsedTime startedAt="não é data" now={NOW} min={2} />
+      <li data-testid="minimum">
+        Opening the image library{" "}
+        <ElapsedTime startedAt="not a date" now={NOW} min={2} />
       </li>
-      <li data-testid="ao-vivo">
-        Publicando o carrossel <ElapsedTime startedAt="não é data" />
+      <li data-testid="live">
+        Publishing the carousel <ElapsedTime startedAt="not a date" />
       </li>
     </ul>
   ),
   play: async ({ canvas }) => {
-    for (const id of ["inicio", "relogio", "minimo", "ao-vivo"])
+    for (const id of ["start", "clock", "minimum", "live"])
       await expect(canvas.getByTestId(id).querySelector("time")).toBeNull()
   },
 }
 
-/* O HTML do servidor hidrata 20 s depois: o tempo que corre e o relativo só aparecem no cliente, sem divergir do servidor. */
+/* The server HTML hydrates 20 s later: running and relative time only show on the client, so they never diverge from the server. */
 export const Hydrated: Story = {
-  name: "Hidratado depois do servidor",
+  name: "Hydrated after the server",
   render: () => <p data-testid="ssr" className="flex gap-2 text-sm" />,
   play: async ({ canvas }) => {
     const realNow = Date.now
@@ -249,7 +246,7 @@ export const Hydrated: Story = {
       )
       await expect(
         host.querySelector("[data-slot=chat-time]"),
-      ).toHaveTextContent("há 1 min")
+      ).toHaveTextContent("1 min ago")
       await expect(errors).toEqual([])
     } finally {
       Date.now = realNow
@@ -258,58 +255,58 @@ export const Hydrated: Story = {
   },
 }
 
-/* A duração de uma etapa terminada; com `min`, some o que é curto demais. */
+/* The duration of a finished step; with `min`, anything too short disappears. */
 export const StaticDuration: Story = {
-  name: "Duração",
+  name: "Duration",
   render: () => (
     <ul className="grid gap-1 text-sm text-muted-foreground">
       <li>
-        Leu 48 comentários{" "}
+        Read 48 comments{" "}
         <Duration seconds={3} className="text-faint-foreground" />
       </li>
       <li>
-        Consultou o Meta Ads{" "}
+        Checked Meta Ads{" "}
         <Duration seconds={88} className="text-faint-foreground" />
       </li>
-      <li data-testid="curta">
-        Abriu o banco de imagens <Duration seconds={1} min={2} />
+      <li data-testid="short">
+        Opened the image library <Duration seconds={1} min={2} />
       </li>
     </ul>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByText("1 min 28 s")).toBeVisible()
-    await expect(canvas.getByTestId("curta").querySelector("time")).toBeNull()
+    await expect(canvas.getByTestId("short").querySelector("time")).toBeNull()
   },
 }
 
-/* Uma conta que deu NaN ou infinito (um início ausente, uma divisão por zero) some, como o ElapsedTime com data inválida, em vez de "0 s". */
+/* A calculation that gives NaN or infinity (a missing start, a division by zero) disappears, like ElapsedTime with an invalid date, instead of "0 s". */
 export const DurationInvalid: Story = {
-  name: "Duração inválida",
+  name: "Invalid duration",
   render: () => (
     <ul className="grid gap-1 text-sm text-muted-foreground">
       <li data-testid="nan">
-        Consultou o Meta Ads <Duration seconds={Number.NaN} />
+        Checked Meta Ads <Duration seconds={Number.NaN} />
       </li>
-      <li data-testid="relogio">
-        Mensagem de voz <Duration seconds={Number.NaN} format="clock" />
+      <li data-testid="clock">
+        Voice message <Duration seconds={Number.NaN} format="clock" />
       </li>
-      <li data-testid="infinito">
-        Gerou o vídeo <Duration seconds={Number.POSITIVE_INFINITY} />
+      <li data-testid="infinite">
+        Generated the video <Duration seconds={Number.POSITIVE_INFINITY} />
       </li>
     </ul>
   ),
   play: async ({ canvas }) => {
-    for (const id of ["nan", "relogio", "infinito"])
+    for (const id of ["nan", "clock", "infinite"])
       await expect(canvas.getByTestId(id).querySelector("time")).toBeNull()
   },
 }
 
-/* O relógio de mídia: a tela mostra "0:42", o leitor ouve "42 segundos". */
+/* The media clock: the screen shows "0:42", the screen reader hears "42 seconds". */
 export const Clock: Story = {
-  name: "Duração em relógio",
+  name: "Duration as a clock",
   render: () => (
     <p className="flex items-center gap-2 text-sm text-muted-foreground">
-      Mensagem de voz
+      Voice message
       <Duration
         seconds={42}
         format="clock"
@@ -321,7 +318,7 @@ export const Clock: Story = {
     const time = canvasElement.querySelector("time")
     await expect(time?.querySelector("[aria-hidden]")).toHaveTextContent("0:42")
     await expect(time?.querySelector(".sr-only")).toHaveTextContent(
-      "42 segundos",
+      "42 seconds",
     )
     await expect(time).toHaveAttribute("dateTime", "PT42S")
   },
@@ -334,46 +331,46 @@ const SAT = new Date("2026-12-12T09:00:00-03:00")
 const LATE = new Date("2026-12-11T01:30:00Z")
 
 const formats = [
-  ["formatWeekday(qui 17)", formatWeekday(THU, "short", SP), "qui"],
-  ['formatWeekday(qui 17, "long")', formatWeekday(THU, "long", SP), "quinta"],
-  ['formatWeekday(sáb 12, "long")', formatWeekday(SAT, "long", SP), "sábado"],
-  ["formatWeekdayDay(qui 17)", formatWeekdayDay(THU, "short", SP), "qui 17"],
+  ["formatWeekday(Thu 17)", formatWeekday(THU, "short", SP), "Thu"],
+  ['formatWeekday(Thu 17, "long")', formatWeekday(THU, "long", SP), "Thursday"],
+  ['formatWeekday(Sat 12, "long")', formatWeekday(SAT, "long", SP), "Saturday"],
+  ["formatWeekdayDay(Thu 17)", formatWeekdayDay(THU, "short", SP), "Thu 17"],
   [
-    'formatWeekdayDay(qui 17, "long")',
+    'formatWeekdayDay(Thu 17, "long")',
     formatWeekdayDay(THU, "long", SP),
-    "quinta, 17",
+    "Thursday, 17",
   ],
-  ['formatMonthName("2026-11-03")', formatMonthName("2026-11-03"), "novembro"],
+  ['formatMonthName("2026-11-03")', formatMonthName("2026-11-03"), "November"],
   [
     'formatDayMonthLong("2027-01-01")',
     formatDayMonthLong("2027-01-01"),
-    "1º de janeiro",
+    "January 1",
   ],
   [
     'formatDayMonthLong("2026-12-24")',
     formatDayMonthLong("2026-12-24"),
-    "24 de dezembro",
+    "December 24",
   ],
   ["formatBytes(245760)", formatBytes(245_760), "240 KB"],
-  ["formatBytes(1258291)", formatBytes(1_258_291), "1,2 MB"],
+  ["formatBytes(1258291)", formatBytes(1_258_291), "1.2 MB"],
   ["formatBytes(512)", formatBytes(512), "512 B"],
   [
-    "formatRelative(ontem 18:05, agora)",
+    "formatRelative(yesterday 18:05, now)",
     formatRelative(new Date("2026-12-09T18:05:00-03:00"), NOW, SP),
-    "ontem, 18:05",
+    "yesterday, 18:05",
   ],
   [
-    "calendarDayDiff(agora, ontem 23:59)",
+    "calendarDayDiff(now, yesterday 23:59)",
     String(calendarDayDiff(NOW, new Date("2026-12-09T23:59:00-03:00"), TZ)),
     "1",
   ],
   [
-    "calendarDayDiff(01:30 UTC de 11 dez, agora)",
+    "calendarDayDiff(01:30 UTC on Dec 11, now)",
     String(calendarDayDiff(LATE, NOW, TZ)),
     "0",
   ],
   [
-    'calendarDayDiff(01:30 UTC de 11 dez, agora, "UTC")',
+    'calendarDayDiff(01:30 UTC on Dec 11, now, "UTC")',
     String(calendarDayDiff(LATE, NOW, "UTC")),
     "1",
   ],
@@ -381,15 +378,15 @@ const formats = [
 ] as const
 
 const files: { name: string; type?: string; size: number; kind: FileKind }[] = [
-  { name: "relatorio-novembro.pdf", size: 245_760, kind: "pdf" },
-  { name: "metricas-kit-natal.xlsx", size: 1_258_291, kind: "sheet" },
-  { name: "comentarios.csv", type: "text/plain", size: 18_432, kind: "sheet" },
-  { name: "roteiro", type: "text/plain", size: 2_048, kind: "text" },
-  { name: "bastidores.mov", size: 31_457_280, kind: "video" },
-  { name: "locucao.m4a", size: 2_516_582, kind: "audio" },
-  { name: "capa-kit-natal.png", size: 421_888, kind: "image" },
-  { name: "fotos-natal.zip", size: 12_582_912, kind: "archive" },
-  { name: "proposta.key", size: 8_388_608, kind: "other" },
+  { name: "november-report.pdf", size: 245_760, kind: "pdf" },
+  { name: "holiday-kit-metrics.xlsx", size: 1_258_291, kind: "sheet" },
+  { name: "comments.csv", type: "text/plain", size: 18_432, kind: "sheet" },
+  { name: "script", type: "text/plain", size: 2_048, kind: "text" },
+  { name: "behind-the-scenes.mov", size: 31_457_280, kind: "video" },
+  { name: "voiceover.m4a", size: 2_516_582, kind: "audio" },
+  { name: "holiday-kit-cover.png", size: 421_888, kind: "image" },
+  { name: "holiday-photos.zip", size: 12_582_912, kind: "archive" },
+  { name: "proposal.key", size: 8_388_608, kind: "other" },
 ]
 
 const plainText = (text: string) => text.replace(/\u00a0/g, " ")
@@ -400,7 +397,7 @@ function FormatTable() {
   return (
     <table className="w-full max-w-2xl border-collapse text-sm">
       <caption className="pb-2 text-left font-medium">
-        Datas, bytes e dias (fuso {TZ})
+        Dates, bytes and days (time zone {TZ})
       </caption>
       <tbody>
         {formats.map(([call, output, expected]) => (
@@ -425,7 +422,7 @@ function FormatTable() {
 function FileTable() {
   return (
     <table className="w-full max-w-2xl border-collapse text-sm">
-      <caption className="pb-2 text-left font-medium">Tipos de arquivo</caption>
+      <caption className="pb-2 text-left font-medium">File types</caption>
       <tbody>
         {files.map((file) => {
           const kind = fileKind(file)
@@ -456,9 +453,9 @@ function FileTable() {
   )
 }
 
-/* Os formatos novos do chat-format, com data fixa e o fuso de Brasília; o espaço da unidade é o não separável. */
+/* The chat-format formats, with a fixed date and the Brasília time zone; the unit's space is non-breaking. */
 export const Formats: Story = {
-  name: "Formatos",
+  name: "Formats",
   render: () => (
     <div className="grid gap-6">
       <FormatTable />
@@ -478,7 +475,7 @@ export const Formats: Story = {
     for (const kind of kinds)
       await expect(kind.dataset.kind).toBe(kind.dataset.expected)
     const pdf = canvasElement.querySelector(
-      "[data-file='relatorio-novembro.pdf'] svg",
+      "[data-file='november-report.pdf'] svg",
     )
     await expect(pdf).toHaveClass("tabler-icon-file-type-pdf")
     await expect(fileKindIcon("other")).not.toBe(fileKindIcon("pdf"))

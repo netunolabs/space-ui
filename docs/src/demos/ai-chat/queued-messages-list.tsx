@@ -8,8 +8,8 @@ import {
 import { SendButton } from "@/components/ui/ai-chat/send-button"
 
 const waiting: QueuedMessage[] = [
-  { id: "foto", text: "Usa a foto 2 no carrossel", attachments: 1 },
-  { id: "sexta", text: "Depois agenda para sexta às 18h" },
+  { id: "photo", text: "Use photo 2 in the carousel", attachments: 1 },
+  { id: "friday", text: "Then schedule it for Friday at 18:00" },
 ]
 
 export default function QueuedMessagesListDemo() {
@@ -17,7 +17,9 @@ export default function QueuedMessagesListDemo() {
   const lastId = useRef(0)
   const [queue, setQueue] = useState(waiting)
   const [working, setWorking] = useState(true)
-  const [draft, setDraft] = useState("Troca #natal por #kitnatal nas legendas")
+  const [draft, setDraft] = useState(
+    "Swap #holiday for #holidaykit in the captions",
+  )
 
   const remove = (message: QueuedMessage) =>
     setQueue((current) => current.filter((item) => item.id !== message.id))
@@ -27,7 +29,7 @@ export default function QueuedMessagesListDemo() {
     if (!text) return
     if (working) {
       lastId.current += 1
-      const id = `fila-${lastId.current}`
+      const id = `queue-${lastId.current}`
       setQueue((current) => [...current, { id, text }])
     }
     setWorking(true)
@@ -38,7 +40,7 @@ export default function QueuedMessagesListDemo() {
     <div className="w-full max-w-2xl">
       <MessageQueue
         messages={queue}
-        agentName="a Mídia paga"
+        agentName="Paid media"
         defaultOpen
         onSendNow={remove}
         onDelete={remove}
@@ -58,11 +60,11 @@ export default function QueuedMessagesListDemo() {
       />
       <Composer
         apiRef={composer}
-        label="Mensagem para Mídia paga"
+        label="Message to Paid media"
         placeholder={
           working
-            ? "Mande mais instruções ou espere terminar"
-            : "Peça algo à Mídia paga"
+            ? "Send more instructions or wait for it to finish"
+            : "Ask Paid media for something"
         }
         value={draft}
         onValueChange={setDraft}
@@ -71,7 +73,7 @@ export default function QueuedMessagesListDemo() {
           <SendButton
             working={working}
             hasDraft={draft.trim() !== ""}
-            stopHint="Parar a Mídia paga"
+            stopHint="Stop Paid media"
             onSend={send}
             onStop={() => setWorking(false)}
           />

@@ -21,15 +21,15 @@ import { VoiceButton } from "./voice-recorder"
 const [, beach, , , sunset, , moonlight, arch] = sampleImages
 
 const photo: ComposerAttachment = {
-  id: "foto-1",
-  name: "kit-natal-vitrine.jpg",
+  id: "photo-1",
+  name: "holiday-kit-window.jpg",
   kind: "image",
   src: beach.src,
 }
 
 const sending: ComposerAttachment = {
-  id: "foto-2",
-  name: "kit-natal-mesa.jpg",
+  id: "photo-2",
+  name: "holiday-kit-table.jpg",
   kind: "image",
   src: sunset.src,
   uploading: true,
@@ -45,13 +45,13 @@ const video: ComposerAttachment = {
 
 const guide: ComposerAttachment = {
   id: "pdf-1",
-  name: "guia-da-marca-2026.pdf",
+  name: "brand-guide-2026.pdf",
   kind: "file",
 }
 
 const prices: ComposerAttachment = {
   id: "xlsx-1",
-  name: "tabela-precos-natal.xlsx",
+  name: "holiday-price-list.xlsx",
   kind: "file",
   uploading: true,
 }
@@ -59,7 +59,7 @@ const prices: ComposerAttachment = {
 const models: ModelOption[] = [{ value: "opus-5.5", name: "Opus 5.5" }]
 
 const meta = {
-  title: "AI Chat/Composer/Anexos no composer",
+  title: "AI Chat/Composer/Composer attachments",
   component: ComposerAttachments,
   tags: ["autodocs"],
   args: { items: [photo], onRemove: fn(), onOpen: fn() },
@@ -77,19 +77,19 @@ type Story = StoryObj<typeof meta>
 
 const opacityOf = (element: Element) => getComputedStyle(element).opacity
 
-/* A miniatura abre o visualizador; o X só aparece no hover ou no foco. */
+/* The thumbnail opens the viewer; the X only shows on hover or focus. */
 export const ImageAttached: Story = {
-  name: "Imagem anexada",
+  name: "Image attached",
   play: async ({ args, canvas }) => {
     const remove = canvas.getByRole("button", {
-      name: "Remover kit-natal-vitrine.jpg",
+      name: "Remove holiday-kit-window.jpg",
     })
     await expect(opacityOf(remove)).toBe("0")
     const open = canvas.getByRole("button", {
-      name: "Abrir kit-natal-vitrine.jpg",
+      name: "Open holiday-kit-window.jpg",
     })
     await userEvent.click(open)
-    await expect(args.onOpen).toHaveBeenCalledWith("foto-1")
+    await expect(args.onOpen).toHaveBeenCalledWith("photo-1")
     open.blur()
     await userEvent.unhover(open)
     await waitFor(() => expect(opacityOf(remove)).toBe("0"))
@@ -97,66 +97,66 @@ export const ImageAttached: Story = {
 }
 
 export const VideoAttached: Story = {
-  name: "Vídeo anexado",
+  name: "Video attached",
   args: { items: [video] },
   play: async ({ canvas }) => {
     await expect(canvas.getByText("0:24")).toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: "Abrir unboxing-carla.mp4" }),
+      canvas.getByRole("button", { name: "Open unboxing-carla.mp4" }),
     ).toBeInTheDocument()
   },
 }
 
-/* A miniatura fica a 50% com a faixa "Enviando"; o leitor ouve o nome do arquivo. */
+/* The thumbnail sits at 50% with the "Sending" banner; the screen reader hears the file name. */
 export const ImageUploading: Story = {
-  name: "Imagem enviando",
+  name: "Image sending",
   args: { items: [sending] },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("status")).toHaveTextContent(
-      "Enviando kit-natal-mesa.jpg",
+      "Sending holiday-kit-table.jpg",
     )
   },
 }
 
-/* O nome inteiro fica no title; remover não tira o foco de onde estava. */
+/* The full name goes in the title; removing keeps focus where it was. */
 export const FileAttached: Story = {
-  name: "Arquivo anexado",
+  name: "File attached",
   args: { items: [guide] },
   play: async ({ args, canvas }) => {
-    await expect(canvas.getByTitle("guia-da-marca-2026.pdf")).toBeVisible()
+    await expect(canvas.getByTitle("brand-guide-2026.pdf")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Remover guia-da-marca-2026.pdf" }),
+      canvas.getByRole("button", { name: "Remove brand-guide-2026.pdf" }),
     )
     await expect(args.onRemove).toHaveBeenCalledWith("pdf-1")
   },
 }
 
 export const FileUploading: Story = {
-  name: "Arquivo enviando",
+  name: "File sending",
   args: { items: [prices] },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("status")).toHaveTextContent(
-      "Enviando tabela-precos-natal.xlsx",
+      "Sending holiday-price-list.xlsx",
     )
   },
 }
 
 export const Failed: Story = {
-  name: "Erro ao anexar",
+  name: "Error attaching",
   args: {
     items: [guide],
-    error: "Não deu para anexar foto.heic: formato não aceito",
+    error: "Couldn't attach photo.heic: format not supported",
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("alert")).toHaveTextContent(
-      "Não deu para anexar foto.heic: formato não aceito",
+      "Couldn't attach photo.heic: format not supported",
     )
   },
 }
 
-/* No composer compacto, um contador no lugar das miniaturas diz quantos são e quantos sobem. */
+/* In the compact composer, a counter replaces the thumbnails and says how many there are and how many are uploading. */
 export const Compact: Story = {
-  name: "Compacto (contador)",
+  name: "Compact (counter)",
   decorators: [
     (Story) => (
       <div className="w-[min(728px,calc(100vw-2rem))]">
@@ -166,8 +166,8 @@ export const Compact: Story = {
   ],
   render: () => (
     <CompactComposer
-      label="Mensagem para Mídia paga"
-      value="Usa essas fotos no carrossel e segue o guia da marca"
+      label="Message to Paid media"
+      value="Use these photos in the carousel and follow the brand guide"
       start={<AttachmentCount items={[photo, sending, guide]} />}
       end={
         <>
@@ -178,44 +178,46 @@ export const Compact: Story = {
     />
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("3 anexos, 1 enviando")).toBeInTheDocument()
+    await expect(
+      canvas.getByText("3 attachments, 1 sending"),
+    ).toBeInTheDocument()
     await expect(canvas.getByText("3")).toBeVisible()
   },
 }
 
-/* O X aparece com o foco dentro da miniatura, como no hover (o evento sintético não liga o :hover). */
+/* The X shows with focus inside the thumbnail, as on hover (the synthetic event does not trigger :hover). */
 export const RemoveOnHover: Story = {
-  name: "Remover no hover",
+  name: "Remove on hover",
   args: {
-    items: [{ ...photo, id: "foto-3", name: "arco-praia.jpg", src: arch.src }],
+    items: [{ ...photo, id: "photo-3", name: "beach-arch.jpg", src: arch.src }],
   },
   play: async ({ args, canvas }) => {
     const remove = canvas.getByRole("button", {
-      name: "Remover arco-praia.jpg",
+      name: "Remove beach-arch.jpg",
     })
-    const tile = canvas.getByRole("button", { name: "Abrir arco-praia.jpg" })
+    const tile = canvas.getByRole("button", { name: "Open beach-arch.jpg" })
     await userEvent.tab()
     await userEvent.tab()
     await expect(remove).toHaveFocus()
     await waitFor(() => expect(opacityOf(remove)).toBe("1"))
     await userEvent.keyboard("{Enter}")
-    await expect(args.onRemove).toHaveBeenCalledWith("foto-3")
+    await expect(args.onRemove).toHaveBeenCalledWith("photo-3")
     remove.blur()
     await waitFor(() => expect(opacityOf(remove)).toBe("0"))
     await userEvent.click(tile)
-    await expect(args.onOpen).toHaveBeenCalledWith("foto-3")
+    await expect(args.onOpen).toHaveBeenCalledWith("photo-3")
     await waitFor(() => expect(opacityOf(remove)).toBe("1"))
   },
 }
 
-/* Com uma foto subindo, Enter e o enviar esperam (`canSubmit` e `uploading` andam juntos); remover deixa
-   o cursor no editor. */
+/* With a photo uploading, Enter and send wait (`canSubmit` and `uploading` go together); removing keeps
+   the cursor in the editor. */
 type InComposerArgs = ComposerAttachmentsProps & {
   onSend?: (text: string) => void
 }
 
 export const InComposer: StoryObj<InComposerArgs> = {
-  name: "No composer, com um anexo subindo",
+  name: "In the composer, with an attachment uploading",
   decorators: [
     (Story) => (
       <div className="w-[min(728px,calc(100vw-2rem))] p-3">
@@ -225,8 +227,8 @@ export const InComposer: StoryObj<InComposerArgs> = {
   ],
   render: ({ onSend, ...args }) => (
     <Composer
-      label="Mensagem para Mídia paga"
-      defaultValue="Usa essas fotos no carrossel e segue o guia da marca"
+      label="Message to Paid media"
+      defaultValue="Use these photos in the carousel and follow the brand guide"
       shortcut={null}
       canSubmit={false}
       onSubmit={(text) => onSend?.(text)}
@@ -249,45 +251,45 @@ export const InComposer: StoryObj<InComposerArgs> = {
   args: { items: [photo, sending, guide], onSend: fn() },
   play: async ({ args, canvasElement }) => {
     const field = screen.getByRole("textbox", {
-      name: "Mensagem para Mídia paga",
+      name: "Message to Paid media",
     })
     await userEvent.click(field)
     await userEvent.keyboard("{Enter}")
     await expect(args.onSend).not.toHaveBeenCalled()
     await userEvent.click(
-      screen.getByRole("button", { name: "Remover kit-natal-vitrine.jpg" }),
+      screen.getByRole("button", { name: "Remove holiday-kit-window.jpg" }),
     )
-    await expect(args.onRemove).toHaveBeenCalledWith("foto-1")
+    await expect(args.onRemove).toHaveBeenCalledWith("photo-1")
     await expect(field).toHaveFocus()
     await waitFor(() =>
       expect(
         canvasElement.querySelector("[data-slot=composer-live]"),
-      ).toHaveTextContent("kit-natal-vitrine.jpg removido"),
+      ).toHaveTextContent("holiday-kit-window.jpg removed"),
     )
     await expect(
-      screen.getByRole("button", { name: "Enviar. Esperando os anexos" }),
+      screen.getByRole("button", { name: "Send. Waiting for the attachments" }),
     ).toHaveAttribute("aria-disabled", "true")
   },
 }
 
-/* Dois anexos com o mesmo nome: o segundo aparece como "nome 2", na tela e no nome dos botões. */
+/* Two attachments with the same name: the second shows as "name 2", on screen and in the button names. */
 export const DuplicateNames: Story = {
-  name: "Nomes repetidos",
+  name: "Repeated names",
   args: {
     items: [
       photo,
-      { ...photo, id: "foto-4", src: arch.src },
+      { ...photo, id: "photo-4", src: arch.src },
       guide,
       { ...guide, id: "pdf-2" },
     ],
   },
   play: async ({ args, canvas }) => {
     await expect(
-      canvas.getByRole("button", { name: "Abrir kit-natal-vitrine 2.jpg" }),
+      canvas.getByRole("button", { name: "Open holiday-kit-window 2.jpg" }),
     ).toBeVisible()
-    await expect(canvas.getByText("guia-da-marca-2026 2.pdf")).toBeVisible()
+    await expect(canvas.getByText("brand-guide-2026 2.pdf")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Remover guia-da-marca-2026 2.pdf" }),
+      canvas.getByRole("button", { name: "Remove brand-guide-2026 2.pdf" }),
     )
     await expect(args.onRemove).toHaveBeenCalledWith("pdf-2")
   },
@@ -315,9 +317,9 @@ function UndoDemo(props: ComposerAttachmentsProps) {
   )
 }
 
-/* Com `onRestore`, remover mostra um toast com Desfazer, que devolve o anexo no mesmo lugar. */
+/* With `onRestore`, removing shows a toast with Undo, which brings the attachment back to the same place. */
 export const UndoRemove: Story = {
-  name: "Remover com desfazer",
+  name: "Remove with undo",
   args: { items: [photo, video, guide], onRestore: fn() },
   decorators: [
     (Story) => (
@@ -330,17 +332,17 @@ export const UndoRemove: Story = {
   render: (args) => <UndoDemo {...args} />,
   play: async ({ args, canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Remover unboxing-carla.mp4" }),
+      canvas.getByRole("button", { name: "Remove unboxing-carla.mp4" }),
     )
     await expect(args.onRemove).toHaveBeenCalledWith("video-1")
     await expect(canvas.queryByText("0:24")).toBeNull()
-    await screen.findByText("unboxing-carla.mp4 removido")
-    await userEvent.click(screen.getByRole("button", { name: "Desfazer" }))
+    await screen.findByText("unboxing-carla.mp4 removed")
+    await userEvent.click(screen.getByRole("button", { name: "Undo" }))
     await expect(args.onRestore).toHaveBeenCalledWith(video)
-    const tiles = canvas.getAllByRole("button", { name: /^Abrir/ })
+    const tiles = canvas.getAllByRole("button", { name: /^Open/ })
     await expect(tiles.map((tile) => tile.getAttribute("aria-label"))).toEqual([
-      "Abrir kit-natal-vitrine.jpg",
-      "Abrir unboxing-carla.mp4",
+      "Open holiday-kit-window.jpg",
+      "Open unboxing-carla.mp4",
     ])
   },
 }
@@ -349,7 +351,7 @@ function KeyboardDemo(props: ComposerAttachmentsProps) {
   const [items, setItems] = React.useState(props.items)
   return (
     <Composer
-      label="Mensagem para Mídia paga"
+      label="Message to Paid media"
       shortcut={null}
       tray={
         <ComposerAttachments
@@ -365,9 +367,9 @@ function KeyboardDemo(props: ComposerAttachmentsProps) {
   )
 }
 
-/* Pelo teclado, o X removido passa o foco ao X que ficou no lugar, ao anterior e, no último, ao editor. */
+/* With the keyboard, the removed X passes focus to the X that took its place, the previous one and, on the last, the editor. */
 export const RemoveWithKeyboard: Story = {
-  name: "Remover pelo teclado",
+  name: "Remove with the keyboard",
   args: { items: [photo, video, guide] },
   decorators: [
     (Story) => (
@@ -379,17 +381,17 @@ export const RemoveWithKeyboard: Story = {
   render: (args) => <KeyboardDemo {...args} />,
   play: async ({ args, canvas }) => {
     const remove = (name: string) =>
-      canvas.getByRole("button", { name: `Remover ${name}` })
+      canvas.getByRole("button", { name: `Remove ${name}` })
     remove("unboxing-carla.mp4").focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onRemove).toHaveBeenCalledWith("video-1")
-    await waitFor(() => expect(remove("guia-da-marca-2026.pdf")).toHaveFocus())
+    await waitFor(() => expect(remove("brand-guide-2026.pdf")).toHaveFocus())
     await userEvent.keyboard("{Enter}")
-    await waitFor(() => expect(remove("kit-natal-vitrine.jpg")).toHaveFocus())
+    await waitFor(() => expect(remove("holiday-kit-window.jpg")).toHaveFocus())
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
       expect(
-        canvas.getByRole("textbox", { name: "Mensagem para Mídia paga" }),
+        canvas.getByRole("textbox", { name: "Message to Paid media" }),
       ).toHaveFocus(),
     )
   },

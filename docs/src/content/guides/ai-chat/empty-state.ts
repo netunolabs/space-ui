@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "connect-first",
       title: "Before any account is connected",
       description:
-        'With `accounts={[]}`, a "Conectar uma conta" tile comes first, with `connectHint` under it, and only the first three suggestions stay. Those whose `requires` is not connected are locked. Here `onConnect` connects Meta Ads after a moment, with `loading` on meanwhile, and the grid unlocks. The composer is a plain `Textarea`: any field works in `composerRef`.',
+        'With `accounts={[]}`, a "Connect an account" tile comes first, with `connectHint` under it, and only the first three suggestions stay. Those whose `requires` is not connected are locked. Here `onConnect` connects Meta Ads after a moment, with `loading` on meanwhile, and the grid unlocks. The composer is a plain `Textarea`: any field works in `composerRef`.',
     },
     {
       id: "side-panel",
@@ -35,8 +35,8 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
-          default: '"netuno"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
+          default: '"uranus"',
           description: "The agent's color, on the 32px avatar.",
         },
         {
@@ -56,7 +56,7 @@ export const guide: Guide = {
           name: "accounts",
           type: "readonly ConnectedAccount[]",
           description:
-            'The connected accounts. With some, a suggestion whose `requires` is missing is locked, and the footer lists them. Empty, "Conectar uma conta" comes first and only three suggestions stay. Without the prop, nothing locks and there is no footer.',
+            'The connected accounts. With some, a suggestion whose `requires` is missing is locked, and the footer lists them. Empty, "Connect an account" comes first and only three suggestions stay. Without the prop, nothing locks and there is no footer.',
         },
         {
           name: "typing",
@@ -100,19 +100,19 @@ export const guide: Guide = {
           name: "onConnect",
           type: "() => void",
           description:
-            'Runs from the "Conectar uma conta" tile and from the "Conectar" link of the footer.',
+            'Runs from the "Connect an account" tile and from the "Connect" link of the footer.',
         },
         {
           name: "onManageAccounts",
           type: "() => void",
           description:
-            'Adds "Gerenciar" to the footer when accounts are connected.',
+            'Adds "Manage" to the footer when accounts are connected.',
         },
         {
           name: "connectHint",
           type: "string",
-          default: '"Instagram, Facebook ou Meta Ads"',
-          description: 'The hint under "Conectar uma conta".',
+          default: '"Instagram, Facebook or Meta Ads"',
+          description: 'The hint under "Connect an account".',
         },
       ],
     },
@@ -143,7 +143,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'A line of context under the title, such as "32 novos desde ontem".',
+            'A line of context under the title, such as "32 new since yesterday".',
         },
         {
           name: "prompt",
@@ -156,7 +156,7 @@ export const guide: Guide = {
           name: "requires",
           type: "string",
           description:
-            'The platform it needs, matched against `ConnectedAccount.platform`, such as "Instagram". Without that account, the suggestion is locked and its hint becomes "Precisa do Instagram".',
+            'The platform it needs, matched against `ConnectedAccount.platform`, such as "Instagram". Without that account, the suggestion is locked and its hint becomes "Needs Instagram".',
         },
       ],
     },
@@ -169,7 +169,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'How the footer names it, such as "@lumicosmeticos no Instagram".',
+            'How the footer names it, such as "@lumicosmetics on Instagram".',
         },
         {
           name: "platform",
@@ -182,11 +182,11 @@ export const guide: Guide = {
   ],
   accessibility: [
     "The agent's name is an `h1`, so the empty conversation is the top of the page outline.",
-    'The suggestions are a list named "Sugestões para começar" with a single Tab stop: the arrow keys move through the grid, in one or two columns, and Tab leaves it.',
+    'The suggestions are a list named "Suggestions to get started" with a single Tab stop: the arrow keys move through the grid, in one or two columns, and Tab leaves it.',
     "Each suggestion is a `button` named by its title and hint and described by the whole prompt, which is what goes to the composer.",
     "Enter or a click puts the prompt in the composer through your handler and moves the focus to `composerRef`, with the cursor at the end. ⌘ Enter or Ctrl Enter sends it.",
-    'A locked suggestion stays focusable with `aria-disabled`, so the arrows still reach it. It does nothing when pressed, and its hint says what it needs, such as "Precisa do Instagram".',
-    'While `loading`, a `status` named "Carregando sugestões" takes the place of the list.',
+    'A locked suggestion stays focusable with `aria-disabled`, so the arrows still reach it. It does nothing when pressed, and its hint says what it needs, such as "Needs Instagram".',
+    'While `loading`, a `status` named "Loading suggestions" takes the place of the list.',
     "The fade on entry and the hover transition stop with reduced motion.",
   ],
 }

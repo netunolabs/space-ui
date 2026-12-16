@@ -6,25 +6,31 @@ import { WorkRow, WorkRowLines } from "@/components/ui/ai-chat/work-row"
 import { Button } from "@/components/ui/button"
 
 const reviews = [
-  { post: "Reels Rotina da noite", change: "tirou a palavra barato" },
-  { post: "Carrossel Kit Natal", change: "encurtou para 140 caracteres" },
-  { post: "Story do frete grátis", change: "pôs o prazo de 22 dez" },
-  { post: "Post do sérum C", change: "trocou o tom para leve" },
-  { post: "Reels de presentes", change: "sem alteração" },
+  { post: "Evening routine Reel", change: "removed the word cheap" },
+  { post: "Holiday Kit carousel", change: "cut it to 140 characters" },
+  { post: "Free shipping Story", change: "added the Dec 22 deadline" },
+  { post: "Serum C post", change: "switched to a lighter tone" },
+  { post: "Gifts Reel", change: "no change" },
   {
-    post: "Carrossel antes e depois",
-    change: "tirou uma promessa de resultado",
+    post: "Before and after carousel",
+    change: "removed a promise of results",
   },
-  { post: "Story da enquete", change: "sem alteração" },
-  { post: "Post do protetor", change: "corrigiu FPS 50 para FPS 60" },
-  { post: "Reels do kit masculino", change: "pôs a hashtag da marca" },
-  { post: "Post do cupom NATAL10", change: "pôs a validade do cupom" },
-  { post: "Story da live", change: "trocou 19h por 20h" },
-  { post: "Carrossel de depoimentos", change: "pediu autorização de 2 fotos" },
-  { post: "Reels do unboxing", change: "sem alteração" },
-  { post: "Post do amigo secreto", change: "encurtou o primeiro parágrafo" },
-  { post: "Story de contagem regressiva", change: "sem alteração" },
-  { post: "Post de Ano-Novo", change: "trocou o emoji do fim" },
+  { post: "Poll Story", change: "no change" },
+  { post: "Sunscreen post", change: "corrected SPF 50 to SPF 60" },
+  { post: "Men's kit Reel", change: "added the brand hashtag" },
+  {
+    post: "HOLIDAY10 coupon post",
+    change: "added the coupon's expiration date",
+  },
+  { post: "Live Story", change: "changed 19:00 to 20:00" },
+  {
+    post: "Testimonials carousel",
+    change: "asked for permission for 2 photos",
+  },
+  { post: "Unboxing Reel", change: "no change" },
+  { post: "Secret Santa post", change: "shortened the first paragraph" },
+  { post: "Countdown Story", change: "no change" },
+  { post: "New Year's post", change: "changed the emoji at the end" },
 ]
 
 const FIRST = 4
@@ -50,8 +56,8 @@ export default function DetailBoxFollow() {
       <WorkRow
         className="w-full"
         icon={IconTextSpellcheck}
-        verb={{ running: "Revisando", done: "Revisou" }}
-        object={`${shown} legendas de dezembro`}
+        verb={{ running: "Reviewing", done: "Reviewed" }}
+        object={`${shown} December captions`}
         status={live ? "running" : "done"}
         startedAt={startedAt}
         nested={false}
@@ -61,7 +67,7 @@ export default function DetailBoxFollow() {
           size="summary"
           nested
           follow={live}
-          label="Legendas revisadas"
+          label="Captions reviewed"
         >
           <WorkRowLines>
             {reviews.slice(0, shown).map((review) => (
@@ -73,7 +79,7 @@ export default function DetailBoxFollow() {
         </DetailBox>
       </WorkRow>
       <Button size="compact" variant="outline" onClick={restart}>
-        Revisar de novo
+        Review again
       </Button>
     </div>
   )

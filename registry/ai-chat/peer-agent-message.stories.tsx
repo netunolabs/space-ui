@@ -10,18 +10,18 @@ const LIMIT = formatCurrency(2000)
 const SPENT = formatCurrency(9840)
 const BUDGET = formatCurrency(12000)
 const PACE = formatCurrency(656)
-const BUDGET_PREVIEW = `O limite de dezembro está em 82%. Posso liberar mais ${LIMIT} se você aprovar. Gasto até hoje: ${SPENT} de ${BUDGET}, no ritmo de ${PACE} por dia.`
+const BUDGET_PREVIEW = `The December limit is at 82%. I can release another ${LIMIT} if you approve. Spent so far: ${SPENT} of ${BUDGET}, at a pace of ${PACE} a day.`
 
 const meta = {
-  title: "AI Chat/Mensagens/Mensagem de outro agente ou rotina",
+  title: "AI Chat/Messages/Message from another agent or routine",
   component: PeerAgentMessage,
   tags: ["autodocs"],
   args: {
     kind: "received",
     agent: {
-      label: "Controle de verba",
-      hue: "nebulosa",
-      href: "#agente-verba",
+      label: "Budget control",
+      hue: "nebula",
+      href: "#agent-budget",
     },
     preview: BUDGET_PREVIEW,
     onOpenChange: fn(),
@@ -57,41 +57,43 @@ function BudgetDetail() {
   return (
     <>
       <p>
-        O limite de dezembro está em 82%. Posso liberar mais {LIMIT} se você
-        aprovar.
+        The December limit is at 82%. I can release another {LIMIT} if you
+        approve.
       </p>
       <ul>
         <li>
-          Gasto até hoje: {SPENT} de {BUDGET}
+          Spent so far: {SPENT} of {BUDGET}
         </li>
-        <li>Ritmo atual: {PACE} por dia</li>
-        <li>Sem ajuste, a verba acaba em {formatDate("2026-12-19")}</li>
+        <li>Current pace: {PACE} a day</li>
+        <li>
+          With no change, the budget runs out on {formatDate("2026-12-19")}
+        </li>
       </ul>
       <p>
-        Os {LIMIT} cobrem até o dia 24 no mesmo ritmo. A aprovação está na faixa
-        acima do campo de mensagem.
+        The {LIMIT} cover up to the 24th at the same pace. The approval is in
+        the banner above the message field.
       </p>
     </>
   )
 }
 
-/* Recolhida, a prévia corta numa linha; o `title` guarda o texto inteiro. */
+/* Collapsed, the preview cuts at one line; the `title` keeps the full text. */
 export const Received: Story = {
-  name: "Recebida de outro agente (recolhida com prévia)",
+  name: "Received from another agent (collapsed with preview)",
   render: (args) => (
     <PeerAgentMessage {...args}>
       <BudgetDetail />
     </PeerAgentMessage>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Mensagem de")).toBeVisible()
+    await expect(canvas.getByText("Message from")).toBeVisible()
     const preview = canvas.getByRole("button", { name: BUDGET_PREVIEW })
     await expect(preview).toHaveAttribute("aria-expanded", "false")
     await expect(preview).toHaveAttribute("title", BUDGET_PREVIEW)
     await expect(preview.scrollWidth).toBeGreaterThan(preview.clientWidth)
     await expect(canvas.queryByRole("list")).toBeNull()
     await expect(
-      canvas.getByRole("link", { description: "Agente: Controle de verba" }),
+      canvas.getByRole("link", { description: "Agent: Budget control" }),
     ).toBeVisible()
     await userEvent.tab()
     await userEvent.tab()
@@ -103,65 +105,67 @@ export const Received: Story = {
 }
 
 export const Sent: Story = {
-  name: "Enviada para outro agente",
+  name: "Sent to another agent",
   args: {
     kind: "sent",
-    agent: { label: "Revisor de textos", hue: "aurora", href: "#revisor" },
+    agent: { label: "Copy editor", hue: "aurora", href: "#reviewer" },
     preview:
-      "Revisa as 3 legendas do Kit Natal antes de eu agendar. Tom leve, até 150 caracteres e sem “imperdível” nem “corre”.",
+      "Review the 3 Holiday Kit captions before I schedule. Light tone, up to 150 characters and no “unmissable” or “hurry”.",
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Enviada para")).toBeVisible()
+    await expect(canvas.getByText("Sent to")).toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: /^Revisa as 3 legendas/ }),
+      canvas.getByRole("button", {
+        name: /^Review the 3 Holiday Kit captions/,
+      }),
     ).toHaveAttribute("aria-expanded", "false")
   },
 }
 
-/* A rotina diz quando roda no lugar das palavras do cabeçalho. */
+/* A routine says when it runs in place of the header words. */
 export const Routine: Story = {
-  name: "Rotina agendada",
+  name: "Scheduled routine",
   args: {
     kind: "routine",
-    lead: "Rotina semanal · seg, 09:00",
-    agent: { label: "Pesquisa de pauta", hue: "saturno", href: "#pauta" },
+    lead: "Weekly routine · Mon, 09:00",
+    agent: { label: "Topic research", hue: "saturn", href: "#topics" },
     preview:
-      "5 pautas novas para a semana. Duas estão em alta nas buscas: kit presente skincare e autocuidado no fim de ano.",
+      "5 new ideas for the week. Two are trending in searches: skincare gift kit and year-end self-care.",
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Rotina semanal · seg, 09:00")).toBeVisible()
+    await expect(canvas.getByText("Weekly routine · Mon, 09:00")).toBeVisible()
   },
 }
 
-/* Nos avisos o ícone leva a cor do estado, e a palavra vem depois do agente. */
+/* In notices the icon takes the state's color, and the word comes after the agent. */
 export const Finished: Story = {
-  name: "Aviso: agente terminou",
+  name: "Notice: agent finished",
   args: {
     kind: "finished",
-    agent: { label: "Exportação de dados", hue: "marte", href: "#exportacao" },
+    agent: { label: "Data export", hue: "mars", href: "#export" },
     preview:
-      "A planilha de resultados de novembro está pronta: 3 abas e 1.248 linhas, no banco da marca.",
+      "The November results spreadsheet is ready: 3 tabs and 1,248 rows, in the brand library.",
   },
   play: async ({ canvasElement, canvas }) => {
     const header = canvasElement.querySelector(
       "[data-slot=peer-agent-message-header]",
     )
-    await expect(header?.textContent).toMatch(/Exportação de dados\s*terminou/)
+    await expect(header?.textContent).toMatch(/Data export\s*finished/)
     await expect(header?.querySelector("[data-slot=icon-box]")).toHaveAttribute(
       "data-tone",
       "success",
     )
-    await expect(canvas.getByText("terminou")).toBeVisible()
+    await expect(canvas.getByText("finished")).toBeVisible()
   },
 }
 
 export const Failed: Story = {
-  name: "Aviso: agente falhou",
+  name: "Notice: agent failed",
   args: {
     kind: "failed",
-    agent: { label: "Mídia paga", hue: "mare", href: "#midia-paga" },
+    agent: { label: "Paid media", hue: "tide", href: "#paid-media" },
     preview:
-      "Não consegui ler a conta do TikTok porque o acesso expirou. Reconecte a conta para eu continuar.",
+      "I couldn't read the TikTok account because access expired. Reconnect the account so I can continue.",
   },
   play: async ({ canvasElement }) => {
     await expect(
@@ -171,22 +175,22 @@ export const Failed: Story = {
 }
 
 export const NeedsYou: Story = {
-  name: "Aviso: precisa de você",
+  name: "Notice: needs you",
   args: {
     kind: "needs-you",
-    preview: `Aprovar mais ${LIMIT} no orçamento de dezembro da campanha Natal 2026.`,
+    preview: `Approve another ${LIMIT} in the December budget of the Holiday 2026 campaign.`,
   },
   play: async ({ canvasElement, canvas }) => {
-    await expect(canvas.getByText("precisa de você")).toBeVisible()
+    await expect(canvas.getByText("needs you")).toBeVisible()
     await expect(
       canvasElement.querySelector("[data-slot=icon-box]"),
     ).toHaveAttribute("data-tone", "warning")
   },
 }
 
-/* O cabeçalho e a prévia abrem; a pílula leva ao agente sem abrir a mensagem. */
+/* The header and the preview open it; the pill leads to the agent without opening the message. */
 export const Expanded: Story = {
-  name: "Expandida",
+  name: "Expanded",
   render: (args) => (
     <PeerAgentMessage
       {...args}
@@ -198,7 +202,7 @@ export const Expanded: Story = {
   play: async ({ args, canvas, canvasElement }) => {
     navigate.mockClear()
     await userEvent.click(
-      canvas.getByRole("button", { description: "Agente: Controle de verba" }),
+      canvas.getByRole("button", { description: "Agent: Budget control" }),
     )
     await expect(navigate).toHaveBeenCalledOnce()
     await expect(args.onOpenChange).not.toHaveBeenCalled()
@@ -207,7 +211,7 @@ export const Expanded: Story = {
       "[data-slot=peer-agent-message-header]",
     ) as HTMLElement
     const toggle = canvas.getByRole("button", {
-      name: "Mostrar a mensagem inteira",
+      name: "Show the full message",
     })
     const body = document.getElementById(
       toggle.getAttribute("aria-controls") ?? "",
@@ -238,9 +242,9 @@ export const Expanded: Story = {
   },
 }
 
-/* Com movimento reduzido, a mensagem abre sem animar a altura. */
+/* With reduced motion, the message opens without animating the height. */
 export const ReducedMotion: Story = {
-  name: "Expandida com movimento reduzido",
+  name: "Expanded with reduced motion",
   render: (args) => (
     <div data-motion="reduce">
       <PeerAgentMessage {...args}>
@@ -250,7 +254,7 @@ export const ReducedMotion: Story = {
   ),
   play: async ({ canvas }) => {
     const toggle = canvas.getByRole("button", {
-      name: "Mostrar a mensagem inteira",
+      name: "Show the full message",
     })
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
@@ -262,26 +266,26 @@ export const ReducedMotion: Story = {
   },
 }
 
-/* Sem texto, a linha diz o que aconteceu e não abre nada. */
+/* Without text, the row says what happened and opens nothing. */
 export const Empty: Story = {
-  name: "Sem texto",
+  name: "No text",
   args: {
     kind: "routine",
-    lead: "Rotina diária · 08:00",
-    agent: { label: "Exportação de dados", hue: "marte", href: "#exportacao" },
+    lead: "Daily routine · 08:00",
+    agent: { label: "Data export", hue: "mars", href: "#export" },
     preview: undefined,
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Rodou uma rotina")).toBeVisible()
+    await expect(canvas.getByText("Ran a routine")).toBeVisible()
     await expect(
-      canvas.queryByRole("button", { name: "Mostrar a mensagem inteira" }),
+      canvas.queryByRole("button", { name: "Show the full message" }),
     ).toBeNull()
   },
 }
 
-/* Sem prévia, a linha recolhida diz o que chegou e abre a mensagem; um filho vazio conta como sem filho. */
+/* Without a preview, the collapsed row says what came and opens the message; an empty child counts as no child. */
 export const WithoutPreview: Story = {
-  name: "Sem prévia (só a mensagem)",
+  name: "No preview (only the message)",
   args: { preview: undefined },
   render: (args) => (
     <div className="flex flex-col gap-2">
@@ -290,8 +294,8 @@ export const WithoutPreview: Story = {
       </PeerAgentMessage>
       <PeerAgentMessage
         kind="finished"
-        agent={{ label: "Exportação de dados", hue: "marte" }}
-        preview="A planilha de novembro está pronta."
+        agent={{ label: "Data export", hue: "mars" }}
+        preview="The November spreadsheet is ready."
         defaultOpen
       >
         {false}
@@ -299,17 +303,17 @@ export const WithoutPreview: Story = {
     </div>
   ),
   play: async ({ args, canvas }) => {
-    const line = canvas.getByRole("button", { name: "Enviou uma mensagem" })
+    const line = canvas.getByRole("button", { name: "Sent a message" })
     await expect(line).toHaveAttribute("aria-expanded", "false")
     await expect(
-      canvas.getByText("A planilha de novembro está pronta."),
+      canvas.getByText("The November spreadsheet is ready."),
     ).toBeVisible()
     line.focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() => expect(canvas.getAllByRole("listitem")).toHaveLength(3))
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(true)
     const toggles = canvas.getAllByRole("button", {
-      name: "Mostrar a mensagem inteira",
+      name: "Show the full message",
     })
     await expect(toggles[0]).toHaveFocus()
     toggles[0].blur()
@@ -322,30 +326,30 @@ export const WithoutPreview: Story = {
 
 const [, , cover] = sampleImages
 
-/* Aberta, a mensagem de outro agente mostra os anexos dela: a mídia abre no visualizador, o arquivo na prévia. */
+/* When open, another agent's message shows its attachments: media opens in the viewer, the file in the preview. */
 export const ExpandedWithAttachments: Story = {
-  name: "Expandida com anexos",
+  name: "Expanded with attachments",
   args: {
     kind: "sent",
-    agent: { label: "Designer", hue: "aurora", href: "#agente-designer" },
+    agent: { label: "Designer", hue: "aurora", href: "#agent-designer" },
     preview:
-      "Pode adaptar a capa do carrossel para o Stories? Mandei a capa e o guia da marca.",
+      "Can you adapt the carousel cover for Stories? I sent the cover and the brand guide.",
     defaultOpen: true,
   },
   render: (args) => (
     <PeerAgentMessage {...args}>
       <p>
-        Pode adaptar a capa do carrossel para o Stories? Mandei a capa e o guia
-        da marca.
+        Can you adapt the carousel cover for Stories? I sent the cover and the
+        brand guide.
       </p>
       <MessageAttachments
         from="agent"
         media={[
-          { ...cover, name: "capa-kit-natal.jpg", width: 560, height: 700 },
+          { ...cover, name: "holiday-kit-cover.jpg", width: 560, height: 700 },
         ]}
         files={[
           {
-            name: "guia-da-marca-2026.pdf",
+            name: "brand-guide-2026.pdf",
             size: Math.round(1.8 * 1024 * 1024),
             type: "application/pdf",
           },
@@ -355,7 +359,7 @@ export const ExpandedWithAttachments: Story = {
   ),
   play: async ({ canvas }) => {
     const toggle = canvas.getByRole("button", {
-      name: "Mostrar a mensagem inteira",
+      name: "Show the full message",
     })
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
     const body = document.getElementById(
@@ -365,10 +369,10 @@ export const ExpandedWithAttachments: Story = {
       body.querySelector("[data-slot=message-attachments]"),
     ).toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: "capa-kit-natal.jpg" }),
+      canvas.getByRole("button", { name: "holiday-kit-cover.jpg" }),
     ).toBeVisible()
     await expect(
-      canvas.getByText("guia-da-marca-2026.pdf · 1,8 MB"),
+      canvas.getByText("brand-guide-2026.pdf · 1.8 MB"),
     ).toBeVisible()
   },
 }

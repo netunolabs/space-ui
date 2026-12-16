@@ -1,24 +1,24 @@
 import { AgentAvatar } from "@/components/ui/ai-chat/agent-avatar"
 
 const team = [
-  { hue: "mare", name: "Mídia paga" },
-  { hue: "nebulosa", name: "Controle de verba" },
-  { hue: "marte", name: "Exportação de dados" },
+  { hue: "tide", name: "Paid media" },
+  { hue: "nebula", name: "Budget control" },
+  { hue: "mars", name: "Data export" },
 ] as const
 
 export default function AgentAvatarSizes() {
   return (
     <div className="grid w-full max-w-md gap-5 text-sm">
       <header className="flex items-center gap-3">
-        <AgentAvatar hue="netuno" size={32} />
+        <AgentAvatar hue="uranus" size={32} />
         <div>
           <h4 className="font-medium">Community manager</h4>
           <p className="text-[13px] text-muted-foreground">
-            Responde a comunidade da @lumicosmeticos
+            Replies to the @lumicosmetics community
           </p>
         </div>
       </header>
-      <ul aria-label="Equipe" className="grid gap-0.5">
+      <ul aria-label="Team" className="grid gap-0.5">
         {team.map((agent) => (
           <li
             key={agent.hue}
@@ -30,10 +30,10 @@ export default function AgentAvatarSizes() {
         ))}
       </ul>
       <p className="text-muted-foreground">
-        O Community manager passou o orçamento do Kit Natal para{" "}
+        Community manager handed the Holiday Kit budget to{" "}
         <span className="inline-flex items-center gap-1 align-bottom font-medium text-foreground">
-          <AgentAvatar hue="mare" />
-          Mídia paga
+          <AgentAvatar hue="tide" />
+          Paid media
         </span>
         .
       </p>

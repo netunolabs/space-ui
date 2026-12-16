@@ -9,8 +9,8 @@ import {
 import { Button } from "@/components/ui/button"
 
 const results: Partial<Record<MobileApprovalStatus, string>> = {
-  approved: "O post do Kit Natal sai na sexta às 18:00.",
-  rejected: "O post fica na quinta ao meio-dia, como estava.",
+  approved: "The Holiday Kit post goes out on Friday at 18:00.",
+  rejected: "The post stays on Thursday at noon, as it was.",
 }
 
 const pause = (ms: number) =>
@@ -36,22 +36,22 @@ export default function MobileApprovalSheetSingleRequest() {
     <>
       <Button variant="outline" onClick={() => setOpen(true)}>
         <IconBell aria-hidden="true" />
-        Abrir a notificação
+        Open the notification
       </Button>
       <MobileApproval
         open={open}
         onOpenChange={setOpen}
         status={status}
         outcome={results[status]}
-        agentName="Planejamento"
-        agentHue="nebulosa"
+        agentName="Planning"
+        agentHue="nebula"
         requestedAt="2026-12-16T08:50:00-03:00"
         now="2026-12-16T09:02:00-03:00"
-        summary="Planejamento quer mover o post do Kit Natal de quinta ao meio-dia para sexta às 18:00, quando o seu público mais compra."
+        summary="Planning wants to move the Holiday Kit post from Thursday at noon to Friday at 18:00, when your audience buys the most."
         details={[
-          { label: "Hoje", value: "qui, 17 dez, 12:00" },
-          { label: "Proposto", value: "sex, 18 dez, 18:00" },
-          { label: "Conta", value: "@lumicosmeticos" },
+          { label: "Today", value: "Thu, Dec 17, 12:00" },
+          { label: "Proposed", value: "Fri, Dec 18, 18:00" },
+          { label: "Account", value: "@lumicosmetics" },
         ]}
         onAction={handle}
       />

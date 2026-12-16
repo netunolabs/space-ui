@@ -11,22 +11,22 @@ import { Button } from "@/components/ui/button"
 const covers: MediaItem[] = [
   {
     src: "/scenery/kanab-canyon.jpg",
-    alt: "Torres de pedra na névoa sobre um riacho",
-    caption: "Opção 1 · cânion na névoa",
+    alt: "Stone towers in the mist above a stream",
+    caption: "Option 1 · canyon in the mist",
     width: 690,
     height: 800,
   },
   {
     src: "/scenery/pink-terraces.jpg",
-    alt: "Terraços rosados com vapor descendo até um lago",
-    caption: "Opção 2 · terraços ao entardecer",
+    alt: "Pink terraces with steam stepping down to a lake",
+    caption: "Option 2 · terraces at dusk",
     width: 800,
     height: 498,
   },
   {
     src: "/scenery/calm-sea.jpg",
-    alt: "Mar calmo com um veleiro sob nuvens claras",
-    caption: "Opção 3 · mar calmo",
+    alt: "Calm sea with a sailboat under light clouds",
+    caption: "Option 3 · calm sea",
     width: 800,
     height: 521,
   },
@@ -36,7 +36,7 @@ function downloadCover(item: MediaItem, index: number) {
   if (!item.src) return
   const link = Object.assign(document.createElement("a"), {
     href: item.src,
-    download: `capa-guia-de-presentes-${index + 1}.jpg`,
+    download: `gift-guide-cover-${index + 1}.jpg`,
   })
   link.click()
 }
@@ -55,8 +55,8 @@ export default function ImageViewerCoverPicker() {
       />
       <div className="grid justify-items-start gap-2 text-sm">
         <p>
-          Capa do guia de presentes:{" "}
-          <span className="text-muted-foreground">opção {cover + 1}</span>
+          Gift guide cover:{" "}
+          <span className="text-muted-foreground">option {cover + 1}</span>
         </p>
         <Button
           variant="outline"
@@ -66,7 +66,7 @@ export default function ImageViewerCoverPicker() {
             setOpen(true)
           }}
         >
-          Trocar a capa
+          Change the cover
         </Button>
       </div>
       <ImageViewer
@@ -75,11 +75,11 @@ export default function ImageViewerCoverPicker() {
         onIndexChange={setShown}
         open={open}
         onOpenChange={setOpen}
-        title="Opções de capa do guia de presentes"
+        title="Gift guide cover options"
         onDownload={downloadCover}
         actions={(_, index) => (
           <ImageViewerAction
-            label="Usar como capa"
+            label="Use as cover"
             icon={IconStar}
             aria-pressed={cover === index}
             onClick={() => setCover(index)}

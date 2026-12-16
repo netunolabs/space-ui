@@ -12,24 +12,24 @@ import {
 } from "@/components/ui/ai-chat/chat-prose"
 
 const totals = [
-  { label: "Alcance", value: formatCompact(48_200), change: 12 },
-  { label: "Salvamentos", value: formatNumber(1_826), change: 31 },
-  { label: "Comentários", value: formatNumber(284), change: -4 },
+  { label: "Reach", value: formatCompact(48_200), change: 12 },
+  { label: "Saves", value: formatNumber(1_826), change: 31 },
+  { label: "Comments", value: formatNumber(284), change: -4 },
 ]
 
 const posts = [
-  { name: "Carrossel Kit Natal", reach: 26_100, saves: 1_320 },
-  { name: "Reels de bastidores", reach: 14_800, saves: 410 },
-  { name: "Story com cupom", reach: 7_300, saves: 96 },
+  { name: "Holiday Kit carousel", reach: 26_100, saves: 1_320 },
+  { name: "Behind-the-scenes Reel", reach: 14_800, saves: 410 },
+  { name: "Story with a coupon", reach: 7_300, saves: 96 },
 ]
 
 const BIO_LINK =
-  "https://example.com/kit-natal?utm_source=instagram&utm_medium=bio&utm_campaign=kit_natal_2026"
+  "https://example.com/holiday-kit?utm_source=instagram&utm_medium=bio&utm_campaign=holiday_kit_2026"
 
 export default function MessageMarkdownDemo() {
   return (
     <ChatProse className="w-full max-w-xl">
-      <h2>Resumo da semana</h2>
+      <h2>Weekly summary</h2>
       <ul>
         {totals.map((total) => (
           <li key={total.label}>
@@ -38,20 +38,20 @@ export default function MessageMarkdownDemo() {
           </li>
         ))}
       </ul>
-      <p>O comentário mais curtido do carrossel foi este:</p>
+      <p>The most liked comment on the carousel was this one:</p>
       <blockquote>
         <p>
-          Comprei o kit para a minha mãe e chegou em dois dias, já embrulhado.
-          Amei!
+          I bought the kit for my mom and it arrived in two days, already
+          wrapped. Loved it!
         </p>
         <p>@carolsantos, {formatDate("2026-12-03")}</p>
       </blockquote>
-      <ChatProseTable label="Tabela: desempenho por post">
+      <ChatProseTable label="Table: performance by post">
         <thead>
           <tr>
             <th>Post</th>
-            <th align="right">Alcance</th>
-            <th align="right">Salvamentos</th>
+            <th align="right">Reach</th>
+            <th align="right">Saves</th>
           </tr>
         </thead>
         <tbody>
@@ -65,15 +65,15 @@ export default function MessageMarkdownDemo() {
         </tbody>
       </ChatProseTable>
       <p>
-        Na sexta, repito o carrossel com <code>#presentedenatal</code>. Os
-        números vêm do{" "}
+        On Friday, I'll repeat the carousel with <code>#holidaygift</code>. The
+        numbers come from{" "}
         <ChatProseLink href="https://business.facebook.com/">
           Meta Business Suite
         </ChatProseLink>
         .
       </p>
-      <p>O link da bio fica com estes parâmetros:</p>
-      <ChatProsePre label="Código: link da bio com UTM">
+      <p>The bio link has these parameters:</p>
+      <ChatProsePre label="Code: bio link with UTM">
         <code>{BIO_LINK}</code>
       </ChatProsePre>
     </ChatProse>

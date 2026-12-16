@@ -10,11 +10,11 @@ import { IconBox } from "./icon-box"
 
 type ApprovalPostProps = Omit<React.ComponentProps<"div">, "children"> & {
   images: ReadonlyArray<{ src: string; alt: string }>
-  /** O ícone da rede, como o IconBrandInstagram. */
+  /** The network's icon, such as IconBrandInstagram. */
   icon?: Icon
   meta: React.ReactNode
   caption: string
-  /** O bloco da prévia na conversa: "#previa-do-post" rola até ele e leva o foco junto. */
+  /** The preview block in the conversation: "#post-preview" scrolls to it and takes the focus along. */
   previewHref?: string
   previewLabel?: string
 }
@@ -29,7 +29,7 @@ function idOf(fragment: string) {
   }
 }
 
-/* Um "#id" da própria página rola até o bloco sem trocar o endereço; o foco vai junto, para o leitor de tela. */
+/* An "#id" of the page itself scrolls to the block without changing the URL; the focus goes along, for screen readers. */
 function jumpToBlock(event: React.MouseEvent<HTMLAnchorElement>) {
   const href = event.currentTarget.getAttribute("href") ?? ""
   if (!href.startsWith("#")) return
@@ -48,14 +48,14 @@ function jumpToBlock(event: React.MouseEvent<HTMLAnchorElement>) {
   target.focus({ preventScroll: true })
 }
 
-/* A miniatura do post: até 3 imagens (1 num cartão estreito), a legenda em 2 linhas e o link para a prévia. */
+/* The post thumbnail: up to 3 images (1 in a narrow card), a 2-line caption and the link to the preview. */
 function ApprovalPost({
   images,
   icon,
   meta,
   caption,
   previewHref,
-  previewLabel = "Ver prévia",
+  previewLabel = "View preview",
   className,
   ...props
 }: ApprovalPostProps) {

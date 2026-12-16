@@ -10,22 +10,22 @@ import { UserMessage } from "@/components/ui/ai-chat/user-message"
 const photos: MediaItem[] = [
   {
     src: "/scenery/zoroaster-peak.jpg",
-    alt: "Cânion em tons quentes, com um rio ao fundo",
-    name: "foto-kit-natal-1.jpg",
+    alt: "Canyon in warm tones, with a river in the background",
+    name: "holiday-kit-photo-1.jpg",
     width: 800,
     height: 608,
   },
   {
     src: "/scenery/natural-arch.jpg",
-    alt: "Arco de rocha à beira de um mar azul",
-    name: "foto-kit-natal-2.jpg",
+    alt: "Rock arch beside a blue sea",
+    name: "holiday-kit-photo-2.jpg",
     width: 800,
     height: 622,
   },
 ]
 
 const briefing: FileAttachment = {
-  name: "briefing-natal.pdf",
+  name: "holiday-briefing.pdf",
   size: 240 * 1024,
   type: "application/pdf",
 }
@@ -34,18 +34,21 @@ export default function MessageAttachmentsDemo() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
       <UserMessage
-        text="Fotos novas do Kit Natal para o carrossel. O briefing vai junto."
+        text="New Holiday Kit photos for the carousel. The briefing is attached too."
         attachments={<MessageAttachments media={photos} files={[briefing]} />}
       />
       <AgentMessage agentName="Designer">
-        <p>Montei a capa do carrossel com a luz quente das suas fotos:</p>
+        <p>
+          I put together the carousel cover with the warm light from your
+          photos:
+        </p>
         <MessageImage
           src="/scenery/kanab-canyon.jpg"
-          alt="Capa do carrossel do Kit Natal: torres de pedra na névoa sobre um riacho"
+          alt="Holiday Kit carousel cover: stone towers in the mist above a stream"
           width={690}
           height={800}
         />
-        <p>Se gostar, sigo com as outras duas no mesmo estilo.</p>
+        <p>If you like it, I'll do the other two in the same style.</p>
       </AgentMessage>
     </div>
   )

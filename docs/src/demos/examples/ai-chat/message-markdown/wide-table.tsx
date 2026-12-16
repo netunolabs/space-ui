@@ -1,27 +1,27 @@
 import { ChatProse, ChatProseTable } from "@/components/ui/ai-chat/chat-prose"
 
 const columns = [
-  "Publicado",
-  "Formato",
-  "Alcance",
-  "Curtidas",
-  "Comentários",
-  "Salvamentos",
-  "Cliques no link",
+  "Published",
+  "Format",
+  "Reach",
+  "Likes",
+  "Comments",
+  "Saves",
+  "Link clicks",
 ]
 
 const rows = [
-  ["1 dez", "Carrossel", "31,4 mil", "2.108", "164", "1.402", "388"],
-  ["3 dez", "Reels", "52,9 mil", "4.771", "312", "905", "214"],
-  ["5 dez", "Story com enquete", "9,8 mil", "—", "—", "—", "97"],
-  ["8 dez", "Carrossel", "27,2 mil", "1.930", "141", "1.188", "301"],
+  ["Dec 1", "Carousel", "31.4K", "2,108", "164", "1,402", "388"],
+  ["Dec 3", "Reels", "52.9K", "4,771", "312", "905", "214"],
+  ["Dec 5", "Story with a poll", "9.8K", "—", "—", "—", "97"],
+  ["Dec 8", "Carousel", "27.2K", "1,930", "141", "1,188", "301"],
 ]
 
 export default function MessageMarkdownWideTable() {
   return (
     <ChatProse className="w-full max-w-xl">
-      <p>Os posts de dezembro até agora, do mais antigo ao mais novo:</p>
-      <ChatProseTable wide variant="framed" label="Tabela: posts de dezembro">
+      <p>The December posts so far, from oldest to newest:</p>
+      <ChatProseTable wide variant="framed" label="Table: December posts">
         <thead>
           <tr>
             {columns.map((column, index) => (
@@ -48,7 +48,8 @@ export default function MessageMarkdownWideTable() {
         </tbody>
       </ChatProseTable>
       <p>
-        O Reels do dia 3 alcançou mais, mas o carrossel ainda é o mais salvo.
+        The Dec 3 Reels reached more people, but the carousel is still the most
+        saved.
       </p>
     </ChatProse>
   )

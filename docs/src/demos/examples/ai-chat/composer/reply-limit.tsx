@@ -8,7 +8,7 @@ const LIMIT = 300
 export default function ComposerReplyLimit() {
   const counter = useId()
   const [reply, setReply] = useState(
-    "Oi, Marina! O Kit Natal volta ao estoque na segunda, e avisamos por aqui assim que chegar.",
+    "Hi, Marina! The Holiday Kit is back in stock on Monday, and we'll let you know here as soon as it arrives.",
   )
   const [published, setPublished] = useState<string>()
   const left = LIMIT - reply.length
@@ -21,8 +21,8 @@ export default function ComposerReplyLimit() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-2">
       <Composer
-        label="Resposta ao comentário da @marinasilva"
-        placeholder="Escreva a resposta que vai para o Instagram"
+        label="Reply to the comment by @marinasilva"
+        placeholder="Write the reply that goes to Instagram"
         value={reply}
         onValueChange={setReply}
         onSubmit={publish}
@@ -39,11 +39,11 @@ export default function ComposerReplyLimit() {
         id={counter}
         className="px-1 text-right text-xs text-muted-foreground tabular-nums"
       >
-        {left} de {LIMIT} caracteres restantes
+        {left} of {LIMIT} characters left
       </p>
       {published && (
         <p className="text-sm text-muted-foreground">
-          Publicada no Instagram: “{published}”
+          Posted on Instagram: “{published}”
         </p>
       )}
     </div>

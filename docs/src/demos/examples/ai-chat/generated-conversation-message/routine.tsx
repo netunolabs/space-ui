@@ -2,9 +2,9 @@ import { formatPercent } from "@/components/ui/ai-chat/chat-format"
 import { PeerAgentMessage } from "@/components/ui/ai-chat/peer-agent-message"
 
 const reports = {
-  label: "Relatórios",
-  hue: "saturno",
-  href: "#relatorios",
+  label: "Reports",
+  hue: "saturn",
+  href: "#reports",
 } as const
 
 export default function GeneratedConversationMessageRoutine() {
@@ -12,22 +12,22 @@ export default function GeneratedConversationMessageRoutine() {
     <div className="flex w-full max-w-xl flex-col gap-1">
       <PeerAgentMessage
         kind="routine"
-        lead="Rotina mensal · dia 1, 07:00"
+        lead="Monthly routine · day 1, 07:00"
         agent={reports}
-        preview="Fechamento de novembro: alcance, seguidores e o melhor post."
+        preview="November wrap-up: reach, followers and the best post."
         defaultOpen
       >
-        <p>Fechamento de novembro:</p>
+        <p>November wrap-up:</p>
         <ul>
-          <li>Alcance: 182 mil ({formatPercent(14, { signed: true })})</li>
-          <li>Seguidores: 24.310 ({formatPercent(3.1, { signed: true })})</li>
-          <li>Melhor post: carrossel “5 erros no skincare de verão”</li>
+          <li>Reach: 182K ({formatPercent(14, { signed: true })})</li>
+          <li>Followers: 24,310 ({formatPercent(3.1, { signed: true })})</li>
+          <li>Best post: carousel “5 summer skincare mistakes”</li>
         </ul>
       </PeerAgentMessage>
       <PeerAgentMessage
         kind="routine"
-        lead="Rotina diária · 23:00"
-        agent={{ label: "Backup de mídia", hue: "marte" }}
+        lead="Daily routine · 23:00"
+        agent={{ label: "Media backup", hue: "mars" }}
       />
     </div>
   )

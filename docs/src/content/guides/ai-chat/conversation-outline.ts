@@ -71,12 +71,12 @@ export const guide: Guide = {
             {
               name: "requests",
               description:
-                '"Seus pedidos": what the person asked. Picking one jumps to the request.',
+                '"Your requests": what the person asked. Picking one jumps to the request.',
             },
             {
               name: "replies",
               description:
-                '"Respostas": what the agent answered, for coming back to a result. Items without `reply` stay out.',
+                '"Replies": what the agent answered, for coming back to a result. Items without `reply` stay out.',
             },
           ],
         },
@@ -111,7 +111,7 @@ export const guide: Guide = {
           name: "onMissing",
           type: "(id: string) => void",
           description:
-            'Called when `getMessage` finds nothing, in place of the "Mensagem não encontrada" toast. The list closes either way.',
+            'Called when `getMessage` finds nothing, in place of the "Message not found" toast. The list closes either way.',
         },
         {
           name: "className",
@@ -136,7 +136,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'The request\'s line in "Seus pedidos", cut at two lines.',
+            'The request\'s line in "Your requests", cut at two lines.',
         },
         {
           name: "replyId",
@@ -148,17 +148,17 @@ export const guide: Guide = {
           name: "reply",
           type: "string",
           description:
-            'The reply\'s line in "Respostas". An item without it stays out of that tab.',
+            'The reply\'s line in "Replies". An item without it stays out of that tab.',
         },
       ],
     },
   ],
   accessibility: [
-    'The rail is a button named "Sumário da conversa" with `aria-expanded`, and the list opens in a dialog with the same name. Hovering opens it, Enter or Space opens it from the keyboard, and Esc closes it and returns the focus to the rail.',
-    'The tabs "Seus pedidos" and "Respostas" are buttons with `aria-pressed`, and the list below is an `ol` named after the tab. ↑ and ↓ move between the items, wrapping at the ends.',
+    'The rail is a button named "Conversation outline" with `aria-expanded`, and the list opens in a dialog with the same name. Hovering opens it, Enter or Space opens it from the keyboard, and Esc closes it and returns the focus to the rail.',
+    'The tabs "Your requests" and "Replies" are buttons with `aria-pressed`, and the list below is an `ol` named after the tab. ↑ and ↓ move between the items, wrapping at the ends.',
     "The request in view, or the one just picked until the person scrolls, has `aria-current` in the list. The longer tick on the rail repeats it for the eye, and the ticks themselves are not read.",
     "Picking an item scrolls its message to 16px from the top and puts the focus on it, so reading continues from there. The message takes the focus only while it has it: the temporary `tabindex` goes away on blur.",
     "With reduced motion, the jump is instant and the message does not flash; the focus alone marks where it landed.",
-    'When the message is not found, the "Mensagem não encontrada" toast says so and the focus returns to the rail.',
+    'When the message is not found, the "Message not found" toast says so and the focus returns to the rail.',
   ],
 }

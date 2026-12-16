@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "relative",
       title: "Relative times in a history",
       description:
-        '`format="relative"` counts back from `now`: "agora", "há 12 min", "há 3 h", "ontem, 18:40", then the day, with the year when it is not this year. With a fixed `now` the text never changes; without it, it updates every minute.',
+        '`format="relative"` counts back from `now`: "now", "12 min ago", "3 h ago", "yesterday, 18:40", then the day, with the year when it is not this year. With a fixed `now` the text never changes; without it, it updates every minute.',
     },
     {
       id: "elapsed",
@@ -25,7 +25,7 @@ export const guide: Guide = {
     {
       component: "ChatTime",
       description:
-        "A `time` element with the date in a Brazilian format and the full date as its `title`. It renders nothing for an invalid date.",
+        "A `time` element with a short date and the full date as its `title`. It renders nothing for an invalid date.",
       props: [
         {
           name: "date",
@@ -46,16 +46,16 @@ export const guide: Guide = {
             },
             {
               name: "day",
-              description: '"qui, 10 dez", for a date without a time.',
+              description: '"Thu, Dec 10", for a date without a time.',
             },
             {
               name: "day-time",
-              description: '"qui, 10 dez, 14:31", for something scheduled.',
+              description: '"Thu, Dec 10, 14:31", for something scheduled.',
             },
             {
               name: "relative",
               description:
-                '"há 5 min", "ontem, 18:40", for lists such as the history.',
+                '"5 min ago", "yesterday, 18:40", for lists such as the history.',
             },
           ],
         },
@@ -152,8 +152,8 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    "`ChatTime` renders a `time` element with a machine-readable `dateTime` and the full date in `title`, such as “quinta-feira, 10 de dezembro de 2026, 14:31”.",
-    "`Duration` hides the short text from screen readers and gives them the full words instead: “4 s” is read as “4 segundos”. Its `dateTime` is an ISO duration, such as `PT4S`.",
+    "`ChatTime` renders a `time` element with a machine-readable `dateTime` and the full date in `title`, such as “Thursday, December 10, 2026, 14:31”.",
+    "`Duration` hides the short text from screen readers and gives them the full words instead: “4 s” is read as “4 seconds”. Its `dateTime` is an ISO duration, such as `PT4S`.",
     "`ElapsedTime` is not a live region, so the count is not read aloud every second; announce the end of the work yourself if it matters.",
     "The timer stops counting while it is off screen or the tab is hidden, and catches up when it comes back.",
   ],

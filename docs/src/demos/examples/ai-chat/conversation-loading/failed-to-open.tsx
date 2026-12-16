@@ -32,24 +32,25 @@ export default function ConversationLoadingFailedToOpen() {
   return (
     <section
       ref={pane}
-      aria-label="Conversa Verba de dezembro"
+      aria-label="December budget conversation"
       tabIndex={-1}
       className="grid w-full max-w-xl gap-4 rounded-xl bg-background p-4 ring-1 ring-border outline-none"
     >
       {load === "failed" && (
         <ConversationLoadError
-          description="A conexão caiu no meio do caminho. Nada se perdeu."
+          description="The connection dropped halfway through. Nothing was lost."
           onRetry={retry}
         />
       )}
       {load === "loading" && <ConversationSkeleton />}
       {load === "ready" && (
         <>
-          <UserMessage text="Quanto sobra da verba de dezembro?" />
-          <AgentMessage agentName="Mídia paga">
+          <UserMessage text="How much of the December budget is left?" />
+          <AgentMessage agentName="Paid media">
             <p>
-              Sobram R$ 3.180 dos R$ 12.000 do mês. No ritmo atual, a verba
-              acaba no dia 27, quatro dias antes do fim do mês.
+              There's $3,180 left of the month's $12,000. At the current pace,
+              the budget runs out on the 27th, four days before the end of the
+              month.
             </p>
           </AgentMessage>
         </>
@@ -57,8 +58,8 @@ export default function ConversationLoadingFailedToOpen() {
       {load === "ready" ? (
         <Composer
           apiRef={composer}
-          label="Mensagem para Mídia paga"
-          placeholder="Peça algo à Mídia paga…"
+          label="Message to Paid media"
+          placeholder="Ask Paid media for something…"
         />
       ) : (
         <ComposerSkeleton />

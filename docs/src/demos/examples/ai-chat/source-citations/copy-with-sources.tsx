@@ -17,20 +17,20 @@ import { Textarea } from "@/components/ui/textarea"
 const references: CitationSource[] = [
   {
     kind: "social",
-    site: "@rotinadepele",
-    origin: "TikTok · @rotinadepele",
-    title: "Rotina de 3 passos para o verão",
-    metric: "840 mil curtidas",
+    site: "@skincareroutine",
+    origin: "TikTok · @skincareroutine",
+    title: "3-step routine for summer",
+    metric: "840K likes",
     date: "2026-12-07",
-    href: "https://www.tiktok.com/@rotinadepele",
+    href: "https://www.tiktok.com/@skincareroutine",
     icon: IconBrandTiktok,
-    openLabel: "Abrir no TikTok",
+    openLabel: "Open on TikTok",
   },
   {
-    site: "relatorio.example.com",
-    title: "Vídeos curtos: retenção por duração",
+    site: "report.example.com",
+    title: "Short videos: retention by length",
     date: "2026-11-20",
-    href: "https://relatorio.example.com/videos-curtos",
+    href: "https://report.example.com/short-videos",
   },
 ]
 
@@ -44,16 +44,16 @@ export default function SourceCitationsCopyWithSources() {
     <div className="flex w-full max-w-xl flex-col gap-4">
       <Citations sources={references}>
         <AgentMessage
-          agentName="Roteirista"
+          agentName="Scriptwriter"
           sources={<CitationList className="m-0" />}
           actions={<AgentMessageActions reveal="always" text={copyText} />}
         >
           <div ref={body}>
             <p>
-              Rotinas de pele em 3 passos estão entre os vídeos mais curtidos da
-              semana
-              <CitationMarker number={1} />. Vídeos de até 30 segundos são
-              vistos até o fim duas vezes mais
+              3-step skincare routines are among the most liked videos of the
+              week
+              <CitationMarker number={1} />. Videos of up to 30 seconds are
+              watched to the end twice as often
               <CitationMarker number={2} />.
             </p>
           </div>
@@ -61,8 +61,8 @@ export default function SourceCitationsCopyWithSources() {
       </Citations>
       <Textarea
         rows={6}
-        aria-label="Área para colar"
-        placeholder="Copie a resposta e cole aqui"
+        aria-label="Paste area"
+        placeholder="Copy the reply and paste it here"
         value={pasted}
         onValueChange={setPasted}
       />

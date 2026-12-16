@@ -12,15 +12,15 @@ export default function AutonomyPickerDemo() {
   return (
     <div className="w-full max-w-2xl pt-16">
       <Composer
-        label="Mensagem para Community manager"
-        placeholder="Peça algo ao Community manager"
+        label="Message to Community manager"
+        placeholder="Ask Community manager for something"
       />
       <div className="mt-1.5 flex h-6 justify-end pr-3">
         <AutonomyPicker
           value={autonomy}
           onValueChange={setAutonomy}
-          agentName="o Community manager"
-          confirmDescription="Vai publicar posts e responder comentários sem perguntar. Cada ação deixa um recibo na conversa, com desfazer."
+          agentName="Community manager"
+          confirmDescription="It will publish posts and reply to comments without asking. Each action leaves a receipt in the conversation, with undo."
         />
       </div>
     </div>

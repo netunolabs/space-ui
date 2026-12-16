@@ -15,18 +15,18 @@ const sentAt = "2026-12-10T14:32:00-03:00"
 const suggestedAt = "2026-12-11T18:00:00-03:00"
 
 const intro =
-  "Fiz três opções. A primeira puxa pelo presente, a segunda pelo frete e a terceira pela urgência:"
+  "I made three options. The first leans on the gift, the second on shipping and the third on urgency:"
 
 const options = [
-  "Presente que cuida de quem você ama. O Kit Natal Lumi chega pronto para presentear. #presentedenatal",
-  "Frete grátis no Kit Natal até 20/12, e o seu presente chega em até 2 dias úteis. #presentedenatal",
-  "Os kits com brinde estão acabando. Garanta o seu antes do dia 20. #presentedenatal",
+  "A gift that cares for the ones you love. The Lumi Holiday Kit arrives ready to gift. #holidaygift",
+  "Free shipping on the Holiday Kit until Dec 20, and your gift arrives in up to 2 business days. #holidaygift",
+  "The kits with a free gift are running out. Get yours before the 20th. #holidaygift",
 ]
 
-const outro =
-  "As três têm menos de 150 caracteres. Deixei o carrossel em rascunho com a primeira:"
+const closing =
+  "All three are under 150 characters. I left the carousel as a draft with the first one:"
 
-const reply = [intro, ...options.map((o, i) => `${i + 1}. ${o}`), outro].join(
+const reply = [intro, ...options.map((o, i) => `${i + 1}. ${o}`), closing].join(
   "\n",
 )
 
@@ -38,7 +38,7 @@ function CarouselDraft() {
       <div className="flex min-w-0 gap-3 p-3">
         <img
           src="/scenery/zoroaster-peak.jpg"
-          alt="Capa do carrossel do Kit Natal"
+          alt="Cover of the Holiday Kit carousel"
           width={800}
           height={608}
           className="h-32.5 w-26 shrink-0 rounded-lg object-cover"
@@ -46,8 +46,8 @@ function CarouselDraft() {
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex min-w-0 items-center gap-1.5 text-[13px]">
             <IconBox icon={IconBrandInstagram} />
-            <span className="font-medium">@lumicosmeticos</span>
-            <span className="truncate text-muted-foreground">· 3 imagens</span>
+            <span className="font-medium">@lumicosmetics</span>
+            <span className="truncate text-muted-foreground">· 3 images</span>
             <StatusLabel
               status={scheduled ? "scheduled" : "draft"}
               at={scheduled ? suggestedAt : undefined}
@@ -61,11 +61,11 @@ function CarouselDraft() {
               size="compact"
               onClick={() => setScheduled((current) => !current)}
             >
-              {scheduled ? "Desfazer" : "Agendar"}
+              {scheduled ? "Undo" : "Schedule"}
             </Button>
             {!scheduled && (
               <span className="truncate text-[13px] text-muted-foreground">
-                Sugestão: {formatDayTime(suggestedAt)}
+                Suggestion: {formatDayTime(suggestedAt)}
               </span>
             )}
           </div>
@@ -85,7 +85,7 @@ export default function AgentMessageDemo() {
           reveal="always"
           text={reply}
           plainText={reply}
-          link="https://example.com/c/kit-natal#m-42"
+          link="https://example.com/c/holiday-kit#m-42"
           time={sentAt}
         />
       }
@@ -96,7 +96,7 @@ export default function AgentMessageDemo() {
           <li key={option}>{option}</li>
         ))}
       </ol>
-      <p>{outro}</p>
+      <p>{closing}</p>
       <CarouselDraft />
     </AgentMessage>
   )

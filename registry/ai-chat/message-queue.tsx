@@ -28,7 +28,7 @@ import {
 
 type MessageQueueProps = QueueActions & {
   messages: QueuedMessage[]
-  /** Quem trabalha agora, com artigo: "Vai quando a Mídia paga terminar". */
+  /** Who is working now, as in "Goes out when Paid media finishes". */
   agentName?: string
   open?: boolean
   defaultOpen?: boolean
@@ -36,19 +36,19 @@ type MessageQueueProps = QueueActions & {
   editingId?: string | null
   defaultEditingId?: string | null
   onEditingIdChange?: (id: string | null) => void
-  /** A nova ordem, em ids, depois de soltar uma mensagem arrastada. */
+  /** The new order, as ids, after a dragged message is dropped. */
   onReorder?: (ids: string[]) => void
   onEdit?: (message: QueuedMessage, text: string) => void
-  /** Para onde vai o foco quando a última mensagem sai da fila: o campo do composer. */
+  /** Where focus goes when the last message leaves the queue: the composer field. */
   finalFocus?: () => HTMLElement | null | undefined
-  /** O relógio das agendadas; sem ele, a fila acompanha a hora a cada 30 s. */
+  /** The clock for scheduled messages; without it, the queue follows the time every 30 s. */
   now?: DateInput
-  /** Celular: as ações de cada linha ficam atrás do botão "Ações". Num ponteiro grosso, liga sozinho. */
+  /** Phone: each row's actions sit behind the "Actions" button. Turns on by itself with a coarse pointer. */
   touch?: boolean
   className?: string
 }
 
-/* A contagem pisca invertida por 1,2 s quando uma mensagem entra na fila; outra que chega recomeça a conta. */
+/* The count flashes inverted for 1.2 s when a message joins the queue; another arrival restarts the timer. */
 function useArrivalFlash(count: number) {
   const [arrival, setArrival] = React.useState(0)
   useChange(count, (next, previous) => {
@@ -69,7 +69,7 @@ const DEPARTURE_MS = 3000
 const busy = (message?: QueuedMessage) =>
   !message || message.status === "sending"
 
-/* Só devolve o foco que se perdeu com a linha ou que ainda está na fila: quem já foi para o campo fica lá. */
+/* Only returns focus that was lost with the row or is still in the queue: whoever moved to the field stays there. */
 function focusIsFree(section: HTMLElement | null) {
   const active = document.activeElement
   return !active || active === document.body || !!section?.contains(active)
@@ -94,7 +94,7 @@ function neighbourTarget(
   )
 }
 
-/* Excluir ou enviar tira os botões da linha: o foco vai para a mesma ação da vizinha, ou para o cabeçalho. */
+/* Deleting or sending removes the row's buttons: focus goes to the same action in the neighbor, or to the header. */
 function useDepartureFocus(
   messages: QueuedMessage[],
   finalFocus: MessageQueueProps["finalFocus"],
@@ -118,7 +118,7 @@ function useDepartureFocus(
         : (neighbourTarget(leaving, byId, section.current) ?? header.current)
     target?.focus()
   }, [messages, finalFocus])
-  /* Um envio que espera o servidor ou uma exclusão cancelada não deixam a saída armada para sempre. */
+  /* A send waiting on the server or a canceled deletion does not leave the exit armed forever. */
   const depart = (message: QueuedMessage, action: string) => {
     pending.current = {
       id: message.id,
@@ -162,9 +162,9 @@ function QueueHeader({
       ref={ref}
       className="group/queue flex min-h-8 w-full items-center gap-1.5 rounded-t-xl pr-1.5 pl-3 text-left text-[0.8125rem] font-medium outline-ring hover:bg-background/80 focus-visible:-outline-offset-2 focus-visible:outline-2"
     >
-      Fila
+      Queue
       <CountPill count={count} flash={flash} />
-      <span className="sr-only">{count === 1 ? "mensagem" : "mensagens"}</span>
+      <span className="sr-only">{count === 1 ? "message" : "messages"}</span>
       <span className="ml-auto grid size-6 place-items-center">
         <IconChevronDown
           aria-hidden="true"
@@ -176,7 +176,7 @@ function QueueHeader({
   )
 }
 
-/* As máscaras de 24px só aparecem do lado em que há mensagem escondida. */
+/* The 24px masks only show on the side where a message is hidden. */
 function ScrollBox({ children }: { children: React.ReactNode }) {
   const [box, setBox] = React.useState<HTMLDivElement | null>(null)
   const edges = useScrollEdges(box)
@@ -210,14 +210,14 @@ function announcedActions(
       onSendNow &&
       ((message) => {
         depart(message, "send")
-        announce(`Enviando: ${message.text}`)
+        announce(`Sending: ${message.text}`)
         onSendNow(message)
       }),
     onDelete:
       onDelete &&
       ((message) => {
         depart(message, "delete")
-        announce("Mensagem excluída da fila")
+        announce("Message deleted from the queue")
         onDelete(message)
       }),
   }
@@ -226,13 +226,13 @@ function announcedActions(
 function MoveHint({ id }: { id: string }) {
   return (
     <p id={id} className="sr-only">
-      Espaço pega a mensagem, as setas mudam o lugar, Espaço solta e Esc
-      cancela.
+      Space picks up the message, the arrow keys move it, Space drops it and Esc
+      cancels.
     </p>
   )
 }
 
-/* No servidor e na hidratação não há relógio: o tempo até a agendada só entra depois de montar. */
+/* On the server and during hydration there is no clock: the time to the scheduled one only shows after mount. */
 function useQueueClock(now?: DateInput) {
   const clock = useNow(30_000, now === undefined)
   const hydrated = useHydrated()
@@ -288,7 +288,7 @@ function MessageQueue({
       {messages.length > 0 && (
         <section
           ref={section}
-          aria-label="Fila de mensagens"
+          aria-label="Message queue"
           data-slot="message-queue"
           className={cn(
             "mx-3 -mb-5 rounded-t-xl border border-b-0 border-border bg-surface-raised pb-5",

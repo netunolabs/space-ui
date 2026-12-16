@@ -11,12 +11,12 @@ import { Spinner } from "./activity-motion"
 
 type ChipProps = Omit<ButtonProps, "variant" | "size" | "children"> & {
   children?: React.ReactNode
-  /** O glifo à esquerda, no tom de ícone: a seta de uma sugestão. */
+  /** The glyph on the left, in the icon tone: a suggestion's arrow. */
   icon?: Icon
-  /** Controlado: com ele o chip vira interruptor (`aria-pressed`) e, ligado, mostra o check no lugar do ícone. */
+  /** Controlled: with it the chip becomes a toggle (`aria-pressed`) and, when on, shows the check in place of the icon. */
   pressed?: boolean
   onPressedChange?: (pressed: boolean) => void
-  /** O spinner toma o lugar do ícone enquanto a escolha é enviada; o chip fica `aria-disabled` e o clique não chega ao `onClick`. */
+  /** The spinner replaces the icon while the choice is sent; the chip is `aria-disabled` and the click never reaches `onClick`. */
   pending?: boolean
 }
 
@@ -46,7 +46,7 @@ function Leading({
   )
 }
 
-/* A pílula de escolha de 28px: as razões de um feedback e as sugestões de próximo passo. */
+/* The 28px choice pill: feedback reasons and next step suggestions. */
 function Chip({
   icon,
   pressed,

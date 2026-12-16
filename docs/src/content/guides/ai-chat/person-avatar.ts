@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "tones",
       title: "Neutral, tinted or brand",
       description:
-        "With no color, the avatar is neutral, for the team. `hue` tints it with 18% of an agent's color, for the client's account; `tone=\"brand\"` fills it and turns the letter white, in the Netuno color when there is no `hue`.",
+        "With no color, the avatar is neutral, for the team. `hue` tints it with 18% of an agent's color, for the client's account; `tone=\"brand\"` fills it and turns the letter white, in the Uranus blue when there is no `hue`.",
     },
     {
       id: "stack",
@@ -63,7 +63,7 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description:
             "An agent's color. With it, the tone becomes `tint` unless you set `tone`.",
         },
@@ -85,7 +85,7 @@ export const guide: Guide = {
             {
               name: "brand",
               description:
-                "The full color with a white letter, for a brand. Without `hue`, the Netuno color.",
+                "The full color with a white letter, for a brand. Without `hue`, the Uranus blue.",
             },
           ],
         },

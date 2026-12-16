@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "reply-mode",
       title: "First sentence or the whole reply",
       description:
-        '`reply` takes the markdown of the answer. With `replyMode="first-sentence"` the reader hears "Resposta pronta:" and the first sentence after the heading; `full` reads every heading, paragraph and item, without the markdown marks. A new `turnId` for each request lets the same reply be announced again.',
+        '`reply` takes the markdown of the answer. With `replyMode="first-sentence"` the reader hears "Reply ready:" and the first sentence after the heading; `full` reads every heading, paragraph and item, without the markdown marks. A new `turnId` for each request lets the same reply be announced again.',
     },
     {
       id: "blocking-error",
       title: "A long task that fails",
       description:
-        '`stillWorkingInterval` is 3 seconds here, so "ainda está trabalhando" repeats while the agent works; the default is 30. When `status` turns to `error`, the `error` text goes to the assertive region and interrupts what the reader is saying.',
+        '`stillWorkingInterval` is 3 seconds here, so "is still working" repeats while the agent works; the default is 30. When `status` turns to `error`, the `error` text goes to the assertive region and interrupts what the reader is saying.',
     },
     {
       id: "shared-region",
@@ -31,8 +31,7 @@ export const guide: Guide = {
           name: "agentName",
           type: "string",
           required: true,
-          description:
-            'Who works, in the sentences: "Mídia paga está trabalhando."',
+          description: 'Who works, in the sentences: "Paid media is working."',
         },
         {
           name: "status",
@@ -44,22 +43,22 @@ export const guide: Guide = {
             {
               name: "working",
               description:
-                'The agent started: "Mídia paga está trabalhando.", once per turn, then "Mídia paga ainda está trabalhando." every `stillWorkingInterval`.',
+                'The agent started: "Paid media is working.", once per turn, then "Paid media is still working." every `stillWorkingInterval`.',
             },
             {
               name: "waiting",
               description:
-                'The agent needs the person: "Aprovação necessária:" and the `request`, assertive.',
+                'The agent needs the person: "Approval needed:" and the `request`, assertive.',
             },
             {
               name: "done",
               description:
-                'The reply is ready: "Resposta pronta:" and the `reply`, polite.',
+                'The reply is ready: "Reply ready:" and the `reply`, polite.',
             },
             {
               name: "error",
               description:
-                'The turn stopped: "Erro:" and the `error`, assertive.',
+                'The turn stopped: "Error:" and the `error`, assertive.',
             },
           ],
         },
@@ -67,7 +66,7 @@ export const guide: Guide = {
           name: "turnId",
           type: "string | number",
           description:
-            'Changes with each turn, so "está trabalhando" is said once per turn and the same sentences can be said again in the next one. Without it, a new turn starts when `working` follows `idle`, `done` or `error`.',
+            'Changes with each turn, so "is working" is said once per turn and the same sentences can be said again in the next one. Without it, a new turn starts when `working` follows `idle`, `done` or `error`.',
         },
         {
           name: "reply",
@@ -97,7 +96,7 @@ export const guide: Guide = {
           name: "suggestions",
           type: "number",
           description:
-            'How many next steps came with the reply, added to its sentence: "2 sugestões."',
+            'How many next steps came with the reply, added to its sentence: "2 suggestions."',
         },
         {
           name: "request",
@@ -115,7 +114,7 @@ export const guide: Guide = {
           type: "number",
           default: "30000",
           description:
-            'How often, in ms, it says "ainda está trabalhando" while `working`. `Infinity` turns it off.',
+            'How often, in ms, it says "is still working" while `working`. `Infinity` turns it off.',
         },
         {
           name: "onPendingRequest",
@@ -163,13 +162,13 @@ export const guide: Guide = {
         {
           name: "title",
           type: "string",
-          default: '"O que o leitor de tela falou"',
+          default: '"What the screen reader said"',
           description: "The heading that names the list.",
         },
         {
           name: "empty",
           type: "ReactNode",
-          default: '"Nada ainda."',
+          default: '"Nothing yet."',
           description: "What shows before the first sentence.",
         },
       ],
@@ -187,15 +186,15 @@ export const guide: Guide = {
           values: [
             {
               name: "polite",
-              description: 'Blue "Espera a vez": it waited for a pause.',
+              description: 'Blue "Waits its turn": it waited for a pause.',
             },
             {
               name: "assertive",
-              description: 'Amber "Interrompe": it cut in.',
+              description: 'Amber "Interrupts": it cut in.',
             },
             {
               name: "none",
-              description: 'Gray "Nada": nothing was said, the silence.',
+              description: 'Gray "Nothing": nothing was said, the silence.',
             },
           ],
         },

@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "pending-request",
       title: "With a question waiting",
       description:
-        '`pendingRequest` makes the button "Enviar quando terminar": what the person writes waits until they answer the agent. Approving here delivers the waiting messages and puts the focus back in the editor.',
+        '`pendingRequest` makes the button "Send when it finishes": what the person writes waits until they answer the agent. Approving here delivers the waiting messages and puts the focus back in the editor.',
     },
     {
       id: "send-later",
@@ -31,7 +31,7 @@ export const guide: Guide = {
           name: "hasDraft",
           type: "boolean",
           description:
-            'There is text or an attachment to send. Without it, the button is dimmed and pressing it says "Escreva uma mensagem".',
+            'There is text or an attachment to send. Without it, the button is dimmed and pressing it says "Write a message".',
         },
         {
           name: "working",
@@ -55,14 +55,14 @@ export const guide: Guide = {
           name: "uploading",
           type: "boolean",
           description:
-            'Attachments are still uploading: the button is dimmed and its tooltip reads "Enviando anexos…". Pass `canSubmit={false}` to the `Composer` at the same time.',
+            'Attachments are still uploading: the button is dimmed and its tooltip reads "Sending attachments…". Pass `canSubmit={false}` to the `Composer` at the same time.',
         },
         {
           name: "stopHint",
           type: "string",
-          default: '"Parar"',
+          default: '"Stop"',
           description:
-            'The tooltip of the stop button, such as "Parar a Mídia paga".',
+            'The tooltip of the stop button, such as "Stop Paid media".',
         },
         {
           name: "touch",
@@ -89,15 +89,15 @@ export const guide: Guide = {
             {
               name: "now",
               description:
-                "Mandar agora para o trabalho: into the running work, as ⌘↩ does. Only offered while `working`.",
+                "Send now to the running work, as ⌘↩ does. Only offered while `working`.",
             },
             {
               name: "later",
-              description: "Enviar depois…: open your scheduling.",
+              description: "Send later…: open your scheduling.",
             },
             {
               name: "draft",
-              description: "Salvar como rascunho: keep it without sending.",
+              description: "Save as draft: keep it without sending.",
             },
           ],
         },
@@ -132,10 +132,10 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The name follows the state: "Enviar", "Enviar. Esperando os anexos", "Enviar quando terminar", "Enviando" or "Parar". Each change of mode is said in the composer\'s live region.',
+    'The name follows the state: "Send", "Send. Waiting for the attachments", "Send when it finishes", "Sending" or "Stop". Each change of mode is said in the composer\'s live region.',
     "Dimmed, the button keeps its place in the Tab order with `aria-disabled`, so its tooltip can say what is missing; pressing it says the same in the live region.",
     "`aria-keyshortcuts` lists Enter, plus ⌘↩ or Ctrl+Enter when the message would wait for the agent or for an answer. Sending sets `aria-busy`.",
-    'The chevron is its own button, "Mais opções de envio", with a menu the arrow keys move through. It leaves the Tab order when there is nothing to send.',
+    'The chevron is its own button, "More send options", with a menu the arrow keys move through. It leaves the Tab order when there is nothing to send.',
     "A mouse press does not take the focus from the editor, so the person can keep typing after sending.",
     "With reduced motion, the chevron appears without its width transition.",
   ],

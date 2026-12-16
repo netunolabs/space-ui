@@ -26,7 +26,7 @@ const sections: ChatSection[] = [
   { id: "states", title: "States", entries: states },
 ]
 
-// O Showcase de um componente do chat é `demos/ai-chat/<slug>.tsx`, carregado quando a página abre.
+// The Showcase of a chat component is `demos/ai-chat/<slug>.tsx`, loaded when the page opens.
 const showcases: Partial<Record<string, DemoLoader>> = bySlug(
   import.meta.glob<Demo>("../../demos/ai-chat/*.tsx", {
     query: "?demo",

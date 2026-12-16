@@ -15,14 +15,14 @@ const ROWS = ["w-2/5", "w-1/2", "w-1/3"]
 const TAIL = ["w-full", "w-3/5"]
 
 type DelayedProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** Em ms. O esqueleto espera 200 ms; a busca das novas, 1 s: um carregamento rápido não pisca nada. */
+  /** In ms. The skeleton waits 200 ms; fetching the new ones, 1 s: a fast load doesn't flash anything. */
   delay?: number
   label?: string
 }
 
 function ConversationSkeleton({
   delay = 200,
-  label = "Carregando a conversa",
+  label = "Loading the conversation",
   className,
   ...props
 }: DelayedProps) {
@@ -64,7 +64,7 @@ function ConversationSkeleton({
 
 function ConversationCatchUp({
   delay = 1000,
-  label = "Buscando as mensagens mais novas…",
+  label = "Fetching the newest messages…",
   className,
   ...props
 }: DelayedProps) {
@@ -84,10 +84,10 @@ function ConversationCatchUp({
 type OlderMessagesState = "idle" | "loading" | "start"
 
 type OlderMessagesProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** `idle` mostra o botão, `loading` a busca e `start` o começo. No `start`, o app põe o foco na primeira mensagem. */
+  /** `idle` shows the button, `loading` the fetch and `start` the beginning. On `start`, the app focuses the first message. */
   state?: OlderMessagesState
   onLoad?: () => void
-  /** O dia da primeira mensagem, no estado `start`. */
+  /** The day of the first message, in the `start` state. */
   startedAt?: DateInput
   timeZone?: string
   loadLabel?: string
@@ -98,15 +98,15 @@ type OlderMessagesProps = Omit<React.ComponentProps<"div">, "children"> & {
 const startLine =
   "gap-2.5 text-faint-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border"
 
-/* Uma só região viva troca o conteúdo; o foco do botão passa para ela e não cai no body. */
+/* A single live region swaps the content; the button's focus moves to it and doesn't fall to the body. */
 function OlderMessages({
   state = "idle",
   onLoad,
   startedAt,
   timeZone,
-  loadLabel = "Carregar mensagens antigas",
-  loadingLabel = "Buscando mensagens antigas…",
-  startLabel = "Começo da conversa",
+  loadLabel = "Load older messages",
+  loadingLabel = "Fetching older messages…",
+  startLabel = "Start of the conversation",
   className,
   ref,
   ...props
@@ -171,10 +171,10 @@ type ConversationLoadErrorProps = Omit<
 }
 
 function ConversationLoadError({
-  title = "Não deu para abrir a conversa",
+  title = "The conversation couldn't open",
   description,
   onRetry,
-  retryLabel = "Tentar de novo",
+  retryLabel = "Try again",
   className,
   ...props
 }: ConversationLoadErrorProps) {
@@ -210,7 +210,7 @@ function ConversationLoadError({
 }
 
 function ComposerSkeleton({
-  label = "Carregando a caixa de mensagem",
+  label = "Loading the message box",
   className,
   ...props
 }: Omit<DelayedProps, "delay">) {

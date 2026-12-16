@@ -33,7 +33,7 @@ import { QueueOrderHandle, QueueOrderItem } from "./message-queue.reorder"
 type QueuedMessage = {
   id: string
   text: string
-  /** A prévia da linha com as pílulas de menção; os nomes das ações e o editor seguem com o `text`. */
+  /** The row preview with the mention pills; the action names and the editor still use `text`. */
   preview?: React.ReactNode
   attachments?: number
   status?: "waiting" | "sending" | "failed" | "scheduled"
@@ -52,10 +52,10 @@ type QueueRowProps = QueueActions & {
   now?: DateInput
   hintId: string
   editing: boolean
-  /** Sem `onEdit` na fila, não há Editar; sem `onReorder`, não há puxador. */
+  /** Without `onEdit` on the queue there is no Edit; without `onReorder` there is no handle. */
   editable: boolean
   movable: boolean
-  /** Toque: as ações ficam atrás de um botão "Ações", sem depender do hover. */
+  /** Touch: the actions sit behind an "Actions" button, without relying on hover. */
   touch?: boolean
   onEditingChange: (editing: boolean) => void
   onSave: (text: string) => void
@@ -70,25 +70,25 @@ function Status({
     return (
       <>
         <Spinner className="size-3" />
-        Enviando…
+        Sending…
       </>
     )
   if (message.status === "failed")
     return (
       <>
         <IconAlertCircle aria-hidden="true" stroke={1.75} className="size-3" />
-        Não deu para enviar. Tente de novo
+        Couldn't send. Try again
       </>
     )
   if (message.status === "scheduled" && message.scheduledAt)
     return (
       <>
         <IconClock aria-hidden="true" stroke={1.75} className="size-3" />
-        Agendada para {formatTime(message.scheduledAt)}
+        Scheduled for {formatTime(message.scheduledAt)}
         {now !== undefined && ` · ${formatRelative(message.scheduledAt, now)}`}
       </>
     )
-  return agentName ? <>Vai quando {agentName} terminar</> : null
+  return agentName ? <>Goes out when {agentName} finishes</> : null
 }
 
 function Attachments({ count }: { count: number }) {
@@ -96,7 +96,9 @@ function Attachments({ count }: { count: number }) {
     <span className="inline-flex items-center gap-0.5 text-[0.6875rem] font-normal text-faint-foreground">
       <IconPaperclip aria-hidden="true" stroke={1.75} className="size-3" />
       <span aria-hidden="true">{count}</span>
-      <span className="sr-only">{formatCount(count, "anexo", "anexos")}</span>
+      <span className="sr-only">
+        {formatCount(count, "attachment", "attachments")}
+      </span>
     </span>
   )
 }
@@ -123,7 +125,7 @@ function QueueEditor({
     <div className="col-span-full grid gap-1.5 py-1">
       <Textarea
         ref={field}
-        aria-label="Editar mensagem da fila"
+        aria-label="Edit queued message"
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         onKeyDown={(event) => {
@@ -145,7 +147,7 @@ function QueueEditor({
       />
       <div className="flex justify-end gap-1.5">
         <Button variant="ghost" size="compact" onClick={onCancel}>
-          Cancelar
+          Cancel
         </Button>
         <Button
           variant="raised"
@@ -153,7 +155,7 @@ function QueueEditor({
           disabled={!draft.trim()}
           onClick={save}
         >
-          Salvar
+          Save
         </Button>
       </div>
     </div>
@@ -184,25 +186,25 @@ function rowActions(
   const all: (RowAction | false | undefined)[] = [
     onSendNow && {
       action: "send",
-      short: "Enviar agora",
+      short: "Send now",
       icon: IconSend,
       run: () => onSendNow(message),
     },
     onEdit && {
       action: "edit",
-      short: "Editar",
+      short: "Edit",
       icon: IconPencil,
       run: onEdit,
     },
     onReschedule && {
       action: "reschedule",
-      short: "Mudar horário",
+      short: "Change time",
       icon: IconCalendarTime,
       run: () => onReschedule(message),
     },
     onDelete && {
       action: "delete",
-      short: "Excluir",
+      short: "Delete",
       icon: IconTrash,
       run: () => onDelete(message),
       className: "hover:text-status-danger-text",
@@ -211,7 +213,7 @@ function rowActions(
   return all.filter((item): item is RowAction => Boolean(item))
 }
 
-/* O nome de cada ação leva a prévia da mensagem, e o tooltip só a ação: na lista de botões do leitor de tela, as linhas se distinguem. */
+/* Each action name carries the message preview and the tooltip only the action: in the screen reader's button list, rows stay distinct. */
 function RowActions(props: RowActionsProps) {
   const { message, touch } = props
   const [revealed, setRevealed] = React.useState(false)
@@ -249,8 +251,8 @@ function RowActions(props: RowActionsProps) {
         <IconAction
           ref={more}
           data-action="more"
-          label={`Ações: ${message.text}`}
-          tooltip="Ações"
+          label={`Actions: ${message.text}`}
+          tooltip="Actions"
           icon={IconDots}
           aria-expanded={revealed}
           className="aria-expanded:bg-state-active aria-expanded:text-foreground"
@@ -262,7 +264,7 @@ function RowActions(props: RowActionsProps) {
   )
 }
 
-/* Sair do editor devolve o foco ao Editar da linha, ou ao "Ações" quando ele está escondido no toque. */
+/* Leaving the editor returns focus to the row's Edit, or to "Actions" when Edit is hidden on touch. */
 function useFocusAfterEdit(editing: boolean) {
   const row = React.useRef<HTMLDivElement>(null)
   useChange(editing, (now) => {
@@ -274,7 +276,7 @@ function useFocusAfterEdit(editing: boolean) {
   return row
 }
 
-/* Enquanto envia, a mensagem já saiu da mão de quem escreveu: sem puxador nem ações. */
+/* While it sends, the message is already out of the writer's hands: no handle and no actions. */
 function QueueRow({
   message,
   agentName,
@@ -289,7 +291,7 @@ function QueueRow({
   ...actions
 }: QueueRowProps) {
   const row = useFocusAfterEdit(editing)
-  /* O hover do mouse vira estado da linha, que o teste captura; no toque, quem revela as ações é o botão "Ações". */
+  /* Mouse hover becomes row state, which the test captures; on touch, the "Actions" button reveals the actions. */
   const [hovered, setHovered] = React.useState(false)
   const sending = message.status === "sending"
   const count = message.attachments ?? 0
@@ -317,7 +319,7 @@ function QueueRow({
             <span />
           ) : (
             <QueueOrderHandle
-              aria-label={`Mover: ${message.text}`}
+              aria-label={`Move: ${message.text}`}
               aria-describedby={hintId}
               className="grid h-[1.125rem] w-3.5 cursor-grab place-items-center rounded-sm text-faint-foreground opacity-0 outline-ring group-data-hovered/row:opacity-100 group-data-moving/row:opacity-100 group-data-touch/row:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 active:cursor-grabbing"
             >

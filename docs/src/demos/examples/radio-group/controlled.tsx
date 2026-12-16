@@ -20,7 +20,7 @@ export default function RadioGroupControlled() {
         <FieldLabel>Reply tone</FieldLabel>
         <RadioGroup value={tone} onValueChange={setTone}>
           {tones.map((option) => (
-            // biome-ignore lint/a11y/noLabelWithoutControl: o Radio dentro do label é o controle
+            // biome-ignore lint/a11y/noLabelWithoutControl: the Radio inside the label is the control
             <label
               key={option.value}
               className="flex items-center gap-2.5 text-sm"

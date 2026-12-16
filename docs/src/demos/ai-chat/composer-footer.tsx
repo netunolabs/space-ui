@@ -11,21 +11,21 @@ import {
 const brands: ComposerBrand[] = [
   {
     id: "lumi",
-    name: "Lumi Cosméticos",
-    hue: "marte",
-    accountsLabel: "3 contas",
+    name: "Lumi Cosmetics",
+    hue: "mars",
+    accountsLabel: "3 accounts",
   },
   {
     id: "bravo",
-    name: "Bravo Café",
-    hue: "saturno",
-    accountsLabel: "2 contas",
+    name: "Bravo Coffee",
+    hue: "saturn",
+    accountsLabel: "2 accounts",
   },
   {
-    id: "flor",
-    name: "Ateliê Flor de Sal",
-    hue: "mare",
-    initial: "F",
+    id: "salt",
+    name: "Sea Salt Studio",
+    hue: "tide",
+    initial: "S",
     accountsLabel: "Instagram",
   },
 ]
@@ -35,19 +35,19 @@ const accountsOf: Record<string, ConnectedAccount[]> = {
     {
       id: "lumi-instagram",
       platform: "instagram",
-      handle: "@lumicosmeticos",
+      handle: "@lumicosmetics",
       status: "connected",
     },
     {
       id: "lumi-meta",
       platform: "meta",
-      handle: "Lumi Cosméticos",
+      handle: "Lumi Cosmetics",
       status: "connected",
     },
     {
       id: "lumi-tiktok",
       platform: "tiktok",
-      handle: "@lumicosmeticos",
+      handle: "@lumicosmetics",
       status: "expired",
       since: "2026-12-08T09:00:00-03:00",
     },
@@ -62,15 +62,15 @@ const accountsOf: Record<string, ConnectedAccount[]> = {
     {
       id: "bravo-meta",
       platform: "meta",
-      handle: "Bravo Café",
+      handle: "Bravo Coffee",
       status: "connected",
     },
   ],
-  flor: [
+  salt: [
     {
-      id: "flor-instagram",
+      id: "salt-instagram",
       platform: "instagram",
-      handle: "@atelieflordesal",
+      handle: "@seasaltstudio",
       status: "connected",
     },
   ],
@@ -88,19 +88,19 @@ export default function ComposerFooterDemo() {
   return (
     <div className="w-full max-w-2xl pt-12">
       <Composer
-        label="Mensagem para Mídia paga"
-        placeholder="Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something. Use @ to mention campaigns and posts"
       />
       <ComposerFooter
         brands={brands}
         brandId={brand}
         onBrandChange={setBrand}
         accounts={accounts}
-        agentName="a Mídia paga"
+        agentName="Paid media"
         onReconnect={(account) =>
           setReconnected((current) => [...current, account.id])
         }
-        end={<AutonomyPicker agentName="a Mídia paga" dailyLimit={500} />}
+        end={<AutonomyPicker agentName="Paid media" dailyLimit={500} />}
       />
     </div>
   )

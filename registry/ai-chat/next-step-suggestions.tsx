@@ -19,18 +19,18 @@ type NextStepSuggestionsProps = Omit<
   React.ComponentProps<"fieldset">,
   "children" | "onSelect"
 > & {
-  /** Até três próximos passos tirados da resposta; o resto não aparece. */
+  /** Up to three next steps taken from the reply; the rest does not show. */
   suggestions: string[]
-  /** O turno ainda escreve: a linha fica de fora e entra quando ele termina. */
+  /** The turn is still writing: the row stays out and comes in when it ends. */
   streaming?: boolean
-  /** O clique envia; com Shift, `edit` pede o texto no composer. Uma Promise mostra o spinner. */
+  /** A click sends; with Shift, `edit` asks for the text in the composer. A Promise shows the spinner. */
   onSelect?: SuggestionSelect
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Anuncia ao leitor de tela quantas sugestões entraram. */
+  /** Tells the screen reader how many suggestions came in. */
   announce?: boolean
-  /** Para onde vai o foco se a linha sai com ele dentro. Sem valor, o controle anterior. */
+  /** Where focus goes if the row leaves with focus inside. Without a value, the previous control. */
   finalFocus?: React.RefObject<HTMLElement | null>
 }
 
@@ -39,7 +39,7 @@ const MAX = 3
 const enter =
   "animate-rise reduced-motion:animate-none [animation-delay:calc(var(--i)*30ms)]"
 
-/* A Promise ao Button deixa o chip em `aria-busy`. Ela resolve mesmo na falha, já anunciada: o `error` do Button e o agente do ui-sdk não a veem. */
+/* The Promise keeps the chip `aria-busy`. It resolves even on failure, already announced: Button's `error` and the ui-sdk agent never see it. */
 type ChooseHandler = (
   index: number,
   event: React.MouseEvent,
@@ -72,13 +72,17 @@ function NextStepSuggestions({
   React.useEffect(() => {
     if (visible && announce)
       say(
-        `${formatCount(items.length, "sugestão", "sugestões")} de próximo passo`,
+        formatCount(
+          items.length,
+          "next step suggestion",
+          "next step suggestions",
+        ),
       )
   }, [visible, announce, items.length, say])
 
   const dismiss = () => {
     setOpen(false)
-    say("Sugestões dispensadas")
+    say("Suggestions dismissed")
   }
   const choose: ChooseHandler = (index, event) => {
     if (sending !== null) return undefined
@@ -86,12 +90,12 @@ function NextStepSuggestions({
     const result = onSelect?.(text, { edit: event.shiftKey })
     if (event.shiftKey || !isThenable(result)) return undefined
     setSending(index)
-    say(`Enviando: ${text}`)
+    say(`Sending: ${text}`)
     return Promise.resolve(result).then(
       () => setSending(null),
       () => {
         setSending(null)
-        say(`Não deu para enviar: ${text}`)
+        say(`Couldn't send: ${text}`)
       },
     )
   }
@@ -127,7 +131,7 @@ function focusableBefore(node: Element) {
     .at(-1)
 }
 
-/* A linha pode sair com o foco dentro (Esc, X, um novo turno): o foco não cai no `body`. */
+/* The row can leave with focus inside (Esc, X, a new turn): focus does not fall to the `body`. */
 function useKeepFocus(
   row: React.RefObject<HTMLElement | null>,
   finalFocus?: React.RefObject<HTMLElement | null>,
@@ -172,7 +176,7 @@ function SuggestionRow({
   return (
     <fieldset
       ref={rowRef}
-      aria-label="Sugestões de próximo passo"
+      aria-label="Next step suggestions"
       data-slot="next-step-suggestions"
       className={cn(
         "mt-2 flex min-w-0 flex-wrap items-center gap-1.5 border-0 px-2",
@@ -208,7 +212,7 @@ function SuggestionRow({
       })}
       <IconAction
         size="xs"
-        label="Dispensar sugestões"
+        label="Dismiss suggestions"
         icon={IconX}
         className={cn("ml-0.5", enter)}
         style={{ "--i": items.length } as React.CSSProperties}

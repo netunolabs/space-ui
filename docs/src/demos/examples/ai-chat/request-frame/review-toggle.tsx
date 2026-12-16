@@ -16,8 +16,8 @@ type View = "changes" | "final"
 type Answer = "pending" | "approved" | "rejected"
 
 const views = [
-  { value: "changes", label: "Alterações" },
-  { value: "final", label: "Texto final" },
+  { value: "changes", label: "Changes" },
+  { value: "final", label: "Final text" },
 ] as const
 
 export default function RequestFrameReviewToggle() {
@@ -29,29 +29,31 @@ export default function RequestFrameReviewToggle() {
       <RequestFrame
         slot="caption-review"
         status={answer}
-        label="Revisão de legenda"
-        summary="Carrossel do Kit Natal"
-        meta="pedida há 2 h"
+        label="Caption review"
+        summary="Holiday Kit carousel"
+        meta="requested 2 h ago"
         note={
           <>
             <IconDeviceFloppy aria-hidden="true" stroke={1.75} />
-            Rascunho salvo
+            Draft saved
           </>
         }
         resolved={answer !== "pending"}
-        announcement={answer === "approved" ? "Legenda aprovada." : ""}
+        announcement={answer === "approved" ? "Caption approved." : ""}
         resolution={
           answer !== "pending" && (
-            <ApprovalRecord status={answer} action="usar a legenda revisada" />
+            <ApprovalRecord status={answer} action="use the revised caption" />
           )
         }
       >
-        <RequestTitle>O revisor sugeriu 2 trocas na legenda</RequestTitle>
+        <RequestTitle>
+          The editor suggested 2 changes to the caption
+        </RequestTitle>
         <RequestCard>
           <div className="flex items-center justify-between gap-2 border-b border-border-subtle py-1 pr-1 pl-3 text-xs text-muted-foreground">
-            Legenda do carrossel
+            Carousel caption
             <QuietToggle
-              label="Mostrar"
+              label="Show"
               value={view}
               onValueChange={setView}
               options={views}
@@ -60,31 +62,31 @@ export default function RequestFrameReviewToggle() {
           <p className="px-3 py-2.5 text-[13px] leading-5">
             {view === "changes" ? (
               <>
-                O presente{" "}
-                <del className="text-status-danger-text">perfeito</del>{" "}
+                The gift{" "}
+                <del className="text-status-danger-text">for everyone</del>{" "}
                 <ins className="text-status-success-text no-underline">
-                  que cuida
+                  that cares
                 </ins>{" "}
-                chegou: Kit Natal com frete grátis{" "}
+                is here: Holiday Kit with free shipping{" "}
                 <ins className="text-status-success-text no-underline">
-                  até 20 de dezembro
+                  until December 20
                 </ins>
                 .
               </>
             ) : (
-              "O presente que cuida chegou: Kit Natal com frete grátis até 20 de dezembro."
+              "The gift that cares is here: Holiday Kit with free shipping until December 20."
             )}
           </p>
         </RequestCard>
         <RequestActions
           start={
             <RequestButton look="ghost" onClick={() => setAnswer("rejected")}>
-              Manter a original
+              Keep the original
             </RequestButton>
           }
         >
           <RequestButton look="primary" onClick={() => setAnswer("approved")}>
-            Aprovar legenda
+            Approve caption
           </RequestButton>
         </RequestActions>
       </RequestFrame>

@@ -10,43 +10,43 @@ const reviews = [
     id: "r1",
     author: "Renata A.",
     stars: 5,
-    text: "Chegou antes do prazo e a embalagem é linda.",
+    text: "It arrived early and the packaging is beautiful.",
   },
   {
     id: "r2",
     author: "Paulo M.",
     stars: 4,
-    text: "Gostei do sérum, mas o frasco podia ser maior.",
+    text: "I liked the serum, but the bottle could be bigger.",
   },
   {
     id: "r3",
     author: "Clara V.",
     stars: 5,
-    text: "Dei o Kit Natal para minha irmã e ela amou.",
+    text: "I gave the Holiday Kit to my sister and she loved it.",
   },
   {
     id: "r4",
     author: "Tiago R.",
     stars: 2,
-    text: "O pedido atrasou uma semana e ninguém avisou.",
+    text: "The order was a week late and nobody told me.",
   },
   {
     id: "r5",
     author: "Helena S.",
     stars: 5,
-    text: "Atendimento rápido pelo direct, resolveram a troca.",
+    text: "Quick support by direct message, they sorted out the exchange.",
   },
   {
     id: "r6",
     author: "Marcos L.",
     stars: 3,
-    text: "Bom produto, preço um pouco alto para o tamanho.",
+    text: "Good product, the price is a bit high for the size.",
   },
   {
     id: "r7",
-    author: "Júlia P.",
+    author: "Julia P.",
     stars: 5,
-    text: "Uso o hidratante toda noite, a pele mudou.",
+    text: "I use the moisturizer every night, my skin has changed.",
   },
 ]
 
@@ -61,37 +61,37 @@ export default function PlatformQueryPartial() {
       className="w-full max-w-xl"
       platform="google"
       verb={{
-        running: "Lendo avaliações no Google",
-        done: "Leu avaliações no Google",
-        failed: "Ler avaliações no Google",
+        running: "Reading reviews on Google",
+        done: "Read reviews on Google",
+        failed: "Read reviews on Google",
       }}
-      object="Loja Pinheiros, dezembro"
+      object="Pinheiros store, December"
       duration={4}
       defaultOpen
       params={[
-        { label: "Perfil", value: "Lumi Cosméticos, Loja Pinheiros" },
-        { label: "Período", value: "1 a 12 dez" },
-        { label: "Ordem", value: "mais recentes" },
+        { label: "Profile", value: "Lumi Cosmetics, Pinheiros store" },
+        { label: "Period", value: "Dec 1 – 12" },
+        { label: "Order", value: "newest first" },
       ]}
       result={
         <PlatformQueryTable
-          label="Tabela: avaliações de dezembro"
+          label="Table: December reviews"
           columns={[
-            { key: "author", label: "Cliente" },
-            { key: "text", label: "Avaliação", wrap: true },
-            { key: "stars", label: "Nota", align: "end" },
+            { key: "author", label: "Customer" },
+            { key: "text", label: "Review", wrap: true },
+            { key: "stars", label: "Rating", align: "end" },
           ]}
           rows={shown.map((review) => ({
             id: review.id,
             author: review.author,
             text: review.text,
-            stars: `${review.stars} de 5`,
+            stars: `${review.stars} of 5`,
           }))}
         />
       }
       partial={showAll ? undefined : { shown: FIRST, total: reviews.length }}
       onShowAll={showAll ? undefined : () => setShowAll(true)}
-      resultLabel="Resultado da leitura no Google"
+      resultLabel="Google reviews result"
     />
   )
 }

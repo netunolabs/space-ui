@@ -25,7 +25,7 @@ function RenameInput({
     <Input
       ref={ref}
       defaultValue={title}
-      aria-label="Nome da conversa"
+      aria-label="Conversation name"
       className="ml-1 h-7 w-65 max-w-full min-w-0 rounded-md px-2 text-sm shadow-none md:text-sm"
       onKeyDown={(event) => {
         if (event.key === "Enter") finish(event.currentTarget.value, true)
@@ -46,11 +46,11 @@ type ConversationTitleProps = {
   onTitleChange: (title: string) => void
 }
 
-/* `flex-1` tem base 0: o título fica só com a sobra, e um título longo nunca corta o nome do agente. */
+/* `flex-1` has a 0 basis: the title only gets the leftover space, and a long title never cuts the agent's name. */
 const titleClass =
   "flex min-w-0 flex-1 items-center gap-1 text-muted-foreground"
 
-/* Clique duplo, Enter ou F2 renomeiam. Enter salva e Esc cancela, com o foco de volta no título. */
+/* Double-click, Enter or F2 rename. Enter saves and Esc cancels, with the focus back on the title. */
 function ConversationTitle({
   title,
   renamable,
@@ -109,7 +109,7 @@ function ConversationTitle({
         </button>
       )}
       <span id={hint} className="sr-only">
-        Clique duas vezes ou aperte Enter para renomear
+        Double-click or press Enter to rename
       </span>
     </span>
   )

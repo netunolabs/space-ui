@@ -12,20 +12,20 @@ export const guide: Guide = {
       id: "controlled",
       title: "Keep what was opened",
       description:
-        '`expanded` and `onExpandedChange` move the state to your app, for an "Abrir todas" button or for a virtualized list, where a message leaves the page as it scrolls away and should come back open.',
+        '`expanded` and `onExpandedChange` move the state to your app, for an "Open all" button or for a virtualized list, where a message leaves the page as it scrolls away and should come back open.',
     },
     {
       id: "huge-paste",
       title: "A huge paste",
       description:
-        'A string longer than `previewLength`, here 2,000, renders only its start while folded, cut at a space, so a pasted export of 400 orders does not put over 18,000 characters on the page. "Mostrar mais" renders all of it.',
+        'A string longer than `previewLength`, here 2,000, renders only its start while folded, cut at a space, so a pasted export of 400 orders does not put over 18,000 characters on the page. "Show more" renders all of it.',
     },
   ],
   api: [
     {
       component: "LongMessage",
       description:
-        'Folds a long message to a few lines with a faded end and a "Mostrar mais" button. A message that fits shows no button and no fade.',
+        'Folds a long message to a few lines with a faded end and a "Show more" button. A message that fits shows no button and no fade.',
       props: [
         {
           name: "children",
@@ -73,7 +73,7 @@ export const guide: Guide = {
           name: "onExpandedChange",
           type: "(expanded: boolean) => void",
           description:
-            'Runs on "Mostrar mais" and "Mostrar menos", and when focus opens it.',
+            'Runs on "Show more" and "Show less", and when focus opens it.',
         },
         {
           name: "bodyClassName",
@@ -92,7 +92,7 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    '"Mostrar mais" is a button with `aria-expanded` and `aria-controls` pointing at the text, and it reads "Mostrar menos" once open.',
+    '"Show more" is a button with `aria-expanded` and `aria-controls` pointing at the text, and it reads "Show less" once open.',
     "While folded, the whole text stays in the accessibility tree and only the screen clips it, so screen readers read all of it. A string past `previewLength` is the exception: only its start is on the page until it opens.",
     "Tabbing to a link hidden under the fade opens the message and scrolls the link into view, so focus never lands on something you cannot see.",
     "Folding a message whose top is above the screen keeps its end, and the button, in the same place, so the button does not run from the pointer or the finger.",

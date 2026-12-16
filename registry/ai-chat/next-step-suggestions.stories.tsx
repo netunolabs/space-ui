@@ -9,15 +9,15 @@ import { NextStepSuggestions } from "./next-step-suggestions"
 import { FeedbackThumbs, ResponseFeedback } from "./response-feedback"
 
 const DONE =
-  "Pronto: as 3 legendas estão no rascunho do carrossel, e a capa já está no tamanho do feed."
+  "Done: the 3 captions are in the carousel draft, and the cover is already the right size for the feed."
 
 const SUGGESTIONS = [
-  "Gerar 3 variações da imagem",
-  "Agendar para sexta às 18h",
-  "Ver o resultado por público",
+  "Generate 3 variations of the image",
+  "Schedule for Friday at 18:00",
+  "See the result by audience",
 ]
 
-/* A resposta de verdade com a barra; enquanto escreve, a faixa da barra fica reservada. */
+/* The real reply with the bar; while it writes, the bar's strip is reserved. */
 function Reply({
   text = DONE,
   bar = true,
@@ -55,7 +55,7 @@ function Reply({
 }
 
 const meta = {
-  title: "AI Chat/Mensagens/Sugestões de próximo passo",
+  title: "AI Chat/Messages/Next step suggestions",
   component: NextStepSuggestions,
   tags: ["autodocs"],
   args: {
@@ -77,7 +77,7 @@ const group = () => document.querySelector("[data-slot=next-step-suggestions]")
 const announcer = () =>
   document.querySelector("[data-slot=next-step-announcer]") as HTMLElement
 
-/* A captura sai depois da entrada: a subida de cada chip termina. */
+/* The capture is taken after the entrance: each chip has finished rising. */
 const entered = async () => {
   await waitFor(() => expect(group()).not.toBeNull())
   await Promise.all(
@@ -87,14 +87,14 @@ const entered = async () => {
   )
 }
 
-/* Enquanto o turno escreve, nada aparece, nem o anúncio. */
+/* While the turn writes, nothing shows, not even the announcement. */
 export const WhileStreaming: Story = {
-  name: "Escondidas enquanto o agente escreve",
+  name: "Hidden while the agent writes",
   args: { streaming: true },
   render: (args) => (
     <Reply
       bar={false}
-      text="Pronto: as 3 legendas estão no rascunho do carrossel, e a capa já"
+      text="Done: the 3 captions are in the carousel draft, and the cover is already"
     >
       <NextStepSuggestions {...args} />
     </Reply>
@@ -107,10 +107,10 @@ export const WhileStreaming: Story = {
   },
 }
 
-/* O turno termina, a linha sobe com 4px e o leitor de tela ouve quantas são. Até três. */
+/* The turn ends, the row rises 4px and the screen reader hears how many there are. Up to three. */
 export const Visible: Story = {
-  name: "Visíveis no fim do turno",
-  args: { suggestions: [...SUGGESTIONS, "Duplicar para o TikTok"] },
+  name: "Visible at the end of the turn",
+  args: { suggestions: [...SUGGESTIONS, "Duplicate for TikTok"] },
   render: function Render(args) {
     const [streaming, setStreaming] = React.useState(true)
     React.useEffect(() => {
@@ -126,7 +126,7 @@ export const Visible: Story = {
   play: async ({ args, canvas, canvasElement }) => {
     await expect(group()).toBeNull()
     const row = await canvas.findByRole("group", {
-      name: "Sugestões de próximo passo",
+      name: "Next step suggestions",
     })
     await expect(
       getComputedStyle(row.querySelector("button") as Element).animationName,
@@ -135,13 +135,13 @@ export const Visible: Story = {
     await waitFor(() =>
       expect(
         canvasElement.querySelector("[data-slot=next-step-announcer]"),
-      ).toHaveTextContent("3 sugestões de próximo passo"),
+      ).toHaveTextContent("3 next step suggestions"),
     )
     const chips = canvas.getAllByRole("button", {
-      name: /^(Gerar|Agendar|Ver)/,
+      name: /^(Generate|Schedule|See)/,
     })
     await expect(chips).toHaveLength(3)
-    await expect(canvas.queryByText("Duplicar para o TikTok")).toBeNull()
+    await expect(canvas.queryByText("Duplicate for TikTok")).toBeNull()
     await expect(
       chips[0].getAnimations().every((tween) => tween.playState === "finished"),
     ).toBe(true)
@@ -163,10 +163,10 @@ export const Visible: Story = {
   },
 }
 
-/* O Tab chega às sugestões depois da barra de ações. O hover do primeiro chip é forçado pela
-   story: o `userEvent` não liga o `:hover` do CSS. */
+/* Tab reaches the suggestions after the action bar. The story forces the first chip's hover:
+   `userEvent` does not turn on the CSS `:hover`. */
 export const HoverAndFocus: Story = {
-  name: "Hover e foco",
+  name: "Hover and focus",
   args: { className: "[&>button:first-of-type]:bg-accent" },
   play: async ({ canvas }) => {
     await entered()
@@ -178,7 +178,7 @@ export const HoverAndFocus: Story = {
       getComputedStyle(canvas.getByRole("button", { name: SUGGESTIONS[2] }))
         .backgroundColor,
     )
-    canvas.getByRole("button", { name: "Mais ações" }).focus()
+    canvas.getByRole("button", { name: "More actions" }).focus()
     await userEvent.tab()
     await expect(first).toHaveFocus()
     await userEvent.tab()
@@ -188,9 +188,9 @@ export const HoverAndFocus: Story = {
   },
 }
 
-/* Enquanto envia, o spinner troca o ícone do chip e os outros esperam. */
+/* While it sends, the spinner replaces the chip's icon and the others wait. */
 export const Sending: Story = {
-  name: "Enviando (spinner no chip)",
+  name: "Sending (spinner in the chip)",
   args: { onSelect: fn(() => new Promise<void>(() => undefined)) },
   play: async ({ args, canvas }) => {
     await entered()
@@ -203,7 +203,7 @@ export const Sending: Story = {
     await expect(target).toHaveFocus()
     await expect(target.querySelector("[data-slot=spinner]")).not.toBeNull()
     await waitFor(() =>
-      expect(announcer()).toHaveTextContent(`Enviando: ${SUGGESTIONS[1]}`),
+      expect(announcer()).toHaveTextContent(`Sending: ${SUGGESTIONS[1]}`),
     )
     await userEvent.click(target)
     await expect(args.onSelect).toHaveBeenCalledOnce()
@@ -213,25 +213,23 @@ export const Sending: Story = {
     other.click()
     await expect(args.onSelect).toHaveBeenCalledOnce()
     await expect(
-      canvas.getByRole("group", { name: "Sugestões de próximo passo" }),
+      canvas.getByRole("group", { name: "Next step suggestions" }),
     ).not.toHaveAttribute("aria-busy")
     target.blur()
   },
 }
 
-/* O envio falha: o chip volta ao normal, o leitor de tela ouve que não foi e o console fica sem o aviso do ui-sdk. */
+/* The send fails: the chip returns to normal, the screen reader hears it did not go and the console has no ui-sdk warning. */
 export const SendFailed: Story = {
-  name: "Envio que falha",
-  args: { onSelect: fn(() => Promise.reject(new Error("Sem conexão"))) },
+  name: "Send that fails",
+  args: { onSelect: fn(() => Promise.reject(new Error("No connection"))) },
   play: async ({ canvas }) => {
     await entered()
     const warn = spyOn(console, "warn")
     const target = canvas.getByRole("button", { name: SUGGESTIONS[1] })
     await userEvent.click(target)
     await waitFor(() =>
-      expect(announcer()).toHaveTextContent(
-        `Não deu para enviar: ${SUGGESTIONS[1]}`,
-      ),
+      expect(announcer()).toHaveTextContent(`Couldn't send: ${SUGGESTIONS[1]}`),
     )
     await waitFor(() => expect(target).not.toHaveAttribute("aria-busy"))
     await expect(target).not.toHaveAttribute("data-busy")
@@ -247,19 +245,19 @@ export const SendFailed: Story = {
   },
 }
 
-/* O X tira a linha da conversa; o foco volta ao controle anterior, a barra de ações. */
+/* The X removes the row from the conversation; focus returns to the previous control, the action bar. */
 export const Dismissed: Story = {
-  name: "Dispensadas",
+  name: "Dismissed",
   play: async ({ args, canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Dispensar sugestões" }),
+      canvas.getByRole("button", { name: "Dismiss suggestions" }),
     )
     await waitFor(() => expect(group()).toBeNull())
     await expect(args.onOpenChange).toHaveBeenCalledWith(false)
-    const more = canvas.getByRole("button", { name: "Mais ações" })
+    const more = canvas.getByRole("button", { name: "More actions" })
     await expect(more).toHaveFocus()
     await waitFor(() =>
-      expect(announcer()).toHaveTextContent("Sugestões dispensadas"),
+      expect(announcer()).toHaveTextContent("Suggestions dismissed"),
     )
     more.blur()
   },
@@ -267,9 +265,9 @@ export const Dismissed: Story = {
 
 const rowRef = React.createRef<HTMLFieldSetElement>()
 
-/* Com o ref do app na linha, o X ainda devolve o foco ao controle anterior. */
+/* With the app's ref on the row, the X still returns focus to the previous control. */
 export const DismissedWithRef: Story = {
-  name: "Dispensadas, com o ref do app",
+  name: "Dismissed, with the app's ref",
   render: (args) => (
     <Reply>
       <NextStepSuggestions ref={rowRef} {...args} />
@@ -282,9 +280,9 @@ export const DismissedWithRef: Story = {
   },
 }
 
-/* Num navegador sem `checkVisibility`, como o Safari antes do 17.4, o X ainda devolve o foco ao controle anterior. */
+/* In a browser without `checkVisibility`, such as Safari before 17.4, the X still returns focus to the previous control. */
 export const DismissedWithoutCheckVisibility: Story = {
-  name: "Dispensadas, sem checkVisibility no navegador",
+  name: "Dismissed, without checkVisibility in the browser",
   play: async (context) => {
     const original = Element.prototype.checkVisibility
     Reflect.deleteProperty(Element.prototype, "checkVisibility")
@@ -296,9 +294,9 @@ export const DismissedWithoutCheckVisibility: Story = {
   },
 }
 
-/* Esc num chip dispensa a linha inteira, e o foco vai para onde o app pediu. */
+/* Esc on a chip dismisses the whole row, and focus goes where the app asked. */
 export const DismissedWithEscape: Story = {
-  name: "Dispensadas com Esc",
+  name: "Dismissed with Esc",
   render: function Render(args) {
     const composer = React.useRef<HTMLTextAreaElement>(null)
     return (
@@ -306,7 +304,7 @@ export const DismissedWithEscape: Story = {
         <NextStepSuggestions {...args} finalFocus={composer} />
         <textarea
           ref={composer}
-          aria-label="Mensagem"
+          aria-label="Message"
           rows={1}
           className="mt-4 w-full rounded-lg border border-input px-2.5 py-1.5 text-sm"
         />
@@ -318,18 +316,18 @@ export const DismissedWithEscape: Story = {
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(group()).toBeNull())
     await expect(args.onOpenChange).toHaveBeenCalledWith(false)
-    const composer = canvas.getByRole("textbox", { name: "Mensagem" })
+    const composer = canvas.getByRole("textbox", { name: "Message" })
     await expect(composer).toHaveFocus()
     await waitFor(() =>
-      expect(announcer()).toHaveTextContent("Sugestões dispensadas"),
+      expect(announcer()).toHaveTextContent("Suggestions dismissed"),
     )
     composer.blur()
   },
 }
 
-/* O app guarda o `open`: dispensar avisa por `onOpenChange`, e reabrir anuncia de novo. */
+/* The app keeps `open`: dismissing reports through `onOpenChange`, and reopening announces again. */
 export const Controlled: Story = {
-  name: "Controladas pelo app",
+  name: "Controlled by the app",
   render: function Render(args) {
     const [open, setOpen] = React.useState(true)
     return (
@@ -349,7 +347,7 @@ export const Controlled: Story = {
             className="mt-2 ml-1"
             onClick={() => setOpen(true)}
           >
-            Mostrar as sugestões
+            Show the suggestions
           </Button>
         )}
       </Reply>
@@ -357,37 +355,37 @@ export const Controlled: Story = {
   },
   play: async ({ args, canvas }) => {
     await waitFor(() =>
-      expect(announcer()).toHaveTextContent("3 sugestões de próximo passo"),
+      expect(announcer()).toHaveTextContent("3 next step suggestions"),
     )
     await userEvent.click(
-      canvas.getByRole("button", { name: "Dispensar sugestões" }),
+      canvas.getByRole("button", { name: "Dismiss suggestions" }),
     )
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
     await waitFor(() => expect(group()).toBeNull())
     await userEvent.click(
-      canvas.getByRole("button", { name: "Mostrar as sugestões" }),
+      canvas.getByRole("button", { name: "Show the suggestions" }),
     )
     await expect(
-      await canvas.findByRole("group", { name: "Sugestões de próximo passo" }),
+      await canvas.findByRole("group", { name: "Next step suggestions" }),
     ).toBeVisible()
     await waitFor(() =>
-      expect(announcer()).toHaveTextContent("3 sugestões de próximo passo"),
+      expect(announcer()).toHaveTextContent("3 next step suggestions"),
     )
     await entered()
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* O app fecha a linha quando a pessoa começa a digitar ou quando um novo turno começa. */
+/* The app closes the row when the person starts typing or when a new turn starts. */
 export const HiddenWhileTyping: Story = {
-  name: "Somem quando a pessoa digita",
+  name: "They leave when the person types",
   render: function Render(args) {
     const [draft, setDraft] = React.useState("")
     return (
       <Reply>
         <NextStepSuggestions {...args} open={draft === ""} />
         <textarea
-          aria-label="Mensagem"
+          aria-label="Message"
           rows={1}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
@@ -398,8 +396,8 @@ export const HiddenWhileTyping: Story = {
   },
   play: async ({ canvas }) => {
     await entered()
-    const composer = canvas.getByRole("textbox", { name: "Mensagem" })
-    await userEvent.type(composer, "Agenda")
+    const composer = canvas.getByRole("textbox", { name: "Message" })
+    await userEvent.type(composer, "Schedule")
     await waitFor(() => expect(group()).toBeNull())
     await expect(composer).toHaveFocus()
     await userEvent.clear(composer)

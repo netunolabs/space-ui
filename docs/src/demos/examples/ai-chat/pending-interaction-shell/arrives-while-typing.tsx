@@ -12,7 +12,7 @@ import { SendButton } from "@/components/ui/ai-chat/send-button"
 
 export default function RequestBannerWhileTyping() {
   const [draft, setDraft] = useState(
-    "Como foi o CPA das campanhas de Natal ontem?",
+    "What was the CPA of the holiday campaigns yesterday?",
   )
   const [asking, setAsking] = useState(false)
   const composer = useRef<ComposerApi>(null)
@@ -35,34 +35,31 @@ export default function RequestBannerWhileTyping() {
   return (
     <div className="flex w-full max-w-xl flex-col gap-2">
       {asking && (
-        <RequestBanner
-          label="Aprovação necessária"
-          summary="Pausar o Alcance amplo"
-        >
+        <RequestBanner label="Approval needed" summary="Pause Broad reach">
           <RequestTitle>
-            Pausar a campanha Alcance amplo no Meta Ads
+            Pause the Broad reach campaign on Meta Ads
           </RequestTitle>
           <RequestDescription>
-            O CPA passou de R$ 50 nos últimos 3 dias. A verba volta para o saldo
-            do mês.
+            CPA went over $50 in the last 3 days. The budget goes back to the
+            month's balance.
           </RequestDescription>
           <RequestActions
             start={
               <RequestButton look="ghost" onClick={answer}>
-                Manter ativa
+                Keep it active
               </RequestButton>
             }
           >
             <RequestButton look="primary" onClick={answer}>
-              Pausar campanha
+              Pause campaign
             </RequestButton>
           </RequestActions>
         </RequestBanner>
       )}
       <Composer
         apiRef={composer}
-        label="Mensagem para a Mídia paga"
-        placeholder="Peça algo à Mídia paga…"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something…"
         shortcut={null}
         value={draft}
         onValueChange={setDraft}

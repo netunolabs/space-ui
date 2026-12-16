@@ -19,11 +19,11 @@ export default function PostPreviewFormatChange() {
 
   return (
     <PostPreview
-      handle="lumicosmeticos"
+      handle="lumicosmetics"
       media={[
         {
           src: "/scenery/kanab-canyon.jpg",
-          alt: "Torres de pedra na névoa sobre um riacho entre as rochas",
+          alt: "Stone towers in the mist above a stream among the rocks",
         },
       ]}
       formats={["feed", "stories", "reels"]}
@@ -35,8 +35,8 @@ export default function PostPreviewFormatChange() {
       }}
       mediaPending={cropping}
       status={status}
-      defaultCaption="Verão pede protetor leve, que não pesa nem no calor de 40 graus. #verao #protetorsolar"
-      bestTime="sáb, 10h"
+      defaultCaption="Summer calls for a light sunscreen that never feels heavy, even in 40-degree heat. #summer #sunscreen"
+      bestTime="Sat, 10:00"
       onApprove={() => setStatus("approved")}
     />
   )

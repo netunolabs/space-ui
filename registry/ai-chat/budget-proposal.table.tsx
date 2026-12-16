@@ -17,17 +17,17 @@ import { useOverflow } from "./chat-hooks"
 
 type BudgetLine = {
   id: string
-  /** O nome da campanha ou do conjunto. */
+  /** The name of the campaign or ad set. */
   name: string
-  /** O orçamento diário de hoje, em reais. */
+  /** Today's daily budget, in dollars. */
   current: number
-  /** O orçamento diário proposto, em reais. */
+  /** The proposed daily budget, in dollars. */
   proposed: number
-  /** O valor de quando a proposta foi feita, se mudou depois: aparece riscado. */
+  /** The amount when the proposal was made, if it changed later: shown struck through. */
   previous?: number
-  /** Aplicada em parte: o que entrou e o que não entrou. */
+  /** Partly applied: what went in and what didn't. */
   result?: "applied" | "failed"
-  /** Por que não entrou: "O Meta Ads recusou: a campanha está em revisão." */
+  /** Why it didn't go in: "Meta Ads rejected it: the campaign is under review." */
   reason?: string
 }
 
@@ -47,15 +47,15 @@ type DeltaProps = {
   amount: number
   busy?: boolean
   same?: string
-  /** O total acima do planejado (aplicada em parte) sobe em âmbar, não em verde. */
+  /** A total above the plan (partly applied) goes up in amber, not green. */
   tone?: keyof typeof deltaTones
 }
 
-/* Corte não é erro: só o aumento ganha cor. O leitor de tela ouve a variação por extenso. */
-function Delta({ amount, busy, same = "sem mudança", tone }: DeltaProps) {
+/* A cut is not an error: only an increase gets color. Screen readers hear the change in full. */
+function Delta({ amount, busy, same = "no change", tone }: DeltaProps) {
   const dir = amount > 0 ? "up" : amount < 0 ? "down" : "same"
   const Glyph = dir === "up" ? IconArrowUp : IconArrowDown
-  const verb = dir === "up" ? "aumenta" : "diminui"
+  const verb = dir === "up" ? "goes up" : "goes down"
   return (
     <span
       data-dir={dir}
@@ -76,7 +76,7 @@ function Delta({ amount, busy, same = "sem mudança", tone }: DeltaProps) {
         : formatCurrency(amount, { signed: true, cents: false })}
       {dir !== "same" && (
         <span className="sr-only">
-          , {verb} {formatCount(Math.abs(amount), "real", "reais")} por dia
+          , {verb} {formatCount(Math.abs(amount), "dollar", "dollars")} a day
         </span>
       )}
     </span>
@@ -96,7 +96,7 @@ function Outcome({ line, changed }: { line: BudgetLine; changed: boolean }) {
       )}
     >
       <Glyph aria-hidden="true" stroke={1.75} className="size-3" />
-      {applied ? "aplicado" : "não aplicado"}
+      {applied ? "applied" : "not applied"}
     </span>
   )
 }
@@ -122,10 +122,10 @@ type ProposedInputProps = {
   onCommit: (id: string, amount: number) => void
 }
 
-/* O parseAmount lê o ponto como milhar: os centavos vão para o campo com vírgula. */
-const editable = (amount: number) => String(amount).replace(".", ",")
+/* No thousands comma in the field: `parseAmount` would drop it, and the caret would jump. */
+const editable = (amount: number) => String(amount)
 
-/* Enter arredonda e passa para o próximo (sair do campo também arredonda); o Esc sobe para a tabela. */
+/* Enter rounds and moves to the next one (leaving the field rounds too); Esc bubbles up to the table. */
 function ProposedInput({
   line,
   amount,
@@ -147,13 +147,13 @@ function ProposedInput({
   return (
     <InputGroup className="-my-1.5 ms-auto h-8 w-28 rounded-md bg-background ps-2 @max-[26rem]:w-20 dark:bg-background">
       <span aria-hidden="true" className="text-sm text-muted-foreground">
-        R$
+        $
       </span>
       <Input
         value={draft ?? editable(amount)}
         inputMode="decimal"
         autoComplete="off"
-        aria-label={`Proposto para ${line.name}, em reais por dia`}
+        aria-label={`Proposed for ${line.name}, in dollars a day`}
         className="pe-2 text-right tabular-nums"
         onChange={(event) => {
           setDraft(event.target.value)
@@ -174,7 +174,7 @@ function ProposedInput({
 type BudgetTableProps = {
   lines: BudgetLine[]
   values: BudgetValues
-  /** `result` troca as colunas para antes, agora e resultado (aplicada em parte). */
+  /** `result` switches the columns to before, now and result (partly applied). */
   mode: "diff" | "result"
   adjusting?: boolean
   applying?: boolean
@@ -195,7 +195,7 @@ const rowHead = cn(td, "text-left font-normal")
 const num = "text-right whitespace-nowrap"
 const wideOnly = "@max-[26rem]:hidden"
 
-/* Num cartão estreito, a última coluna desce para baixo do valor; a cópia escondida some do leitor de tela. */
+/* In a narrow card, the last column drops below the amount; the hidden copy is out of the screen reader's way. */
 function Narrow({ children }: React.PropsWithChildren) {
   return (
     <span className="mt-0.5 hidden text-xs leading-4 @max-[26rem]:block">
@@ -205,14 +205,14 @@ function Narrow({ children }: React.PropsWithChildren) {
 }
 
 const captions = {
-  diff: "Orçamento diário por campanha: atual, proposto e variação",
-  stale: "Orçamento diário por campanha, com valores desatualizados",
-  result: "Resultado por campanha",
+  diff: "Daily budget per campaign: current, proposed and change",
+  stale: "Daily budget per campaign, with outdated amounts",
+  result: "Result per campaign",
 }
 
 const heads = {
-  diff: ["Campanha", "Atual", "Proposto", "Variação"],
-  result: ["Campanha", "Antes", "Agora", "Resultado"],
+  diff: ["Campaign", "Current", "Proposed", "Change"],
+  result: ["Campaign", "Before", "Now", "Result"],
 }
 
 function proposedOf(line: BudgetLine, values: BudgetValues) {
@@ -261,7 +261,7 @@ function Row(props: BudgetTableProps & { line: BudgetLine; max: number }) {
         {money(line.current)}
         {line.previous !== undefined && (
           <span className="block text-xs leading-4 text-faint-foreground line-through">
-            <span className="sr-only">, era </span>
+            <span className="sr-only">, was </span>
             {money(line.previous)}
           </span>
         )}
@@ -306,7 +306,7 @@ function Totals(props: BudgetTableProps) {
   const delta = (
     <Delta
       amount={after - totals.current}
-      same="igual"
+      same="same"
       tone={over ? "warning" : undefined}
     />
   )
@@ -314,7 +314,7 @@ function Totals(props: BudgetTableProps) {
     <tfoot className="font-medium [&_td]:border-border [&_th]:border-border">
       <tr>
         <th scope="row" className={cn(td, "text-left font-medium")}>
-          Total diário
+          Daily total
           {props.totalNote && (
             <span className="font-normal text-muted-foreground">
               {" "}
@@ -333,7 +333,7 @@ function Totals(props: BudgetTableProps) {
   )
 }
 
-/* Rola de lado só se nem o layout estreito couber: aí vira uma região no Tab, como a tabela da prosa. */
+/* Scrolls sideways only if even the narrow layout doesn't fit: then it is a region in the Tab order, like the prose table. */
 function BudgetTable(props: BudgetTableProps) {
   const { lines, values, mode } = props
   const [box, setBox] = React.useState<HTMLDivElement | null>(null)

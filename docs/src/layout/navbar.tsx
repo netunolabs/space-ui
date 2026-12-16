@@ -1,7 +1,7 @@
-import { IconBrandGithub, IconMenu2 } from "@tabler/icons-react"
-import { Link } from "react-router"
+import { IconMenu2 } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
+import { BrandLink, GithubButton } from "./brand"
 import { Search } from "./search"
 import { ThemeToggle } from "./theme-toggle"
 
@@ -18,34 +18,14 @@ export function Navbar({ onMenu }: { onMenu: () => void }) {
         >
           <IconMenu2 />
         </Button>
-        <Link
-          to="/"
-          className="flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
-        >
-          <img src="/icon.svg" alt="" className="size-6" />
-          <span className="text-[15px] font-medium tracking-[-0.01em]">
-            space-ui
-          </span>
+        <BrandLink>
           <span className="eyebrow hidden text-muted-foreground sm:inline">
             Docs
           </span>
-        </Link>
+        </BrandLink>
         <div className="flex-1" />
         <Search />
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="space-ui on GitHub"
-          render={
-            <a
-              href="https://github.com/netunolabs/space-ui"
-              target="_blank"
-              rel="noreferrer"
-            />
-          }
-        >
-          <IconBrandGithub />
-        </Button>
+        <GithubButton />
         <ThemeToggle />
       </div>
     </header>

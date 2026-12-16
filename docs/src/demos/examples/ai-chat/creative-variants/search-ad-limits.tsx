@@ -7,18 +7,18 @@ import {
 
 const searchAds: CreativeVariation[] = [
   {
-    id: "frete",
+    id: "shipping",
     label: "A",
-    angle: "frete",
-    headline: "Sérum Vitamina C Lumi",
-    text: "Frete grátis acima de R$ 150 e entrega em 2 dias úteis. Compre direto da fábrica.",
+    angle: "shipping",
+    headline: "Lumi Vitamin C Serum",
+    text: "Free shipping over $150 and delivery in 2 business days. Buy direct from the factory.",
   },
   {
-    id: "resultado",
+    id: "result",
     label: "B",
-    angle: "resultado",
-    headline: "Pele mais uniforme em 4 semanas de uso",
-    text: "Vitamina C estável a 15%, que não oxida no frasco. Aplique de manhã, antes do protetor.",
+    angle: "result",
+    headline: "More even skin after 4 weeks of use",
+    text: "Stable vitamin C at 15%, which doesn't oxidize in the bottle. Apply in the morning, before sunscreen.",
   },
 ]
 

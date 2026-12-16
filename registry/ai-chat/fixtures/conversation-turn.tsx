@@ -41,7 +41,7 @@ type TimelineEntry =
 
 const AGENT = "Community manager"
 
-/* Ontem, o pedido de hoje e o divisor: o agente trabalhou enquanto a pessoa estava fora. */
+/* Yesterday, today's request and the divider: the agent worked while the person was away. */
 function CaptionRequest() {
   return (
     <>
@@ -71,9 +71,9 @@ function CaptionRequest() {
 }
 
 const queryVerb = {
-  running: "Consultando métricas no Instagram",
-  done: "Consultou métricas no Instagram",
-  failed: "Consultar métricas no Instagram",
+  running: "Checking metrics on Instagram",
+  done: "Checked metrics on Instagram",
+  failed: "Check metrics on Instagram",
 }
 
 function CaptionWork() {
@@ -81,20 +81,20 @@ function CaptionWork() {
     <>
       <WorkRow
         icon={IconMessageCircle}
-        verb="Leu"
-        object="48 comentários do post de ontem"
+        verb="Read"
+        object="48 comments on yesterday's post"
         duration={3}
       />
       <PlatformQuery
         platform="instagram"
         verb={queryVerb}
-        object="@lumicosmeticos, últimos 30 dias"
+        object="@lumicosmetics, last 30 days"
         duration={4}
         params={QUERY_PARAMS}
-        resultLabel="Resultado da consulta ao Instagram"
+        resultLabel="Instagram query result"
         result={
           <PlatformQueryTable
-            label="Tabela: posts com mais alcance"
+            label="Table: posts with the most reach"
             columns={QUERY_COLUMNS}
             rows={QUERY_ROWS}
           />
@@ -103,10 +103,10 @@ function CaptionWork() {
       <StepsSummary
         segments={[
           {
-            verb: { running: "Pesquisando", done: "Pesquisou" },
-            object: "2 termos",
+            verb: { running: "Searching", done: "Searched" },
+            object: "2 terms",
           },
-          { verb: { running: "Abrindo", done: "Abriu" }, object: "1 página" },
+          { verb: { running: "Opening", done: "Opened" }, object: "1 page" },
         ]}
       >
         {WEB_QUERIES.map((query) => (
@@ -130,13 +130,13 @@ function CaptionReply() {
     <SceneReply agentName={AGENT} text={replyText}>
       <p>{REPLY.intro}</p>
       <MetricsBlock
-        title="Carrosséis no Instagram"
+        title="Carousels on Instagram"
         platforms={[]}
         stats={CAROUSEL_STATS}
         defaultPeriod="30d"
         now={NOW}
         updatedAt="2026-12-10T14:30:00-03:00"
-        link={{ label: "Abrir no Instagram", href: "https://instagram.com/" }}
+        link={{ label: "Open on Instagram", href: "https://instagram.com/" }}
       />
       <p>{REPLY.post}</p>
       <ScenePost compact />
@@ -155,7 +155,7 @@ const recordStatus: Partial<Record<ApprovalStatus, ApprovalRecordStatus>> = {
   declined: "rejected",
 }
 
-/* O pedido fica na conversa como registro; o que a pessoa disse depois entra embaixo, em ordem. */
+/* The request stays in the conversation as a record; what the person said later goes below it, in order. */
 function CaptionTurn({
   approval,
   timeline,
@@ -178,11 +178,11 @@ function CaptionTurn({
         ) : (
           <ActionReceipt
             key={entry.id}
-            meta="Aprovado por você"
-            link={{ href: "https://instagram.com/", label: "Ver post" }}
+            meta="Approved by you"
+            link={{ href: "https://instagram.com/", label: "View post" }}
             announce
           >
-            Publicado no Instagram
+            Published on Instagram
           </ActionReceipt>
         ),
       )}
@@ -209,8 +209,8 @@ function CaptionApproval({
       summary={APPROVAL.summary}
       title={APPROVAL.title}
       audience={APPROVAL.audience}
-      approveLabel="Publicar 1 post"
-      denyLabel="Não publicar"
+      approveLabel="Publish 1 post"
+      denyLabel="Don't publish"
       status={status}
       choice={choice}
       defaultOpen={defaultOpen}
@@ -226,7 +226,7 @@ function CaptionApproval({
       <ApprovalPost
         images={[arch, peak]}
         icon={IconBrandInstagram}
-        meta="@lumicosmeticos · Carrossel com 2 fotos"
+        meta="@lumicosmetics · Carousel with 2 photos"
         caption={APPROVAL.caption}
       />
     </ActionApproval>

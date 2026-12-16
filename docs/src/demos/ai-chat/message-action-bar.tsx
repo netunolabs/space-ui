@@ -17,8 +17,8 @@ import {
 const repliedAt = "2026-12-10T14:32:00-03:00"
 
 const reviews = [
-  "Revisei as três legendas. Troquei “pronto para presentear” por “embrulhado para presente” na primeira, que soa mais natural.",
-  "Revisei de novo. Na segunda, “chega em até 2 dias úteis” virou “chega em 2 dias”, e as três ficaram abaixo de 120 caracteres.",
+  "I reviewed the three captions. I replaced “ready to gift” with “gift-wrapped” in the first one, which sounds more natural.",
+  "I reviewed them again. In the second, “arrives in up to 2 business days” became “arrives in 2 days”, and all three are under 120 characters.",
 ]
 
 export default function MessageActionBarDemo() {
@@ -29,13 +29,13 @@ export default function MessageActionBarDemo() {
   return (
     <ResponseFeedback value={rating} onValueChange={setRating}>
       <AgentMessage
-        agentName="Revisor de textos"
+        agentName="Copy editor"
         className="w-full max-w-xl"
         actions={
           <MessageActions reveal="always" time={repliedAt}>
             <CopyAction size="xs" side="bottom" text={text} />
             <MessageAction
-              label="Tentar de novo"
+              label="Try again"
               icon={IconRefresh}
               onClick={() => {
                 setReview((current) => (current + 1) % reviews.length)
@@ -44,7 +44,7 @@ export default function MessageActionBarDemo() {
             />
             <FeedbackThumbs />
             <MessageMoreMenu
-              link="https://example.com/c/kit-natal#m-42"
+              link="https://example.com/c/holiday-kit#m-42"
               plainText={text}
               time={repliedAt}
             />

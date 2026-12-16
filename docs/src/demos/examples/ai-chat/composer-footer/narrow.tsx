@@ -9,28 +9,28 @@ import {
 
 const brands: ComposerBrand[] = [
   {
-    id: "trigo",
-    name: "Padaria Trigo & Mel",
-    shortName: "Trigo & Mel",
-    hue: "saturno",
-    initial: "T",
+    id: "wheat",
+    name: "Wheat & Honey Bakery",
+    shortName: "Wheat & Honey",
+    hue: "saturn",
+    initial: "W",
   },
 ]
 
 const initialAccounts: ConnectedAccount[] = [
   {
-    id: "trigo-instagram",
+    id: "wheat-instagram",
     platform: "instagram",
-    handle: "@padariatrigoemel",
+    handle: "@wheatandhoneybakery",
     status: "connected",
   },
   {
-    id: "trigo-facebook",
+    id: "wheat-facebook",
     platform: "facebook",
-    handle: "Padaria Trigo & Mel",
+    handle: "Wheat & Honey Bakery",
     status: "broken",
     since: "2026-12-12T07:30:00-03:00",
-    note: "Sem ela, os posts do Facebook ficam parados na fila.",
+    note: "Without it, Facebook posts stay stuck in the queue.",
   },
 ]
 
@@ -48,10 +48,10 @@ export default function ComposerFooterNarrow() {
     <div className="w-80 rounded-xl bg-surface-recessed py-2">
       <ComposerFooter
         brands={brands}
-        defaultBrandId="trigo"
+        defaultBrandId="wheat"
         accounts={accounts}
         onReconnect={reconnect}
-        end={<AutonomyPicker agentName="o Community manager" />}
+        end={<AutonomyPicker agentName="Community manager" />}
       />
     </div>
   )

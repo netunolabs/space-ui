@@ -11,35 +11,35 @@ export default function PostPreviewFailedPublish() {
   return (
     <div className="grid justify-items-start gap-1">
       <PostPreview
-        handle="lumicosmeticos"
+        handle="lumicosmetics"
         network="TikTok"
         formats={["tiktok"]}
         media={[
           {
             src: "/scenery/natural-arch.jpg",
-            alt: "Arco de rocha à beira de um mar azul",
+            alt: "Rock arch beside a blue sea",
           },
         ]}
-        defaultCaption="Última chamada: pedidos até hoje chegam antes do Natal. #kitnatal #presentedeultimahora"
+        defaultCaption="Last call: orders placed today arrive before the holidays. #holidaykit #lastminutegift"
         status={published ? "published" : "failed"}
         note={
           published
             ? undefined
-            : "O TikTok desconectou a conta. Reconecte para publicar."
+            : "TikTok disconnected the account. Reconnect to publish."
         }
-        retryLabel="Reconectar e publicar"
+        retryLabel="Reconnect and publish"
         onRetry={() => setPublished(true)}
         onShowDetails={() => setShowError(true)}
         now={now}
         publishedAt={published ? now : undefined}
         postUrl={
-          published ? "https://www.tiktok.com/@lumicosmeticos" : undefined
+          published ? "https://www.tiktok.com/@lumicosmetics" : undefined
         }
       />
       <p role="status" className="text-[13px] text-muted-foreground">
         {showError &&
           !published &&
-          "Erro da rede: o acesso da conta expirou em 19/12, às 23:10."}
+          "Network error: the account access expired on Dec 19 at 23:10."}
       </p>
     </div>
   )

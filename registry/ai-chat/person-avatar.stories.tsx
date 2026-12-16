@@ -4,7 +4,7 @@ import { expect } from "storybook/test"
 import { PersonAvatar } from "./person-avatar"
 
 const meta = {
-  title: "AI Chat/Base/Avatar de pessoa",
+  title: "AI Chat/Base/Person avatar",
   component: PersonAvatar,
   tags: ["autodocs"],
   args: { name: "Ana Ribeiro", size: 16 },
@@ -17,12 +17,12 @@ const meta = {
       control: "select",
       options: [
         undefined,
-        "netuno",
-        "mare",
-        "nebulosa",
-        "saturno",
+        "uranus",
+        "tide",
+        "nebula",
+        "saturn",
         "aurora",
-        "marte",
+        "mars",
       ],
     },
   },
@@ -35,9 +35,9 @@ const avatarsIn = (root: HTMLElement) => [
   ...root.querySelectorAll<HTMLElement>("[data-slot=person-avatar]"),
 ]
 
-/* As iniciais do nome; decorativo, porque o nome vem sempre ao lado. */
+/* The initials of the name; decorative, because the name is always next to it. */
 export const Default: Story = {
-  name: "Padrão",
+  name: "Default",
   play: async ({ canvasElement }) => {
     const [avatar] = avatarsIn(canvasElement)
     await expect(avatar).toHaveTextContent("AR")
@@ -48,9 +48,9 @@ export const Default: Story = {
 
 const sizes = [14, 16, 20, 24, 28] as const
 
-/* 14px na mensagem, 16px no pedido e no composer, 20px na tela, 28px no comentário. */
+/* 14px in the message, 16px in the request and the composer, 20px on the screen, 28px in the comment. */
 export const Sizes: Story = {
-  name: "Tamanhos",
+  name: "Sizes",
   render: () => (
     <div className="flex items-end gap-4">
       {sizes.map((size) => (
@@ -75,13 +75,13 @@ export const Sizes: Story = {
 const people = [
   { name: "Ana Ribeiro", expected: "AR" },
   { name: "Marcos", expected: "M" },
-  { name: "@lumicosmeticos", expected: "L" },
+  { name: "@lumicosmetics", expected: "L" },
   { name: "Lu", expected: "LU" },
 ]
 
-/* Com o nome ao lado: "Aguardando Ana", o autor de um comentário. */
+/* With the name next to it: "Waiting for Ana", the author of a comment. */
 export const WithName: Story = {
-  name: "Com o nome ao lado",
+  name: "With the name next to it",
   render: () => (
     <ul className="grid gap-2 text-sm">
       {people.map((person) => (
@@ -99,25 +99,25 @@ export const WithName: Story = {
   },
 }
 
-/* Com `hue`, o fundo de 18% na cor de um agente: a conta da marca num comentário. */
+/* With `hue`, the 18% background in an agent's color: the brand account in a comment. */
 export const Tinted: Story = {
-  name: "Com cor",
+  name: "With color",
   render: () => (
     <div className="flex items-center gap-2 text-sm">
-      <PersonAvatar name="Lumi Cosméticos" size={28} hue="marte" />
-      <span className="font-medium">@lumicosmeticos</span>
+      <PersonAvatar name="Lumi Cosmetics" size={28} hue="mars" />
+      <span className="font-medium">@lumicosmetics</span>
     </div>
   ),
   play: async ({ canvasElement }) => {
     const [avatar] = avatarsIn(canvasElement)
     await expect(avatar).toHaveTextContent("LC")
-    await expect(avatar.style.getPropertyValue("--agent")).toBe("var(--marte)")
+    await expect(avatar.style.getPropertyValue("--agent")).toBe("var(--mars)")
   },
 }
 
-/* Uma letra só, como na pílula de menção de 14px: o primeiro nome basta. */
+/* A single letter, as in the 14px mention pill: the first name is enough. */
 export const OneInitial: Story = {
-  name: "Uma inicial",
+  name: "One initial",
   render: () => (
     <ul className="grid gap-2 text-sm">
       {people.map((person) => (
@@ -144,14 +144,14 @@ export const OneInitial: Story = {
 }
 
 const brands = [
-  { name: "Lumi Cosméticos", hue: "marte" },
-  { name: "Ateliê Flor de Sal", hue: "mare" },
-  { name: "Bravo Café", hue: "netuno" },
+  { name: "Lumi Cosmetics", hue: "mars" },
+  { name: "Sea Salt Studio", hue: "tide" },
+  { name: "Bravo Coffee", hue: "uranus" },
 ] as const
 
-/* O logo de reserva de uma marca: quadrado, na cor cheia e com a letra branca. */
+/* A brand's fallback logo: square, in the full color and with the white letter. */
 export const BrandSquare: Story = {
-  name: "Logo de marca",
+  name: "Brand logo",
   render: () => (
     <ul className="grid gap-2 text-sm">
       {brands.map((brand) => (
@@ -182,8 +182,8 @@ export const BrandSquare: Story = {
     await expect(avatars.map((a) => a.textContent)).toEqual([
       "L",
       "L",
-      "A",
-      "A",
+      "S",
+      "S",
       "B",
       "B",
     ])
@@ -196,6 +196,6 @@ export const BrandSquare: Story = {
     await expect(getComputedStyle(small).backgroundColor).toBe(
       getComputedStyle(large).backgroundColor,
     )
-    await expect(small.style.getPropertyValue("--agent")).toBe("var(--marte)")
+    await expect(small.style.getPropertyValue("--agent")).toBe("var(--mars)")
   },
 }

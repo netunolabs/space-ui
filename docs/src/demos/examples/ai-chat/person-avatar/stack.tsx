@@ -1,6 +1,6 @@
 import { PersonAvatar } from "@/components/ui/ai-chat/person-avatar"
 
-const approvers = ["Ana Ribeiro", "Marcos Teixeira", "Júlia Prado"]
+const approvers = ["Ana Ribeiro", "Marcos Teixeira", "Julia Prado"]
 
 export default function PersonAvatarStack() {
   return (
@@ -16,9 +16,9 @@ export default function PersonAvatarStack() {
         ))}
       </span>
       <p className="min-w-0">
-        <span className="font-medium">3 pessoas aprovam</span>{" "}
+        <span className="font-medium">3 people approve</span>{" "}
         <span className="text-muted-foreground">
-          os posts da @lumicosmeticos
+          the posts of @lumicosmetics
         </span>
         <span className="sr-only">: {approvers.join(", ")}</span>
       </p>

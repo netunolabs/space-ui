@@ -18,25 +18,25 @@ import {
 import { ComposerActions, ComposerCorner, DropOverlay } from "./composer.parts"
 
 type ComposerApi = {
-  /** Foca o editor com o cursor no fim. */
+  /** Focuses the editor with the cursor at the end. */
   focus: () => void
-  /** Põe um trecho no cursor ("@"), separado por espaços, ou no começo, trocando o comando que já estiver lá ("/plano "). */
+  /** Puts text at the cursor ("@"), set off by spaces, or at the start, replacing the command already there ("/plan "). */
   insert: (text: string, at?: "caret" | "start") => void
   editor: () => HTMLTextAreaElement | null
   addFiles: (files: File[]) => void
-  /** Fala na região viva da linha de ações: o enviar que vira parar, a gravação, os anexos. */
+  /** Speaks in the live region of the action row: send turning into stop, the recording, the attachments. */
   announce: (text: string) => void
 }
 
 const ComposerContext = React.createContext<ComposerApi | null>(null)
 
-/* Os controles dentro do composer (menu +, enviar) devolvem o foco e o texto por aqui. */
+/* The controls inside the composer (the + menu, send) return focus and text through here. */
 function useComposer() {
   return React.useContext(ComposerContext)
 }
 
 type ComposerSubmitDetails = {
-  /** ⌘↩ ou Ctrl+Enter: manda agora para o trabalho em curso, em vez de enfileirar. */
+  /** ⌘↩ or Ctrl+Enter: sends now to the work in progress instead of queueing. */
   now: boolean
 }
 
@@ -57,49 +57,49 @@ type ComposerProps = Omit<
   React.ComponentProps<"form">,
   "onSubmit" | "defaultValue" | "children"
 > & {
-  /** O nome do campo para o leitor de tela: "Mensagem para Mídia paga". */
+  /** The name of the field for screen readers: "Message to Paid media". */
   label: string
   placeholder?: string
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** Enter no computador, ⌘↩ para mandar agora. Sem `value`, o campo se esvazia depois. */
+  /** Enter on a computer, ⌘↩ to send now. Without `value`, the field empties afterwards. */
   onSubmit?: (text: string, details: ComposerSubmitDetails) => void
-  /** Por padrão, há texto. Passe `false` enquanto anexos sobem, junto do `uploading` do enviar. */
+  /** By default, there is text. Pass `false` while attachments upload, along with send's `uploading`. */
   canSubmit?: boolean
-  /** ↑ com o rascunho vazio traz a última mensagem. */
+  /** ↑ with an empty draft brings back the last message. */
   onRecall?: () => string | undefined
-  /** Arquivos soltos, colados ou escolhidos no menu +. Sem ele, colar e soltar arquivos ficam desligados. */
+  /** Files dropped, pasted or picked in the + menu. Without it, pasting and dropping files are off. */
   onFiles?: (files: File[]) => void
   disabled?: boolean
-  /** Conversa vazia: o campo começa com 88px e vai até 70% da tela. */
+  /** Empty conversation: the field starts at 88px and goes up to 70% of the screen. */
   hero?: boolean
-  /** Celular: texto de 16px, campo de 64px e Enter quebrando a linha. */
+  /** Phone: 16px text, a 64px field and Enter breaking the line. */
   touch?: boolean
-  /** À esquerda da linha de ações: o menu + e o seletor de modelo. */
+  /** On the left of the action row: the + menu and the model picker. */
   start?: React.ReactNode
-  /** À direita: o microfone e o enviar. */
+  /** On the right: the microphone and send. */
   end?: React.ReactNode
-  /** Entre o editor e as ações: os anexos. */
+  /** Between the editor and the actions: the attachments. */
   tray?: React.ReactNode
-  /** Acima do editor, como a transcrição que falhou; toma o lugar do Recolher. */
+  /** Above the editor, like a transcription that failed; takes the place of Collapse. */
   notice?: React.ReactNode
-  /** Cobre a linha de ações, como a barra de gravação; as ações embaixo ficam inertes. */
+  /** Covers the action row, like the recording bar; the actions below go inert. */
   overlay?: React.ReactNode
-  /** Mostra o "Recolher" no canto. */
+  /** Shows "Collapse" in the corner. */
   onCollapse?: () => void
-  /** O atalho que foca o editor; `null` desliga. */
+  /** The shortcut that focuses the editor; `null` turns it off. */
   shortcut?: string | null
-  /** Repassadas ao textarea (aria-*, id, name, maxLength); os handlers rodam antes dos do composer. */
+  /** Passed to the textarea (aria-*, id, name, maxLength); the handlers run before the composer's. */
   editorProps?: EditorProps
   apiRef?: React.Ref<ComposerApi>
-  /** O textarea, para o `composerRef` do EmptyConversation ou o adaptador do MentionMenu. Use `useRef` ou `useCallback`. */
+  /** The textarea, for EmptyConversation's `composerRef` or the MentionMenu adapter. Use `useRef` or `useCallback`. */
   editorRef?: React.Ref<HTMLTextAreaElement>
 }
 
 const PASTE_AS_FILE = 5000
 
-/* Troca só uma palavra com / sem outra barra nem ponto: /usr/bin e /nota.pdf ficam, e a quebra de linha depois do comando também. */
+/* Swaps only a word with / and no other slash or dot: /usr/bin and /note.pdf stay, and so does the line break after the command. */
 const COMMAND = /^\/[^\s/.]+(?: |(?=\s)|$)/
 
 type DraftInput = Pick<
@@ -140,7 +140,7 @@ function useDraft({
       node?.focus()
       node?.setSelectionRange(node.value.length, node.value.length)
     },
-    /* O espaço depois entra antes do trecho: o último input deixa o cursor logo depois do @, e o menu abre. */
+    /* The space after goes in before the text: the last input leaves the cursor right after the @, and the menu opens. */
     insert: (snippet, at = "caret") => {
       const node = editor.current
       if (!node) return
@@ -166,19 +166,19 @@ type InputOptions = Pick<
   newLineOnEnter: boolean
 }
 
-/* Enter envia e ⌘↩ manda agora; no toque, Enter sozinho quebra a linha. */
+/* Enter sends and ⌘↩ sends now; on touch, Enter alone breaks the line. */
 function submitsWith(event: React.KeyboardEvent, newLineOnEnter: boolean) {
   if (event.key !== "Enter" || event.shiftKey || event.altKey) return null
   const now = event.metaKey || event.ctrlKey
   return now || !newLineOnEnter ? { now } : null
 }
 
-/* Com uma lista aberta no editor (o aria-controls do MentionMenu), o Esc fecha só a lista e o foco fica. */
+/* With a list open in the editor (MentionMenu's aria-controls), Esc closes only the list and focus stays. */
 const leavesEditor = (event: React.KeyboardEvent<HTMLTextAreaElement>) =>
   event.key === "Escape" && !event.currentTarget.hasAttribute("aria-controls")
 
-/* ↑ no vazio traz a última mensagem e um texto colado enorme vira arquivo. Quem chamou
-   preventDefault antes (um menu de menções) fica com a tecla. */
+/* ↑ when empty brings back the last message, and huge pasted text becomes a file. A caller that
+   calls preventDefault first (a mention menu) keeps the key. */
 function useComposerInput(options: InputOptions) {
   const { draft, disabled, canSubmit, controlled, onSubmit, onRecall } = options
   const submit = (now: boolean) => {
@@ -211,7 +211,7 @@ function useComposerInput(options: InputOptions) {
     draft.api.addFiles(
       files.length > 0
         ? files
-        : [new File([pasted], "Texto colado.txt", { type: "text/plain" })],
+        : [new File([pasted], "Pasted text.txt", { type: "text/plain" })],
     )
   }
   return { onKeyDown, onPaste }
@@ -288,7 +288,7 @@ function ComposerEditor({
   )
 }
 
-/* O form nunca envia sozinho: um Enter num campo de popover dentro dele não pode mandar o rascunho. */
+/* The form never submits on its own: Enter in a popover field inside it must not send the draft. */
 function Composer({
   label,
   placeholder,

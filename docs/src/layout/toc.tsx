@@ -24,7 +24,7 @@ function atBottom(): boolean {
   )
 }
 
-// Pela rolagem, o ativo é o último título acima da linha, ou o último de todos no fim da página.
+// By scroll, the active one is the last heading above the line, or the very last at the end of the page.
 function scrolledHeading(elements: HTMLElement[]): string | undefined {
   if (atBottom()) return elements.at(-1)?.id
   const passed = elements.filter(
@@ -38,12 +38,12 @@ function inView(element: HTMLElement): boolean {
   return top >= 0 && top < window.innerHeight
 }
 
-// O título escolhido fica preso enquanto não sai do lugar na tela: perto do fim a rolagem não o alcança, e rolar o move e solta.
+// The chosen heading stays pinned until it moves on screen: near the end scrolling can't reach it, and a scroll moves and releases it.
 function pinHeading(pin: RefObject<Pin>, id: string | undefined) {
   const next: Pin = { id }
   pin.current = next
   if (!id) return
-  // Mede depois das fontes: a troca de fonte muda a altura do texto, e o navegador corrige a rolagem sem a pessoa rolar.
+  // Measures after the fonts: the font swap changes the text height, and the browser corrects the scroll without the person scrolling.
   void document.fonts.ready.then(() =>
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
@@ -72,7 +72,7 @@ function useActiveHeading(pathname: string) {
 
   useEffect(() => {
     const elements = Array.from(
-      // Só os títulos de seção: um h2 com id dentro de um demo (o mês do Calendar, um diálogo aberto) fica fora.
+      // Only section headings: an h2 with an id inside a demo (the Calendar month, an open dialog) stays out.
       document.querySelectorAll<HTMLHeadingElement>(
         "[data-doc-article] h2[id][data-title]",
       ),
@@ -97,7 +97,7 @@ function useActiveHeading(pathname: string) {
       pinHeading(pin, hashId(window.location.hash))
       update()
     }
-    // Mudar o tamanho da janela mexe no título sem a pessoa rolar: a posição presa é medida de novo.
+    // Resizing the window moves the heading without the person scrolling: the pinned position is measured again.
     const onResize = () => {
       if (pin.current.id) pinHeading(pin, pin.current.id)
       update()

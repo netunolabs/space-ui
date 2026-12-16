@@ -28,17 +28,17 @@ import {
 
 const NOW = new Date("2026-12-10T14:32:00-03:00").getTime()
 
-const SCHEDULED = `Post agendado para ${formatDayTime("2026-12-11T18:00:00-03:00")}`
+const SCHEDULED = `Post scheduled for ${formatDayTime("2026-12-11T18:00:00-03:00")}`
 
 const REFUSED =
-  "O Instagram recusou as respostas para @ana.paula, @dudacosta e @marimakeup porque os comentários foram apagados antes do envio."
+  "Instagram rejected the replies to @ana.paula, @dudacosta and @marimakeup because the comments were deleted before they were sent."
 
 const LONG = {
-  title: "3 respostas não foram publicadas",
-  description: `${REFUSED} As outras 29 foram publicadas.`,
+  title: "3 replies weren't published",
+  description: `${REFUSED} The other 29 were published.`,
 }
 
-const LONG_TOAST = `${REFUSED} As outras 29 respostas foram publicadas normalmente. Se quiser, o Community manager pode mandar uma mensagem direta para essas três pessoas com o cupom do Kit Natal.`
+const LONG_TOAST = `${REFUSED} The other 29 replies were published as usual. If you like, Community manager can send a direct message to these three people with the Holiday Kit coupon.`
 
 const HISTORY: NoticeItem[] = [
   { id: "long", type: "warning", ...LONG, createdAt: NOW - 2 * 60_000 },
@@ -46,14 +46,15 @@ const HISTORY: NoticeItem[] = [
     id: "scheduled",
     type: "success",
     title: SCHEDULED,
-    description: "Carrossel do Kit Natal no Instagram @lumicosmeticos.",
+    description: "Holiday Kit carousel on Instagram @lumicosmetics.",
     createdAt: NOW - 14 * 60_000,
   },
   {
     id: "report",
     type: "info",
-    title: "Relatório exportado",
-    description: "Desempenho do Kit Natal, 1 a 9 dez. Planilha com 48 linhas.",
+    title: "Report exported",
+    description:
+      "Holiday Kit performance, Dec 1 – 9. Spreadsheet with 48 rows.",
     createdAt: new Date("2026-12-09T18:05:00-03:00").getTime(),
   },
 ]
@@ -63,7 +64,7 @@ const view = fn()
 const undo = fn()
 
 const meta = {
-  title: "AI Chat/Estados/Avisos rápidos",
+  title: "AI Chat/States/Quick notices",
   component: QuickNotices,
   subcomponents: { NoticeCenter },
   tags: ["autodocs"],
@@ -102,7 +103,7 @@ type DemoProps = QuickNoticesProps & {
   children?: React.ReactNode
 }
 
-const CLOSE = "li:not([inert]) [aria-label='Fechar aviso']"
+const CLOSE = "li:not([inert]) [aria-label='Close notice']"
 
 function focusWhenShown(selector: string, frames = 20) {
   const target = document.querySelector<HTMLElement>(selector)
@@ -111,8 +112,8 @@ function focusWhenShown(selector: string, frames = 20) {
     requestAnimationFrame(() => focusWhenShown(selector, frames - 1))
 }
 
-/* Mostra o aviso ao abrir, com id fixo para o StrictMode não dobrar. Fechado, "Mostrar de novo"
-   aparece com o foco; ao reabrir, o foco volta ao X do aviso. */
+/* Shows the notice on load, with a fixed id so StrictMode doesn't double it. Once closed, "Show again"
+   gets the focus; on reopening, the notice's X does. */
 function NoticeDemo({ notice, toaster: given, children, ...props }: DemoProps) {
   const [toaster] = React.useState(() => given ?? createNotices())
   const [closed, setClosed] = React.useState(false)
@@ -148,7 +149,7 @@ function NoticeDemo({ notice, toaster: given, children, ...props }: DemoProps) {
           }}
         >
           <IconPlayerPlay aria-hidden="true" />
-          Mostrar de novo
+          Show again
         </Button>
       )}
       <QuickNotices toaster={toaster} {...props} />
@@ -157,43 +158,43 @@ function NoticeDemo({ notice, toaster: given, children, ...props }: DemoProps) {
 }
 
 const closeAndReopen = async (title: string) => {
-  await userEvent.click(page.getByRole("button", { name: "Fechar aviso" }))
+  await userEvent.click(page.getByRole("button", { name: "Close notice" }))
   await waitFor(() => expect(toastOf(title)).toBeNull())
   await reopen(title)
 }
 
 const reopen = async (title: string) => {
-  const again = await page.findByRole("button", { name: "Mostrar de novo" })
+  const again = await page.findByRole("button", { name: "Show again" })
   await waitFor(() => expect(again).toHaveFocus())
   await userEvent.click(again)
   await waitFor(() => expect(toastOf(title)).toBeVisible())
-  const close = page.getByRole("button", { name: "Fechar aviso" })
+  const close = page.getByRole("button", { name: "Close notice" })
   await waitFor(() => expect(close).toHaveFocus())
-  expect(page.queryByRole("button", { name: "Mostrar de novo" })).toBeNull()
+  expect(page.queryByRole("button", { name: "Show again" })).toBeNull()
   close.blur()
 }
 
-const INFO = { type: "info", title: "Link da mensagem copiado" } as const
+const INFO = { type: "info", title: "Message link copied" } as const
 
 export const Info: Story = {
-  name: "Informação",
+  name: "Information",
   render: (args) => <NoticeDemo {...args} notice={INFO} />,
   play: async () => {
     await waitFor(() => expect(toastOf(INFO.title)).toBeVisible())
-    const region = page.getByRole("region", { name: "Avisos" })
+    const region = page.getByRole("region", { name: "Notices" })
     expect(region).toHaveAttribute("data-side", "bottom")
     expect(toastOf(INFO.title)).toHaveAttribute("data-type", "info")
     expect(
       toastOf(INFO.title)?.querySelector("[data-slot=icon-box]"),
     ).toHaveAttribute("data-tone", "default")
-    expect(page.queryByRole("button", { name: "Mostrar de novo" })).toBeNull()
+    expect(page.queryByRole("button", { name: "Show again" })).toBeNull()
     await closeAndReopen(INFO.title)
   },
 }
 
-/* No ui-sdk o `className` pode ser função do estado da região: a classe dela soma com as da pilha. */
+/* In ui-sdk, `className` can be a function of the region's state: its class adds to the stack's. */
 export const ClassNameFromState: Story = {
-  name: "Classe que depende do estado",
+  name: "Class that depends on the state",
   render: (args) => (
     <NoticeDemo
       {...args}
@@ -203,7 +204,7 @@ export const ClassNameFromState: Story = {
   ),
   play: async () => {
     await waitFor(() => expect(toastOf(INFO.title)).toBeVisible())
-    const region = page.getByRole("region", { name: "Avisos" })
+    const region = page.getByRole("region", { name: "Notices" })
     await expect(region).toHaveClass("notices-on-bottom")
     await expect(region).toHaveClass("fixed")
   },
@@ -211,12 +212,12 @@ export const ClassNameFromState: Story = {
 
 const SUCCESS = {
   type: "success",
-  title: "Instagram conectado",
-  description: "@lumicosmeticos já pode ser usado por todos os agentes.",
+  title: "Instagram connected",
+  description: "@lumicosmetics can now be used by all agents.",
 } as const
 
 export const Success: Story = {
-  name: "Sucesso",
+  name: "Success",
   render: (args) => <NoticeDemo {...args} notice={SUCCESS} />,
   play: async () => {
     await waitFor(() => expect(toastOf(SUCCESS.title)).toBeVisible())
@@ -224,21 +225,20 @@ export const Success: Story = {
       toastOf(SUCCESS.title)?.querySelector("[data-slot=icon-box]"),
     ).toHaveAttribute("data-tone", "success")
     await waitFor(() =>
-      expect(announced("polite")).toContain("Instagram conectado"),
+      expect(announced("polite")).toContain("Instagram connected"),
     )
-    expect(announced("assertive")).not.toContain("Instagram conectado")
+    expect(announced("assertive")).not.toContain("Instagram connected")
   },
 }
 
 const WARNING = {
   type: "warning",
-  title: "Créditos de imagem acabando",
-  description:
-    "Restam 12 de 200 créditos este mês. Eles renovam em 1º de janeiro.",
+  title: "Image credits running out",
+  description: "12 of 200 credits left this month. They renew on January 1.",
 } as const
 
 export const Warning: Story = {
-  name: "Aviso",
+  name: "Warning",
   render: (args) => <NoticeDemo {...args} notice={WARNING} />,
   play: async () => {
     await waitFor(() => expect(toastOf(WARNING.title)).toBeVisible())
@@ -251,13 +251,13 @@ export const Warning: Story = {
 
 const ERROR = {
   type: "error",
-  title: "Não deu para exportar o relatório",
-  description: "O Meta Ads não respondeu. Nada se perdeu.",
-  action: { label: "Tentar de novo", onAction: () => retry() },
+  title: "The report couldn't be exported",
+  description: "Meta Ads didn't respond. Nothing was lost.",
+  action: { label: "Try again", onAction: () => retry() },
 } as const
 
 export const Failure: Story = {
-  name: "Erro",
+  name: "Error",
   render: (args) => <NoticeDemo {...args} notice={ERROR} />,
   play: async () => {
     await waitFor(() => expect(toastOf(ERROR.title)).toBeVisible())
@@ -265,7 +265,7 @@ export const Failure: Story = {
       toastOf(ERROR.title)?.querySelector("[data-slot=icon-box]"),
     ).toHaveAttribute("data-tone", "danger")
     await waitFor(() => expect(announced("assertive")).toContain(ERROR.title))
-    await userEvent.click(page.getByRole("button", { name: "Tentar de novo" }))
+    await userEvent.click(page.getByRole("button", { name: "Try again" }))
     expect(retry).toHaveBeenCalledOnce()
     await waitFor(() => expect(toastOf(ERROR.title)).toBeNull())
     await reopen(ERROR.title)
@@ -274,8 +274,8 @@ export const Failure: Story = {
 
 const LOADING = {
   type: "loading",
-  title: "Exportando o relatório do Kit Natal…",
-  description: "Leva uns 30 s. Pode continuar usando a Netuno.",
+  title: "Exporting the Holiday Kit report…",
+  description: "Takes about 30 s. You can keep using Orbit.",
   duration: undefined,
 } as const
 
@@ -284,9 +284,9 @@ function LoadingDemo(props: QuickNoticesProps) {
   return <NoticeDemo {...props} toaster={toaster} notice={LOADING} />
 }
 
-/* A fila deste exemplo some em 300 ms: o carregando fica até ser trocado. */
+/* This example's queue clears in 300 ms: the loading notice stays until it is replaced. */
 export const Loading: Story = {
-  name: "Carregando (não some sozinho)",
+  name: "Loading (doesn't go away on its own)",
   render: (args) => <LoadingDemo {...args} />,
   play: async () => {
     await waitFor(() => expect(toastOf(LOADING.title)).toBeVisible())
@@ -298,7 +298,7 @@ export const Loading: Story = {
   },
 }
 
-/* "Desfazer" troca o aviso no lugar, sem fechar; "Ver" fecha e leva ao post. */
+/* "Undo" swaps the notice in place, without closing it; "View" closes it and goes to the post. */
 function UndoDemo(props: QuickNoticesProps) {
   const [toaster] = React.useState(() =>
     createNotices(Number.POSITIVE_INFINITY),
@@ -306,10 +306,10 @@ function UndoDemo(props: QuickNoticesProps) {
   const scheduled: DemoProps["notice"] = React.useMemo(() => {
     const again = (): ToastOptions<React.ReactNode> => ({
       type: "info",
-      title: "Agendamento desfeito",
-      description: "O carrossel voltou para os rascunhos.",
+      title: "Scheduling undone",
+      description: "The carousel went back to drafts.",
       action: {
-        label: "Agendar de novo",
+        label: "Schedule again",
         dismiss: false,
         onAction: () => void toaster.update("demo", notice),
       },
@@ -318,16 +318,16 @@ function UndoDemo(props: QuickNoticesProps) {
     const notice: DemoProps["notice"] = {
       type: "success",
       title: SCHEDULED,
-      description: "Carrossel do Kit Natal no Instagram @lumicosmeticos.",
+      description: "Holiday Kit carousel on Instagram @lumicosmetics.",
       action: {
-        label: "Desfazer",
+        label: "Undo",
         dismiss: false,
         onAction: () => {
           undo()
           toaster.update("demo", again())
         },
       },
-      cancel: { label: "Ver", onCancel: () => view() },
+      cancel: { label: "View", onCancel: () => view() },
     }
     return notice
   }, [toaster])
@@ -335,17 +335,17 @@ function UndoDemo(props: QuickNoticesProps) {
 }
 
 export const WithAction: Story = {
-  name: "Com ação (Desfazer, Ver)",
+  name: "With actions (Undo, View)",
   render: (args) => <UndoDemo {...args} />,
   play: async () => {
     await waitFor(() => expect(toastOf(SCHEDULED)).toBeVisible())
-    await userEvent.click(page.getByRole("button", { name: "Desfazer" }))
+    await userEvent.click(page.getByRole("button", { name: "Undo" }))
     expect(undo).toHaveBeenCalledOnce()
-    await waitFor(() => expect(toastOf("Agendamento desfeito")).toBeVisible())
-    expect(page.queryByRole("button", { name: "Ver" })).toBeNull()
-    await userEvent.click(page.getByRole("button", { name: "Agendar de novo" }))
+    await waitFor(() => expect(toastOf("Scheduling undone")).toBeVisible())
+    expect(page.queryByRole("button", { name: "View" })).toBeNull()
+    await userEvent.click(page.getByRole("button", { name: "Schedule again" }))
     await waitFor(() => expect(toastOf(SCHEDULED)).toBeVisible())
-    await userEvent.click(page.getByRole("button", { name: "Ver" }))
+    await userEvent.click(page.getByRole("button", { name: "View" }))
     expect(view).toHaveBeenCalledOnce()
     await waitFor(() => expect(toastOf(SCHEDULED)).toBeNull())
     await reopen(SCHEDULED)
@@ -355,11 +355,11 @@ export const WithAction: Story = {
 function TopBar({ children }: { children?: React.ReactNode }) {
   return (
     <div className="flex h-12 w-full items-center gap-2 pr-2.5 pl-4 text-sm">
-      <AgentAvatar hue="netuno" size={16} />
+      <AgentAvatar hue="uranus" size={16} />
       <span className="font-medium">Community manager</span>
       <span className="ml-auto flex gap-0.5">
         {children}
-        <IconAction label="Mais opções" icon={IconDots} />
+        <IconAction label="More options" icon={IconDots} />
       </span>
     </div>
   )
@@ -374,10 +374,10 @@ const LONG_NOTICE = {
 const SCHEDULED_SHORT = {
   type: "success",
   title: SCHEDULED,
-  action: { label: "Desfazer", onAction: () => undo() },
+  action: { label: "Undo", onAction: () => undo() },
 } as const
 
-/* "Ver mais" abre a central, onde o aviso aparece inteiro. */
+/* "View more" opens the center, where the notice shows in full. */
 function SeeMoreDemo({ onSeeMore, ...props }: QuickNoticesProps) {
   const [open, setOpen] = React.useState(false)
   return (
@@ -404,17 +404,17 @@ function SeeMoreDemo({ onSeeMore, ...props }: QuickNoticesProps) {
 }
 
 export const LongText: Story = {
-  name: "Texto longo com 'Ver mais'",
+  name: "Long text with 'View more'",
   render: (args) => <SeeMoreDemo {...args} />,
   play: async ({ args }) => {
     await waitFor(() => expect(toastOf(LONG.title)).toBeVisible())
     const description = page.getByText(LONG_TOAST)
     expect(description.scrollHeight).toBeGreaterThan(description.clientHeight)
-    await userEvent.click(page.getByRole("button", { name: "Ver mais" }))
+    await userEvent.click(page.getByRole("button", { name: "View more" }))
     expect(args.onSeeMore).toHaveBeenCalledWith(
       expect.objectContaining({ title: LONG.title }),
     )
-    const center = await page.findByRole("dialog", { name: "Avisos" })
+    const center = await page.findByRole("dialog", { name: "Notices" })
     await waitFor(() =>
       expect(within(center).getByText(LONG.description)).toBeVisible(),
     )
@@ -427,17 +427,17 @@ export const LongText: Story = {
 
 const swapped = createNotices(Number.POSITIVE_INFINITY)
 
-const SHORT_TOAST = "As outras 29 respostas foram publicadas."
+const SHORT_TOAST = "The other 29 replies were published."
 
-/* A descrição trocada no mesmo aviso mede de novo: curta, o "Ver mais" some; longa, ele volta. */
+/* A description swapped in the same notice is measured again: short, "View more" goes away; long, it comes back. */
 export const SeeMoreFollowsText: Story = {
-  name: "'Ver mais' acompanha a descrição trocada",
+  name: "'View more' follows the swapped description",
   render: (args) => (
     <NoticeDemo {...args} toaster={swapped} notice={LONG_NOTICE} />
   ),
   play: async () => {
     await waitFor(() => expect(toastOf(LONG.title)).toBeVisible())
-    const seeMore = () => page.queryByRole("button", { name: "Ver mais" })
+    const seeMore = () => page.queryByRole("button", { name: "View more" })
     await waitFor(() => expect(seeMore()).toBeVisible())
     swapped.update("demo", { description: SHORT_TOAST })
     await waitFor(() => expect(page.getByText(SHORT_TOAST)).toBeVisible())
@@ -461,10 +461,10 @@ function MobileFrame(props: QuickNoticesProps) {
         <NoticeDemo {...props} className="w-[328px]" notice={SCHEDULED_SHORT}>
           <div className="grid gap-2.5 text-sm leading-[22px]">
             <p className="ml-auto w-fit max-w-[75%] rounded-[14px] bg-surface-recessed px-3.5 py-[9px]">
-              Responde os comentários de ontem
+              Reply to yesterday's comments
             </p>
             <p className="flex min-h-7 items-center px-2 text-muted-foreground">
-              Trabalhou por&nbsp;
+              Worked for&nbsp;
               <Duration seconds={70} />
             </p>
           </div>
@@ -475,14 +475,14 @@ function MobileFrame(props: QuickNoticesProps) {
 }
 
 const expectTopCenter = () => {
-  const region = page.getByRole("region", { name: "Avisos" })
+  const region = page.getByRole("region", { name: "Notices" })
   expect(region).toHaveAttribute("data-side", "top")
   expect(region).toHaveAttribute("data-align", "center")
   expect(region.getBoundingClientRect().top).toBe(56)
 }
 
 export const Mobile: Story = {
-  name: "No celular: no topo, embaixo da barra",
+  name: "On mobile: at the top, under the bar",
   parameters: { layout: "fullscreen" },
   render: (args) => <MobileFrame {...args} placement="top-center" />,
   play: async () => {
@@ -495,7 +495,7 @@ const NARROW = "(max-width: 639px)"
 
 const narrow = { matches: false, listeners: new Set<() => void>() }
 
-/* O Chromium do teste tem 1024px: a consulta do celular vira uma chave que o play liga. */
+/* The test Chromium is 1024px wide: the mobile query becomes a switch that the play function turns on. */
 function fakeNarrowScreen() {
   narrow.matches = false
   narrow.listeners.clear()
@@ -516,15 +516,15 @@ function fakeNarrowScreen() {
   return () => spy.mockRestore()
 }
 
-/* Com `placement="auto"`, abaixo de 640px a pilha sai do canto de baixo e vai para o topo, centrada. */
+/* With `placement="auto"`, below 640px the stack leaves the bottom corner and goes to the top, centered. */
 export const MobileAuto: Story = {
-  name: "No celular: vai sozinho para o topo abaixo de 640px",
+  name: "On mobile: moves to the top on its own below 640px",
   parameters: { layout: "fullscreen" },
   beforeEach: fakeNarrowScreen,
   render: (args) => <MobileFrame {...args} />,
   play: async () => {
     await waitFor(() => expect(toastOf(SCHEDULED)).toBeVisible())
-    const region = page.getByRole("region", { name: "Avisos" })
+    const region = page.getByRole("region", { name: "Notices" })
     expect(region).toHaveAttribute("data-side", "bottom")
     expect(region).toHaveAttribute("data-align", "end")
     narrow.matches = true
@@ -537,7 +537,7 @@ export const MobileAuto: Story = {
 const nextFrame = () =>
   new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)))
 
-/* Um dedo arrastando o aviso: o ui-sdk segue os pointer events, que o play dispara em 5 passos. */
+/* A finger dragging the notice: ui-sdk follows the pointer events, which the play function fires in 5 steps. */
 async function swipe(element: HTMLElement, dy: number) {
   const box = element.getBoundingClientRect()
   const at = (step: number): PointerEventInit => ({
@@ -558,9 +558,9 @@ async function swipe(element: HTMLElement, dy: number) {
   element.dispatchEvent(new PointerEvent("pointerup", { ...at(5), buttons: 0 }))
 }
 
-/* No topo, arrastar para cima dispensa; para baixo, o aviso volta ao lugar. */
+/* At the top, dragging up dismisses; dragging down, the notice returns to its place. */
 export const MobileSwipe: Story = {
-  name: "No celular: arrastar para dispensar",
+  name: "On mobile: drag to dismiss",
   parameters: { layout: "fullscreen" },
   render: (args) => <MobileFrame {...args} placement="top-center" />,
   play: async () => {
@@ -579,7 +579,7 @@ export const MobileSwipe: Story = {
   },
 }
 
-/* Os avisos de verdade: 4 s na tela, parados enquanto o mouse ou o foco estão em cima. */
+/* The real notices: 4 s on screen, paused while the mouse or the focus is on them. */
 function LiveDemo(props: QuickNoticesProps) {
   const [toaster] = React.useState(() => createNotices())
   return (
@@ -589,20 +589,20 @@ function LiveDemo(props: QuickNoticesProps) {
         size="sm"
         onClick={() =>
           toaster.success(SCHEDULED, {
-            action: { label: "Desfazer", onAction: () => undo() },
+            action: { label: "Undo", onAction: () => undo() },
           })
         }
       >
         <IconCalendarPlus aria-hidden="true" />
-        Agendar post
+        Schedule post
       </Button>
       <Button
         variant="outline"
         size="sm"
-        onClick={() => toaster.info("Link da mensagem copiado")}
+        onClick={() => toaster.info("Message link copied")}
       >
         <IconLink aria-hidden="true" />
-        Copiar link da mensagem
+        Copy message link
       </Button>
       <QuickNotices toaster={toaster} {...props} />
     </div>
@@ -610,31 +610,31 @@ function LiveDemo(props: QuickNoticesProps) {
 }
 
 export const Live: Story = {
-  name: "Ao vivo: some em 4 s, pausa em cima",
+  name: "Live: goes away in 4 s, pauses on hover",
   render: (args) => <LiveDemo {...args} />,
   play: async () => {
     await userEvent.click(
-      page.getByRole("button", { name: "Copiar link da mensagem" }),
+      page.getByRole("button", { name: "Copy message link" }),
     )
     await waitFor(() => expect(toastOf(INFO.title)).toBeVisible())
     await userEvent.hover(toastOf(INFO.title) as HTMLElement)
     await wait(4400)
     expect(toastOf(INFO.title)).toBeVisible()
     await userEvent.unhover(toastOf(INFO.title) as HTMLElement)
-    await userEvent.hover(page.getByRole("button", { name: "Agendar post" }))
+    await userEvent.hover(page.getByRole("button", { name: "Schedule post" }))
     await waitFor(() => expect(toastOf(INFO.title)).toBeNull(), {
       timeout: 6000,
     })
   },
 }
 
-/* O foco num botão do aviso também segura o tempo: F6 leva até o aviso e Tab ao X. */
+/* Focus on a button of the notice also holds the timer: F6 reaches the notice and Tab its X. */
 export const LiveFocus: Story = {
-  name: "Ao vivo: o foco também segura o aviso",
+  name: "Live: focus also holds the notice",
   render: (args) => <LiveDemo {...args} />,
   play: async () => {
     await userEvent.click(
-      page.getByRole("button", { name: "Copiar link da mensagem" }),
+      page.getByRole("button", { name: "Copy message link" }),
     )
     await waitFor(() => expect(toastOf(INFO.title)).toBeVisible())
     await userEvent.keyboard("{F6}")
@@ -644,7 +644,7 @@ export const LiveFocus: Story = {
       ),
     )
     await userEvent.tab()
-    expect(page.getByRole("button", { name: "Fechar aviso" })).toHaveFocus()
+    expect(page.getByRole("button", { name: "Close notice" })).toHaveFocus()
     await wait(4400)
     expect(toastOf(INFO.title)).toBeVisible()
     await userEvent.keyboard("{F6}")
@@ -661,16 +661,16 @@ export const LiveFocus: Story = {
 const kitToasts = createToaster({ duration: Number.POSITIVE_INFINITY })
 const chatNotices = createNotices(Number.POSITIVE_INFINITY)
 
-const EXPIRING = "O acesso ao Meta Ads expira em 3 dias"
-const EDIT_FAILED = "Não deu para editar a mensagem"
-const REPLIED = "Respostas da caixinha publicadas"
+const EXPIRING = "Access to Meta Ads expires in 3 days"
+const EDIT_FAILED = "The message couldn't be edited"
+const REPLIED = "Question box replies published"
 
-/* O Toaster vem antes, então o ui-sdk sozinho daria o F6 sempre aos Avisos, montados por último. */
+/* The Toaster comes first, so ui-sdk alone would always give F6 to the Notices, mounted last. */
 function TwoRegionsDemo(props: QuickNoticesProps) {
   return (
     <div className="flex min-h-72 items-start">
       <Button variant="outline" size="sm">
-        Editar a mensagem
+        Edit the message
       </Button>
       <Toaster toaster={kitToasts} align="start" />
       <QuickNotices {...props} toaster={chatNotices} />
@@ -685,14 +685,14 @@ const focusIn = (title: string) =>
     ),
   )
 
-/* Com as duas pilhas abertas, o F6 vai ao toast mais novo e o segundo F6 volta, mesmo se outro chega. */
+/* With both stacks open, F6 goes to the newest toast and a second F6 goes back, even if another one arrives. */
 export const SharedShortcut: Story = {
-  name: "F6 com o Toaster do kit na mesma tela",
+  name: "F6 with the kit's Toaster on the same screen",
   render: (args) => <TwoRegionsDemo {...args} />,
   play: async () => {
     kitToasts.dismiss()
     chatNotices.dismiss()
-    const origin = page.getByRole("button", { name: "Editar a mensagem" })
+    const origin = page.getByRole("button", { name: "Edit the message" })
     chatNotices.warning(EXPIRING)
     await waitFor(() => expect(toastOf(EXPIRING)).toBeVisible())
     kitToasts.error(EDIT_FAILED)
@@ -727,7 +727,7 @@ function CenterFrame({ children }: { children: React.ReactNode }) {
 const COPIED: NoticeItem = {
   id: "copied",
   type: "info",
-  title: "Link da mensagem copiado",
+  title: "Message link copied",
   createdAt: NOW - 30_000,
 }
 
@@ -747,41 +747,41 @@ function CenterDemo({ initial }: { initial: NoticeItem[] }) {
 }
 
 export const CenterEmpty: Story = {
-  name: "Central vazia",
+  name: "Empty center",
   render: () => <CenterDemo initial={[COPIED]} />,
   play: async () => {
-    const center = await page.findByRole("dialog", { name: "Avisos" })
+    const center = await page.findByRole("dialog", { name: "Notices" })
     await userEvent.click(
-      within(center).getByRole("button", { name: "Limpar tudo" }),
+      within(center).getByRole("button", { name: "Clear all" }),
     )
     await waitFor(() =>
-      expect(within(center).getByText("Nenhum aviso ainda")).toBeVisible(),
+      expect(within(center).getByText("No notices yet")).toBeVisible(),
     )
-    expect(within(center).getByRole("button", { name: "Fechar" })).toHaveFocus()
+    expect(within(center).getByRole("button", { name: "Close" })).toHaveFocus()
     expect(
-      within(center).getByRole("button", { name: "Limpar tudo" }),
+      within(center).getByRole("button", { name: "Clear all" }),
     ).toBeDisabled()
-    within(center).getByRole("button", { name: "Fechar" }).blur()
+    within(center).getByRole("button", { name: "Close" }).blur()
   },
 }
 
 export const CenterItems: Story = {
-  name: "Central com itens",
+  name: "Center with items",
   render: () => <CenterDemo initial={[COPIED, ...HISTORY]} />,
   play: async () => {
     const writeText = spyOn(
       navigator.clipboard,
       "writeText",
     ).mockResolvedValue()
-    const center = await page.findByRole("dialog", { name: "Avisos" })
+    const center = await page.findByRole("dialog", { name: "Notices" })
     expect(within(center).getAllByRole("listitem")).toHaveLength(4)
     await waitFor(() =>
-      expect(within(center).getByText("há 2 min")).toBeVisible(),
+      expect(within(center).getByText("2 min ago")).toBeVisible(),
     )
-    expect(within(center).getByText("ontem, 18:05")).toBeVisible()
+    expect(within(center).getByText("yesterday, 18:05")).toBeVisible()
     const [first, second] = within(center).getAllByRole("listitem")
     const actionsOf = (item: HTMLElement) =>
-      within(item).getByRole("button", { name: "Copiar aviso" })
+      within(item).getByRole("button", { name: "Copy notice" })
         .parentElement as HTMLElement
     const shown = (item: HTMLElement) =>
       getComputedStyle(actionsOf(item)).opacity
@@ -791,23 +791,23 @@ export const CenterItems: Story = {
       expect(shown(second)).toBe("1")
       expect(shown(first)).toBe("0")
     })
-    within(first).getByRole("button", { name: "Copiar aviso" }).focus()
+    within(first).getByRole("button", { name: "Copy notice" }).focus()
     expect(shown(first)).toBe("1")
     expect(shown(second)).toBe("0")
     await userEvent.hover(second)
     await userEvent.click(
-      within(second).getByRole("button", { name: "Copiar aviso" }),
+      within(second).getByRole("button", { name: "Copy notice" }),
     )
     expect(writeText).toHaveBeenCalledWith(`${LONG.title}\n${LONG.description}`)
     await userEvent.click(
-      within(first).getByRole("button", { name: "Dispensar aviso" }),
+      within(first).getByRole("button", { name: "Dismiss notice" }),
     )
     await waitFor(() =>
       expect(within(center).getAllByRole("listitem")).toHaveLength(3),
     )
     expect(within(center).queryByText(COPIED.title)).toBeNull()
     expect(
-      within(center).getAllByRole("button", { name: "Dispensar aviso" })[0],
+      within(center).getAllByRole("button", { name: "Dismiss notice" })[0],
     ).toHaveFocus()
     await userEvent.unhover(second)
     ;(document.activeElement as HTMLElement | null)?.blur()

@@ -6,19 +6,19 @@ export const guide: Guide = {
       id: "pdf-with-text",
       title: "A PDF and its text",
       description:
-        "`FilePreviewDocument` lays out the pages, each a `FilePreviewPage`. With `text`, the header gets Prévia and Texto to switch to the extracted text, and `copyText` adds the copy button. `note` goes in the line at the bottom.",
+        "`FilePreviewDocument` lays out the pages, each a `FilePreviewPage`. With `text`, the header gets Preview and Text to switch to the extracted text, and `copyText` adds the copy button. `note` goes in the line at the bottom.",
     },
     {
       id: "load-and-retry",
       title: "Loading, error and retry",
       description:
-        "`state` follows your request: `loading` shows a skeleton, `error` a message with Tentar de novo when you pass `onRetry`, and `ready` the image. The first try fails here. `onDownload` and `onOpenExternal` add Baixar and Abrir fora to the header.",
+        "`state` follows your request: `loading` shows a skeleton, `error` a message with Try again when you pass `onRetry`, and `ready` the image. The first try fails here. `onDownload` and `onOpenExternal` add Download and Open outside to the header.",
     },
     {
       id: "without-preview",
       title: "Files it cannot show",
       description:
-        "Your app decides what it can preview. `unsupported` shows the icon, the name, `size` and Baixar instead, and `kind` picks the icon when the extension, like `.srt`, says nothing. `not-found` takes a `message` of your own.",
+        "Your app decides what it can preview. `unsupported` shows the icon, the name, `size` and Download instead, and `kind` picks the icon when the extension, like `.srt`, says nothing. `not-found` takes a `message` of your own.",
     },
   ],
   api: [
@@ -53,22 +53,21 @@ export const guide: Guide = {
             {
               name: "ready",
               description:
-                "The preview in `children`, or the text in Texto mode.",
+                "The preview in `children`, or the text in Text mode.",
             },
             {
               name: "unsupported",
               description:
-                "A type your app does not preview: the icon, the name, `size`, the extension and Baixar.",
+                "A type your app does not preview: the icon, the name, `size`, the extension and Download.",
             },
             {
               name: "not-found",
               description:
-                "The file was deleted or moved. The header loses Baixar and Abrir fora.",
+                "The file was deleted or moved. The header loses Download and Open outside.",
             },
             {
               name: "error",
-              description:
-                "The preview failed; add `onRetry` for Tentar de novo.",
+              description: "The preview failed; add `onRetry` for Try again.",
             },
           ],
         },
@@ -82,7 +81,7 @@ export const guide: Guide = {
           name: "text",
           type: "ReactNode",
           description:
-            "The text taken from the file. With it, Prévia and Texto show in the header.",
+            "The text taken from the file. With it, Preview and Text show in the header.",
         },
         {
           name: "mode",
@@ -99,13 +98,13 @@ export const guide: Guide = {
           name: "onModeChange",
           type: "(mode: FilePreviewMode) => void",
           description:
-            "Runs when the person switches between Prévia and Texto.",
+            "Runs when the person switches between Preview and Text.",
         },
         {
           name: "copyText",
           type: "string | (() => string)",
           description:
-            "The content of a text or spreadsheet file. Adds Copiar conteúdo to the header when `ready`.",
+            "The content of a text or spreadsheet file. Adds Copy content to the header when `ready`.",
         },
         {
           name: "size",
@@ -117,7 +116,7 @@ export const guide: Guide = {
           name: "note",
           type: "ReactNode",
           description:
-            'The line at the bottom when `ready`: dimensions, size, or "Mostrando 200 de 1.482 linhas".',
+            'The line at the bottom when `ready`: dimensions, size, or "Showing 200 of 1,482 rows".',
         },
         {
           name: "message",
@@ -129,18 +128,18 @@ export const guide: Guide = {
           name: "onDownload",
           type: "() => void",
           description:
-            "Adds Baixar to the header, and to the body when `unsupported`.",
+            "Adds Download to the header, and to the body when `unsupported`.",
         },
         {
           name: "onOpenExternal",
           type: "() => void",
           description:
-            "Adds Abrir fora to the header, to open the file in its own app or tab.",
+            "Adds Open outside to the header, to open the file in its own app or tab.",
         },
         {
           name: "onRetry",
           type: "() => void",
-          description: "Adds Tentar de novo to the `error` message.",
+          description: "Adds Try again to the `error` message.",
         },
       ],
     },
@@ -179,7 +178,7 @@ export const guide: Guide = {
           name: "pageCount",
           type: "number",
           description:
-            'The total of pages. With it, "Página 1 de 3" shows under the pages.',
+            'The total of pages. With it, "Page 1 of 3" shows under the pages.',
         },
       ],
     },
@@ -192,7 +191,7 @@ export const guide: Guide = {
     {
       component: "FilePreviewImage",
       description:
-        "The image centred on a checkerboard, which shows any transparency, and shrunk to fit the panel. It takes the attributes of `img`.",
+        "The image centered on a checkerboard, which shows any transparency, and shrunk to fit the panel. It takes the attributes of `img`.",
       props: [
         {
           name: "alt",
@@ -227,22 +226,22 @@ export const guide: Guide = {
         {
           name: "onRetry",
           type: "() => void",
-          description: "Adds Tentar de novo when the state is `error`.",
+          description: "Adds Try again when the state is `error`.",
         },
         {
           name: "retryRef",
           type: "Ref<HTMLButtonElement>",
-          description: "A ref to Tentar de novo, to move the focus to it.",
+          description: "A ref to Try again, to move the focus to it.",
         },
       ],
     },
   ],
   accessibility: [
-    'The panel is a `section` named "Prévia de relatorio-novembro.xlsx".',
-    'While `loading`, a `status` named "Carregando a prévia" stands in for the skeleton. The `not-found` and `error` messages are alerts, read as soon as they show.',
-    'When the content overflows, the body becomes a region named "Conteúdo de relatorio-novembro.xlsx" that Tab reaches, so the keyboard can scroll it.',
-    'The header buttons are named Baixar, Copiar conteúdo and Abrir fora. Copying announces "Conteúdo copiado". Prévia and Texto are a segmented control named "Modo".',
-    "After Tentar de novo, the focus waits on the panel while it loads. If it fails again, the focus goes back to Tentar de novo.",
+    'The panel is a `section` named "Preview of november-report.xlsx".',
+    'While `loading`, a `status` named "Loading the preview" stands in for the skeleton. The `not-found` and `error` messages are alerts, read as soon as they show.',
+    'When the content overflows, the body becomes a region named "Content of november-report.xlsx" that Tab reaches, so the keyboard can scroll it.',
+    'The header buttons are named Download, Copy content and Open outside. Copying announces "Content copied". Preview and Text are a segmented control named "Mode".',
+    "After Try again, the focus waits on the panel while it loads. If it fails again, the focus goes back to Try again.",
     "The spreadsheet is a real table, with a header cell for each column.",
   ],
 }

@@ -4,24 +4,24 @@ import { ActionReceipt } from "@/components/ui/ai-chat/action-receipt"
 import { formatTime } from "@/components/ui/ai-chat/chat-format"
 
 const reply = [
-  { label: "Comentário", value: "@carol.mendes: Chega antes do dia 24?" },
+  { label: "Comment", value: "@carol.mendes: Will it arrive before the 24th?" },
   {
-    label: "Resposta",
-    value: "Chega sim! Pedidos até 20/12 têm entrega garantida.",
+    label: "Reply",
+    value: "It will! Orders placed by Dec 20 have guaranteed delivery.",
   },
-  { label: "Publicada", value: "qui, 10 dez, 15:42" },
-  { label: "ID no Instagram", value: "18039 5521 7764 0193", mono: true },
+  { label: "Published", value: "Thu, Dec 10, 15:42" },
+  { label: "ID on Instagram", value: "18039 5521 7764 0193", mono: true },
 ]
 
 const replyLink = {
-  href: "https://www.instagram.com/p/kit-natal-2026/",
-  label: "Ver resposta",
+  href: "https://www.instagram.com/p/holiday-kit-2026/",
+  label: "View reply",
 }
 
 export default function ActionReceiptIrreversible() {
   const [deletedAt, setDeletedAt] = useState<Date>()
   const remove = {
-    label: "Apagar resposta",
+    label: "Delete reply",
     onClick: () => setDeletedAt(new Date()),
   }
 
@@ -29,15 +29,15 @@ export default function ActionReceiptIrreversible() {
     <div className="grid w-full max-w-xl gap-1">
       <ActionReceipt
         link={deletedAt ? undefined : replyLink}
-        meta="Aprovado por você"
+        meta="Approved by you"
         details={reply}
         action={deletedAt ? undefined : remove}
       >
-        Respondeu @carol.mendes às 15:42
+        Replied to @carol.mendes at 15:42
       </ActionReceipt>
       {deletedAt && (
         <ActionReceipt announce>
-          {`Apagou a resposta para @carol.mendes às ${formatTime(deletedAt)}`}
+          {`Deleted the reply to @carol.mendes at ${formatTime(deletedAt)}`}
         </ActionReceipt>
       )}
     </div>

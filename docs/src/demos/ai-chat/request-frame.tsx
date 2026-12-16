@@ -13,12 +13,12 @@ import { Button } from "@/components/ui/button"
 
 type Status = "pending" | "approved" | "rejected"
 
-const request = "Rodar os anúncios só no horário de pico"
+const request = "Run the ads only at peak hours"
 
 const announcements: Record<Status, string> = {
-  pending: "Decisão desfeita. O pedido espera sua resposta de novo.",
-  approved: "Aprovado. Os anúncios rodam das 18h às 22h a partir de amanhã.",
-  rejected: "Recusado. Os anúncios continuam rodando o dia inteiro.",
+  pending: "Decision undone. The request is waiting for your answer again.",
+  approved: "Approved. The ads run from 18:00 to 22:00 starting tomorrow.",
+  rejected: "Declined. The ads keep running all day.",
 }
 
 export default function RequestFrameDemo() {
@@ -29,7 +29,7 @@ export default function RequestFrameDemo() {
       <RequestFrame
         slot="peak-hours"
         status={status}
-        label="Aprovação necessária"
+        label="Approval needed"
         summary={request}
         resolved={status !== "pending"}
         announcement={announcements[status]}
@@ -38,7 +38,7 @@ export default function RequestFrameDemo() {
             <div className="flex items-center gap-2">
               <ApprovalRecord
                 status={status}
-                action="rodar os anúncios só no horário de pico"
+                action="run the ads only at peak hours"
                 className="min-w-0 flex-1"
               />
               <Button
@@ -46,7 +46,7 @@ export default function RequestFrameDemo() {
                 variant="quiet"
                 onClick={() => setStatus("pending")}
               >
-                Desfazer
+                Undo
               </Button>
             </div>
           )
@@ -54,20 +54,20 @@ export default function RequestFrameDemo() {
       >
         <RequestTitle>{request}</RequestTitle>
         <RequestDescription>
-          Das 18h às 22h, quando o público da Lumi Cosméticos mais compra
+          From 18:00 to 22:00, when Lumi Cosmetics' audience buys the most
         </RequestDescription>
         <RequestCard className="px-3 py-2.5 text-[13px] leading-[18px]">
-          Campanha Kit Natal, 3 conjuntos de anúncios
+          Holiday Kit campaign, 3 ad sets
         </RequestCard>
         <RequestActions
           start={
             <RequestButton look="ghost" onClick={() => setStatus("rejected")}>
-              Recusar
+              Decline
             </RequestButton>
           }
         >
           <RequestButton look="primary" onClick={() => setStatus("approved")}>
-            Aprovar
+            Approve
           </RequestButton>
         </RequestActions>
       </RequestFrame>

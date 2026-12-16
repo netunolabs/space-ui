@@ -5,12 +5,12 @@ import * as React from "react"
 
 import { useChange } from "./chat-hooks"
 
-/* Os botões do composer não tiram o cursor do editor: o mousedown não rouba o foco. */
+/* The composer buttons keep the cursor in the editor: mousedown does not steal focus. */
 const keepEditorFocus = (event: React.MouseEvent) => event.preventDefault()
 
 type FocusGetter = () => HTMLElement | null | undefined
 
-/* Depois de uma escolha o foco vai para o editor; Esc e o clique fora devolvem ao gatilho. */
+/* After a choice, focus goes to the editor; Esc and a click outside return it to the trigger. */
 function useChoiceFocus(editor?: FocusGetter, fallback?: FocusGetter) {
   const chose = React.useRef(false)
   return {
@@ -56,7 +56,7 @@ function useModifierHeld(enabled: boolean) {
   return enabled && held
 }
 
-/* O atalho foca o editor; com a tecla de comando apertada e o foco fora, a dica aparece. */
+/* The shortcut focuses the editor; with the command key held and focus elsewhere, the hint shows. */
 function useFocusShortcut(shortcut: string | null, focus: () => void) {
   const [focused, setFocused] = React.useState(false)
   const held = useModifierHeld(Boolean(shortcut))
@@ -78,7 +78,7 @@ function useFocusShortcut(shortcut: string | null, focus: () => void) {
 const carriesFiles = (event: React.DragEvent) =>
   Array.from(event.dataTransfer.types).includes("Files")
 
-/* Só arrastos com arquivo acendem a área; a contagem segura o realce ao passar pelos filhos. */
+/* Only drags with a file light up the area; the count holds the highlight while passing over children. */
 function useDropZone(enabled: boolean, onFiles: (files: File[]) => void) {
   const [dragging, setDragging] = React.useState(false)
   const depth = React.useRef(0)
@@ -114,7 +114,7 @@ function useDropZone(enabled: boolean, onFiles: (files: File[]) => void) {
   }
 }
 
-/* A barra que cobre as ações sai do DOM com o foco dentro; sem isso ele cairia no body. */
+/* The bar covering the actions leaves the DOM with focus inside; without this, focus would fall to the body. */
 function useOverlayFocusReturn(covered: boolean, focus: () => void) {
   useChange(covered, (now) => {
     const active = document.activeElement
@@ -124,7 +124,7 @@ function useOverlayFocusReturn(covered: boolean, focus: () => void) {
 
 type Handler = (event: never) => void
 
-/* Os handlers de quem usa rodam antes dos do composer, como os do editor: nenhum substitui o outro. */
+/* The caller's handlers run before the composer's, like the editor's: neither replaces the other. */
 function chainHandlers<T extends Record<string, Handler>>(
   theirs: object,
   own: T,
@@ -144,7 +144,7 @@ function chainHandlers<T extends Record<string, Handler>>(
 
 const composerScope = '[data-slot="composer"], [data-slot="compact-composer"]'
 
-/* Esc vale em qualquer ponto do composer, até no editor, que sem isso só perderia o foco. */
+/* Esc works anywhere in the composer, even in the editor, which would otherwise only lose focus. */
 function useComposerEscape(
   inside: React.RefObject<HTMLElement | null>,
   onEscape?: () => void,
@@ -165,7 +165,7 @@ function useComposerEscape(
   }, [inside])
 }
 
-/* Insere como digitação, o caminho do ui-sdk: o MentionMenu vê o @ digitado e ⌘Z desfaz. */
+/* Inserts as typing, the ui-sdk way: MentionMenu sees the typed @ and ⌘Z undoes it. */
 function typeText(
   field: HTMLTextAreaElement,
   from: number,
@@ -177,7 +177,7 @@ function typeText(
   try {
     typed =
       field.ownerDocument.activeElement === field &&
-      // oxlint-disable-next-line typescript/no-deprecated -- só o execCommand entra no histórico do ⌘Z; o ui-sdk usa o mesmo
+      // oxlint-disable-next-line typescript/no-deprecated -- only execCommand enters the ⌘Z history; ui-sdk uses the same
       field.ownerDocument.execCommand("insertText", false, text)
   } catch {
     typed = false

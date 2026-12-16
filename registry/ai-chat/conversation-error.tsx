@@ -33,28 +33,28 @@ type ErrorSeverity = "recoverable" | "blocking"
 type RetryAttempt = { current: number; total: number }
 
 type ConversationErrorProps = Omit<React.ComponentProps<"div">, "title"> & {
-  /** `blocking` é o alerta (o leitor interrompe); `recoverable`, o aviso âmbar que espera a vez. */
+  /** `blocking` is the alert (the screen reader interrupts); `recoverable`, the amber notice that waits its turn. */
   severity?: ErrorSeverity
-  /** O que deu errado, em linguagem simples: "O Instagram está limitando pedidos agora". */
+  /** What went wrong, in plain language: "Instagram is limiting requests right now". */
   title: React.ReactNode
-  /** O que acontece agora e se algo se perdeu: "Nada foi alterado nas campanhas." */
+  /** What happens now and whether anything was lost: "Nothing changed in the campaigns." */
   description?: React.ReactNode
-  /** A tentativa automática em curso: vira "2 de 5" depois do título. */
+  /** The automatic attempt in progress: it becomes "2 of 5" after the title. */
   attempt?: RetryAttempt
-  /** A próxima tentativa sozinha: "Vou tentar de novo em 27 s." conta a cada segundo, sem ser lido de novo. */
+  /** The next automatic attempt: "Trying again in 27 s." counts every second, without being read again. */
   retryAt?: DateInput
-  /** Relógio injetado (story, teste). */
+  /** Injected clock (story, test). */
   now?: DateInput
-  /** Chamado uma vez quando a contagem que a linha viu andar chega a zero; montar já vencida não chama. */
+  /** Called once when the countdown the row saw running reaches zero; mounting already expired does not call it. */
   onRetryDue?: () => void
-  /** Tentando agora: o ícone gira, o título vira `retryingTitle` e a contagem some. */
+  /** Trying now: the icon spins, the title becomes `retryingTitle` and the countdown disappears. */
   retrying?: boolean
   retryingTitle?: string
-  /** A ação, como `<ConversationErrorAction icon={IconRefresh}>Tentar agora</ConversationErrorAction>`; a segunda vem no mesmo fragmento. */
+  /** The action, such as `<ConversationErrorAction icon={IconRefresh}>Try now</ConversationErrorAction>`; a second one shares the fragment. */
   action?: React.ReactNode
-  /** O código técnico para o suporte, em "Detalhes": "meta_api 503 · req 8f2c". */
+  /** The technical code for support, under "Details": "meta_api 503 · req 8f2c". */
   details?: string
-  /** `false` nas linhas do histórico: montam sem região viva e não são lidas de novo. */
+  /** `false` on history rows: they mount without a live region and are not read again. */
   live?: boolean
   detailsOpen?: boolean
   defaultDetailsOpen?: boolean
@@ -67,7 +67,7 @@ type CountdownProps = {
   onDue?: () => void
 }
 
-/* `aria-live="off"`: dentro do status, o número que muda a cada segundo não é lido de novo. */
+/* `aria-live="off"`: inside the status, the number that changes every second is not read again. */
 function RetryCountdown({ retryAt, now, onDue }: CountdownProps) {
   const hydrated = useHydrated()
   const live = useNow(1000, now === undefined)
@@ -88,22 +88,22 @@ function RetryCountdown({ retryAt, now, onDue }: CountdownProps) {
   if (now === undefined && !hydrated) return null
   return (
     <span aria-live="off" data-slot="retry-countdown">
-      Vou tentar de novo em{" "}
+      Trying again in{" "}
       <span className="tabular-nums">{formatDuration(left)}</span>.
     </span>
   )
 }
 
 const copyLabels = {
-  idle: "Copiar para o suporte",
-  copied: "Copiado",
-  failed: "Não deu para copiar",
+  idle: "Copy for support",
+  copied: "Copied",
+  failed: "Couldn't copy",
 }
 
 function SupportCode({ code }: { code: string }) {
   const { copy, state, announcer } = useCopy({
     text: code,
-    announcement: "Detalhes copiados",
+    announcement: "Details copied",
   })
   return (
     <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-4">
@@ -137,7 +137,7 @@ type FooterProps = Pick<
   | "onDetailsOpenChange"
 >
 
-/* Fechado, o código sai do DOM; "Detalhes" fica na mesma linha da ação. */
+/* When closed, the code leaves the DOM; "Details" stays on the same line as the action. */
 function ErrorFooter({
   action,
   details,
@@ -162,7 +162,7 @@ function ErrorFooter({
           render={(part) => <button {...part} type="button" />}
           className="group/details inline-flex h-7 items-center gap-0.5 rounded-lg pr-1.5 pl-2 text-xs text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:inset-ring-2 focus-visible:inset-ring-ring"
         >
-          Detalhes
+          Details
           <IconChevronRight
             aria-hidden="true"
             stroke={1.75}
@@ -198,7 +198,7 @@ function ErrorIcon({
   )
 }
 
-/* A região viva cobre só o título e a descrição: abrir "Detalhes" ou copiar não faz o leitor reler a linha. */
+/* The live region covers only the title and description: opening "Details" or copying does not make the screen reader reread the row. */
 function ConversationError({
   severity = "recoverable",
   title,
@@ -208,7 +208,7 @@ function ConversationError({
   now,
   onRetryDue,
   retrying = false,
-  retryingTitle = "Tentando agora…",
+  retryingTitle = "Trying now…",
   action,
   details,
   detailsOpen,
@@ -242,7 +242,7 @@ function ConversationError({
             {attempt && !retrying && (
               <span className="tabular-nums">
                 {" "}
-                {attempt.current} de {attempt.total}
+                {attempt.current} of {attempt.total}
               </span>
             )}
           </p>
@@ -304,7 +304,7 @@ function ConversationErrorAction({
 
 type ConversationErrorLinkProps = React.ComponentProps<"a"> & { icon?: Icon }
 
-/* Para fora da Netuno, como a página de status da plataforma: abre numa aba nova. */
+/* For outside the app, such as the platform's status page: opens in a new tab. */
 function ConversationErrorLink({
   icon: Glyph,
   className,
@@ -324,7 +324,7 @@ function ConversationErrorLink({
     >
       {Glyph && <Glyph aria-hidden="true" stroke={1.75} className="size-3.5" />}
       {children}
-      <span className="sr-only"> (abre numa aba nova)</span>
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )
 }

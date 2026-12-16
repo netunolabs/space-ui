@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 
 type FilePreviewProblemProps = {
   state: "not-found" | "error"
-  /** Troca a frase padrão. */
+  /** Replaces the default sentence. */
   message?: React.ReactNode
   onRetry?: () => void
   retryRef?: React.Ref<HTMLButtonElement>
@@ -23,8 +23,8 @@ function FilePreviewProblem({
   const Glyph = state === "error" ? IconAlertTriangle : IconFileOff
   const fallback =
     state === "error"
-      ? "Não deu para abrir a prévia."
-      : "Não achei esse arquivo. Ele pode ter sido apagado ou movido."
+      ? "The preview couldn't open."
+      : "This file wasn't found. It may have been deleted or moved."
   return (
     <div
       role="alert"
@@ -44,14 +44,14 @@ function FilePreviewProblem({
           className="font-normal"
           onClick={onRetry}
         >
-          Tentar de novo
+          Try again
         </Button>
       )}
     </div>
   )
 }
 
-/* Flex na altura do painel: num grid, o max-h-full da foto não a encolhe e o corpo rola. */
+/* Flex at the panel's height: in a grid, the photo's max-h-full doesn't shrink it and the body scrolls. */
 function FilePreviewImage({
   className,
   alt,
@@ -91,14 +91,14 @@ function FilePreviewDocument({
       {children}
       {pageCount !== undefined && (
         <span className="text-xs text-muted-foreground tabular-nums">
-          Página {page} de {pageCount}
+          Page {page} of {pageCount}
         </span>
       )}
     </div>
   )
 }
 
-/* A página é papel branco nos dois temas, como o arquivo. */
+/* The page is white paper in both themes, like the file. */
 function FilePreviewPage({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

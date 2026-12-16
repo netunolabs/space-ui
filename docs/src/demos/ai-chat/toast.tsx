@@ -20,8 +20,8 @@ type NoticeAction = { label: string; onAction: () => void }
 
 const copyFailed: NewNotice = {
   type: "error",
-  title: "Não deu para copiar o link",
-  description: "O navegador não liberou a área de transferência.",
+  title: "Couldn't copy the link",
+  description: "The browser didn't allow access to the clipboard.",
 }
 
 export default function ToastDemo() {
@@ -35,7 +35,7 @@ export default function ToastDemo() {
       action,
     })
     lastId.current += 1
-    const id = `aviso-${lastId.current}`
+    const id = `notice-${lastId.current}`
     setHistory((all) => [{ ...notice, id, createdAt: Date.now() }, ...all])
   }
 
@@ -43,8 +43,8 @@ export default function ToastDemo() {
     setScheduled(false)
     notify({
       type: "info",
-      title: "Agendamento desfeito",
-      description: "O carrossel voltou para os rascunhos.",
+      title: "Scheduling undone",
+      description: "The carousel went back to drafts.",
     })
   }
 
@@ -53,19 +53,19 @@ export default function ToastDemo() {
     notify(
       {
         type: "success",
-        title: `Post agendado para ${formatDayTime(publishAt)}`,
-        description: "Carrossel do Kit Natal no Instagram @lumicosmeticos.",
+        title: `Post scheduled for ${formatDayTime(publishAt)}`,
+        description: "Holiday Kit carousel on Instagram @lumicosmetics.",
       },
-      { label: "Desfazer", onAction: undo },
+      { label: "Undo", onAction: undo },
     )
   }
 
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/conversas/kit-natal#legendas`,
+        `${window.location.origin}/conversations/holiday-kit#captions`,
       )
-      notify({ type: "info", title: "Link da mensagem copiado" })
+      notify({ type: "info", title: "Message link copied" })
     } catch {
       notify(copyFailed)
     }
@@ -74,7 +74,7 @@ export default function ToastDemo() {
   return (
     <div className="w-full max-w-xl overflow-hidden rounded-xl bg-background ring-1 ring-border">
       <div className="flex h-12 items-center gap-2 border-b border-border pr-2.5 pl-4 text-sm">
-        <AgentAvatar hue="netuno" size={16} />
+        <AgentAvatar hue="uranus" size={16} />
         <span className="flex-1 font-medium">Community manager</span>
         <NoticeCenter
           notices={history}
@@ -87,23 +87,21 @@ export default function ToastDemo() {
       <div className="flex gap-3 p-4">
         <img
           src="/scenery/calm-sea.jpg"
-          alt="Capa do carrossel do Kit Natal"
+          alt="Cover of the Holiday Kit carousel"
           width={800}
           height={521}
           className="size-20 shrink-0 rounded-lg object-cover"
         />
         <div className="grid min-w-0 flex-1 content-start gap-1">
           <div className="flex items-center gap-2">
-            <p className="truncate text-sm font-medium">
-              Carrossel do Kit Natal
-            </p>
+            <p className="truncate text-sm font-medium">Holiday Kit carousel</p>
             <StatusLabel
               status={scheduled ? "scheduled" : "draft"}
               at={scheduled ? publishAt : undefined}
             />
           </div>
           <p className="truncate text-xs text-muted-foreground">
-            Instagram · @lumicosmeticos · 5 imagens
+            Instagram · @lumicosmetics · 5 images
           </p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             <Button
@@ -114,11 +112,11 @@ export default function ToastDemo() {
               onClick={schedule}
             >
               <IconCalendarPlus aria-hidden="true" />
-              Agendar
+              Schedule
             </Button>
             <Button variant="quiet" size="compact" onClick={copyLink}>
               <IconLink aria-hidden="true" />
-              Copiar link
+              Copy link
             </Button>
           </div>
         </div>

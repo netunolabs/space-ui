@@ -15,7 +15,7 @@ import { IconBox } from "./icon-box"
 import { ScrollToBottom } from "./scroll-to-bottom"
 
 type ConversationColumnApi = {
-  /** Volta ao fim e prende de novo; foca o log, a não ser com `{ focus: false }`. */
+  /** Goes back to the end and pins it again; focuses the log, except with `{ focus: false }`. */
   scrollToBottom: (options?: ScrollToBottomOptions) => void
 }
 
@@ -29,32 +29,32 @@ type ConversationColumnProps = Omit<
   React.ComponentProps<"div">,
   "children" | "ref"
 > & {
-  /** O nome do log para o leitor de tela: "Conversa com Mídia paga". */
+  /** The name of the log for screen readers: "Conversation with Paid media". */
   label: string
-  /** Cada linha é filha direta da lista: o pouso, a âncora e a contagem de novas olham só os filhos diretos. */
+  /** Each row is a direct child of the list: the landing, the anchor and the count of new ones look only at direct children. */
   children?: React.ReactNode
-  /** Pousa ao montar, ou quando chega a primeira linha antes de um gesto. `anchor` põe o divisor "Novas" a 16px do topo. */
+  /** Lands on mount, or when the first row arrives before a gesture. `anchor` puts the "New" divider 16px from the top. */
   initialScroll?: InitialScroll
-  /** O agente está escrevendo: a seta do botão de ir para o fim brilha. */
+  /** The agent is writing: the arrow of the go-to-end button shines. */
   working?: boolean
-  /** A contagem do botão. Sem ela, conta as linhas que chegaram com a conversa solta. */
+  /** The button count. Without it, it counts the rows that arrived while the conversation was detached. */
   newCount?: number
-  /** Reserva a linha do topo onde o carregamento aparece, para ele não empurrar a conversa. */
+  /** Reserves the top row where loading shows, so it does not push the conversation. */
   hasOlder?: boolean
   loadingOlder?: boolean
-  /** Chamado perto do topo, a até max(600px, 3 alturas da vista), enquanto houver mais antigas. */
+  /** Called near the top, within max(600px, 3 view heights), while there are older ones. */
   onLoadOlder?: () => void
-  /** O que o leitor de tela ouve enquanto as mais antigas carregam. */
+  /** What the screen reader hears while the older ones load. */
   olderLabel?: string
   onPinnedChange?: (pinned: boolean) => void
-  /** A pessoa parou de rolar ou voltou ao fim (botão, End, Alt+End); a rolagem programática não chama. Guarde a posição para voltar a ela. */
+  /** The person stopped scrolling or went back to the end (button, End, Alt+End), never on programmatic scroll. Save the position here. */
   onScrollSettle?: (position: ScrollPosition) => void
   apiRef?: React.Ref<ConversationColumnApi>
   viewportClassName?: string
   listClassName?: string
 }
 
-/* Dentro da `ChatScreen`, o Alt+End da tela chama a mesma volta ao fim do botão. */
+/* Inside `ChatScreen`, the screen's Alt+End calls the same return to the end as the button. */
 function ConversationColumn({
   label,
   children,
@@ -64,7 +64,7 @@ function ConversationColumn({
   hasOlder = false,
   loadingOlder = false,
   onLoadOlder,
-  olderLabel = "Carregando mensagens anteriores",
+  olderLabel = "Loading earlier messages",
   onPinnedChange,
   onScrollSettle,
   apiRef,
@@ -98,7 +98,7 @@ function ConversationColumn({
         role="log"
         aria-live="off"
         aria-label={label}
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: o log rola pelo teclado (Page Up/Down, Home/End), como pede o axe
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the log scrolls from the keyboard (Page Up/Down, Home/End), as axe requires
         tabIndex={0}
         data-slot="conversation-viewport"
         className={cn(viewportClass, viewportClassName)}

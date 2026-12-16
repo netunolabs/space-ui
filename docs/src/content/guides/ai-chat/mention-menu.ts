@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "async-search",
       title: "Searching an API",
       description:
-        '`onQueryChange` starts your search and `status` tells the menu where it is: `"loading"` dims the list and says "Buscando…", `"error"` offers "Tentar de novo", which calls `onRetry`. Here the connection is down until you retry, so the first search fails. Only the last request writes the results.',
+        '`onQueryChange` starts your search and `status` tells the menu where it is: `"loading"` dims the list and says "Searching…", `"error"` offers "Try again", which calls `onRetry`. Here the connection is down until you retry, so the first search fails. Only the last request writes the results.',
     },
     {
       id: "standalone-input",
@@ -52,12 +52,12 @@ export const guide: Guide = {
             {
               name: "loading",
               description:
-                'Dims the list, or says "Buscando…" when it is empty.',
+                'Dims the list, or says "Searching…" when it is empty.',
             },
             {
               name: "error",
               description:
-                'Says "Não deu para buscar", with "Tentar de novo" when `onRetry` is set.',
+                'Says "The search failed", with "Try again" when `onRetry` is set.',
             },
           ],
         },
@@ -65,7 +65,7 @@ export const guide: Guide = {
           name: "hint",
           type: "string",
           default:
-            '"Digite para buscar campanhas, posts, arquivos, agentes e pessoas"',
+            '"Type to search campaigns, posts, files, agents and people"',
           description:
             "What the menu says for an @ with nothing typed after it.",
         },
@@ -85,7 +85,7 @@ export const guide: Guide = {
           name: "onRetry",
           type: "() => void",
           description:
-            'Adds "Tentar de novo" to the error. The menu opens again on the same search.',
+            'Adds "Try again" to the error. The menu opens again on the same search.',
         },
         {
           name: "editor",
@@ -140,13 +140,13 @@ export const guide: Guide = {
           name: "context",
           type: "string",
           description:
-            'Faint text after the name, such as "ativa · R$ 1.200/dia" or a date.',
+            'Faint text after the name, such as "active · $1,200/day" or a date.',
         },
         {
           name: "kind",
           type: "string",
           description:
-            'The type in the row\'s title: "Campanha" makes "Campanha: Natal 2026".',
+            'The type in the row\'s title: "Campaign" makes "Campaign: Holiday 2026".',
         },
         {
           name: "icon",
@@ -173,7 +173,7 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "The color of that avatar.",
         },
         {
@@ -192,9 +192,9 @@ export const guide: Guide = {
   accessibility: [
     "The focus stays in the field while the arrows move the highlight. A `textarea` stays a textbox and points at the list with `aria-controls` and `aria-activedescendant`.",
     "Enter or Tab insert the highlighted item, Escape closes the menu and keeps the focus in the field, and Control+Space reopens it at a dismissed trigger. Inside a `Composer`, Enter with the menu open inserts and does not send.",
-    'A visually hidden status says how many results there are and how to choose, or that the search failed and Enter tries again. "Buscando…", the hint and "Nada encontrado" are spoken by the empty state.',
-    '"Tentar de novo" is an option of the list, so the focus never leaves the field to reach it.',
-    'An inserted mention is said in a live region, "Inserido: Natal 2026", since screen readers do not read text a script puts in a field.',
+    'A visually hidden status says how many results there are and how to choose, or that the search failed and Enter tries again. "Searching…", the hint and "Nothing found" are spoken by the empty state.',
+    '"Try again" is an option of the list, so the focus never leaves the field to reach it.',
+    'An inserted mention is said in a live region, "Inserted: Holiday 2026", since screen readers do not read text a script puts in a field.',
     "With reduced motion, the menu appears without its fade and slide.",
   ],
 }

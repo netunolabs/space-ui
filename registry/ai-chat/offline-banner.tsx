@@ -27,34 +27,34 @@ import { IconBox } from "./icon-box"
 type ConnectionStatus = "online" | "offline" | "reconnecting"
 
 type OfflineBannerProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** Online, a faixa fica fechada; ao voltar, mostra "Conectado de novo" por `backDuration`. */
+  /** Online, the bar stays closed; on return, it shows "Back online" for `backDuration`. */
   status: ConnectionStatus
-  /** "Reconectando… tentativa 3" no `reconnecting` e no `retrying`; no `offline`, "Ainda sem conexão (tentativa 3)". */
+  /** "Reconnecting… attempt 3" in `reconnecting` and `retrying`; in `offline`, "Still offline (attempt 3)". */
   attempt?: number
-  /** Uma tentativa em curso, como depois do "Tentar agora": o ícone gira e o botão fica desligado. */
+  /** An attempt in progress, as after "Try now": the icon spins and the button is off. */
   retrying?: boolean
-  /** Desde quando está sem conexão. Sem ela, conta a partir de quando a faixa viu a queda. */
+  /** Since when it has been offline. Without it, counts from when the bar saw the drop. */
   offlineSince?: DateInput
-  /** Relógio injetado (story, teste). */
+  /** Injected clock (story, test). */
   now?: DateInput
-  /** O agente segue no servidor: a faixa diz "O agente continua trabalhando." */
+  /** The agent goes on in the server: the bar says "The agent keeps working." */
   agentWorking?: boolean
-  /** Mensagens da fila enviadas ao voltar: "1 mensagem enviada." */
+  /** Queued messages sent on return: "1 message sent." */
   sentCount?: number
   onRetry?: () => void
-  /** Quanto tempo "Conectado de novo" fica antes de a faixa fechar, em ms. */
+  /** How long "Back online" stays before the bar closes, in ms. */
   backDuration?: number
 }
 
 const LATE_MS = 30_000
-const QUEUE = "Sua mensagem vai quando a internet voltar."
-const OFFLINE = `Sem conexão. ${QUEUE}`
-const OFFLINE_SPOKEN = "Sem conexão. O que você mandar fica na fila."
+const QUEUE = "Your message goes out when the internet is back."
+const OFFLINE = `You're offline. ${QUEUE}`
+const OFFLINE_SPOKEN = "You're offline. Whatever you send waits in the queue."
 
 type Phase = "quiet" | "offline" | "back"
 
-/* A primeira renderização conta como vinda de online: montar já sem conexão também avisa. Na
-   volta, a frase acompanha o `sentCount` que chega depois. */
+/* The first render counts as coming from online: mounting while offline also warns.
+   On return, the sentence follows a `sentCount` that arrives later. */
 function useConnectionPhase(
   online: boolean,
   backDuration: number,
@@ -87,19 +87,19 @@ type MessageParts = Pick<
 
 function offlineMessage(parts: MessageParts) {
   const { status, attempt, retrying, away, agentWorking } = parts
-  const tries = attempt === undefined ? "" : ` tentativa ${attempt}`
-  if (retrying) return `Reconectando…${tries}`
+  const tries = attempt === undefined ? "" : ` attempt ${attempt}`
+  if (retrying) return `Reconnecting…${tries}`
   if (status === "reconnecting")
     return [
-      tries ? `Reconectando…${tries}.` : "Reconectando…",
-      away && `Sem conexão ${away}.`,
+      tries ? `Reconnecting…${tries}.` : "Reconnecting…",
+      away && `Offline ${away}.`,
       QUEUE,
     ]
       .filter(Boolean)
       .join(" ")
   if (attempt !== undefined)
-    return `Ainda sem conexão (tentativa ${attempt}). ${QUEUE}`
-  return agentWorking ? `${OFFLINE} O agente continua trabalhando.` : OFFLINE
+    return `Still offline (attempt ${attempt}). ${QUEUE}`
+  return agentWorking ? `${OFFLINE} The agent keeps working.` : OFFLINE
 }
 
 type ClockOptions = {
@@ -109,7 +109,7 @@ type ClockOptions = {
   since?: number
 }
 
-/* Há quanto tempo caiu: o ícone fica âmbar em 30 s e o texto diz "há 2 min" a partir de 1 min. */
+/* How long ago it dropped: the icon turns amber at 30 s and the text says "2 min ago" from 1 min on. */
 function useOfflineClock({ online, offlineSince, now, since }: ClockOptions) {
   const hydrated = useHydrated()
   const live = useNow(1000, !online && now === undefined)
@@ -127,11 +127,11 @@ function useOfflineClock({ online, offlineSince, now, since }: ClockOptions) {
 
 const backMessage = (sent: number) =>
   sent
-    ? `Conectado de novo. ${formatCount(sent, "mensagem enviada", "mensagens enviadas")}.`
-    : "Conectado de novo."
+    ? `Back online. ${formatCount(sent, "message sent", "messages sent")}.`
+    : "Back online."
 
-/* O composer segue ligado e manda para a fila. Só a queda e a volta são lidas, pelo
-   useAnnouncer, fora da faixa: fechada, ela não é lida de novo. */
+/* The composer stays on and sends to the queue. useAnnouncer reads only the drop and the return,
+   outside the bar: once closed, it is not read again. */
 function OfflineBanner({
   status,
   attempt,
@@ -160,7 +160,7 @@ function OfflineBanner({
   }, [spoken, announce])
   const root = React.useRef<HTMLDivElement>(null)
   const rootRef = useMergedRef(root, ref)
-  /* O "Tentar agora" com o foco some quando a conexão volta: o foco fica na faixa, não no body. */
+  /* A focused "Try now" leaves when the connection returns: focus stays on the bar, not the body. */
   const keepFocus = useRetryFocus(online, { container: root })
   const open = !online || back
   const tone = back ? "success" : late ? "warning" : "default"
@@ -213,7 +213,7 @@ function OfflineBanner({
                 onClick={onRetry}
                 className="h-6 shrink-0 rounded-lg px-2 text-[13px] text-foreground"
               >
-                Tentar agora
+                Try now
               </Button>
             )}
           </div>
@@ -227,7 +227,7 @@ function OfflineBanner({
 type OutboxStatus = "queued" | "failed"
 
 type OutboxMessageProps = React.ComponentProps<"div"> & {
-  /** `queued` esmaece o balão a 60% com "Na fila"; `failed` diz "Não enviada" em vermelho. */
+  /** `queued` fades the bubble to 60% with "Queued"; `failed` says "Not sent" in red. */
   status: OutboxStatus
   onEdit?: () => void
   onRemove?: () => void
@@ -236,7 +236,7 @@ type OutboxMessageProps = React.ComponentProps<"div"> & {
 
 const lineButton = "h-6 rounded-lg px-1.5 text-xs font-normal"
 
-/* O balão da pessoa vem como filho; a linha embaixo diz se ele está na fila ou não foi. */
+/* The person's bubble comes as a child; the line below says whether it is queued or did not go. */
 function OutboxMessage({
   status,
   onEdit,
@@ -265,27 +265,27 @@ function OutboxMessage({
       {queued ? (
         <p className="flex items-center justify-end gap-1 text-xs leading-4 text-muted-foreground">
           <IconClock aria-hidden="true" stroke={1.75} className="size-3" />
-          <span className="mr-1">Na fila</span>
+          <span className="mr-1">Queued</span>
           {onEdit && (
             <Button
               variant="ghost"
               size="xs"
-              aria-label="Editar mensagem na fila"
+              aria-label="Edit message in the queue"
               onClick={onEdit}
               className={lineButton}
             >
-              Editar
+              Edit
             </Button>
           )}
           {onRemove && (
             <Button
               variant="ghost"
               size="xs"
-              aria-label="Remover mensagem da fila"
+              aria-label="Remove message from the queue"
               onClick={onRemove}
               className={lineButton}
             >
-              Remover
+              Remove
             </Button>
           )}
         </p>
@@ -296,14 +296,14 @@ function OutboxMessage({
             stroke={1.75}
             className="size-3"
           />
-          Não enviada ·
+          Not sent ·
           {onRetry && (
             <button
               type="button"
               onClick={onRetry}
               className={cn(textLink, "text-current decoration-current")}
             >
-              Tentar de novo
+              Try again
             </button>
           )}
         </p>

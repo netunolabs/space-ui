@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "short-tooltip",
       title: "A short tooltip for a long name",
       description:
-        '`tooltip` shows "Fixar" while screen readers hear the whole `label`. The pin is a toggle with `pressedStyle="icon"`, which paints only the icon, and the last button opens its tooltip with `align="end"` so it stays inside the card.',
+        '`tooltip` shows "Pin" while screen readers hear the whole `label`. The pin is a toggle with `pressedStyle="icon"`, which paints only the icon, and the last button opens its tooltip with `align="end"` so it stays inside the card.',
     },
     {
       id: "shortcut",
@@ -50,7 +50,7 @@ export const guide: Guide = {
           name: "tooltip",
           type: "string",
           description:
-            'A shorter tooltip text when the name is long, such as "Mais" for "Mais ações da mensagem". The name stays the `label`.',
+            'A shorter tooltip text when the name is long, such as "More" for "More message actions". The name stays the `label`.',
         },
         {
           name: "size",
@@ -176,25 +176,25 @@ export const guide: Guide = {
         {
           name: "label",
           type: "string",
-          default: '"Copiar"',
+          default: '"Copy"',
           description: "The name before copying.",
         },
         {
           name: "copiedLabel",
           type: "string",
-          default: '"Copiado"',
+          default: '"Copied"',
           description: "The name for 2 seconds after copying.",
         },
         {
           name: "announcement",
           type: "string",
           description:
-            'What screen readers hear after copying, such as "Legenda copiada". Without it, `copiedLabel`.',
+            'What screen readers hear after copying, such as "Caption copied". Without it, `copiedLabel`.',
         },
         {
           name: "errorAnnouncement",
           type: "string",
-          default: '"Não deu para copiar"',
+          default: '"Couldn\'t copy"',
           description:
             "What screen readers hear, and the name for 2 seconds, when the copy fails.",
         },
@@ -225,13 +225,13 @@ export const guide: Guide = {
         {
           name: "announcement",
           type: "string",
-          default: '"Copiado"',
+          default: '"Copied"',
           description: "What screen readers hear after copying.",
         },
         {
           name: "errorAnnouncement",
           type: "string",
-          default: '"Não deu para copiar"',
+          default: '"Couldn\'t copy"',
           description: "What screen readers hear when the copy fails.",
         },
         {

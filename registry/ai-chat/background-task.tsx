@@ -52,7 +52,7 @@ type BackgroundTaskStatus =
   | "cancelled"
   | "failed"
 
-/* Só a cancelada apaga; a pronta tem força total, porque é o resultado. */
+/* Only the canceled one dims; the ready one has full strength, because it is the result. */
 const looks: Record<
   BackgroundTaskStatus,
   {
@@ -77,26 +77,26 @@ const looks: Record<
     iconTone: "inherit",
     row: "stopped",
     tone: "finished",
-    word: "cancelado",
+    word: "canceled",
   },
   failed: {
     icon: IconCircleX,
     iconTone: "danger",
     row: "error",
     tone: "live",
-    word: "falhou",
+    word: "failed",
   },
 }
 
 type TaskProgress = {
-  /** Etapas feitas; sem valor, a barra é indeterminada. */
+  /** Steps done; without a value, the bar is indeterminate. */
   value?: number | null
   max?: number
-  /** O nome da barra para o leitor de tela. */
+  /** The bar's name for screen readers. */
   label?: string
 }
 
-/* O leitor de tela ouve a etapa ("etapa 2 de 3"), não a porcentagem. */
+/* Screen readers hear the step ("step 2 of 3"), not the percentage. */
 function TaskBar({ value, max = 1, label }: TaskProgress) {
   const indeterminate = value === undefined || value === null
   const [ref, paused] = useMotionPause<HTMLDivElement>(indeterminate)
@@ -107,7 +107,7 @@ function TaskBar({ value, max = 1, label }: TaskProgress) {
         max={max}
         aria-label={label}
         getValueLabel={(current) =>
-          current === null ? "em andamento" : `etapa ${current} de ${max}`
+          current === null ? "in progress" : `step ${current} of ${max}`
         }
       >
         <ProgressTrack className="h-0.5 overflow-hidden rounded-full bg-accent">
@@ -130,18 +130,18 @@ type BackgroundTaskProps = Omit<
 > &
   NotifyProps & {
     status?: BackgroundTaskStatus
-    /** O verbo no tempo do estado: "Gerando", "Gerar", "Na fila:". */
+    /** The verb in the tense of the status: "Generating", "Generate", "Queued:". */
     verb?: string
     object?: React.ReactNode
-    /** O texto do `title` e do anúncio; por padrão, verbo e objeto quando são texto. */
+    /** The text for the `title` and the announcement; by default, verb and object when they are text. */
     title?: string
-    /** "cerca de 3 min · etapa 2 de 3: legendas", o motivo da falha, as medidas do resultado. */
+    /** "about 3 min · step 2 of 3: captions", the reason of the failure, the size of the result. */
     meta?: React.ReactNode
-    /** As etapas na barra de 2px, só enquanto roda. */
+    /** The steps on the 2px bar, only while it runs. */
     progress?: TaskProgress
-    /** Pronta: a linha inteira vira o link do resultado. */
+    /** Ready: the whole line becomes the link to the result. */
     href?: string
-    /** Um link ao lado, como "Ver agendadas". */
+    /** A link beside it, such as "View scheduled". */
     link?: { href: string; label: string }
     onCancel?: () => void
     cancelLabel?: string
@@ -154,7 +154,7 @@ type TaskHeaderProps = Pick<BackgroundTaskProps, "verb" | "object" | "href"> & {
   plain: string
 }
 
-/* Pronta, a linha inteira vira o link do resultado. */
+/* When ready, the whole line becomes the link to the result. */
 function TaskHeader({ status, verb, object, href, plain }: TaskHeaderProps) {
   const look = looks[status]
   const header = (
@@ -197,9 +197,9 @@ type TaskControlsProps = Pick<
 function TaskControls({
   status,
   onCancel,
-  cancelLabel = "Cancelar",
+  cancelLabel = "Cancel",
   onRetry,
-  retryLabel = "Tentar de novo",
+  retryLabel = "Try again",
   notify,
 }: TaskControlsProps) {
   const cancellable =
@@ -221,14 +221,14 @@ function TaskControls({
   )
 }
 
-/* Avisa a troca de `state` (a tarefa pronta, a cancelada), nunca a montagem. */
+/* Announces a change of `state` (the task ready or canceled), never the mount. */
 function useChangeAnnouncement(state: string, text: string) {
   const { announce, region } = useAnnouncer()
   useChange(state, () => announce(text))
   return region
 }
 
-/* Leva minutos ou dias. Cancelar e Tentar de novo somem com a troca: o foco fica na linha em vez de se perder. */
+/* Takes minutes or days. Cancel and Try again go away with the change: the focus stays on the line instead of getting lost. */
 function BackgroundTask({
   status = "running",
   verb,
@@ -320,7 +320,7 @@ function BackgroundTask({
 type BackgroundTaskItem = {
   id?: string
   text: string
-  /** Com agente, o planeta dele no lugar do giro. */
+  /** With an agent, its planet in place of the spinner. */
   agent?: { hue: AgentHue }
   startedAt?: DateInput
   duration?: number
@@ -337,15 +337,15 @@ type BackgroundTasksCardProps = Omit<
   now?: DateInput
 }
 
-/* A linha que sai com o foco o passa ao Parar seguinte, ou ao anterior se era a última; só age
-   se o foco caiu no body, para não brigar com a app que já o moveu. */
+/* A row that leaves with the focus hands it to the next Stop, or the previous one if it was last; it only acts
+   if the focus fell to the body. */
 function useStopFocus() {
   const list = React.useRef<HTMLUListElement>(null)
   const row = React.useCallback((node: HTMLLIElement | null) => {
     if (!node) return undefined
     return () => {
       const doc = node.ownerDocument
-      /* O React solta o ref antes de tirar o nó: a linha ainda está na lista. */
+      /* React releases the ref before removing the node: the row is still in the list. */
       const index = [...(list.current?.children ?? [])].indexOf(node)
       if (index < 0 || !node.contains(doc.activeElement)) return
       queueMicrotask(() => {
@@ -362,11 +362,11 @@ function useStopFocus() {
   return { list, row }
 }
 
-/* O cartão acima do composer com as tarefas que seguem enquanto a conversa anda. */
+/* The card above the composer with the tasks that keep running while the conversation goes on. */
 function BackgroundTasksCard({
   tasks,
-  title = "Em segundo plano",
-  stopLabel = "Parar",
+  title = "In the background",
+  stopLabel = "Stop",
   now,
   className,
   ...props

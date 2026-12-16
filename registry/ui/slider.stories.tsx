@@ -15,7 +15,7 @@ import {
 } from "./slider"
 
 const meta = {
-  title: "Componentes/Slider",
+  title: "Components/Slider",
   component: Slider,
   tags: ["autodocs"],
   decorators: [(Story) => <div className="w-80">{Story()}</div>],
@@ -24,27 +24,27 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const reais = {
+const dollars = {
   style: "currency",
-  currency: "BRL",
+  currency: "USD",
   maximumFractionDigits: 0,
 } as const
 
 const thumbValue = (thumb: HTMLElement) =>
   Number((thumb as HTMLInputElement).value)
 
-/* Setas andam um passo, Shift+seta e PageUp/PageDown dez, Home e End vão às pontas. */
+/* Arrows move one step, Shift+arrow and PageUp/PageDown ten, Home and End go to the ends. */
 export const Default: Story = {
   render: () => (
     <Slider
       defaultValue={40}
-      thumbLabels={["Volume das notificações"]}
-      locale="pt-BR"
+      thumbLabels={["Notification volume"]}
+      locale="en-US"
     />
   ),
   play: async ({ canvas }) => {
     const thumb = canvas.getByRole("slider", {
-      name: "Volume das notificações",
+      name: "Notification volume",
     })
     await userEvent.tab()
     await expect(thumb).toHaveFocus()
@@ -65,7 +65,7 @@ export const Default: Story = {
   },
 }
 
-/* No Field, o rótulo nomeia o polegar e o SliderValue mostra o valor formatado. */
+/* In a Field, the label names the thumb and SliderValue shows the formatted value. */
 export const InField: Story = {
   render: () => (
     <Field>
@@ -73,33 +73,35 @@ export const InField: Story = {
         defaultValue={60}
         max={500}
         step={10}
-        format={reais}
-        locale="pt-BR"
+        format={dollars}
+        locale="en-US"
       >
         <div className="flex items-center justify-between gap-3">
-          <FieldLabel>Orçamento diário</FieldLabel>
+          <FieldLabel>Daily budget</FieldLabel>
           <SliderValue />
         </div>
         <SliderControl />
       </Slider>
-      <FieldDescription>O agente nunca passa desse valor.</FieldDescription>
+      <FieldDescription>
+        The agent never goes over this amount.
+      </FieldDescription>
     </Field>
   ),
   play: async ({ canvas }) => {
-    const thumb = canvas.getByRole("slider", { name: "Orçamento diário" })
-    await expect(canvas.getByText(/R\$\s?60/)).toBeVisible()
-    await userEvent.click(canvas.getByText("Orçamento diário"))
+    const thumb = canvas.getByRole("slider", { name: "Daily budget" })
+    await expect(canvas.getByText(/^\$60$/)).toBeVisible()
+    await userEvent.click(canvas.getByText("Daily budget"))
     await expect(thumb).toHaveFocus()
     await userEvent.keyboard("{ArrowRight}")
     await expect(thumbValue(thumb)).toBe(70)
-    await expect(canvas.getByText(/R\$\s?70/)).toBeVisible()
+    await expect(canvas.getByText(/^\$70$/)).toBeVisible()
     await expect(thumb).toHaveAccessibleDescription(
-      "O agente nunca passa desse valor.",
+      "The agent never goes over this amount.",
     )
   },
 }
 
-/* Uma faixa: um polegar por ponta, cada um com o próprio nome, e eles não se cruzam. */
+/* A range: one thumb per end, each with its own name, and they don't cross. */
 export const Range: Story = {
   render: () => (
     <Field>
@@ -107,20 +109,20 @@ export const Range: Story = {
         defaultValue={[200, 800]}
         max={1000}
         step={50}
-        format={reais}
-        locale="pt-BR"
+        format={dollars}
+        locale="en-US"
       >
         <div className="flex items-center justify-between gap-3">
-          <FieldLabel>Verba da campanha</FieldLabel>
+          <FieldLabel>Campaign budget</FieldLabel>
           <SliderValue />
         </div>
-        <SliderControl thumbLabels={["Verba mínima", "Verba máxima"]} />
+        <SliderControl thumbLabels={["Minimum budget", "Maximum budget"]} />
       </Slider>
     </Field>
   ),
   play: async ({ canvas }) => {
-    const min = canvas.getByRole("slider", { name: "Verba mínima" })
-    const max = canvas.getByRole("slider", { name: "Verba máxima" })
+    const min = canvas.getByRole("slider", { name: "Minimum budget" })
+    const max = canvas.getByRole("slider", { name: "Maximum budget" })
     await userEvent.tab()
     await expect(min).toHaveFocus()
     await userEvent.keyboard("{End}")
@@ -131,63 +133,59 @@ export const Range: Story = {
     await expect(thumbValue(max)).toBe(800)
     await userEvent.keyboard("{PageUp}")
     await expect(thumbValue(max)).toBe(1000)
-    await expect(canvas.getByText(/R\$\s?800\s?–\s?R\$\s?1\.000/)).toBeVisible()
+    await expect(canvas.getByText(/\$800\s?–\s?\$1,000/)).toBeVisible()
   },
 }
 
 export const Vertical: Story = {
   render: () => (
     <div className="flex h-48 gap-8">
-      <Slider
-        orientation="vertical"
-        defaultValue={70}
-        thumbLabels={["Grave"]}
-      />
+      <Slider orientation="vertical" defaultValue={70} thumbLabels={["Low"]} />
       <Slider
         orientation="vertical"
         defaultValue={30}
-        thumbLabels={["Agudo"]}
+        thumbLabels={["Treble"]}
       />
     </div>
   ),
   play: async ({ canvas }) => {
-    const grave = canvas.getByRole("slider", { name: "Grave" })
-    await expect(grave).toHaveAttribute("aria-orientation", "vertical")
+    const low = canvas.getByRole("slider", { name: "Low" })
+    await expect(low).toHaveAttribute("aria-orientation", "vertical")
     await userEvent.tab()
     await userEvent.keyboard("{ArrowUp}")
-    await expect(thumbValue(grave)).toBe(71)
-    const track = grave.closest("[data-slot=slider-track]") as HTMLElement
+    await expect(thumbValue(low)).toBe(71)
+    const track = low.closest("[data-slot=slider-track]") as HTMLElement
     await expect(track.getBoundingClientRect().height).toBeGreaterThan(100)
   },
 }
 
-/* Desabilitado não recebe foco nem muda, e não vai no form. */
+/* Disabled, it takes no focus, doesn't change and stays out of the form. */
 export const Disabled: Story = {
-  // Texto de um controle desabilitado é isento de contraste (WCAG 1.4.3).
+  // Text of a disabled control is exempt from contrast (WCAG 1.4.3).
   parameters: {
     a11y: { config: { rules: [{ id: "color-contrast", enabled: false }] } },
   },
   render: () => (
     <Field>
-      <Slider defaultValue={50} disabled locale="pt-BR">
+      <Slider defaultValue={50} disabled locale="en-US">
         <div className="flex items-center justify-between gap-3">
-          <FieldLabel>Brilho da marca d'água</FieldLabel>
+          <FieldLabel>Watermark brightness</FieldLabel>
           <SliderValue />
         </div>
         <SliderControl />
       </Slider>
-      <FieldDescription>Definido pelo kit da marca.</FieldDescription>
+      <FieldDescription>Set by the brand kit.</FieldDescription>
     </Field>
   ),
   play: async ({ canvas }) => {
-    const thumb = canvas.getByRole("slider", { name: "Brilho da marca d'água" })
+    const thumb = canvas.getByRole("slider", { name: "Watermark brightness" })
     await expect(thumb).toBeDisabled()
     await userEvent.tab()
     await expect(thumb).not.toHaveFocus()
   },
 }
 
-/* `onValueChange` corre a cada passo; `onValueCommit` só quando a tecla sobe ou o ponteiro solta. */
+/* `onValueChange` runs on every step; `onValueCommit` only when the key goes up or the pointer lets go. */
 export const SaveOnCommit: Story = {
   render: function SaveOnCommit() {
     const [value, setValue] = React.useState(5)
@@ -198,14 +196,14 @@ export const SaveOnCommit: Story = {
           value={value}
           onValueChange={(next) => setValue(next)}
           onValueCommit={(next) => setSaved((list) => [...list, next])}
-          thumbLabels={["Frequência de posts por semana"]}
+          thumbLabels={["Posts per week"]}
           max={21}
         />
         <p className="text-sm text-muted-foreground tabular-nums">
-          {value} posts · salvo {saved.length}×
+          {value} posts · saved {saved.length}×
         </p>
         <Button size="sm" variant="outline" onClick={() => setValue(3)}>
-          Voltar ao padrão
+          Reset to default
         </Button>
       </div>
     )
@@ -214,16 +212,16 @@ export const SaveOnCommit: Story = {
     const thumb = canvas.getByRole("slider")
     await userEvent.tab()
     await userEvent.keyboard("{ArrowRight}{ArrowRight}")
-    await expect(canvas.getByText("7 posts · salvo 2×")).toBeVisible()
+    await expect(canvas.getByText("7 posts · saved 2×")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Voltar ao padrão" }),
+      canvas.getByRole("button", { name: "Reset to default" }),
     )
     await expect(thumbValue(thumb)).toBe(3)
-    await expect(canvas.getByText("3 posts · salvo 2×")).toBeVisible()
+    await expect(canvas.getByText("3 posts · saved 2×")).toBeVisible()
   },
 }
 
-/* Com `name`, um polegar envia o número e uma faixa envia "início/fim"; o reset volta ao padrão. */
+/* With `name`, one thumb sends the number and a range sends "start/end"; reset goes back to the default. */
 export const InNativeForm: Story = {
   render: function InNativeForm() {
     const [sent, setSent] = React.useState("")
@@ -240,19 +238,19 @@ export const InNativeForm: Story = {
         }}
       >
         <Slider
-          name="idade"
+          name="age"
           defaultValue={[18, 34]}
           min={13}
           max={65}
-          aria-label="Faixa de idade do público"
-          thumbLabels={["Idade mínima", "Idade máxima"]}
+          aria-label="Audience age range"
+          thumbLabels={["Minimum age", "Maximum age"]}
         />
         <div className="flex gap-2">
           <Button type="submit" size="sm">
-            Salvar público
+            Save audience
           </Button>
           <Button type="reset" size="sm" variant="outline">
-            Restaurar
+            Reset
           </Button>
         </div>
         {sent && <p className="text-sm">{sent}</p>}
@@ -260,19 +258,17 @@ export const InNativeForm: Story = {
     )
   },
   play: async ({ canvas }) => {
-    const min = canvas.getByRole("slider", { name: "Idade mínima" })
+    const min = canvas.getByRole("slider", { name: "Minimum age" })
     await userEvent.tab()
     await userEvent.keyboard("{ArrowRight}{ArrowRight}")
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Salvar público" }),
-    )
-    await expect(canvas.getByText("idade=20/34")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Restaurar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Save audience" }))
+    await expect(canvas.getByText("age=20/34")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Reset" }))
     await waitFor(() => expect(thumbValue(min)).toBe(18))
   },
 }
 
-/* As partes aceitam outro visual: a barra de um vídeo, na cor do texto sobre o véu. */
+/* The parts take another look: a video's bar, in the text color over the scrim. */
 export const MediaBar: Story = {
   render: () => (
     <div className="flex h-8 items-center gap-2.5 rounded-lg bg-video px-2.5 text-xs text-white">
@@ -281,14 +277,14 @@ export const MediaBar: Story = {
       <Slider
         defaultValue={12}
         max={45}
-        format={(seconds) => `${seconds} segundos`}
+        format={(seconds) => `${seconds} seconds`}
         className="min-w-0 flex-1"
       >
         <SliderControl className="h-4">
           <SliderTrack className="h-0.75 bg-current/30">
             <SliderIndicator className="bg-current" />
             <SliderThumb
-              aria-label="Posição do vídeo"
+              aria-label="Video position"
               className="size-2.5 border-0 bg-current shadow-none"
             />
           </SliderTrack>
@@ -297,12 +293,12 @@ export const MediaBar: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const thumb = canvas.getByRole("slider", { name: "Posição do vídeo" })
-    await expect(thumb).toHaveAttribute("aria-valuetext", "12 segundos")
+    const thumb = canvas.getByRole("slider", { name: "Video position" })
+    await expect(thumb).toHaveAttribute("aria-valuetext", "12 seconds")
     const knob = thumb.closest("[data-slot=slider-thumb]") as HTMLElement
     await expect(knob.getBoundingClientRect().width).toBe(10)
     await userEvent.tab()
     await userEvent.keyboard("{End}")
-    await expect(thumb).toHaveAttribute("aria-valuetext", "45 segundos")
+    await expect(thumb).toHaveAttribute("aria-valuetext", "45 seconds")
   },
 }

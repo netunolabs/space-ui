@@ -1,6 +1,6 @@
 const NAME = /([^/]+)\.tsx?$/
 
-// O nome do arquivo é o slug: `../demos/ai-chat/agent-message.tsx` vira `agent-message`.
+// The file name is the slug: `../demos/ai-chat/agent-message.tsx` becomes `agent-message`.
 export function bySlug<T>(
   modules: Record<string, () => Promise<T>>,
 ): Record<string, () => Promise<T>> {
@@ -8,7 +8,7 @@ export function bySlug<T>(
   for (const [path, load] of Object.entries(modules)) {
     const slug = path.match(NAME)?.[1] ?? path
     if (Object.hasOwn(slugs, slug))
-      throw new Error(`Dois arquivos com o slug "${slug}": ${path}`)
+      throw new Error(`Two files with the slug "${slug}": ${path}`)
     slugs[slug] = load
   }
   return slugs
@@ -16,7 +16,7 @@ export function bySlug<T>(
 
 const loaded = new Map<() => Promise<unknown>, Promise<unknown>>()
 
-// O `use` do React pede a mesma Promise a cada render: cada arquivo carrega uma vez só, e a rejeitada fica, senão o `use` busca de novo sem parar.
+// React's `use` wants the same Promise on each render: each file loads once, and a rejected one stays, or `use` would fetch forever.
 export function loadOnce<T>(load: () => Promise<T>): Promise<T> {
   let promise = loaded.get(load)
   if (!promise) {

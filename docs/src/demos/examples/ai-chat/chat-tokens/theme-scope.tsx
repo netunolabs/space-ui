@@ -9,24 +9,24 @@ export default function ChatTokensThemeScope() {
         <section
           key={theme}
           data-theme={theme}
-          aria-label={theme === "light" ? "Tema claro" : "Tema escuro"}
+          aria-label={theme === "light" ? "Light theme" : "Dark theme"}
           className="grid gap-2 rounded-xl bg-background p-3 text-sm text-foreground ring-1 ring-border"
         >
           <p className="justify-self-end rounded-[10px] bg-surface-recessed px-3 py-2">
-            Dá para subir a verba do remarketing?
+            Can we raise the remarketing budget?
           </p>
           <p className="flex items-center gap-2 font-medium">
-            <AgentAvatar hue="nebulosa" size={14} />
-            Controle de verba
+            <AgentAvatar hue="nebula" size={14} />
+            Budget control
           </p>
           <p className="text-muted-foreground">
-            Dá: o custo por compra caiu nos últimos 7 dias.
+            Yes: cost per purchase fell in the last 7 days.
           </p>
           <p className="flex items-center justify-between gap-2">
             <span className="rounded-md bg-status-warning/12 px-1.5 py-0.5 text-xs font-medium text-status-warning-text">
-              Aguardando você
+              Waiting for you
             </span>
-            <span className="text-xs text-faint-foreground">há 12 min</span>
+            <span className="text-xs text-faint-foreground">12 min ago</span>
           </p>
         </section>
       ))}

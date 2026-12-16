@@ -31,7 +31,7 @@ type PeerMessageKind =
 type KindLook = {
   icon: Icon
   tone: IconBoxTone
-  /** As palavras do cabeçalho; nos avisos elas vêm depois do agente. */
+  /** The header words; in notices they come after the agent. */
   words: string
   after?: boolean
   empty: string
@@ -41,45 +41,45 @@ const looks: Record<PeerMessageKind, KindLook> = {
   received: {
     icon: IconMessage,
     tone: "default",
-    words: "Mensagem de",
-    empty: "Enviou uma mensagem",
+    words: "Message from",
+    empty: "Sent a message",
   },
   sent: {
     icon: IconSend,
     tone: "default",
-    words: "Enviada para",
-    empty: "Enviou uma mensagem",
+    words: "Sent to",
+    empty: "Sent a message",
   },
   routine: {
     icon: IconRepeat,
     tone: "default",
-    words: "Rotina",
-    empty: "Rodou uma rotina",
+    words: "Routine",
+    empty: "Ran a routine",
   },
   finished: {
     icon: IconCircleCheck,
     tone: "success",
-    words: "terminou",
+    words: "finished",
     after: true,
-    empty: "Enviou uma mensagem",
+    empty: "Sent a message",
   },
   failed: {
     icon: IconCircleX,
     tone: "danger",
-    words: "falhou",
+    words: "failed",
     after: true,
-    empty: "Enviou uma mensagem",
+    empty: "Sent a message",
   },
   "needs-you": {
     icon: IconAlertTriangle,
     tone: "warning",
-    words: "precisa de você",
+    words: "needs you",
     after: true,
-    empty: "Enviou uma mensagem",
+    empty: "Sent a message",
   },
 }
 
-/* A altura do corpo anima entre a prévia e a mensagem inteira; `mark` mede antes da troca. */
+/* The body height animates between the preview and the full message; `mark` measures before the switch. */
 function useHeightTween(open: boolean) {
   const body = React.useRef<HTMLDivElement>(null)
   const from = React.useRef<number | null>(null)
@@ -111,7 +111,7 @@ type DisclosureOptions = {
   expandable: boolean
 }
 
-/* A prévia some ao abrir: o foco passa ao botão do cabeçalho, que fica. */
+/* The preview leaves on open: focus moves to the header button, which stays. */
 function useDisclosure({
   open: openProp,
   defaultOpen,
@@ -150,20 +150,20 @@ type PeerAgentMessageProps = Omit<
   "children" | "title"
 > & {
   kind?: PeerMessageKind
-  /** O outro agente, na pílula de menção. */
+  /** The other agent, in the mention pill. */
   agent: PeerAgent
-  /** Troca as palavras do cabeçalho, como "Rotina semanal · seg, 09:00". */
+  /** Replaces the header words, as in "Weekly routine · Mon, 09:00". */
   lead?: React.ReactNode
-  /** O texto puro numa linha: a prévia recolhida e o `title`. */
+  /** The plain text in one line: the collapsed preview and the `title`. */
   preview?: string
-  /** A mensagem inteira (markdown, anexos). Sem ela, aberta mostra a prévia inteira. */
+  /** The full message (markdown, attachments). Without it, opening shows the whole preview. */
   children?: React.ReactNode
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
 }
 
-/* Clique em link, botão ou pílula do cabeçalho não abre a mensagem. */
+/* A click on a link, button or pill in the header does not open the message. */
 const INNER_CONTROL = "a, button, [role=button], [role=link]"
 
 function PeerAgentMessage({
@@ -202,8 +202,8 @@ function PeerAgentMessage({
       className={cn("group/pm min-w-0", className)}
       {...props}
     >
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: o clique no cabeçalho é atalho do mouse; o teclado usa o botão e a prévia */}
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: o botão do cabeçalho e a prévia já atendem Enter e Espaço */}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: clicking the header is a mouse shortcut; the keyboard uses the button and the preview */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: the header button and the preview already handle Enter and Space */}
       <div
         data-slot="peer-agent-message-header"
         className="flex min-h-7 min-w-0 items-center gap-1.5 px-2 text-sm leading-5"
@@ -227,7 +227,7 @@ function PeerAgentMessage({
             ref={chevron}
             variant="quiet"
             size="icon-xs"
-            aria-label="Mostrar a mensagem inteira"
+            aria-label="Show the full message"
             {...disclosure}
             className="size-5 rounded-sm opacity-0 aria-expanded:bg-accent aria-expanded:text-foreground transition-opacity group-hover/pm:opacity-100 group-data-open/pm:opacity-100 focus-visible:opacity-100 reduced-motion:transition-none [@media(hover:none)]:opacity-100"
             onClick={toggle}
@@ -268,8 +268,8 @@ type BodyProps = {
   children?: React.ReactNode
 }
 
-/* A prévia corta numa linha; as reticências saem na cor do contêiner, apagadas. Sem prévia,
-   a mensagem recolhida mostra a frase de vazio, que também abre. */
+/* The preview cuts at one line; the ellipsis takes the container's dim color.
+   Without a preview, the collapsed message shows the empty sentence, which also opens. */
 function Body({
   open,
   preview,

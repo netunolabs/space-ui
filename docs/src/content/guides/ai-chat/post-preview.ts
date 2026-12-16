@@ -6,19 +6,19 @@ export const guide: Guide = {
       id: "approval",
       title: "Awaiting approval, then published",
       description:
-        '`status="pending"` shows "Aprovar e publicar" for `onApprove` and "Pedir ajuste" for `onRequestChanges`. Your app moves the status: here, to `published`, with `publishedAt`, the first `metrics` and the `postUrl` link.',
+        '`status="pending"` shows "Approve and publish" for `onApprove` and "Request changes" for `onRequestChanges`. Your app moves the status: here, to `published`, with `publishedAt`, the first `metrics` and the `postUrl` link.',
     },
     {
       id: "format-change",
       title: "Changing the format",
       description:
-        '`formats` picks the tabs and `format` follows your state. While the app crops the image for the new ratio, `mediaPending` shows a waiting frame and keeps "Aprovar" disabled, with the reason read by screen readers.',
+        '`formats` picks the tabs and `format` follows your state. While the app crops the image for the new ratio, `mediaPending` shows a waiting frame and keeps "Approve" disabled, with the reason read by screen readers.',
     },
     {
       id: "failed-publish",
       title: "When publishing fails",
       description:
-        '`status="failed"` paints the `note` red and offers `retryLabel` for `onRetry` and "Ver detalhes" for `onShowDetails`. `network` names the network in the label, and once the post is out, in the "Ver no TikTok" link from `postUrl`.',
+        '`status="failed"` paints the `note` red and offers `retryLabel` for `onRetry` and "View details" for `onShowDetails`. `network` names the network in the label, and once the post is out, in the "View on TikTok" link from `postUrl`.',
     },
   ],
   api: [
@@ -31,7 +31,7 @@ export const guide: Guide = {
           name: "handle",
           type: "string",
           required: true,
-          description: "The account, without the @: `lumicosmeticos`.",
+          description: "The account, without the @: `lumicosmetics`.",
         },
         {
           name: "media",
@@ -49,32 +49,32 @@ export const guide: Guide = {
             {
               name: "draft",
               description:
-                '"Aprovar" (`onApprove`) and "Agendar" (`onSchedule`). The caption can be edited.',
+                '"Approve" (`onApprove`) and "Schedule" (`onSchedule`). The caption can be edited.',
             },
             {
               name: "pending",
               description:
-                'Awaiting someone\'s approval: "Aprovar e publicar" (`onApprove`) and "Pedir ajuste" (`onRequestChanges`).',
+                'Awaiting someone\'s approval: "Approve and publish" (`onApprove`) and "Request changes" (`onRequestChanges`).',
             },
             {
               name: "approved",
               description:
-                '"Agendar" (`onSchedule`) and "Publicar agora" (`onPublishNow`).',
+                '"Schedule" (`onSchedule`) and "Publish now" (`onPublishNow`).',
             },
             {
               name: "scheduled",
               description:
-                'The chip shows `scheduledAt`, with "Mudar horário" (`onSchedule`). The caption can be edited.',
+                'The chip shows `scheduledAt`, with "Change time" (`onSchedule`). The caption can be edited.',
             },
             {
               name: "published",
               description:
-                'When it went out, the `metrics` and "Ver no Instagram" with `postUrl`.',
+                'When it went out, the `metrics` and "View on Instagram" with `postUrl`.',
             },
             {
               name: "failed",
               description:
-                'The `note` in red, `retryLabel` (`onRetry`) and "Ver detalhes" (`onShowDetails`).',
+                'The `note` in red, `retryLabel` (`onRetry`) and "View details" (`onShowDetails`).',
             },
           ],
         },
@@ -83,7 +83,7 @@ export const guide: Guide = {
           type: "string",
           default: '""',
           description:
-            'The caption, when your app does not control it. Hashtags are highlighted, and past 125 characters it folds with a "mais" button, as on Instagram.',
+            'The caption, when your app does not control it. Hashtags are highlighted, and past 125 characters it folds with a "more" button, as on Instagram.',
         },
         {
           name: "caption",
@@ -95,7 +95,7 @@ export const guide: Guide = {
           name: "onCaptionChange",
           type: "(caption: string) => void",
           description:
-            'Called when the person saves an edit made with "Editar legenda".',
+            'Called when the person saves an edit made with "Edit caption".',
         },
         {
           name: "limit",
@@ -175,7 +175,7 @@ export const guide: Guide = {
         {
           name: "sponsored",
           type: "boolean",
-          description: 'Shows "Patrocinado" next to the account, for an ad.',
+          description: 'Shows "Sponsored" next to the account, for an ad.',
         },
         {
           name: "mediaPending",
@@ -187,13 +187,13 @@ export const guide: Guide = {
           name: "scheduledAt",
           type: "string | number | Date",
           description:
-            'When a `scheduled` post goes out, shown in the chip next to "Agendado".',
+            'When a `scheduled` post goes out, shown in the chip next to "Scheduled".',
         },
         {
           name: "bestTime",
           type: "string",
           description:
-            'The suggested time in the data line, such as `"sex, 18h"`.',
+            'The suggested time in the data line, such as `"Fri, 18:00"`.',
         },
         {
           name: "note",
@@ -204,20 +204,20 @@ export const guide: Guide = {
         {
           name: "retryLabel",
           type: "string",
-          default: '"Tentar de novo"',
+          default: '"Try again"',
           description:
-            "The retry button of a `failed` post, such as `Reconectar e publicar`.",
+            "The retry button of a `failed` post, such as `Reconnect and publish`.",
         },
         {
           name: "publishedAt",
           type: "string | number | Date",
           description:
-            'When a `published` post went out: "Publicado há 20 min".',
+            'When a `published` post went out: "Published 20 min ago".',
         },
         {
           name: "updatedAt",
           type: "string | number | Date",
-          description: 'When the `metrics` were read: "atualizado há 2 min".',
+          description: 'When the `metrics` were read: "updated 2 min ago".',
         },
         {
           name: "now",
@@ -229,36 +229,36 @@ export const guide: Guide = {
           name: "metrics",
           type: "PostMetric[]",
           description:
-            'The first numbers of a `published` post, such as "1,2 mil curtidas".',
+            'The first numbers of a `published` post, such as "1.2K likes".',
         },
         {
           name: "postUrl",
           type: "string",
           description:
-            'The published post, behind "Ver no Instagram". An external address opens in a new tab, and an unsafe one is dropped.',
+            'The published post, behind "View on Instagram". An external address opens in a new tab, and an unsafe one is dropped.',
         },
         {
           name: "onApprove",
           type: "() => unknown",
           description:
-            '"Aprovar" in a draft, "Aprovar e publicar" when pending.',
+            '"Approve" in a draft, "Approve and publish" when pending.',
         },
         {
           name: "onSchedule",
           type: "() => unknown",
           description:
-            '"Agendar" in a draft or an approved post, "Mudar horário" in a scheduled one. Open your schedule picker from it.',
+            '"Schedule" in a draft or an approved post, "Change time" in a scheduled one. Open your schedule picker from it.',
         },
         {
           name: "onPublishNow",
           type: "() => unknown",
-          description: '"Publicar agora" in an approved post.',
+          description: '"Publish now" in an approved post.',
         },
         {
           name: "onRequestChanges",
           type: "() => unknown",
           description:
-            '"Pedir ajuste": a button when pending, an item of the "Mais ações do post" menu otherwise.',
+            '"Request changes": a button when pending, an item of the "More post actions" menu otherwise.',
         },
         {
           name: "onRetry",
@@ -268,24 +268,24 @@ export const guide: Guide = {
         {
           name: "onShowDetails",
           type: "() => unknown",
-          description: '"Ver detalhes" in a `failed` post.',
+          description: '"View details" in a `failed` post.',
         },
         {
           name: "onDownloadMedia",
           type: "() => void",
-          description: 'Adds "Baixar mídia" to the "Mais ações do post" menu.',
+          description: 'Adds "Download media" to the "More post actions" menu.',
         },
         {
           name: "onOpenPanel",
           type: "() => void",
           description:
-            'Adds "Abrir no painel" to the "Mais ações do post" menu.',
+            'Adds "Open in the panel" to the "More post actions" menu.',
         },
         {
           name: "onWriteAlt",
           type: "() => void",
           description:
-            'Adds "Escrever" next to the missing alt text warning. The button leaves once every item has an `alt`, so send focus on to your editor.',
+            'Adds "Write" next to the missing alt text warning. The button leaves once every item has an `alt`, so send focus on to your editor.',
         },
         {
           name: "onOpenMedia",
@@ -309,25 +309,25 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           required: true,
-          description: "What is counted, in lowercase: `curtidas`.",
+          description: "What is counted, in lowercase: `likes`.",
         },
         {
           name: "value",
           type: "number",
           required: true,
-          description: "The count, shown short: `1240` reads `1,2 mil`.",
+          description: "The count, shown short: `1240` reads `1.2K`.",
         },
       ],
     },
   ],
   accessibility: [
-    'The preview is an `article` named after the network and the account: "Prévia do post no Instagram de @lumicosmeticos".',
-    'The format tabs are a radio group, "Formato do post", where the arrow keys move and wrap around. The media is a carousel, "Mídia do post", with each photo named "Imagem 2 de 3"; click or Enter on the photo opens it full screen.',
-    'A long caption folds with a button named "Ler mais da legenda"; opening it moves focus to the caption.',
-    'The caption field is "Legenda do post": ⌘ or Ctrl + Enter saves and Esc cancels, crossing the limit is announced once each way, and closing the field returns focus to "Editar legenda".',
+    'The preview is an `article` named after the network and the account: "Preview of the Instagram post by @lumicosmetics".',
+    'The format tabs are a radio group, "Post format", where the arrow keys move and wrap around. The media is a carousel, "Post media", with each photo named "Image 2 of 3"; click or Enter on the photo opens it full screen.',
+    'A long caption folds with a button named "Read more of the caption"; opening it moves focus to the caption.',
+    'The caption field is "Post caption": ⌘ or Ctrl + Enter saves and Esc cancels, crossing the limit is announced once each way, and closing the field returns focus to "Edit caption".',
     "Over the limit or while the media loads, the primary button stays focusable but disabled, and its description says why.",
-    'When a status button, such as "Aprovar e publicar", leads your app to change `status`, focus moves to the post instead of falling to the page.',
-    'While the Promise of a status button runs, the button keeps focus and ignores presses, and after a second screen readers hear "Processando".',
-    'Copying the caption renames the button "Legenda copiada" for a moment, and the link to an external post says it opens in a new tab.',
+    'When a status button, such as "Approve and publish", leads your app to change `status`, focus moves to the post instead of falling to the page.',
+    'While the Promise of a status button runs, the button keeps focus and ignores presses, and after a second screen readers hear "Processing".',
+    'Copying the caption renames the button "Caption copied" for a moment, and the link to an external post says it opens in a new tab.',
   ],
 }

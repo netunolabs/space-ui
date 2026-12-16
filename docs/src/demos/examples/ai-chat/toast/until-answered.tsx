@@ -15,17 +15,17 @@ export default function ToastUntilAnswered() {
 
   const checkAccounts = () => {
     if (renewed) {
-      accounts.success("Todas as contas estão em dia")
+      accounts.success("All accounts are up to date")
       return
     }
-    accounts.warning("O acesso ao Meta Ads expira em 3 dias", {
+    accounts.warning("Access to Meta Ads expires in 3 days", {
       id: "meta-ads-access",
       description:
-        "Sem ele, a Mídia paga não consegue pausar nem ajustar as campanhas.",
+        "Without it, Paid media can't pause or adjust the campaigns.",
       duration: Number.POSITIVE_INFINITY,
       dismissible: false,
-      action: { label: "Renovar agora", onAction: () => setRenewed(true) },
-      cancel: { label: "Lembrar amanhã" },
+      action: { label: "Renew now", onAction: () => setRenewed(true) },
+      cancel: { label: "Remind me tomorrow" },
     })
   }
 
@@ -34,21 +34,21 @@ export default function ToastUntilAnswered() {
       <div className="grid min-w-0 flex-1">
         <p className="truncate text-sm font-medium">Meta Ads</p>
         <p className="truncate text-xs text-muted-foreground">
-          Lumi Cosméticos · conta 4021
+          Lumi Cosmetics · account 4021
         </p>
       </div>
       {renewed ? (
         <StatusLabel tone="success" mark="dot">
-          Acesso renovado
+          Access renewed
         </StatusLabel>
       ) : (
         <StatusLabel tone="warning" mark="dot">
-          Expira em 3 dias
+          Expires in 3 days
         </StatusLabel>
       )}
       <Button variant="raised" size="compact" onClick={checkAccounts}>
         <IconRefresh aria-hidden="true" />
-        Conferir as contas
+        Check the accounts
       </Button>
       <QuickNotices toaster={accounts} placement="top-center" />
     </div>

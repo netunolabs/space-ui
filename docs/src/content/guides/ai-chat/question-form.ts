@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "multiple-choice",
       title: "Multiple choice",
       description:
-        '`kind: "multiple"` gives the options square marks and adds Escolha quantos quiser to the prompt. Keys 1 to 5 toggle them. `other` adds Outra rede…, which opens a text field: in the answers it comes as `OTHER_CHOICE`, with the text in `other`. Responder hands the answers to `onSubmit`, and the app swaps the question for a `QuestionRecord`.',
+        '`kind: "multiple"` gives the options square marks and adds Choose as many as you like to the prompt. Keys 1 to 5 toggle them. `other` adds Other network…, which opens a text field: in the answers it comes as `OTHER_CHOICE`, with the text in `other`. Answer hands the answers to `onSubmit`, and the app swaps the question for a `QuestionRecord`.',
     },
     {
       id: "free-text-draft",
       title: "Free text with a saved draft",
       description:
-        'A `kind: "text"` question, controlled with `value` and `onValueChange` so the app can keep the draft. After each change the app saves it and sets `draftSaved`, which shows Rascunho salvo, 1 de 1 in the header. `onDictate` adds the microphone; here it appends a dictated sentence.',
+        'A `kind: "text"` question, controlled with `value` and `onValueChange` so the app can keep the draft. After each change the app saves it and sets `draftSaved`, which shows Draft saved, 1 of 1 in the header. `onDictate` adds the microphone; here it appends a dictated sentence.',
     },
     {
       id: "compact",
@@ -24,7 +24,7 @@ export const guide: Guide = {
       id: "fields",
       title: "Money, number and date fields",
       description:
-        '`kind: "fields"` asks for several values in one question. `min` and `max` show the error under the field and keep Responder off, as a `validate` of your own would; money and numbers come back formatted, such as `1.200,00`. The end date is optional with `required: false`.',
+        '`kind: "fields"` asks for several values in one question. `min` and `max` show the error under the field and keep Answer off, as a `validate` of your own would; money and numbers come back formatted, such as `1,200.00`. The end date is optional with `required: false`.',
     },
   ],
   api: [
@@ -44,12 +44,12 @@ export const guide: Guide = {
           name: "onSubmit",
           type: "(answers: ChoiceAnswers) => void",
           description:
-            "Runs on Responder once every required question is answered, with money and numbers formatted.",
+            "Runs on Answer once every required question is answered, with money and numbers formatted.",
         },
         {
           name: "onCancel",
           type: "() => void",
-          description: "Adds the Cancelar button, in both densities.",
+          description: "Adds the Cancel button, in both densities.",
         },
         {
           name: "value",
@@ -77,7 +77,7 @@ export const guide: Guide = {
             {
               name: "sending",
               description:
-                "The controls turn off, Responder spins and the banner is `aria-busy`.",
+                "The controls turn off, Answer spins and the banner is `aria-busy`.",
             },
           ],
         },
@@ -85,7 +85,7 @@ export const guide: Guide = {
           name: "label",
           type: "string",
           description:
-            'The banner\'s name. By default "Pergunta", or "3 perguntas" with several.',
+            'The banner\'s name. By default "Question", or "3 questions" with several.',
         },
         {
           name: "summary",
@@ -103,7 +103,7 @@ export const guide: Guide = {
           name: "draftSaved",
           type: "boolean",
           description:
-            'Your app saved the draft: the header shows "Rascunho salvo, 1 de 3", counting the answered questions.',
+            'Your app saved the draft: the header shows "Draft saved, 1 of 3", counting the answered questions.',
         },
         {
           name: "onDictate",
@@ -206,14 +206,14 @@ export const guide: Guide = {
           name: "title",
           type: "string",
           description:
-            'The short name of its tab, such as "Objetivo". By default "Pergunta 2".',
+            'The short name of its tab, such as "Goal". By default "Question 2".',
         },
         {
           name: "required",
           type: "boolean",
           default: "true",
           description:
-            "Optional questions show Opcional and can be left blank, but not with a wrong field or an empty Outra….",
+            "Optional questions show Optional and can be left blank, but not with a wrong field or an empty Other….",
         },
         {
           name: "options",
@@ -224,18 +224,18 @@ export const guide: Guide = {
           name: "other",
           type: "{ label?: string; inputLabel: string; placeholder?: string }",
           description:
-            "Adds Outra… (or `label`), which opens a text field named `inputLabel`. Picked, it counts only with text.",
+            "Adds Other… (or `label`), which opens a text field named `inputLabel`. Picked, it counts only with text.",
         },
         {
           name: "textLabel",
           type: "string",
-          default: '"Sua resposta"',
+          default: '"Your answer"',
           description: "The name of the free text field, for screen readers.",
         },
         {
           name: "placeholder",
           type: "string",
-          default: '"Escreva sua resposta…"',
+          default: '"Write your answer…"',
           description: "The placeholder of the free text field.",
         },
         {
@@ -272,7 +272,7 @@ export const guide: Guide = {
             {
               name: "money",
               description:
-                "Reais in the pt-BR format, with R$ in front: 1.200 becomes 1.200,00.",
+                "Dollars in the en-US format, with $ in front: 1200 becomes 1,200.00.",
             },
             { name: "number", description: "A plain number, such as 3." },
             {
@@ -289,7 +289,7 @@ export const guide: Guide = {
         {
           name: "placeholder",
           type: "string",
-          description: 'The placeholder. Money defaults to "0,00".',
+          description: 'The placeholder. Money defaults to "0.00".',
         },
         {
           name: "min",
@@ -312,7 +312,7 @@ export const guide: Guide = {
           name: "validate",
           type: "(value: string) => string | undefined",
           description:
-            'Your own check, returning the error: "O Meta Ads pede pelo menos R$ 6,00 por dia".',
+            'Your own check, returning the error: "Meta Ads asks for at least $6.00 a day".',
         },
       ],
     },
@@ -325,12 +325,12 @@ export const guide: Guide = {
           name: "choices",
           type: "string[]",
           description:
-            'The `value` of each picked option, with `OTHER_CHOICE` (`"__other"`, exported by the item) for Outra….',
+            'The `value` of each picked option, with `OTHER_CHOICE` (`"__other"`, exported by the item) for Other….',
         },
         {
           name: "other",
           type: "string",
-          description: "The text of Outra….",
+          description: "The text of Other….",
         },
         {
           name: "text",
@@ -346,11 +346,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'It is a request banner named "Pergunta" or "3 perguntas", read when it shows up. Inside a `ChatScreen`, Alt+A reaches it from the composer.',
-    "Each question is a `fieldset` whose `legend` is the prompt, followed by Opcional or Escolha quantos quiser. The options are buttons with `aria-pressed`.",
+    'It is a request banner named "Question" or "3 questions", read when it shows up. Inside a `ChatScreen`, Alt+A reaches it from the composer.',
+    "Each question is a `fieldset` whose `legend` is the prompt, followed by Optional or Choose as many as you like. The options are buttons with `aria-pressed`.",
     "Inside the question, keys 1 to 9 pick an option when the focus is not in a text field, and each option declares its key with `aria-keyshortcuts`. Enter in a text field moves on or sends, and Shift+Enter breaks the line.",
-    'The tabs sit in a group named Perguntas, with `aria-pressed` on the current one and ", respondida" for screen readers on the answered ones. Próxima and Voltar move the focus to the picked option or the first control of the new question, and picking Outra… moves it to its text field.',
-    'While it cannot be sent, Responder stays focusable with `aria-disabled`, and the reason, such as "Falta responder: Orçamento", is in its `title` and in a hidden text linked by `aria-describedby`.',
+    'The tabs sit in a group named Questions, with `aria-pressed` on the current one and ", answered" for screen readers on the answered ones. Next and Back move the focus to the picked option or the first control of the new question, and picking Other… moves it to its text field.',
+    'While it cannot be sent, Answer stays focusable with `aria-disabled`, and the reason, such as "Still to answer: Budget", is in its `title` and in a hidden text linked by `aria-describedby`.',
     "Each field is named by its label, with the hint and the error linked by `aria-describedby` and `aria-invalid` on a wrong value.",
     "`announcement` is read in a polite live region; in compact density the error has a live region of its own.",
   ],

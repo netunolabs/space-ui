@@ -5,11 +5,10 @@ export const layout: ChatEntry[] = [
     slug: "chat-tokens",
     name: "Chat tokens",
     imports: [],
-    catalogId: "tokens-do-chat",
     registry: "setup",
     priority: "essential",
     description:
-      "The colors, surfaces and text tiers of the chat, built on the Netuno tokens, plus the few new tokens it needs.",
+      "The colors, surfaces and text tiers of the chat, built on the kit tokens, plus the few new tokens it needs.",
     states: [
       "light",
       "dark",
@@ -18,13 +17,12 @@ export const layout: ChatEntry[] = [
       "status as dot, text and 12% background",
     ],
     example:
-      "Samples: 'Paid media' as primary text, 'Read 3 campaigns in Meta Ads' as secondary text, 'Thought for 4 s' as supporting text, an amber dot with 'Waiting for your approval', and '+R$ 400/day' in green.",
+      "Samples: 'Paid media' as primary text, 'Read 3 campaigns in Meta Ads' as secondary text, 'Thought for 4 s' as supporting text, an amber dot with 'Waiting for your approval', and '+$400/day' in green.",
   },
   {
     slug: "chat-screen",
     name: "Chat screen",
     imports: ["ChatScreen"],
-    catalogId: "tela-do-chat",
     registry: "chat-screen",
     priority: "essential",
     description:
@@ -37,13 +35,12 @@ export const layout: ChatEntry[] = [
       "short area (compact composer)",
     ],
     example:
-      "Chat with the 'Community manager': the person's request about the Christmas post caption, a 'Read 48 comments' row, a reply with the post preview, and the composer at the bottom.",
+      "Chat with the 'Community manager': the person's request about the holiday post caption, a 'Read 48 comments' row, a reply with the post preview, and the composer at the bottom.",
   },
   {
     slug: "sidebar-agent-link",
     name: "Open chat from sidebar",
     imports: ["SidebarAgentItem"],
-    catalogId: "abrir-chat-pela-sidebar",
     registry: "sidebar-agent-item",
     priority: "essential",
     description:
@@ -57,13 +54,12 @@ export const layout: ChatEntry[] = [
       "current agent marked in the sidebar",
     ],
     example:
-      "Clicking 'Budget control' (amber dot) opens the conversation with the banner 'Approve a R$ 400/day increase on the Natal 2026 campaign' expanded above the composer.",
+      "Clicking 'Budget control' (amber dot) opens the conversation with the banner 'Approve a $400/day increase on the Holiday 2026 campaign' expanded above the composer.",
   },
   {
     slug: "agent-header",
     name: "Agent header",
     imports: ["AgentHeader"],
-    catalogId: "cabecalho-do-agente",
     registry: "agent-header",
     priority: "essential",
     description:
@@ -79,13 +75,12 @@ export const layout: ChatEntry[] = [
       "narrow (actions in the menu)",
     ],
     example:
-      "'Paid media · Working · Christmas campaign', with a popover that reads 'I manage your campaigns in Meta Ads and Google Ads. Can do: read metrics, suggest budgets, pause ads with your approval. Does not: publish organic posts.'",
+      "'Paid media · Working · Holiday campaign', with a popover that reads 'I manage your campaigns in Meta Ads and Google Ads. Can do: read metrics, suggest budgets, pause ads with your approval. Does not: publish organic posts.'",
   },
   {
     slug: "conversation-column",
     name: "Conversation column",
     imports: ["ConversationColumn"],
-    catalogId: "coluna-da-conversa",
     registry: "conversation-column",
     priority: "essential",
     description:
@@ -104,7 +99,6 @@ export const layout: ChatEntry[] = [
     slug: "scroll-to-bottom-button",
     name: "Scroll to bottom button",
     imports: ["ScrollToBottom"],
-    catalogId: "botao-ir-para-o-fim",
     registry: "scroll-to-bottom",
     priority: "important",
     description:
@@ -124,7 +118,6 @@ export const layout: ChatEntry[] = [
     slug: "unread-divider",
     name: "Unread divider",
     imports: ["NewMessagesDivider"],
-    catalogId: "divisor-de-novas",
     registry: "new-messages-divider",
     priority: "important",
     description:
@@ -141,7 +134,6 @@ export const layout: ChatEntry[] = [
     slug: "conversation-history",
     name: "Previous conversations",
     imports: ["ConversationHistory"],
-    catalogId: "historico-de-conversas",
     registry: "conversation-history",
     priority: "important",
     description:
@@ -154,13 +146,12 @@ export const layout: ChatEntry[] = [
       "current conversation marked",
     ],
     example:
-      "'Christmas captions · Today', 'Reply to the delivery complaint · Yesterday' (amber dot), 'December calendar · Dec 2'.",
+      "'Holiday captions · Today', 'Reply to the delivery complaint · Yesterday' (amber dot), 'December calendar · Dec 2'.",
   },
   {
     slug: "secondary-panel",
     name: "Side panel",
     imports: ["SidePanel", "SidePanelLayout", "SidePanelToggle"],
-    catalogId: "painel-lateral",
     registry: "side-panel",
     priority: "later",
     description:
@@ -173,13 +164,12 @@ export const layout: ChatEntry[] = [
       "empty",
     ],
     example:
-      "Clicking 'Open' on the post preview opens the Kit Natal carousel in the panel, with the caption beside it.",
+      "Clicking 'Open' on the post preview opens the Holiday Kit carousel in the panel, with the caption beside it.",
   },
   {
     slug: "conversation-outline",
     name: "Conversation outline",
     imports: ["ConversationOutline"],
-    catalogId: "sumario-da-conversa",
     registry: "conversation-outline",
     priority: "later",
     description:
@@ -193,6 +183,6 @@ export const layout: ChatEntry[] = [
       "message not found",
     ],
     example:
-      "A list with 'Write 3 captions for the Kit Natal post', 'Now a shorter version' and 'Schedule it for Friday at 6 pm'.",
+      "A list with 'Write 3 captions for the Holiday Kit post', 'Now a shorter version' and 'Schedule it for Friday at 18:00'.",
   },
 ]

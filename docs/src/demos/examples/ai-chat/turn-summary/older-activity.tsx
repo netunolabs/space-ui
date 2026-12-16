@@ -26,21 +26,21 @@ export default function TurnSummaryOlderActivity() {
       {olderLoaded && (
         <StepsSummary
           segments={[
-            { verb: "Leu", object: "210 posts de concorrentes" },
-            { verb: "Pesquisou", object: "8 termos" },
+            { verb: "Read", object: "210 competitor posts" },
+            { verb: "Searched", object: "8 terms" },
           ]}
         />
       )}
       <StepsSummary
         segments={[
-          { verb: "Escreveu", object: "20 legendas" },
-          { verb: "Gerou", object: "12 imagens" },
+          { verb: "Wrote", object: "20 captions" },
+          { verb: "Generated", object: "12 images" },
         ]}
       />
       <WorkRow
         icon={IconCalendarTime}
-        verb="Montou"
-        object="o calendário de janeiro, com 20 posts"
+        verb="Built"
+        object="the January calendar, with 20 posts"
         duration={34}
       />
     </TurnSummary>

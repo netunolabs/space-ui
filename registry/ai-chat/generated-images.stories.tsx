@@ -23,17 +23,17 @@ const images: GeneratedImage[] = [
   {
     id: "1",
     src: canyon.src,
-    alt: "Kit sobre mesa de madeira, luz de fim de tarde",
+    alt: "Kit on a wooden table, late afternoon light",
   },
-  { id: "2", src: peak.src, alt: "Kit em pé, com pinheiros ao fundo" },
-  { id: "3", src: arch.src, alt: "Kit na pedra, com o mar ao fundo" },
-  { id: "4", src: springs.src, alt: "Kit com vapor e luz suave" },
+  { id: "2", src: peak.src, alt: "Kit standing, with pine trees behind it" },
+  { id: "3", src: arch.src, alt: "Kit on a rock, with the sea behind it" },
+  { id: "4", src: springs.src, alt: "Kit with steam and soft light" },
 ]
 
 const swap = (id: string, change: Partial<GeneratedImage>) =>
   images.map((image) => (image.id === id ? { ...image, ...change } : image))
 
-/* A superfície da conversa: o bloco ocupa a coluna, e a coluna larga mostra 4 por linha. */
+/* The conversation surface: the block fills the column, and a wide column shows 4 per row. */
 function Surface({
   width = "w-[760px]",
   children,
@@ -54,12 +54,12 @@ function Surface({
 }
 
 const meta = {
-  title: "AI Chat/Mídia/Grade de imagens geradas",
+  title: "AI Chat/Media/Generated image grid",
   component: GeneratedImages,
   tags: ["autodocs"],
   args: {
     images,
-    prompt: "kit de skincare sobre mesa de madeira, luz de fim de tarde",
+    prompt: "skincare kit on a wooden table, late afternoon light",
     credits: { used: 4, left: 36 },
     onUse: fn(),
     onRedo: fn(),
@@ -91,20 +91,20 @@ const columnsOf = (root: HTMLElement) =>
     root.querySelector("[data-slot=generated-images] > .grid") as Element,
   ).gridTemplateColumns.split(" ").length
 
-/* O visualizador tem também a região de anúncios das ações: o contador é o outro status. */
+/* The viewer also has the announcement region of the actions: the counter is the other status. */
 const countOf = () =>
   screen
-    .getByRole("dialog", { name: "Imagens geradas" })
+    .getByRole("dialog", { name: "Generated images" })
     .querySelector("[role=status]:not([data-slot=announcer])")
 
 async function openedViewer() {
-  const dialog = await screen.findByRole("dialog", { name: "Imagens geradas" })
+  const dialog = await screen.findByRole("dialog", { name: "Generated images" })
   await waitFor(() => expect(dialog).toBeVisible())
   return within(dialog)
 }
 
 export const Queued: Story = {
-  name: "Na fila",
+  name: "Queued",
   args: { status: "queued", images: [], count: 4, queueAhead: 1 },
   render: (args) => (
     <Surface width="w-[504px]">
@@ -112,15 +112,15 @@ export const Queued: Story = {
     </Surface>
   ),
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByText("Na fila: 4 imagens · 4:5")).toBeVisible()
-    await expect(canvas.getByText("1 pedido na frente")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Cancelar" }))
+    await expect(canvas.getByText("Queued: 4 images · 4:5")).toBeVisible()
+    await expect(canvas.getByText("1 request ahead")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }))
     await expect(args.onCancel).toHaveBeenCalledOnce()
   },
 }
 
 export const Generating: Story = {
-  name: "Gerando (cada imagem chega sozinha)",
+  name: "Generating (each image arrives on its own)",
   args: {
     status: "generating",
     images: [
@@ -131,14 +131,14 @@ export const Generating: Story = {
     ],
   },
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("Gerando 4 imagens · 4:5")).toBeVisible()
-    await expect(canvas.getByText("2 de 4 prontas")).toBeVisible()
+    await expect(canvas.getByText("Generating 4 images · 4:5")).toBeVisible()
+    await expect(canvas.getByText("2 of 4 ready")).toBeVisible()
     await expect(
-      tile(canvasElement, "Imagem 3 de 4, gerando"),
-    ).toHaveTextContent("Gerando")
-    await expect(tile(canvasElement, "Imagem 4 de 4, na fila")).toBeVisible()
-    await expect(canvas.queryByRole("button", { name: /^Usar/ })).toBeNull()
-    tile(canvasElement, "Imagem 2 de 4").focus()
+      tile(canvasElement, "Image 3 of 4, generating"),
+    ).toHaveTextContent("Generating")
+    await expect(tile(canvasElement, "Image 4 of 4, queued")).toBeVisible()
+    await expect(canvas.queryByRole("button", { name: /^Use/ })).toBeNull()
+    tile(canvasElement, "Image 2 of 4").focus()
     await userEvent.keyboard("{Enter}")
     await openedViewer()
     await expect(countOf()).toHaveTextContent("2 / 2")
@@ -147,20 +147,20 @@ export const Generating: Story = {
   },
 }
 
-/* Escondida, a barra não pega o clique: tocar embaixo do quadro não refaz uma imagem sem querer. */
+/* While hidden, the bar takes no clicks: tapping the bottom of the tile doesn't redo an image by accident. */
 export const Ready: Story = {
-  name: "Pronta",
+  name: "Ready",
   play: async ({ canvas, canvasElement, args }) => {
     await expect(
-      canvas.getByText(/Gerado com: kit de skincare sobre mesa de madeira/),
+      canvas.getByText(/Generated with: skincare kit on a wooden table/),
     ).toBeVisible()
-    const use = canvas.getByRole("button", { name: "Usar no post" })
+    const use = canvas.getByRole("button", { name: "Use in the post" })
     await expect(use).toBeDisabled()
-    const first = tile(canvasElement, "Imagem 1 de 4")
+    const first = tile(canvasElement, "Image 1 of 4")
     const bar = first.querySelector<HTMLElement>(
       '[data-slot="generated-image-actions"]',
     )
-    const redo = within(first).getByRole("button", { name: "Refazer imagem 1" })
+    const redo = within(first).getByRole("button", { name: "Redo image 1" })
     const box = redo.getBoundingClientRect()
     const tapped = document.elementFromPoint(
       box.left + box.width / 2,
@@ -175,101 +175,93 @@ export const Ready: Story = {
     await expect(redo.contains(tapped)).toBe(false)
     await expect(first.contains(tapped)).toBe(true)
     await expect(first).toHaveAccessibleDescription(
-      "Espaço seleciona, Enter amplia.",
+      "Space selects, Enter enlarges.",
     )
     first.focus()
     await expect(bar && getComputedStyle(bar).pointerEvents).toBe("auto")
     await userEvent.keyboard("{ArrowRight}")
-    const second = tile(canvasElement, "Imagem 2 de 4")
+    const second = tile(canvasElement, "Image 2 of 4")
     await expect(second).toHaveFocus()
     await userEvent.keyboard("{ArrowDown}")
     await expect(second).toHaveFocus()
     await userEvent.keyboard(" ")
-    await expect(
-      tile(canvasElement, "Imagem 2 de 4, selecionada"),
-    ).toHaveFocus()
+    await expect(tile(canvasElement, "Image 2 of 4, selected")).toHaveFocus()
     await expect(args.onSelectedChange).toHaveBeenLastCalledWith(["2"])
     await userEvent.keyboard("{Enter}")
     const viewer = await openedViewer()
     await expect(countOf()).toHaveTextContent("2 / 4")
-    const pick = viewer.getByRole("button", { name: "Selecionar" })
+    const pick = viewer.getByRole("button", { name: "Select" })
     await expect(pick).toHaveAttribute("aria-pressed", "true")
     await userEvent.click(pick)
     await expect(args.onSelectedChange).toHaveBeenLastCalledWith([])
     await userEvent.click(pick)
     await expect(pick).toHaveAttribute("aria-pressed", "true")
-    await userEvent.click(viewer.getByRole("button", { name: "Variações" }))
+    await userEvent.click(viewer.getByRole("button", { name: "Variations" }))
     await expect(args.onVariations).toHaveBeenCalledWith("2")
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await waitFor(() =>
-      expect(tile(canvasElement, "Imagem 2 de 4, selecionada")).toHaveFocus(),
+      expect(tile(canvasElement, "Image 2 of 4, selected")).toHaveFocus(),
     )
     await userEvent.keyboard(" ")
     await expect(
-      canvas.getByRole("button", { name: "Usar no post" }),
+      canvas.getByRole("button", { name: "Use in the post" }),
     ).toBeDisabled()
     await userEvent.tab()
     await expect(
-      canvas.getByRole("button", { name: "Selecionar imagem 2" }),
+      canvas.getByRole("button", { name: "Select image 2" }),
     ).toHaveFocus()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Baixar imagem 2" }),
+      canvas.getByRole("button", { name: "Download image 2" }),
     )
     await expect(args.onDownload).toHaveBeenCalledWith("2")
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Refazer imagem 2" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Redo image 2" }))
     await expect(args.onRedo).toHaveBeenCalledWith("2")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Ampliar 2x a imagem 2" }),
+      canvas.getByRole("button", { name: "Upscale 2x image 2" }),
     )
     await expect(args.onUpscale).toHaveBeenCalledWith("2")
   },
 }
 
 export const Selected: Story = {
-  name: "Selecionada",
+  name: "Selected",
   args: { defaultSelected: ["2", "4"] },
   play: async ({ canvas, canvasElement, args }) => {
+    await expect(tile(canvasElement, "Image 2 of 4, selected")).toBeVisible()
+    await expect(tile(canvasElement, "Image 4 of 4, selected")).toBeVisible()
     await expect(
-      tile(canvasElement, "Imagem 2 de 4, selecionada"),
-    ).toBeVisible()
-    await expect(
-      tile(canvasElement, "Imagem 4 de 4, selecionada"),
-    ).toBeVisible()
-    await expect(
-      canvas.getByRole("button", { name: "Selecionar imagem 2" }),
+      canvas.getByRole("button", { name: "Select image 2" }),
     ).toHaveAttribute("aria-pressed", "true")
     await userEvent.click(
-      canvas.getByRole("button", { name: "Usar 2 no carrossel" }),
+      canvas.getByRole("button", { name: "Use 2 in the carousel" }),
     )
     await expect(args.onUse).toHaveBeenCalledWith(["2", "4"])
   },
 }
 
 export const Redoing: Story = {
-  name: "Refazendo uma",
+  name: "Redoing one",
   args: {
     images: swap("3", { state: "redoing", progress: 40 }),
     defaultSelected: ["2"],
     credits: { used: 5, left: 35 },
   },
   play: async ({ canvas, canvasElement }) => {
-    const redoing = tile(canvasElement, "Imagem 3 de 4, refazendo")
-    await expect(redoing).toHaveTextContent("Refazendo")
+    const redoing = tile(canvasElement, "Image 3 of 4, redoing")
+    await expect(redoing).toHaveTextContent("Redoing")
     await expect(within(redoing).queryAllByRole("button")).toHaveLength(0)
     redoing.focus()
     await userEvent.keyboard(" ")
-    await expect(tile(canvasElement, "Imagem 3 de 4, refazendo")).toBeVisible()
+    await expect(tile(canvasElement, "Image 3 of 4, redoing")).toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: "Usar 1 no post" }),
+      canvas.getByRole("button", { name: "Use 1 in the post" }),
     ).toBeEnabled()
   },
 }
 
 export const Upscaling: Story = {
-  name: "Ampliando 2x",
+  name: "Upscaling 2x",
   args: {
     images: images.map((image) =>
       image.id === "1"
@@ -282,43 +274,45 @@ export const Upscaling: Story = {
     credits: { used: 5, left: 35 },
   },
   play: async ({ canvas, canvasElement }) => {
-    const busy = tile(canvasElement, "Imagem 1 de 4, ampliando 2x")
-    await expect(busy).toHaveTextContent("Ampliando 2x")
+    const busy = tile(canvasElement, "Image 1 of 4, upscaling 2x")
+    await expect(busy).toHaveTextContent("Upscaling 2x")
     await expect(canvas.getByText("2x · 2160×2700")).toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: "Usar 1 no post" }),
+      canvas.getByRole("button", { name: "Use 1 in the post" }),
     ).toBeVisible()
-    await expect(canvas.getByText("Usou 5 créditos · restam 35")).toBeVisible()
+    await expect(canvas.getByText("Used 5 credits · 35 left")).toBeVisible()
   },
 }
 
 export const OneFailed: Story = {
-  name: "Uma falhou",
+  name: "One failed",
   args: {
     images: swap("3", { state: "failed", src: undefined }),
     credits: { used: 3, left: 37 },
   },
   play: async ({ canvas, canvasElement, args }) => {
-    const failed = tile(canvasElement, "Imagem 3 de 4, não deu para gerar")
-    await expect(failed).toHaveTextContent("Não deu para gerar")
+    const failed = tile(canvasElement, "Image 3 of 4, couldn't be generated")
+    await expect(failed).toHaveTextContent("Couldn't generate")
     await userEvent.click(
-      within(failed).getByRole("button", { name: "Tentar de novo" }),
+      within(failed).getByRole("button", { name: "Try again" }),
     )
     await expect(args.onRetry).toHaveBeenCalledWith("3")
     await expect(
-      canvas.getByText("Usou 3 créditos · restam 37 · a que falhou não conta"),
+      canvas.getByText(
+        "Used 3 credits · 37 left · the failed one doesn't count",
+      ),
     ).toBeVisible()
   },
 }
 
 export const Blocked: Story = {
-  name: "Bloqueada pela política",
+  name: "Blocked by the policy",
   args: {
     status: "blocked",
     images: [],
     count: 4,
     reason:
-      "Não posso gerar imagens que prometem resultado de tratamento, como “pele sem rugas em 7 dias”. Peça o kit em cena, sem promessa de efeito. Nenhum crédito foi usado.",
+      "I can't generate images that promise treatment results, such as “wrinkle-free skin in 7 days”. Ask for the kit in a scene, with no promised effect. No credits were used.",
   },
   render: (args) => (
     <Surface width="w-[504px]">
@@ -326,32 +320,32 @@ export const Blocked: Story = {
     </Surface>
   ),
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByText("Não gerou as 4 imagens")).toBeVisible()
-    await expect(canvas.getByText(/Nenhum crédito foi usado/)).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "Editar pedido" }))
+    await expect(canvas.getByText("Didn't generate 4 images")).toBeVisible()
+    await expect(canvas.getByText(/No credits were used/)).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Edit request" }))
     await expect(args.onEditPrompt).toHaveBeenCalledOnce()
   },
 }
 
-/* Com uma imagem só, o cabeçalho fala dela no singular. */
+/* With a single image, the header speaks of it in the singular. */
 export const BlockedOne: Story = {
-  name: "Bloqueada, com uma imagem",
+  name: "Blocked, with one image",
   args: { ...Blocked.args, count: 1 },
   render: Blocked.render,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Não gerou a imagem")).toBeVisible()
+    await expect(canvas.getByText("The image wasn't generated")).toBeVisible()
   },
 }
 
 export const NoCredits: Story = {
-  name: "Sem créditos",
+  name: "Out of credits",
   args: {
     status: "no-credits",
     images: [],
     count: 4,
     affordable: 2,
     reason:
-      "Este pedido usa 4 créditos e restam 2. Os créditos renovam sex, 1 jan.",
+      "This request uses 4 credits and 2 are left. Credits renew Fri, Jan 1.",
   },
   render: (args) => (
     <Surface width="w-[504px]">
@@ -359,83 +353,79 @@ export const NoCredits: Story = {
     </Surface>
   ),
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByText("Faltam créditos de imagem")).toBeVisible()
+    await expect(canvas.getByText("Not enough image credits")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Gerar 2 imagens" }),
+      canvas.getByRole("button", { name: "Generate 2 images" }),
     )
     await expect(args.onGenerateAffordable).toHaveBeenCalledOnce()
-    await userEvent.click(canvas.getByRole("button", { name: "Ver planos" }))
+    await userEvent.click(canvas.getByRole("button", { name: "View plans" }))
     await expect(args.onSeePlans).toHaveBeenCalledOnce()
   },
 }
 
 const redone = swap("3", {
   versions: [
-    { src: beach.src, alt: "Kit na areia, com nuvens altas" },
-    { src: arch.src, alt: "Kit na pedra, com o mar ao fundo" },
+    { src: beach.src, alt: "Kit on the sand, with tall clouds" },
+    { src: arch.src, alt: "Kit on a rock, with the sea behind it" },
   ],
 })
 
-const newAlt = "Kit Natal na areia, com nuvens altas e o mar ao fundo"
+const newAlt = "Holiday Kit on the sand, with tall clouds and the sea behind it"
 
-/* Enter abre o visualizador com as ações do quadro e as versões ‹ 1/2 ›; o texto alternativo se edita ali. */
+/* Enter opens the viewer with the tile actions and the versions ‹ 1/2 ›; the alt text is edited there. */
 export const Versions: Story = {
-  name: "Refeita, com versões e texto alternativo no visualizador",
+  name: "Redone, with versions and alt text in the viewer",
   args: { images: redone, onVersionChange: fn(), onAltChange: fn() },
   play: async ({ canvasElement, args }) => {
-    const third = tile(canvasElement, "Imagem 3 de 4")
+    const third = tile(canvasElement, "Image 3 of 4")
     const picture = () => third.querySelector("img")
     await expect(picture()).toHaveAttribute("src", arch.src)
     third.focus()
     await userEvent.keyboard("{Enter}")
     const viewer = await openedViewer()
-    const dialog = screen.getByRole("dialog", { name: "Imagens geradas" })
+    const dialog = screen.getByRole("dialog", { name: "Generated images" })
     const live = () => dialog.querySelector("[data-slot=announcer]")
     await expect(
-      viewer.getByRole("group", { name: "Versão 2 de 2" }),
+      viewer.getByRole("group", { name: "Version 2 of 2" }),
     ).toHaveTextContent("2/2")
     await userEvent.click(
-      viewer.getByRole("button", { name: "Versão anterior" }),
+      viewer.getByRole("button", { name: "Previous version" }),
     )
     await expect(
-      viewer.getByRole("group", { name: "Versão 1 de 2" }),
+      viewer.getByRole("group", { name: "Version 1 of 2" }),
     ).toHaveTextContent("1/2")
     await expect(args.onVersionChange).toHaveBeenCalledWith("3", 0)
-    await waitFor(() => expect(live()).toHaveTextContent("Versão 1 de 2"))
+    await waitFor(() => expect(live()).toHaveTextContent("Version 1 of 2"))
     await expect(
-      viewer.getByRole("img", { name: "Kit na areia, com nuvens altas" }),
+      viewer.getByRole("img", { name: "Kit on the sand, with tall clouds" }),
     ).toHaveAttribute("src", beach.src)
-    await userEvent.click(viewer.getByRole("button", { name: "Ampliar 2x" }))
+    await userEvent.click(viewer.getByRole("button", { name: "Upscale 2x" }))
     await expect(args.onUpscale).toHaveBeenCalledWith("3")
-    await userEvent.click(
-      viewer.getByRole("button", { name: "Editar texto alternativo" }),
-    )
+    await userEvent.click(viewer.getByRole("button", { name: "Edit alt text" }))
     const field = await screen.findByRole("textbox", {
-      name: "Texto alternativo",
+      name: "Alt text",
     })
     await waitFor(() => expect(field).toHaveFocus())
-    await expect(field).toHaveValue("Kit na areia, com nuvens altas")
+    await expect(field).toHaveValue("Kit on the sand, with tall clouds")
     await userEvent.keyboard("{ArrowRight}0")
     await expect(countOf()).toHaveTextContent("3 / 4")
     await userEvent.clear(field)
     await userEvent.type(field, newAlt)
-    await userEvent.click(screen.getByRole("button", { name: "Salvar" }))
+    await userEvent.click(screen.getByRole("button", { name: "Save" }))
     await expect(args.onAltChange).toHaveBeenCalledWith("3", newAlt, 0)
-    await waitFor(() =>
-      expect(live()).toHaveTextContent("Texto alternativo salvo"),
-    )
+    await waitFor(() => expect(live()).toHaveTextContent("Alt text saved"))
     await waitFor(() =>
       expect(viewer.getByRole("img", { name: newAlt })).toBeVisible(),
     )
     await expect(viewer.getByText(newAlt, { selector: "span" })).toBeVisible()
-    await userEvent.click(
-      viewer.getByRole("button", { name: "Próxima versão" }),
-    )
+    await userEvent.click(viewer.getByRole("button", { name: "Next version" }))
     await expect(
-      viewer.getByRole("img", { name: "Kit na pedra, com o mar ao fundo" }),
+      viewer.getByRole("img", {
+        name: "Kit on a rock, with the sea behind it",
+      }),
     ).toHaveAttribute("src", arch.src)
     await userEvent.click(
-      viewer.getByRole("button", { name: "Versão anterior" }),
+      viewer.getByRole("button", { name: "Previous version" }),
     )
     await expect(viewer.getByRole("img", { name: newAlt })).toBeVisible()
     await userEvent.keyboard("{Escape}")
@@ -446,7 +436,7 @@ export const Versions: Story = {
     await userEvent.keyboard("{Enter}")
     const again = await openedViewer()
     await expect(
-      again.getByRole("group", { name: "Versão 1 de 2" }),
+      again.getByRole("group", { name: "Version 1 of 2" }),
     ).toBeVisible()
   },
 }
@@ -461,16 +451,16 @@ const insideScreen = async (element: Element) => {
 const overlaps = (a: DOMRect, b: DOMRect) =>
   a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
-/* A 360px, as ações e as versões quebram linha dentro da tela e não cobrem o botão de ajustar, que aparece com zoom. */
+/* At 360px, the actions and versions wrap inside the screen and don't cover the fit button, which shows up when zoomed. */
 export const PhoneViewer: Story = {
-  name: "No celular, o visualizador com versões (360px)",
+  name: "On a phone, the viewer with versions (360px)",
   args: { images: redone, onVersionChange: fn(), onAltChange: fn() },
   parameters: {
     layout: "fullscreen",
     viewport: {
       options: {
         phone: {
-          name: "Celular",
+          name: "Phone",
           styles: { width: "360px", height: "640px" },
           type: "mobile",
         },
@@ -485,21 +475,21 @@ export const PhoneViewer: Story = {
   ),
   play: async ({ canvasElement, args }) => {
     await expect(window.innerWidth).toBe(360)
-    const third = tile(canvasElement, "Imagem 3 de 4")
+    const third = tile(canvasElement, "Image 3 of 4")
     await userEvent.click(third.querySelector("img") as HTMLElement)
     const viewer = await openedViewer()
-    const versions = viewer.getByRole("group", { name: "Versão 2 de 2" })
+    const versions = viewer.getByRole("group", { name: "Version 2 of 2" })
     const buttons = viewer.getAllByRole("button")
     for (const element of [...buttons, versions]) await insideScreen(element)
     await userEvent.click(
-      viewer.getByRole("button", { name: "Versão anterior" }),
+      viewer.getByRole("button", { name: "Previous version" }),
     )
     await expect(args.onVersionChange).toHaveBeenCalledWith("3", 0)
     await expect(
-      viewer.getByRole("img", { name: "Kit na areia, com nuvens altas" }),
+      viewer.getByRole("img", { name: "Kit on the sand, with tall clouds" }),
     ).toHaveAttribute("src", beach.src)
     await userEvent.keyboard("+")
-    const fit = viewer.getByRole("button", { name: "Ajustar à tela" })
+    const fit = viewer.getByRole("button", { name: "Fit to screen" })
     await insideScreen(fit)
     for (const button of viewer.getAllByRole("button"))
       if (button !== fit)
@@ -507,24 +497,22 @@ export const PhoneViewer: Story = {
           overlaps(button.getBoundingClientRect(), fit.getBoundingClientRect()),
         ).toBe(false)
     await userEvent.click(fit)
-    await userEvent.click(
-      viewer.getByRole("button", { name: "Editar texto alternativo" }),
-    )
+    await userEvent.click(viewer.getByRole("button", { name: "Edit alt text" }))
     const field = await screen.findByRole("textbox", {
-      name: "Texto alternativo",
+      name: "Alt text",
     })
     await insideScreen(field.closest("[popover]") as Element)
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(field).not.toBeVisible())
     await expect(
-      screen.getByRole("dialog", { name: "Imagens geradas" }),
+      screen.getByRole("dialog", { name: "Generated images" }),
     ).toBeVisible()
   },
 }
 
-/* Com movimento reduzido, o brilho dos quadros e a barra de progresso ficam parados. */
+/* With reduced motion, the tile shimmer and the progress bar stay still. */
 export const GeneratingReduced: Story = {
-  name: "Gerando, com movimento reduzido",
+  name: "Generating, with reduced motion",
   args: Generating.args,
   render: (args) => (
     <div data-motion="reduce">
@@ -538,7 +526,7 @@ export const GeneratingReduced: Story = {
     await expect(shine).toHaveLength(2)
     for (const element of shine)
       await expect(getComputedStyle(element).animationName).toBe("none")
-    const bar = tile(canvasElement, "Imagem 3 de 4, gerando").querySelector(
+    const bar = tile(canvasElement, "Image 3 of 4, generating").querySelector(
       "[style*=width]",
     )
     await expect((bar as HTMLElement).style.width).toBe("62%")
@@ -548,9 +536,9 @@ export const GeneratingReduced: Story = {
   },
 }
 
-/* Com ponteiro de toque, o padrão `auto` já põe as ações embaixo: o app não precisa detectar nada. */
+/* With a touch pointer, the default `auto` already puts the actions below: the app doesn't have to detect anything. */
 export const Phone: Story = {
-  name: "No celular (360px, ações sempre visíveis)",
+  name: "On a phone (360px, actions always visible)",
   args: { defaultSelected: ["2"] },
   beforeEach: () => {
     const real = window.matchMedia.bind(window)
@@ -576,22 +564,20 @@ export const Phone: Story = {
     </Surface>
   ),
   play: async ({ canvas, canvasElement }) => {
-    const select = canvas.getByRole("button", { name: "Selecionar imagem 1" })
+    const select = canvas.getByRole("button", { name: "Select image 1" })
     await expect(select).toBeVisible()
     await expect(columnsOf(canvasElement)).toBe(2)
     await userEvent.click(select)
     await expect(select).toHaveAttribute("aria-pressed", "true")
+    await expect(tile(canvasElement, "Image 1 of 4, selected")).toBeVisible()
     await expect(
-      tile(canvasElement, "Imagem 1 de 4, selecionada"),
-    ).toBeVisible()
-    await expect(
-      canvas.getByRole("button", { name: "Usar 2 no carrossel" }),
+      canvas.getByRole("button", { name: "Use 2 in the carousel" }),
     ).toBeVisible()
     await userEvent.click(select)
   },
 }
 
-/* Só da story: o botão de fora faz a próxima imagem chegar, como faria o servidor. */
+/* Story only: the outside button makes the next image arrive, as the server would. */
 function Arriving(args: React.ComponentProps<typeof GeneratedImages>) {
   const [ready, setReady] = React.useState(2)
   const list = images.map((image, index) =>
@@ -602,7 +588,7 @@ function Arriving(args: React.ComponentProps<typeof GeneratedImages>) {
   return (
     <div className="grid justify-items-start gap-3">
       <Button variant="raised" size="sm" onClick={() => setReady(ready + 1)}>
-        Chegar a próxima imagem
+        Bring in the next image
       </Button>
       <Surface>
         <GeneratedImages
@@ -616,7 +602,7 @@ function Arriving(args: React.ComponentProps<typeof GeneratedImages>) {
 }
 
 export const ArrivingOneByOne: Story = {
-  name: "Chegando uma a uma, com o aviso de prontas",
+  name: "Arriving one by one, with the ready announcement",
   render: (args) => <Arriving {...args} />,
   play: async ({ canvas, canvasElement }) => {
     const live = () =>
@@ -625,23 +611,23 @@ export const ArrivingOneByOne: Story = {
       )
     await expect(live()).toHaveTextContent("")
     const arrive = canvas.getByRole("button", {
-      name: "Chegar a próxima imagem",
+      name: "Bring in the next image",
     })
     await userEvent.click(arrive)
-    await expect(canvas.getByText("3 de 4 prontas")).toBeVisible()
+    await expect(canvas.getByText("3 of 4 ready")).toBeVisible()
     await expect(live()).toHaveTextContent("")
     await userEvent.click(arrive)
-    await waitFor(() => expect(live()).toHaveTextContent("4 imagens prontas"))
+    await waitFor(() => expect(live()).toHaveTextContent("4 images ready"))
   },
 }
 
-/* Só da story: Refazer passa a imagem para `redoing`, e o botão de fora termina o refazer, como faria o servidor. */
+/* Story only: Redo moves the image to `redoing`, and the outside button finishes the redo, as the server would. */
 function RedoAlone(args: React.ComponentProps<typeof GeneratedImages>) {
   const [state, setState] = React.useState<"ready" | "redoing">("ready")
   return (
     <div className="grid justify-items-start gap-3">
       <Button variant="raised" size="sm" onClick={() => setState("ready")}>
-        Terminar de refazer
+        Finish the redo
       </Button>
       <Surface>
         <GeneratedImages
@@ -657,31 +643,31 @@ function RedoAlone(args: React.ComponentProps<typeof GeneratedImages>) {
   )
 }
 
-/* A única imagem sai do visualizador ao refazer: ele fecha e não reabre sozinho quando ela volta. */
+/* The only image leaves the viewer on redo: the viewer closes and doesn't reopen on its own when the image is back. */
 export const RedoFromViewer: Story = {
-  name: "Refazer pelo visualizador, com uma imagem",
+  name: "Redo from the viewer, with one image",
   render: (args) => <RedoAlone {...args} />,
   play: async ({ canvas, canvasElement, args }) => {
-    tile(canvasElement, "Imagem 1 de 1").focus()
+    tile(canvasElement, "Image 1 of 1").focus()
     await userEvent.keyboard("{Enter}")
     const viewer = await openedViewer()
-    await userEvent.click(viewer.getByRole("button", { name: "Refazer" }))
+    await userEvent.click(viewer.getByRole("button", { name: "Redo" }))
     await expect(args.onRedo).toHaveBeenCalledWith("1")
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await waitFor(() =>
-      expect(tile(canvasElement, "Imagem 1 de 1, refazendo")).toHaveFocus(),
+      expect(tile(canvasElement, "Image 1 of 1, redoing")).toHaveFocus(),
     )
     await userEvent.click(
-      canvas.getByRole("button", { name: "Terminar de refazer" }),
+      canvas.getByRole("button", { name: "Finish the redo" }),
     )
-    await expect(tile(canvasElement, "Imagem 1 de 1")).toBeVisible()
+    await expect(tile(canvasElement, "Image 1 of 1")).toBeVisible()
     await new Promise(requestAnimationFrame)
     await new Promise(requestAnimationFrame)
     await expect(screen.queryByRole("dialog")).toBeNull()
   },
 }
 
-/* Só da story: o app passa a imagem para `redoing` assim que a pessoa pede, como faria o servidor. */
+/* Story only: the app moves the image to `redoing` as soon as the person asks, as the server would. */
 function RedoInPlace(args: React.ComponentProps<typeof GeneratedImages>) {
   const [state, setState] = React.useState<"ready" | "redoing">("ready")
   return (
@@ -695,20 +681,20 @@ function RedoInPlace(args: React.ComponentProps<typeof GeneratedImages>) {
   )
 }
 
-/* O Refazer do quadro some quando a imagem passa a refazer: o foco fica no quadro, e não cai no body. */
+/* The tile's Redo goes away when the image starts redoing: focus stays on the tile and doesn't fall to the body. */
 export const RedoKeepsFocus: Story = {
-  name: "Refazer pelo quadro, com o foco no quadro",
+  name: "Redo from the tile, with focus on the tile",
   render: (args) => <RedoInPlace {...args} />,
   play: async ({ canvas, canvasElement }) => {
-    canvas.getByRole("button", { name: "Refazer imagem 1" }).focus()
+    canvas.getByRole("button", { name: "Redo image 1" }).focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
-      expect(tile(canvasElement, "Imagem 1 de 1, refazendo")).toHaveFocus(),
+      expect(tile(canvasElement, "Image 1 of 1, redoing")).toHaveFocus(),
     )
   },
 }
 
-/* Só da story: o app gera as imagens que os créditos pagam, que entram na fila. */
+/* Story only: the app generates the images the credits can pay for, and they join the queue. */
 function SpendLeftover(args: React.ComponentProps<typeof GeneratedImages>) {
   const [spent, setSpent] = React.useState(false)
   const queued = images
@@ -727,16 +713,19 @@ function SpendLeftover(args: React.ComponentProps<typeof GeneratedImages>) {
   )
 }
 
-/* "Gerar 2 imagens" some quando o bloco passa a gerar: o foco vai ao primeiro quadro. */
+/* "Generate 2 images" goes away when the block starts generating: focus goes to the first tile. */
 export const AffordableKeepsFocus: Story = {
-  name: "Gerar o que os créditos pagam, com o foco no primeiro quadro",
-  args: { affordable: 2, reason: "Este pedido usa 4 créditos e restam 2." },
+  name: "Generate what the credits can pay for, with focus on the first tile",
+  args: {
+    affordable: 2,
+    reason: "This request uses 4 credits and 2 are left.",
+  },
   render: (args) => <SpendLeftover {...args} />,
   play: async ({ canvas, canvasElement }) => {
-    canvas.getByRole("button", { name: "Gerar 2 imagens" }).focus()
+    canvas.getByRole("button", { name: "Generate 2 images" }).focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
-      expect(tile(canvasElement, "Imagem 1 de 2, na fila")).toHaveFocus(),
+      expect(tile(canvasElement, "Image 1 of 2, queued")).toHaveFocus(),
     )
   },
 }

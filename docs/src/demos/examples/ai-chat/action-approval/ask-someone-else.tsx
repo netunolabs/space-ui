@@ -9,8 +9,8 @@ import {
 import { ApprovalRecord } from "@/components/ui/ai-chat/request-record"
 
 const approvers = [
-  { id: "bruno", name: "Bruno Costa", label: "Bruno Costa, gestor de mídia" },
-  { id: "lumi", name: "Lumi Cosméticos", label: "A Lumi Cosméticos, por link" },
+  { id: "bruno", name: "Bruno Costa", label: "Bruno Costa, media manager" },
+  { id: "lumi", name: "Lumi Cosmetics", label: "Lumi Cosmetics, by link" },
 ]
 
 export default function ActionApprovalAskSomeoneElse() {
@@ -35,15 +35,15 @@ export default function ActionApprovalAskSomeoneElse() {
     <div className="w-full max-w-xl">
       <ActionApproval
         status={status}
-        summary="Subir o lance do Remarketing de carrinho"
-        title="Subir o lance máximo do Remarketing de carrinho para R$ 4,50"
+        summary="Raise the Cart remarketing bid"
+        title="Raise the Cart remarketing max bid to $4.50"
         audience={
           waitingFor
-            ? `Pedido enviado para ${waitingFor.name}. Você recebe um aviso quando houver resposta.`
-            : "Vale para os 3 anúncios do conjunto, a partir de agora"
+            ? `Request sent to ${waitingFor.name}. You get a notice when there is an answer.`
+            : "Applies to the 3 ads in the ad set, starting now"
         }
-        approveLabel="Subir o lance"
-        denyLabel="Manter R$ 3,20"
+        approveLabel="Raise the bid"
+        denyLabel="Keep $3.20"
         delegates={approvers.map(({ id, label }) => ({
           id,
           label,
@@ -59,15 +59,15 @@ export default function ActionApprovalAskSomeoneElse() {
         resolution={
           <ApprovalRecord
             status={status === "approved" ? "approved" : "rejected"}
-            action="subir o lance do Remarketing de carrinho"
+            action="raise the Cart remarketing bid"
           />
         }
       >
         <ApprovalFacts
           items={[
-            { label: "Lance hoje", value: "R$ 3,20" },
-            { label: "Proposto", value: "R$ 4,50" },
-            { label: "Gasto a mais", value: "até R$ 90 por dia" },
+            { label: "Bid today", value: "$3.20" },
+            { label: "Proposed", value: "$4.50" },
+            { label: "Extra spend", value: "up to $90 a day" },
           ]}
         />
       </ActionApproval>

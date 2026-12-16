@@ -27,7 +27,7 @@ const flat: Edges = { scrolls: false, above: false, below: false }
 const sameEdges = (a: Edges, b: Edges) =>
   a.scrolls === b.scrolls && a.above === b.above && a.below === b.below
 
-/* Segue o fim enquanto a pessoa está a até 4px dele; rolou para cima, para de seguir. */
+/* Follows the end while the person is within 4px of it; once they scroll up, it stops following. */
 function useScrollEdges(follow: boolean) {
   const [box, setBox] = React.useState<HTMLDivElement | null>(null)
   const [edges, setEdges] = React.useState(flat)
@@ -35,7 +35,7 @@ function useScrollEdges(follow: boolean) {
   const wasPinned = React.useRef(true)
   React.useEffect(() => {
     if (!box) return
-    /* O que chega no mesmo render em que o `follow` desliga ainda é seguido por quem estava no fim. */
+    /* What arrives in the same render in which `follow` turns off is still followed for someone who was at the end. */
     const catchUp = !follow && followed.current && wasPinned.current
     followed.current = follow
     let pinned = true
@@ -51,7 +51,7 @@ function useScrollEdges(follow: boolean) {
       setEdges((prev) => (sameEdges(prev, next) ? prev : next))
       return room - top <= 4
     }
-    /* Um scroll que chega depois de o conteúdo crescer, antes do ResizeObserver, não solta o fim. */
+    /* A scroll that arrives after the content grows, before the ResizeObserver, doesn't release the end. */
     const scrolled = () => {
       const near = read()
       if (box.scrollHeight === height) pinned = near
@@ -85,7 +85,7 @@ const fadeSides: Record<FadeSide, string> = {
   end: "inset-y-0 right-0 w-6 bg-linear-to-l",
 }
 
-/* O esmaecido do lado que transborda, no --background da conversa e do cartão. O pai precisa de `relative`. */
+/* The fade on the side that overflows, over the --background of the conversation and the card. The parent must be `relative`. */
 function DetailFade({ side, shown }: { side: FadeSide; shown: boolean }) {
   return (
     <div
@@ -110,7 +110,7 @@ type DetailBoxScrollProps = {
   children: React.ReactNode
 }
 
-/* Só vira região focável quando rola, como a tabela da prosa: dá para rolar pelo teclado. */
+/* Becomes a focusable region only when it scrolls, like the prose table: the keyboard can scroll it. */
 function DetailBoxScroll({
   size,
   follow,
@@ -147,13 +147,13 @@ function DetailBoxScroll({
 }
 
 type DetailSkeletonProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** O nome para o leitor de tela; "Carregando" por padrão. */
+  /** The name for the screen reader; "Loading" by default. */
   label?: string
-  /** Espera antes de aparecer, para um carregamento rápido não piscar. */
+  /** Wait before appearing, so a fast load doesn't flash. */
   delay?: number
 }
 
-/* Ocupa o lugar desde o começo, mas só aparece depois do atraso: um carregamento rápido não pisca. */
+/* Takes its place from the start but only appears after the delay: a fast load doesn't flash. */
 function DetailSkeleton({
   label,
   delay = 150,
@@ -164,7 +164,7 @@ function DetailSkeleton({
   return (
     <div
       role="status"
-      aria-label={label ?? "Carregando"}
+      aria-label={label ?? "Loading"}
       data-slot="detail-box-skeleton"
       data-visible={visible || undefined}
       className={cn(
@@ -184,14 +184,14 @@ type DetailErrorProps = {
   message?: React.ReactNode
   retryLabel?: string
   onRetry?: () => void
-  /** O botão de tentar de novo, para quem cuida do foco quando ele some. */
+  /** The try again button, for whoever handles focus when it disappears. */
   retryRef?: React.Ref<HTMLButtonElement>
 }
 
-/* A mensagem é alerta e descreve o botão: quem chega nele pelo Tab ouve por que tentar de novo. */
+/* The message is an alert and describes the button: whoever reaches it with Tab hears why to try again. */
 function DetailError({
-  message = "Não deu para carregar os detalhes.",
-  retryLabel = "Tentar de novo",
+  message = "The details couldn't load.",
+  retryLabel = "Try again",
   onRetry,
   retryRef,
 }: DetailErrorProps) {
@@ -223,19 +223,19 @@ function DetailError({
 type DetailBoxStatus = "ready" | "loading" | "error"
 
 type DetailBoxProps = Omit<React.ComponentProps<"div">, "ref"> & {
-  /** Teto da altura: 240px (resumo), 288px (detalhe), 320px (raciocínio) ou 640px (delegação). */
+  /** Maximum height: 240px (summary), 288px (detail), 320px (reasoning) or 640px (delegation). */
   size?: DetailBoxSize
   status?: DetailBoxStatus
-  /** Ao vivo: acompanha o fim enquanto a pessoa não rolar para cima. */
+  /** Live: follows the end until the person scrolls up. */
   follow?: boolean
-  /** Com a linha de 1px do detalhe aninhado, que o esmaecido cobre. */
+  /** With the nested detail's 1px line, which the fade covers. */
   nested?: boolean
-  /** Só rola com linhas que não abrem: o teto sai quando algum passo tem detalhe próprio. */
+  /** Scrolls only with rows that don't open: the limit goes away when a step has its own detail. */
   flatOnly?: boolean
-  /** O nome da região quando rola, como "Comentários lidos". */
+  /** The name of the region when it scrolls, such as "Comments read". */
   label?: string
   loadingLabel?: string
-  /** Espera antes do esqueleto, para um carregamento rápido não piscar. */
+  /** Wait before the skeleton, so a fast load doesn't flash. */
   loadingDelay?: number
   errorMessage?: React.ReactNode
   retryLabel?: string
@@ -248,7 +248,7 @@ function DetailBox({
   follow = false,
   nested = false,
   flatOnly = false,
-  label = "Detalhes",
+  label = "Details",
   loadingLabel,
   loadingDelay,
   errorMessage,
@@ -302,15 +302,15 @@ function DetailBox({
 type DetailItem = {
   label: string
   value: React.ReactNode
-  /** IDs da plataforma, em fonte mono. */
+  /** Platform IDs, in a mono font. */
   mono?: boolean
 }
 
 type DetailListProps = Omit<React.ComponentProps<"dl">, "children"> & {
   items: DetailItem[]
-  /** `small` deixa o valor em 12px, como no recibo. */
+  /** `small` sets the value at 12px, as in the receipt. */
   size?: "default" | "small"
-  /** `false` tira a borda e o fundo, para a lista que já está dentro de um cartão. */
+  /** `false` removes the border and the background, for a list already inside a card. */
   framed?: boolean
 }
 

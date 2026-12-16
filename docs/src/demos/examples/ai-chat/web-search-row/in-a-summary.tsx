@@ -1,15 +1,12 @@
 import { StepsSummary } from "@/components/ui/ai-chat/steps-summary"
 import { WebSearch } from "@/components/ui/ai-chat/web-search"
 
-const queries = [
-  "kit skincare presente corporativo",
-  "brinde de fim de ano para clientes",
-]
+const queries = ["corporate skincare gift kit", "year-end gifts for clients"]
 
 const pages = [
-  "https://marketing.example.com/marketing/brindes-fim-de-ano",
-  "https://negocios.example.com/negocios/presentes-corporativos-2026",
-  "https://financas.example.com/consumo/kits-de-beleza-empresas",
+  "https://marketing.example.com/marketing/year-end-gifts",
+  "https://business.example.com/business/corporate-gifts-2026",
+  "https://finance.example.com/consumer/beauty-kits-for-companies",
 ]
 
 export default function WebSearchInASummary() {
@@ -17,8 +14,8 @@ export default function WebSearchInASummary() {
     <StepsSummary
       className="w-full max-w-xl"
       segments={[
-        { verb: "Pesquisou", object: `${queries.length} termos` },
-        { verb: "Abriu", object: `${pages.length} páginas` },
+        { verb: "Searched", object: `${queries.length} terms` },
+        { verb: "Opened", object: `${pages.length} pages` },
       ]}
     >
       {queries.map((query) => (

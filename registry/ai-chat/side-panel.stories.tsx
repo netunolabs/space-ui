@@ -25,40 +25,40 @@ import {
 } from "./side-panel"
 
 const CAPTION =
-  "Presente pronto e sem correria: o Kit Natal Lumi chega em até 3 dias úteis e já vai embalado. Garanta o seu pelo link da bio, que o estoque é limitado."
+  "A gift that's ready, with no rush: the Lumi Holiday Kit arrives within 3 business days, already wrapped. Get yours through the link in bio, as stock is limited."
 const SHORT_CAPTION =
-  "Presente pronto e sem correria: o Kit Natal Lumi chega em até 3 dias úteis e já vai embalado."
+  "A gift that's ready, with no rush: the Lumi Holiday Kit arrives within 3 business days, already wrapped."
 
 const photo = sampleImages[7]
 
-const community: AgentProfile = { name: "Community manager", hue: "netuno" }
+const community: AgentProfile = { name: "Community manager", hue: "uranus" }
 
 type Look = "closed" | "beside" | "phone" | "folded"
 
-/* O "Abrir" do cartão abre o post ao lado e leva o foco à aba. A conversa abre no topo para mostrar o texto e o cartão. */
+/* The card's "Open" opens the post side by side and focuses its tab. The conversation opens at the top to show the text and the card. */
 function PostTurn() {
   const { show } = useSidePanel()
   return (
     <ConversationColumn
-      label="Conversa com Community manager"
+      label="Conversation with Community manager"
       initialScroll="top"
     >
       <AgentMessage agentName="Community manager">
-        <p>A legenda responde as duas dúvidas dos comentários:</p>
+        <p>The caption answers the two questions from the comments:</p>
         <ScenePostCard onOpen={show} />
       </AgentMessage>
     </ConversationColumn>
   )
 }
 
-/* Fora do `folded`, os botões ficam à vista mesmo com a conversa estreita pelo painel. */
+/* Outside `folded`, the buttons stay in view even when the panel narrows the conversation. */
 function Header({ look }: { look: Look }) {
   if (look === "folded")
     return (
       <AgentHeader
         agent={community}
         folded
-        title="Legendas de Natal"
+        title="Holiday captions"
         onNewConversation={fn()}
       />
     )
@@ -69,7 +69,7 @@ function Header({ look }: { look: Look }) {
         folded={false}
         leading={
           <IconAction
-            label="Mostrar a barra lateral"
+            label="Show the sidebar"
             icon={IconLayoutSidebar}
             side="bottom"
             iconClassName="size-[18px] text-muted-foreground"
@@ -81,7 +81,7 @@ function Header({ look }: { look: Look }) {
     <AgentHeader
       agent={community}
       folded={false}
-      title="Legendas de Natal"
+      title="Holiday captions"
       onNewConversation={fn()}
       onOpenHistory={look === "closed" ? fn() : undefined}
     />
@@ -108,13 +108,13 @@ function panelItems(phone: boolean): SidePanelItem[] {
   return [
     {
       value: "post",
-      label: phone ? "Post" : "Post do Kit Natal",
+      label: phone ? "Post" : "Holiday Kit post",
       icon: IconPhoto,
       content: (
         <>
           <img
             src={photo.src}
-            alt="Foto 1 de 4 do carrossel do Kit Natal"
+            alt="Slide 1 of 4 in the Holiday Kit carousel"
             className={cn(
               "aspect-4/5 w-full justify-self-center rounded-[10px] object-cover",
               phone ? "max-w-70" : "max-w-55",
@@ -124,19 +124,19 @@ function panelItems(phone: boolean): SidePanelItem[] {
           <p className="leading-5">{phone ? SHORT_CAPTION : CAPTION}</p>
           <p className="leading-5 text-status-info-text">
             {phone
-              ? "#KitNatal #PresenteDeNatal"
-              : "#KitNatal #PresenteDeNatal #LumiCosméticos"}
+              ? "#HolidayKit #HolidayGift"
+              : "#HolidayKit #HolidayGift #LumiCosmetics"}
           </p>
         </>
       ),
     },
     {
       value: "metrics",
-      label: "Métricas",
+      label: "Metrics",
       icon: IconChartBar,
       content: (
         <p className="text-muted-foreground">
-          Alcance de {formatCompact(12400)} contas
+          Reach of {formatCompact(12400)} accounts
         </p>
       ),
     },
@@ -154,7 +154,7 @@ type FrameProps = Omit<Partial<SidePanelLayoutProps>, "children"> & {
   items?: SidePanelItem[]
 }
 
-/* O `panel` do `ChatScreen` monta o `SidePanelLayout` e liga o botão do `AgentHeader`. Sem largura, o quadro ocupa a página. */
+/* The `panel` of `ChatScreen` mounts the `SidePanelLayout` and wires the `AgentHeader` button. Without a width, the frame fills the page. */
 function Frame({
   look = "beside",
   width,
@@ -180,9 +180,9 @@ function Frame({
           look === "phone"
             ? undefined
             : sceneComposer({
-                label: "Mensagem para o Community manager",
-                placeholder: "Peça algo ao Community manager…",
-                agentName: "o Community manager",
+                label: "Message to the Community manager",
+                placeholder: "Ask the Community manager for something…",
+                agentName: "Community manager",
               })
         }
         panel={<SidePanel items={items ?? panelItems(look === "phone")} />}
@@ -200,16 +200,15 @@ function Frame({
   )
 }
 
-/* Fechado, o painel fica com largura zero e `inert`, fora da árvore de acessibilidade. */
+/* When closed, the panel has zero width and `inert`, out of the accessibility tree. */
 const aside = () => {
   const element = screen.queryByRole("complementary", {
-    name: "Painel lateral",
+    name: "Side panel",
   })
   return element?.closest("[inert]") ? null : element
 }
-const toggle = () => screen.getByRole("button", { name: "Painel lateral" })
-const handle = () =>
-  screen.getByRole("separator", { name: "Largura do painel lateral" })
+const toggle = () => screen.getByRole("button", { name: "Side panel" })
+const handle = () => screen.getByRole("separator", { name: "Side panel width" })
 const tab = (name: string) => screen.getByRole("tab", { name })
 const layoutRoot = () =>
   document.querySelector<HTMLElement>("[data-slot=side-panel-layout]")
@@ -222,7 +221,7 @@ const widthMotion = () =>
     (t) => (t as CSSTransition).transitionProperty === "flex-basis",
   )
 
-/* A transição de largura dura 200 ms; a medida e a captura esperam ela parar. */
+/* The width transition takes 200 ms; the measurement and the shot wait for it to stop. */
 const settled = async (element: Element | null, expected: number) => {
   await waitFor(() => expect(transitions()).toHaveLength(0))
   await waitFor(() => expect(width(element)).toBe(expected))
@@ -230,12 +229,12 @@ const settled = async (element: Element | null, expected: number) => {
 
 async function openFromPost() {
   await userEvent.click(
-    screen.getByRole("button", { name: "Abrir o post no painel" }),
+    screen.getByRole("button", { name: "Open the post in the panel" }),
   )
 }
 
 const meta = {
-  title: "AI Chat/Tela/Painel lateral",
+  title: "AI Chat/Screen/Side panel",
   component: SidePanelLayout,
   tags: ["autodocs"],
   args: { children: null },
@@ -244,9 +243,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Fechado, a conversa ocupa tudo; o botão do topo abre e fecha, e a largura anima 200 ms. */
+/* Closed, the conversation takes everything; the button at the top opens and closes, and the width animates for 200 ms. */
 export const Closed: Story = {
-  name: "Fechado",
+  name: "Closed",
   render: () => <Frame look="closed" width={1040} height={400} />,
   play: async () => {
     await expect(aside()).toBeNull()
@@ -265,9 +264,9 @@ export const Closed: Story = {
   },
 }
 
-/* Metade da largura; setas andam 16 px e Esc fecha. Como no protótipo, o botão do topo fica pressionado e o X do painel fecha. */
+/* Half the width; arrows move 16 px and Esc closes. The button at the top stays pressed and the panel's X closes. */
 export const OpenBeside: Story = {
-  name: "Aberto ao lado (50%)",
+  name: "Open side by side (50%)",
   render: () => <Frame width={960} height={480} defaultOpen />,
   play: async () => {
     const panel = aside()
@@ -276,21 +275,21 @@ export const OpenBeside: Story = {
     await expect(toggle()).toHaveAttribute("aria-pressed", "true")
     await expect(toggle().closest("[data-slot=agent-header]")).not.toBeNull()
     await expect(
-      screen.getByRole("button", { name: "Fechar painel" }),
+      screen.getByRole("button", { name: "Close panel" }),
     ).toBeVisible()
     await expect(handle()).toHaveAttribute(
       "aria-valuetext",
-      "Painel com 50% da largura",
+      "Panel at 50% of the width",
     )
     handle().focus()
     await userEvent.keyboard("{ArrowLeft}")
     await settled(panel, 496)
     await userEvent.keyboard("{ArrowRight}")
     await settled(panel, 480)
-    await userEvent.click(tab("Métricas"))
-    await expect(tab("Métricas")).toHaveAttribute("aria-selected", "true")
+    await userEvent.click(tab("Metrics"))
+    await expect(tab("Metrics")).toHaveAttribute("aria-selected", "true")
     await userEvent.keyboard("{ArrowLeft}")
-    await expect(tab("Post do Kit Natal")).toHaveAttribute(
+    await expect(tab("Holiday Kit post")).toHaveAttribute(
       "aria-selected",
       "true",
     )
@@ -299,15 +298,15 @@ export const OpenBeside: Story = {
     await expect(toggle()).toHaveFocus()
     await openFromPost()
     await waitFor(() => expect(aside()).toBeVisible())
-    await waitFor(() => expect(tab("Post do Kit Natal")).toHaveFocus())
+    await waitFor(() => expect(tab("Holiday Kit post")).toHaveFocus())
     await settled(aside(), 480)
-    tab("Post do Kit Natal").blur()
+    tab("Holiday Kit post").blur()
   },
 }
 
-/* Home vai ao mínimo de 320 px e End ao máximo; arrastar muda a largura e a linha acende sob o ponteiro. */
+/* Home goes to the 320 px minimum and End to the maximum; dragging changes the width and the line lights up under the pointer. */
 export const Resizing: Story = {
-  name: "Redimensionando",
+  name: "Resizing",
   render: () => <Frame width={720} height={300} defaultOpen />,
   play: async () => {
     const panel = aside()
@@ -317,7 +316,7 @@ export const Resizing: Story = {
     await settled(panel, 320)
     await expect(handle()).toHaveAttribute(
       "aria-valuetext",
-      "Painel com 44% da largura",
+      "Panel at 44% of the width",
     )
     await userEvent.keyboard("{End}")
     await settled(panel, 400)
@@ -345,9 +344,9 @@ export const Resizing: Story = {
 
 const content = () =>
   document.querySelector<HTMLElement>("aside[data-slot=side-panel]")
-const closeButton = () => screen.getByRole("button", { name: "Fechar painel" })
+const closeButton = () => screen.getByRole("button", { name: "Close panel" })
 
-/* O conteúdo tem a largura do painel, sem rolagem de lado: o X e o fim das linhas ficam à vista. */
+/* The content has the panel's width, with no sideways scroll: the X and the line ends stay in view. */
 async function fitsPanel() {
   const box = content()?.parentElement ?? null
   await expect(width(content())).toBe(width(box))
@@ -357,22 +356,22 @@ async function fitsPanel() {
   )
 }
 
-/* Num layout de 560 px a conversa fica com 320 px, e o painel com o resto: o conteúdo segue o painel. */
+/* In a 560 px layout the conversation gets 320 px and the panel the rest: the content follows the panel. */
 export const NarrowLayout: Story = {
-  name: "Layout estreito",
+  name: "Narrow layout",
   render: () => <Frame width={560} height={360} />,
   play: async () => {
     await openFromPost()
-    await waitFor(() => expect(tab("Post do Kit Natal")).toHaveFocus())
+    await waitFor(() => expect(tab("Holiday Kit post")).toHaveFocus())
     await settled(aside(), 240)
     await fitsPanel()
-    tab("Post do Kit Natal").blur()
+    tab("Holiday Kit post").blur()
   },
 }
 
-/* Com `minSize` de 240 px, Home leva o painel a 240 px; fechando, o conteúdo guarda a largura e a borda o corta. */
+/* With a 240 px `minSize`, Home takes the panel to 240 px; closing, the content keeps its width and the edge clips it. */
 export const SmallMinSize: Story = {
-  name: "minSize pequeno",
+  name: "Small minSize",
   render: () => <Frame width={960} height={360} defaultOpen minSize="240px" />,
   play: async () => {
     handle().focus()
@@ -394,15 +393,15 @@ export const SmallMinSize: Story = {
   },
 }
 
-/* Num celular de 360 px, "auto" vira gaveta pela direita, com o fundo escurecido; Esc fecha. */
+/* On a 360 px phone, "auto" becomes a drawer from the right, with a dimmed background; Esc closes. */
 export const MobileDrawer: Story = {
-  name: "Gaveta no celular",
+  name: "Drawer on a phone",
   parameters: {
     layout: "fullscreen",
     viewport: {
       options: {
         phone: {
-          name: "Celular",
+          name: "Phone",
           styles: { width: "360px", height: "560px" },
           type: "mobile",
         },
@@ -412,7 +411,7 @@ export const MobileDrawer: Story = {
   globals: { viewport: { value: "phone", isRotated: false } },
   render: () => <Frame look="phone" defaultOpen presentation="auto" />,
   play: async () => {
-    const drawer = await screen.findByRole("dialog", { name: "Painel lateral" })
+    const drawer = await screen.findByRole("dialog", { name: "Side panel" })
     await expect(layoutRoot()).toHaveAttribute("data-presentation", "drawer")
     await expect(drawer).toHaveAttribute("data-slot", "side-panel")
     await waitFor(() => expect(drawer).toBeVisible())
@@ -420,14 +419,14 @@ export const MobileDrawer: Story = {
     await expect(getComputedStyle(backdrop as Element).backgroundColor).toMatch(
       /^rgba\((0|10), (0|10), (0|10), 0\.(3|55)\)$/,
     )
-    await userEvent.click(tab("Métricas"))
-    await expect(screen.getByText("Alcance de 12,4 mil contas")).toBeVisible()
+    await userEvent.click(tab("Metrics"))
+    await expect(screen.getByText("Reach of 12.4K accounts")).toBeVisible()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await waitFor(() => expect(toggle()).toHaveFocus())
     await userEvent.click(toggle())
     const reopened = await screen.findByRole("dialog", {
-      name: "Painel lateral",
+      name: "Side panel",
     })
     await expect(toggle()).toHaveAttribute("aria-controls", reopened.id)
     await waitFor(() => expect(document.getAnimations()).toHaveLength(0))
@@ -443,14 +442,14 @@ export const MobileDrawer: Story = {
   },
 }
 
-/* Sem nada aberto, o painel mostra só o título, o X e um vazio tracejado; sem abas, abrir leva o foco ao X. */
+/* With nothing open, the panel shows only the title, the X and a dashed empty state; without tabs, opening focuses the X. */
 export const Empty: Story = {
-  name: "Vazio",
+  name: "Empty",
   render: () => <Frame width={720} height={300} defaultOpen items={[]} />,
   play: async () => {
     await expect(aside()).toBeVisible()
-    await expect(screen.getByText("Nada aberto aqui")).toBeVisible()
-    const close = () => screen.getByRole("button", { name: "Fechar painel" })
+    await expect(screen.getByText("Nothing open here")).toBeVisible()
+    const close = () => screen.getByRole("button", { name: "Close panel" })
     await userEvent.click(close())
     await waitFor(() => expect(aside()).toBeNull())
     await expect(toggle()).toHaveFocus()
@@ -470,9 +469,9 @@ export const Empty: Story = {
   },
 }
 
-/* Com movimento reduzido (o `data-motion` do app ou a preferência do sistema), abrir e fechar não anima a largura. */
+/* With reduced motion (the app's `data-motion` or the system preference), opening and closing don't animate the width. */
 export const ReducedMotion: Story = {
-  name: "Sem animação com movimento reduzido",
+  name: "No animation with reduced motion",
   render: () => (
     <div data-motion="reduce">
       <Frame width={720} height={300} />
@@ -490,9 +489,9 @@ export const ReducedMotion: Story = {
   },
 }
 
-/* Girar o tablet troca a gaveta pelo painel ao lado: o rascunho do composer continua lá. */
+/* Rotating the tablet swaps the drawer for the panel side by side: the composer draft is still there. */
 export const SwitchPresentation: Story = {
-  name: "Troca entre gaveta e ao lado sem perder o rascunho",
+  name: "Switches between drawer and side by side without losing the draft",
   render: function Render() {
     const [drawer, setDrawer] = React.useState(false)
     return (
@@ -502,7 +501,7 @@ export const SwitchPresentation: Story = {
           size="compact"
           onClick={() => setDrawer(!drawer)}
         >
-          {drawer ? "Mostrar ao lado" : "Mostrar como gaveta"}
+          {drawer ? "Show side by side" : "Show as a drawer"}
         </Button>
         <Frame
           width={720}
@@ -514,47 +513,47 @@ export const SwitchPresentation: Story = {
   },
   play: async () => {
     const draft = screen.getByRole("textbox", {
-      name: "Mensagem para o Community manager",
+      name: "Message to the Community manager",
     })
-    await userEvent.type(draft, "Rascunho da resposta")
+    await userEvent.type(draft, "Draft of the answer")
     await userEvent.click(
-      screen.getByRole("button", { name: "Mostrar como gaveta" }),
+      screen.getByRole("button", { name: "Show as a drawer" }),
     )
     await expect(layoutRoot()).toHaveAttribute("data-presentation", "drawer")
     await expect(
       screen.getByRole("textbox", {
-        name: "Mensagem para o Community manager",
+        name: "Message to the Community manager",
       }),
     ).toBe(draft)
     await userEvent.click(toggle())
-    const sheet = await screen.findByRole("dialog", { name: "Painel lateral" })
+    const sheet = await screen.findByRole("dialog", { name: "Side panel" })
     await expect(width(sheet)).toBe(420)
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await userEvent.click(
-      screen.getByRole("button", { name: "Mostrar ao lado" }),
+      screen.getByRole("button", { name: "Show side by side" }),
     )
     await expect(layoutRoot()).toHaveAttribute("data-presentation", "inline")
     await expect(
       screen.getByRole("textbox", {
-        name: "Mensagem para o Community manager",
+        name: "Message to the Community manager",
       }),
     ).toBe(draft)
-    await expect(draft).toHaveValue("Rascunho da resposta")
+    await expect(draft).toHaveValue("Draft of the answer")
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-const more = () => screen.getByRole("button", { name: "Mais opções" })
+const more = () => screen.getByRole("button", { name: "More options" })
 
 async function panelItem() {
   await userEvent.click(more())
-  return screen.findByRole("menuitemcheckbox", { name: "Painel lateral" })
+  return screen.findByRole("menuitemcheckbox", { name: "Side panel" })
 }
 
-/* Dobrado, o botão do painel vira item marcável do ⋯, e o ⋯ recebe o foco quando o painel ou a gaveta fecham. */
+/* Folded, the panel button becomes a checkable item in ⋯, and ⋯ gets the focus when the panel or drawer closes. */
 export const FoldedHeader: Story = {
-  name: "Topo dobrado abre pelo menu ⋯",
+  name: "Folded header opens from the ⋯ menu",
   render: function Render() {
     const [drawer, setDrawer] = React.useState(false)
     return (
@@ -564,7 +563,7 @@ export const FoldedHeader: Story = {
           size="compact"
           onClick={() => setDrawer(!drawer)}
         >
-          {drawer ? "Mostrar ao lado" : "Mostrar como gaveta"}
+          {drawer ? "Show side by side" : "Show as a drawer"}
         </Button>
         <Frame
           look="folded"
@@ -580,7 +579,7 @@ export const FoldedHeader: Story = {
       document.querySelector("[data-slot=agent-header]"),
     ).toHaveAttribute("data-folded")
     await expect(
-      screen.queryByRole("button", { name: "Painel lateral" }),
+      screen.queryByRole("button", { name: "Side panel" }),
     ).toBeNull()
     const closed = await panelItem()
     await expect(closed).toHaveAttribute("aria-checked", "false")
@@ -588,7 +587,7 @@ export const FoldedHeader: Story = {
     await waitFor(() => expect(aside()).toBeVisible())
     await expect(onOpenChange).toHaveBeenLastCalledWith(true)
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
-    await userEvent.click(screen.getByRole("button", { name: "Fechar painel" }))
+    await userEvent.click(screen.getByRole("button", { name: "Close panel" }))
     await waitFor(() => expect(aside()).toBeNull())
     await expect(more()).toHaveFocus()
     await userEvent.click(await panelItem())
@@ -599,10 +598,10 @@ export const FoldedHeader: Story = {
     await waitFor(() => expect(aside()).toBeNull())
     await expect(onOpenChange).toHaveBeenLastCalledWith(false)
     await userEvent.click(
-      screen.getByRole("button", { name: "Mostrar como gaveta" }),
+      screen.getByRole("button", { name: "Show as a drawer" }),
     )
     await userEvent.click(await panelItem())
-    const sheet = await screen.findByRole("dialog", { name: "Painel lateral" })
+    const sheet = await screen.findByRole("dialog", { name: "Side panel" })
     await waitFor(() => expect(sheet).toBeVisible())
     await waitFor(() =>
       expect(sheet.contains(document.activeElement)).toBe(true),
@@ -616,9 +615,9 @@ export const FoldedHeader: Story = {
 
 const ownToggle = React.createRef<HTMLButtonElement>()
 
-/* Num topo próprio, o ref de quem usa recebe o botão, e fechar pelo X ainda devolve o foco a ele. */
+/* In a custom header, the consumer's ref gets the button, and closing with the X still returns the focus to it. */
 export const ToggleWithRef: Story = {
-  name: "Botão num topo próprio, com ref",
+  name: "Button in a custom header, with a ref",
   render: () => (
     <div className="flex h-[300px] w-[720px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
       <SidePanelLayout
@@ -634,7 +633,7 @@ export const ToggleWithRef: Story = {
   ),
   play: async () => {
     await expect(ownToggle.current).toBe(toggle())
-    await userEvent.click(screen.getByRole("button", { name: "Fechar painel" }))
+    await userEvent.click(screen.getByRole("button", { name: "Close panel" }))
     await waitFor(() => expect(aside()).toBeNull())
     await expect(toggle()).toHaveFocus()
     toggle().blur()
@@ -650,10 +649,10 @@ function TabButtons({ onPick }: { onPick: (tab: string) => void }) {
   return (
     <div className="flex gap-2 p-3">
       <Button variant="raised" onClick={() => openAt("metrics")}>
-        Ver as métricas
+        View the metrics
       </Button>
       <Button variant="raised" onClick={() => openAt("post")}>
-        Ver o post
+        View the post
       </Button>
     </div>
   )
@@ -681,9 +680,9 @@ function ControlledTabs() {
 
 let consoleWarn: ReturnType<typeof spyOn> | undefined
 
-/* A aba controlada não leva `defaultValue` junto, e o `show()` com o painel aberto foca a aba que acabou de ser escolhida. */
+/* The controlled tab takes no `defaultValue`, and `show()` with the panel open focuses the tab that was just chosen. */
 export const ControlledTab: Story = {
-  name: "Aba controlada aberta pelo show()",
+  name: "Controlled tab opened by show()",
   render: () => <ControlledTabs />,
   beforeEach: () => {
     consoleWarn = spyOn(console, "warn")
@@ -691,13 +690,13 @@ export const ControlledTab: Story = {
   },
   play: async () => {
     await userEvent.click(
-      screen.getByRole("button", { name: "Ver as métricas" }),
+      screen.getByRole("button", { name: "View the metrics" }),
     )
     await waitFor(() => expect(aside()).not.toBeNull())
-    await waitFor(() => expect(tab("Métricas")).toHaveFocus())
-    await userEvent.click(screen.getByRole("button", { name: "Ver o post" }))
-    await waitFor(() => expect(tab("Post do Kit Natal")).toHaveFocus())
-    await expect(tab("Post do Kit Natal")).toHaveAttribute(
+    await waitFor(() => expect(tab("Metrics")).toHaveFocus())
+    await userEvent.click(screen.getByRole("button", { name: "View the post" }))
+    await waitFor(() => expect(tab("Holiday Kit post")).toHaveFocus())
+    await expect(tab("Holiday Kit post")).toHaveAttribute(
       "aria-selected",
       "true",
     )
@@ -705,6 +704,6 @@ export const ControlledTab: Story = {
       String(message).includes("`value` and `defaultValue`"),
     )
     await expect(doubled).toHaveLength(0)
-    tab("Post do Kit Natal").blur()
+    tab("Holiday Kit post").blur()
   },
 }

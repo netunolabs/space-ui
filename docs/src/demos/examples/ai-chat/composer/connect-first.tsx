@@ -18,13 +18,13 @@ export default function ComposerConnectFirst() {
     <Composer
       className="w-full max-w-xl"
       apiRef={composer}
-      label="Mensagem para Vídeos no TikTok"
+      label="Message to TikTok videos"
       shortcut={null}
       disabled={!connected}
       placeholder={
         connected
-          ? "Peça um roteiro ou uma ideia de vídeo"
-          : "Conecte o TikTok para conversar com este agente"
+          ? "Ask for a script or a video idea"
+          : "Connect TikTok to chat with this agent"
       }
       value={idea}
       onValueChange={setIdea}
@@ -42,7 +42,7 @@ export default function ComposerConnectFirst() {
             onClick={() => setConnected(true)}
           >
             <IconBrandTiktok aria-hidden="true" />
-            Conectar o TikTok
+            Connect TikTok
           </Button>
         )
       }

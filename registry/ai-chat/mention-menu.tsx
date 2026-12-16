@@ -33,16 +33,16 @@ import { StatusDot, type StatusTone } from "./status-dot"
 
 type MentionItem = {
   value: string
-  /** O nome mostrado, buscado e inserido depois do gatilho. */
+  /** The name shown, searched and inserted after the trigger. */
   label: string
-  /** Ao lado do nome, apagado: "ativa · R$ 1.200/dia", "qui, 3 dez". */
+  /** Next to the name, faint: "active · $1,200/day", "Thu, Dec 3". */
   context?: string
-  /** O tipo no título da linha: "Campanha" vira "Campanha: Natal 2026". */
+  /** The type in the row's title: "Campaign" becomes "Campaign: Holiday 2026". */
   kind?: string
   icon?: Icon
-  /** O ponto no canto do ícone, como o estado de uma campanha. */
+  /** The dot in the corner of the icon, such as a campaign's state. */
   status?: StatusTone
-  /** A miniatura de um post ou criativo, no lugar do ícone. */
+  /** The thumbnail of a post or creative, in place of the icon. */
   image?: string
   avatar?: "agent" | "person"
   hue?: AgentHue
@@ -55,20 +55,20 @@ type MentionGroup = { id: string; label: string; items: MentionItem[] }
 type MentionSearchStatus = "idle" | "loading" | "error"
 
 type MentionMenuProps = {
-  /** O resultado da busca de quem chama para o texto depois do @. */
+  /** The result of the caller's search for the text after the @. */
   groups?: MentionGroup[]
-  /** Os comandos do /, filtrados aqui pelo que se digita. */
+  /** The / commands, filtered here by what is typed. */
   commands?: MentionItem[]
   status?: MentionSearchStatus
-  /** O que aparece com o @ sozinho, antes de digitar. */
+  /** What shows with the @ alone, before typing. */
   hint?: string
   onQueryChange?: (query: string, details: { trigger: string }) => void
-  /** A menção entra no campo como texto; a pílula (`MentionPill`) é da mensagem enviada, que um textarea não desenha. */
+  /** The mention enters the field as text; the pill (`MentionPill`) is for the sent message, since a textarea can't draw it. */
   onSelect?: (item: MentionItem, details: TriggerMenuSelectDetails) => void
   onRetry?: () => void
-  /** Liga o menu a um campo próprio, como o editor do Composer (`textFieldAdapter`); sem ele, use `MentionMenuInput`. */
+  /** Connects the menu to a field of your own, such as the Composer editor (`textFieldAdapter`); without it, use `MentionMenuInput`. */
   editor?: TextEditorAdapter
-  /** A caixa do composer: o menu abre acima dela, da mesma largura. */
+  /** The composer box: the menu opens above it, at the same width. */
   anchor?: Element | null
   className?: string
   children: React.ReactNode
@@ -78,7 +78,7 @@ const NO_ITEMS: MentionItem[] = []
 const NO_GROUPS: MentionGroup[] = []
 const RETRY = "__mention-menu-retry"
 
-/* O ui-sdk sempre põe um espaço depois do nome; com um já no cursor, ficariam dois (vercel-labs/ui#2278). */
+/* ui-sdk always adds a space after the name; with one already at the cursor, there would be two (vercel-labs/ui#2278). */
 const spacedInsert =
   (
     field: () => Element | null | undefined,
@@ -92,7 +92,7 @@ const spacedInsert =
     return `${match.trigger}${item.label}${/\s/.test(next) ? "" : " "}`
   }
 
-/* Sem `commands`, a barra fica como texto: abrir mostraria só a dica das menções. */
+/* Without `commands`, the slash stays as text: opening would show only the mentions hint. */
 function useTriggers(editor: TextEditorAdapter | undefined, slash: boolean) {
   return React.useMemo(() => {
     const insert = editor?.tokens
@@ -151,7 +151,7 @@ function MentionRow({ item, prefix }: { item: MentionItem; prefix: string }) {
         {prefix}
         {item.label}
       </span>
-      {/* O espaço separa o nome do contexto no texto da opção: sem ele, os dois spans se colam. */}{" "}
+      {/* The space separates the name from the context in the option text: without it, the two spans run together. */}{" "}
       {item.context && (
         <span className="min-w-0 flex-1 truncate text-xs font-normal text-faint-foreground group-data-highlighted/mention:text-muted-foreground">
           {item.context}
@@ -193,12 +193,12 @@ function ErrorText() {
   return (
     <>
       <IconBox icon={IconAlertCircle} tone="inherit" />
-      Não deu para buscar.
+      The search failed.
     </>
   )
 }
 
-/* O "Tentar de novo" é uma opção da lista: o foco fica no campo, e Enter ou Tab o acionam. */
+/* "Try again" is an option of the list: focus stays in the field, and Enter or Tab triggers it. */
 function RetryLine({ onRetry }: { onRetry: () => void }) {
   return (
     <TriggerMenuGroup
@@ -209,7 +209,7 @@ function RetryLine({ onRetry }: { onRetry: () => void }) {
       </TriggerMenuGroupLabel>
       <TriggerMenuItem
         value={RETRY}
-        label="Tentar de novo"
+        label="Try again"
         onSelect={(_, details) => {
           details.preventDefault()
           onRetry()
@@ -219,7 +219,7 @@ function RetryLine({ onRetry }: { onRetry: () => void }) {
           "ml-1 cursor-default font-medium data-highlighted:decoration-current",
         )}
       >
-        Tentar de novo
+        Try again
       </TriggerMenuItem>
     </TriggerMenuGroup>
   )
@@ -232,7 +232,7 @@ function EmptyLine({ state, status, hint }: EmptyLineProps) {
         <IconBox tone="inherit">
           <Spinner />
         </IconBox>
-        Buscando…
+        Searching…
       </p>
     )
   if (status === "error")
@@ -244,18 +244,18 @@ function EmptyLine({ state, status, hint }: EmptyLineProps) {
   if (!state.empty) return null
   return (
     <p className={stateClass}>
-      {state.query ? `Nada encontrado para “${state.query}”` : hint}
+      {state.query ? `Nothing found for “${state.query}”` : hint}
     </p>
   )
 }
 
-/* O vazio já é uma região polite; com o erro, a lista só tem o retry e não é um resultado. */
+/* The empty state is already a polite region; with the error, the list only has the retry, which is not a result. */
 function spoken(retryable: boolean) {
   return (state: TriggerMenuStatusState) => {
     if (state.status === "error")
-      return retryable ? "Não deu para buscar. Enter tenta de novo." : ""
+      return retryable ? "The search failed. Enter tries again." : ""
     return state.count > 0
-      ? `${formatCount(state.count, "resultado", "resultados")}. Use as setas e Enter para escolher.`
+      ? `${formatCount(state.count, "result", "results")}. Use the arrow keys and Enter to choose.`
       : ""
   }
 }
@@ -274,7 +274,7 @@ function ListBody({
   onRetry?: () => void
 }) {
   if (trigger === "/")
-    return <Group label="Comandos" items={commands} prefix="/" />
+    return <Group label="Commands" items={commands} prefix="/" />
   if (status === "error")
     return onRetry ? <RetryLine onRetry={onRetry} /> : null
   return groups.map((group) => (
@@ -282,13 +282,13 @@ function ListBody({
   ))
 }
 
-/* O foco fica no campo, que segue textbox (o ARIA só aceita combobox num input): o destaque vai por
-   aria-controls e aria-activedescendant, e Enter ou Tab inserem. */
+/* Focus stays in the field, still a textbox (ARIA only allows combobox on an input): the highlight goes
+   through aria-activedescendant, and Enter or Tab insert. */
 function MentionMenu({
   groups = NO_GROUPS,
   commands = NO_ITEMS,
   status = "idle",
-  hint = "Digite para buscar campanhas, posts, arquivos, agentes e pessoas",
+  hint = "Type to search campaigns, posts, files, agents and people",
   onQueryChange,
   onSelect,
   onRetry,
@@ -299,11 +299,11 @@ function MentionMenu({
 }: MentionMenuProps) {
   const { announce, region } = useAnnouncer()
   const [controller] = React.useState(createTriggerMenuController)
-  /* O `status` é da busca do @: os comandos do / são locais e não herdam o erro nem a espera. */
+  /* The `status` belongs to the @ search: the / commands are local and don't inherit the error or the wait. */
   const [trigger, setTrigger] = React.useState<string | null>(null)
   const search = trigger === "/" ? "idle" : status
   const triggers = useTriggers(editor, commands.length > 0)
-  /* Escolher uma opção sempre fecha o menu: depois do retry, ele reabre na mesma busca. */
+  /* Choosing an option always closes the menu: after the retry, it reopens on the same search. */
   const retry = onRetry
     ? () => {
         onRetry()
@@ -322,13 +322,13 @@ function MentionMenu({
       onQueryChange={(next, details) =>
         onQueryChange?.(next, { trigger: details.trigger })
       }
-      /* Um texto inserido por código num campo não é lido: a região diz o que entrou. */
+      /* Text that code inserts into a field is not read: the region says what went in. */
       onSelect={(value, details) => {
         const command = details.trigger === "/"
         const pool = command ? commands : groups.flatMap((group) => group.items)
         const item = pool.find((entry) => entry.value === value)
         if (!item) return
-        announce(`Inserido: ${command ? "/" : ""}${item.label}`)
+        announce(`Inserted: ${command ? "/" : ""}${item.label}`)
         onSelect?.(item, details)
       }}
     >
@@ -353,7 +353,7 @@ function MentionMenu({
           {(state) => <EmptyLine state={state} status={search} hint={hint} />}
         </TriggerMenuEmpty>
         <TriggerMenuList
-          aria-label="Sugestões"
+          aria-label="Suggestions"
           tabIndex={0}
           onMouseDown={(event) => event.preventDefault()}
           className="max-h-60 scroll-py-1 overflow-y-auto p-1 transition-opacity empty:hidden aria-busy:opacity-60 reduced-motion:transition-none"

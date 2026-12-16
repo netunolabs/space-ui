@@ -26,25 +26,24 @@ import { textLink } from "./chat-prose"
 import { Composer, type ComposerApi } from "./composer"
 import { WorkRow } from "./work-row"
 
-const budget: DelegatedAgent = { name: "Controle de verba", hue: "nebulosa" }
-const paidMedia: DelegatedAgent = { name: "Mídia paga", hue: "mare" }
-const reports: DelegatedAgent = { name: "Relatórios", hue: "saturno" }
+const budget: DelegatedAgent = { name: "Budget control", hue: "nebula" }
+const paidMedia: DelegatedAgent = { name: "Paid media", hue: "tide" }
+const reports: DelegatedAgent = { name: "Reports", hue: "saturn" }
 
 const profiles: Record<string, AgentProfile> = {
   [budget.name]: {
     ...budget,
     description:
-      "Cuida do limite de gasto de cada conta e diz se um aumento de verba cabe no mês.",
-    can: ["Conferir o limite do mês", "Somar o gasto previsto"],
-    cannot: ["Mexer nas campanhas"],
-    autonomy: "Só responde; não muda nada sozinho",
+      "Watches each account's spend limit and says whether a budget increase fits the month.",
+    can: ["Check the monthly limit", "Add up the planned spend"],
+    cannot: ["Change the campaigns"],
+    autonomy: "Only answers; never changes anything on its own",
   },
   [paidMedia.name]: {
     ...paidMedia,
-    description:
-      "Monta e acompanha as campanhas de anúncios no Meta Ads e no Google Ads.",
-    can: ["Criar conjuntos de anúncios", "Ajustar a verba diária"],
-    autonomy: "Pede aprovação antes de gastar",
+    description: "Sets up and tracks ad campaigns on Meta Ads and Google Ads.",
+    can: ["Create ad sets", "Adjust the daily budget"],
+    autonomy: "Asks for approval before spending",
   },
 }
 
@@ -52,13 +51,13 @@ const now = new Date("2026-12-10T14:00:00")
 const secondsAgo = (seconds: number) => new Date(now.getTime() - seconds * 1000)
 
 const answer =
-  "Cabe. Com mais R$ 400/dia até 31 dez, dezembro fecha em R$ 27.300,00, 91% do limite de R$ 30.000,00."
+  "It fits. With $400/day more until Dec 31, December closes at $27,300.00, 91% of the $30,000.00 limit."
 
 const meta = {
-  title: "AI Chat/Trabalho/Delegação entre agentes",
+  title: "AI Chat/Work/Delegation between agents",
   component: AgentDelegation,
   tags: ["autodocs"],
-  args: { agent: budget, task: "verificar o limite", now },
+  args: { agent: budget, task: "check the limit", now },
   argTypes: {
     status: {
       control: "inline-radio",
@@ -87,14 +86,14 @@ function BudgetSteps({ live = false }: { live?: boolean }) {
     <>
       <WorkRow
         icon={IconCoin}
-        verb="Consultou"
-        object="o limite de dezembro"
+        verb="Checked"
+        object="the December limit"
         duration={2}
       />
       <WorkRow
         icon={IconCoin}
-        verb={{ running: "Somando", done: "Somou" }}
-        object="o gasto previsto até 31 dez"
+        verb={{ running: "Adding up", done: "Added up" }}
+        object="the planned spend until Dec 31"
         status={live ? "running" : "done"}
         startedAt={secondsAgo(20)}
         duration={11}
@@ -104,7 +103,7 @@ function BudgetSteps({ live = false }: { live?: boolean }) {
   )
 }
 
-/* Chama e, quando o outro agente começa, a linha abre sozinha. */
+/* Calls and, when the other agent starts, the row opens by itself. */
 function CallThenWork(props: React.ComponentProps<typeof AgentDelegation>) {
   const [working, setWorking] = React.useState(false)
   React.useEffect(() => {
@@ -122,42 +121,42 @@ function CallThenWork(props: React.ComponentProps<typeof AgentDelegation>) {
   )
 }
 
-/* Sem corpo ainda: a linha é estática, o verbo brilha e o tempo corre. */
+/* No body yet: the row is static, the verb shines and the time runs. */
 export const Calling: Story = {
-  name: "Chamando outro agente (brilho)",
+  name: "Calling another agent (shine)",
   args: { status: "calling", startedAt: secondsAgo(15) },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
     const row = header(canvasElement)
     await expect(row).toHaveTextContent(
-      /^Chamando Controle de verba \(verificar o limite\)15\ss15 segundos$/,
+      /^Calling in Budget control \(check the limit\)15\ss15 seconds$/,
     )
     await expect(row.querySelector("[data-slot=shine-text]")).toHaveAttribute(
       "data-active",
     )
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
-    ).toHaveAttribute("title", "Chamando Controle de verba: verificar o limite")
+    ).toHaveAttribute("title", "Calling in Budget control: check the limit")
   },
 }
 
-/* Abre sozinha quando o agente chamado começa; as linhas dele vêm rentes ao fio. */
+/* Opens by itself when the called agent starts; its rows sit flush with the line. */
 export const Working: Story = {
-  name: "Agente chamado trabalhando (corpo aberto, aninhado)",
+  name: "Called agent working (open body, nested)",
   render: (args) => <CallThenWork {...args} />,
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
     const button = await canvas.findByRole(
       "button",
-      { name: /^Esperando Controle de verba/ },
+      { name: /^Waiting Budget control/ },
       { timeout: 2000 },
     )
     await expect(button).toHaveAttribute("aria-expanded", "true")
-    await expect(header(canvasElement)).toHaveTextContent(/28\ss28 segundos$/)
+    await expect(header(canvasElement)).toHaveTextContent(/28\ss28 seconds$/)
     const box = canvasElement.querySelector(
       "[data-slot=detail-box]",
     ) as HTMLElement
-    await expect(within(box).getByText("Controle de verba")).toBeVisible()
+    await expect(within(box).getByText("Budget control")).toBeVisible()
     await expect(
       getComputedStyle(
         box.querySelector("[data-slot=detail-box-scroll]") as HTMLElement,
@@ -166,7 +165,7 @@ export const Working: Story = {
     await expect(
       box.querySelectorAll("[data-slot=work-row-header]"),
     ).toHaveLength(2)
-    await expect(within(box).getByText("Somando")).toHaveAttribute(
+    await expect(within(box).getByText("Adding up")).toHaveAttribute(
       "data-active",
     )
     await userEvent.click(button)
@@ -176,15 +175,15 @@ export const Working: Story = {
     )
     await userEvent.click(button)
     await waitFor(() =>
-      expect(within(canvasElement).getByText("Somando")).toBeVisible(),
+      expect(within(canvasElement).getByText("Adding up")).toBeVisible(),
     )
     button.blur()
   },
 }
 
-/* A resposta final vem em prosa, embaixo das linhas do agente chamado. */
+/* The final answer comes in prose, below the called agent's rows. */
 export const Returned: Story = {
-  name: "Devolveu com resultado",
+  name: "Returned with a result",
   args: {
     status: "returned",
     duration: 38,
@@ -193,10 +192,10 @@ export const Returned: Story = {
     children: <BudgetSteps />,
   },
   play: async ({ canvas, canvasElement }) => {
-    const button = canvas.getByRole("button", { name: /^Chamou Controle/ })
+    const button = canvas.getByRole("button", { name: /^Called in Budget/ })
     await expect(button).toHaveAttribute("aria-expanded", "true")
     await expect(button).toHaveAttribute("data-tone", "finished")
-    await expect(header(canvasElement)).toHaveTextContent(/38\ss38 segundos$/)
+    await expect(header(canvasElement)).toHaveTextContent(/38\ss38 seconds$/)
     await expect(
       header(canvasElement).querySelector(
         "[data-slot=shine-text][data-active]",
@@ -213,64 +212,66 @@ export const Returned: Story = {
   },
 }
 
-/* Falhou: a linha apaga, a palavra fica em vermelho e o motivo abre embaixo. */
+/* Failed: the row dims, the word turns red and the reason opens below. */
 export const Failed: Story = {
-  name: "Falhou",
+  name: "Failed",
   args: {
     status: "failed",
     duration: 120,
     reason:
-      "Controle de verba não respondeu em 2 min. Vou seguir sem aumentar a verba.",
+      "Budget control didn't respond in 2 min. I'll go on without raising the budget.",
   },
   play: async ({ canvas }) => {
-    const button = canvas.getByRole("button", { name: /^Chamar Controle/ })
+    const button = canvas.getByRole("button", { name: /^Call in Budget/ })
     await expect(button).toHaveAttribute("aria-expanded", "false")
     await expect(button).toHaveAttribute("data-tone", "finished")
     await expect(button).toHaveTextContent(/2\smin/)
-    await expect(canvas.getByText("falhou")).toHaveClass(
+    await expect(canvas.getByText("failed")).toHaveClass(
       "text-status-danger-text",
     )
     await expect(
       button.closest("[data-slot=work-row]")?.querySelector("[title]"),
     ).toHaveAttribute(
       "title",
-      "Chamar Controle de verba: verificar o limite, falhou",
+      "Call in Budget control: check the limit, failed",
     )
     await userEvent.click(button)
     await waitFor(() =>
-      expect(canvas.getByText(/não respondeu em 2 min/)).toBeVisible(),
+      expect(canvas.getByText(/didn't respond in 2 min/)).toBeVisible(),
     )
     await userEvent.click(button)
     await waitFor(() =>
-      expect(canvas.queryByText(/não respondeu em 2 min/)).toBeNull(),
+      expect(canvas.queryByText(/didn't respond in 2 min/)).toBeNull(),
     )
     button.blur()
   },
 }
 
-/* Recusou: a palavra em âmbar e o motivo do outro agente, em prosa, no corpo. */
+/* Declined: the word in amber and the other agent's reason, in prose, in the body. */
 export const Refused: Story = {
-  name: "Recusou com motivo",
+  name: "Declined with a reason",
   args: {
     status: "refused",
-    task: "subir a verba do Kit Natal",
+    task: "raise the Holiday Kit budget",
     duration: 9,
     defaultOpen: true,
     answer:
-      "Não subo a verba antes de o limite de dezembro ser definido. Hoje não há teto para a conta da Lumi.",
+      "I won't raise the budget before the December limit is set. Right now there is no cap for the Lumi account.",
   },
   play: async ({ canvas }) => {
-    const button = canvas.getByRole("button", { name: /^Chamou Controle/ })
+    const button = canvas.getByRole("button", { name: /^Called in Budget/ })
     await expect(button).toHaveAttribute("aria-expanded", "true")
-    await expect(canvas.getByText("recusou")).toHaveClass(
+    await expect(canvas.getByText("declined")).toHaveClass(
       "text-status-warning-text",
     )
-    await expect(canvas.getByText(/Não subo a verba/)).toBeVisible()
-    await expect(canvas.getByText("(subir a verba do Kit Natal)")).toBeVisible()
+    await expect(canvas.getByText(/I won't raise the budget/)).toBeVisible()
+    await expect(
+      canvas.getByText("(raise the Holiday Kit budget)"),
+    ).toBeVisible()
   },
 }
 
-/* Enquanto Controle de verba conduz, o composer diz com quem se fala e o cabeçalho tem o caminho de volta. */
+/* While Budget control leads, the composer says who you are talking to and the header has the way back. */
 function PersonHandoffScene() {
   const [leader, setLeader] = React.useState<DelegatedAgent>(budget)
   const composer = React.useRef<ComposerApi>(null)
@@ -296,23 +297,23 @@ function PersonHandoffScene() {
         <AgentHandoff
           to={budget}
           announce
-          reason="pela menção no pedido · Mídia paga continua na conversa"
+          reason="from the mention in the request · Paid media stays in the conversation"
         />
         {!away && (
           <AgentHandoff
             to={paidMedia}
             kind="return"
             announce
-            reason="Controle de verba saiu da conversa"
+            reason="Budget control left the conversation"
           />
         )}
       </div>
       <div className="px-3 pb-3">
         <Composer
           apiRef={composer}
-          label={`Mensagem para ${leader.name}`}
+          label={`Message to ${leader.name}`}
           placeholder={
-            away ? handoffPlaceholder(budget) : "Peça algo à Mídia paga…"
+            away ? handoffPlaceholder(budget) : "Ask Paid media for something…"
           }
         />
       </div>
@@ -320,64 +321,64 @@ function PersonHandoffScene() {
   )
 }
 
-/* A pessoa chamou pelo nome: o divisor diz quem entrou, o composer diz com quem se fala e o cabeçalho tem a volta. */
+/* The person called by name: the divider says who joined, the composer who you talk to, and the header has the way back. */
 export const PersonHandoff: Story = {
-  name: "Troca iniciada pela pessoa",
+  name: "Handoff started by the person",
   render: () => <PersonHandoffScene />,
   play: async ({ canvas }) => {
     const note = canvas.getByRole("note")
-    await expect(note).toHaveTextContent(/^Você chamou Controle de verba/)
-    await expect(within(note).getByText("Controle de verba")).toHaveClass(
+    await expect(note).toHaveTextContent(/^You called in Budget control/)
+    await expect(within(note).getByText("Budget control")).toHaveClass(
       "font-medium",
     )
     await waitFor(() =>
       expect(note.querySelector("[aria-live=polite]")).toHaveTextContent(
-        "Controle de verba entrou na conversa",
+        "Budget control joined the conversation",
       ),
     )
     await expect(
-      canvas.getByRole("textbox", { name: "Mensagem para Controle de verba" }),
-    ).toHaveAttribute("placeholder", "Falando com Controle de verba")
-    const back = canvas.getByRole("button", { name: "Voltar para Mídia paga" })
+      canvas.getByRole("textbox", { name: "Message to Budget control" }),
+    ).toHaveAttribute("placeholder", "Talking to Budget control")
+    const back = canvas.getByRole("button", { name: "Back to Paid media" })
     await expect(back).toHaveAttribute("data-slot", "agent-return-link")
     await expect(back.closest("header")).toHaveAttribute(
       "data-slot",
       "agent-header",
     )
-    await expect(back.closest("header")).toHaveTextContent(/Controle de verba/)
+    await expect(back.closest("header")).toHaveTextContent(/Budget control/)
   },
 }
 
-/* "Voltar para Mídia paga" devolve a conversa: o divisor da volta, o placeholder de sempre e o foco no composer. */
+/* "Back to Paid media" returns the conversation: the return divider, the usual placeholder and the focus on the composer. */
 export const PersonHandoffReturn: Story = {
-  name: "Volta para quem chamou",
+  name: "Back to whoever called",
   render: () => <PersonHandoffScene />,
   play: async ({ canvas }) => {
-    const back = canvas.getByRole("button", { name: "Voltar para Mídia paga" })
+    const back = canvas.getByRole("button", { name: "Back to Paid media" })
     await userEvent.click(back)
     await expect(
-      canvas.queryByRole("button", { name: "Voltar para Mídia paga" }),
+      canvas.queryByRole("button", { name: "Back to Paid media" }),
     ).toBeNull()
     const field = canvas.getByRole("textbox", {
-      name: "Mensagem para Mídia paga",
+      name: "Message to Paid media",
     })
     await expect(field).toHaveAttribute(
       "placeholder",
-      "Peça algo à Mídia paga…",
+      "Ask Paid media for something…",
     )
     await expect(field).toHaveFocus()
     const returned = canvas.getAllByRole("note")[1] as HTMLElement
-    await expect(returned).toHaveTextContent(/^Você voltou para Mídia paga/)
+    await expect(returned).toHaveTextContent(/^You went back to Paid media/)
     await waitFor(() =>
       expect(returned.querySelector("[aria-live=polite]")).toHaveTextContent(
-        "Mídia paga voltou para a conversa",
+        "Paid media is back in the conversation",
       ),
     )
     field.blur()
   },
 }
 
-/* O nome do agente no divisor abre o popover de identidade dele, pelo slot `renderName`. */
+/* The agent's name in the divider opens its identity popover, through the `renderName` slot. */
 function IdentityName({ agent }: { agent: DelegatedAgent }) {
   return (
     <Popover>
@@ -394,35 +395,35 @@ function IdentityName({ agent }: { agent: DelegatedAgent }) {
 }
 
 export const IdentityPopover: Story = {
-  name: "O nome abre a identidade do agente",
+  name: "The name opens the agent's identity",
   render: () => (
     <AgentHandoff
       from={paidMedia}
       to={budget}
-      reason="ver se cabem mais R$ 400/dia no limite de dezembro"
+      reason="see if $400/day more fits the December limit"
       renderName={(agent) => <IdentityName agent={agent} />}
     />
   ),
   play: async ({ canvas }) => {
     const note = canvas.getByRole("note")
-    await expect(note).toHaveTextContent(/^Mídia paga chamou Controle de verba/)
-    const name = within(note).getByRole("button", { name: "Controle de verba" })
+    await expect(note).toHaveTextContent(/^Paid media called in Budget control/)
+    const name = within(note).getByRole("button", { name: "Budget control" })
     await expect(name).toHaveAttribute("aria-haspopup", "dialog")
     await userEvent.click(name)
     const about = await screen.findByRole("dialog", {
-      name: "Controle de verba",
+      name: "Budget control",
     })
     await waitFor(() =>
-      expect(within(about).getByText(/limite de gasto/)).toBeVisible(),
+      expect(within(about).getByText(/spend limit/)).toBeVisible(),
     )
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await expect(name).toHaveFocus()
-    const caller = within(note).getByRole("button", { name: "Mídia paga" })
+    const caller = within(note).getByRole("button", { name: "Paid media" })
     caller.focus()
     await userEvent.keyboard("{Enter}")
     const callerAbout = await screen.findByRole("dialog", {
-      name: "Mídia paga",
+      name: "Paid media",
     })
     await waitFor(() => expect(callerAbout).toBeVisible())
     await userEvent.keyboard("{Escape}")
@@ -432,33 +433,33 @@ export const IdentityPopover: Story = {
 }
 
 const handed = [
-  { label: "Campanha", value: "Natal 2026" },
-  { label: "CPA alvo", value: "R$ 14,00" },
-  { label: "Verba pedida", value: "+ R$ 400,00 por dia até 31 dez" },
-  { label: "Teto do mês", value: "R$ 30.000,00" },
+  { label: "Campaign", value: "Holiday 2026" },
+  { label: "Target CPA", value: "$14.00" },
+  { label: "Budget requested", value: "+ $400.00 a day until Dec 31" },
+  { label: "Monthly cap", value: "$30,000.00" },
 ]
 
-/* Quem fala muda e volta; o botão abre o que foi passado entre os dois. */
+/* The speaker changes and changes back; the button opens what was handed over between the two. */
 export const Handoff: Story = {
-  name: "Passagem e volta na conversa",
+  name: "Handoff and return in the conversation",
   render: () => (
     <div className="grid">
       <AgentHandoff
         from={paidMedia}
         to={budget}
-        reason="ver se cabem mais R$ 400/dia no limite de dezembro"
+        reason="see if $400/day more fits the December limit"
         details={handed}
       />
       <p className="mt-1 px-2 text-sm leading-[22px]">
-        Cabe. Com mais R$ 400/dia até 31 dez, dezembro fecha em R$ 27.300,00,
-        91% do limite.
+        It fits. With $400/day more until Dec 31, December closes at $27,300.00,
+        91% of the limit.
       </p>
       <AgentHandoff
         from={budget}
         to={paidMedia}
         kind="return"
         announce
-        reason="cabe, o limite fica em 91%"
+        reason="it fits, the limit goes to 91%"
         className="mt-2"
       />
     </div>
@@ -468,44 +469,44 @@ export const Handoff: Story = {
     await waitFor(() =>
       expect(
         within(back as HTMLElement)
-          .getByText("Mídia paga voltou para a conversa")
+          .getByText("Paid media is back in the conversation")
           .closest("[aria-live]"),
       ).toHaveAttribute("aria-live", "polite"),
     )
-    await expect(call).toHaveTextContent(/^Mídia paga chamou Controle de verba/)
+    await expect(call).toHaveTextContent(/^Paid media called in Budget control/)
     await expect(back).toHaveTextContent(
-      /^Controle de verba devolveu para Mídia paga/,
+      /^Budget control handed back to Paid media/,
     )
-    const trigger = canvas.getByRole("button", { name: "O que foi passado" })
+    const trigger = canvas.getByRole("button", { name: "What was handed over" })
     await expect(trigger).toHaveAttribute("data-slot", "agent-handoff-trigger")
     await expect(trigger).toHaveAttribute("aria-expanded", "false")
-    await expect(canvas.queryByText("R$ 14,00")).toBeNull()
+    await expect(canvas.queryByText("$14.00")).toBeNull()
     await userEvent.click(trigger)
     await expect(trigger).toHaveAttribute("aria-expanded", "true")
-    await waitFor(() => expect(canvas.getByText("R$ 14,00")).toBeVisible())
-    await expect(canvas.getByText("CPA alvo").tagName).toBe("DT")
+    await waitFor(() => expect(canvas.getByText("$14.00")).toBeVisible())
+    await expect(canvas.getByText("Target CPA").tagName).toBe("DT")
     const list = canvasElement.querySelector(
       "[data-slot=detail-list]",
     ) as HTMLElement
     await expect(list.getBoundingClientRect().width).toBe(420)
     await userEvent.keyboard("{Enter}")
-    await waitFor(() => expect(canvas.queryByText("R$ 14,00")).toBeNull())
+    await waitFor(() => expect(canvas.queryByText("$14.00")).toBeNull())
     await userEvent.keyboard(" ")
-    await waitFor(() => expect(canvas.getByText("R$ 14,00")).toBeVisible())
+    await waitFor(() => expect(canvas.getByText("$14.00")).toBeVisible())
     trigger.blur()
     await expect(canvasElement.querySelectorAll("[aria-live]")).toHaveLength(2)
   },
 }
 
-/* Em 360px o motivo longo quebra em linhas e o divisor não passa da largura. */
+/* At 360px the long reason wraps and the divider never exceeds the width. */
 export const HandoffMobile: Story = {
-  name: "Passagem no celular",
+  name: "Handoff on a phone",
   parameters: { narrow: true },
   render: () => (
     <AgentHandoff
       from={paidMedia}
       to={budget}
-      reason="ver se cabem mais R$ 400/dia no limite de dezembro sem passar do teto do mês"
+      reason="see if $400/day more fits the December limit without going over the monthly cap"
       details={handed}
     />
   ),
@@ -513,7 +514,7 @@ export const HandoffMobile: Story = {
     const note = canvas.getByRole("note")
     await expect(note.scrollWidth).toBeLessThanOrEqual(note.clientWidth)
     await expect(
-      canvas.getByRole("button", { name: "O que foi passado" }),
+      canvas.getByRole("button", { name: "What was handed over" }),
     ).toBeVisible()
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(
       canvasElement.clientWidth + 1,
@@ -525,14 +526,14 @@ type ConsoleSpy = { mock: { calls: unknown[][] }; mockRestore: () => void }
 
 let consoleError: ConsoleSpy | undefined
 
-/* Relatórios chama outro Relatórios: os dois avatares têm o mesmo nome e nenhuma chave repetida. */
+/* Reports calls in another Reports: both avatars have the same name and no repeated key. */
 export const HandoffSameName: Story = {
-  name: "Passagem entre agentes de mesmo nome",
+  name: "Handoff between agents with the same name",
   render: () => (
     <AgentHandoff
       from={reports}
       to={{ ...reports, hue: "aurora" }}
-      reason="separar os números de dezembro numa planilha à parte"
+      reason="put the December numbers in a separate spreadsheet"
     />
   ),
   beforeEach: () => {
@@ -548,9 +549,9 @@ export const HandoffSameName: Story = {
   },
 }
 
-/* As linhas do agente chamado são recursivas: Controle de verba chama Relatórios, e cada corpo tem o teto de 640px. */
+/* The called agent's rows are recursive: Budget control calls in Reports, and each body has the 640px cap. */
 export const Nested: Story = {
-  name: "Delegação dentro de delegação",
+  name: "Delegation inside a delegation",
   args: {
     status: "returned",
     duration: 52,
@@ -561,16 +562,16 @@ export const Nested: Story = {
         <BudgetSteps />
         <AgentDelegation
           agent={reports}
-          task="puxar o gasto de novembro"
+          task="pull the November spend"
           status="returned"
           duration={14}
           defaultOpen
-          answer="Novembro fechou em R$ 24.180,00, 81% do limite."
+          answer="November closed at $24,180.00, 81% of the limit."
         >
           <WorkRow
             icon={IconFileSpreadsheet}
-            verb="Exportou"
-            object="o gasto de novembro"
+            verb="Exported"
+            object="the November spend"
             duration={6}
           />
         </AgentDelegation>
@@ -578,8 +579,8 @@ export const Nested: Story = {
     ),
   },
   play: async ({ canvas, canvasElement }) => {
-    const outer = canvas.getByRole("button", { name: /^Chamou Controle/ })
-    const inner = canvas.getByRole("button", { name: /^Chamou Relatórios/ })
+    const outer = canvas.getByRole("button", { name: /^Called in Budget/ })
+    const inner = canvas.getByRole("button", { name: /^Called in Reports/ })
     await expect(outer).toHaveAttribute("aria-expanded", "true")
     await expect(inner).toHaveAttribute("aria-expanded", "true")
     const boxes = canvasElement.querySelectorAll<HTMLElement>(
@@ -593,16 +594,16 @@ export const Nested: Story = {
       await expect(getComputedStyle(scroll).maxHeight).toBe("640px")
     }
     await expect(boxes[0]).toContainElement(boxes[1] as HTMLElement)
-    await expect(canvas.getByText(/Novembro fechou/)).toBeVisible()
-    await expect(canvas.getByText("o gasto de novembro")).toBeVisible()
+    await expect(canvas.getByText(/November closed/)).toBeVisible()
+    await expect(canvas.getByText("the November spend")).toBeVisible()
     await userEvent.click(inner)
     await waitFor(() =>
-      expect(canvas.queryByText(/Novembro fechou/)).toBeNull(),
+      expect(canvas.queryByText(/November closed/)).toBeNull(),
     )
     await expect(canvas.getByText(answer)).toBeVisible()
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
-      expect(canvas.getByText(/Novembro fechou/)).toBeVisible(),
+      expect(canvas.getByText(/November closed/)).toBeVisible(),
     )
     inner.blur()
   },

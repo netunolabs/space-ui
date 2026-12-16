@@ -13,9 +13,9 @@ const stories = createNotices()
 
 const refused = {
   type: "warning",
-  title: "2 de 5 stories não foram publicados",
+  title: "2 of 5 Stories weren't published",
   description:
-    "O Instagram recusou os stories 3 e 5 do Kit Natal porque os vídeos passam de 60 segundos. Os outros três estão no ar em @lumicosmeticos desde as 9h. Peça ao Community manager para cortar os vídeos, ou troque os dois por imagens, e publique de novo.",
+    "Instagram rejected Stories 3 and 5 of the Holiday Kit because the videos are over 60 seconds. The other three have been live on @lumicosmetics since 9:00. Ask Community manager to trim the videos, or replace both with images, and publish again.",
 } as const
 
 export default function ToastSeeMore() {
@@ -32,12 +32,10 @@ export default function ToastSeeMore() {
 
   return (
     <div className="flex w-full max-w-xl items-center gap-2 rounded-xl bg-background py-2 pr-2.5 pl-4 ring-1 ring-border">
-      <p className="flex-1 truncate text-sm font-medium">
-        Stories do Kit Natal
-      </p>
+      <p className="flex-1 truncate text-sm font-medium">Holiday Kit Stories</p>
       <Button variant="raised" size="compact" onClick={publish}>
         <IconBrandInstagram aria-hidden="true" />
-        Publicar 5 stories
+        Publish 5 stories
       </Button>
       <NoticeCenter
         notices={history}

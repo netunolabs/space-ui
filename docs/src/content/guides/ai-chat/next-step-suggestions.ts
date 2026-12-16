@@ -64,7 +64,7 @@ export const guide: Guide = {
           type: "boolean",
           default: "true",
           description:
-            'Tells screen readers how many suggestions came in, such as "3 sugestões de próximo passo".',
+            'Tells screen readers how many suggestions came in, such as "3 next step suggestions".',
         },
         {
           name: "finalFocus",
@@ -82,9 +82,9 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The row is a `fieldset` named "Sugestões de próximo passo", and each suggestion is a button with its text as the name.',
-    'When the row comes in, a polite live region says how many suggestions there are; `announce={false}` turns that off. It also says "Sugestões dispensadas", "Enviando: …" and "Não deu para enviar: …".',
-    'Escape on any chip, or the X named "Dispensar sugestões", dismisses the row.',
+    'The row is a `fieldset` named "Next step suggestions", and each suggestion is a button with its text as the name.',
+    'When the row comes in, a polite live region says how many suggestions there are; `announce={false}` turns that off. It also says "Suggestions dismissed", "Sending: …" and "Couldn\'t send: …".',
+    'Escape on any chip, or the X named "Dismiss suggestions", dismisses the row.',
     "If the row leaves with focus inside it, focus moves to `finalFocus` or to the control before the row, so it never drops to the page.",
     "While a Promise runs, the chosen chip shows a spinner with `aria-busy`, and the other chips are `aria-disabled` but stay focusable.",
     "The chips rise in one after the other, and not at all under reduced motion.",

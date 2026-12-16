@@ -1,9 +1,9 @@
-/* A ordem importa: `@layer ui-sdk` antes de tudo perde para os nossos estilos, e os tokens vêm depois do Tailwind. */
+/* Order matters: `@layer ui-sdk` comes first so it loses to our styles, and the tokens come after Tailwind. */
 @layer ui-sdk;
 @import "tailwindcss";
 @import "../../registry/setup/space-ui.css";
 
-/* O kit fica fora da doc: sem esta linha o Tailwind não vê as classes dos componentes, e o build não avisa. */
+/* The kit is outside the docs: without this line Tailwind misses the components' classes, and the build stays silent. */
 @source "../../registry/ui";
 @source "../../registry/ai-chat";
 
@@ -13,38 +13,38 @@
 
   --docs-rule: color-mix(in srgb, var(--border) 65%, var(--background));
   --docs-card: var(--muted);
-  --docs-eyebrow: light-dark(var(--aurora-profunda), var(--aurora));
+  --docs-eyebrow: light-dark(var(--aurora-deep), var(--aurora));
   --docs-navbar: 3.5rem;
 }
 
-/* Preto e branco translúcidos, das cores da marca: o véu das pinturas e o vidro. */
+/* Translucent black and white: the veil of the paintings and the glass. */
 :root {
-  --veil-10: color-mix(in srgb, var(--preto) 10%, transparent);
-  --veil-25: color-mix(in srgb, var(--preto) 25%, transparent);
-  --veil-40: color-mix(in srgb, var(--preto) 40%, transparent);
-  --veil-45: color-mix(in srgb, var(--preto) 45%, transparent);
-  --veil-50: color-mix(in srgb, var(--preto) 50%, transparent);
-  --veil-55: color-mix(in srgb, var(--preto) 55%, transparent);
-  --light-5: color-mix(in srgb, var(--branco) 5%, transparent);
-  --light-6: color-mix(in srgb, var(--branco) 6%, transparent);
-  --light-8: color-mix(in srgb, var(--branco) 8%, transparent);
-  --light-12: color-mix(in srgb, var(--branco) 12%, transparent);
-  --light-14: color-mix(in srgb, var(--branco) 14%, transparent);
-  --light-15: color-mix(in srgb, var(--branco) 15%, transparent);
-  --light-35: color-mix(in srgb, var(--branco) 35%, transparent);
+  --veil-10: color-mix(in srgb, var(--black) 10%, transparent);
+  --veil-25: color-mix(in srgb, var(--black) 25%, transparent);
+  --veil-40: color-mix(in srgb, var(--black) 40%, transparent);
+  --veil-45: color-mix(in srgb, var(--black) 45%, transparent);
+  --veil-50: color-mix(in srgb, var(--black) 50%, transparent);
+  --veil-55: color-mix(in srgb, var(--black) 55%, transparent);
+  --light-5: color-mix(in srgb, var(--white) 5%, transparent);
+  --light-6: color-mix(in srgb, var(--white) 6%, transparent);
+  --light-8: color-mix(in srgb, var(--white) 8%, transparent);
+  --light-12: color-mix(in srgb, var(--white) 12%, transparent);
+  --light-14: color-mix(in srgb, var(--white) 14%, transparent);
+  --light-15: color-mix(in srgb, var(--white) 15%, transparent);
+  --light-35: color-mix(in srgb, var(--white) 35%, transparent);
 }
 
 .painting {
   --veil-color: color-mix(
     in srgb,
-    var(--preto) calc(var(--veil) * 100%),
+    var(--black) calc(var(--veil) * 100%),
     transparent
   );
   --veil-gradient: radial-gradient(
     ellipse 70% 70% at 50% 50%,
-    color-mix(in srgb, var(--preto) calc(var(--veil) * 115%), transparent) 0%,
+    color-mix(in srgb, var(--black) calc(var(--veil) * 115%), transparent) 0%,
     var(--veil-color) 60%,
-    color-mix(in srgb, var(--preto) calc(var(--veil) * 85%), transparent) 100%
+    color-mix(in srgb, var(--black) calc(var(--veil) * 85%), transparent) 100%
   );
 }
 
@@ -65,6 +65,11 @@
   }
 }
 
+@utility site-column {
+  margin-inline: auto;
+  max-width: 1280px;
+}
+
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -74,8 +79,8 @@
   text-transform: uppercase;
 }
 
-/* Texto corrido: o link na cor do texto, a Aurora no sublinhado (sobre branco dá 3,6:1).
-   Um demo (`[data-demo]`) fica de fora, como no app. */
+/* Prose: links in the text color, Aurora on the underline (3.6:1 on white).
+   A demo (`[data-demo]`) stays out, as in the app. */
 @layer components {
   .doc-prose {
     font-size: 15px;
@@ -146,7 +151,7 @@
   }
 }
 
-/* A grade de pontos do hero: quadrados de 2px a cada 18px, com um grupo em Aurora, visível só à direita. */
+/* The hero's dot grid: 2px squares every 18px, with a group in Aurora, visible only on the right. */
 @layer components {
   .hero-dots {
     position: absolute;
@@ -170,21 +175,21 @@
         transparent 0%,
         transparent 58%,
         var(--veil-40) 70%,
-        var(--preto) 86%,
+        var(--black) 86%,
         var(--veil-50) 100%
       ),
       linear-gradient(
         to bottom,
         transparent 0%,
-        var(--preto) 22%,
-        var(--preto) 50%,
+        var(--black) 22%,
+        var(--black) 50%,
         transparent
       );
     mask-composite: intersect;
   }
 }
 
-/* A pintura: a imagem com 1px de desfoque sob um véu escuro, para o texto branco ler em qualquer quadro. */
+/* The painting: the image with a 1px blur under a dark veil, so that white text reads on any picture. */
 @layer components {
   .painting {
     position: relative;
@@ -239,7 +244,7 @@
   }
 }
 
-/* O vidro: a borda clara dos painéis sobre a pintura, com a janela dentro. */
+/* The glass: the light border of the panels over the painting, with the window inside. */
 @layer components {
   .glass {
     position: relative;
@@ -270,8 +275,8 @@
       var(--light-15)
     );
     mask:
-      linear-gradient(var(--preto) 0 0) content-box exclude,
-      linear-gradient(var(--preto) 0 0);
+      linear-gradient(var(--black) 0 0) content-box exclude,
+      linear-gradient(var(--black) 0 0);
     pointer-events: none;
   }
 

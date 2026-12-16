@@ -24,15 +24,15 @@ import * as React from "react"
 
 import { buttonVariants } from "./button"
 
-/* O ui-sdk só entrega `--toast-*`, `data-front` e `data-expanded`: a pilha é das
-   classes abaixo, calibradas só para `side="bottom"`. */
+/* ui-sdk only gives `--toast-*`, `data-front` and `data-expanded`: the stack is made by the
+   classes below, tuned only for `side="bottom"`. */
 
 const region =
   "group/toaster fixed inset-auto bottom-4 m-0 h-(--toast-front-height) w-[356px] max-w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0 data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] data-[align=center]:left-1/2 data-[align=center]:-translate-x-1/2 data-[align=end]:right-4 data-[align=start]:left-4"
 
 const card = cn(
   "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] flex h-(--toast-height) items-start gap-3 overflow-hidden rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-lg select-none",
-  // a pilha: cada toast sobe 12px e encolhe 5% por posição
+  // the stack: each toast moves up 12px and shrinks 5% per position
   "[--y:calc(var(--toast-index)*-0.75rem)] [scale:calc(1-var(--toast-index)*0.05)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))]",
   "transition-[translate,scale,opacity,height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
   "[&:not([data-front]):not([data-expanded])]:h-(--toast-front-height)",
@@ -57,8 +57,8 @@ type ToastQueue = NonNullable<ToastRegionProps["toaster"]>
 
 type ShortcutClaim = { id: string; toaster: ToastQueue; keys: string }
 
-/* Na mesma tecla, o ui-sdk escolhe a pilha montada por último. Aqui ela vai à pilha com o foco,
-   para voltar, ou à do toast mais novo; as outras recebem `null`. */
+/* On the same key, ui-sdk picks the last mounted stack. Here it goes to the stack with the focus,
+   to go back, or to the newest toast's; others get `null`. */
 const claims = new Set<ShortcutClaim>()
 const listeners = new Set<() => void>()
 const stamps = new WeakMap<ToastQueue, Map<string, number>>()
@@ -110,8 +110,8 @@ function ownerOf(keys: string | null) {
   return owner
 }
 
-/* Com `relatedTarget`, o `focusin` vem logo depois e avisa; antes dele o `activeElement` é o `body`
-   e a tecla iria por um instante a outra pilha. */
+/* With `relatedTarget`, `focusin` comes right after and notifies; before it `activeElement` is
+   `body`, and the key would briefly go to another stack. */
 function onFocusOut(event: FocusEvent) {
   if (!event.relatedTarget) notify()
 }
@@ -130,7 +130,7 @@ function subscribe(listener: () => void) {
   }
 }
 
-/* Para uma região do ui-sdk montada fora do `Toaster`: passe `shortcut` e `claim` a ela. */
+/* For a ui-sdk region mounted outside `Toaster`: pass it `shortcut` and `claim`. */
 function useToastShortcut(
   toaster: ToastQueue,
   shortcut: string | null | undefined = "F6",
@@ -178,7 +178,7 @@ function Toaster({
       toaster={toaster}
       shortcut={shared.shortcut}
       {...shared.claim}
-      aria-label="Notificações"
+      aria-label="Notifications"
       className={
         typeof className === "function"
           ? (state) => cn(region, className(state))
@@ -232,7 +232,7 @@ function Toaster({
           </div>
           {data.dismissible !== false && (
             <ToastClose
-              aria-label="Fechar"
+              aria-label="Close"
               className="-mt-1 -mr-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring [&_svg]:size-3.5"
             >
               <IconX aria-hidden="true" />

@@ -102,7 +102,7 @@ export function Preview({ post }: { post: Post }) {
           <span className="grid size-6 place-items-center rounded-full bg-accent text-[10px] font-medium text-accent-foreground">
             LC
           </span>
-          <span className="font-medium">lumicosmeticos</span>
+          <span className="font-medium">lumicosmetics</span>
         </div>
         <img
           src="/scenery/white-terraces.jpg"

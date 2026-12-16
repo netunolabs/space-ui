@@ -6,8 +6,8 @@ import {
 } from "@/components/ui/ai-chat/credits-meter"
 
 const usage: CreditUsage[] = [
-  { id: "videos", label: "Vídeos curtos", unit: "vídeo", used: 29, total: 30 },
-  { id: "images", label: "Imagens", unit: "imagem", used: 41, total: 150 },
+  { id: "videos", label: "Short videos", unit: "video", used: 29, total: 30 },
+  { id: "images", label: "Images", unit: "image", used: 41, total: 150 },
 ]
 
 export default function CreditMeterNoBillingRights() {
@@ -17,7 +17,7 @@ export default function CreditMeterNoBillingRights() {
   return (
     <div className="flex w-full max-w-md items-center justify-end gap-2">
       <p className="text-xs text-muted-foreground" aria-live="polite">
-        {requested ? "Pedido enviado para quem administra a conta" : ""}
+        {requested ? "Request sent to the account admin" : ""}
       </p>
       <CreditsMeter
         usage={usage}

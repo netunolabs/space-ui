@@ -12,31 +12,31 @@ import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test"
 import { AgentHeader, type AgentProfile } from "./agent-header"
 import { IconAction } from "./icon-action"
 
-const midiaPaga: AgentProfile = {
-  name: "Mídia paga",
-  hue: "mare",
+const paidMedia: AgentProfile = {
+  name: "Paid media",
+  hue: "tide",
   description:
-    "Cuido das suas campanhas no Meta Ads e no Google Ads: leio os números, sugiro verba e público e ajusto anúncios.",
+    "I take care of your Meta Ads and Google Ads campaigns: I read the numbers, suggest budget and audience, and adjust ads.",
   can: [
-    "Ler as métricas das campanhas",
-    "Sugerir orçamento e público",
-    "Pausar anúncios, com a sua aprovação",
+    "Read campaign metrics",
+    "Suggest budget and audience",
+    "Pause ads, with your approval",
   ],
-  cannot: ["Publicar posts orgânicos"],
+  cannot: ["Publish organic posts"],
   accounts: [
-    { icon: IconBrandMeta, label: "Lumi Cosméticos" },
+    { icon: IconBrandMeta, label: "Lumi Cosmetics" },
     { icon: IconBrandGoogle, label: "example.com" },
   ],
-  autonomy: "Pede aprovação antes de publicar ou gastar",
+  autonomy: "Asks for approval before publishing or spending",
 }
 
 const meta = {
-  title: "AI Chat/Tela/Cabeçalho do agente",
+  title: "AI Chat/Screen/Agent header",
   component: AgentHeader,
   tags: ["autodocs"],
   args: {
-    agent: midiaPaga,
-    defaultTitle: "Campanha de Natal",
+    agent: paidMedia,
+    defaultTitle: "Holiday campaign",
     onTitleChange: fn(),
     onNewConversation: fn(),
     onOpenHistory: fn(),
@@ -70,38 +70,38 @@ const statusOf = (canvasElement: HTMLElement) =>
 const strokeOf = (button: HTMLElement) =>
   button.querySelector("svg")?.getAttribute("stroke-width")
 
-/* Sem etiqueta. Os botões dão o nome pelo tooltip, embaixo, depois de 400 ms; a estrela alterna com `aria-pressed`. */
+/* No label. The buttons are named by the tooltip, below, after 400 ms; the star toggles with `aria-pressed`. */
 export const Idle: Story = {
-  name: "Parado",
+  name: "Stopped",
   play: async ({ args, canvas, canvasElement }) => {
     await expect(statusOf(canvasElement)).toBeNull()
     await expect(
       canvas.getByRole("button", {
-        name: "Mídia paga. Ver o que este agente faz",
+        name: "Paid media. See what this agent does",
       }),
     ).toHaveAttribute("aria-haspopup", "dialog")
-    const fresh = canvas.getByRole("button", { name: "Nova conversa" })
+    const fresh = canvas.getByRole("button", { name: "New conversation" })
     await expect(strokeOf(fresh)).toBe("1.75")
     await expect(
-      strokeOf(canvas.getByRole("button", { name: "Favoritar" })),
+      strokeOf(canvas.getByRole("button", { name: "Favorite" })),
     ).toBe("2")
     await expect(
-      strokeOf(canvas.getByRole("button", { name: "Mais opções" })),
+      strokeOf(canvas.getByRole("button", { name: "More options" })),
     ).toBe("1.25")
     const hovered = performance.now()
     await userEvent.hover(fresh)
     const tip = await screen.findByRole("tooltip")
     await expect(performance.now() - hovered).toBeGreaterThanOrEqual(390)
     await waitFor(() => expect(tip).toBeVisible())
-    await expect(tip).toHaveTextContent("Nova conversa")
+    await expect(tip).toHaveTextContent("New conversation")
     await expect(tip).toHaveAttribute("data-side", "bottom")
     await userEvent.click(fresh)
     await expect(args.onNewConversation).toHaveBeenCalledOnce()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Conversas anteriores" }),
+      canvas.getByRole("button", { name: "Past conversations" }),
     )
     await expect(args.onOpenHistory).toHaveBeenCalledOnce()
-    const star = canvas.getByRole("button", { name: "Favoritar" })
+    const star = canvas.getByRole("button", { name: "Favorite" })
     await expect(star).toHaveAttribute("aria-pressed", "false")
     await userEvent.click(star)
     await expect(star).toHaveAttribute("aria-pressed", "true")
@@ -129,57 +129,57 @@ const chipStory = (
     )
     await expect(
       canvas.getByRole("button", {
-        name: `Mídia paga, ${label.toLowerCase()}. Ver o que este agente faz`,
+        name: `Paid media, ${label.toLowerCase()}. See what this agent does`,
       }),
     ).toBeVisible()
   }
 
 export const Working: Story = {
-  name: "Trabalhando (ponto azul pulsando)",
+  name: "Working (pulsing blue dot)",
   args: { status: "working" },
-  play: chipStory("working", "Trabalhando", "info"),
+  play: chipStory("working", "Working", "info"),
 }
 
 export const Waiting: Story = {
-  name: "Aguardando você (âmbar)",
+  name: "Waiting for you (amber)",
   args: { status: "waiting" },
-  play: chipStory("waiting", "Aguardando você", "warning"),
+  play: chipStory("waiting", "Waiting for you", "warning"),
 }
 
 export const Failed: Story = {
-  name: "Falhou (vermelho)",
+  name: "Failed (red)",
   args: { status: "failed" },
-  play: chipStory("failed", "Falhou", "danger"),
+  play: chipStory("failed", "Failed", "danger"),
 }
 
-/* Âmbar, porque depende da pessoa reconectar. Com `title` sem `onTitleChange`, o título só se lê. */
+/* Amber, because the person has to reconnect. With `title` and no `onTitleChange`, the title is read-only. */
 export const Disconnected: Story = {
-  name: "Conta desconectada",
+  name: "Account disconnected",
   args: {
     status: "disconnected",
-    title: "Campanha de Natal",
+    title: "Holiday campaign",
     defaultTitle: undefined,
     onTitleChange: undefined,
   },
   play: async (context) => {
-    await chipStory("disconnected", "Conta desconectada", "warning")(context)
+    await chipStory("disconnected", "Account disconnected", "warning")(context)
     const { canvas, canvasElement } = context
     await expect(
-      canvas.queryByRole("button", { name: "Campanha de Natal" }),
+      canvas.queryByRole("button", { name: "Holiday campaign" }),
     ).toBeNull()
     const title = canvasElement.querySelector(
       '[data-slot="conversation-title"]',
     )
     await expect(title?.tagName).toBe("SPAN")
-    await expect(title).toHaveAttribute("title", "Campanha de Natal")
+    await expect(title).toHaveAttribute("title", "Holiday campaign")
     await expect(
-      canvas.queryByText("Clique duas vezes ou aperte Enter para renomear"),
+      canvas.queryByText("Double-click or press Enter to rename"),
     ).toBeNull()
     await userEvent.dblClick(title as HTMLElement)
     await expect(canvas.queryByRole("textbox")).toBeNull()
-    await userEvent.click(canvas.getByRole("button", { name: "Mais opções" }))
+    await userEvent.click(canvas.getByRole("button", { name: "More options" }))
     await expect(
-      screen.queryByRole("menuitem", { name: "Renomear conversa" }),
+      screen.queryByRole("menuitem", { name: "Rename conversation" }),
     ).toBeNull()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
@@ -187,32 +187,30 @@ export const Disconnected: Story = {
   },
 }
 
-/* Enter ou clique no nome abrem; Esc fecha e devolve o foco ao nome. "Ajustes do agente" fecha antes de abrir os ajustes. */
+/* Enter or a click on the name opens it; Esc closes and refocuses the name. "Agent settings" closes it before opening the settings. */
 export const AboutOpen: Story = {
-  name: "Popover “Sobre este agente” aberto",
+  name: "“About this agent” popover open",
   args: { status: "working" },
   parameters: { frame: { height: 500 } },
   play: async ({ args, canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Mídia paga, trabalhando. Ver o que este agente faz",
+      name: "Paid media, working. See what this agent does",
     })
     trigger.focus()
     await userEvent.keyboard("{Enter}")
-    const about = await screen.findByRole("dialog", { name: "Mídia paga" })
+    const about = await screen.findByRole("dialog", { name: "Paid media" })
     await waitFor(() => expect(about).toBeVisible())
     await expect(trigger).toHaveAttribute("aria-expanded", "true")
     const panel = within(about)
-    await expect(panel.getByText("Pode fazer")).toBeVisible()
-    await expect(
-      panel.getByText("Pausar anúncios, com a sua aprovação"),
-    ).toBeVisible()
-    await expect(panel.getByText("Publicar posts orgânicos")).toBeVisible()
+    await expect(panel.getByText("Can do")).toBeVisible()
+    await expect(panel.getByText("Pause ads, with your approval")).toBeVisible()
+    await expect(panel.getByText("Publish organic posts")).toBeVisible()
     await expect(panel.getByText("example.com")).toBeVisible()
     await expect(
-      panel.getByText("Pede aprovação antes de publicar ou gastar"),
+      panel.getByText("Asks for approval before publishing or spending"),
     ).toBeVisible()
     await expect(
-      panel.getByRole("button", { name: "Ajustes do agente" }),
+      panel.getByRole("button", { name: "Agent settings" }),
     ).toHaveFocus()
     const box = about.getBoundingClientRect()
     const avatar = trigger.querySelector('[data-slot="agent-avatar"]')
@@ -223,114 +221,114 @@ export const AboutOpen: Story = {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await expect(trigger).toHaveFocus()
     await userEvent.click(trigger)
-    const again = await screen.findByRole("dialog", { name: "Mídia paga" })
+    const again = await screen.findByRole("dialog", { name: "Paid media" })
     await userEvent.click(
-      within(again).getByRole("button", { name: "Ajustes do agente" }),
+      within(again).getByRole("button", { name: "Agent settings" }),
     )
     await expect(args.onOpenSettings).toHaveBeenCalledOnce()
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
     await userEvent.click(trigger)
-    const open = await screen.findByRole("dialog", { name: "Mídia paga" })
+    const open = await screen.findByRole("dialog", { name: "Paid media" })
     await waitFor(() => expect(open).toBeVisible())
     ;(document.activeElement as HTMLElement | null)?.blur()
     await expect(open).toBeVisible()
   },
 }
 
-/* Clique duplo, Enter ou F2 no título. Enter salva e Esc cancela, com o foco de volta; sair do campo também salva. */
+/* Double-click, Enter or F2 on the title. Enter saves and Esc cancels, with the focus back; leaving the field also saves. */
 export const Renaming: Story = {
-  name: "Renomeando a conversa",
+  name: "Renaming the conversation",
   args: { status: "working" },
   play: async ({ args, canvas }) => {
-    const title = canvas.getByRole("button", { name: "Campanha de Natal" })
+    const title = canvas.getByRole("button", { name: "Holiday campaign" })
     await expect(title).toHaveAccessibleDescription(
-      "Clique duas vezes ou aperte Enter para renomear",
+      "Double-click or press Enter to rename",
     )
     await userEvent.dblClick(title)
-    let input = canvas.getByRole("textbox", { name: "Nome da conversa" })
+    let input = canvas.getByRole("textbox", { name: "Conversation name" })
     await expect(input).toHaveFocus()
-    await expect(input).toHaveValue("Campanha de Natal")
-    await userEvent.keyboard("Outro nome{Escape}")
-    const kept = canvas.getByRole("button", { name: "Campanha de Natal" })
+    await expect(input).toHaveValue("Holiday campaign")
+    await userEvent.keyboard("Another name{Escape}")
+    const kept = canvas.getByRole("button", { name: "Holiday campaign" })
     await expect(kept).toHaveFocus()
-    await expect(kept).toHaveAttribute("title", "Campanha de Natal")
+    await expect(kept).toHaveAttribute("title", "Holiday campaign")
     await expect(args.onTitleChange).not.toHaveBeenCalled()
     await userEvent.keyboard("{F2}")
-    input = canvas.getByRole("textbox", { name: "Nome da conversa" })
+    input = canvas.getByRole("textbox", { name: "Conversation name" })
     await expect(input).toHaveFocus()
     await userEvent.clear(input)
-    await userEvent.type(input, "Natal")
+    await userEvent.type(input, "Holiday")
     input.blur()
-    await expect(args.onTitleChange).toHaveBeenCalledWith("Natal")
-    const blurred = canvas.getByRole("button", { name: "Natal" })
+    await expect(args.onTitleChange).toHaveBeenCalledWith("Holiday")
+    const blurred = canvas.getByRole("button", { name: "Holiday" })
     await expect(blurred).not.toHaveFocus()
     blurred.focus()
     await userEvent.keyboard("{Enter}")
-    input = canvas.getByRole("textbox", { name: "Nome da conversa" })
+    input = canvas.getByRole("textbox", { name: "Conversation name" })
     await userEvent.clear(input)
-    await userEvent.type(input, "Campanha de Natal 2026{Enter}")
+    await userEvent.type(input, "Holiday 2026 campaign{Enter}")
     await expect(args.onTitleChange).toHaveBeenCalledWith(
-      "Campanha de Natal 2026",
+      "Holiday 2026 campaign",
     )
     const renamed = canvas.getByRole("button", {
-      name: "Campanha de Natal 2026",
+      name: "Holiday 2026 campaign",
     })
     await expect(renamed).toHaveFocus()
     await userEvent.dblClick(renamed)
     await expect(
-      canvas.getByRole("textbox", { name: "Nome da conversa" }),
-    ).toHaveValue("Campanha de Natal 2026")
+      canvas.getByRole("textbox", { name: "Conversation name" }),
+    ).toHaveValue("Holiday 2026 campaign")
   },
 }
 
-/* Abaixo de 480px, os botões do topo entram no ⋯; os que alternam viram itens marcáveis. */
+/* Below 480px, the top buttons move into the ⋯; the ones that toggle become checkbox items. */
 export const Narrow: Story = {
-  name: "Estreito (ações no menu)",
+  name: "Narrow (actions in the menu)",
   args: {
     status: "working",
     panelOpen: false,
     onPanelOpenChange: fn(),
-    leading: <IconAction label="Abrir menu" icon={IconLayoutSidebar} />,
+    leading: <IconAction label="Open menu" icon={IconLayoutSidebar} />,
   },
   parameters: { frame: { width: 420, height: 330 } },
   play: async ({ args, canvas, canvasElement }) => {
     const header = canvasElement.querySelector('[data-slot="agent-header"]')
     await waitFor(() => expect(header).toHaveAttribute("data-folded"))
     await expect(
-      canvas.queryByRole("button", { name: "Nova conversa" }),
+      canvas.queryByRole("button", { name: "New conversation" }),
     ).toBeNull()
-    const more = canvas.getByRole("button", { name: "Mais opções" })
+    const more = canvas.getByRole("button", { name: "More options" })
     await userEvent.click(more)
     await expect(more).toHaveAttribute("aria-expanded", "true")
     const menu = await screen.findByRole("menu")
     const items = Array.from(menu.querySelectorAll('[role^="menuitem"]'))
     await expect(items.map((item) => item.textContent)).toEqual([
-      "Nova conversa",
-      "Conversas anteriores",
-      "Painel lateral",
-      "Favoritar",
-      "Sobre este agente",
-      "Renomear conversa",
+      "New conversation",
+      "Past conversations",
+      "Side panel",
+      "Favorite",
+      "About this agent",
+      "Rename conversation",
     ])
     const panelItem = within(menu).getByRole("menuitemcheckbox", {
-      name: "Painel lateral",
+      name: "Side panel",
     })
     await expect(panelItem).toHaveAttribute("aria-checked", "false")
     await expect(
-      within(menu).getByRole("menuitemcheckbox", { name: "Favoritar" }),
+      within(menu).getByRole("menuitemcheckbox", { name: "Favorite" }),
     ).toHaveAttribute("aria-checked", "false")
     await userEvent.click(panelItem)
     await expect(args.onPanelOpenChange).toHaveBeenCalledWith(true)
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     await userEvent.click(more)
     await userEvent.click(
-      await screen.findByRole("menuitemcheckbox", { name: "Favoritar" }),
+      await screen.findByRole("menuitemcheckbox", { name: "Favorite" }),
     )
     await expect(args.onFavoriteChange).toHaveBeenCalledWith(true)
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     await userEvent.click(more)
     const star = await screen.findByRole("menuitemcheckbox", {
-      name: "Favoritar",
+      name: "Favorite",
     })
     await expect(star).toHaveAttribute("aria-checked", "true")
     await userEvent.click(star)
@@ -338,15 +336,15 @@ export const Narrow: Story = {
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     await userEvent.click(more)
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Nova conversa" }),
+      await screen.findByRole("menuitem", { name: "New conversation" }),
     )
     await expect(args.onNewConversation).toHaveBeenCalledOnce()
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     await userEvent.click(more)
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Sobre este agente" }),
+      await screen.findByRole("menuitem", { name: "About this agent" }),
     )
-    const about = await screen.findByRole("dialog", { name: "Mídia paga" })
+    const about = await screen.findByRole("dialog", { name: "Paid media" })
     await waitFor(() => expect(about).toBeVisible())
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
@@ -355,11 +353,11 @@ export const Narrow: Story = {
     )
     await userEvent.click(more)
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Renomear conversa" }),
+      await screen.findByRole("menuitem", { name: "Rename conversation" }),
     )
     await waitFor(() =>
       expect(
-        canvas.getByRole("textbox", { name: "Nome da conversa" }),
+        canvas.getByRole("textbox", { name: "Conversation name" }),
       ).toHaveFocus(),
     )
     await userEvent.keyboard("{Escape}")
@@ -371,9 +369,9 @@ export const Narrow: Story = {
 
 const narrowHeader = createRef<HTMLElement>()
 
-/* O ref de quem usa recebe o topo, e a largura dele continua dobrando as ações no ⋯. */
+/* The user's ref gets the top, and its width still folds the actions into the ⋯. */
 export const NarrowWithRef: Story = {
-  name: "Estreito, com ref",
+  name: "Narrow, with a ref",
   parameters: { frame: { width: 420 } },
   render: (args) => <AgentHeader {...args} ref={narrowHeader} />,
   play: async ({ canvas, canvasElement }) => {
@@ -381,14 +379,14 @@ export const NarrowWithRef: Story = {
     await expect(narrowHeader.current).toBe(header)
     await waitFor(() => expect(header).toHaveAttribute("data-folded"))
     await expect(
-      canvas.queryByRole("button", { name: "Nova conversa" }),
+      canvas.queryByRole("button", { name: "New conversation" }),
     ).toBeNull()
   },
 }
 
-/* O primeiro quadro de um topo estreito já sai dobrado: as ações não aparecem para sumir em seguida. */
+/* The first frame of a narrow top is already folded: the actions don't show up only to disappear next. */
 export const NarrowFirstFrame: Story = {
-  name: "Estreito desde o primeiro quadro",
+  name: "Narrow from the first frame",
   parameters: { frame: { width: 420 } },
   render: () => <div data-testid="host" />,
   play: async ({ args, canvas }) => {
@@ -400,7 +398,7 @@ export const NarrowFirstFrame: Story = {
         host.querySelector('[data-slot="agent-header"]'),
       ).toHaveAttribute("data-folded")
       await expect(
-        within(host).queryByRole("button", { name: "Nova conversa" }),
+        within(host).queryByRole("button", { name: "New conversation" }),
       ).toBeNull()
     } finally {
       root.unmount()
@@ -414,24 +412,24 @@ const textWidth = (element: HTMLElement) => {
   return range.getBoundingClientRect().width
 }
 
-/* O título longo fica só com a sobra e trunca sozinho: o nome do agente não perde nenhuma letra. */
+/* A long title only gets the leftover space and truncates alone: the agent's name doesn't lose a letter. */
 export const LongTitle: Story = {
-  name: "Título longo (o nome fica inteiro)",
+  name: "Long title (the name stays whole)",
   args: {
     status: "working",
     defaultTitle:
-      "Campanha de Natal com o Kit Presente e o frete grátis para o Nordeste",
+      "Holiday campaign with the Gift Kit and free shipping to the Northeast",
   },
   parameters: { frame: { width: 560 } },
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Mídia paga, trabalhando. Ver o que este agente faz",
+      name: "Paid media, working. See what this agent does",
     })
     const name = trigger.querySelector<HTMLElement>(".truncate")
     const title = canvasElement.querySelector<HTMLElement>(
       '[data-slot="conversation-title"]',
     )
-    if (!name || !title) throw new Error("nome ou título ausente")
+    if (!name || !title) throw new Error("name or title missing")
     await expect(textWidth(title)).toBeGreaterThan(
       title.getBoundingClientRect().width,
     )

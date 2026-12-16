@@ -4,7 +4,7 @@ import { useId, useState } from "react"
 import { IconBox } from "@/components/ui/ai-chat/icon-box"
 import { Button } from "@/components/ui/button"
 
-const ads = ["Carrossel Kit Natal", "Story com cupom", "Reels de presentes"]
+const ads = ["Holiday Kit carousel", "Story with a coupon", "Gifts Reel"]
 
 export default function IconBoxInherit() {
   const [open, setOpen] = useState(false)
@@ -18,8 +18,8 @@ export default function IconBoxInherit() {
           tone="inherit"
           className="mt-0.5"
         />
-        O cupom NATAL10 vence amanhã às 23h59, e os anúncios que o citam param
-        junto.
+        The HOLIDAY10 coupon expires tomorrow at 23:59, and the ads that mention
+        it stop with it.
       </p>
       <Button
         size="compact"
@@ -29,7 +29,7 @@ export default function IconBoxInherit() {
         className="justify-self-start"
         onClick={() => setOpen((current) => !current)}
       >
-        <span>Ver os {ads.length} anúncios</span>
+        <span>View the {ads.length} ads</span>
         <IconBox
           icon={IconChevronDown}
           tone="inherit"

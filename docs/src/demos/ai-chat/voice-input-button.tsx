@@ -8,13 +8,13 @@ import {
 } from "@/components/ui/ai-chat/voice-recorder"
 
 const transcript =
-  "Pausa o conjunto de remarketing e passa o orçamento para o público de recompra."
+  "Pause the remarketing ad set and move the budget to the repeat purchase audience."
 
 const SAMPLES_PER_SECOND = 10
-// A onda desenha só as 180 barras mais novas: guardar mais só gasta memória.
+// The wave only draws the newest 180 bars: keeping more just wastes memory.
 const KEPT_LEVELS = 180
 
-/* Faz as vezes do volume do microfone, que o app lê a cada quadro com o Web Audio. */
+/* Stands in for the microphone volume, which the app reads every frame with Web Audio. */
 const levelAt = (index: number) =>
   index % 23 < 3
     ? 0.05
@@ -57,8 +57,8 @@ export default function VoiceInputButtonDemo() {
   return (
     <Composer
       className="w-full max-w-2xl"
-      label="Mensagem para Mídia paga"
-      placeholder="Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+      label="Message to Paid media"
+      placeholder="Ask Paid media for something. Use @ to mention campaigns and posts"
       value={draft}
       onValueChange={setDraft}
       onSubmit={send}

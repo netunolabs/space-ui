@@ -28,25 +28,25 @@ type MetricKind =
 type MetricStat = {
   label: string
   value: number
-  /** O valor do período anterior: dá a variação. */
+  /** The value of the previous period: it gives the change. */
   previous?: number
   kind?: MetricKind
-  /** `up` quando subir é bom (alcance), `down` quando cair é bom (CPA); sem ele, a variação é neutra. */
+  /** `up` when rising is good (reach), `down` when falling is good (CPA); without it, the change is neutral. */
   better?: "up" | "down"
-  /** `absolute` mostra a diferença ("−0,4"), e não a porcentagem. */
+  /** `absolute` shows the difference ("−0.4") instead of the percentage. */
   change?: "percent" | "absolute"
-  /** A unidade lida depois do valor: "pessoas". */
+  /** The unit read after the value: "people". */
   unit?: string
-  /** O número exato do tooltip, como "R$ 23,40 por compra"; sem ele, o valor sem arredondar. */
+  /** The exact number in the tooltip, such as "$23.40 per purchase"; without it, the unrounded value. */
   exact?: string
-  /** A definição do tooltip: "CPA: custo por aquisição." */
+  /** The definition in the tooltip: "CPA: cost per acquisition." */
   definition?: string
   trend?: number[]
-  /** A pergunta que o clique manda ao `onAsk`, como "Por que o CPA subiu?"; sem ela, a célula não é botão. */
+  /** The question a click sends to `onAsk`, such as "Why did CPA go up?"; without it, the cell is not a button. */
   question?: string
 }
 
-/* Três algarismos no compacto: "412 mil", "48,2 mil", "1,2 mi". */
+/* Three digits in compact form: "412K", "48.2K", "1.2M". */
 function compact(value: number) {
   const size = Math.abs(value)
   const group = Math.floor(Math.log10(Math.max(size, 1)) / 3)
@@ -76,14 +76,14 @@ const formatMetric = (value: number, kind: MetricKind = "number") =>
 type Delta = {
   text: string
   direction: number
-  verdict?: "melhor" | "pior"
-  /** O período anterior foi zero: não há porcentagem, e o texto diz de onde partiu. */
+  verdict?: "better" | "worse"
+  /** The previous period was zero: there is no percentage, and the text says where it started. */
   from?: string
 }
 
 function verdictOf(stat: MetricStat, direction: number) {
   if (stat.better === undefined) return undefined
-  return direction > 0 === (stat.better === "up") ? "melhor" : "pior"
+  return direction > 0 === (stat.better === "up") ? "better" : "worse"
 }
 
 function deltaOf(stat: MetricStat): Delta | undefined {
@@ -96,7 +96,7 @@ function deltaOf(stat: MetricStat): Delta | undefined {
     const from = formatMetric(previous, stat.kind)
     const direction = Math.sign(diff)
     return {
-      text: `antes ${from}`,
+      text: `was ${from}`,
       direction,
       verdict: verdictOf(stat, direction),
       from,
@@ -113,16 +113,19 @@ function deltaOf(stat: MetricStat): Delta | undefined {
   return { text, direction, verdict: verdictOf(stat, direction) }
 }
 
-/* O nome do botão: valor, para onde foi, contra quê e se é bom. O que se vê fica fora do nome. */
+/* The button name: value, where it went, against what and whether that is good. What is seen stays out of the name. */
 function spokenStat(stat: MetricStat, comparison: string) {
   const value = [stat.label, formatMetric(stat.value, stat.kind), stat.unit]
     .filter(Boolean)
     .join(" ")
   const delta = deltaOf(stat)
   if (!delta) return value
-  if (delta.direction === 0) return `${value}, igual em relação ${comparison}`
-  const size = delta.from ? `de ${delta.from}` : delta.text.replace(/^[+−]/, "")
-  const moved = `${delta.direction > 0 ? "subiu" : "caiu"} ${size} em relação ${comparison}`
+  if (delta.direction === 0)
+    return `${value}, unchanged compared with ${comparison}`
+  const size = delta.from
+    ? `from ${delta.from}`
+    : delta.text.replace(/^[+−]/, "")
+  const moved = `${delta.direction > 0 ? "up" : "down"} ${size} compared with ${comparison}`
   return [value, moved, delta.verdict].filter(Boolean).join(", ")
 }
 
@@ -154,8 +157,8 @@ function Sparkline({ points }: { points: number[] }) {
 }
 
 const tones = {
-  melhor: "text-status-success-text",
-  pior: "text-status-danger-text",
+  better: "text-status-success-text",
+  worse: "text-status-danger-text",
 } as const
 
 type MetricCellProps = {
@@ -167,7 +170,7 @@ type MetricCellProps = {
 const cell =
   "grid min-w-0 content-start gap-0.5 bg-card px-3 py-2.5 text-left outline-none transition-colors focus-visible:inset-ring-2 focus-visible:inset-ring-ring reduced-motion:transition-none"
 
-/* Só é botão com `onAsk` e `question`; sem eles, é um grupo focável que o texto lido nomeia, e o tooltip fica de descrição. */
+/* A button only with `onAsk` and `question`; without them, a focusable group named by the spoken text, with the tooltip as description. */
 function MetricCell({ stat, comparison, onAsk }: MetricCellProps) {
   const delta = deltaOf(stat)
   const Arrow =
@@ -184,10 +187,10 @@ function MetricCell({ stat, comparison, onAsk }: MetricCellProps) {
         className={cn(cell, "hover:bg-accent/50")}
       />
     ) : (
-      // biome-ignore lint/a11y/useSemanticElements: o grupo só dá nome à célula; não há campos de formulário.
+      // biome-ignore lint/a11y/useSemanticElements: the group only names the cell; there are no form fields.
       <div
         role="group"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: o foco só abre o tooltip com o valor exato; não há ação.
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: focus only opens the tooltip with the exact value; there is no action.
         tabIndex={0}
         aria-labelledby={spokenId}
         data-slot="metric-stat"
@@ -238,7 +241,7 @@ function MetricCell({ stat, comparison, onAsk }: MetricCellProps) {
         {(stat.previous !== undefined || stat.definition) && (
           <span className="block font-normal opacity-80">
             {stat.previous !== undefined &&
-              `Antes: ${precise[kind](stat.previous)}. `}
+              `Before: ${precise[kind](stat.previous)}. `}
             {stat.definition}
           </span>
         )}
@@ -264,7 +267,7 @@ type MetricStatsProps = {
   onAsk?: (question: string) => void
 }
 
-/* Menos de 480px de coluna põe duas por linha; a linha de 1px entre elas é o fundo aparecendo no vão. */
+/* Under 480px of column, two per row; the 1px line between them is the background showing through the gap. */
 function MetricStats({ stats, loading, comparison, onAsk }: MetricStatsProps) {
   const grid = cn(
     "grid grid-cols-2 gap-px bg-border @min-[480px]:grid-cols-(--metric-columns)",
@@ -274,11 +277,11 @@ function MetricStats({ stats, loading, comparison, onAsk }: MetricStatsProps) {
   } as React.CSSProperties
   if (loading)
     return (
-      // biome-ignore lint/a11y/useSemanticElements: o grupo só junta os esqueletos sob um nome, não há campos de formulário.
+      // biome-ignore lint/a11y/useSemanticElements: the group only gathers the skeletons under one name; there are no form fields.
       <div
         role="group"
         aria-busy="true"
-        aria-label="Carregando métricas"
+        aria-label="Loading metrics"
         style={style}
         className={grid}
       >

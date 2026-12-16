@@ -13,24 +13,24 @@ import {
 
 const photos: ComposerAttachment[] = [
   {
-    id: "loja-1",
-    name: "fachada-loja.jpg",
+    id: "store-1",
+    name: "storefront.jpg",
     kind: "image",
     src: "/scenery/natural-arch.jpg",
   },
   {
-    id: "loja-2",
-    name: "vitrine-interna.jpg",
+    id: "store-2",
+    name: "indoor-display.jpg",
     kind: "image",
     src: "/scenery/calm-sea.jpg",
     uploading: true,
   },
-  { id: "loja-3", name: "planta-da-loja.pdf", kind: "file" },
+  { id: "store-3", name: "store-floor-plan.pdf", kind: "file" },
 ]
 
 export default function AttachmentPreviewCompactCount() {
   const [items, setItems] = useState(photos)
-  const [note, setNote] = useState("Monta um post de inauguração")
+  const [note, setNote] = useState("Put together a grand opening post")
 
   return (
     <CollapsibleComposer
@@ -38,7 +38,7 @@ export default function AttachmentPreviewCompactCount() {
       className="w-full max-w-xl"
       expanded={({ collapse }) => (
         <Composer
-          label="Mensagem para Lojas"
+          label="Message to Stores"
           shortcut={null}
           value={note}
           onValueChange={setNote}
@@ -55,7 +55,7 @@ export default function AttachmentPreviewCompactCount() {
       )}
       compact={({ expand }) => (
         <CompactComposer
-          label="Mensagem para Lojas"
+          label="Message to Stores"
           value={note}
           onValueChange={setNote}
           onExpand={expand}

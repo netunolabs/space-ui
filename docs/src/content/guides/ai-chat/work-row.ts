@@ -10,7 +10,7 @@ export const guide: Guide = {
       id: "statuses",
       title: "Status and verb tense",
       description:
-        'Give `verb` the three tenses and the row picks one from `status`: "Agendando" while it runs, "Agendou" when done, "Agendar" with "falhou" or "interrompido". The time runs from `startedAt` while the step runs and shows `duration` after. Here only the failure has a detail, so only then the row opens.',
+        'Give `verb` the three tenses and the row picks one from `status`: "Scheduling" while it runs, "Scheduled" when done, "Schedule" with "failed" or "interrupted". The time runs from `startedAt` while the step runs and shows `duration` after. Here only the failure has a detail, so only then the row opens.',
     },
     {
       id: "pill-and-tally",
@@ -66,11 +66,11 @@ export const guide: Guide = {
             },
             {
               name: "error",
-              description: 'Failed: "falhou" in red. Put the reason inside.',
+              description: 'Failed: "failed" in red. Put the reason inside.',
             },
             {
               name: "stopped",
-              description: 'Stopped by the person: "interrompido".',
+              description: 'Stopped by the person: "interrupted".',
             },
             {
               name: "waiting",
@@ -121,12 +121,12 @@ export const guide: Guide = {
           name: "tally",
           type: "ReactNode",
           description:
-            'A count or a change at the right of the title, such as "12 de 15" or "R$ 1.200 → R$ 1.600/dia". It is cut before the title.',
+            'A count or a change at the right of the title, such as "12 of 15" or "$1,200 → $1,600/day". It is cut before the title.',
         },
         {
           name: "statusText",
           type: "ReactNode",
-          description: 'Replaces "falhou" and "interrompido", or adds one.',
+          description: 'Replaces "failed" and "interrupted", or adds one.',
         },
         {
           name: "statusTone",
@@ -208,7 +208,7 @@ export const guide: Guide = {
     {
       component: "WorkRowRoot",
       description:
-        'The root of a row built from parts. It holds the status and the open state. `verbFor(verb, status)` gives the tense the shortcut uses, and `STATUS_WORDS` its words, "falhou" and "interrompido".',
+        'The root of a row built from parts. It holds the status and the open state. `verbFor(verb, status)` gives the tense the shortcut uses, and `STATUS_WORDS` its words, "failed" and "interrupted".',
       props: [
         {
           name: "status",
@@ -340,7 +340,7 @@ export const guide: Guide = {
     {
       component: "WorkRowStatusText",
       description:
-        'The status word after the time, such as "falhou" or "recusou".',
+        'The status word after the time, such as "failed" or "declined".',
       props: [
         {
           name: "tone",
@@ -348,8 +348,8 @@ export const guide: Guide = {
           default: '"neutral"',
           description: "The color of the word.",
           values: [
-            { name: "neutral", description: 'Faint, such as "interrompido".' },
-            { name: "danger", description: 'Red, for "falhou".' },
+            { name: "neutral", description: 'Faint, such as "interrupted".' },
+            { name: "danger", description: 'Red, for "failed".' },
             {
               name: "warning",
               description:
@@ -389,10 +389,10 @@ export const guide: Guide = {
   ],
   accessibility: [
     "With a detail, the header is a `button` with `aria-expanded`, and Enter or Space opens and closes it. Without one, it is plain text with no button.",
-    'The button is named by its text, and the time is read in full, such as "7 segundos", while the screen shows "7 s".',
+    'The button is named by its text, and the time is read in full, such as "7 seconds", while the screen shows "7 s".',
     "The full sentence sits in the `title` of the text, not of the button, so screen readers do not hear it twice.",
     "Closed, the detail leaves the DOM, so Tab goes straight to the next row.",
-    'Icons are hidden from screen readers, and failures are said in words, "falhou" or "interrompido", not only in color.',
+    'Icons are hidden from screen readers, and failures are said in words, "failed" or "interrupted", not only in color.',
     "Keyboard focus shows a ring inside the header and the same ink and chevron as hover.",
     "The shine stops and the panel opens without animation when the system asks for reduced motion; the shine also pauses off screen.",
   ],

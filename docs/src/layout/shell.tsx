@@ -1,40 +1,16 @@
-import { useEffect, useState } from "react"
-import { Navigate, Outlet, useLocation } from "react-router"
+import { useState } from "react"
+import { Outlet, useLocation } from "react-router"
 
-import { useBrowserShortcuts } from "./browser-shortcuts"
-import { hashId } from "./hash"
 import { MobileNav } from "./mobile-nav"
 import { Navbar } from "./navbar"
 import { PageErrorBoundary } from "./page-error"
 import { Sidebar } from "./sidebar"
 
-function useScrollOnNavigate() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    const target = hash ? document.getElementById(hashId(hash)) : null
-    if (target) target.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [pathname, hash])
-}
-
-// As rotas são minúsculas, com uma barra só e sem barra no fim; `//x` viraria URL externa e o Navigate lançaria.
-function canonical(pathname: string): string {
-  const path = pathname.replace(/\/{2,}/g, "/").replace(/\/+$/, "")
-  return (path || "/").toLowerCase()
-}
-
 export function Shell() {
-  const { pathname, search, hash } = useLocation()
+  const { pathname } = useLocation()
   const [menuAt, setMenuAt] = useState<string>()
-  // O menu guarda a rota em que abriu e esquece ao sair dela: voltar ou escolher na busca o fecha, e ele não reabre sozinho.
+  // The menu keeps the route it opened on and forgets it on leaving: going back or picking a search result closes it, and it stays closed.
   if (menuAt !== undefined && menuAt !== pathname) setMenuAt(undefined)
-  useScrollOnNavigate()
-  useBrowserShortcuts()
-
-  const path = canonical(pathname)
-  if (path !== pathname) {
-    return <Navigate replace to={{ pathname: path, search, hash }} />
-  }
 
   return (
     <div className="min-h-dvh">

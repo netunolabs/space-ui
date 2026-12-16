@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// As flags num script, e não no tsconfig, para não chegarem ao `typecheck`.
-// Conta só os códigos delas no código de cada pacote: o resto é do typecheck.
+// The flags live here, not in the tsconfig, so `typecheck` stays without them.
+// Only their codes count; the rest belongs to typecheck.
 import { spawnSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
@@ -35,7 +35,7 @@ function check(pkg) {
   const cwd = join(root, pkg)
   const tsc = join(cwd, "node_modules/typescript/bin/tsc")
   if (!existsSync(tsc)) {
-    return { error: `${pkg}: o typescript não está instalado (just install).` }
+    return { error: `${pkg}: typescript is not installed (just install).` }
   }
   const run = spawnSync(
     process.execPath,
@@ -43,7 +43,7 @@ function check(pkg) {
     { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
   )
   if (run.error)
-    return { error: `${pkg}: o tsc não rodou: ${run.error.message}` }
+    return { error: `${pkg}: tsc didn't run: ${run.error.message}` }
   const output = `${run.stdout ?? ""}${run.stderr ?? ""}`
   const own = []
   let diagnostics = 0
@@ -58,15 +58,15 @@ function check(pkg) {
     }
     own.push(`${pkg}/${line}`)
   }
-  // O tsc falhou sem diagnóstico reconhecível (tsconfig errado, queda): nunca é engolido.
+  // tsc failed without a recognizable diagnostic (wrong tsconfig, crash): it is never swallowed.
   if (run.status !== 0 && diagnostics === 0) {
     return {
-      error: `${pkg}: o tsc saiu ${run.status} sem diagnóstico:\n${output}`,
+      error: `${pkg}: tsc exited with ${run.status} and no diagnostic:\n${output}`,
     }
   }
-  // Erro fora das três flags: o `just typecheck` acusa, e aqui a contagem seria falsa.
+  // An error outside the three flags: `just typecheck` reports it, and here the count would be false.
   if (run.status !== 0 && own.length === 0) {
-    return { error: `${pkg}: erro de tipo fora das flags; rode o typecheck.` }
+    return { error: `${pkg}: type error outside the flags; run typecheck.` }
   }
   return { own, diagnostics }
 }
@@ -81,7 +81,7 @@ for (const pkg of Object.keys(PACKAGES)) {
   }
   for (const line of result.own) console.error(line)
   console.log(
-    `tsc flags: ${pkg}: ${result.own.length} achado(s) (${result.diagnostics} diagnóstico(s) no programa).`,
+    `tsc flags: ${pkg}: ${result.own.length} finding(s) (${result.diagnostics} diagnostic(s) in the program).`,
   )
   if (result.own.length > 0) failed = true
 }

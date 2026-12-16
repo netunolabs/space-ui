@@ -12,13 +12,13 @@ export const guide: Guide = {
       id: "when-it-fails",
       title: "When a flow fails",
       description:
-        'In the conversation, `MultiAgentFlow` says "falhou" and stays closed until the person opens it. The card opens by itself, and only on the phase that got stuck, with the failed task in red and the ones it held back marked "parado".',
+        'In the conversation, `MultiAgentFlow` says "failed" and stays closed until the person opens it. The card opens by itself, and only on the phase that got stuck, with the failed task in red and the ones it held back marked "stopped".',
     },
     {
       id: "stacked-flows",
       title: "More than one flow",
       description:
-        '`MultiAgentFlowStack` shows the first flow in front, with "+1 fluxo" and two edges behind it. The front card becomes a button that calls `onShowAll`; here it opens a dialog with every flow.',
+        '`MultiAgentFlowStack` shows the first flow in front, with "+1 workflow" and two edges behind it. The front card becomes a button that calls `onShowAll`; here it opens a dialog with every flow.',
     },
   ],
   api: [
@@ -31,14 +31,14 @@ export const guide: Guide = {
           name: "name",
           type: "string",
           required: true,
-          description: 'The name of the flow: "Lançamento Sérum C".',
+          description: 'The name of the flow: "Serum C launch".',
         },
         {
           name: "phases",
           type: "FlowPhase[]",
           required: true,
           description:
-            'The phases, in order, with their tasks. The header counts the tasks done: "(3/7 etapas)".',
+            'The phases, in order, with their tasks. The header counts the tasks done: "(3/7 steps)".',
         },
         {
           name: "status",
@@ -48,25 +48,25 @@ export const guide: Guide = {
           values: [
             {
               name: "queued",
-              description: '"Na fila:" and the number of steps.',
+              description: '"Queued:" and the number of steps.',
             },
             {
               name: "running",
               description:
-                '"Rodando o fluxo", with shine and the time running. Opens by itself and stays open when it ends.',
+                '"Running the workflow", with shine and the time running. Opens by itself and stays open when it ends.',
             },
             {
               name: "done",
-              description: '"Rodou o fluxo", dimmed.',
+              description: '"Ran the workflow", dimmed.',
             },
             {
               name: "failed",
-              description: '"Rodar o fluxo" with "falhou" in red.',
+              description: '"Run the workflow" with "failed" in red.',
             },
             {
               name: "stopped",
               description:
-                '"Rodar o fluxo" with "interrompido", for a flow the person stopped.',
+                '"Run the workflow" with "interrupted", for a flow the person stopped.',
             },
           ],
         },
@@ -74,7 +74,7 @@ export const guide: Guide = {
           name: "verb",
           type: "string | { running: string; done: string; failed?: string }",
           default:
-            '{ running: "Rodando o fluxo", done: "Rodou o fluxo", failed: "Rodar o fluxo" }',
+            '{ running: "Running the workflow", done: "Ran the workflow", failed: "Run the workflow" }',
           description:
             "The verb before the name, in each tense. `failed` serves `stopped` too.",
         },
@@ -141,7 +141,7 @@ export const guide: Guide = {
           type: '"queued" | "running" | "done" | "failed" | "stopped"',
           default: '"running"',
           description:
-            'Only `running` and `failed` open to the phases. Every status but `running` shows a label at the end: "Na fila", "Concluído", "Falhou" or "Cancelado".',
+            'Only `running` and `failed` open to the phases. Every status but `running` shows a label at the end: "Queued", "Done", "Failed" or "Canceled".',
         },
         {
           name: "startedAt",
@@ -165,13 +165,13 @@ export const guide: Guide = {
           type: "number",
           default: "0",
           description:
-            'How many other flows are behind this one, shown as "+2 fluxos". With it, the card does not open.',
+            'How many other flows are behind this one, shown as "+2 workflows". With it, the card does not open.',
         },
         {
           name: "label",
           type: "string",
           description:
-            'The name screen readers hear in place of the visible header. By default "Fluxo:", the name and the progress.',
+            'The name screen readers hear in place of the visible header. By default "Workflow:", the name and the progress.',
         },
         {
           name: "onShowAll",
@@ -269,7 +269,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            'What the agent does, after its name: "escrevendo 4 legendas", "revisar os anúncios".',
+            'What the agent does, after its name: "writing 4 captions", "review the ads".',
         },
         {
           name: "status",
@@ -279,7 +279,7 @@ export const guide: Guide = {
           values: [
             {
               name: "queued",
-              description: 'A dashed circle and "na fila".',
+              description: 'A dashed circle and "queued".',
             },
             {
               name: "running",
@@ -294,7 +294,7 @@ export const guide: Guide = {
             {
               name: "paused",
               description:
-                'A pause icon and "parado", for a task held back by a failure or a stop.',
+                'A pause icon and "stopped", for a task held back by a failure or a stop.',
             },
           ],
         },
@@ -319,10 +319,10 @@ export const guide: Guide = {
   ],
   accessibility: [
     "The conversation row and the card that opens are buttons with `aria-expanded`, opened by Enter and Space, and so is each phase.",
-    'The card reads as one sentence, "Fluxo: Campanha de Natal, 2 de 5 etapas"; its visible header, with the counts and the strip, is hidden from screen readers.',
-    'In the stack, the front card says how many flows there are before the one in front: "2 fluxos rodando. Na frente: …".',
-    'Each task says its state in a word, such as "feito" or "na fila", never with the icon alone, and each phase says its count, "2 de 3".',
-    'When the phases scroll, they are a region named "Fases de" plus the flow\'s name, which Tab reaches to scroll by keyboard.',
+    'The card reads as one sentence, "Workflow: Holiday campaign, 2 of 5 steps"; its visible header, with the counts and the strip, is hidden from screen readers.',
+    'In the stack, the front card says how many flows there are before the one in front: "2 workflows running. In front: …".',
+    'Each task says its state in a word, such as "done" or "queued", never with the icon alone, and each phase says its count, "2 of 3".',
+    'When the phases scroll, they are a region named "Phases of" plus the flow\'s name, which Tab reaches to scroll by keyboard.',
     "The pulse of the active segment, the spinners and the shine stop with reduced motion and while off screen.",
   ],
 }

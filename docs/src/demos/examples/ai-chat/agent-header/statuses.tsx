@@ -10,11 +10,11 @@ import {
 } from "@/components/ui/segmented-control"
 
 const options: { value: AgentStatus; label: string }[] = [
-  { value: "idle", label: "Parado" },
-  { value: "working", label: "Trabalhando" },
-  { value: "waiting", label: "Aguardando" },
-  { value: "failed", label: "Falhou" },
-  { value: "disconnected", label: "Sem conta" },
+  { value: "idle", label: "Stopped" },
+  { value: "working", label: "Working" },
+  { value: "waiting", label: "Waiting" },
+  { value: "failed", label: "Failed" },
+  { value: "disconnected", label: "No account" },
 ]
 
 export default function AgentHeaderStatuses() {
@@ -23,7 +23,7 @@ export default function AgentHeaderStatuses() {
   return (
     <div className="grid w-full max-w-xl gap-3">
       <SegmentedControl<AgentStatus>
-        aria-label="Estado do agente"
+        aria-label="Agent status"
         size="compact"
         value={status}
         onValueChange={(next) => next && setStatus(next)}
@@ -36,9 +36,9 @@ export default function AgentHeaderStatuses() {
       </SegmentedControl>
       <div className="overflow-hidden rounded-xl ring-1 ring-border">
         <AgentHeader
-          agent={{ name: "Relatórios", hue: "netuno" }}
+          agent={{ name: "Reports", hue: "uranus" }}
           status={status}
-          title="Fechamento de novembro"
+          title="November close"
           className="border-b-0"
         />
       </div>

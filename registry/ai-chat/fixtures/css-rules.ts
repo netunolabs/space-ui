@@ -1,6 +1,6 @@
 type FlatRule = { selector: string; style: CSSStyleDeclaration }
 
-/* As regras com o `&` do CSS aninhado já trocado pelo seletor de fora. */
+/* The rules with the nested CSS `&` already replaced by the outer selector. */
 function rulesOf(
   group: CSSStyleSheet | CSSGroupingRule,
   parent = "",
@@ -30,7 +30,7 @@ function matches(element: Element, selector: string) {
   }
 }
 
-/* Os eventos do teste não ativam o :hover do CSS: lê o valor que uma regra de hover do elemento dá à propriedade. */
+/* Test events don't trigger the CSS :hover: this reads the value that one of the element's hover rules gives the property. */
 function hoverValue(element: Element, property: string) {
   return [...document.styleSheets]
     .flatMap((sheet) => rulesOf(sheet))

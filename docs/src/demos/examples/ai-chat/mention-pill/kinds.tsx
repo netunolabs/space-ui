@@ -11,22 +11,22 @@ export default function MentionPillKinds() {
         <MentionPill
           kind="agent"
           label="Designer"
-          hue="mare"
+          hue="tide"
           href="#designer"
         />
         <MentionPill kind="person" label="Bruno Tavares" href="#bruno" />
         <MentionPill
           kind="conversation"
-          label="Briefing de verão"
-          href="#briefing-de-verao"
+          label="Summer briefing"
+          href="#summer-briefing"
         />
       </div>
       <div className="flex flex-wrap gap-2">
         <MentionPill
           kind="campaign"
-          label="Volta às aulas"
+          label="Back to school"
           status="active"
-          href="#volta-as-aulas"
+          href="#back-to-school"
         />
         <MentionPill
           kind="campaign"
@@ -34,34 +34,34 @@ export default function MentionPillKinds() {
           status="problem"
           href="#leads-b2b"
         />
-        <MentionPill kind="campaign" label="Dia das Mães" status="paused" />
+        <MentionPill kind="campaign" label="Mother's Day" status="paused" />
       </div>
       <div className="flex flex-wrap gap-2">
         <MentionPill
           kind="post"
           platform="tiktok"
-          label="Tutorial de pele oleosa"
+          label="Oily skin tutorial"
           href="#tutorial"
         />
         <MentionPill
           kind="file"
-          label="paleta-verao.png"
-          onOpen={() => setPreview("paleta-verao.png")}
+          label="summer-palette.png"
+          onOpen={() => setPreview("summer-palette.png")}
         />
         <MentionPill
           kind="file"
-          label="roteiro-reels.docx"
-          onOpen={() => setPreview("roteiro-reels.docx")}
+          label="reels-script.docx"
+          onOpen={() => setPreview("reels-script.docx")}
         />
         <MentionPill
           kind="post"
-          label="Sorteio de 1 ano"
-          href="#sorteio-de-1-ano"
+          label="1-year giveaway"
+          href="#1-year-giveaway"
           removed
         />
       </div>
       <p className="min-h-5 text-xs text-muted-foreground" aria-live="polite">
-        {preview && `Prévia aberta: ${preview}`}
+        {preview && `Preview open: ${preview}`}
       </p>
     </div>
   )

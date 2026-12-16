@@ -11,7 +11,7 @@ const path = (relative: string) =>
 
 const DEMO = "?demo"
 
-// `import demo from "./x.tsx?demo"` traz o componente e o código do mesmo arquivo: a página não tem como juntar um com o outro errado.
+// `import demo from "./x.tsx?demo"` brings the component and the code of the same file: the page can't pair one with the wrong other.
 function demos(): Plugin {
   return {
     name: "space-ui-docs:demo",
@@ -30,7 +30,7 @@ function demos(): Plugin {
 
 export default defineConfig({
   plugins: [demos(), react(), tailwindcss(), spaceUi()],
-  // Os `@/` do kit apontam para `registry/`, como num app depois do `shadcn add`.
+  // The kit's `@/` paths point to `registry/`, as in an app after `shadcn add`.
   resolve: {
     alias: [
       { find: /^~\//, replacement: `${path("src")}/` },

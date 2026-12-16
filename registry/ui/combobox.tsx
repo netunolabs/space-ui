@@ -12,7 +12,7 @@ const ControlContext = React.createContext<
   [HTMLElement | null, (el: HTMLElement | null) => void]
 >([null, () => {}])
 
-/* Guarda a caixa para o `ComboboxContent` se alinhar a ela, e não só ao input, que encolhe com os chips e os botões. */
+/* Keeps the box so `ComboboxContent` aligns to it, not just to the input, which shrinks with the chips and buttons. */
 function Combobox<T = string, Multiple extends boolean | undefined = false>(
   props: CB.ComboboxProps<T, Multiple>,
 ) {
@@ -41,7 +41,7 @@ function ComboboxLabel({
   )
 }
 
-/* A caixa: o input, os chips (se houver) e os botões ficam dentro dela. */
+/* The box: the input, the chips (if any) and the buttons sit inside it. */
 function ComboboxControl({
   className,
   ref,

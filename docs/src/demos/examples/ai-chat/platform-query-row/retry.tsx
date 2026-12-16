@@ -25,31 +25,31 @@ export default function PlatformQueryRetry() {
         className="w-full"
         platform="instagram"
         verb={{
-          running: "Consultando o alcance no Instagram",
-          done: "Consultou o alcance no Instagram",
-          failed: "Consultar o alcance no Instagram",
+          running: "Checking reach on Instagram",
+          done: "Checked reach on Instagram",
+          failed: "Check reach on Instagram",
         }}
-        object="Reels Rotina da noite"
+        object="Evening routine Reel"
         status={attempt}
         startedAt={startedAt}
         duration={attempt === "error" ? 30 : 2}
         defaultOpen
         reason={
           attempt === "error" &&
-          "O Instagram não respondeu em 30 s. O alcance citado na conversa pode estar desatualizado."
+          "Instagram didn't respond in 30 s. The reach quoted in the conversation may be outdated."
         }
         params={[
-          { label: "Conta", value: "@lumicosmeticos" },
+          { label: "Account", value: "@lumicosmetics" },
           {
-            label: "Métricas",
-            value: "alcance, salvamentos e compartilhamentos",
+            label: "Metrics",
+            value: "reach, saves and shares",
           },
         ]}
         result={
           attempt === "done" && (
             <p className="border-t border-border-subtle px-3 py-2.5 text-[13px] leading-5 text-foreground">
-              O Reels alcançou 38,4 mil contas, com 2,1 mil salvamentos e 640
-              compartilhamentos desde a publicação.
+              The Reel reached 38.4K accounts, with 2.1K saves and 640 shares
+              since it was published.
             </p>
           )
         }
@@ -57,10 +57,10 @@ export default function PlatformQueryRetry() {
       <Button
         size="xs"
         variant="outline"
-        pendingAnnouncement="Consultando o Instagram"
+        pendingAnnouncement="Checking Instagram"
         onClick={query}
       >
-        {attempt === "error" ? "Tentar de novo" : "Consultar de novo"}
+        {attempt === "error" ? "Try again" : "Check again"}
       </Button>
     </div>
   )

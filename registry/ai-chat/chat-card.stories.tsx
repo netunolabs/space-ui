@@ -36,7 +36,7 @@ import { PersonAvatar } from "./person-avatar"
 import { StatusLabel } from "./status-label"
 
 const meta = {
-  title: "AI Chat/Base/Cartão",
+  title: "AI Chat/Base/Card",
   component: ChatCard,
   tags: ["autodocs"],
   argTypes: {
@@ -61,29 +61,29 @@ const UPDATED = new Date("2026-12-10T14:32:00-03:00")
 const WEEK = formatDateRange("2026-12-03", "2026-12-09", { now: UPDATED })
 
 const metrics = [
-  { label: "Alcance", value: formatCompact(48_200) },
-  { label: "Gasto", value: formatCurrency(1234.56) },
+  { label: "Reach", value: formatCompact(48_200) },
+  { label: "Spend", value: formatCurrency(1234.56) },
   { label: "CTR", value: formatPercent(2.4) },
 ]
 
-/* O bloco dentro da conversa: cabeçalho, corpo e rodapé com as ações à direita. */
+/* The block inside the conversation: header, body and footer with the actions on the right. */
 export const Default: Story = {
-  name: "Na conversa",
+  name: "In the conversation",
   render: (args) => (
     <ChatCard {...args}>
       <ChatCardHeader icon={IconChartBar}>
-        <ChatCardTitle>Desempenho do Kit Natal</ChatCardTitle>
+        <ChatCardTitle>Holiday Kit performance</ChatCardTitle>
         <ChatCardMeta>Meta Ads · {WEEK}</ChatCardMeta>
         <ChatCardActions>
           <CopyAction
             size="xs"
-            label="Copiar números"
-            text="Alcance 48,2 mil · Gasto R$ 1.234,56 · CTR 2,4%"
-            announcement="Números copiados"
+            label="Copy numbers"
+            text="Reach 48.2K · Spend $1,234.56 · CTR 2.4%"
+            announcement="Numbers copied"
           />
           <IconAction
             size="xs"
-            label="Abrir no Meta Ads"
+            label="Open in Meta Ads"
             icon={IconExternalLink}
           />
         </ChatCardActions>
@@ -102,11 +102,11 @@ export const Default: Story = {
       </ChatCardBody>
       <ChatCardFooter>
         <span>
-          Atualizado às <ChatTime date={UPDATED} className="text-inherit" />
+          Updated at <ChatTime date={UPDATED} className="text-inherit" />
         </span>
         <ChatCardActions>
           <Button size="xs" variant="ghost">
-            Ver por anúncio
+            View by ad
           </Button>
         </ChatCardActions>
       </ChatCardFooter>
@@ -116,22 +116,22 @@ export const Default: Story = {
     const card = canvasElement.querySelector("[data-slot=chat-card]")
     await expect(card).toHaveAttribute("data-variant", "default")
     await expect(
-      canvas.getByRole("button", { name: "Copiar números" }),
+      canvas.getByRole("button", { name: "Copy numbers" }),
     ).toBeVisible()
     await expect(canvas.getByText("14:32")).toBeVisible()
-    await expect(canvas.getByText("Meta Ads · 3 a 9 dez")).toBeVisible()
+    await expect(canvas.getByText("Meta Ads · Dec 3 – 9")).toBeVisible()
   },
 }
 
-/* Acima do composer: a superfície elevada. */
+/* Above the composer: the raised surface. */
 export const Raised: Story = {
-  name: "Acima do composer",
+  name: "Above the composer",
   args: { variant: "raised" },
   render: (args) => (
     <ChatCard {...args}>
       <ChatCardHeader className="min-h-9 text-[13px]">
-        <ChatCardTitle>Em segundo plano</ChatCardTitle>
-        <ChatCardMeta>2 tarefas</ChatCardMeta>
+        <ChatCardTitle>In the background</ChatCardTitle>
+        <ChatCardMeta>2 tasks</ChatCardMeta>
       </ChatCardHeader>
       <ChatCardBody className="grid gap-2 px-3 pt-2 pb-3 text-[13px]">
         <div className="flex items-center gap-2">
@@ -139,17 +139,20 @@ export const Raised: Story = {
             <Spinner />
           </IconBox>
           <span className="min-w-0 flex-1 truncate">
-            Gerando 4 variações do criativo do Kit Natal
+            Generating 4 variations of the Holiday Kit creative
           </span>
           <span className="text-xs text-muted-foreground tabular-nums">
-            2 de 4
+            2 of 4
           </span>
         </div>
-        <SweepBar label="Gerando 4 variações do criativo" className="ml-5.5" />
+        <SweepBar
+          label="Generating 4 variations of the creative"
+          className="ml-5.5"
+        />
         <div className="flex items-center gap-2">
           <IconBox icon={IconCalendarTime} />
           <span className="min-w-0 flex-1 truncate">
-            Agendar 6 posts da semana
+            Schedule 6 posts for the week
           </span>
           <StatusLabel status="queued" />
         </div>
@@ -162,32 +165,32 @@ export const Raised: Story = {
     await expect(card).toHaveClass("bg-surface-raised")
     await expect(
       canvas.getByRole("progressbar", {
-        name: "Gerando 4 variações do criativo",
+        name: "Generating 4 variations of the creative",
       }),
     ).toBeVisible()
-    await expect(canvas.getByText("Na fila")).toBeVisible()
+    await expect(canvas.getByText("Queued")).toBeVisible()
   },
 }
 
-/* O botão elevado do protótipo; o Button do kit ainda não tem essa variante. */
+/* The prototype's raised button; the kit's Button doesn't have this variant yet. */
 const raised =
   "border-0 bg-control shadow-control hover:bg-control hover:shadow-control-hover"
 
-/* Pede uma ação: anel neutro, só o ponto com halo marca o pedido. Os botões ficam dentro do corpo. */
+/* Asks for an action: neutral ring, only the dot with a halo marks the request. The buttons sit inside the body. */
 export const Attention: Story = {
-  name: "Pede atenção",
+  name: "Asks for attention",
   args: { variant: "attention" },
   render: (args) => (
     <ChatCard {...args}>
       <ChatCardHeader>
-        <ChatCardTitle>Aprovação necessária</ChatCardTitle>
+        <ChatCardTitle>Approval needed</ChatCardTitle>
       </ChatCardHeader>
       <ChatCardBody>
         <p className="line-clamp-2 font-medium">
-          Publicar no Instagram @lumicosmeticos agora
+          Publish to Instagram @lumicosmetics now
         </p>
         <p className="mt-0.5 text-[13px] leading-[18px] text-muted-foreground">
-          Visível para 12,4 mil seguidores
+          Visible to 12.4K followers
         </p>
         <ChatCardFooter variant="inline">
           <Button
@@ -196,13 +199,13 @@ export const Attention: Story = {
             className="mr-auto px-2.5"
             onClick={fn()}
           >
-            Não publicar
+            Don't publish
           </Button>
           <Button size="sm" variant="outline" className={cn(raised, "px-2.5")}>
-            <IconCalendarTime aria-hidden="true" /> Agendar
+            <IconCalendarTime aria-hidden="true" /> Schedule
           </Button>
           <Button size="sm" className="px-2.5">
-            Publicar 1 post
+            Publish 1 post
           </Button>
         </ChatCardFooter>
       </ChatCardBody>
@@ -232,45 +235,43 @@ export const Attention: Story = {
     )
     await userEvent.tab()
     await expect(
-      canvas.getByRole("button", { name: "Não publicar" }),
+      canvas.getByRole("button", { name: "Don't publish" }),
     ).toHaveFocus()
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* Um erro ao aplicar: o ponto fica vermelho e a caixa do erro é anunciada. */
+/* An error while applying: the dot turns red and the error box is announced. */
 export const AttentionError: Story = {
-  name: "Erro ao aplicar",
+  name: "Error while applying",
   args: { variant: "attention", attentionTone: "danger" },
   render: (args) => (
     <ChatCard {...args}>
       <ChatCardHeader>
-        <ChatCardTitle>Aprovação necessária</ChatCardTitle>
+        <ChatCardTitle>Approval needed</ChatCardTitle>
       </ChatCardHeader>
       <ChatCardBody>
-        <p className="font-medium">
-          Publicar no Instagram @lumicosmeticos agora
-        </p>
+        <p className="font-medium">Publish to Instagram @lumicosmetics now</p>
         <p className="mt-0.5 text-[13px] leading-[18px] text-muted-foreground">
-          Visível para 12,4 mil seguidores
+          Visible to 12.4K followers
         </p>
         <ChatCardFooter variant="inline">
           <Button size="sm" variant="ghost" className="mr-auto px-2.5">
-            Não publicar
+            Don't publish
           </Button>
           <Button size="sm" variant="outline" className={cn(raised, "px-2.5")}>
-            <IconPhoto aria-hidden="true" /> Trocar imagem
+            <IconPhoto aria-hidden="true" /> Change image
           </Button>
           <Button size="sm" className="px-2.5">
-            Tentar de novo
+            Try again
           </Button>
         </ChatCardFooter>
         <p
           aria-live="polite"
           className="mt-3 rounded-lg border border-status-danger/25 bg-status-danger/6 px-2.5 py-1.5 text-[13px] leading-[18px] text-status-danger-text"
         >
-          Não deu para publicar: o Instagram recusou a imagem 3, que passa de 8
-          MB. Troque a imagem ou tente de novo.
+          Couldn't publish: Instagram rejected image 3, which is over 8 MB.
+          Change the image or try again.
         </p>
       </ChatCardBody>
     </ChatCard>
@@ -278,21 +279,21 @@ export const AttentionError: Story = {
   play: async ({ canvas, canvasElement }) => {
     const dot = canvasElement.querySelector("[data-slot=status-dot]")
     await expect(dot).toHaveAttribute("data-tone", "danger")
-    await expect(canvas.getByText(/Não deu para publicar/)).toHaveAttribute(
+    await expect(canvas.getByText(/Couldn't publish/)).toHaveAttribute(
       "aria-live",
       "polite",
     )
   },
 }
 
-/* O começo do cabeçalho pode ser outra coisa: o relógio de um agendamento, as iniciais de quem aprova. */
+/* The header can start with something else: the clock of a schedule, the initials of the approver. */
 export const Leading: Story = {
-  name: "Com outro começo",
+  name: "With another start",
   render: () => (
     <div className="grid gap-3">
       <ChatCard>
         <ChatCardHeader leading={<IconBox icon={IconClock} />}>
-          <ChatCardTitle>Agendado</ChatCardTitle>
+          <ChatCardTitle>Scheduled</ChatCardTitle>
           <ChatCardMeta>
             <ChatTime
               date="2026-12-11T18:00:00-03:00"
@@ -302,19 +303,19 @@ export const Leading: Story = {
           </ChatCardMeta>
         </ChatCardHeader>
         <ChatCardBody className="text-[13px] text-muted-foreground">
-          Carrossel do Kit Natal no Instagram, no horário do seu público mais
-          ativo.
+          Holiday Kit carousel on Instagram, at your audience's most active
+          time.
         </ChatCardBody>
       </ChatCard>
       <ChatCard variant="attention">
         <ChatCardHeader leading={<PersonAvatar name="Ana Ribeiro" size={20} />}>
-          <ChatCardTitle>Aguardando Ana Ribeiro</ChatCardTitle>
+          <ChatCardTitle>Waiting for Ana Ribeiro</ChatCardTitle>
           <ChatCardMeta>
-            desde <ChatTime date={UPDATED} className="text-inherit" />
+            since <ChatTime date={UPDATED} className="text-inherit" />
           </ChatCardMeta>
         </ChatCardHeader>
         <ChatCardBody className="text-[13px] text-muted-foreground">
-          Aprovar o orçamento de dezembro: R$ 1.200 por dia, até 24 dez.
+          Approve the December budget: $1,200 a day, until Dec 24.
         </ChatCardBody>
       </ChatCard>
     </div>
@@ -334,16 +335,16 @@ export const Leading: Story = {
   },
 }
 
-/* Só o corpo, para um bloco simples como a lista de um plano. */
+/* Just the body, for a simple block such as a plan's list. */
 export const BodyOnly: Story = {
-  name: "Só o corpo",
+  name: "Body only",
   render: () => (
     <ChatCard>
       <ChatCardBody>
         <ol className="grid list-decimal gap-1 pl-5 text-[13px] text-muted-foreground">
-          <li>Ler os comentários do carrossel</li>
-          <li>Separar as perguntas sobre entrega</li>
-          <li>Escrever 3 respostas para aprovar</li>
+          <li>Read the carousel comments</li>
+          <li>Pick out the questions about delivery</li>
+          <li>Write 3 replies to approve</li>
         </ol>
       </ChatCardBody>
     </ChatCard>
@@ -355,9 +356,9 @@ export const BodyOnly: Story = {
   },
 }
 
-/* Em 360px: o título trunca e as ações continuam à direita. */
+/* At 360px: the title truncates and the actions stay on the right. */
 export const Mobile: Story = {
-  name: "No celular",
+  name: "On a phone",
   decorators: [
     (Story) => (
       <div className="w-[360px]">
@@ -369,48 +370,49 @@ export const Mobile: Story = {
     <ChatCard>
       <ChatCardHeader icon={IconListCheck}>
         <ChatCardTitle>
-          Plano da campanha de Natal da Lumi Cosméticos
+          Plan for the Lumi Cosmetics Holiday 2026 campaign
         </ChatCardTitle>
         <ChatCardActions>
-          <IconAction size="xs" label="Abrir plano" icon={IconExternalLink} />
+          <IconAction size="xs" label="Open plan" icon={IconExternalLink} />
         </ChatCardActions>
       </ChatCardHeader>
       <ChatCardBody className="text-[13px] text-muted-foreground">
-        6 etapas, 2 precisam da sua aprovação.
+        6 steps, 2 need your approval.
       </ChatCardBody>
     </ChatCard>
   ),
   play: async ({ canvas }) => {
-    const title = canvas.getByText(/Plano da campanha/)
+    const title = canvas.getByText(/Plan for the Lumi/)
     await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth)
     await expect(
-      canvas.getByRole("button", { name: "Abrir plano" }),
+      canvas.getByRole("button", { name: "Open plan" }),
     ).toBeVisible()
   },
 }
 
 const accept = fn()
 
-/* Com `overflow="visible"`, a barra ancorada no corpo sai do cartão sem ser cortada e continua clicável. */
+/* With `overflow="visible"`, the bar anchored to the body leaves the card without being cut and stays clickable. */
 export const OverflowVisible: Story = {
-  name: "Conteúdo que sai do cartão",
+  name: "Content that leaves the card",
   render: () => (
     <div className="pb-12">
       <ChatCard overflow="visible">
         <ChatCardHeader icon={IconPencil}>
-          <ChatCardTitle>Revisão da legenda</ChatCardTitle>
+          <ChatCardTitle>Caption review</ChatCardTitle>
         </ChatCardHeader>
         <ChatCardBody className="relative text-[13px] text-muted-foreground">
-          Kit Natal Lumi: presente que cuida de quem você ama, com frete grátis.
+          Lumi Holiday Kit: a gift that cares for the ones you love, with free
+          shipping.
           <fieldset
-            aria-label="Sugestão de troca"
+            aria-label="Suggested change"
             className="absolute m-0 border-0 top-[calc(100%-0.75rem)] left-3 z-10 flex gap-1 rounded-lg bg-popover p-1 shadow-popover"
           >
             <Button size="xs" variant="ghost" onClick={accept}>
-              Aceitar
+              Accept
             </Button>
             <Button size="xs" variant="ghost">
-              Recusar
+              Decline
             </Button>
           </fieldset>
         </ChatCardBody>
@@ -423,7 +425,7 @@ export const OverflowVisible: Story = {
     ) as HTMLElement
     await expect(card).toHaveAttribute("data-overflow", "visible")
     await expect(getComputedStyle(card).overflow).toBe("visible")
-    const bar = canvas.getByRole("group", { name: "Sugestão de troca" })
+    const bar = canvas.getByRole("group", { name: "Suggested change" })
     const barBox = bar.getBoundingClientRect()
     await expect(barBox.bottom).toBeGreaterThan(
       card.getBoundingClientRect().bottom,
@@ -433,7 +435,7 @@ export const OverflowVisible: Story = {
       barBox.bottom - 6,
     )
     await expect(bar.contains(outside)).toBe(true)
-    const button = canvas.getByRole("button", { name: "Aceitar" })
+    const button = canvas.getByRole("button", { name: "Accept" })
     await userEvent.click(button)
     await expect(accept).toHaveBeenCalled()
     button.blur()

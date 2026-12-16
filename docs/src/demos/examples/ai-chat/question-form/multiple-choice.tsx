@@ -10,28 +10,28 @@ import { RequestResolution } from "@/components/ui/ai-chat/request-frame"
 import { QuestionRecord } from "@/components/ui/ai-chat/request-record"
 
 const networks: ChoiceQuestionItem = {
-  id: "redes",
-  prompt: "Em quais redes o Kit Natal vai aparecer?",
+  id: "networks",
+  prompt: "Which networks will the Holiday Kit appear on?",
   kind: "multiple",
   options: [
     {
       value: "instagram",
       label: "Instagram",
-      description: "Feed, Reels e Stories",
+      description: "Feed, Reels and Stories",
     },
-    { value: "tiktok", label: "TikTok", description: "Vídeos curtos" },
+    { value: "tiktok", label: "TikTok", description: "Short videos" },
     {
       value: "facebook",
       label: "Facebook",
-      description: "Feed e grupos de compra",
+      description: "Feed and shopping groups",
     },
     {
       value: "pinterest",
       label: "Pinterest",
-      description: "Pins de presentes",
+      description: "Gift pins",
     },
   ],
-  other: { label: "Outra rede…", inputLabel: "Qual rede?" },
+  other: { label: "Other network…", inputLabel: "Which network?" },
 }
 
 function labelsOf(answers: ChoiceAnswers) {

@@ -35,43 +35,43 @@ import {
 const results: MentionGroup[] = [
   {
     id: "agents",
-    label: "Agentes",
+    label: "Agents",
     items: [
       {
-        value: "pesquisa-de-pauta",
-        label: "Pesquisa de pauta",
-        context: "trabalhando",
-        kind: "Agente",
+        value: "topic-research",
+        label: "Topic research",
+        context: "working",
+        kind: "Agent",
         avatar: "agent",
-        hue: "saturno",
+        hue: "saturn",
       },
       {
         value: "community-manager",
         label: "Community manager",
-        context: "aguardando você",
-        kind: "Agente",
+        context: "waiting for you",
+        kind: "Agent",
         avatar: "agent",
-        hue: "netuno",
+        hue: "uranus",
       },
     ],
   },
   {
     id: "campaigns",
-    label: "Campanhas",
+    label: "Campaigns",
     items: [
       {
-        value: "natal-2026",
-        label: "Natal 2026",
-        context: "ativa · R$ 1.200/dia",
-        kind: "Campanha",
+        value: "holiday-2026",
+        label: "Holiday 2026",
+        context: "active · $1,200/day",
+        kind: "Campaign",
         icon: IconSpeakerphone,
         status: "success",
       },
       {
-        value: "kit-natal-remarketing",
-        label: "Kit Natal: remarketing",
-        context: "pausada · R$ 300/dia",
-        kind: "Campanha",
+        value: "holiday-kit-remarketing",
+        label: "Holiday Kit: remarketing",
+        context: "paused · $300/day",
+        kind: "Campaign",
         icon: IconSpeakerphone,
         status: "warning",
       },
@@ -82,15 +82,15 @@ const results: MentionGroup[] = [
     label: "Posts",
     items: [
       {
-        value: "carrossel-kit-natal",
-        label: "Carrossel Kit Natal",
+        value: "holiday-kit-carousel",
+        label: "Holiday Kit carousel",
         context: formatDay("2026-12-03"),
         kind: "Post",
         image: sampleImages[1].src,
       },
       {
-        value: "reels-kit-natal",
-        label: "Reels: abrindo o Kit Natal",
+        value: "holiday-kit-reels",
+        label: "Reels: opening the Holiday Kit",
         context: formatDay("2026-12-05"),
         kind: "Post",
         image: sampleImages[4].src,
@@ -99,26 +99,26 @@ const results: MentionGroup[] = [
   },
   {
     id: "files",
-    label: "Arquivos da marca",
+    label: "Brand files",
     items: [
       {
-        value: "natal-moodboard",
-        label: "natal-moodboard.pdf",
+        value: "holiday-moodboard",
+        label: "holiday-moodboard.pdf",
         context: `${formatNumber(2.4)} MB`,
-        kind: "Arquivo",
+        kind: "File",
         icon: IconFileTypePdf,
       },
     ],
   },
   {
     id: "people",
-    label: "Pessoas",
+    label: "People",
     items: [
       {
-        value: "natalia-souza",
-        label: "Natália Souza",
+        value: "nicholas-souza",
+        label: "Nicholas Souza",
         context: "social media",
-        kind: "Pessoa",
+        kind: "Person",
         avatar: "person",
       },
     ],
@@ -129,19 +129,19 @@ const commands: MentionItem[] = [
   {
     value: "briefing",
     label: "briefing",
-    context: "Começa um briefing de campanha",
+    context: "Starts a campaign briefing",
     icon: IconClipboardList,
   },
   {
-    value: "plano",
-    label: "plano",
-    context: "Pede um plano antes de executar",
+    value: "plan",
+    label: "plan",
+    context: "Asks for a plan before acting",
     icon: IconListCheck,
   },
   {
-    value: "resumo-da-semana",
-    label: "resumo da semana",
-    context: "Os números dos últimos 7 dias",
+    value: "weekly-summary",
+    label: "weekly summary",
+    context: "The numbers for the last 7 days",
     icon: IconCalendarTime,
   },
 ]
@@ -152,7 +152,7 @@ const plain = (text: string) =>
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
 
-/* A busca é de quem usa o menu: aqui, um filtro local no lugar da API. */
+/* The search belongs to whoever uses the menu: here, a local filter in place of the API. */
 function search(groups: MentionGroup[], query: string) {
   if (!query) return []
   return groups.map((group) => ({
@@ -182,8 +182,8 @@ function Playground({ groups = [], onQueryChange, ...args }: MentionMenuProps) {
           className="rounded-xl bg-background shadow-composer ring-1 ring-border"
         >
           <MentionMenuInput
-            aria-label="Mensagem para Mídia paga"
-            placeholder="Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+            aria-label="Message to Paid media"
+            placeholder="Ask Paid media for something. Use @ to mention campaigns and posts"
             className="block min-h-24 w-full resize-none bg-transparent px-4 pt-3 text-sm outline-none placeholder:text-faint-foreground"
           />
         </div>
@@ -193,7 +193,7 @@ function Playground({ groups = [], onQueryChange, ...args }: MentionMenuProps) {
 }
 
 const meta = {
-  title: "AI Chat/Composer/Menu de menções",
+  title: "AI Chat/Composer/Mention menu",
   component: MentionMenu,
   tags: ["autodocs"],
   args: {
@@ -213,10 +213,10 @@ type Story = StoryObj<typeof meta>
 
 async function typeInto(canvasElement: HTMLElement, text: string) {
   const field = within(canvasElement).getByRole("textbox", {
-    name: "Mensagem para Mídia paga",
+    name: "Message to Paid media",
   })
   await userEvent.type(field, text)
-  /* Para o campo, o userEvent não é digitação de verdade: Control+Espaço abre o menu no gatilho digitado. */
+  /* To the field, userEvent is not real typing: Control+Space opens the menu at the typed trigger. */
   await userEvent.keyboard("{Control>} {/Control}")
   await waitFor(() =>
     expect(
@@ -234,11 +234,11 @@ const menu = (canvasElement: HTMLElement) =>
   ) as HTMLElement
 
 export const Hint: Story = {
-  name: "Dica (digite para buscar)",
+  name: "Hint (type to search)",
   play: async ({ canvasElement, args }) => {
     await typeInto(canvasElement, "@")
     await expect(menu(canvasElement)).toHaveTextContent(
-      "Digite para buscar campanhas, posts, arquivos, agentes e pessoas",
+      "Type to search campaigns, posts, files, agents and people",
     )
     await expect(within(menu(canvasElement)).queryAllByRole("option")).toEqual(
       [],
@@ -248,37 +248,37 @@ export const Hint: Story = {
 }
 
 export const Searching: Story = {
-  name: "Buscando",
+  name: "Searching",
   args: { groups: [], status: "loading" },
   play: async ({ canvasElement, args }) => {
-    await typeInto(canvasElement, "@nat")
-    await expect(menu(canvasElement)).toHaveTextContent("Buscando…")
+    await typeInto(canvasElement, "@hol")
+    await expect(menu(canvasElement)).toHaveTextContent("Searching…")
     await expect(
       menu(canvasElement).querySelector("[data-slot=spinner]"),
     ).not.toBeNull()
-    await expect(args.onQueryChange).toHaveBeenLastCalledWith("nat", {
+    await expect(args.onQueryChange).toHaveBeenLastCalledWith("hol", {
       trigger: "@",
     })
   },
 }
 
 export const GroupedResults: Story = {
-  name: "Resultados agrupados",
+  name: "Grouped results",
   play: async ({ canvasElement }) => {
     const { field } = await typeInto(
       canvasElement,
-      "Compara o desempenho do @nat",
+      "Compare the performance of @hol",
     )
     const list = within(menu(canvasElement))
     await expect(list.getAllByRole("group").map((g) => g.textContent)).toEqual(
-      expect.arrayContaining([expect.stringContaining("Campanhas")]),
+      expect.arrayContaining([expect.stringContaining("Campaigns")]),
     )
     await expect(list.getAllByRole("option")).toHaveLength(6)
     await expect(
-      list.getByRole("option", { name: /Natal 2026/ }),
-    ).toHaveAttribute("title", "Campanha: Natal 2026")
+      list.getByRole("option", { name: /Holiday 2026/ }),
+    ).toHaveAttribute("title", "Campaign: Holiday 2026")
     await expect(
-      list.getByRole("option", { name: "Natália Souza social media" }),
+      list.getByRole("option", { name: "Nicholas Souza social media" }),
     ).toBeVisible()
     await expect(field).toHaveAttribute(
       "aria-controls",
@@ -289,31 +289,34 @@ export const GroupedResults: Story = {
 }
 
 export const KeyboardHighlight: Story = {
-  name: "Item escolhido pelo teclado",
+  name: "Item chosen with the keyboard",
   play: async ({ canvasElement, step }) => {
-    const { field } = await typeInto(canvasElement, "@nat")
+    const { field } = await typeInto(canvasElement, "@hol")
     const list = within(menu(canvasElement))
     const options = list.getAllByRole("option")
     const [first, second] = options
     const last = options[options.length - 1]
-    await step("as setas movem o destaque e dão a volta", async () => {
-      await expect(first).toHaveAttribute("data-highlighted")
-      await userEvent.keyboard("{ArrowUp}")
-      await expect(last).toHaveAttribute("data-highlighted")
-      await expect(field).toHaveAttribute("aria-activedescendant", last.id)
-      await userEvent.keyboard("{ArrowDown}")
-      await expect(field).toHaveAttribute("aria-activedescendant", first.id)
-      await userEvent.keyboard("{ArrowDown}")
-      await expect(second).toHaveAttribute("data-highlighted")
-      await expect(field).toHaveAttribute("aria-activedescendant", second.id)
-    })
-    await step("Esc fecha e mantém o texto e o foco", async () => {
+    await step(
+      "the arrow keys move the highlight and wrap around",
+      async () => {
+        await expect(first).toHaveAttribute("data-highlighted")
+        await userEvent.keyboard("{ArrowUp}")
+        await expect(last).toHaveAttribute("data-highlighted")
+        await expect(field).toHaveAttribute("aria-activedescendant", last.id)
+        await userEvent.keyboard("{ArrowDown}")
+        await expect(field).toHaveAttribute("aria-activedescendant", first.id)
+        await userEvent.keyboard("{ArrowDown}")
+        await expect(second).toHaveAttribute("data-highlighted")
+        await expect(field).toHaveAttribute("aria-activedescendant", second.id)
+      },
+    )
+    await step("Esc closes and keeps the text and focus", async () => {
       await userEvent.keyboard("{Escape}")
       await waitFor(() => expect(menu(canvasElement)).toBeNull())
-      await expect(field).toHaveValue("@nat")
+      await expect(field).toHaveValue("@hol")
       await expect(field).toHaveFocus()
     })
-    await step("Control+Espaço abre de novo para a captura", async () => {
+    await step("Control+Space opens again for the screenshot", async () => {
       await userEvent.keyboard("{Control>} {/Control}")
       await waitFor(() => expect(menu(canvasElement)).toBeVisible())
       await userEvent.keyboard("{ArrowDown}")
@@ -328,50 +331,55 @@ const announcer = (canvasElement: HTMLElement) =>
   canvasElement.querySelector("[data-slot=announcer]")
 
 export const ChooseInserts: Story = {
-  name: "Enter, Tab e clique inserem a menção",
+  name: "Enter, Tab and click insert the mention",
   play: async ({ canvasElement, args, step }) => {
     const { field } = await typeInto(
       canvasElement,
-      "Compara o desempenho do @nat",
+      "Compare the performance of @hol",
     )
-    await step("Enter insere e anuncia", async () => {
+    await step("Enter inserts and announces", async () => {
       await userEvent.keyboard("{Enter}")
       await expect(args.onSelect).toHaveBeenCalledWith(
-        expect.objectContaining({ value: "natal-2026" }),
+        expect.objectContaining({ value: "holiday-2026" }),
         expect.objectContaining({ trigger: "@" }),
       )
-      await expect(field).toHaveValue("Compara o desempenho do @Natal 2026 ")
+      await expect(field).toHaveValue(
+        "Compare the performance of @Holiday 2026 ",
+      )
       await waitFor(() => expect(menu(canvasElement)).toBeNull())
       await expect(announcer(canvasElement)).toHaveTextContent(
-        "Inserido: Natal 2026",
+        "Inserted: Holiday 2026",
       )
     })
-    await step("Tab completa", async () => {
+    await step("Tab completes", async () => {
       await userEvent.clear(field)
-      await typeInto(canvasElement, "@carr")
+      await typeInto(canvasElement, "@caro")
       await userEvent.keyboard("{Tab}")
-      await expect(field).toHaveValue("@Carrossel Kit Natal ")
+      await expect(field).toHaveValue("@Holiday Kit carousel ")
       await expect(field).toHaveFocus()
     })
-    await step("o clique insere sem tirar o foco do campo", async () => {
-      await userEvent.clear(field)
-      await typeInto(canvasElement, "@reels")
-      await userEvent.click(
-        within(menu(canvasElement)).getByRole("option", { name: /Reels/ }),
-      )
-      await expect(field).toHaveValue("@Reels: abrindo o Kit Natal ")
-      await expect(field).toHaveFocus()
-      await expect(args.onSelect).toHaveBeenCalledTimes(3)
-    })
+    await step(
+      "a click inserts without taking focus from the field",
+      async () => {
+        await userEvent.clear(field)
+        await typeInto(canvasElement, "@reels")
+        await userEvent.click(
+          within(menu(canvasElement)).getByRole("option", { name: /Reels/ }),
+        )
+        await expect(field).toHaveValue("@Reels: opening the Holiday Kit ")
+        await expect(field).toHaveFocus()
+        await expect(args.onSelect).toHaveBeenCalledTimes(3)
+      },
+    )
   },
 }
 
 export const NothingFound: Story = {
-  name: "Nada encontrado",
+  name: "Nothing found",
   play: async ({ canvasElement }) => {
     await typeInto(canvasElement, "@black")
     await expect(menu(canvasElement)).toHaveTextContent(
-      "Nada encontrado para “black”",
+      "Nothing found for “black”",
     )
     await expect(within(menu(canvasElement)).queryAllByRole("option")).toEqual(
       [],
@@ -385,49 +393,49 @@ const spokenStatus = (canvasElement: HTMLElement) =>
   ) as HTMLElement
 
 export const SearchFailed: Story = {
-  name: "Erro ao buscar",
+  name: "Search failed",
   args: { status: "error" },
   play: async ({ canvasElement, args, step }) => {
-    await step("os comandos do / não herdam o erro da busca", async () => {
+    await step("the / commands don't inherit the search error", async () => {
       const { field } = await typeInto(canvasElement, "/")
       await expect(
         within(menu(canvasElement)).getAllByRole("option"),
       ).toHaveLength(3)
       await waitFor(() =>
         expect(spokenStatus(canvasElement)).toHaveTextContent(
-          "3 resultados. Use as setas e Enter para escolher.",
+          "3 results. Use the arrow keys and Enter to choose.",
         ),
       )
       await userEvent.keyboard("{Escape}")
       await userEvent.clear(field)
     })
-    const { field } = await typeInto(canvasElement, "@nat")
+    const { field } = await typeInto(canvasElement, "@hol")
     await expect(menu(canvasElement)).toHaveTextContent(
-      "Não deu para buscar.Tentar de novo",
+      "The search failed.Try again",
     )
     await waitFor(() =>
       expect(spokenStatus(canvasElement)).toHaveTextContent(
-        "Não deu para buscar. Enter tenta de novo.",
+        "The search failed. Enter tries again.",
       ),
     )
-    await expect(spokenStatus(canvasElement)).not.toHaveTextContent("resultado")
+    await expect(spokenStatus(canvasElement)).not.toHaveTextContent("result")
     const retry = within(menu(canvasElement)).getByRole("option", {
-      name: "Tentar de novo",
+      name: "Try again",
     })
     await expect(retry).toHaveAttribute("data-highlighted")
     await userEvent.keyboard("{Enter}")
     await expect(args.onRetry).toHaveBeenCalledOnce()
-    await expect(field).toHaveValue("@nat")
+    await expect(field).toHaveValue("@hol")
     await waitFor(() =>
       expect(
         within(menu(canvasElement)).getByRole("option", {
-          name: "Tentar de novo",
+          name: "Try again",
         }),
       ).toHaveAttribute("data-highlighted"),
     )
     await userEvent.click(
       within(menu(canvasElement)).getByRole("option", {
-        name: "Tentar de novo",
+        name: "Try again",
       }),
     )
     await expect(args.onRetry).toHaveBeenCalledTimes(2)
@@ -437,32 +445,32 @@ export const SearchFailed: Story = {
 }
 
 export const Commands: Story = {
-  name: "Comandos com /",
+  name: "Commands with /",
   play: async ({ canvasElement, args, step }) => {
     const { field } = await typeInto(canvasElement, "/")
     const list = within(menu(canvasElement))
     await expect(list.getAllByRole("option")).toHaveLength(3)
     await expect(list.getAllByRole("option")[0]).toHaveTextContent(
-      "/briefing Começa um briefing de campanha",
+      "/briefing Starts a campaign briefing",
     )
-    await step("filtra e insere o comando", async () => {
+    await step("filters and inserts the command", async () => {
       await userEvent.type(field, "pl")
       await waitFor(() => expect(list.getAllByRole("option")).toHaveLength(1))
       await userEvent.keyboard("{Enter}")
       await expect(args.onSelect).toHaveBeenCalledWith(
-        expect.objectContaining({ value: "plano" }),
+        expect.objectContaining({ value: "plan" }),
         expect.objectContaining({ trigger: "/" }),
       )
-      await expect(field).toHaveValue("/plano ")
+      await expect(field).toHaveValue("/plan ")
     })
-    await step("abre de novo para a captura", async () => {
+    await step("opens again for the screenshot", async () => {
       await userEvent.clear(field)
       await typeInto(canvasElement, "/")
     })
   },
 }
 
-/* O userEvent não conta como digitação para o menu; o fim de uma composição de IME conta, e é o caminho aqui. */
+/* userEvent doesn't count as typing for the menu; the end of an IME composition does, and is the way in here. */
 function compose(field: HTMLTextAreaElement, value: string) {
   fireEvent.compositionStart(field)
   field.value = value
@@ -471,41 +479,41 @@ function compose(field: HTMLTextAreaElement, value: string) {
 
 const textbox = (canvasElement: HTMLElement) =>
   within(canvasElement).getByRole<HTMLTextAreaElement>("textbox", {
-    name: "Mensagem para Mídia paga",
+    name: "Message to Paid media",
   })
 
-/* Digitado de verdade, o @ abre o menu sozinho; o @ de um e-mail não abre, e o clique fora fecha. */
+/* Really typed, the @ opens the menu on its own; the @ in an email doesn't, and a click outside closes it. */
 export const OpensAfterAt: Story = {
-  name: "Abre depois do @ (não num e-mail)",
+  name: "Opens after the @ (not in an email)",
   play: async ({ canvasElement, args, step }) => {
     const input = textbox(canvasElement)
     await userEvent.click(input)
-    await step("o @ de um e-mail não abre", async () => {
-      compose(input, "Manda para ana@lumi")
+    await step("the @ in an email doesn't open it", async () => {
+      compose(input, "Send to ana@lumi")
       await userEvent.keyboard("{Control>} {/Control}")
       await expect(menu(canvasElement)).toBeNull()
       await expect(args.onQueryChange).not.toHaveBeenCalled()
     })
-    await step("o @ depois de um espaço abre", async () => {
-      compose(input, "Manda para ana@lumi o relatório e cita @")
+    await step("the @ after a space opens it", async () => {
+      compose(input, "Send to ana@lumi the report and mention @")
       await waitFor(() => expect(menu(canvasElement)).toBeVisible())
       await expect(menu(canvasElement)).toHaveTextContent(
-        "Digite para buscar campanhas, posts, arquivos, agentes e pessoas",
+        "Type to search campaigns, posts, files, agents and people",
       )
     })
-    await step("o clique fora fecha", async () => {
+    await step("a click outside closes it", async () => {
       await userEvent.click(canvasElement.ownerDocument.body)
       await waitFor(() => expect(menu(canvasElement)).toBeNull())
       await expect(input).toHaveValue(
-        "Manda para ana@lumi o relatório e cita @",
+        "Send to ana@lumi the report and mention @",
       )
     })
   },
 }
 
-/* Sem `commands`, a barra no começo é texto: o menu não abre só com a dica do @. */
+/* Without `commands`, a leading slash is text: the menu doesn't open with only the @ hint. */
 export const NoCommands: Story = {
-  name: "Sem comandos, a barra é texto",
+  name: "Without commands, the slash is text",
   args: { commands: [] },
   play: async ({ canvasElement }) => {
     const input = textbox(canvasElement)
@@ -514,14 +522,14 @@ export const NoCommands: Story = {
     await userEvent.keyboard("{Control>} {/Control}")
     await new Promise((resolve) => setTimeout(resolve, 100))
     await expect(menu(canvasElement)).toBeNull()
-    compose(input, "/ ou @")
+    compose(input, "/ or @")
     await waitFor(() => expect(menu(canvasElement)).toBeVisible())
   },
 }
 
 const sendMessage = fn()
 
-/* No app, o menu liga no editor do Composer pelo `editor`; Enter com o menu aberto insere e não envia. */
+/* In the app, the menu connects to the Composer editor through `editor`; Enter with the menu open inserts and doesn't send. */
 function InComposer({
   groups = [],
   start,
@@ -546,8 +554,8 @@ function InComposer({
         <Composer
           ref={setBox}
           editorRef={connect}
-          label="Mensagem para Mídia paga"
-          placeholder="Peça algo à Mídia paga. Use @ para citar campanhas e posts"
+          label="Message to Paid media"
+          placeholder="Ask Paid media for something. Use @ to mention campaigns and posts"
           shortcut={null}
           start={start}
           defaultValue={defaultValue}
@@ -559,22 +567,22 @@ function InComposer({
 }
 
 export const WithComposer: Story = {
-  name: "No editor do Composer",
+  name: "In the Composer editor",
   render: (args) => <InComposer {...args} />,
   play: async ({ canvasElement, args }) => {
     sendMessage.mockClear()
-    const { field: input } = await typeInto(canvasElement, "Compara o @nat")
+    const { field: input } = await typeInto(canvasElement, "Compare @hol")
     await expect(input).toHaveAttribute("aria-controls")
     await userEvent.keyboard("{Enter}")
-    await expect(input).toHaveValue("Compara o @Natal 2026 ")
+    await expect(input).toHaveValue("Compare @Holiday 2026 ")
     await expect(sendMessage).not.toHaveBeenCalled()
     await expect(args.onSelect).toHaveBeenCalledWith(
-      expect.objectContaining({ value: "natal-2026" }),
+      expect.objectContaining({ value: "holiday-2026" }),
       expect.objectContaining({ trigger: "@" }),
     )
     await waitFor(() => expect(menu(canvasElement)).toBeNull())
     await userEvent.keyboard("{Enter}")
-    await expect(sendMessage).toHaveBeenCalledWith("Compara o @Natal 2026")
+    await expect(sendMessage).toHaveBeenCalledWith("Compare @Holiday 2026")
     await typeInto(canvasElement, "@reels")
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(menu(canvasElement)).toBeNull())
@@ -584,43 +592,43 @@ export const WithComposer: Story = {
   },
 }
 
-/* O "Citar" do menu + põe o @ como digitado: o menu abre na dica, e a escolha não repete o espaço que já vem depois. */
+/* "Mention" in the + menu adds the @ as if typed: the menu opens on the hint, and choosing doesn't repeat the space already there. */
 export const CiteFromPlus: Story = {
-  name: "Citar pelo menu +",
+  name: "Mention from the + menu",
   render: (args) => (
     <InComposer
       {...args}
-      defaultValue="Compara com a semana passada"
+      defaultValue="Compare with last week"
       start={<ComposerMenu actions={["mention"]} />}
     />
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const input = canvas.getByRole<HTMLTextAreaElement>("textbox", {
-      name: "Mensagem para Mídia paga",
+      name: "Message to Paid media",
     })
     await userEvent.click(input)
     input.setSelectionRange(8, 8)
     await userEvent.click(
-      canvas.getByRole("button", { name: "Adicionar ao pedido" }),
+      canvas.getByRole("button", { name: "Add to the request" }),
     )
     await userEvent.click(
       await within(canvasElement.ownerDocument.body).findByRole("menuitem", {
-        name: "Citar uma campanha ou post",
+        name: "Mention a campaign or post",
       }),
     )
     await waitFor(() => expect(menu(canvasElement)).toBeVisible())
     await expect(menu(canvasElement)).toHaveTextContent(
-      "Digite para buscar campanhas, posts, arquivos, agentes e pessoas",
+      "Type to search campaigns, posts, files, agents and people",
     )
     await expect(input).toHaveFocus()
-    await expect(input).toHaveValue("Compara @ com a semana passada")
+    await expect(input).toHaveValue("Compare @ with last week")
     await expect(input.selectionStart).toBe(9)
-    await userEvent.keyboard("nat{Control>} {/Control}")
+    await userEvent.keyboard("hol{Control>} {/Control}")
     await within(menu(canvasElement)).findByRole("option", {
-      name: /Natal 2026/,
+      name: /Holiday 2026/,
     })
     await userEvent.keyboard("{Enter}")
-    await expect(input).toHaveValue("Compara @Natal 2026 com a semana passada")
+    await expect(input).toHaveValue("Compare @Holiday 2026 with last week")
   },
 }

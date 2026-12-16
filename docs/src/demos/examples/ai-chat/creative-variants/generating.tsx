@@ -7,40 +7,40 @@ import {
 
 const drafts: CreativeVariation[] = [
   {
-    id: "toque-seco",
+    id: "dry-touch",
     label: "A",
-    angle: "rotina",
+    angle: "routine",
     image: {
       src: "/scenery/calm-sea.jpg",
-      alt: "Mar calmo sob um céu claro, com um veleiro ao longe",
+      alt: "Calm sea under a clear sky, with a sailboat in the distance",
     },
-    headline: "Proteção que não pesa",
-    text: "O Protetor Solar Lumi FPS 50 tem toque seco e some na pele em segundos. Para usar todo dia, até nos nublados.",
-    cta: "Saiba mais",
+    headline: "Protection that feels light",
+    text: "Lumi SPF 50 Sunscreen has a dry touch and disappears into the skin in seconds. For every day, even the cloudy ones.",
+    cta: "Learn more",
   },
   {
-    id: "verao",
+    id: "summer",
     label: "B",
-    angle: "verão",
+    angle: "summer",
     image: {
       src: "/scenery/white-terraces.jpg",
-      alt: "Terraços de pedra branca descendo até um lago azul",
+      alt: "White stone terraces stepping down to a blue lake",
     },
-    headline: "Seu verão sem marquinha de ardência",
-    text: "Resiste a 80 minutos de mar e piscina. Reaplique depois de sair da água e curta a praia sem pressa.",
-    cta: "Comprar agora",
+    headline: "Your summer without the sunburn sting",
+    text: "Withstands 80 minutes of sea and pool. Reapply after you leave the water and enjoy the beach in no hurry.",
+    cta: "Buy now",
   },
   {
-    id: "pele-sensivel",
+    id: "sensitive-skin",
     label: "C",
-    angle: "pele sensível",
+    angle: "sensitive skin",
     image: {
       src: "/scenery/zoroaster-peak.jpg",
-      alt: "Pico de rocha avermelhada iluminado pelo sol no Grand Canyon",
+      alt: "Reddish rock peak lit by the sun in the Grand Canyon",
     },
-    headline: "Feito para a pele sensível",
-    text: "Testado em peles sensíveis, sem perfume e com textura leve para usar debaixo da maquiagem.",
-    cta: "Comprar agora",
+    headline: "Made for sensitive skin",
+    text: "Tested on sensitive skin, fragrance-free and with a light texture to wear under makeup.",
+    cta: "Buy now",
   },
 ]
 

@@ -14,26 +14,26 @@ import { ApprovalRecord } from "@/components/ui/ai-chat/request-record"
 const carousel = [
   {
     src: "/scenery/kanab-canyon.jpg",
-    alt: "Cânion de pedra vermelha ao entardecer",
+    alt: "Red rock canyon at sunset",
   },
   {
     src: "/scenery/zoroaster-peak.jpg",
-    alt: "Pico de rocha entre nuvens no Grand Canyon",
+    alt: "Rocky peak among clouds in the Grand Canyon",
   },
-  { src: "/scenery/twilight.jpg", alt: "Céu do crepúsculo sobre um lago" },
+  { src: "/scenery/twilight.jpg", alt: "Twilight sky over a lake" },
 ]
 
 const slots = [
   {
     date: "2026-12-10",
     time: "19:00",
-    reason: "pico de hoje à noite",
+    reason: "tonight's peak",
     activity: 0.92,
   },
   {
     date: "2026-12-11",
     time: "12:00",
-    reason: "muita gente no almoço",
+    reason: "lots of people at lunchtime",
     activity: 0.71,
   },
 ]
@@ -57,8 +57,8 @@ export default function ActionApprovalDemo() {
   }
 
   const announcements: Partial<Record<ApprovalStatus, string>> = {
-    approved: `Aprovado. ${receipt}.`,
-    declined: "Recusado. Nada foi publicado.",
+    approved: `Approved. ${receipt}.`,
+    declined: "Declined. Nothing was published.",
   }
 
   return (
@@ -66,13 +66,13 @@ export default function ActionApprovalDemo() {
       <ActionApproval
         status={status}
         choice={choice}
-        summary="Publicar no Instagram @lumicosmeticos"
-        title="Publicar no Instagram @lumicosmeticos agora"
-        audience="Visível para 12,4 mil seguidores"
-        approveLabel="Publicar 1 post"
-        denyLabel="Não publicar"
-        reasonPrompt="Não publicar. Quer dizer o motivo ao Community manager?"
-        reasonPlaceholder="Por exemplo: prefiro publicar depois do Reels de amanhã"
+        summary="Publish to Instagram @lumicosmetics"
+        title="Publish to Instagram @lumicosmetics now"
+        audience="Visible to 12.4K followers"
+        approveLabel="Publish 1 post"
+        denyLabel="Don't publish"
+        reasonPrompt="Don't publish. Want to tell the Community manager why?"
+        reasonPlaceholder="For example: I'd rather publish after tomorrow's Reel"
         schedulePicker={{
           now: "2026-12-10T14:32:00-03:00",
           suggestions: slots,
@@ -81,7 +81,7 @@ export default function ActionApprovalDemo() {
           answer(
             "approve",
             "approved",
-            `Publicado no Instagram às ${formatTime(new Date())}`,
+            `Published to Instagram at ${formatTime(new Date())}`,
           )
         }
         onSchedule={(slot) =>
@@ -89,7 +89,7 @@ export default function ActionApprovalDemo() {
           answer(
             "schedule",
             "approved",
-            `Agendado no Instagram para ${formatDay(slot.date)}, ${slot.time}`,
+            `Scheduled on Instagram for ${formatDay(slot.date)}, ${slot.time}`,
           )
         }
         onDeny={(text) => {
@@ -100,16 +100,13 @@ export default function ActionApprovalDemo() {
         resolution={
           status === "approved" ? (
             <>
-              <ApprovalRecord
-                status="approved"
-                action="publicar no Instagram"
-              />
+              <ApprovalRecord status="approved" action="publish to Instagram" />
               <ActionReceipt>{receipt}</ActionReceipt>
             </>
           ) : (
             <ApprovalRecord
               status="rejected"
-              action="publicar no Instagram"
+              action="publish to Instagram"
               reason={reason}
             />
           )
@@ -118,8 +115,8 @@ export default function ActionApprovalDemo() {
         <ApprovalPost
           images={carousel}
           icon={IconBrandInstagram}
-          meta="@lumicosmeticos · Carrossel com 3 imagens"
-          caption="Presenteie quem você ama com o Kit Natal Lumi: sérum, hidratante e máscara facial numa nécessaire exclusiva. #KitNatalLumi #PresenteDeNatal"
+          meta="@lumicosmetics · Carousel with 3 images"
+          caption="Treat the ones you love to the Lumi Holiday Kit: serum, moisturizer and face mask in an exclusive pouch. #LumiHolidayKit #HolidayGift"
         />
       </ActionApproval>
     </div>

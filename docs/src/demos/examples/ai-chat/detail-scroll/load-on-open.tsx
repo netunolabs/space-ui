@@ -10,14 +10,14 @@ import {
 import { WorkRow } from "@/components/ui/ai-chat/work-row"
 
 const parameters: DetailItem[] = [
-  { label: "Conta", value: "Lumi Cosméticos" },
-  { label: "Período", value: "1 a 13 de dezembro" },
-  { label: "Campos", value: "alcance, CPA e gasto" },
-  { label: "Campanhas", value: "Natal 2026, Kit Natal e Remarketing" },
-  { label: "ID da conta", value: "act_2026 1184 0937", mono: true },
+  { label: "Account", value: "Lumi Cosmetics" },
+  { label: "Period", value: "December 1 to 13" },
+  { label: "Fields", value: "reach, CPA and spend" },
+  { label: "Campaigns", value: "Holiday 2026, Holiday Kit and Remarketing" },
+  { label: "Account ID", value: "act_2026 1184 0937", mono: true },
 ]
 
-/* Simula a API: a primeira chamada passa do tempo. */
+/* Simulates the API: the first call times out. */
 function fetchParameters(attempt: number) {
   return new Promise<DetailItem[]>((resolve, reject) => {
     window.setTimeout(() => {
@@ -48,8 +48,8 @@ export default function DetailBoxLoadOnOpen() {
     <WorkRow
       className="w-full max-w-xl"
       icon={IconBrandMeta}
-      verb="Consultou"
-      object="métricas de 3 campanhas no Meta Ads"
+      verb="Checked"
+      object="metrics for 3 campaigns in Meta Ads"
       duration={4}
       onOpenChange={(open) => {
         if (open && attempts.current === 0) load()
@@ -57,8 +57,8 @@ export default function DetailBoxLoadOnOpen() {
     >
       <DetailBox
         status={status}
-        loadingLabel="Carregando a consulta"
-        errorMessage="O Meta Ads não respondeu a tempo."
+        loadingLabel="Loading the query"
+        errorMessage="Meta Ads didn't respond in time."
         onRetry={load}
       >
         <DetailList items={items} />

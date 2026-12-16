@@ -2,26 +2,26 @@ import { AgentMessage } from "@/components/ui/ai-chat/agent-message"
 import { CopyBlock } from "@/components/ui/ai-chat/copy-block"
 
 const caption =
-  "Presente que cuida de quem você ama. O Kit Natal Lumi chega em até 2 dias úteis. #presentedenatal #skincare"
+  "A gift that cares for those you love. Get the Lumi Holiday Kit in two business days. #holidaygift #skincare"
 
 const bioLink =
-  "https://example.com/kit-natal?utm_source=instagram&utm_medium=bio&utm_campaign=kit_natal_2026&utm_content=carrossel_1"
+  "https://example.com/holiday-kit?utm_source=instagram&utm_medium=bio&utm_campaign=holiday_kit_2026&utm_content=carousel_1"
 
 export default function CopyBlockDemo() {
   return (
     <AgentMessage agentName="Community manager" className="w-full max-w-xl">
-      <p>A legenda do carrossel e o link da bio, prontos para colar:</p>
+      <p>The carousel caption and the bio link, ready to paste:</p>
       <CopyBlock
-        label="Legenda"
+        label="Caption"
         text={caption}
         limit={2200}
-        announcement="Legenda copiada"
+        announcement="Caption copied"
       />
       <CopyBlock
-        label="Link com UTM"
+        label="UTM link"
         variant="code"
         text={bioLink}
-        announcement="Link copiado"
+        announcement="Link copied"
       />
     </AgentMessage>
   )

@@ -144,7 +144,7 @@ export const guide: Guide = {
         {
           name: "aria-label",
           type: "string",
-          default: '"Mostrar senha"',
+          default: '"Show password"',
           description:
             "The name of the button. It stays the same in both states: `aria-pressed` says whether the password shows.",
         },
@@ -161,7 +161,7 @@ export const guide: Guide = {
   accessibility: [
     "The field stays a native password input, named by its `FieldLabel`, or by an `aria-label` on `PasswordInputControl` outside a `Field`.",
     "The toggle is a toggle button: its name doesn't change, `aria-pressed` tells screen readers whether the password shows, and `aria-controls` points at the input.",
-    'The toggle\'s default name is "Mostrar senha", in Portuguese like the rest of the kit: pass `aria-label` to `PasswordInputToggle`, or change the default in `password-input.tsx`, if your app speaks another language.',
+    'The toggle\'s default name is "Show password", in English like the rest of the kit: pass `aria-label` to `PasswordInputToggle`, or change the default in `password-input.tsx`, if your app speaks another language.',
     "Tab goes from the input to the toggle, and Space or Enter there shows or hides the password, keeping focus on it. A click on the toggle keeps focus and the caret in the input.",
     "Enter in the input submits the form, never the toggle. Submitting, resetting the form and leaving the page hide the password again, so the browser offers to save it and never keeps it as text.",
     "While the password shows, spellcheck, autocorrect and automatic capitals stay off.",

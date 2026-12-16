@@ -20,39 +20,39 @@ import {
 } from "./message-queue"
 
 const photo: QueuedMessage = {
-  id: "foto",
-  text: "Usa a foto 2 no carrossel",
+  id: "photo",
+  text: "Use photo 2 in the carousel",
   attachments: 1,
 }
 const friday: QueuedMessage = {
-  id: "sexta",
-  text: "Depois agenda para sexta às 18h",
+  id: "friday",
+  text: "Then schedule it for Friday at 18:00",
 }
 const report: QueuedMessage = {
-  id: "relatorio",
-  text: "Manda o relatório da semana para a Ana",
+  id: "report",
+  text: "Send the weekly report to Ana",
   status: "scheduled",
   scheduledAt: "2026-12-13T15:00:00-03:00",
 }
 const carla: QueuedMessage = {
   id: "carla",
-  text: "Responde a Carla nos comentários do Reels",
+  text: "Reply to Carla in the Reels comments",
   status: "failed",
 }
 
 type SceneProps = MessageQueueProps & {
-  /** Como o app: enviar agora passa a mensagem para "sending". */
+  /** Like the app: sending now switches the message to "sending". */
   sendMarksSending?: boolean
-  /** Como o app que espera o servidor: a mensagem enviada só sai da fila depois de tantos ms. */
+  /** Like an app that waits for the server: a sent message only leaves the queue after this many ms. */
   sendDelay?: number
-  /** Uma mensagem que entra na fila logo depois de montar. */
+  /** A message that joins the queue right after mount. */
   arriving?: QueuedMessage[]
 }
 
 const leave = (id: string) => (list: QueuedMessage[]) =>
   list.filter((message) => message.id !== id)
 
-/* A fila é controlada: a cena guarda as mensagens como o app guardaria. */
+/* The queue is controlled: the scene keeps the messages as the app would. */
 function QueueScene({
   messages,
   onReorder,
@@ -112,8 +112,8 @@ function QueueScene({
       />
       <textarea
         ref={field}
-        aria-label="Mensagem para a Mídia paga"
-        placeholder="Mande mais instruções ou espere terminar"
+        aria-label="Message to Paid media"
+        placeholder="Send more instructions or wait for it to finish"
         className="relative block h-28 w-full resize-none rounded-xl bg-background px-4 pt-3 text-sm shadow-composer ring-1 ring-border outline-none placeholder:text-faint-foreground"
       />
     </div>
@@ -121,12 +121,12 @@ function QueueScene({
 }
 
 const meta = {
-  title: "AI Chat/Composer/Fila de mensagens",
+  title: "AI Chat/Composer/Message queue",
   component: MessageQueue,
   tags: ["autodocs"],
   args: {
     messages: [photo, friday],
-    agentName: "a Mídia paga",
+    agentName: "Paid media",
     defaultOpen: true,
     now: "2026-12-13T14:48:00-03:00",
     onOpenChange: fn(),
@@ -146,15 +146,15 @@ type Story = StoryObj<typeof meta>
 const rows = (canvasElement: HTMLElement) =>
   within(canvasElement).queryAllByRole("listitem")
 
-/* A captura sai sem o anel de foco, como no protótipo; o foco já foi conferido antes. */
+/* The screenshot has no focus ring, as in the prototype; focus is already checked before it. */
 const blur = () => (document.activeElement as HTMLElement | null)?.blur()
 
 export const Collapsed: Story = {
-  name: "Recolhida (Fila · 2)",
+  name: "Collapsed (Queue · 2)",
   args: { defaultOpen: false },
   play: async ({ canvasElement, args }) => {
     const header = within(canvasElement).getByRole("button", {
-      name: "Fila 2 mensagens",
+      name: "Queue 2 messages",
     })
     await expect(header).toHaveAttribute("aria-expanded", "false")
     await expect(rows(canvasElement)).toHaveLength(0)
@@ -168,26 +168,26 @@ export const Collapsed: Story = {
 }
 
 export const Open: Story = {
-  name: "Aberta",
+  name: "Open",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const [first, second] = rows(canvasElement)
     await expect(first).toHaveTextContent(
-      "Usa a foto 2 no carrossel11 anexoVai quando a Mídia paga terminar",
+      "Use photo 2 in the carousel11 attachmentGoes out when Paid media finishes",
     )
     await expect(
-      within(first).getByText("Usa a foto 2 no carrossel"),
+      within(first).getByText("Use photo 2 in the carousel"),
     ).toHaveClass("truncate")
-    await expect(second).toHaveTextContent("Vai quando a Mídia paga terminar")
+    await expect(second).toHaveTextContent("Goes out when Paid media finishes")
     await expect(
-      canvas.getByRole("button", { name: "Mover: Usa a foto 2 no carrossel" }),
-    ).toHaveAccessibleDescription(/Espaço pega a mensagem/)
+      canvas.getByRole("button", { name: "Move: Use photo 2 in the carousel" }),
+    ).toHaveAccessibleDescription(/Space picks up the message/)
     await expect(canvas.getByRole("list")).toBeVisible()
   },
 }
 
 export const HoverActions: Story = {
-  name: "Hover com ações",
+  name: "Hover with actions",
   play: async ({ canvasElement }) => {
     const first = rows(canvasElement)[0]
     const row = within(first)
@@ -195,27 +195,27 @@ export const HoverActions: Story = {
       .getAllByRole("button")
       .map((button) => button.getAttribute("aria-label"))
     await expect(names).toEqual([
-      "Mover: Usa a foto 2 no carrossel",
-      "Enviar agora: Usa a foto 2 no carrossel",
-      "Editar: Usa a foto 2 no carrossel",
-      "Mudar horário: Usa a foto 2 no carrossel",
-      "Excluir: Usa a foto 2 no carrossel",
+      "Move: Use photo 2 in the carousel",
+      "Send now: Use photo 2 in the carousel",
+      "Edit: Use photo 2 in the carousel",
+      "Change time: Use photo 2 in the carousel",
+      "Delete: Use photo 2 in the carousel",
     ])
     await expect(
       within(rows(canvasElement)[1]).getByRole("button", {
-        name: "Excluir: Depois agenda para sexta às 18h",
+        name: "Delete: Then schedule it for Friday at 18:00",
       }),
     ).toBeInTheDocument()
     await userEvent.hover(first)
-    const send = row.getByRole("button", { name: /^Enviar agora/ })
+    const send = row.getByRole("button", { name: /^Send now/ })
     const bar = send.parentElement as HTMLElement
-    const handle = row.getByRole("button", { name: /^Mover/ })
+    const handle = row.getByRole("button", { name: /^Move/ })
     await waitFor(() => expect(getComputedStyle(bar).opacity).toBe("1"))
     await waitFor(() => expect(getComputedStyle(handle).opacity).toBe("1"))
     await userEvent.hover(send)
     const tip = await within(document.body).findByRole("tooltip")
     await waitFor(() => expect(tip).toBeVisible())
-    await expect(tip).toHaveTextContent(/^Enviar agora$/)
+    await expect(tip).toHaveTextContent(/^Send now$/)
     await userEvent.unhover(send)
     await userEvent.hover(first)
     await waitFor(() =>
@@ -225,48 +225,48 @@ export const HoverActions: Story = {
   },
 }
 
-/* Excluir ou enviar tira os botões da linha: o foco vai para a vizinha, e o leitor de tela ouve o que houve. */
+/* Deleting or sending removes the row's buttons: focus goes to the neighbor, and the screen reader says what happened. */
 export const FocusAfterLeaving: Story = {
-  name: "Foco depois de excluir ou enviar",
+  name: "Focus after deleting or sending",
   args: { messages: [photo, friday, report] },
   render: (args) => <QueueScene {...args} sendMarksSending />,
   play: async ({ canvasElement, args, step }) => {
     const canvas = within(canvasElement)
     const announcer = () => canvasElement.querySelector("[data-slot=announcer]")
-    await step("Excluir passa o foco ao Excluir da próxima", async () => {
-      canvas.getByRole("button", { name: `Excluir: ${photo.text}` }).focus()
+    await step("Delete moves focus to Delete in the next row", async () => {
+      canvas.getByRole("button", { name: `Delete: ${photo.text}` }).focus()
       await userEvent.keyboard("{Enter}")
       await expect(args.onDelete).toHaveBeenCalledWith(photo)
       await waitFor(() =>
         expect(
-          canvas.getByRole("button", { name: `Excluir: ${friday.text}` }),
+          canvas.getByRole("button", { name: `Delete: ${friday.text}` }),
         ).toHaveFocus(),
       )
-      await expect(announcer()).toHaveTextContent("Mensagem excluída da fila")
+      await expect(announcer()).toHaveTextContent(
+        "Message deleted from the queue",
+      )
     })
     await step(
-      "Enviar agora passa o foco à próxima que ainda espera",
+      "Send now moves focus to the next one still waiting",
       async () => {
-        canvas
-          .getByRole("button", { name: `Enviar agora: ${friday.text}` })
-          .focus()
+        canvas.getByRole("button", { name: `Send now: ${friday.text}` }).focus()
         await userEvent.keyboard("{Enter}")
         await expect(args.onSendNow).toHaveBeenCalledWith(friday)
         await waitFor(() =>
           expect(
             canvas.getByRole("button", {
-              name: `Enviar agora: ${report.text}`,
+              name: `Send now: ${report.text}`,
             }),
           ).toHaveFocus(),
         )
-        await expect(announcer()).toHaveTextContent(`Enviando: ${friday.text}`)
+        await expect(announcer()).toHaveTextContent(`Sending: ${friday.text}`)
       },
     )
-    await step("sem outra linha, o foco vai ao cabeçalho", async () => {
+    await step("with no other row, focus goes to the header", async () => {
       await userEvent.keyboard("{Enter}")
       await waitFor(() =>
         expect(
-          canvas.getByRole("button", { name: "Fila 2 mensagens" }),
+          canvas.getByRole("button", { name: "Queue 2 messages" }),
         ).toHaveFocus(),
       )
     })
@@ -276,47 +276,48 @@ export const FocusAfterLeaving: Story = {
 
 const settle = () => new Promise((resolve) => window.setTimeout(resolve, 150))
 
-/* A última sai e o foco volta ao campo; o envio que espera o servidor não tira o foco de quem já foi para o campo. */
+/* The last one leaves and focus returns to the field; a send waiting on the server does not steal focus from someone already there. */
 export const QueueEmpties: Story = {
-  name: "A fila esvazia: o foco volta ao campo",
+  name: "The queue empties: focus returns to the field",
   args: { messages: [photo, friday, report] },
   render: (args) => <QueueScene {...args} sendDelay={400} />,
   play: async ({ canvasElement, args, step }) => {
     const canvas = within(canvasElement)
     const field = canvas.getByRole("textbox", {
-      name: "Mensagem para a Mídia paga",
+      name: "Message to Paid media",
     })
     const spoken = () =>
       canvasElement.querySelector("[data-slot=announcer]")?.lastElementChild
-    await step("o envio que espera o servidor não rouba o foco", async () => {
-      canvas
-        .getByRole("button", { name: `Enviar agora: ${photo.text}` })
-        .focus()
-      await userEvent.keyboard("{Enter}")
-      await expect(args.onSendNow).toHaveBeenCalledWith(photo)
-      await userEvent.click(field)
-      await waitFor(() => expect(rows(canvasElement)).toHaveLength(2))
-      await settle()
-      await expect(field).toHaveFocus()
-    })
-    await step("duas exclusões seguidas são lidas duas vezes", async () => {
-      canvas.getByRole("button", { name: `Excluir: ${friday.text}` }).focus()
+    await step(
+      "a send waiting on the server does not steal focus",
+      async () => {
+        canvas.getByRole("button", { name: `Send now: ${photo.text}` }).focus()
+        await userEvent.keyboard("{Enter}")
+        await expect(args.onSendNow).toHaveBeenCalledWith(photo)
+        await userEvent.click(field)
+        await waitFor(() => expect(rows(canvasElement)).toHaveLength(2))
+        await settle()
+        await expect(field).toHaveFocus()
+      },
+    )
+    await step("two deletions in a row are read twice", async () => {
+      canvas.getByRole("button", { name: `Delete: ${friday.text}` }).focus()
       await userEvent.keyboard("{Enter}")
       await waitFor(() =>
         expect(
-          canvas.getByRole("button", { name: `Excluir: ${report.text}` }),
+          canvas.getByRole("button", { name: `Delete: ${report.text}` }),
         ).toHaveFocus(),
       )
       const first = spoken()
-      await expect(first).toHaveTextContent("Mensagem excluída da fila")
+      await expect(first).toHaveTextContent("Message deleted from the queue")
       await userEvent.keyboard("{Enter}")
       await waitFor(() => expect(spoken()).not.toBe(first))
-      await expect(spoken()).toHaveTextContent("Mensagem excluída da fila")
+      await expect(spoken()).toHaveTextContent("Message deleted from the queue")
     })
-    await step("sem mensagens, o foco vai para o campo", async () => {
+    await step("with no messages, focus goes to the field", async () => {
       await waitFor(() => expect(field).toHaveFocus())
       await expect(
-        canvas.queryByRole("region", { name: "Fila de mensagens" }),
+        canvas.queryByRole("region", { name: "Message queue" }),
       ).toBeNull()
       await expect(args.onDelete).toHaveBeenCalledTimes(2)
     })
@@ -325,22 +326,22 @@ export const QueueEmpties: Story = {
 
 const ARRIVALS = [friday, report]
 
-/* O número pisca invertido por 1,2 s a cada chegada; a captura sai no meio do segundo pisca, como no protótipo. */
+/* The number flashes inverted for 1.2 s on each arrival; the capture is taken mid second flash, as in the prototype. */
 export const Arrival: Story = {
-  name: "Chegou mais uma",
+  name: "One more arrived",
   args: { messages: [photo], defaultOpen: false },
   render: (args) => <QueueScene {...args} arriving={ARRIVALS} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const flash = (header: HTMLElement) => header.querySelector("[data-flash]")
     const first = await canvas.findByRole("button", {
-      name: "Fila 2 mensagens",
+      name: "Queue 2 messages",
     })
     await waitFor(() => expect(flash(first)).not.toBeNull())
     await waitFor(() => expect(flash(first)).toBeNull(), { timeout: 2000 })
     const second = await canvas.findByRole(
       "button",
-      { name: "Fila 3 mensagens" },
+      { name: "Queue 3 messages" },
       { timeout: 2500 },
     )
     await waitFor(() => expect(flash(second)).not.toBeNull())
@@ -348,32 +349,35 @@ export const Arrival: Story = {
 }
 
 export const Dragging: Story = {
-  name: "Arrastando",
+  name: "Dragging",
   args: { messages: [photo, friday, report] },
   play: async ({ canvasElement, args, step }) => {
     const canvas = within(canvasElement)
     const handle = canvas.getByRole("button", {
-      name: "Mover: Usa a foto 2 no carrossel",
+      name: "Move: Use photo 2 in the carousel",
     })
-    await step("Espaço pega, a seta desce e Espaço solta", async () => {
-      handle.focus()
-      await userEvent.keyboard(" ")
-      await expect(rows(canvasElement)[0]).toHaveAttribute("data-moving")
-      await userEvent.keyboard("{ArrowDown}")
-      await userEvent.keyboard(" ")
-      await expect(args.onReorder).toHaveBeenCalledWith([
-        "sexta",
-        "foto",
-        "relatorio",
-      ])
-      await expect(rows(canvasElement)[1]).toHaveTextContent(photo.text)
-      await waitFor(() =>
-        expect(
-          canvas.getByRole("button", { name: `Mover: ${photo.text}` }),
-        ).toHaveFocus(),
-      )
-    })
-    await step("Esc cancela: a ordem volta e o foco fica", async () => {
+    await step(
+      "Space picks up, the arrow moves down and Space drops",
+      async () => {
+        handle.focus()
+        await userEvent.keyboard(" ")
+        await expect(rows(canvasElement)[0]).toHaveAttribute("data-moving")
+        await userEvent.keyboard("{ArrowDown}")
+        await userEvent.keyboard(" ")
+        await expect(args.onReorder).toHaveBeenCalledWith([
+          "friday",
+          "photo",
+          "report",
+        ])
+        await expect(rows(canvasElement)[1]).toHaveTextContent(photo.text)
+        await waitFor(() =>
+          expect(
+            canvas.getByRole("button", { name: `Move: ${photo.text}` }),
+          ).toHaveFocus(),
+        )
+      },
+    )
+    await step("Esc cancels: the order returns and focus stays", async () => {
       await userEvent.keyboard(" ")
       await userEvent.keyboard("{ArrowDown}")
       await expect(rows(canvasElement)[2]).toHaveTextContent(photo.text)
@@ -381,11 +385,11 @@ export const Dragging: Story = {
       await expect(rows(canvasElement)[1]).toHaveTextContent(photo.text)
       await expect(args.onReorder).toHaveBeenCalledOnce()
       await expect(
-        canvas.getByRole("button", { name: `Mover: ${photo.text}` }),
+        canvas.getByRole("button", { name: `Move: ${photo.text}` }),
       ).toHaveFocus()
     })
-    await step("o arrasto com o ponteiro também reordena", async () => {
-      const grip = canvas.getByRole("button", { name: `Mover: ${report.text}` })
+    await step("dragging with the pointer also reorders", async () => {
+      const grip = canvas.getByRole("button", { name: `Move: ${report.text}` })
       const box = grip.getBoundingClientRect()
       const at = (dy: number) => ({
         pointerId: 7,
@@ -405,14 +409,14 @@ export const Dragging: Story = {
       fireEvent.pointerUp(grip.ownerDocument, { ...at(-80), buttons: 0 })
       await waitFor(() =>
         expect(args.onReorder).toHaveBeenLastCalledWith([
-          "relatorio",
-          "sexta",
-          "foto",
+          "report",
+          "friday",
+          "photo",
         ]),
       )
     })
-    await step("pega de novo para a captura", async () => {
-      canvas.getByRole("button", { name: `Mover: ${photo.text}` }).focus()
+    await step("picks it up again for the capture", async () => {
+      canvas.getByRole("button", { name: `Move: ${photo.text}` }).focus()
       await userEvent.keyboard(" ")
       await expect(rows(canvasElement)[2]).toHaveAttribute("data-moving")
       await userEvent.keyboard("{ArrowUp}")
@@ -422,11 +426,11 @@ export const Dragging: Story = {
 }
 
 export const Sending: Story = {
-  name: "Enviando",
+  name: "Sending",
   args: { messages: [{ ...photo, status: "sending" }, friday] },
   play: async ({ canvasElement }) => {
     const row = within(rows(canvasElement)[0])
-    await expect(rows(canvasElement)[0]).toHaveTextContent("Enviando…")
+    await expect(rows(canvasElement)[0]).toHaveTextContent("Sending…")
     await expect(row.queryAllByRole("button")).toEqual([])
     await expect(
       rows(canvasElement)[0].querySelector("[data-slot=spinner]"),
@@ -435,18 +439,18 @@ export const Sending: Story = {
 }
 
 export const Failed: Story = {
-  name: "Falhou",
+  name: "Failed",
   args: { messages: [carla, friday] },
   play: async ({ canvasElement, args }) => {
     const row = within(rows(canvasElement)[0])
     await expect(rows(canvasElement)[0]).toHaveTextContent(
-      "Não deu para enviar. Tente de novo",
+      "Couldn't send. Try again",
     )
     await expect(
       rows(canvasElement)[0].querySelector("[data-slot=queue-row-status]"),
     ).toHaveClass("group-data-[status=failed]/row:text-status-danger-text")
     await userEvent.click(
-      row.getByRole("button", { name: `Enviar agora: ${carla.text}` }),
+      row.getByRole("button", { name: `Send now: ${carla.text}` }),
     )
     await expect(args.onSendNow).toHaveBeenCalledWith(carla)
     await userEvent.unhover(rows(canvasElement)[0])
@@ -458,30 +462,30 @@ export const Failed: Story = {
 }
 
 export const Scheduled: Story = {
-  name: "Agendada",
+  name: "Scheduled",
   args: { messages: [photo, report] },
   play: async ({ canvasElement, args }) => {
     const row = within(rows(canvasElement)[1])
     await expect(rows(canvasElement)[1]).toHaveTextContent(
-      "Agendada para 15:00 · em 12 min",
+      "Scheduled for 15:00 · in 12 min",
     )
-    await userEvent.click(row.getByRole("button", { name: /^Mudar horário/ }))
+    await userEvent.click(row.getByRole("button", { name: /^Change time/ }))
     await expect(args.onReschedule).toHaveBeenCalledWith(report)
     blur()
   },
 }
 
 export const Editing: Story = {
-  name: "Editando uma",
+  name: "Editing one",
   play: async ({ canvasElement, args, step }) => {
     const canvas = within(canvasElement)
     const edit = () =>
-      within(rows(canvasElement)[0]).getByRole("button", { name: /^Editar/ })
+      within(rows(canvasElement)[0]).getByRole("button", { name: /^Edit/ })
     const field = () =>
       canvas.getByRole("textbox", {
-        name: "Editar mensagem da fila",
+        name: "Edit queued message",
       }) as HTMLTextAreaElement
-    await step("Esc cancela, não vaza para fora e devolve o foco", async () => {
+    await step("Esc cancels, does not leak out and returns focus", async () => {
       const outside = fn()
       canvasElement.ownerDocument.addEventListener("keydown", (event) => {
         if (event.key === "Escape") outside()
@@ -495,44 +499,44 @@ export const Editing: Story = {
       await waitFor(() => expect(edit()).toHaveFocus())
       await expect(outside).not.toHaveBeenCalled()
     })
-    await step("Shift+Enter quebra a linha e Enter salva", async () => {
+    await step("Shift+Enter breaks the line and Enter saves", async () => {
       await userEvent.click(edit())
-      await userEvent.keyboard(", e a 4 no lugar da 3")
+      await userEvent.keyboard(", and photo 4 instead of 3")
       await userEvent.keyboard("{Shift>}{Enter}{/Shift}")
       await expect(field().value.endsWith("\n")).toBe(true)
       await userEvent.keyboard("{Backspace}{Enter}")
       await expect(args.onEdit).toHaveBeenCalledWith(
         photo,
-        "Usa a foto 2 no carrossel, e a 4 no lugar da 3",
+        "Use photo 2 in the carousel, and photo 4 instead of 3",
       )
       await waitFor(() => expect(edit()).toHaveFocus())
     })
-    await step("Salvar também salva", async () => {
+    await step("Save also saves", async () => {
       await userEvent.click(edit())
-      await userEvent.click(canvas.getByRole("button", { name: "Salvar" }))
+      await userEvent.click(canvas.getByRole("button", { name: "Save" }))
       await expect(args.onEdit).toHaveBeenCalledTimes(2)
       await waitFor(() => expect(edit()).toHaveFocus())
     })
-    await step("abre de novo para a captura", async () => {
+    await step("opens again for the screenshot", async () => {
       await userEvent.click(edit())
       await expect(field()).toHaveValue(
-        "Usa a foto 2 no carrossel, e a 4 no lugar da 3",
+        "Use photo 2 in the carousel, and photo 4 instead of 3",
       )
     })
   },
 }
 
-/* No toque, cada linha tem só o botão "Ações", que revela as quatro; Esc esconde e devolve o foco a ele. */
+/* On touch, each row only has the "Actions" button, which reveals all four; Esc hides them and returns focus to it. */
 export const Touch: Story = {
-  name: "No celular (ações atrás do botão)",
+  name: "On a phone (actions behind the button)",
   args: { touch: true, messages: [photo, friday, report] },
   play: async ({ canvasElement, args, step }) => {
     const canvas = within(canvasElement)
     const more = (message: QueuedMessage) =>
-      canvas.getByRole("button", { name: `Ações: ${message.text}` })
-    await step("as ações ficam escondidas atrás do botão", async () => {
+      canvas.getByRole("button", { name: `Actions: ${message.text}` })
+    await step("the actions stay hidden behind the button", async () => {
       await expect(
-        canvas.queryByRole("button", { name: /^Enviar agora/ }),
+        canvas.queryByRole("button", { name: /^Send now/ }),
       ).toBeNull()
       await expect(
         getComputedStyle(more(photo).parentElement as HTMLElement).opacity,
@@ -544,70 +548,70 @@ export const Touch: Story = {
           .getAllByRole("button")
           .map((button) => button.getAttribute("aria-label")),
       ).toEqual([
-        `Mover: ${photo.text}`,
-        `Enviar agora: ${photo.text}`,
-        `Editar: ${photo.text}`,
-        `Mudar horário: ${photo.text}`,
-        `Excluir: ${photo.text}`,
-        `Ações: ${photo.text}`,
+        `Move: ${photo.text}`,
+        `Send now: ${photo.text}`,
+        `Edit: ${photo.text}`,
+        `Change time: ${photo.text}`,
+        `Delete: ${photo.text}`,
+        `Actions: ${photo.text}`,
       ])
     })
-    await step("Esc esconde e o foco volta ao botão", async () => {
-      canvas.getByRole("button", { name: `Editar: ${photo.text}` }).focus()
+    await step("Esc hides them and focus returns to the button", async () => {
+      canvas.getByRole("button", { name: `Edit: ${photo.text}` }).focus()
       await userEvent.keyboard("{Escape}")
       await expect(more(photo)).toHaveAttribute("aria-expanded", "false")
       await expect(more(photo)).toHaveFocus()
     })
-    await step("excluir leva o foco ao botão da vizinha", async () => {
+    await step("deleting moves focus to the neighbor's button", async () => {
       await userEvent.click(more(photo))
       await userEvent.click(
-        canvas.getByRole("button", { name: `Excluir: ${photo.text}` }),
+        canvas.getByRole("button", { name: `Delete: ${photo.text}` }),
       )
       await expect(args.onDelete).toHaveBeenCalledWith(photo)
       await waitFor(() => expect(more(friday)).toHaveFocus())
     })
-    await step("abre a vizinha para a captura", async () => {
+    await step("opens the neighbor for the capture", async () => {
       await userEvent.click(more(friday))
       await expect(
-        canvas.getByRole("button", { name: `Enviar agora: ${friday.text}` }),
+        canvas.getByRole("button", { name: `Send now: ${friday.text}` }),
       ).toBeVisible()
     })
   },
 }
 
-/* Um envio que espera o servidor mais de 3 s desarma a saída: quando a linha some, o foco não pula para a vizinha. */
+/* A send that waits on the server for over 3 s disarms the exit: when the row goes, focus does not jump to the neighbor. */
 export const DepartureExpires: Story = {
-  name: "A saída armada expira em 3 s",
+  name: "The armed exit expires in 3 s",
   args: { messages: [photo, friday] },
   render: (args) => <QueueScene {...args} sendDelay={3400} />,
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    canvas.getByRole("button", { name: `Enviar agora: ${photo.text}` }).focus()
+    canvas.getByRole("button", { name: `Send now: ${photo.text}` }).focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onSendNow).toHaveBeenCalledWith(photo)
     await waitFor(() => expect(rows(canvasElement)).toHaveLength(1), {
       timeout: 5000,
     })
     await expect(
-      canvas.getByRole("button", { name: `Enviar agora: ${friday.text}` }),
+      canvas.getByRole("button", { name: `Send now: ${friday.text}` }),
     ).not.toHaveFocus()
     await expect(document.activeElement).toBe(document.body)
   },
 }
 
-/* A prévia guarda as pílulas de menção; o nome das ações continua com o texto puro. */
+/* The preview keeps the mention pills; the action names still use the plain text. */
 export const MentionPreview: Story = {
-  name: "Prévia com menção",
+  name: "Preview with a mention",
   args: {
     messages: [
       {
-        id: "natal",
-        text: "Compara o @Natal 2026 com o mês passado",
+        id: "holiday",
+        text: "Compare @Holiday 2026 with last month",
         preview: (
           <>
-            Compara o{" "}
-            <MentionPill kind="campaign" label="Natal 2026" status="active" />{" "}
-            com o mês passado
+            Compare{" "}
+            <MentionPill kind="campaign" label="Holiday 2026" status="active" />{" "}
+            with last month
           </>
         ),
       },
@@ -619,15 +623,15 @@ export const MentionPreview: Story = {
     await expect(first.querySelector("[data-slot=mention-pill]")).not.toBeNull()
     await expect(
       within(first).getByRole("button", {
-        name: "Excluir: Compara o @Natal 2026 com o mês passado",
+        name: "Delete: Compare @Holiday 2026 with last month",
       }),
     ).toBeInTheDocument()
   },
 }
 
-/* O HTML do servidor hidrata 1 min depois: o tempo até a agendada só aparece depois de montar, sem divergir. */
+/* The server HTML hydrates 1 min later: the time to the scheduled one only shows after mount, with no mismatch. */
 export const Hydrated: Story = {
-  name: "Agendada, hidratada depois do servidor",
+  name: "Scheduled, hydrated after the server",
   render: () => <div data-testid="ssr" />,
   play: async ({ canvas }) => {
     const scheduledAt = Date.now() + 30 * 60_000 + 30_000
@@ -647,7 +651,7 @@ export const Hydrated: Story = {
       await waitFor(() =>
         expect(
           host.querySelector("[data-slot=queue-row-status]"),
-        ).toHaveTextContent(/· em 29 min$/),
+        ).toHaveTextContent(/· in 29 min$/),
       )
       await expect(errors).toEqual([])
     } finally {

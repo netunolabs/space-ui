@@ -8,7 +8,7 @@ import { Field, FieldLabel } from "./field"
 import { SegmentedControl, SegmentedControlItem } from "./segmented-control"
 
 const meta = {
-  title: "Componentes/SegmentedControl",
+  title: "Components/SegmentedControl",
   component: SegmentedControl,
   tags: ["autodocs"],
 } satisfies Meta<typeof SegmentedControl>
@@ -18,22 +18,22 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
-    <SegmentedControl aria-label="Período" defaultValue="7d">
+    <SegmentedControl aria-label="Period" defaultValue="7d">
       <SegmentedControlItem value="24h">24h</SegmentedControlItem>
-      <SegmentedControlItem value="7d">7 dias</SegmentedControlItem>
-      <SegmentedControlItem value="30d">30 dias</SegmentedControlItem>
-      <SegmentedControlItem value="90d">90 dias</SegmentedControlItem>
+      <SegmentedControlItem value="7d">7 days</SegmentedControlItem>
+      <SegmentedControlItem value="30d">30 days</SegmentedControlItem>
+      <SegmentedControlItem value="90d">90 days</SegmentedControlItem>
     </SegmentedControl>
   ),
 }
 
 export const WithIcons: Story = {
   render: () => (
-    <SegmentedControl aria-label="Visualização" defaultValue="grade">
-      <SegmentedControlItem value="grade" aria-label="Grade">
+    <SegmentedControl aria-label="View" defaultValue="grid">
+      <SegmentedControlItem value="grid" aria-label="Grid">
         <IconLayoutGrid />
       </SegmentedControlItem>
-      <SegmentedControlItem value="lista" aria-label="Lista">
+      <SegmentedControlItem value="list" aria-label="List">
         <IconList />
       </SegmentedControlItem>
     </SegmentedControl>
@@ -49,34 +49,34 @@ const tokenBackground = (root: HTMLElement, className: string) => {
   return backgroundColor
 }
 
-/* Sem trilho, para cabeçalhos de cartão: 28px, 13px e o escolhido em `--state-active`. */
+/* Without a track, for card headers: 28px, 13px and the chosen one in `--state-active`. */
 export const Compact: Story = {
-  name: "Compacto (28px)",
+  name: "Compact (28px)",
   render: () => (
     <div className="flex w-96 flex-col gap-4">
       <div className="flex items-center gap-2 rounded-xl border px-3 py-2">
-        <span className="text-sm font-medium">Calendário de conteúdo</span>
+        <span className="text-sm font-medium">Content calendar</span>
         <SegmentedControl
           size="compact"
-          aria-label="Visualização"
-          defaultValue="semana"
+          aria-label="View"
+          defaultValue="week"
           className="ml-auto"
         >
-          <SegmentedControlItem value="semana">Semana</SegmentedControlItem>
-          <SegmentedControlItem value="mes">Mês</SegmentedControlItem>
-          <SegmentedControlItem value="lista">Lista</SegmentedControlItem>
+          <SegmentedControlItem value="week">Week</SegmentedControlItem>
+          <SegmentedControlItem value="month">Month</SegmentedControlItem>
+          <SegmentedControlItem value="list">List</SegmentedControlItem>
         </SegmentedControl>
       </div>
-      <SegmentedControl aria-label="Período" defaultValue="7d">
-        <SegmentedControlItem value="7d">7 dias</SegmentedControlItem>
-        <SegmentedControlItem value="30d">30 dias</SegmentedControlItem>
+      <SegmentedControl aria-label="Period" defaultValue="7d">
+        <SegmentedControlItem value="7d">7 days</SegmentedControlItem>
+        <SegmentedControlItem value="30d">30 days</SegmentedControlItem>
       </SegmentedControl>
     </div>
   ),
   play: async ({ canvas, canvasElement }) => {
     const [compact, regular] = canvas.getAllByRole("radiogroup")
-    const week = canvas.getByRole("radio", { name: "Semana" })
-    const month = canvas.getByRole("radio", { name: "Mês" })
+    const week = canvas.getByRole("radio", { name: "Week" })
+    const month = canvas.getByRole("radio", { name: "Month" })
     const indicator = compact.querySelector(
       "[data-slot=segmented-control-indicator]",
     ) as HTMLElement
@@ -110,7 +110,7 @@ export const Compact: Story = {
 export const Vertical: Story = {
   render: () => (
     <SegmentedControl
-      aria-label="Formato"
+      aria-label="Format"
       defaultValue="feed"
       orientation="vertical"
     >
@@ -124,14 +124,14 @@ export const Vertical: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
-      <SegmentedControl aria-label="Formato" defaultValue="feed" disabled>
+      <SegmentedControl aria-label="Format" defaultValue="feed" disabled>
         <SegmentedControlItem value="feed">Feed</SegmentedControlItem>
         <SegmentedControlItem value="reels">Reels</SegmentedControlItem>
       </SegmentedControl>
-      <SegmentedControl aria-label="Formato" defaultValue="feed">
+      <SegmentedControl aria-label="Format" defaultValue="feed">
         <SegmentedControlItem value="feed">Feed</SegmentedControlItem>
         <SegmentedControlItem value="reels" disabled>
-          Reels (só vídeo)
+          Reels (video only)
         </SegmentedControlItem>
       </SegmentedControl>
     </div>
@@ -146,7 +146,7 @@ export const Controlled: Story = {
     return (
       <div className="flex flex-col gap-2">
         <SegmentedControl
-          aria-label="Formato"
+          aria-label="Format"
           value={value}
           onValueChange={(next) => next && setValue(next)}
         >
@@ -154,7 +154,7 @@ export const Controlled: Story = {
           <SegmentedControlItem value="stories">Stories</SegmentedControlItem>
           <SegmentedControlItem value="reels">Reels</SegmentedControlItem>
         </SegmentedControl>
-        <p className="text-sm text-muted-foreground">Formato: {value}</p>
+        <p className="text-sm text-muted-foreground">Format: {value}</p>
       </div>
     )
   },
@@ -168,11 +168,11 @@ export const InNativeForm: Story = {
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          setSent(String(new FormData(event.currentTarget).get("formato")))
+          setSent(String(new FormData(event.currentTarget).get("format")))
         }}
       >
-        <Field name="formato">
-          <FieldLabel>Formato do post</FieldLabel>
+        <Field name="format">
+          <FieldLabel>Post format</FieldLabel>
           <SegmentedControl defaultValue="feed">
             <SegmentedControlItem value="feed">Feed</SegmentedControlItem>
             <SegmentedControlItem value="stories">Stories</SegmentedControlItem>
@@ -180,9 +180,9 @@ export const InNativeForm: Story = {
           </SegmentedControl>
         </Field>
         <Button type="submit" size="sm" className="self-start">
-          Salvar
+          Save
         </Button>
-        {sent && <p className="text-sm">formato = {sent}</p>}
+        {sent && <p className="text-sm">format = {sent}</p>}
       </form>
     )
   },

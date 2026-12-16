@@ -12,13 +12,13 @@ function AskForReply() {
 
   const toggle = () => {
     setWriting(!writing)
-    announce(writing ? "" : "Mídia paga está escrevendo")
+    announce(writing ? "" : "Paid media is writing")
   }
 
   return (
     <>
       <Button size="sm" variant="outline" onClick={toggle}>
-        {writing ? "Cancelar a resposta" : "Pedir a verba da semana"}
+        {writing ? "Cancel the reply" : "Ask for the week's budget"}
       </Button>
       {region}
     </>
@@ -43,7 +43,7 @@ export default function AnnouncerRetract() {
       <div className="grid w-full max-w-md justify-items-start gap-3 text-sm">
         <AskForReply />
         <div className="w-full rounded-lg bg-surface-recessed px-3 py-2">
-          <p className="text-xs text-muted-foreground">Região do app</p>
+          <p className="text-xs text-muted-foreground">App region</p>
           <ol aria-live="polite" className="mt-1 grid min-h-5 gap-0.5">
             {queue.map((message) => (
               <li key={message.id}>{message.text}</li>

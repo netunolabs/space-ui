@@ -7,13 +7,13 @@ import {
 } from "@/components/ui/ai-chat/metrics-block"
 
 const periods: MetricsPeriod[] = [
-  { value: "week", label: "Esta semana", comparison: "à semana passada" },
-  { value: "december", label: "Dezembro", comparison: "a novembro" },
+  { value: "week", label: "This week", comparison: "last week" },
+  { value: "december", label: "December", comparison: "November" },
 ]
 
 const columns = [
-  { label: "Gasto", kind: "currency" },
-  { label: "Cliques", kind: "compact", better: "up" },
+  { label: "Spend", kind: "currency" },
+  { label: "Clicks", kind: "compact", better: "up" },
   { label: "CTR", kind: "percent", better: "up" },
   { label: "CPC", kind: "currency-cents", better: "down" },
 ] satisfies Omit<MetricStat, "value">[]
@@ -53,7 +53,7 @@ export default function MetricsBlockPeriodChange() {
   return (
     <MetricsBlock
       className="w-full max-w-2xl"
-      title="Campanha Verão 2027"
+      title="Summer 2027 campaign"
       platforms={["tiktok"]}
       stats={statsFor(period)}
       status={loading ? "loading" : "ready"}

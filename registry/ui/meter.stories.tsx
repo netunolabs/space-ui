@@ -10,10 +10,10 @@ import {
   MeterValue,
 } from "./meter"
 
-const brl = { style: "currency", currency: "BRL" } as const
+const usd = { style: "currency", currency: "USD" } as const
 
 const meta = {
-  title: "Componentes/Meter",
+  title: "Components/Meter",
   component: Meter,
   tags: ["autodocs"],
   args: { value: 6200, max: 10000 },
@@ -29,10 +29,10 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Orcamento: Story = {
+export const Budget: Story = {
   render: (args) => (
-    <Meter {...args} format={brl} locale="pt-BR">
-      <MeterLabel>Orçamento usado</MeterLabel>
+    <Meter {...args} format={usd} locale="en-US">
+      <MeterLabel>Budget used</MeterLabel>
       <MeterValue />
       <MeterTrack>
         <MeterIndicator />
@@ -41,24 +41,24 @@ export const Orcamento: Story = {
   ),
 }
 
-/* Acima de 90% a barra fica vermelha. */
-export const QuaseNoLimite: Story = {
+/* Above 90% the bar turns red. */
+export const NearTheLimit: Story = {
   args: { value: 9450 },
-  render: Orcamento.render,
+  render: Budget.render,
 }
 
-/* O visível fica compacto e o leitor de tela ouve a frase inteira. */
-export const ValorVisivelEFalado: Story = {
+/* The visible text stays compact and the screen reader hears the full sentence. */
+export const VisibleAndSpokenValue: Story = {
   render: () => (
     <Meter
       value={18}
       max={30}
-      locale="pt-BR"
+      locale="en-US"
       getValueLabel={(value, details) =>
-        `${value} de ${details.max} posts agendados, ${details.formatted}`
+        `${value} of ${details.max} posts scheduled, ${details.formatted}`
       }
     >
-      <MeterLabel>Posts do mês</MeterLabel>
+      <MeterLabel>Posts this month</MeterLabel>
       <MeterValue>18 / 30</MeterValue>
       <MeterTrack>
         <MeterIndicator />
@@ -67,14 +67,14 @@ export const ValorVisivelEFalado: Story = {
   ),
 }
 
-/* O Meter não tem estado próprio: segue o `value` que o app passa. */
-export const AtualizandoAoVivo: Story = {
+/* The Meter has no state of its own: it follows the `value` the app passes. */
+export const LiveUpdates: Story = {
   render: () => {
-    const [gasto, setGasto] = React.useState(4000)
+    const [spent, setSpent] = React.useState(4000)
     return (
       <div className="flex flex-col gap-4">
-        <Meter value={gasto} max={10000} format={brl} locale="pt-BR">
-          <MeterLabel>Campanha “Black Friday”</MeterLabel>
+        <Meter value={spent} max={10000} format={usd} locale="en-US">
+          <MeterLabel>“Black Friday” campaign</MeterLabel>
           <MeterValue />
           <MeterTrack>
             <MeterIndicator />
@@ -84,12 +84,12 @@ export const AtualizandoAoVivo: Story = {
           <Button
             size="sm"
             variant="outline"
-            onClick={() => setGasto((v) => Math.min(v + 1500, 10000))}
+            onClick={() => setSpent((v) => Math.min(v + 1500, 10000))}
           >
-            Gastar R$ 1.500
+            Spend $1,500
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => setGasto(0)}>
-            Zerar
+          <Button size="sm" variant="ghost" onClick={() => setSpent(0)}>
+            Reset
           </Button>
         </div>
       </div>

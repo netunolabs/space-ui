@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "open-at-divider",
       title: "Opening at the divider",
       description:
-        '`findNewMessagesCutoff` finds the first message from the agent after `lastSeenAt`. With `anchor` on the divider and `initialScroll="anchor"` on the column, the conversation opens with "Novas" 16px below the top and yesterday\'s messages above. Scroll, then open it again.',
+        '`findNewMessagesCutoff` finds the first message from the agent after `lastSeenAt`. With `anchor` on the divider and `initialScroll="anchor"` on the column, the conversation opens with "New" 16px below the top and yesterday\'s messages above. Scroll, then open it again.',
     },
     {
       id: "frozen-cutoff",
@@ -19,18 +19,18 @@ export const guide: Guide = {
     {
       component: "NewMessagesDivider",
       description:
-        'A line with "Novas" before the first item the person has not seen. Render it as a direct child of the `ConversationColumn`, right before that item.',
+        'A line with "New" before the first item the person has not seen. Render it as a direct child of the `ConversationColumn`, right before that item.',
       props: [
         {
           name: "label",
           type: "string",
-          default: '"Novas"',
+          default: '"New"',
           description: "The visible word, in uppercase.",
         },
         {
           name: "announcement",
           type: "string",
-          default: '"Mensagens novas"',
+          default: '"New messages"',
           description: "The name screen readers hear.",
         },
         {
@@ -108,7 +108,7 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The divider is a `separator` named by `announcement`, "Mensagens novas"; the visible word and the line are `aria-hidden`.',
+    'The divider is a `separator` named by `announcement`, "New messages"; the visible word and the line are `aria-hidden`.',
     "The cutoff holds still for the whole visit, so messages that arrive while the person reads do not shift what is above or below it.",
     "Outside a `ConversationColumn`, an `anchor` divider lets go of the scroll as soon as the person scrolls, touches, clicks or presses a key.",
     "The word uses `--status-info-text`, the blue made for text, and the line is `--status-info` at 50%.",

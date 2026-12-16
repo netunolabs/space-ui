@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping! Issues and pull requests are welcome in English or Portuguese.
+Thanks for helping! Issues and pull requests are welcome, in English.
 
 Found a security problem? Don't open an issue. Follow [SECURITY.md](SECURITY.md).
 
@@ -33,7 +33,7 @@ just comments
 
 - Add or update a story for every change in behavior. Each story runs as a test, with accessibility checks, in light and dark themes.
 - Write the title as a [Conventional Commit](https://www.conventionalcommits.org), such as `fix: keep focus in the menu`. It becomes the commit message and sets the next version.
-- Keep code comments rare and short: at most 2 lines, in Portuguese, like the rest of the code.
+- Keep code comments rare and short: at most 2 lines, in English.
 - Use `example.com` for sample URLs, and never include secrets or customer data.
 
 ## What happens next

@@ -43,9 +43,9 @@ import { StatusDot } from "./status-dot"
 type ConversationSummary = {
   id: string
   title: string
-  /** Quando a conversa andou pela última vez: decide o grupo e a hora da linha. */
+  /** When the conversation last moved: it decides the group and the time on the row. */
   updatedAt: DateInput
-  /** O que a conversa espera da pessoa, como "Aguardando sua aprovação": acende o ponto âmbar. */
+  /** What the conversation waits on from the person, such as "Waiting for your approval": it lights the amber dot. */
   attention?: string
 }
 
@@ -56,7 +56,7 @@ type ConversationGroup = {
 
 type GroupOptions = { timeZone?: string }
 
-/* Um domingo qualquer: a distância até ele, módulo 7, dá o dia da semana no fuso. */
+/* Any Sunday: the distance to it, modulo 7, gives the day of the week in the time zone. */
 const SUNDAY = "1970-01-04"
 
 const yearOf = (date: DateInput, options: DateOptions) =>
@@ -70,30 +70,30 @@ function monthLabel(date: DateInput, now: DateInput, options: DateOptions) {
   return label.charAt(0).toUpperCase() + label.slice(1)
 }
 
-/* Semana começando no domingo; "Hoje" e "Ontem" valem mesmo quando cruzam a semana. */
+/* The week starts on Sunday; "Today" and "Yesterday" apply even when they cross the week. */
 function placeOf(date: DateInput, now: DateInput, timeZone: string) {
   const options = { timeZone }
   const ago = calendarDayDiff(now, date, timeZone)
   const weekday = ((calendarDayDiff(now, SUNDAY, timeZone) % 7) + 7) % 7
   const time = isDateOnly(date) ? "" : formatTime(date, options)
-  if (ago <= 0) return { label: "Hoje", when: time }
-  if (ago === 1) return { label: "Ontem", when: time }
+  if (ago <= 0) return { label: "Today", when: time }
+  if (ago === 1) return { label: "Yesterday", when: time }
   if (ago <= weekday)
-    return { label: "Esta semana", when: formatWeekday(date, "short", options) }
+    return { label: "This week", when: formatWeekday(date, "short", options) }
   if (ago <= weekday + 7)
-    return { label: "Semana passada", when: formatDate(date, options) }
+    return { label: "Last week", when: formatDate(date, options) }
   return {
     label: monthLabel(date, now, options),
     when: formatDate(date, options),
   }
 }
 
-const UNDATED = "Sem data"
+const UNDATED = "No date"
 
 const timeOf = (input: DateInput) =>
   isValidDate(input) ? toDate(input).getTime() : Number.NEGATIVE_INFINITY
 
-/* Da mais nova para a mais antiga, em grupos de Hoje a mês; sem data válida, no fim. */
+/* From newest to oldest, in groups from Today to month; without a valid date, at the end. */
 function groupConversations(
   conversations: ConversationSummary[],
   now: DateInput,
@@ -118,12 +118,12 @@ function groupConversations(
 const ROW =
   "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left whitespace-nowrap outline-none"
 
-const EMPTY_LABEL = "Nenhuma conversa com esse nome"
+const EMPTY_LABEL = "No conversation with that name"
 
-/* O vazio já se anuncia sozinho quando aparece; aqui só a contagem. */
+/* The empty state announces itself when it shows; here, only the count. */
 const announce = (change: ListAnnouncement) =>
   change.type === "results" && change.count > 0
-    ? formatCount(change.count, "conversa", "conversas")
+    ? formatCount(change.count, "conversation", "conversations")
     : null
 
 function Separator() {
@@ -205,7 +205,7 @@ function HistoryPanel({
   const [query, setQuery] = React.useState("")
   const hydrated = useHydrated()
   const clock = useNow(60_000, now === undefined)
-  /* O popover aberto sai no HTML do servidor e os grupos dependem do dia: sem `now`, a lista espera a hidratação. */
+  /* The open popover is in the server HTML and the groups depend on the day: without `now`, the list waits for hydration. */
   if (now === undefined && !hydrated) return null
   const groups = groupConversations(conversations, now ?? clock, { timeZone })
   return (
@@ -221,8 +221,8 @@ function HistoryPanel({
       <div className="flex h-8 shrink-0 items-center gap-2 rounded-lg px-2">
         <IconSearch aria-hidden="true" className="size-4 shrink-0 text-icon" />
         <CommandInput
-          aria-label="Buscar conversas"
-          placeholder="Buscar conversas"
+          aria-label="Search conversations"
+          placeholder="Search conversations"
           className="min-w-0 flex-1 bg-transparent font-normal outline-none placeholder:text-faint-foreground"
         />
       </div>
@@ -260,7 +260,7 @@ function HistoryPanel({
         )}
       >
         <IconMessagePlus aria-hidden="true" className="size-4 text-icon" />
-        Nova conversa
+        New conversation
       </button>
     </Command>
   )
@@ -268,11 +268,11 @@ function HistoryPanel({
 
 type ConversationHistoryProps = {
   conversations: ConversationSummary[]
-  /** A conversa aberta agora: fica marcada na lista. */
+  /** The conversation open now: it is marked in the list. */
   currentId?: string
-  /** Nomeia a lista para o leitor de tela: "Conversas com Community manager". */
+  /** Names the list for screen readers: "Conversations with Community manager". */
   agentName?: string
-  /** O relógio dos grupos; sem ele, a hora do aparelho, revista a cada minuto. */
+  /** The clock for the groups; without it, the device time, checked every minute. */
   now?: DateInput
   timeZone?: string
   open?: boolean
@@ -285,7 +285,7 @@ type ConversationHistoryProps = {
   className?: string
 }
 
-/* Abre do botão de histórico; escolher uma conversa ou começar outra fecha o menu e devolve o foco. */
+/* Opens from the history button; choosing a conversation or starting another closes the menu and returns focus. */
 function ConversationHistory({
   conversations,
   currentId,
@@ -311,7 +311,7 @@ function ConversationHistory({
       <PopoverTrigger
         render={
           <IconAction
-            label="Conversas anteriores"
+            label="Past conversations"
             icon={IconHistory}
             side="bottom"
             className={cn(
@@ -324,14 +324,16 @@ function ConversationHistory({
       <PopoverContent
         align={align}
         alignOffset={alignOffset}
-        aria-label="Conversas anteriores"
+        aria-label="Past conversations"
         render={<div data-slot="conversation-history" />}
         className="max-h-[min(400px,var(--available-height))] w-80 gap-0 overflow-hidden border-0 p-1 font-medium shadow-popover"
       >
         <HistoryPanel
           conversations={conversations}
           currentId={currentId}
-          listLabel={agentName ? `Conversas com ${agentName}` : "Conversas"}
+          listLabel={
+            agentName ? `Conversations with ${agentName}` : "Conversations"
+          }
           now={now}
           timeZone={timeZone}
           onPick={(id) => {

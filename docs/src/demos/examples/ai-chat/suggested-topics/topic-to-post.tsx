@@ -20,21 +20,22 @@ import {
 const newYearIdeas: ContentIdea[] = [
   {
     id: "minis",
-    title: "Nécessaire de viagem para o Réveillon",
+    title: "Travel pouch for New Year's Eve",
     reason:
-      "Quem viaja na virada procura tamanhos de viagem, e os minis da Lumi saíram em novembro.",
+      "People traveling for New Year's Eve look for travel sizes, and the Lumi minis came out in November.",
     evidence: [
-      { icon: IconTrendingUp, label: "“kit viagem skincare” +210%" },
-      { icon: IconPlane, label: "pico de buscas por passagens" },
+      { icon: IconTrendingUp, label: "“skincare travel kit” +210%" },
+      { icon: IconPlane, label: "peak in searches for plane tickets" },
     ],
     fit: "high",
   },
   {
-    id: "brilho",
-    title: "Pele com brilho para a virada",
-    reason: "Maquiagem de Réveillon puxa a busca por iluminador e hidratação.",
+    id: "glow",
+    title: "Glowing skin for New Year's Eve",
+    reason:
+      "New Year's Eve makeup drives searches for highlighter and hydration.",
     evidence: [
-      { icon: IconBrandInstagram, label: "3 posts de brilho com 2x a média" },
+      { icon: IconBrandInstagram, label: "3 glow posts at 2x the average" },
     ],
     fit: "medium",
   },
@@ -42,14 +43,14 @@ const newYearIdeas: ContentIdea[] = [
 
 const drafts: Record<string, { title: string; caption: string }> = {
   minis: {
-    title: "Reels Minis na mala",
+    title: "Minis in the suitcase Reels",
     caption:
-      "Sérum, hidratante e protetor em 30 ml cabem na nécessaire e passam no raio X. Boa viagem e feliz 2027!",
+      "Serum, moisturizer and sunscreen in 30 ml fit in the pouch and make it through airport security. Safe travels and happy 2027!",
   },
-  brilho: {
-    title: "Carrossel Brilho de Réveillon",
+  glow: {
+    title: "New Year's Eve glow carousel",
     caption:
-      "Três passos para a pele brilhar na foto da meia-noite, sem parecer oleosa.",
+      "Three steps to glowing skin in the midnight photo, without looking oily.",
   },
 }
 

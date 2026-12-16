@@ -12,27 +12,27 @@ export const guide: Guide = {
       id: "folded-menu",
       title: "Folded, with your own button and items",
       description:
-        '`folded` moves every action into the ⋯ menu, as on a phone: "Nova conversa", "Conversas anteriores" and the panel, which becomes a checkbox item. `leading` takes the button that opens the sidebar, and `menu` adds your items at the end.',
+        '`folded` moves every action into the ⋯ menu, as on a phone: "New conversation", "Past conversations" and the panel, which becomes a checkbox item. `leading` takes the button that opens the sidebar, and `menu` adds your items at the end.',
     },
     {
       id: "controlled-about",
       title: "Opening the profile from elsewhere",
       description:
-        '`aboutOpen` and `onAboutOpenChange` let a button in the empty conversation open "Sobre este agente". `onOpenSettings` adds "Ajustes do agente" at its bottom, and `favorite` with `onFavoriteChange` controls the star.',
+        '`aboutOpen` and `onAboutOpenChange` let a button in the empty conversation open "About this agent". `onOpenSettings` adds "Agent settings" at its bottom, and `favorite` with `onFavoriteChange` controls the star.',
     },
   ],
   api: [
     {
       component: "AgentHeader",
       description:
-        'The 48px top of the conversation, a `header`: the agent, the state, the title and the actions. The ⋯ menu always has "Sobre este agente", and "Renomear conversa" when the title can change.',
+        'The 48px top of the conversation, a `header`: the agent, the state, the title and the actions. The ⋯ menu always has "About this agent", and "Rename conversation" when the title can change.',
       props: [
         {
           name: "agent",
           type: "AgentProfile",
           required: true,
           description:
-            'Who the agent is. The name opens "Sobre este agente", built from the rest of the profile (see `AgentProfile` below).',
+            'Who the agent is. The name opens "About this agent", built from the rest of the profile (see `AgentProfile` below).',
         },
         {
           name: "status",
@@ -43,17 +43,17 @@ export const guide: Guide = {
             { name: "idle", description: "No label: the agent is free." },
             {
               name: "working",
-              description: 'Pulsing blue dot and "Trabalhando".',
+              description: 'Pulsing blue dot and "Working".',
             },
             {
               name: "waiting",
-              description: 'Amber, "Aguardando você": a request waits.',
+              description: 'Amber, "Waiting for you": a request waits.',
             },
-            { name: "failed", description: 'Red, "Falhou".' },
+            { name: "failed", description: 'Red, "Failed".' },
             {
               name: "disconnected",
               description:
-                'Amber, "Conta desconectada": an account the agent uses lost access.',
+                'Amber, "Account disconnected": an account the agent uses lost access.',
             },
           ],
         },
@@ -78,18 +78,18 @@ export const guide: Guide = {
         {
           name: "aboutOpen",
           type: "boolean",
-          description: 'Whether "Sobre este agente" is open, controlled.',
+          description: 'Whether "About this agent" is open, controlled.',
         },
         {
           name: "defaultAboutOpen",
           type: "boolean",
           default: "false",
-          description: 'Whether "Sobre este agente" starts open.',
+          description: 'Whether "About this agent" starts open.',
         },
         {
           name: "onAboutOpenChange",
           type: "(open: boolean) => void",
-          description: 'Called when "Sobre este agente" opens or closes.',
+          description: 'Called when "About this agent" opens or closes.',
         },
         {
           name: "favorite",
@@ -110,13 +110,13 @@ export const guide: Guide = {
         {
           name: "onNewConversation",
           type: "() => void",
-          description: 'Adds "Nova conversa", the first action.',
+          description: 'Adds "New conversation", the first action.',
         },
         {
           name: "onOpenHistory",
           type: "() => void",
           description:
-            'Adds "Conversas anteriores". Ignored when `history` is set.',
+            'Adds "Past conversations". Ignored when `history` is set.',
         },
         {
           name: "history",
@@ -141,7 +141,7 @@ export const guide: Guide = {
           name: "onOpenSettings",
           type: "() => void",
           description:
-            'Adds "Ajustes do agente" at the bottom of "Sobre este agente"; the popover closes before it runs.',
+            'Adds "Agent settings" at the bottom of "About this agent"; the popover closes before it runs.',
         },
         {
           name: "leading",
@@ -165,7 +165,7 @@ export const guide: Guide = {
     {
       component: "AgentProfile",
       description:
-        'The shape of `agent`, and what "Sobre este agente" shows. Only `name` is required; each group shows up when it has items.',
+        'The shape of `agent`, and what "About this agent" shows. Only `name` is required; each group shows up when it has items.',
       props: [
         {
           name: "name",
@@ -175,7 +175,7 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "The agent's color, on the avatar.",
         },
         {
@@ -186,34 +186,34 @@ export const guide: Guide = {
         {
           name: "can",
           type: "string[]",
-          description: 'The "Pode fazer" list, with checks.',
+          description: 'The "Can do" list, with checks.',
         },
         {
           name: "cannot",
           type: "string[]",
-          description: 'The "Não faz" list.',
+          description: 'The "Doesn\'t do" list.',
         },
         {
           name: "accounts",
           type: "{ icon: Icon; label: string }[]",
           description:
-            'The "Contas" the agent uses, each with a Tabler icon and a label.',
+            'The "Accounts" the agent uses, each with a Tabler icon and a label.',
         },
         {
           name: "autonomy",
           type: "string",
           description:
-            'The autonomy line, such as "Pede aprovação antes de publicar ou gastar".',
+            'The autonomy line, such as "Asks for approval before publishing or spending".',
         },
       ],
     },
   ],
   accessibility: [
-    'The agent\'s name is a button named with the state, such as "Relatórios, trabalhando. Ver o que este agente faz"; the visible label beside it is `aria-hidden`, so it is not read twice.',
-    '"Sobre este agente" is a popover titled with the agent\'s name and described by its description; its groups are `h3` headings.',
-    'The title is a button described as "Clique duas vezes ou aperte Enter para renomear". Enter or F2 open the field "Nome da conversa" with the text selected; Enter saves and Esc cancels, both returning the focus to the title, and clicking away saves.',
+    'The agent\'s name is a button named with the state, such as "Reports, working. See what this agent does"; the visible label beside it is `aria-hidden`, so it is not read twice.',
+    '"About this agent" is a popover titled with the agent\'s name and described by its description; its groups are `h3` headings.',
+    'The title is a button described as "Double-click or press Enter to rename". Enter or F2 open the field "Conversation name" with the text selected; Enter saves and Esc cancels, both returning the focus to the title, and clicking away saves.',
     "Toggles such as the star and the panel button announce `aria-pressed`; folded, they become checkbox items of the menu.",
-    'The items of ⋯ that open something, "Sobre este agente" and "Renomear conversa", wait for the menu to close, so the focus returning to ⋯ does not close what they opened.',
+    'The items of ⋯ that open something, "About this agent" and "Rename conversation", wait for the menu to close, so the focus returning to ⋯ does not close what they opened.',
     "Folded inside a `SidePanelLayout`, ⋯ receives the focus when the panel closes, since the panel button is inside the menu.",
   ],
 }

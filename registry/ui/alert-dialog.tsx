@@ -112,7 +112,7 @@ type AlertDialogCloseProps = React.ComponentProps<
 > &
   Pick<VariantProps<typeof buttonVariants>, "variant">
 
-/* O botão que concorda. Já vem com `value="confirm"`. */
+/* The button that agrees. Already comes with `value="confirm"`. */
 function AlertDialogAction({
   className,
   variant = "default",
@@ -140,10 +140,8 @@ function AlertDialogCancel({
   )
 }
 
-/*
-  O alert dialog do `confirm()` compartilhado, com o visual da marca. Monte uma
-  vez perto da raiz do app (ao lado do `<Toaster />`).
-*/
+/* The alert dialog for the shared `confirm()`, with the brand look. Mount it
+  once near the app root (beside the `<Toaster />`). */
 function ConfirmDialog() {
   return (
     <AlertDialog controller={confirm.controller}>
@@ -160,10 +158,10 @@ function ConfirmDialog() {
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>
-                {state.payload?.cancelLabel ?? "Cancelar"}
+                {state.payload?.cancelLabel ?? "Cancel"}
               </AlertDialogCancel>
               <AlertDialogAction>
-                {state.payload?.confirmLabel ?? "Confirmar"}
+                {state.payload?.confirmLabel ?? "Confirm"}
               </AlertDialogAction>
             </AlertDialogFooter>
           </>

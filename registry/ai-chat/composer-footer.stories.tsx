@@ -13,21 +13,21 @@ import { CreditsMeter } from "./credits-meter"
 const brands: ComposerBrand[] = [
   {
     id: "lumi",
-    name: "Lumi Cosméticos",
-    hue: "marte",
-    accountsLabel: "3 contas",
+    name: "Lumi Cosmetics",
+    hue: "mars",
+    accountsLabel: "3 accounts",
   },
   {
     id: "bravo",
-    name: "Bravo Café",
-    hue: "saturno",
-    accountsLabel: "2 contas",
+    name: "Bravo Coffee",
+    hue: "saturn",
+    accountsLabel: "2 accounts",
   },
   {
-    id: "flor",
-    name: "Ateliê Flor de Sal",
-    hue: "mare",
-    initial: "F",
+    id: "salt",
+    name: "Sea Salt Studio",
+    hue: "tide",
+    initial: "S",
     accountsLabel: "Instagram",
   },
 ]
@@ -36,19 +36,19 @@ const accounts: ConnectedAccount[] = [
   {
     id: "ig",
     platform: "instagram",
-    handle: "@lumicosmeticos",
+    handle: "@lumicosmetics",
     status: "connected",
   },
   {
     id: "meta",
     platform: "meta",
-    handle: "Lumi Cosméticos",
+    handle: "Lumi Cosmetics",
     status: "connected",
   },
   {
     id: "tt",
     platform: "tiktok",
-    handle: "@lumicosmeticos",
+    handle: "@lumicosmetics",
     status: "connected",
   },
 ]
@@ -59,7 +59,7 @@ const expired: ConnectedAccount[] = accounts.map((account) =>
     : account,
 )
 
-/* O composer é de outro lote: aqui, só a caixa para dar o lugar do rodapé. */
+/* The composer comes from another batch: here, just the box to hold the footer's place. */
 function ComposerPlaceholder({ compact }: { compact?: boolean }) {
   return (
     <div
@@ -70,21 +70,21 @@ function ComposerPlaceholder({ compact }: { compact?: boolean }) {
       }
     >
       {compact
-        ? "Pergunte algo à Mídia paga"
-        : "Peça algo à Mídia paga. Use @ para citar campanhas e posts"}
+        ? "Ask Paid media a question"
+        : "Ask Paid media for something. Use @ to mention campaigns and posts"}
     </div>
   )
 }
 
 const meta = {
-  title: "AI Chat/Composer/Rodapé do composer",
+  title: "AI Chat/Composer/Composer footer",
   component: ComposerFooter,
   tags: ["autodocs"],
   args: {
     brands,
     defaultBrandId: "lumi",
     accounts,
-    agentName: "a Mídia paga",
+    agentName: "Paid media",
     onBrandChange: fn(),
     onReconnect: fn(),
     onManageBrands: fn(),
@@ -104,13 +104,13 @@ type Story = StoryObj<typeof meta>
 
 const page = () => within(document.body)
 
-/* O foco descansa no próprio popup: a captura sai sem anel, como no protótipo. */
+/* Focus rests on the popup itself: the screenshot has no ring, as in the prototype. */
 const rest = (element: HTMLElement) => element.focus()
 const footer = (root: HTMLElement) =>
   root.querySelector("[data-slot=composer-footer]") as HTMLElement
 
 export const AllConnected: Story = {
-  name: "Todas as contas conectadas",
+  name: "All accounts connected",
   render: (args) => (
     <div className="w-190 px-4 pt-4 pb-4">
       <ComposerPlaceholder />
@@ -119,30 +119,30 @@ export const AllConnected: Story = {
   ),
   play: async ({ args, canvas, canvasElement }) => {
     await expect(
-      canvas.getByRole("button", { name: "Marca: Lumi Cosméticos" }),
-    ).toHaveTextContent("Lumi Cosméticos")
+      canvas.getByRole("button", { name: "Brand: Lumi Cosmetics" }),
+    ).toHaveTextContent("Lumi Cosmetics")
     for (const name of [
-      "Instagram @lumicosmeticos, conectado",
-      "Meta Ads Lumi Cosméticos, conectado",
-      "TikTok @lumicosmeticos, conectado",
+      "Instagram @lumicosmetics, connected",
+      "Meta Ads Lumi Cosmetics, connected",
+      "TikTok @lumicosmetics, connected",
     ])
       await expect(canvas.getByRole("button", { name })).toBeVisible()
     await expect(
       footer(canvasElement).querySelectorAll("[data-slot=status-dot]"),
     ).toHaveLength(0)
     await expect(footer(canvasElement).getBoundingClientRect().height).toBe(30)
-    await userEvent.click(canvas.getByRole("button", { name: "Guia da marca" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Brand guide" }))
     await expect(args.onOpenBrandGuide).toHaveBeenCalledOnce()
     const instagram = canvas.getByRole("button", {
-      name: "Instagram @lumicosmeticos, conectado",
+      name: "Instagram @lumicosmetics, connected",
     })
     await userEvent.click(instagram)
     const popover = await page().findByRole("dialog", {
-      name: "Instagram @lumicosmeticos",
+      name: "Instagram @lumicosmetics",
     })
-    await expect(popover).toHaveTextContent("Conectado")
+    await expect(popover).toHaveTextContent("Connected")
     await expect(
-      within(popover).queryByRole("button", { name: "Reconectar" }),
+      within(popover).queryByRole("button", { name: "Reconnect" }),
     ).toBeNull()
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(instagram).toHaveFocus())
@@ -150,9 +150,9 @@ export const AllConnected: Story = {
   },
 }
 
-/* O ponto âmbar marca a conta; o clique conta desde quando e reconecta. */
+/* The amber dot marks the account; a click tells since when and reconnects. */
 export const ExpiredAccount: Story = {
-  name: "Conta expirada (ponto âmbar)",
+  name: "Expired account (amber dot)",
   args: { accounts: expired },
   render: (args) => (
     <div className="w-190 px-4 pt-40 pb-4">
@@ -161,20 +161,20 @@ export const ExpiredAccount: Story = {
   ),
   play: async ({ args, canvas }) => {
     const tiktok = canvas.getByRole("button", {
-      name: "TikTok @lumicosmeticos, acesso expirado",
+      name: "TikTok @lumicosmetics, access expired",
     })
     const dot = tiktok.parentElement?.querySelector("[data-slot=status-dot]")
     await expect(dot).toHaveAttribute("data-tone", "warning")
     await userEvent.click(tiktok)
     const popover = await page().findByRole("dialog", {
-      name: "TikTok @lumicosmeticos",
+      name: "TikTok @lumicosmetics",
     })
-    await expect(popover).toHaveTextContent("Acesso expirado em ter, 8 dez")
+    await expect(popover).toHaveTextContent("Access expired on Tue, Dec 8")
     await expect(popover).toHaveTextContent(
-      "Sem ele, a Mídia paga não lê nem publica no TikTok.",
+      "Without it, Paid media can't read or publish on TikTok.",
     )
     await userEvent.click(
-      within(popover).getByRole("button", { name: "Reconectar" }),
+      within(popover).getByRole("button", { name: "Reconnect" }),
     )
     await expect(args.onReconnect).toHaveBeenCalledWith(expired[2])
     rest(popover)
@@ -182,16 +182,16 @@ export const ExpiredAccount: Story = {
 }
 
 export const NoBrand: Story = {
-  name: "Sem marca escolhida",
+  name: "No brand chosen",
   args: { defaultBrandId: null },
   play: async ({ canvas }) => {
-    const trigger = canvas.getByRole("button", { name: "Escolher marca" })
+    const trigger = canvas.getByRole("button", { name: "Choose brand" })
     await expect(
-      canvas.getByText("As contas aparecem depois da marca"),
+      canvas.getByText("Accounts show up after the brand"),
     ).toBeVisible()
-    await expect(canvas.queryByRole("button", { name: /conectado/ })).toBeNull()
+    await expect(canvas.queryByRole("button", { name: /connected/ })).toBeNull()
     await expect(
-      canvas.queryByRole("button", { name: "Guia da marca" }),
+      canvas.queryByRole("button", { name: "Brand guide" }),
     ).toBeNull()
     await userEvent.click(trigger)
     const menu = await page().findByRole("menu")
@@ -204,46 +204,46 @@ export const NoBrand: Story = {
   },
 }
 
-/* Escolher outra marca troca as contas; no fim, o menu fica aberto com a Lumi marcada. */
+/* Choosing another brand switches the accounts; at the end, the menu stays open with Lumi checked. */
 export const AgencyBrands: Story = {
-  name: "Agência com várias marcas",
+  name: "Agency with several brands",
   render: (args) => (
     <div className="w-190 px-4 pt-50 pb-4">
       <ComposerFooter {...args} />
     </div>
   ),
   play: async ({ args, canvas, step }) => {
-    const trigger = canvas.getByRole("button", { name: /^Marca: / })
+    const trigger = canvas.getByRole("button", { name: /^Brand: / })
     const choose = async (name: RegExp) => {
       await userEvent.click(trigger)
       const menu = await page().findByRole("menu")
       await userEvent.click(within(menu).getByRole("menuitemradio", { name }))
       await waitFor(() => expect(page().queryByRole("menu")).toBeNull())
     }
-    await step("troca para a Bravo e volta para a Lumi", async () => {
-      await choose(/Bravo Café/)
+    await step("switches to Bravo and back to Lumi", async () => {
+      await choose(/Bravo Coffee/)
       await expect(args.onBrandChange).toHaveBeenLastCalledWith("bravo")
-      await expect(trigger).toHaveAccessibleName("Marca: Bravo Café")
-      await choose(/Lumi Cosméticos/)
+      await expect(trigger).toHaveAccessibleName("Brand: Bravo Coffee")
+      await choose(/Lumi Cosmetics/)
       await expect(args.onBrandChange).toHaveBeenLastCalledWith("lumi")
     })
-    await step("Gerenciar marcas", async () => {
+    await step("Manage brands", async () => {
       await userEvent.click(trigger)
       const menu = await page().findByRole("menu")
       await userEvent.click(
-        within(menu).getByRole("menuitem", { name: "Gerenciar marcas" }),
+        within(menu).getByRole("menuitem", { name: "Manage brands" }),
       )
       await expect(args.onManageBrands).toHaveBeenCalledOnce()
       await waitFor(() => expect(page().queryByRole("menu")).toBeNull())
     })
-    await step("o menu aberto para a captura", async () => {
+    await step("the menu open for the screenshot", async () => {
       await userEvent.click(trigger)
       const menu = await page().findByRole("menu")
       await waitFor(() =>
-        expect(within(menu).getByText("Marcas da agência")).toBeVisible(),
+        expect(within(menu).getByText("Agency brands")).toBeVisible(),
       )
       await expect(
-        within(menu).getByRole("menuitemradio", { name: /Lumi Cosméticos/ }),
+        within(menu).getByRole("menuitemradio", { name: /Lumi Cosmetics/ }),
       ).toHaveAttribute("aria-checked", "true")
       await expect(menu.offsetWidth).toBeGreaterThanOrEqual(256)
       rest(menu)
@@ -251,9 +251,9 @@ export const AgencyBrands: Story = {
   },
 }
 
-/* Com a conversa começada, a troca vira uma conversa nova; a marca desta não muda. */
+/* With the conversation under way, the switch becomes a new conversation; this one keeps its brand. */
 export const SwitchMidConversation: Story = {
-  name: "Trocar de marca no meio da conversa",
+  name: "Switch brands mid-conversation",
   args: { conversationStarted: true },
   render: (args) => (
     <div className="w-190 px-4 pt-50 pb-4">
@@ -262,35 +262,35 @@ export const SwitchMidConversation: Story = {
   ),
   play: async ({ args, canvas, step }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Marca: Lumi Cosméticos",
+      name: "Brand: Lumi Cosmetics",
     })
     const ask = async () => {
       await userEvent.click(trigger)
       const menu = await page().findByRole("menu")
       await userEvent.click(
-        within(menu).getByRole("menuitemradio", { name: /Bravo Café/ }),
+        within(menu).getByRole("menuitemradio", { name: /Bravo Coffee/ }),
       )
       return page().findByRole("alertdialog", {
-        name: "Trocar para Bravo Café?",
+        name: "Switch to Bravo Coffee?",
       })
     }
-    await step("confirmar abre uma conversa nova", async () => {
+    await step("confirming opens a new conversation", async () => {
       const dialog = await ask()
       await userEvent.click(
         within(dialog).getByRole("button", {
-          name: "Começar uma conversa nova com esta marca",
+          name: "Start a new conversation with this brand",
         }),
       )
       await expect(args.onNewConversation).toHaveBeenCalledWith("bravo")
       await expect(dialog).not.toHaveTextContent("undefined")
       await expect(args.onBrandChange).not.toHaveBeenCalled()
       await waitFor(() => expect(page().queryByRole("alertdialog")).toBeNull())
-      await expect(trigger).toHaveAccessibleName("Marca: Lumi Cosméticos")
+      await expect(trigger).toHaveAccessibleName("Brand: Lumi Cosmetics")
     })
-    await step("o diálogo aberto para a captura", async () => {
+    await step("the dialog open for the screenshot", async () => {
       const dialog = await ask()
       const [cancel, confirm] = within(dialog).getAllByRole("button")
-      await expect(cancel).toHaveAccessibleName("Cancelar")
+      await expect(cancel).toHaveAccessibleName("Cancel")
       await expect(confirm.getBoundingClientRect().bottom).toBeLessThanOrEqual(
         cancel.getBoundingClientRect().top,
       )
@@ -305,9 +305,9 @@ export const SwitchMidConversation: Story = {
   },
 }
 
-/* Sem `onNewConversation` não há conversa nova para oferecer: a marca troca sem o diálogo. */
+/* Without `onNewConversation` there is no new conversation to offer: the brand switches without the dialog. */
 export const SwitchWithoutNewConversation: Story = {
-  name: "Trocar de marca sem conversa nova no app",
+  name: "Switch brands without a new conversation in the app",
   args: { conversationStarted: true, onNewConversation: undefined },
   render: (args) => (
     <div className="w-190 px-4 pt-50 pb-4">
@@ -316,17 +316,17 @@ export const SwitchWithoutNewConversation: Story = {
   ),
   play: async ({ args, canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Marca: Lumi Cosméticos",
+      name: "Brand: Lumi Cosmetics",
     })
     await userEvent.click(trigger)
     const menu = await page().findByRole("menu")
     await userEvent.click(
-      within(menu).getByRole("menuitemradio", { name: /Bravo Café/ }),
+      within(menu).getByRole("menuitemradio", { name: /Bravo Coffee/ }),
     )
     await waitFor(() => expect(page().queryByRole("menu")).toBeNull())
     await expect(page().queryByRole("alertdialog")).toBeNull()
     await expect(args.onBrandChange).toHaveBeenLastCalledWith("bravo")
-    await expect(trigger).toHaveAccessibleName("Marca: Bravo Café")
+    await expect(trigger).toHaveAccessibleName("Brand: Bravo Coffee")
     trigger.blur()
   },
 }
@@ -350,30 +350,30 @@ function NewConversationApp() {
   )
 }
 
-/* O app abre a conversa nova já com a outra marca: o diálogo fecha com os nomes da escolha. */
+/* The app opens the new conversation with the other brand already set: the dialog closes with the chosen names. */
 export const SwitchIntoNewConversation: Story = {
-  name: "Trocar de marca e o app abrir a conversa nova",
+  name: "Switch brands and the app opens the new conversation",
   render: () => <NewConversationApp />,
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole("button", {
-      name: "Marca: Lumi Cosméticos",
+      name: "Brand: Lumi Cosmetics",
     })
     await userEvent.click(trigger)
     const menu = await page().findByRole("menu")
     await userEvent.click(
-      within(menu).getByRole("menuitemradio", { name: /Bravo Café/ }),
+      within(menu).getByRole("menuitemradio", { name: /Bravo Coffee/ }),
     )
     const dialog = await page().findByRole("alertdialog", {
-      name: "Trocar para Bravo Café?",
+      name: "Switch to Bravo Coffee?",
     })
     await userEvent.click(
       within(dialog).getByRole("button", {
-        name: "Começar uma conversa nova com esta marca",
+        name: "Start a new conversation with this brand",
       }),
     )
-    await expect(trigger).toHaveAccessibleName("Marca: Bravo Café")
+    await expect(trigger).toHaveAccessibleName("Brand: Bravo Coffee")
     await expect(dialog).toHaveTextContent(
-      "Esta conversa continua com as contas de Lumi Cosméticos.",
+      "This conversation stays with the accounts of Lumi Cosmetics.",
     )
     await waitFor(() => expect(page().queryByRole("alertdialog")).toBeNull())
     trigger.blur()
@@ -383,9 +383,9 @@ export const SwitchIntoNewConversation: Story = {
 const tight = (root: HTMLElement) =>
   root.querySelector("[data-slot=composer-footer] > div") as HTMLElement
 
-/* Quando os rótulos não cabem, saem e ficam os ícones com a seta; os nomes continuam no leitor de tela. */
+/* When the labels do not fit, they leave and only the icons with the arrow stay; screen readers keep the names. */
 export const Narrow: Story = {
-  name: "Estreito (só ícones)",
+  name: "Narrow (icons only)",
   render: (args) => (
     <div className="w-90 px-1 py-3">
       <ComposerFooter {...args} />
@@ -393,27 +393,27 @@ export const Narrow: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(tight(canvasElement)).toHaveAttribute("data-tight")
-    const brand = canvas.getByRole("button", { name: "Marca: Lumi Cosméticos" })
+    const brand = canvas.getByRole("button", { name: "Brand: Lumi Cosmetics" })
     const collapsed = (element: HTMLElement) =>
       expect(element.getBoundingClientRect().width).toBeLessThanOrEqual(1)
-    await collapsed(within(brand).getByText("Lumi Cosméticos"))
+    await collapsed(within(brand).getByText("Lumi Cosmetics"))
     await expect(brand.querySelector(":scope > svg:last-child")).toBeVisible()
     await expect(
-      canvas.queryByRole("button", { name: "Guia da marca" }),
+      canvas.queryByRole("button", { name: "Brand guide" }),
     ).toBeNull()
     const autonomy = canvas.getByRole("button", {
-      name: "Autonomia: pede aprovação",
+      name: "Autonomy: asks for approval",
     })
-    await collapsed(within(autonomy).getByText("Pede aprovação"))
+    await collapsed(within(autonomy).getByText("Asks for approval"))
     await expect(
-      canvas.getByRole("button", { name: "TikTok @lumicosmeticos, conectado" }),
+      canvas.getByRole("button", { name: "TikTok @lumicosmetics, connected" }),
     ).toBeVisible()
   },
 }
 
-/* No celular cabem o nome curto e o rótulo da autonomia, sem as setas, como na tela do chat. */
+/* On phones the short name and the autonomy label fit, without the arrows, as on the chat screen. */
 export const Mobile: Story = {
-  name: "No celular (360px)",
+  name: "On a phone (360px)",
   args: {
     brands: brands.map((brand) =>
       brand.id === "lumi" ? { ...brand, shortName: "Lumi" } : brand,
@@ -428,22 +428,22 @@ export const Mobile: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(tight(canvasElement)).not.toHaveAttribute("data-tight")
-    const brand = canvas.getByRole("button", { name: "Marca: Lumi Cosméticos" })
+    const brand = canvas.getByRole("button", { name: "Brand: Lumi Cosmetics" })
     await expect(within(brand).getByText("Lumi")).toBeVisible()
-    await expect(within(brand).getByText("Lumi Cosméticos")).not.toBeVisible()
+    await expect(within(brand).getByText("Lumi Cosmetics")).not.toBeVisible()
     const autonomy = canvas.getByRole("button", {
-      name: "Autonomia: pede aprovação",
+      name: "Autonomy: asks for approval",
     })
-    await expect(within(autonomy).getByText("Pede aprovação")).toBeVisible()
+    await expect(within(autonomy).getByText("Asks for approval")).toBeVisible()
     await expect(
       autonomy.querySelector(":scope > svg:last-child"),
     ).not.toBeVisible()
   },
 }
 
-/* Em folha, o menu de marcas sobe do pé da tela com o puxador no topo, como o menu + e o enviar. */
+/* As a sheet, the brand menu rises from the bottom of the screen with the handle on top, like the + menu and send. */
 export const BrandSheet: Story = {
-  name: "Marcas em folha no celular",
+  name: "Brands in a sheet on a phone",
   args: { presentation: "sheet" },
   render: (args) => (
     <div className="w-90 px-3 pt-3 pb-4">
@@ -452,7 +452,7 @@ export const BrandSheet: Story = {
   ),
   play: async ({ canvas }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Marca: Lumi Cosméticos" }),
+      canvas.getByRole("button", { name: "Brand: Lumi Cosmetics" }),
     )
     const sheet = await page().findByRole("menu")
     await expect(sheet).toHaveAttribute("data-presentation", "sheet")
@@ -460,15 +460,15 @@ export const BrandSheet: Story = {
       sheet.querySelector('[data-slot="menu-grabber"]'),
     ).toBeInTheDocument()
     await userEvent.click(
-      within(sheet).getByRole("menuitemradio", { name: /^Bravo Café/ }),
+      within(sheet).getByRole("menuitemradio", { name: /^Bravo Coffee/ }),
     )
     await waitFor(() => expect(page().queryByRole("menu")).toBeNull())
   },
 }
 
-/* A conexão quebrada leva o ponto vermelho; o popover diz desde quando e oferece reconectar. */
+/* A broken connection gets the red dot; the popover says since when and offers to reconnect. */
 export const BrokenAccount: Story = {
-  name: "Conexão com erro (ponto vermelho)",
+  name: "Connection error (red dot)",
   args: {
     accounts: accounts.map((account) =>
       account.id === "meta"
@@ -483,19 +483,19 @@ export const BrokenAccount: Story = {
   ),
   play: async ({ args, canvas }) => {
     const meta = canvas.getByRole("button", {
-      name: "Meta Ads Lumi Cosméticos, conexão com erro",
+      name: "Meta Ads Lumi Cosmetics, connection error",
     })
     const dot = meta.parentElement?.querySelector("[data-slot=status-dot]")
     await expect(dot).toHaveAttribute("data-tone", "danger")
     await userEvent.click(meta)
     const popover = await page().findByRole("dialog", {
-      name: "Meta Ads Lumi Cosméticos",
+      name: "Meta Ads Lumi Cosmetics",
     })
     await expect(popover).toHaveTextContent(
-      "A conexão parou de funcionar em sex, 11 dez",
+      "The connection stopped working on Fri, Dec 11",
     )
     await userEvent.click(
-      within(popover).getByRole("button", { name: "Reconectar" }),
+      within(popover).getByRole("button", { name: "Reconnect" }),
     )
     await expect(args.onReconnect).toHaveBeenCalledWith(
       expect.objectContaining({ id: "meta", status: "broken" }),
@@ -524,36 +524,36 @@ function ReconnectApp() {
   )
 }
 
-/* O Reconectar sai quando a conta volta: o foco fica no popover, que segue aberto com o "Conectado". */
+/* Reconnect leaves when the account comes back: focus stays in the popover, which stays open with "Connected". */
 export const ReconnectKeepsFocus: Story = {
-  name: "Reconectar e o foco ficar no popover",
+  name: "Reconnect and focus stays in the popover",
   render: () => <ReconnectApp />,
   play: async ({ canvas }) => {
     await userEvent.click(
       canvas.getByRole("button", {
-        name: "TikTok @lumicosmeticos, acesso expirado",
+        name: "TikTok @lumicosmetics, access expired",
       }),
     )
     const popover = await page().findByRole("dialog", {
-      name: "TikTok @lumicosmeticos",
+      name: "TikTok @lumicosmetics",
     })
     await userEvent.click(
-      within(popover).getByRole("button", { name: "Reconectar" }),
+      within(popover).getByRole("button", { name: "Reconnect" }),
     )
-    await expect(popover).toHaveTextContent("Conectado")
+    await expect(popover).toHaveTextContent("Connected")
     await waitFor(() => expect(popover).toHaveFocus())
     await userEvent.keyboard("{Escape}")
     const tiktok = canvas.getByRole("button", {
-      name: "TikTok @lumicosmeticos, conectado",
+      name: "TikTok @lumicosmetics, connected",
     })
     await waitFor(() => expect(tiktok).toHaveFocus())
     tiktok.blur()
   },
 }
 
-/* À direita, o medidor de créditos vem depois da autonomia e só aparece a partir de 70%. */
+/* On the right, the credits meter comes after autonomy and only shows from 70% on. */
 export const WithCredits: Story = {
-  name: "Com o medidor de créditos",
+  name: "With the credits meter",
   args: {
     end: (
       <>
@@ -562,8 +562,8 @@ export const WithCredits: Story = {
           usage={[
             {
               id: "images",
-              label: "Imagens",
-              unit: "imagem",
+              label: "Images",
+              unit: "image",
               used: 72,
               total: 100,
             },
@@ -574,10 +574,10 @@ export const WithCredits: Story = {
   },
   play: async ({ canvas }) => {
     const autonomy = canvas.getByRole("button", {
-      name: "Autonomia: pede aprovação",
+      name: "Autonomy: asks for approval",
     })
     const meter = canvas.getByRole("button", {
-      name: "Créditos de imagem: 72% usados",
+      name: "Image credits: 72% used",
     })
     await expect(
       autonomy.compareDocumentPosition(meter) &
@@ -588,7 +588,7 @@ export const WithCredits: Story = {
 }
 
 export const HiddenInCompact: Story = {
-  name: "Escondido no composer compacto",
+  name: "Hidden in the compact composer",
   args: { collapsed: true },
   render: (args) => (
     <div className="w-190 px-4 py-4">

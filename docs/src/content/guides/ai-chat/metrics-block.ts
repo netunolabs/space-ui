@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "period-change",
       title: "Changing the period",
       description:
-        '`periods` sets the menu, and each `comparison` is how screen readers hear the change: "subiu 19% em relação à semana passada". While your app fetches the new numbers, `status="loading"` keeps the labels and pulses where the values go.',
+        '`periods` sets the menu, and each `comparison` is how screen readers hear the change: "up 19% from last week". While your app fetches the new numbers, `status="loading"` keeps the labels and pulses where the values go.',
     },
     {
       id: "stale-and-partial",
       title: "Partial and stale numbers",
       description:
-        '`partial` warns that a network did not answer, and `onRetry` adds "Tentar de novo". Past 24 hours, `updatedAt` turns amber with a clock, and `onRefresh` adds "Atualizar"; `refreshing` shows "atualizando…" until the new time arrives.',
+        '`partial` warns that a network did not answer, and `onRetry` adds "Try again". Past 24 hours, `updatedAt` turns amber with a clock, and `onRefresh` adds "Refresh"; `refreshing` shows "updating…" until the new time arrives.',
     },
     {
       id: "with-table",
@@ -31,7 +31,7 @@ export const guide: Guide = {
           name: "title",
           type: "string",
           required: true,
-          description: "The account or campaign: `Campanha Natal 2026`.",
+          description: "The account or campaign: `Holiday 2026 campaign`.",
         },
         {
           name: "stats",
@@ -60,7 +60,7 @@ export const guide: Guide = {
             {
               name: "loading",
               description:
-                'Each label over a pulsing value, and "atualizando…" in place of the time.',
+                'Each label over a pulsing value, and "updating…" in place of the time.',
             },
             {
               name: "ready",
@@ -79,7 +79,7 @@ export const guide: Guide = {
           type: "MetricsPeriod[]",
           default: "last 7, 14 and 30 days, and this month",
           description:
-            'The period menu, as `{ value, label, comparison }`. `comparison` finishes the spoken change: "em relação aos 7 dias anteriores".',
+            'The period menu, as `{ value, label, comparison }`. `comparison` finishes the spoken change: "from the previous 7 days".',
         },
         {
           name: "defaultPeriod",
@@ -103,7 +103,7 @@ export const guide: Guide = {
           name: "updatedAt",
           type: "string | number | Date",
           description:
-            'When the numbers were read: "atualizado há 20 min". Past 24 hours it turns amber with a clock.',
+            'When the numbers were read: "updated 20 min ago". Past 24 hours it turns amber with a clock.',
         },
         {
           name: "now",
@@ -115,23 +115,23 @@ export const guide: Guide = {
           name: "refreshing",
           type: "boolean",
           description:
-            'Shows "atualizando…" in place of the time. Without it, it follows `status="loading"`.',
+            'Shows "updating…" in place of the time. Without it, it follows `status="loading"`.',
         },
         {
           name: "onRefresh",
           type: "() => void",
-          description: 'Adds "Atualizar" next to a time older than 24 hours.',
+          description: 'Adds "Refresh" next to a time older than 24 hours.',
         },
         {
           name: "partial",
           type: "ReactNode",
           description:
-            "An amber warning under the header, such as `Não veio o Google Ads · os números abaixo são só do Meta Ads`.",
+            "An amber warning under the header, such as `Google Ads didn't come through · the numbers below are only from Meta Ads`.",
         },
         {
           name: "onRetry",
           type: "() => void",
-          description: 'Adds "Tentar de novo" to the `partial` warning.',
+          description: 'Adds "Try again" to the `partial` warning.',
         },
         {
           name: "emptyMessage",
@@ -152,13 +152,13 @@ export const guide: Guide = {
           name: "link",
           type: "{ label: string; href: string }",
           description:
-            "A link in the footer to the ads manager, such as `Abrir no Meta Ads`. It opens in a new tab.",
+            "A link in the footer to the ads manager, such as `Open in Meta Ads`. It opens in a new tab.",
         },
         {
           name: "onAsk",
           type: "(question: string) => void",
           description:
-            "Turns each number with a `question` into a button that sends it, such as `Por que o CPA subiu?`.",
+            "Turns each number with a `question` into a button that sends it, such as `Why did CPA go up?`.",
         },
         {
           name: "className",
@@ -187,7 +187,7 @@ export const guide: Guide = {
           name: "previous",
           type: "number",
           description:
-            "The number for the previous period. It gives the change and goes in the tooltip. From 0, the change reads as where it started, such as `antes R$ 0`.",
+            "The number for the previous period. It gives the change and goes in the tooltip. From 0, the change reads as where it started, such as `was $0`.",
         },
         {
           name: "kind",
@@ -195,16 +195,16 @@ export const guide: Guide = {
           default: '"number"',
           description: "How the value is written.",
           values: [
-            { name: "currency", description: "Reais without cents: R$ 8.420." },
+            { name: "currency", description: "Dollars without cents: $8,420." },
             {
               name: "currency-cents",
-              description: "Reais with cents: R$ 23,40.",
+              description: "Dollars with cents: $23.40.",
             },
-            { name: "compact", description: "Three digits: 412 mil, 1,2 mi." },
-            { name: "number", description: "Up to one decimal: 3,1." },
+            { name: "compact", description: "Three digits: 412K, 1.2M." },
+            { name: "number", description: "Up to one decimal: 3.1." },
             {
               name: "percent",
-              description: "Already in percent: `1.9` reads 1,9%.",
+              description: "Already in percent: `1.9` reads 1.9%.",
             },
           ],
         },
@@ -212,7 +212,7 @@ export const guide: Guide = {
           name: "better",
           type: '"up" | "down"',
           description:
-            'Which way is good. The change turns green or red and says "melhor" or "pior". Without it, the change is neutral.',
+            'Which way is good. The change turns green or red and says "better" or "worse". Without it, the change is neutral.',
           values: [
             { name: "up", description: "Going up is good, as for reach." },
             { name: "down", description: "Going down is good, as for CPA." },
@@ -227,7 +227,7 @@ export const guide: Guide = {
             { name: "percent", description: "The percentage: `+12%`." },
             {
               name: "absolute",
-              description: "The difference, as for a ROAS: `−0,4`.",
+              description: "The difference, as for a ROAS: `−0.4`.",
             },
           ],
         },
@@ -235,13 +235,13 @@ export const guide: Guide = {
           name: "unit",
           type: "string",
           description:
-            "A unit screen readers hear after the value, such as `pessoas`. It is not shown.",
+            "A unit screen readers hear after the value, such as `people`. It is not shown.",
         },
         {
           name: "exact",
           type: "string",
           description:
-            "The exact number in the tooltip, such as `R$ 23,40 por compra`. Without it, the value unrounded.",
+            "The exact number in the tooltip, such as `$23.40 per purchase`. Without it, the value unrounded.",
         },
         {
           name: "definition",
@@ -270,7 +270,7 @@ export const guide: Guide = {
           type: "string",
           required: true,
           description:
-            "Names the table for screen readers, followed by the current order: `…, ordenados por CPA, do maior para o menor`.",
+            "Names the table for screen readers, followed by the current order: `…, sorted by CPA, highest to lowest`.",
         },
         {
           name: "columns",
@@ -306,12 +306,12 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Each number is one Tab stop named by a single sentence: "CPA R$ 23,40, subiu 12% em relação aos 7 dias anteriores, pior". The label, value and change on screen are hidden from screen readers, so nothing is read twice.',
+    'Each number is one Tab stop named by a single sentence: "CPA $23.40, up 12% from the previous 7 days, worse". The label, value and change on screen are hidden from screen readers, so nothing is read twice.',
     "With `onAsk` and a `question`, the number is a button. Without them, it is a focusable group. Either way, the tooltip with the exact value opens on keyboard focus.",
-    'Color is never the only sign: the change has an arrow and the words "melhor" or "pior", and a stale time has a clock icon.',
-    'While loading, the numbers are a busy group named "Carregando métricas".',
-    'The platform icons are images named "Meta Ads", "Google Ads" or "TikTok Ads", and the period menu button reads "Período: Últimos 7 dias".',
+    'Color is never the only sign: the change has an arrow and the words "better" or "worse", and a stale time has a clock icon.',
+    'While loading, the numbers are a busy group named "Loading metrics".',
+    'The platform icons are images named "Meta Ads", "Google Ads" or "TikTok Ads", and the period menu button reads "Period: Last 7 days".',
     "Table headers are buttons, and `aria-sort` marks the sorted column. The hidden caption says the current order.",
-    'When "Atualizar", "Tentar de novo" or the empty action leaves because your app started refreshing or sent a new `updatedAt`, focus stays on the card instead of falling to the page.',
+    'When "Refresh", "Try again" or the empty action leaves because your app started refreshing or sent a new `updatedAt`, focus stays on the card instead of falling to the page.',
   ],
 }

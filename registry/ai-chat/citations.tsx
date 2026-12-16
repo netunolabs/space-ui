@@ -43,13 +43,13 @@ const CitationsContext = React.createContext<CitationsContextValue | null>(null)
 function useCitations() {
   const context = React.useContext(CitationsContext)
   if (!context)
-    throw new Error("CitationMarker e CitationList vão dentro de Citations")
+    throw new Error("CitationMarker and CitationList go inside Citations")
   return context
 }
 
 type CitationsProps = {
   sources: CitationSource[]
-  /** O número da fonte com o cartão fixado, contando de 1. */
+  /** The number of the source with the pinned card, counting from 1. */
   pinned?: number | null
   defaultPinned?: number | null
   onPinnedChange?: (number: number | null) => void
@@ -57,7 +57,7 @@ type CitationsProps = {
   children: React.ReactNode
 }
 
-/* As fontes de uma resposta: os marcadores no texto e a lista no fim leem daqui. */
+/* The sources of an answer: the markers in the text and the list at the end read from here. */
 function Citations({
   sources,
   pinned,
@@ -89,7 +89,7 @@ function Citations({
   )
 }
 
-/* Fixado, o cartão só fecha pelo X, pelo Esc, por um clique fora ou por outro clique no número. */
+/* When pinned, the card only closes with the X, Esc, a click outside or another click on the number. */
 const dismissals = new Set<HoverCardOpenChangeReason>([
   "escape-key",
   "outside-press",
@@ -110,11 +110,11 @@ type CitationMarkerProps = Omit<
   React.ComponentProps<"a">,
   "children" | "href"
 > & {
-  /** O número da fonte em `Citations`, contando de 1. */
+  /** The source's number in `Citations`, counting from 1. */
   number: number
 }
 
-/* O número depois da frase. Hover ou foco por 300 ms abre o cartão; o clique o fixa. */
+/* The number after the sentence. Hover or focus for 300 ms opens the card; a click pins it. */
 function CitationMarker({
   number,
   className,
@@ -172,7 +172,7 @@ function CitationMarker({
             if (pinned) return close()
             setHovered(true)
             citations.setPinned(number)
-            citations.announce("Fonte fixada")
+            citations.announce("Pinned source")
           }}
           onBlur={(event: React.FocusEvent<HTMLAnchorElement>) => {
             quiet.current = false
@@ -188,7 +188,7 @@ function CitationMarker({
           alignOffset={-12}
           sideOffset={6}
           role="group"
-          aria-label={`Fonte ${number}`}
+          aria-label={`Source ${number}`}
           data-pinned={pinned || undefined}
           className={card}
           render={(part) => (
@@ -216,7 +216,7 @@ function CitationMarker({
   )
 }
 
-/* O número não quebra para a linha de baixo longe da frase; fora da cópia, o caractere some. */
+/* The number never wraps to the next line away from its sentence; the character is left out of the copy. */
 function WordJoiner() {
   return (
     <span aria-hidden="true" data-clipboard-ignore="">
@@ -232,7 +232,7 @@ type CitationListProps = {
   className?: string
 }
 
-/* No fim da mensagem, recolhida: "Fontes (n)" abre a lista numerada, uma linha por fonte. */
+/* At the end of the message, collapsed: "Sources (n)" opens the numbered list, one row per source. */
 function CitationList({
   open,
   defaultOpen = false,
@@ -255,7 +255,7 @@ function CitationList({
           stroke={1.75}
           className="size-3 transition-[rotate] duration-150 ease-out group-data-open/sources:rotate-90 reduced-motion:transition-none"
         />
-        Fontes ({sources.length})
+        Sources ({sources.length})
       </CollapsibleTrigger>
       <CollapsiblePanel render={<ol />} className="mt-0.5">
         {sources.map((source, index) => (
@@ -272,7 +272,7 @@ function CitationList({
   )
 }
 
-/* "Copiar com fontes": o texto da resposta com [n] no lugar dos marcadores e as notas no fim. */
+/* "Copy with sources": the answer's text with [n] in place of the markers and the notes at the end. */
 function textWithSources(root: Element, sources: CitationSource[]) {
   const copy = root.cloneNode(true) as Element
   for (const node of copy.querySelectorAll("[data-slot=citation-card]"))
@@ -282,7 +282,7 @@ function textWithSources(root: Element, sources: CitationSource[]) {
   const range = document.createRange()
   range.selectNodeContents(copy)
   const notes = sources.map((source, i) => `[${i + 1}] ${footnote(source)}`)
-  return `${clipboardText(range)}\n\nFontes\n${notes.join("\n")}`
+  return `${clipboardText(range)}\n\nSources\n${notes.join("\n")}`
 }
 
 export type {

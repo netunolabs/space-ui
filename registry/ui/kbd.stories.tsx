@@ -5,7 +5,7 @@ import { expect } from "storybook/test"
 import { Kbd, KbdGroup } from "./kbd"
 
 const meta = {
-  title: "Componentes/Kbd",
+  title: "Components/Kbd",
   component: Kbd,
   tags: ["autodocs"],
   args: { children: "Esc" },
@@ -17,7 +17,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* 20px de altura, 12px e o peso do texto em volta (400). */
+/* 20px tall, 12px and the weight of the surrounding text (400). */
 export const Default: Story = {
   play: async ({ canvas }) => {
     const key = canvas.getByText("Esc")
@@ -30,7 +30,7 @@ export const Default: Story = {
   },
 }
 
-/* Uma combinação: o <kbd> de fora agrupa as teclas, como pede o HTML. */
+/* A combination: the outer <kbd> groups the keys, as HTML asks for. */
 export const Group: Story = {
   render: () => (
     <KbdGroup>
@@ -73,12 +73,12 @@ export const InText: Story = {
         <Kbd>⌥</Kbd>
         <Kbd>End</Kbd>
       </KbdGroup>
-      vai para a última resposta,
+      goes to the latest reply,
       <KbdGroup>
         <Kbd>⌥</Kbd>
         <Kbd>A</Kbd>
       </KbdGroup>
-      vai para o pedido pendente.
+      goes to the pending request.
     </p>
   ),
   play: async ({ canvasElement }) => {
@@ -89,11 +89,11 @@ export const InText: Story = {
   },
 }
 
-/* Sobre `--foreground`, como dentro do Tooltip. */
+/* On `--foreground`, as inside the Tooltip. */
 export const Inverse: Story = {
   render: () => (
     <div className="flex items-center gap-2 rounded-md bg-foreground px-3 py-1.5 text-xs text-background">
-      Copiar resposta
+      Copy reply
       <KbdGroup>
         <Kbd variant="inverse">⌘</Kbd>
         <Kbd variant="inverse">C</Kbd>

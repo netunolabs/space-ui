@@ -1,9 +1,9 @@
-// A versão sai só dos commits que mudaram o que o app recebe (public/r): um commit só da doc não gera tag.
+// The version comes only from commits that changed what the app gets (public/r): a docs-only commit creates no tag.
 import { execFileSync } from "node:child_process"
 import * as analyzer from "@semantic-release/commit-analyzer"
 import * as notes from "@semantic-release/release-notes-generator"
 
-// Caminhos a partir da raiz do repositório. Terminado em `/` é pasta.
+// Paths from the repository root. Ending in `/` means a folder.
 export const LIBRARY_PATHS = ["public/r/"]
 
 export function touchesLibrary(files) {
@@ -15,8 +15,8 @@ export function touchesLibrary(files) {
 }
 
 function changedFiles(hash, cwd) {
-  // `diff-tree` lista os caminhos a partir da raiz, qualquer que seja o cwd.
-  // `--root` inclui o primeiro commit do repositório.
+  // `diff-tree` lists paths from the root, whatever the cwd.
+  // `--root` includes the repository's first commit.
   return execFileSync(
     "git",
     ["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", hash],
@@ -31,7 +31,7 @@ function onlyLibrary(context) {
     touchesLibrary(changedFiles(commit.hash, context.cwd)),
   )
   context.logger.log(
-    "%d de %d commits mexeram na biblioteca",
+    "%d of %d commits touched the library",
     commits.length,
     context.commits.length,
   )

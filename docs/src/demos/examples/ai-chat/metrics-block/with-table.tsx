@@ -6,18 +6,18 @@ import {
 
 const totals: MetricStat[] = [
   {
-    label: "Gasto",
+    label: "Spend",
     value: 4615,
     previous: 4280,
     kind: "currency",
-    definition: "Gasto: quanto as campanhas usaram da verba.",
+    definition: "Spend: how much of the budget the campaigns used.",
   },
   {
-    label: "Conversões",
+    label: "Conversions",
     value: 187,
     previous: 151,
     better: "up",
-    exact: "187 compras no site",
+    exact: "187 purchases on the site",
   },
   {
     label: "CPA",
@@ -25,27 +25,27 @@ const totals: MetricStat[] = [
     previous: 28.34,
     kind: "currency-cents",
     better: "down",
-    definition: "CPA: custo por aquisição.",
+    definition: "CPA: cost per acquisition.",
   },
 ]
 
 const campaigns: MetricsTableProps = {
-  caption: "Campanhas do Google Ads, últimos 7 dias",
+  caption: "Google Ads campaigns, last 7 days",
   columns: [
-    { id: "name", label: "Campanha" },
-    { id: "spend", label: "Gasto", kind: "currency" },
-    { id: "clicks", label: "Cliques", kind: "integer" },
+    { id: "name", label: "Campaign" },
+    { id: "spend", label: "Spend", kind: "currency" },
+    { id: "clicks", label: "Clicks", kind: "integer" },
     { id: "cpa", label: "CPA", kind: "currency-cents" },
   ],
   rows: [
     {
       id: "brand",
-      cells: { name: "Pesquisa · marca", spend: 820, clicks: 3104, cpa: 9.11 },
+      cells: { name: "Search · brand", spend: 820, clicks: 3104, cpa: 9.11 },
     },
     {
       id: "gifts",
       cells: {
-        name: "Pesquisa · presentes",
+        name: "Search · gifts",
         spend: 1790,
         clicks: 5212,
         cpa: 27.54,
@@ -73,7 +73,7 @@ export default function MetricsBlockWithTable() {
       table={campaigns}
       updatedAt="2026-12-14T08:30:00-03:00"
       now="2026-12-14T09:10:00-03:00"
-      link={{ label: "Abrir no Google Ads", href: "https://ads.google.com/" }}
+      link={{ label: "Open in Google Ads", href: "https://ads.google.com/" }}
     />
   )
 }

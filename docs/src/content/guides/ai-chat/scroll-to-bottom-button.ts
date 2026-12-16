@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "while-working",
       title: "Working and counting",
       description:
-        '`working` makes the arrow shine while the agent writes, and `newCount` adds the count, "1 nova" or "3 novas". `visible={false}` hides the button from the screen, the keyboard and screen readers, so `onClick` moves the focus to the conversation first. Its parent is `relative`: the button floats 16px above the parent\'s bottom edge.',
+        '`working` makes the arrow shine while the agent writes, and `newCount` adds the count, "1 new" or "3 new". `visible={false}` hides the button from the screen, the keyboard and screen readers, so `onClick` moves the focus to the conversation first. Its parent is `relative`: the button floats 16px above the parent\'s bottom edge.',
     },
     {
       id: "replies-only",
@@ -45,7 +45,7 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'It is a button named "Ir para a mensagem mais recente", with the count in the name when there is one: "Ir para a mensagem mais recente, 2 novas". The visible count is `aria-hidden`.',
+    'It is a button named "Go to the latest message", with the count in the name when there is one: "Go to the latest message, 2 new". The visible count is `aria-hidden`.',
     "Hidden, it is `invisible` and ignores the pointer, so it also leaves the Tab order and the accessibility tree.",
     "The slide in and the shine of `working` stop under reduced motion.",
     "Where the focus goes is up to `onClick`. The `ConversationColumn` focuses the log when it scrolls back, so the person continues reading from the end.",

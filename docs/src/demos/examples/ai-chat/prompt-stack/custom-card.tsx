@@ -10,10 +10,10 @@ import { IconBox } from "@/components/ui/ai-chat/icon-box"
 import { Button } from "@/components/ui/button"
 
 const images = [
-  "Capa com o pote de granola",
-  "Mesa de café da manhã",
-  "Close da embalagem nova",
-  "Versão vertical para Stories",
+  "Cover with the granola jar",
+  "Breakfast table",
+  "Close-up of the new packaging",
+  "Vertical version for Stories",
 ]
 
 export default function PromptStackCustomCard() {
@@ -43,20 +43,18 @@ export default function PromptStackCustomCard() {
       <ComposerStack>
         {running && (
           <StackCard
-            label="Imagens em segundo plano"
+            label="Background images"
             icon={IconPhoto}
             shine={!done}
-            title="Imagens da granola"
+            title="Granola images"
             summary={
-              done
-                ? "· todas prontas"
-                : `· ${ready} de ${images.length} prontas`
+              done ? "· all ready" : `· ${ready} of ${images.length} ready`
             }
             defaultOpen
             action={
               <IconAction
                 size="xs"
-                label={done ? "Dispensar" : "Cancelar a geração"}
+                label={done ? "Dismiss" : "Cancel the generation"}
                 icon={IconX}
                 className="mr-1.5 self-center"
                 onClick={stop}
@@ -72,7 +70,7 @@ export default function PromptStackCustomCard() {
                   />
                   {image}
                   <span className="sr-only">
-                    {index < ready ? ", pronta" : ", na fila"}
+                    {index < ready ? ", ready" : ", queued"}
                   </span>
                 </li>
               ))}
@@ -81,7 +79,7 @@ export default function PromptStackCustomCard() {
         )}
       </ComposerStack>
       <Button ref={again} variant="outline" size="compact" onClick={restart}>
-        Gerar as imagens de novo
+        Generate the images again
       </Button>
     </div>
   )

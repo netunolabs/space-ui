@@ -5,7 +5,7 @@ import * as React from "react"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs"
 
 const meta = {
-  title: "Componentes/Tabs",
+  title: "Components/Tabs",
   component: Tabs,
   tags: ["autodocs"],
 } satisfies Meta<typeof Tabs>
@@ -18,19 +18,19 @@ const panel = "w-96 rounded-lg border p-4 text-sm"
 export const Default: Story = {
   render: () => (
     <Tabs defaultValue="posts">
-      <TabsList aria-label="Campanha">
+      <TabsList aria-label="Campaign">
         <TabsTab value="posts">Posts</TabsTab>
-        <TabsTab value="anuncios">Anúncios</TabsTab>
-        <TabsTab value="relatorio">Relatório</TabsTab>
+        <TabsTab value="ads">Ads</TabsTab>
+        <TabsTab value="report">Report</TabsTab>
       </TabsList>
       <TabsPanel value="posts" className={panel}>
-        12 posts agendados para esta semana.
+        12 posts scheduled for this week.
       </TabsPanel>
-      <TabsPanel value="anuncios" className={panel}>
-        3 anúncios ativos, R$ 1.240 gastos.
+      <TabsPanel value="ads" className={panel}>
+        3 active ads, $1,240 spent.
       </TabsPanel>
-      <TabsPanel value="relatorio" className={panel}>
-        Alcance de 48 mil contas, +12% sobre o mês passado.
+      <TabsPanel value="report" className={panel}>
+        Reach of 48K accounts, +12% over last month.
       </TabsPanel>
     </Tabs>
   ),
@@ -38,26 +38,26 @@ export const Default: Story = {
 
 export const WithIcons: Story = {
   render: () => (
-    <Tabs defaultValue="calendario">
-      <TabsList aria-label="Visão">
-        <TabsTab value="calendario">
-          <IconCalendar /> Calendário
+    <Tabs defaultValue="calendar">
+      <TabsList aria-label="View">
+        <TabsTab value="calendar">
+          <IconCalendar /> Calendar
         </TabsTab>
-        <TabsTab value="midia">
-          <IconPhoto /> Mídia
+        <TabsTab value="media">
+          <IconPhoto /> Media
         </TabsTab>
-        <TabsTab value="metricas">
-          <IconChartBar /> Métricas
+        <TabsTab value="metrics">
+          <IconChartBar /> Metrics
         </TabsTab>
       </TabsList>
-      <TabsPanel value="calendario" className={panel}>
-        Calendário editorial.
+      <TabsPanel value="calendar" className={panel}>
+        Editorial calendar.
       </TabsPanel>
-      <TabsPanel value="midia" className={panel}>
-        Biblioteca de mídia.
+      <TabsPanel value="media" className={panel}>
+        Media library.
       </TabsPanel>
-      <TabsPanel value="metricas" className={panel}>
-        Métricas da conta.
+      <TabsPanel value="metrics" className={panel}>
+        Account metrics.
       </TabsPanel>
     </Tabs>
   ),
@@ -65,20 +65,20 @@ export const WithIcons: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <Tabs defaultValue="geral" orientation="vertical">
-      <TabsList aria-label="Configurações">
-        <TabsTab value="geral">Geral</TabsTab>
-        <TabsTab value="contas">Contas conectadas</TabsTab>
-        <TabsTab value="cobranca">Cobrança</TabsTab>
+    <Tabs defaultValue="general" orientation="vertical">
+      <TabsList aria-label="Settings">
+        <TabsTab value="general">General</TabsTab>
+        <TabsTab value="accounts">Connected accounts</TabsTab>
+        <TabsTab value="billing">Billing</TabsTab>
       </TabsList>
-      <TabsPanel value="geral" className={panel}>
-        Nome do workspace e fuso horário.
+      <TabsPanel value="general" className={panel}>
+        Workspace name and time zone.
       </TabsPanel>
-      <TabsPanel value="contas" className={panel}>
-        Instagram, Facebook e TikTok.
+      <TabsPanel value="accounts" className={panel}>
+        Instagram, Facebook and TikTok.
       </TabsPanel>
-      <TabsPanel value="cobranca" className={panel}>
-        Plano e notas fiscais.
+      <TabsPanel value="billing" className={panel}>
+        Plan and invoices.
       </TabsPanel>
     </Tabs>
   ),
@@ -86,18 +86,18 @@ export const Vertical: Story = {
 
 export const DisabledTab: Story = {
   render: () => (
-    <Tabs defaultValue="organico">
-      <TabsList aria-label="Tipo">
-        <TabsTab value="organico">Orgânico</TabsTab>
-        <TabsTab value="pago" disabled>
-          Pago (conecte o Meta Ads)
+    <Tabs defaultValue="organic">
+      <TabsList aria-label="Type">
+        <TabsTab value="organic">Organic</TabsTab>
+        <TabsTab value="paid" disabled>
+          Paid (connect Meta Ads)
         </TabsTab>
       </TabsList>
-      <TabsPanel value="organico" className={panel}>
-        Posts orgânicos.
+      <TabsPanel value="organic" className={panel}>
+        Organic posts.
       </TabsPanel>
-      <TabsPanel value="pago" className={panel}>
-        Anúncios.
+      <TabsPanel value="paid" className={panel}>
+        Ads.
       </TabsPanel>
     </Tabs>
   ),
@@ -105,26 +105,26 @@ export const DisabledTab: Story = {
 
 export const Controlled: Story = {
   render: function Controlled() {
-    const [value, setValue] = React.useState("rascunhos")
+    const [value, setValue] = React.useState("drafts")
     return (
       <div className="flex flex-col gap-2">
         <Tabs value={value} onValueChange={(next) => next && setValue(next)}>
           <TabsList aria-label="Posts">
-            <TabsTab value="rascunhos">Rascunhos</TabsTab>
-            <TabsTab value="agendados">Agendados</TabsTab>
-            <TabsTab value="publicados">Publicados</TabsTab>
+            <TabsTab value="drafts">Drafts</TabsTab>
+            <TabsTab value="scheduled">Scheduled</TabsTab>
+            <TabsTab value="published">Published</TabsTab>
           </TabsList>
-          <TabsPanel value="rascunhos" className={panel}>
-            4 rascunhos.
+          <TabsPanel value="drafts" className={panel}>
+            4 drafts.
           </TabsPanel>
-          <TabsPanel value="agendados" className={panel}>
-            9 agendados.
+          <TabsPanel value="scheduled" className={panel}>
+            9 scheduled.
           </TabsPanel>
-          <TabsPanel value="publicados" className={panel}>
-            31 publicados.
+          <TabsPanel value="published" className={panel}>
+            31 published.
           </TabsPanel>
         </Tabs>
-        <p className="text-sm text-muted-foreground">Aba: {value}</p>
+        <p className="text-sm text-muted-foreground">Tab: {value}</p>
       </div>
     )
   },

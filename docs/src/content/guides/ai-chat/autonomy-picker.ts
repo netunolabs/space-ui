@@ -6,13 +6,13 @@ export const guide: Guide = {
       id: "daily-limit",
       title: "The confirmation before acting alone",
       description:
-        'Without your own texts, the confirmation is written from `agentName` and `dailyLimit`: "Deixar a Mídia paga agir sem perguntar?" and "até R$ 300,00 por dia". `onValueChange` runs only once the person confirms; "Cancelar" keeps the level it had.',
+        'Without your own texts, the confirmation is written from `agentName` and `dailyLimit`: "Let Paid media act without asking?" and "up to $300.00 a day". `onValueChange` runs only once the person confirms; "Cancel" keeps the level it had.',
     },
     {
       id: "plan-mode",
       title: "Locked by plan mode",
       description:
-        '`planning` swaps the picker for "Planejando" with a lock, and the tooltip says how to leave. The level picked before comes back when planning ends. Here "Planejar primeiro" toggles plan mode, and the `PlanModeCard` above turns it off and hands focus to that toggle, since the card leaves.',
+        '`planning` swaps the picker for "Planning" with a lock, and the tooltip says how to leave. The level picked before comes back when planning ends. Here "Plan first" toggles plan mode, and the `PlanModeCard` above turns it off and hands focus to that toggle, since the card leaves.',
     },
     {
       id: "no-permission",
@@ -64,21 +64,20 @@ export const guide: Guide = {
         {
           name: "agentName",
           type: "string",
-          default: '"o agente"',
+          default: '"the agent"',
           description:
-            'The agent with the article, in the confirmation title: "a Mídia paga".',
+            'The agent\'s name in the confirmation title, such as "Paid media".',
         },
         {
           name: "dailyLimit",
           type: "number",
           description:
-            'How much it can spend per day without asking, in reais. Without it, the confirmation says "até o limite".',
+            'How much it can spend per day without asking, in dollars. Without it, the confirmation says "up to the limit".',
         },
         {
           name: "planning",
           type: "boolean",
-          description:
-            'Locks the picker in "Planejando" while plan mode is on.',
+          description: 'Locks the picker in "Planning" while plan mode is on.',
         },
         {
           name: "disabledReason",
@@ -101,7 +100,7 @@ export const guide: Guide = {
         {
           name: "confirmLabel",
           type: "string",
-          default: '"Deixar agir sem perguntar"',
+          default: '"Let it act without asking"',
           description: "The confirm button.",
         },
         {
@@ -126,9 +125,9 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The trigger is a menu button named after the level, such as "Autonomia: pede aprovação", even when the footer only has room for the icon.',
-    'The menu takes its name from the trigger and groups the levels under "O que o agente pode fazer sozinho", as radio items with a line on what each allows. Arrows move, Enter picks and focus returns to the trigger.',
-    'Choosing "Age sozinho" opens an alert dialog with focus on "Cancelar", so Enter never grants it by accident.',
+    'The trigger is a menu button named after the level, such as "Autonomy: asks for approval", even when the footer only has room for the icon.',
+    'The menu takes its name from the trigger and groups the levels under "What the agent can do on its own", as radio items with a line on what each allows. Arrows move, Enter picks and focus returns to the trigger.',
+    'Choosing "Acts on its own" opens an alert dialog with focus on "Cancel", so Enter never grants it by accident.',
     "Acting alone is not shown by color alone: the label changes and the icon becomes a warning triangle.",
     "Locked by `planning` or by `disabledReason`, the trigger stays focusable with `aria-disabled`, so the tooltip with the reason shows on focus as well as on hover.",
   ],

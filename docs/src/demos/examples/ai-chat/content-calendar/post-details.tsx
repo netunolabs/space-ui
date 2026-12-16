@@ -13,25 +13,25 @@ const designer = { name: "Designer", hue: "aurora" as const }
 
 const secondWeek: CalendarPost[] = [
   {
-    id: "antes-depois",
+    id: "before-after",
     date: "2026-12-08",
     time: "18:00",
     platform: "instagram",
-    title: "Carrossel Antes e depois",
+    title: "Before and after carousel",
     image: {
       src: "/scenery/pink-terraces.jpg",
-      alt: "Terraços rosados de pedra descendo até um lago, sob um céu nublado",
+      alt: "Pink stone terraces stepping down to a lake under a cloudy sky",
     },
     caption:
-      "Quatro fotos de clientes depois de 30 dias de sérum, com a legenda “Sua pele em dezembro”.",
+      "Four customer photos after 30 days of serum, with the caption “Your skin in December”.",
     agent: designer,
   },
   {
-    id: "pergunta",
+    id: "question",
     date: "2026-12-09",
     time: "12:00",
     platform: "facebook",
-    title: "Pergunta da semana",
+    title: "Question of the week",
     agent: designer,
   },
   {
@@ -39,8 +39,8 @@ const secondWeek: CalendarPost[] = [
     date: "2026-12-11",
     time: "17:30",
     platform: "youtube",
-    title: "Making of da campanha",
-    caption: "Os bastidores da sessão de fotos do Kit Natal, em 3 minutos.",
+    title: "Making of the campaign",
+    caption: "Behind the scenes of the Holiday Kit photo shoot, in 3 minutes.",
     agent: designer,
   },
 ]
@@ -59,16 +59,16 @@ export default function ContentCalendarPostDetails() {
     <div className="flex w-full max-w-3xl flex-col items-start gap-3">
       <AgentMessage agentName="Designer" className="w-full">
         <p>
-          O carrossel de terça depende das fotos das clientes. Vale abrir antes
-          de aprovar a semana.
+          Tuesday's carousel depends on the customer photos. It's worth opening
+          before you approve the week.
         </p>
       </AgentMessage>
       <Button
         size="compact"
         variant="outline"
-        onClick={() => setOpenId("antes-depois")}
+        onClick={() => setOpenId("before-after")}
       >
-        Abrir o carrossel
+        Open the carousel
       </Button>
       <ContentCalendar
         className="w-full"
@@ -77,8 +77,8 @@ export default function ContentCalendarPostDetails() {
         openPostId={openId}
         onOpenPostChange={setOpenId}
         onMove={(post, slot) => moveTo(post.id, slot)}
-        onPreview={(post) => setRequest(`Mostre a prévia de ${post.title}`)}
-        onReschedule={(post) => setRequest(`Mude o horário de ${post.title}`)}
+        onPreview={(post) => setRequest(`Show the preview of ${post.title}`)}
+        onReschedule={(post) => setRequest(`Change the time of ${post.title}`)}
         onRemove={(post) =>
           setPosts((list) => list.filter((item) => item.id !== post.id))
         }

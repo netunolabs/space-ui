@@ -4,7 +4,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 import { ConversationScene } from "../fixtures/conversation-scene"
 
 const meta = {
-  title: "AI Chat/Exemplo",
+  title: "AI Chat/Example",
   component: ConversationScene,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
@@ -25,17 +25,17 @@ type Story = StoryObj<typeof meta>
 
 type Canvas = ReturnType<typeof within>
 
-const label = "Mensagem para o Community manager"
-const jumpName = /^Ir para a mensagem mais recente/
-const bannerName = /^Aprovação necessária/
+const label = "Message to Community manager"
+const jumpName = /^Go to the latest message/
+const bannerName = /^Approval needed/
 
 const gapOf = (log: HTMLElement) =>
   log.scrollHeight - log.scrollTop - log.clientHeight
 
-/* A conversa abre como pela sidebar: o ponto âmbar pousa no fim, com o pedido aberto e o foco no composer. */
+/* The conversation opens as from the sidebar: the amber dot lands at the end, with the request open and focus in the composer. */
 async function landed(canvas: Canvas) {
   const log = canvas.getByRole("log", {
-    name: "Conversa com Community manager",
+    name: "Conversation with Community manager",
   })
   const composer = canvas.getByRole("textbox", { name: label })
   await waitFor(() => expect(composer).toHaveFocus())
@@ -66,9 +66,9 @@ async function jumpsToEnd(canvas: Canvas, log: HTMLElement) {
   await waitFor(() => expect(jump).not.toBeVisible())
 }
 
-/* Tab anda entre os agentes e Enter abre a conversa de cada um, com o foco no composer dele. */
+/* Tab moves between agents and Enter opens each one's conversation, with focus in its composer. */
 async function walksSidebar(canvas: Canvas) {
-  const nav = canvas.getByRole("navigation", { name: "Agentes" })
+  const nav = canvas.getByRole("navigation", { name: "Agents" })
   const link = (name: string) => within(nav).getByRole("link", { name })
   await expect(link("Community manager")).toHaveAttribute(
     "aria-current",
@@ -76,18 +76,18 @@ async function walksSidebar(canvas: Canvas) {
   )
   link("Community manager").focus()
   await userEvent.tab()
-  await expect(link("Mídia paga")).toHaveFocus()
+  await expect(link("Paid media")).toHaveFocus()
   await userEvent.keyboard("{Enter}")
-  await expect(link("Mídia paga")).toHaveAttribute("aria-current", "page")
+  await expect(link("Paid media")).toHaveAttribute("aria-current", "page")
   await waitFor(() =>
     expect(
-      canvas.getByRole("textbox", { name: "Mensagem para a Mídia paga" }),
+      canvas.getByRole("textbox", { name: "Message to Paid media" }),
     ).toHaveFocus(),
   )
-  const empty = canvas.getByRole("heading", { name: "Mídia paga" })
+  const empty = canvas.getByRole("heading", { name: "Paid media" })
   await waitFor(() => expect(empty).toBeVisible())
   await expect(canvas.queryByRole("log")).toBeNull()
-  link("Mídia paga").focus()
+  link("Paid media").focus()
   await userEvent.tab({ shift: true })
   await expect(link("Community manager")).toHaveFocus()
   await userEvent.keyboard("{Enter}")
@@ -97,11 +97,11 @@ async function walksSidebar(canvas: Canvas) {
   )
 }
 
-const draft = "Prefiro a segunda opção, mas com o emoji de presente no fim."
+const draft = "I prefer the second option, but with the gift emoji at the end."
 
-/* Trocar de agente pela sidebar remonta a tela; a mensagem enviada continua lá na volta. */
+/* Switching agents in the sidebar remounts the screen; the sent message is still there on return. */
 export const Full: Story = {
-  name: "Conversa completa",
+  name: "Full conversation",
   render: () => <ConversationScene />,
   play: async ({ canvas }) => {
     const log = await sendsMessage(canvas, draft)
@@ -112,42 +112,42 @@ export const Full: Story = {
   },
 }
 
-/* Aprovar resolve a faixa: ela sai, a conversa ganha o registro e o recibo, o ponto âmbar some
-   e o foco, que estava no botão que saiu, volta ao composer. */
+/* Approving resolves the banner: the record and the receipt go in, the amber dot goes away
+   and focus returns to the composer. */
 async function approves(canvas: Canvas) {
   const log = canvas.getByRole("log")
-  const approve = canvas.getByRole("button", { name: "Publicar 1 post" })
+  const approve = canvas.getByRole("button", { name: "Publish 1 post" })
   await userEvent.click(approve)
   await waitFor(() =>
     expect(
-      canvas.queryByRole("region", { name: "Aprovação necessária" }),
+      canvas.queryByRole("region", { name: "Approval needed" }),
     ).toBeNull(),
   )
   await expect(
-    within(log).getByText("Aprovado por você: publicar no Instagram"),
+    within(log).getByText("Approved by you: publish to Instagram"),
   ).toBeInTheDocument()
-  await expect(within(log).getByText("Publicado no Instagram")).toBeVisible()
-  await expect(canvas.queryByText("Aguardando você")).toBeNull()
+  await expect(within(log).getByText("Published on Instagram")).toBeVisible()
+  await expect(canvas.queryByText("Waiting for you")).toBeNull()
   await expect(canvas.getByRole("textbox", { name: label })).toHaveFocus()
   await waitFor(() => expect(gapOf(log)).toBeLessThanOrEqual(4))
 }
 
-/* Até 767px a sidebar vira uma gaveta aberta pelo topo; Esc a fecha e devolve o foco ao botão. */
+/* Up to 767px the sidebar becomes a drawer opened from the top; Esc closes it and returns focus to the button. */
 async function opensDrawer(canvas: Canvas) {
-  await expect(canvas.queryByRole("navigation", { name: "Agentes" })).toBeNull()
-  const toggle = canvas.getByRole("button", { name: "Agentes" })
+  await expect(canvas.queryByRole("navigation", { name: "Agents" })).toBeNull()
+  const toggle = canvas.getByRole("button", { name: "Agents" })
   await userEvent.click(toggle)
-  const nav = canvas.getByRole("navigation", { name: "Agentes" })
+  const nav = canvas.getByRole("navigation", { name: "Agents" })
   const current = within(nav).getByRole("link", { name: "Community manager" })
   await waitFor(() => expect(current).toHaveFocus())
   await userEvent.keyboard("{Escape}")
-  await expect(canvas.queryByRole("navigation", { name: "Agentes" })).toBeNull()
+  await expect(canvas.queryByRole("navigation", { name: "Agents" })).toBeNull()
   await expect(toggle).toHaveFocus()
   await expect(toggle).toHaveAttribute("aria-expanded", "false")
 }
 
 export const Mobile: Story = {
-  name: "Conversa no celular",
+  name: "Conversation on mobile",
   parameters: { frame: { width: 375, height: 720 } },
   render: () => <ConversationScene mobile />,
   play: async ({ canvas, canvasElement }) => {

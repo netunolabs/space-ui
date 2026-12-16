@@ -12,12 +12,12 @@ import {
 
 export default function TooltipDisabledReason() {
   const [budget, setBudget] = useState("")
-  const missing = !(Number(budget.replace(",", ".")) > 0)
+  const missing = !(Number(budget.replace(/,/g, "")) > 0)
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
       <Field>
-        <FieldLabel>Daily budget (R$)</FieldLabel>
+        <FieldLabel>Daily budget ($)</FieldLabel>
         <Input
           inputMode="decimal"
           placeholder="50"

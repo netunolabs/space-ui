@@ -32,7 +32,7 @@ const ago = (seconds: number) => NOW - seconds * 1000
 const frame = "overflow-hidden rounded-xl bg-background ring-1 ring-border"
 
 const meta = {
-  title: "AI Chat/Estados/Sem conexão",
+  title: "AI Chat/States/Offline",
   component: OfflineBanner,
   tags: ["autodocs"],
   args: {
@@ -56,27 +56,27 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* No lugar do cabeçalho do agente. */
+/* In place of the agent's header. */
 function TopBar({ working = true }: { working?: boolean }) {
   return (
     <div className="flex h-12 items-center gap-2 border-b border-border pr-2.5 pl-4 text-sm">
-      <AgentAvatar hue="mare" size={16} />
-      <span className="font-medium">Mídia paga</span>
+      <AgentAvatar hue="tide" size={16} />
+      <span className="font-medium">Paid media</span>
       {working && (
         <span className="ml-1 inline-flex items-center gap-1.5 text-muted-foreground">
           <StatusDot pulse />
-          Trabalhando
+          Working
         </span>
       )}
-      <IconAction label="Mais opções" icon={IconDots} className="ml-auto" />
+      <IconAction label="More options" icon={IconDots} className="ml-auto" />
     </div>
   )
 }
 
 const REPLY =
-  "Pausei os 2 conjuntos com custo por compra acima de R$ 45,00. O Kit Natal segue com R$ 800,00 por dia."
+  "I paused the 2 ad sets with a cost per purchase above $45.00. The Holiday Kit stays at $800.00 a day."
 
-const ASK = "Sobe para R$ 1.000,00 por dia até domingo"
+const ASK = "Raise it to $1,000.00 a day until Sunday"
 
 function Bubble({ children }: { children: React.ReactNode }) {
   return (
@@ -103,15 +103,15 @@ type ComposerProps = {
   onSubmit: () => void
 }
 
-/* No lugar do composer de verdade: a moldura, ligada mesmo sem conexão; Enter manda. */
+/* In place of the real composer: the frame, on even while offline; Enter sends. */
 function Composer({ value, onChange, onSubmit }: ComposerProps) {
   return (
     <div className="grid min-h-[88px] gap-1 rounded-[14px] bg-background p-2 shadow-composer focus-within:ring-1 focus-within:ring-input">
       <textarea
         rows={1}
         value={value}
-        aria-label="Mensagem para a Mídia paga"
-        placeholder="Peça algo à Mídia paga…"
+        aria-label="Message to Paid media"
+        placeholder="Ask Paid media for something…"
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={(event) => {
           if (event.key !== "Enter" || event.shiftKey) return
@@ -121,13 +121,13 @@ function Composer({ value, onChange, onSubmit }: ComposerProps) {
         className="min-h-6.5 resize-none bg-transparent px-1.5 py-0.5 text-sm leading-[22px] outline-none placeholder:text-faint-foreground"
       />
       <div className="mt-auto flex items-center gap-0.5">
-        <IconAction label="Anexar e mais" icon={IconPlus} />
+        <IconAction label="Attach and more" icon={IconPlus} />
         <Button
           variant="ghost"
           size="sm"
           className="h-7 gap-1 rounded-lg px-1.5 font-normal text-muted-foreground has-[>svg]:px-1.5"
         >
-          <span className="sr-only">Modelo: </span>Opus 5.5 · Médio
+          <span className="sr-only">Model: </span>Opus 5.5 · Medium
           <IconChevronDown
             aria-hidden="true"
             stroke={1.75}
@@ -135,10 +135,10 @@ function Composer({ value, onChange, onSubmit }: ComposerProps) {
           />
         </Button>
         <span className="flex-1" />
-        <IconAction label="Ditar" icon={IconMicrophone} />
+        <IconAction label="Dictate" icon={IconMicrophone} />
         <Button
           size="icon-sm"
-          aria-label="Enviar"
+          aria-label="Send"
           disabled={!value.trim()}
           onClick={onSubmit}
           className="ml-1"
@@ -150,7 +150,7 @@ function Composer({ value, onChange, onSubmit }: ComposerProps) {
   )
 }
 
-/* A tentativa do "Tentar agora" dura 1,5 s; a fila sai 300 ms depois de a conexão voltar. */
+/* The "Try now" attempt takes 1.5 s; the queue goes out 300 ms after the connection returns. */
 function useLiveConnection() {
   const [online, setOnline] = React.useState(true)
   const [tries, setTries] = React.useState(0)
@@ -176,7 +176,7 @@ function useLiveConnection() {
   return { online, tries, retrying, retry, toggle }
 }
 
-/* Derrube a internet, mande uma mensagem com Enter e volte: a fila sai e a faixa fecha em 2 s. */
+/* Cut the internet, send a message with Enter and bring it back: the queue goes out and the bar closes in 2 s. */
 function LiveDemo() {
   const connection = useLiveConnection()
   const { online } = connection
@@ -208,10 +208,10 @@ function LiveDemo() {
           ) : (
             <IconWifi aria-hidden="true" stroke={1.75} />
           )}
-          {online ? "Derrubar a internet" : "Voltar a internet"}
+          {online ? "Cut the internet" : "Bring the internet back"}
         </Button>
         <span className="text-xs text-muted-foreground">
-          Online, a faixa não aparece. O ícone fica âmbar depois de 30 s.
+          Online, the bar does not show. The icon turns amber after 30 s.
         </span>
       </div>
       <div className={frame}>
@@ -252,7 +252,7 @@ function LiveDemo() {
 }
 
 export const Online: Story = {
-  name: "Online (escondida)",
+  name: "Online (hidden)",
   parameters: { bare: true },
   render: () => <LiveDemo />,
   play: async ({ canvas, canvasElement }) => {
@@ -260,19 +260,19 @@ export const Online: Story = {
     await expect(wrapper).toHaveAttribute("aria-hidden", "true")
     await waitFor(() => expect(wrapper.getBoundingClientRect().height).toBe(0))
     await userEvent.click(
-      canvas.getByRole("button", { name: "Derrubar a internet" }),
+      canvas.getByRole("button", { name: "Cut the internet" }),
     )
     await expect(wrapper).not.toHaveAttribute("aria-hidden")
     await waitFor(() =>
       expect(spoken(canvasElement)).toHaveTextContent(
-        "Sem conexão. O que você mandar fica na fila.",
+        "You're offline. Whatever you send waits in the queue.",
       ),
     )
-    const retry = canvas.getByRole("button", { name: "Tentar agora" })
+    const retry = canvas.getByRole("button", { name: "Try now" })
     await userEvent.click(retry)
     await expect(retry).toHaveAttribute("aria-disabled", "true")
     await expect(banner(canvasElement)).toHaveTextContent(
-      "Reconectando… tentativa 1",
+      "Reconnecting… attempt 1",
     )
     await expect(
       icon(canvasElement)?.querySelector("[data-slot=spinner]"),
@@ -280,41 +280,41 @@ export const Online: Story = {
     await waitFor(
       () =>
         expect(banner(canvasElement)).toHaveTextContent(
-          "Ainda sem conexão (tentativa 1). Sua mensagem vai quando a internet voltar.",
+          "Still offline (attempt 1). Your message goes out when the internet is back.",
         ),
       { timeout: 2500 },
     )
     await expect(retry).not.toHaveAttribute("aria-disabled")
     await userEvent.type(
-      canvas.getByRole("textbox", { name: "Mensagem para a Mídia paga" }),
+      canvas.getByRole("textbox", { name: "Message to Paid media" }),
       `${ASK}{Enter}`,
     )
-    await expect(canvas.getByText("Na fila")).toBeVisible()
+    await expect(canvas.getByText("Queued")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Voltar a internet" }),
+      canvas.getByRole("button", { name: "Bring the internet back" }),
     )
-    await expect(banner(canvasElement)).toHaveTextContent("Conectado de novo.")
+    await expect(banner(canvasElement)).toHaveTextContent("Back online.")
     await waitFor(() =>
       expect(spoken(canvasElement)).toHaveTextContent(
-        "Conectado de novo. 1 mensagem enviada.",
+        "Back online. 1 message sent.",
       ),
     )
     await expect(banner(canvasElement)).toHaveTextContent(
-      "Conectado de novo. 1 mensagem enviada.",
+      "Back online. 1 message sent.",
     )
-    await expect(canvas.queryByText("Na fila")).toBeNull()
+    await expect(canvas.queryByText("Queued")).toBeNull()
     await waitFor(
       () => expect(wrapper).toHaveAttribute("aria-hidden", "true"),
       { timeout: 3000 },
     )
     await waitFor(() => expect(wrapper.getBoundingClientRect().height).toBe(0))
-    canvas.getByRole("button", { name: "Derrubar a internet" }).blur()
+    canvas.getByRole("button", { name: "Cut the internet" }).blur()
   },
 }
 
-/* Nos primeiros 30 s o ícone fica no tom dos ícones; o composer continua ligado. */
+/* For the first 30 s the icon keeps the regular icon tone; the composer stays on. */
 export const Offline: Story = {
-  name: "Sem conexão",
+  name: "No connection",
   render: (args) => (
     <>
       <TopBar />
@@ -323,27 +323,27 @@ export const Offline: Story = {
   ),
   play: async ({ args, canvas, canvasElement }) => {
     await expect(banner(canvasElement)).toHaveTextContent(
-      "Sem conexão. Sua mensagem vai quando a internet voltar. O agente continua trabalhando.",
+      "You're offline. Your message goes out when the internet is back. The agent keeps working.",
     )
     await expect(icon(canvasElement)).toHaveAttribute("data-tone", "default")
     await waitFor(() =>
       expect(spoken(canvasElement)).toHaveTextContent(
-        "Sem conexão. O que você mandar fica na fila.",
+        "You're offline. Whatever you send waits in the queue.",
       ),
     )
     await waitFor(() => expect(spoken(canvasElement)).toBeEmptyDOMElement(), {
       timeout: 3000,
     })
-    const retry = canvas.getByRole("button", { name: "Tentar agora" })
+    const retry = canvas.getByRole("button", { name: "Try now" })
     await userEvent.click(retry)
     await expect(args.onRetry).toHaveBeenCalledTimes(1)
     retry.blur()
   },
 }
 
-/* Depois de 30 s sem conexão o ícone fica âmbar; aqui faltam 1,5 s. */
+/* After 30 s offline the icon turns amber; here 1.5 s remain. */
 export const TurnsAmber: Story = {
-  name: "Âmbar depois de 30 s",
+  name: "Amber after 30 s",
   render: function Render(args) {
     const [since] = React.useState(() => Date.now() - 28_500)
     return (
@@ -363,7 +363,7 @@ export const TurnsAmber: Story = {
 }
 
 export const Reconnecting: Story = {
-  name: "Reconectando (tentativa n)",
+  name: "Reconnecting (attempt n)",
   args: { status: "reconnecting", attempt: 3, offlineSince: ago(125) },
   render: (args) => (
     <>
@@ -373,15 +373,15 @@ export const Reconnecting: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(banner(canvasElement)).toHaveTextContent(
-      /^Reconectando… tentativa 3\. Sem conexão há 2\smin\. Sua mensagem vai quando a internet voltar\./,
+      /^Reconnecting… attempt 3\. Offline 2\smin ago\. Your message goes out when the internet is back\./,
     )
     await expect(icon(canvasElement)).toHaveAttribute("data-tone", "warning")
   },
 }
 
-/* O HTML do servidor hidrata 40 s depois: o "há 1 min" e o âmbar só entram no cliente, sem divergir do servidor. */
+/* The server HTML hydrates 40 s later: "1 min ago" and the amber only show on the client, with no mismatch. */
 export const Hydrated: Story = {
-  name: "Reconectando, hidratada depois do servidor",
+  name: "Reconnecting, hydrated after the server",
   render: () => <div data-testid="ssr" />,
   play: async ({ canvas }) => {
     const host = canvas.getByTestId("ssr")
@@ -406,7 +406,7 @@ export const Hydrated: Story = {
       })
       await waitFor(() =>
         expect(banner(host)).toHaveTextContent(
-          /^Reconectando… tentativa 3\. Sem conexão há 1\smin\. Sua mensagem/,
+          /^Reconnecting… attempt 3\. Offline 1\smin ago\. Your message/,
         ),
       )
       await expect(icon(host)).toHaveAttribute("data-tone", "warning")
@@ -418,9 +418,9 @@ export const Hydrated: Story = {
   },
 }
 
-/* A volta fica à vista nesta story; na de cima, a faixa fecha sozinha em 2 s. */
+/* The return stays in view in this story; in the one above, the bar closes by itself in 2 s. */
 export const Reconnected: Story = {
-  name: "Reconectado (2 s)",
+  name: "Reconnected (2 s)",
   render: function Render(args) {
     const [online, setOnline] = React.useState(false)
     React.useEffect(() => setOnline(true), [])
@@ -441,17 +441,15 @@ export const Reconnected: Story = {
       expect(banner(canvasElement)).toHaveAttribute("data-open"),
     )
     await expect(banner(canvasElement)).toHaveTextContent(
-      "Conectado de novo. 1 mensagem enviada.",
+      "Back online. 1 message sent.",
     )
     await expect(icon(canvasElement)).toHaveAttribute("data-tone", "success")
     await waitFor(() =>
       expect(spoken(canvasElement)).toHaveTextContent(
-        "Conectado de novo. 1 mensagem enviada.",
+        "Back online. 1 message sent.",
       ),
     )
-    await expect(
-      canvas.queryByRole("button", { name: "Tentar agora" }),
-    ).toBeNull()
+    await expect(canvas.queryByRole("button", { name: "Try now" })).toBeNull()
   },
 }
 
@@ -483,23 +481,21 @@ function RetryDemo(args: React.ComponentProps<typeof OfflineBanner>) {
   )
 }
 
-/* O "Tentar agora" deu certo pelo teclado: o botão some com a volta e o foco fica na faixa, sem cair no body. */
+/* "Try now" worked from the keyboard: the button leaves on return and focus stays on the bar, not the body. */
 export const RetrySucceeds: Story = {
-  name: "Tentar agora deu certo (o foco fica na faixa)",
+  name: "Try now worked (focus stays on the bar)",
   render: (args) => <RetryDemo {...args} />,
   play: async ({ args, canvas, canvasElement }) => {
-    const retry = canvas.getByRole("button", { name: "Tentar agora" })
+    const retry = canvas.getByRole("button", { name: "Try now" })
     retry.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onRetry).toHaveBeenCalledTimes(1)
     await expect(retry).toHaveAttribute("aria-disabled", "true")
     await expect(retry).toHaveFocus()
     await waitFor(() =>
-      expect(banner(canvasElement)).toHaveTextContent("Conectado de novo."),
+      expect(banner(canvasElement)).toHaveTextContent("Back online."),
     )
-    await expect(
-      canvas.queryByRole("button", { name: "Tentar agora" }),
-    ).toBeNull()
+    await expect(canvas.queryByRole("button", { name: "Try now" })).toBeNull()
     await expect(banner(canvasElement)).toHaveFocus()
     await expect(document.activeElement).not.toBe(document.body)
     banner(canvasElement)?.blur()
@@ -508,9 +504,9 @@ export const RetrySucceeds: Story = {
 
 const bannerRef = React.createRef<HTMLDivElement>()
 
-/* Com o ref do app na faixa, o "Tentar agora" que some ainda deixa o foco nela. */
+/* With the app's ref on the bar, the "Try now" that leaves still keeps focus on it. */
 export const RetrySucceedsWithRef: Story = {
-  name: "Tentar agora deu certo, com o ref do app",
+  name: "Try now worked, with the app's ref",
   render: (args) => <RetryDemo {...args} ref={bannerRef} />,
   play: async (context) => {
     await RetrySucceeds.play?.(context)
@@ -519,7 +515,7 @@ export const RetrySucceedsWithRef: Story = {
 }
 
 export const Mobile: Story = {
-  name: "Sem conexão no celular",
+  name: "Offline on a phone",
   parameters: { width: 360 },
   args: { agentWorking: false },
   render: (args) => (
@@ -530,9 +526,9 @@ export const Mobile: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(banner(canvasElement)).toHaveTextContent(
-      "Sem conexão. Sua mensagem vai quando a internet voltar.Tentar agora",
+      "You're offline. Your message goes out when the internet is back.Try now",
     )
-    const retry = canvas.getByRole("button", { name: "Tentar agora" })
+    const retry = canvas.getByRole("button", { name: "Try now" })
     await expect(retry.getBoundingClientRect().right).toBeLessThanOrEqual(
       canvasElement
         .querySelector("[data-slot=offline-banner]")
@@ -544,9 +540,9 @@ export const Mobile: Story = {
 const onEdit = fn()
 const onRemove = fn()
 
-/* A mensagem na fila esmaece a 60% com o relógio; dá para editar ou tirar da fila. */
+/* The queued message fades to 60% with the clock; it can be edited or removed from the queue. */
 export const Queued: Story = {
-  name: "Mensagem na fila (relógio)",
+  name: "Queued message (clock)",
   args: { offlineSince: ago(45) },
   render: (args) => (
     <>
@@ -569,13 +565,13 @@ export const Queued: Story = {
     await expect(
       getComputedStyle(message?.firstElementChild as Element).opacity,
     ).toBe("0.6")
-    await expect(canvas.getByText("Na fila")).toBeVisible()
+    await expect(canvas.getByText("Queued")).toBeVisible()
     await userEvent.click(
-      canvas.getByRole("button", { name: "Editar mensagem na fila" }),
+      canvas.getByRole("button", { name: "Edit message in the queue" }),
     )
     await expect(onEdit).toHaveBeenCalledTimes(1)
     const remove = canvas.getByRole("button", {
-      name: "Remover mensagem da fila",
+      name: "Remove message from the queue",
     })
     await userEvent.click(remove)
     await expect(onRemove).toHaveBeenCalledTimes(1)
@@ -586,7 +582,7 @@ export const Queued: Story = {
 const onResend = fn()
 
 export const Failed: Story = {
-  name: "Envio falhou",
+  name: "Send failed",
   render: () => (
     <div className="grid gap-3.5 p-4">
       <ChatProse className="px-2">
@@ -603,10 +599,10 @@ export const Failed: Story = {
     await expect(
       getComputedStyle(message?.firstElementChild as Element).opacity,
     ).toBe("1")
-    await expect(canvas.getByText(/Não enviada/)).toHaveClass(
+    await expect(canvas.getByText(/Not sent/)).toHaveClass(
       "text-status-danger-text",
     )
-    const resend = canvas.getByRole("button", { name: "Tentar de novo" })
+    const resend = canvas.getByRole("button", { name: "Try again" })
     await userEvent.click(resend)
     await expect(onResend).toHaveBeenCalledTimes(1)
     resend.blur()

@@ -5,7 +5,6 @@ export const requests: ChatEntry[] = [
     slug: "pending-interaction-shell",
     name: "Pending interaction shell",
     imports: ["RequestBanner"],
-    catalogId: "faixa-de-pedido",
     registry: "request-banner",
     priority: "essential",
     description:
@@ -18,17 +17,16 @@ export const requests: ChatEntry[] = [
       "limited height with scrolling",
       "several stacked",
     ],
-    example: "'Approval needed · Publish on Instagram @lumicosmeticos'.",
+    example: "'Approval needed · Publish to Instagram @lumicosmetics'.",
   },
   {
     slug: "action-approval",
     name: "Action approval",
     imports: ["ActionApproval"],
-    catalogId: "aprovacao-de-acao",
     registry: "action-approval",
     priority: "essential",
     description:
-      "Asks for the person's yes on anything that leaves Netuno (publish, reply, pause, change a bid), stating the consequence and who will see it.",
+      "Asks for the person's yes on anything that leaves the app (publish, reply, pause, change a bid), stating the consequence and who will see it.",
     states: [
       "waiting on you",
       "waiting on someone else",
@@ -39,13 +37,12 @@ export const requests: ChatEntry[] = [
       "error while applying",
     ],
     example:
-      "'Publish on Instagram @lumicosmeticos now · Visible to 12.4K followers', with the carousel thumbnail and the buttons 'Don't publish', 'Schedule' and 'Publish'.",
+      "'Publish to Instagram @lumicosmetics now · Visible to 12.4K followers', with the carousel thumbnail and the buttons 'Don't publish', 'Schedule' and 'Publish'.",
   },
   {
     slug: "question-form",
     name: "Question form",
     imports: ["ChoiceQuestion"],
-    catalogId: "pergunta-com-opcoes",
     registry: "choice-question",
     priority: "important",
     description:
@@ -63,13 +60,12 @@ export const requests: ChatEntry[] = [
       "draft saved",
     ],
     example:
-      "A 'Paid media' briefing asks 'What is the goal of the Christmas campaign?' (Website sales, WhatsApp messages, Reach), 'Daily budget' R$ ____, and 'Until when?' 24/12/2026.",
+      "A 'Paid media' briefing asks 'What is the goal of the Holiday campaign?' (Website sales, WhatsApp messages, Reach), 'Daily budget' $ ____, and 'Until when?' 12/24/2026.",
   },
   {
     slug: "plan-review",
     name: "Plan review",
     imports: ["PlanReview"],
-    catalogId: "revisao-de-plano",
     registry: "plan-review",
     priority: "important",
     description:
@@ -82,13 +78,12 @@ export const requests: ChatEntry[] = [
       "asking for changes",
     ],
     example:
-      "'Christmas 2026 campaign plan: 1. Repeat buyers audience (R$ 500/day). 2. Lookalike of buyers (R$ 400/day). 3. Cart remarketing (R$ 300/day). Starts tomorrow at 8 AM.'",
+      "'Holiday 2026 campaign plan: 1. Repeat buyers audience ($500/day). 2. Lookalike of buyers ($400/day). 3. Cart remarketing ($300/day). Starts tomorrow at 8:00.'",
   },
   {
     slug: "budget-proposal",
     name: "Budget proposal",
     imports: ["BudgetProposal"],
-    catalogId: "proposta-de-orcamento",
     registry: "budget-proposal",
     priority: "important",
     description:
@@ -104,13 +99,12 @@ export const requests: ChatEntry[] = [
       "above your limit",
     ],
     example:
-      "Cart remarketing goes from R$ 300 to R$ 700 (+R$ 400) and Broad reach from R$ 600 to R$ 200 (−R$ 400), with the same total and 'Within the monthly limit of R$ 40,000 (78% used)'.",
+      "Cart remarketing goes from $300 to $700 (+$400) and Broad reach from $600 to $200 (−$400), with the same total and 'Within the monthly limit of $40,000 (78% used)'.",
   },
   {
     slug: "schedule-picker",
     name: "Schedule picker",
     imports: ["SchedulePost"],
-    catalogId: "agendar-publicacao",
     registry: "schedule-post",
     priority: "important",
     description:
@@ -130,7 +124,6 @@ export const requests: ChatEntry[] = [
     slug: "connect-account",
     name: "Connect account",
     imports: ["ConnectAccount"],
-    catalogId: "conectar-conta",
     registry: "connect-account",
     priority: "important",
     description:
@@ -152,7 +145,6 @@ export const requests: ChatEntry[] = [
     slug: "request-log-row",
     name: "Request log row",
     imports: ["ApprovalRecord", "QuestionRecord"],
-    catalogId: "registro-do-pedido",
     registry: "request-record",
     priority: "important",
     description:
@@ -172,7 +164,6 @@ export const requests: ChatEntry[] = [
     slug: "text-review",
     name: "Text review",
     imports: ["CopyReview"],
-    catalogId: "revisao-de-texto",
     registry: "copy-review",
     priority: "important",
     description:
@@ -191,7 +182,6 @@ export const requests: ChatEntry[] = [
     slug: "active-agents",
     name: "Active agents",
     imports: ["ActiveAgents"],
-    catalogId: "agentes-ativos",
     registry: "active-agents",
     priority: "later",
     description:
@@ -204,13 +194,12 @@ export const requests: ChatEntry[] = [
       "question open (1 of 3)",
     ],
     example:
-      "In the 'Paid media' chat: 'Budget control: Can I use the December reserve (R$ 2,000)?'",
+      "In the 'Paid media' chat: 'Budget control: Can I use the December reserve ($2,000)?'",
   },
   {
     slug: "reply-queue",
     name: "Reply queue",
     imports: ["PendingRequests"],
-    catalogId: "fila-de-respostas",
     registry: "pending-requests",
     priority: "later",
     description:
@@ -232,13 +221,12 @@ export const requests: ChatEntry[] = [
     slug: "mobile-approval-sheet",
     name: "Mobile approval sheet",
     imports: ["MobileApproval"],
-    catalogId: "aprovacao-no-celular",
     registry: "mobile-approval",
     priority: "later",
     description:
       "Lets the person approve or reject from their phone, starting from a notification, without opening the whole chat.",
     states: ["pending", "approved", "rejected", "expired", "needs a computer"],
     example:
-      "'Paid media wants to raise the Christmas 2026 campaign budget from R$ 1,200 to R$ 1,600 per day until 24/12.'",
+      "'Paid media wants to raise the Holiday 2026 campaign budget from $1,200 to $1,600 per day until Dec 24.'",
   },
 ]

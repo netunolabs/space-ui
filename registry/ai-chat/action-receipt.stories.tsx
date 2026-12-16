@@ -13,22 +13,22 @@ const inMinutes = (minutes: number) =>
 const frame = (width: string) => `${width} rounded-xl p-3 ring-1 ring-border`
 
 const postDetails = [
-  { label: "Post", value: "Carrossel Kit Natal, 5 imagens" },
+  { label: "Post", value: "Holiday Kit carousel, 5 images" },
   {
-    label: "Legenda",
+    label: "Caption",
     value:
-      "Presente que cuida de quem você ama. #presentedenatal #lumicosmeticos",
+      "A gift that cares for the ones you love. #holidaygift #lumicosmetics",
   },
-  { label: "Publicado", value: "qui, 10 dez, 18:02" },
-  { label: "ID no Instagram", value: "17984 2231 0457 8812", mono: true },
+  { label: "Published", value: "Thu, Dec 10, 18:02" },
+  { label: "ID on Instagram", value: "17984 2231 0457 8812", mono: true },
 ]
 
 const meta = {
-  title: "AI Chat/Trabalho/Recibo de ação",
+  title: "AI Chat/Work/Action receipt",
   component: ActionReceipt,
   tags: ["autodocs"],
   args: {
-    children: "Respondeu 12 comentários no Instagram às 15:40",
+    children: "Replied to 12 comments on Instagram at 15:40",
     now,
   },
   argTypes: {
@@ -59,7 +59,7 @@ const receipt = (root: HTMLElement) =>
 const mark = (root: HTMLElement) =>
   root.querySelector<HTMLElement>("[data-slot=icon-box]") as HTMLElement
 
-/* A nota existe duas vezes, ao lado e embaixo; a largura decide qual aparece. */
+/* The note exists twice, beside and below; the width decides which one shows. */
 const shownNote = (root: HTMLElement, text: string) =>
   within(root)
     .getAllByText(text)
@@ -68,7 +68,7 @@ const shownNote = (root: HTMLElement, text: string) =>
 const live = (root: HTMLElement) =>
   root.querySelector<HTMLElement>("[aria-live=polite]") as HTMLElement
 
-/* O orçamento troca de volta na hora, sem confirmação: o app passa o recibo para `undone`. */
+/* The budget goes back right away, without confirmation: the app switches the receipt to `undone`. */
 function UndoableBudget(
   props: Partial<React.ComponentProps<typeof ActionReceipt>>,
 ) {
@@ -80,58 +80,60 @@ function UndoableBudget(
         status="undone"
         undoneAt={new Date("2026-12-10T10:15:00")}
       >
-        Orçamento da campanha Natal 2026 voltou para R$ 1.200/dia
+        Holiday 2026 campaign budget went back to $1,200/day
       </ActionReceipt>
     )
   return (
     <ActionReceipt
       {...props}
-      meta="Aprovado por você"
+      meta="Approved by you"
       undoUntil={inMinutes(9)}
       onUndo={() => setUndone(true)}
     >
-      Orçamento da campanha Natal 2026 alterado para R$ 1.600/dia às 10:14
+      Holiday 2026 campaign budget changed to $1,600/day at 10:14
     </ActionReceipt>
   )
 }
 
-/* O link abre numa aba nova; a seta abre o post, as respostas e quem aprovou. */
+/* The link opens in a new tab; the arrow opens the post, the replies and who approved. */
 export const Done: Story = {
-  name: "Feito",
+  name: "Done",
   args: {
     link: {
-      href: "https://www.instagram.com/lumicosmeticos/",
-      label: "Ver respostas",
+      href: "https://www.instagram.com/lumicosmetics/",
+      label: "View replies",
     },
-    meta: "Aprovado por você",
+    meta: "Approved by you",
     details: [
-      { label: "Post", value: "Carrossel Kit Natal" },
-      { label: "Respostas", value: "12, todas sobre entrega e cupom" },
-      { label: "Aprovado", value: "por você, qui, 10 dez, 15:38" },
+      { label: "Post", value: "Holiday Kit carousel" },
+      { label: "Replies", value: "12, all about delivery and coupons" },
+      { label: "Approved", value: "by you, Thu, Dec 10, 15:38" },
     ],
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(receipt(canvasElement)).toHaveAttribute("data-status", "done")
     const toggle = canvas.getByRole("button", {
-      name: "Respondeu 12 comentários no Instagram às 15:40",
+      name: "Replied to 12 comments on Instagram at 15:40",
     })
     await expect(toggle).toHaveAttribute("aria-expanded", "false")
     await userEvent.click(toggle)
     await waitFor(() =>
-      expect(canvas.getByText("12, todas sobre entrega e cupom")).toBeVisible(),
+      expect(
+        canvas.getByText("12, all about delivery and coupons"),
+      ).toBeVisible(),
     )
     await userEvent.click(toggle)
-    await waitFor(() => expect(canvas.queryByText("Respostas")).toBeNull())
+    await waitFor(() => expect(canvas.queryByText("Replies")).toBeNull())
     const link = canvas.getByRole("link", {
-      name: "Ver respostas (abre numa aba nova)",
+      name: "View replies (opens in a new tab)",
     })
     await expect(link).toHaveAttribute("target", "_blank")
     await expect(link).toHaveAttribute("rel", "noopener noreferrer")
     await expect(mark(canvasElement)).toHaveAttribute("data-tone", "success")
-    await expect(shownNote(canvasElement, "Aprovado por você")).toBeVisible()
+    await expect(shownNote(canvasElement, "Approved by you")).toBeVisible()
     await expect(
       canvasElement.querySelector("[data-slot=work-row-title]"),
-    ).toHaveAttribute("title", "Respondeu 12 comentários no Instagram às 15:40")
+    ).toHaveAttribute("title", "Replied to 12 comments on Instagram at 15:40")
     toggle.blur()
     await userEvent.tab()
     await expect(toggle).toHaveFocus()
@@ -141,30 +143,29 @@ export const Done: Story = {
   },
 }
 
-/* O botão conta os minutos que faltam, em número na tela e por extenso no nome. */
+/* The button counts the minutes left, as a number on screen and spelled out in the name. */
 export const UndoAvailable: Story = {
-  name: "Desfazer disponível (com contagem)",
+  name: "Undo available (with countdown)",
   args: {
-    children:
-      "Orçamento da campanha Natal 2026 alterado para R$ 1.600/dia às 10:14",
-    meta: "Aprovado por você",
+    children: "Holiday 2026 campaign budget changed to $1,600/day at 10:14",
+    meta: "Approved by you",
     undoUntil: inMinutes(9),
     onUndo: fn(),
     details: [
-      { label: "Antes", value: "R$ 1.200,00 por dia" },
-      { label: "Depois", value: "R$ 1.600,00 por dia" },
-      { label: "ID no Meta Ads", value: "120214 556 093 0417", mono: true },
+      { label: "Before", value: "$1,200.00 a day" },
+      { label: "After", value: "$1,600.00 a day" },
+      { label: "ID in Meta Ads", value: "120214 556 093 0417", mono: true },
     ],
   },
   play: async ({ args, canvas }) => {
     const undo = canvas.getByRole("button", {
-      name: "Desfazer, faltam 9 minutos",
+      name: "Undo, 9 minutes left",
     })
-    await expect(undo).toHaveTextContent("Desfazer (9 min)")
+    await expect(undo).toHaveTextContent("Undo (9 min)")
     await expect(undo.getBoundingClientRect().height).toBe(24)
     await userEvent.tab()
     await expect(
-      canvas.getByRole("button", { name: /^Orçamento da campanha/ }),
+      canvas.getByRole("button", { name: /^Holiday 2026 campaign budget/ }),
     ).toHaveFocus()
     await userEvent.tab()
     await expect(undo).toHaveFocus()
@@ -174,24 +175,24 @@ export const UndoAvailable: Story = {
   },
 }
 
-/* Desfazer troca o recibo na hora: a seta de voltar, a hora, o foco no recibo e o aviso. */
+/* Undoing switches the receipt right away: the back arrow, the time, the focus on the receipt and the announcement. */
 export const Undone: Story = {
-  name: "Desfeito",
+  name: "Undone",
   render: (args) => <UndoableBudget now={args.now} />,
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Desfazer, faltam 9 minutos" }),
+      canvas.getByRole("button", { name: "Undo, 9 minutes left" }),
     )
     await waitFor(() =>
       expect(receipt(canvasElement)).toHaveAttribute("data-status", "undone"),
     )
     await expect(receipt(canvasElement)).toHaveFocus()
     await expect(canvas.queryByRole("button")).toBeNull()
-    await expect(shownNote(canvasElement, "Desfeito às 10:15")).toBeVisible()
+    await expect(shownNote(canvasElement, "Undone at 10:15")).toBeVisible()
     await expect(mark(canvasElement)).toHaveAttribute("data-tone", "inherit")
     await waitFor(() =>
       expect(live(canvasElement)).toHaveTextContent(
-        "Orçamento da campanha Natal 2026 voltou para R$ 1.200/dia, Desfeito às 10:15",
+        "Holiday 2026 campaign budget went back to $1,200/day, Undone at 10:15",
       ),
     )
     receipt(canvasElement).blur()
@@ -200,14 +201,14 @@ export const Undone: Story = {
 
 const appRef = React.createRef<HTMLDivElement>()
 
-/* Um `ref` do app vai junto com o do recibo: o foco ainda volta para ele depois do Desfazer. */
+/* An app `ref` goes along with the receipt's own: the focus still returns to it after Undo. */
 export const UndoWithAppRef: Story = {
-  name: "Desfeito com ref do app",
+  name: "Undone with an app ref",
   render: (args) => <UndoableBudget now={args.now} ref={appRef} />,
   play: async ({ canvas, canvasElement }) => {
     await expect(appRef.current).toBe(receipt(canvasElement))
     await userEvent.click(
-      canvas.getByRole("button", { name: "Desfazer, faltam 9 minutos" }),
+      canvas.getByRole("button", { name: "Undo, 9 minutes left" }),
     )
     await waitFor(() =>
       expect(receipt(canvasElement)).toHaveAttribute("data-status", "undone"),
@@ -217,7 +218,7 @@ export const UndoWithAppRef: Story = {
   },
 }
 
-/* O app só troca o `status`, sem `undoneAt` e com o mesmo texto: o aviso sai mesmo assim. */
+/* The app only changes `status`, with no `undoneAt` and the same text: it is announced anyway. */
 function UndoSameText({ now: clock }: Pick<ActionReceiptProps, "now">) {
   const [undone, setUndone] = React.useState(false)
   return (
@@ -227,49 +228,52 @@ function UndoSameText({ now: clock }: Pick<ActionReceiptProps, "now">) {
       undoUntil={inMinutes(9)}
       onUndo={() => setUndone(true)}
     >
-      Legenda do carrossel Kit Natal trocada
+      Holiday Kit carousel caption changed
     </ActionReceipt>
   )
 }
 
 export const UndoneSameText: Story = {
-  name: "Desfeito sem hora, com o mesmo texto",
+  name: "Undone without a time, with the same text",
   render: (args) => <UndoSameText now={args.now} />,
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(
-      canvas.getByRole("button", { name: "Desfazer, faltam 9 minutos" }),
+      canvas.getByRole("button", { name: "Undo, 9 minutes left" }),
     )
     await waitFor(() =>
       expect(receipt(canvasElement)).toHaveAttribute("data-status", "undone"),
     )
     await waitFor(() =>
       expect(live(canvasElement)).toHaveTextContent(
-        "Legenda do carrossel Kit Natal trocada",
+        "Holiday Kit carousel caption changed",
       ),
     )
     receipt(canvasElement).blur()
   },
 }
 
-/* Sem desfazer, a ação contrária fica no fim; a seta abre antes e depois e o ID. */
+/* Without undo, the opposite action sits at the end; the arrow opens before and after and the ID. */
 export const Irreversible: Story = {
-  name: "Irreversível",
+  name: "Irreversible",
   args: {
-    children: "Publicado no Instagram às 18:02",
-    link: { href: "https://www.instagram.com/p/kit-natal/", label: "Ver post" },
-    meta: "Aprovado por você",
-    action: { label: "Excluir post", onClick: fn() },
+    children: "Published to Instagram at 18:02",
+    link: {
+      href: "https://www.instagram.com/p/holiday-kit/",
+      label: "View post",
+    },
+    meta: "Approved by you",
+    action: { label: "Delete post", onClick: fn() },
     details: postDetails,
   },
   play: async ({ args, canvas }) => {
-    const remove = canvas.getByRole("button", { name: "Excluir post" })
+    const remove = canvas.getByRole("button", { name: "Delete post" })
     await userEvent.click(remove)
     await expect(args.action?.onClick).toHaveBeenCalledOnce()
     const toggle = canvas.getByRole("button", {
-      name: "Publicado no Instagram às 18:02",
+      name: "Published to Instagram at 18:02",
     })
     await expect(toggle).toHaveAttribute("aria-expanded", "false")
-    await expect(canvas.queryByText("ID no Instagram")).toBeNull()
+    await expect(canvas.queryByText("ID on Instagram")).toBeNull()
     toggle.focus()
     await userEvent.keyboard("{Enter}")
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
@@ -279,19 +283,19 @@ export const Irreversible: Story = {
     await expect(canvas.getByText("17984 2231 0457 8812")).toHaveClass(
       "font-mono",
     )
-    await expect(canvas.getByText("ID no Instagram").tagName).toBe("DT")
+    await expect(canvas.getByText("ID on Instagram").tagName).toBe("DT")
     toggle.blur()
   },
 }
 
-/* Falhou: o X vermelho, o motivo ao lado e a ação que resolve. */
+/* Failed: the red X, the reason beside it and the action that fixes it. */
 export const Failed: Story = {
-  name: "Falhou com motivo",
+  name: "Failed with a reason",
   args: {
     status: "failed",
-    children: "Não publicado no Instagram",
-    meta: "a conta perdeu a permissão de publicar",
-    action: { label: "Reconectar conta", onClick: fn() },
+    children: "Not published to Instagram",
+    meta: "the account lost permission to publish",
+    action: { label: "Reconnect account", onClick: fn() },
     announce: true,
   },
   play: async ({ args, canvas, canvasElement }) => {
@@ -301,24 +305,24 @@ export const Failed: Story = {
     ).toHaveAttribute("data-tone", "strong")
     await waitFor(() =>
       expect(live(canvasElement)).toHaveTextContent(
-        "Não publicado no Instagram, a conta perdeu a permissão de publicar",
+        "Not published to Instagram, the account lost permission to publish",
       ),
     )
     await userEvent.click(
-      canvas.getByRole("button", { name: "Reconectar conta" }),
+      canvas.getByRole("button", { name: "Reconnect account" }),
     )
     await expect(args.action?.onClick).toHaveBeenCalledOnce()
-    canvas.getByRole("button", { name: "Reconectar conta" }).blur()
+    canvas.getByRole("button", { name: "Reconnect account" }).blur()
   },
 }
 
-/* Enquanto a plataforma não confirma, o ícone gira e a nota diz o que falta. */
+/* Until the platform confirms, the icon spins and the note says what is missing. */
 export const Pending: Story = {
-  name: "Aguardando a plataforma confirmar",
+  name: "Waiting for the platform to confirm",
   args: {
     status: "pending",
-    children: "Publicando no Instagram",
-    meta: "esperando o Instagram confirmar",
+    children: "Publishing to Instagram",
+    meta: "waiting for Instagram to confirm",
     announce: true,
   },
   play: async ({ canvas, canvasElement }) => {
@@ -331,15 +335,15 @@ export const Pending: Story = {
     await expect(canvas.queryByRole("button")).toBeNull()
     await waitFor(() =>
       expect(live(canvasElement)).toHaveTextContent(
-        "Publicando no Instagram, esperando o Instagram confirmar",
+        "Publishing to Instagram, waiting for Instagram to confirm",
       ),
     )
   },
 }
 
-/* Em 360px a frase trunca e a nota some; o Desfazer fica. */
+/* At 360px the sentence truncates and the note goes away; Undo stays. */
 export const Mobile: Story = {
-  name: "No celular",
+  name: "On a phone",
   parameters: { narrow: true },
   render: (args) => <UndoableBudget now={args.now} />,
   play: async ({ canvas, canvasElement }) => {
@@ -349,13 +353,13 @@ export const Mobile: Story = {
     await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth)
     await expect(title).toHaveAttribute(
       "title",
-      "Orçamento da campanha Natal 2026 alterado para R$ 1.600/dia às 10:14",
+      "Holiday 2026 campaign budget changed to $1,600/day at 10:14",
     )
     await expect(
-      within(receipt(canvasElement)).getByText("Aprovado por você"),
+      within(receipt(canvasElement)).getByText("Approved by you"),
     ).not.toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: "Desfazer, faltam 9 minutos" }),
+      canvas.getByRole("button", { name: "Undo, 9 minutes left" }),
     ).toBeVisible()
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(
       canvasElement.clientWidth + 1,
@@ -363,7 +367,7 @@ export const Mobile: Story = {
   },
 }
 
-/* O relógio da story avança pelo evento `clock` (minutos passados), sem timer. */
+/* The story clock moves with the `clock` event (minutes passed), without a timer. */
 function CountingDown(
   props: Partial<React.ComponentProps<typeof ActionReceipt>>,
 ) {
@@ -382,17 +386,17 @@ function CountingDown(
         {...props}
         now={inMinutes(passed)}
         undoUntil={inMinutes(9)}
-        meta="Aprovado por você"
+        meta="Approved by you"
       >
-        Orçamento da campanha Natal 2026 alterado para R$ 1.600/dia às 10:14
+        Holiday 2026 campaign budget changed to $1,600/day at 10:14
       </ActionReceipt>
     </div>
   )
 }
 
-/* A contagem desce no texto e no nome; no fim do prazo o botão some e o foco fica no recibo. */
+/* The countdown drops in the text and in the name; at the end the button goes away and the focus stays on the receipt. */
 export const UndoExpires: Story = {
-  name: "Prazo do Desfazer acaba",
+  name: "Undo deadline ends",
   render: () => <CountingDown onUndo={fn()} />,
   play: async ({ canvas, canvasElement }) => {
     const clock = (minutes: number) =>
@@ -400,30 +404,30 @@ export const UndoExpires: Story = {
         .querySelector("[data-clock]")
         ?.dispatchEvent(new CustomEvent("clock", { detail: minutes }))
     const undo = canvas.getByRole("button", {
-      name: "Desfazer, faltam 9 minutos",
+      name: "Undo, 9 minutes left",
     })
     clock(1)
     await waitFor(() =>
-      expect(undo).toHaveAccessibleName("Desfazer, faltam 8 minutos"),
+      expect(undo).toHaveAccessibleName("Undo, 8 minutes left"),
     )
-    await expect(undo).toHaveTextContent("Desfazer (8 min)")
+    await expect(undo).toHaveTextContent("Undo (8 min)")
     clock(8)
     await waitFor(() =>
-      expect(undo).toHaveAccessibleName("Desfazer, falta 1 minuto"),
+      expect(undo).toHaveAccessibleName("Undo, 1 minute left"),
     )
     undo.focus()
     clock(9)
     await waitFor(() =>
-      expect(canvas.queryByRole("button", { name: /^Desfazer/ })).toBeNull(),
+      expect(canvas.queryByRole("button", { name: /^Undo/ })).toBeNull(),
     )
     await waitFor(() => expect(receipt(canvasElement)).toHaveFocus())
     receipt(canvasElement).blur()
   },
 }
 
-/* Sem `now`, servidor e cliente contam o prazo cada um no seu relógio: o minuto que vira entre os dois não pode divergir do HTML. */
+/* Without `now`, server and client each count on their own clock: a minute that turns in between can't diverge from the HTML. */
 export const Hydrated: Story = {
-  name: "Desfazer, hidratado depois do servidor",
+  name: "Undo, hydrated after the server",
   render: () => <div data-testid="ssr" />,
   play: async ({ canvas }) => {
     const receipt = (
@@ -431,7 +435,7 @@ export const Hydrated: Story = {
         undoUntil={Date.now() + 8 * 60_000 + 1000}
         onUndo={() => undefined}
       >
-        Orçamento da campanha Natal 2026 alterado para R$ 1.600/dia
+        Holiday 2026 campaign budget changed to $1,600/day
       </ActionReceipt>
     )
     const host = canvas.getByTestId("ssr")
@@ -444,9 +448,9 @@ export const Hydrated: Story = {
     })
     try {
       const undo = await within(host).findByRole("button", {
-        name: "Desfazer, faltam 8 minutos",
+        name: "Undo, 8 minutes left",
       })
-      await expect(undo).toHaveTextContent("Desfazer (8 min)")
+      await expect(undo).toHaveTextContent("Undo (8 min)")
       await new Promise((resolve) => setTimeout(resolve, 100))
       await expect(errors).toEqual([])
     } finally {

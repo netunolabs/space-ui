@@ -63,13 +63,13 @@ function MeterTrack({
   )
 }
 
-/* O Meter não tem atributo de estado: `percent` só chega no `className` em função. */
+/* The Meter has no state attribute: `percent` only reaches a `className` function. */
 function MeterIndicator({
   className,
   alertAt = 90,
   ...props
 }: React.ComponentProps<typeof MeterPrimitive.MeterIndicator> & {
-  /** Percentual a partir do qual a barra fica vermelha. */
+  /** The percent from which the bar turns red. */
   alertAt?: number
 }) {
   return (

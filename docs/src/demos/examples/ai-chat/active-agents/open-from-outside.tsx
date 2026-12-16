@@ -14,13 +14,13 @@ const helpers: ActiveAgent[] = [
     id: "copy",
     name: "Copywriter",
     hue: "aurora",
-    activity: "escrevendo as legendas da semana",
+    activity: "writing this week's captions",
   },
   {
-    id: "plano",
-    name: "Planejamento",
-    hue: "nebulosa",
-    activity: "montando o calendário de janeiro",
+    id: "plan",
+    name: "Planning",
+    hue: "nebula",
+    activity: "putting together the January calendar",
   },
 ]
 
@@ -28,12 +28,12 @@ const asked: AgentQuestion[] = [
   {
     id: "hashtag",
     agentId: "copy",
-    text: "Qual hashtag de campanha uso nas legendas?",
+    text: "Which campaign hashtag should I use in the captions?",
   },
   {
-    id: "feriado",
-    agentId: "plano",
-    text: "Posso deixar o dia 1º de janeiro sem post?",
+    id: "public-holiday",
+    agentId: "plan",
+    text: "Can I leave January 1 without a post?",
   },
 ]
 
@@ -44,7 +44,7 @@ function FreeAnswer({ onSend }: { onSend: (text: string) => void }) {
   return (
     <div className="mt-2 grid justify-items-end gap-2">
       <Textarea
-        aria-label="Sua resposta"
+        aria-label="Your answer"
         value={text}
         onValueChange={setText}
         autoResize
@@ -56,7 +56,7 @@ function FreeAnswer({ onSend }: { onSend: (text: string) => void }) {
         focusableWhenDisabled
         onClick={() => onSend(text.trim())}
       >
-        Responder
+        Answer
       </Button>
     </div>
   )
@@ -88,7 +88,7 @@ export default function ActiveAgentsOpenFromOutside() {
             variant="outline"
             onClick={() => reply(question)}
           >
-            Responder {helpers.find((a) => a.id === question.agentId)?.name}
+            Answer {helpers.find((a) => a.id === question.agentId)?.name}
           </Button>
         ))}
       </div>

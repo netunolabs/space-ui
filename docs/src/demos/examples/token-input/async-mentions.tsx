@@ -11,12 +11,12 @@ import {
 } from "@/components/ui/token-input"
 
 const profiles = [
-  "aurora.atelie",
-  "bia.fotografa",
-  "casa.mare",
-  "cafe.saturno",
+  "aurora.studio",
+  "bia.photographer",
+  "tide.home",
+  "cafe.saturn",
   "lumi.cosmetics",
-  "studio.marte",
+  "studio.mars",
 ]
 
 function searchProfiles(query: string, { signal }: { signal: AbortSignal }) {

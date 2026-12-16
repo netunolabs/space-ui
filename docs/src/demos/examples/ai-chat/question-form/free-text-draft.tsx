@@ -9,14 +9,14 @@ import { RequestResolution } from "@/components/ui/ai-chat/request-frame"
 import { QuestionRecord } from "@/components/ui/ai-chat/request-record"
 
 const voice: ChoiceQuestionItem = {
-  id: "tom",
-  prompt: "Como a marca fala com os clientes?",
+  id: "tone",
+  prompt: "How does the brand talk to its customers?",
   kind: "text",
-  textLabel: "O tom de voz da Lumi",
-  placeholder: "Por exemplo: próxima, sem gírias, sempre com o nome da pessoa",
+  textLabel: "Lumi's tone of voice",
+  placeholder: "For example: friendly, no slang, always with the person's name",
 }
 
-const dictated = "Leve e carinhosa, como uma amiga que entende de pele."
+const dictated = "Light and caring, like a friend who knows about skin."
 
 export default function QuestionFormFreeTextDraft() {
   const [answers, setAnswers] = useState<ChoiceAnswers>({})
@@ -54,7 +54,7 @@ export default function QuestionFormFreeTextDraft() {
       <RequestResolution focusFrom={moveFocus} className="w-full max-w-xl">
         <QuestionRecord
           status="answered"
-          answers={[{ question: voice.prompt, answer: answers.tom?.text }]}
+          answers={[{ question: voice.prompt, answer: answers.tone?.text }]}
         />
       </RequestResolution>
     )
@@ -62,7 +62,7 @@ export default function QuestionFormFreeTextDraft() {
   return (
     <ChoiceQuestion
       questions={[voice]}
-      label="Briefing da marca"
+      label="Brand briefing"
       value={answers}
       onValueChange={change}
       draftSaved={saved}

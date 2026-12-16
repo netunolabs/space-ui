@@ -17,19 +17,19 @@ const surface = "rounded-xl p-3 ring-1 ring-border"
 const NOW = "2026-12-10T14:40:00-03:00"
 
 const metricsVerb = {
-  running: "Consultando métricas no Meta Ads",
-  done: "Consultou métricas no Meta Ads",
-  failed: "Consultar métricas no Meta Ads",
+  running: "Checking metrics on Meta Ads",
+  done: "Checked metrics on Meta Ads",
+  failed: "Check metrics on Meta Ads",
 }
 
 const meta = {
-  title: "AI Chat/Trabalho/Consulta a uma plataforma",
+  title: "AI Chat/Work/Platform query",
   component: PlatformQuery,
   tags: ["autodocs"],
   args: {
     platform: "meta",
     verb: metricsVerb,
-    object: "Campanha Natal 2026, últimos 7 dias",
+    object: "Holiday 2026 campaign, last 7 days",
   },
   argTypes: {
     status: {
@@ -58,29 +58,29 @@ const titleOf = (root: HTMLElement) =>
   root.querySelector<HTMLElement>("[data-slot=work-row-title]")
 
 const params = [
-  { label: "Conta", value: "Lumi Cosméticos" },
+  { label: "Account", value: "Lumi Cosmetics" },
   {
-    label: "Período",
+    label: "Period",
     value: formatDateRange("2026-12-03", "2026-12-09", { now: NOW }),
   },
-  { label: "Campos", value: "alcance, CPA e gasto" },
+  { label: "Fields", value: "reach, CPA and spend" },
 ]
 
 const adSets = [
-  ["Mulheres 25 a 44, SP", 48_200, 12.4, 1234.56],
-  ["Interesse em skincare", 31_700, 14.85, 987.3],
-  ["Lookalike de clientes", 22_100, 16.2, 845],
-  ["Remarketing 30 dias", 9800, 7.35, 412.9],
+  ["Women 25 to 44, SP", 48_200, 12.4, 1234.56],
+  ["Skincare interest", 31_700, 14.85, 987.3],
+  ["Customer lookalike", 22_100, 16.2, 845],
+  ["Remarketing 30 days", 9800, 7.35, 412.9],
 ] as const
 
 const adSetTable = (
   <PlatformQueryTable
-    label="Tabela: conjuntos da Campanha Natal 2026"
+    label="Table: ad sets in the Holiday 2026 campaign"
     columns={[
-      { key: "set", label: "Conjunto" },
-      { key: "reach", label: "Alcance", align: "end" },
+      { key: "set", label: "Ad set" },
+      { key: "reach", label: "Reach", align: "end" },
       { key: "cpa", label: "CPA", align: "end" },
-      { key: "spend", label: "Gasto", align: "end" },
+      { key: "spend", label: "Spend", align: "end" },
     ]}
     rows={adSets.map(([set, reach, cpa, spend]) => ({
       id: set,
@@ -93,35 +93,35 @@ const adSetTable = (
 )
 
 const raw = `{
-  "conta": "act_2841093",
-  "campanha": "Natal 2026",
-  "periodo": { "inicio": "2026-12-03", "fim": "2026-12-09" },
-  "campos": ["reach", "cost_per_action", "spend"],
-  "linhas": 4
+  "account": "act_2841093",
+  "campaign": "Holiday 2026",
+  "period": { "start": "2026-12-03", "end": "2026-12-09" },
+  "fields": ["reach", "cost_per_action", "spend"],
+  "rows": 4
 }`
 
 const comments = [
-  ["@ana.souza", "Amei o kit! Chega antes do dia 24?", "09:12"],
-  ["@carol.mendes", "Comprei pra minha mãe, ela vai amar", "09:40"],
-  ["@julia_f", "Tem versão sem perfume?", "10:03"],
-  ["@bruna.lima", "O sérum é o mesmo do kit de novembro?", "10:21"],
-  ["@patricia.r", "Achei caro pelo tamanho", "11:05"],
-  ["@mari.costa", "Que embalagem linda!", "11:30"],
-  ["@lu.andrade", "Frete grátis pra Recife?", "12:14"],
-  ["@fernanda.s", "Já pedi o meu, chegou em 2 dias", "13:02"],
-  ["@rafa.oliveira", "Dá pra trocar o hidratante pelo protetor?", "13:47"],
-  ["@thais.m", "Melhor presente de amigo secreto", "14:10"],
+  ["@ana.souza", "Loved the kit! Will it arrive before the 24th?", "09:12"],
+  ["@carol.mendes", "Bought it for my mom, she's going to love it", "09:40"],
+  ["@julia_f", "Is there a fragrance-free version?", "10:03"],
+  ["@bruna.lima", "Is the serum the same as in the November kit?", "10:21"],
+  ["@patricia.r", "A bit pricey for the size", "11:05"],
+  ["@mari.costa", "Such beautiful packaging!", "11:30"],
+  ["@lu.andrade", "Free shipping to Recife?", "12:14"],
+  ["@fernanda.s", "Already ordered mine, it came in 2 days", "13:02"],
+  ["@rafa.oliveira", "Can I swap the moisturizer for the sunscreen?", "13:47"],
+  ["@thais.m", "Best secret Santa gift", "14:10"],
 ] as const
 
 const updated = (
   <>
-    Atualizado às{" "}
+    Updated at{" "}
     <ChatTime date="2026-12-10T14:32:00-03:00" className="text-inherit" />
   </>
 )
 
 export const Running: Story = {
-  name: "Consultando (brilho)",
+  name: "Checking (shine)",
   render: function Render(args) {
     const [startedAt] = React.useState(() => Date.now() - 14_000)
     return <PlatformQuery {...args} status="running" startedAt={startedAt} />
@@ -133,7 +133,7 @@ export const Running: Story = {
     ).toHaveAttribute("data-active")
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      "Consultando métricas no Meta Ads · Campanha Natal 2026, últimos 7 dias",
+      "Checking metrics on Meta Ads · Holiday 2026 campaign, last 7 days",
     )
     await expect(canvasElement.querySelector("time")).toHaveTextContent(
       /1[45] s/,
@@ -141,104 +141,104 @@ export const Running: Story = {
   },
 }
 
-/* Apagada; abre com os parâmetros numa lista de chave e valor e o resultado numa frase. */
+/* Faded; opens with the parameters in a key and value list and the result in a sentence. */
 export const Done: Story = {
-  name: "Consultou",
+  name: "Checked",
   args: {
     status: "done",
     duration: 3,
     params,
-    note: `${formatCount(4, "conjunto", "conjuntos")}, ${formatCurrency(3479.76)} gastos no período`,
+    note: `${formatCount(4, "ad set", "ad sets")}, ${formatCurrency(3479.76)} spent in the period`,
   },
   play: async ({ canvas, canvasElement }) => {
     const button = canvas.getByRole("button", {
-      name: /^Consultou métricas no Meta Ads · Campanha Natal 2026/,
+      name: /^Checked metrics on Meta Ads · Holiday 2026 campaign/,
     })
     await expect(button).toHaveAttribute("aria-expanded", "false")
     await expect(header(canvasElement)).toHaveAttribute("data-tone", "finished")
     await userEvent.click(button)
-    const conta = await waitFor(() => canvas.getByText("Conta"))
-    await expect(conta.tagName).toBe("DT")
-    await expect(canvas.getByText("Lumi Cosméticos").tagName).toBe("DD")
-    await waitFor(() => expect(canvas.getByText("3 a 9 dez")).toBeVisible())
+    const account = await waitFor(() => canvas.getByText("Account"))
+    await expect(account.tagName).toBe("DT")
+    await expect(canvas.getByText("Lumi Cosmetics").tagName).toBe("DD")
+    await waitFor(() => expect(canvas.getByText("Dec 3 – 9")).toBeVisible())
     await userEvent.click(button)
-    await waitFor(() => expect(canvas.queryByText("Conta")).toBeNull())
+    await waitFor(() => expect(canvas.queryByText("Account")).toBeNull())
     button.blur()
   },
 }
 
 export const Failed: Story = {
-  name: "Falhou",
+  name: "Failed",
   args: {
     status: "error",
-    object: "Campanha Natal 2026",
+    object: "Holiday 2026 campaign",
     duration: 30,
     reason:
-      "O Meta Ads não respondeu em 30 s. Os números da conversa podem estar desatualizados.",
+      "Meta Ads didn't respond in 30 s. The numbers in the conversation may be outdated.",
   },
   play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText("falhou")).toHaveClass(
+    await expect(canvas.getByText("failed")).toHaveClass(
       "text-status-danger-text",
     )
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      "Consultar métricas no Meta Ads · Campanha Natal 2026: falhou",
+      "Check metrics on Meta Ads · Holiday 2026 campaign: failed",
     )
     const button = canvas.getByRole("button")
     await userEvent.click(button)
     await waitFor(() =>
-      expect(canvas.getByText(/não respondeu em 30 s/)).toBeVisible(),
+      expect(canvas.getByText(/didn't respond in 30 s/)).toBeVisible(),
     )
     await userEvent.click(button)
     button.blur()
   },
 }
 
-/* A mesma linha falha com os parâmetros ainda nas props: o porquê toma o lugar do cartão. */
+/* The same row fails with the parameters still in the props: the reason takes the place of the card. */
 export const FailedWithParams: Story = {
-  name: "Falhou, com os parâmetros da leitura",
+  name: "Failed, with the read parameters",
   args: { ...Failed.args, params },
   play: async ({ canvas }) => {
     const button = canvas.getByRole("button")
     await userEvent.click(button)
     await waitFor(() =>
-      expect(canvas.getByText(/não respondeu em 30 s/)).toBeVisible(),
+      expect(canvas.getByText(/didn't respond in 30 s/)).toBeVisible(),
     )
-    await expect(canvas.queryByText("Conta")).toBeNull()
+    await expect(canvas.queryByText("Account")).toBeNull()
     await userEvent.click(button)
     button.blur()
   },
 }
 
 export const Stopped: Story = {
-  name: "Interrompida",
+  name: "Interrupted",
   args: {
     platform: "google",
     verb: {
-      running: "Consultando métricas no Google Ads",
-      done: "Consultou métricas no Google Ads",
-      failed: "Consultar métricas no Google Ads",
+      running: "Checking metrics on Google Ads",
+      done: "Checked metrics on Google Ads",
+      failed: "Check metrics on Google Ads",
     },
-    object: "Pesquisa Kit Natal",
+    object: "Holiday Kit search",
     status: "stopped",
     duration: 5,
   },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.queryByRole("button")).toBeNull()
-    await expect(canvas.getByText("interrompido")).toBeVisible()
+    await expect(canvas.getByText("interrupted")).toBeVisible()
     await expect(titleOf(canvasElement)).toHaveAttribute(
       "title",
-      "Consultar métricas no Google Ads · Pesquisa Kit Natal: interrompido",
+      "Check metrics on Google Ads · Holiday Kit search: interrupted",
     )
   },
 }
 
-/* Esperando a pessoa: força total e o verbo brilha; o ícone da plataforma fica na cor dele. */
+/* Waiting for the person: full strength and a shining verb; the platform icon keeps its color. */
 export const Waiting: Story = {
-  name: "Aguardando permissão",
+  name: "Waiting for permission",
   args: {
     platform: "tiktok",
-    verb: "Aguardando permissão para consultar o TikTok",
+    verb: "Waiting for permission to check TikTok",
     object: undefined,
     status: "waiting",
   },
@@ -253,9 +253,9 @@ export const Waiting: Story = {
   },
 }
 
-/* Parâmetros, tabela compacta e "Ver dados brutos", que abre o JSON em mono e volta. */
+/* Parameters, compact table and "View raw data", which opens the JSON in mono and goes back. */
 export const Expanded: Story = {
-  name: "Expandida com parâmetros e resultado",
+  name: "Expanded with parameters and result",
   args: {
     status: "done",
     duration: 3,
@@ -264,55 +264,55 @@ export const Expanded: Story = {
     result: adSetTable,
     raw,
     note: updated,
-    resultLabel: "Resultado da consulta ao Meta Ads",
+    resultLabel: "Meta Ads query result",
   },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("columnheader", { name: "Alcance" }),
+      canvas.getByRole("columnheader", { name: "Reach" }),
     ).toHaveClass("text-right")
-    await expect(canvas.getByText("R$ 1.234,56")).toBeVisible()
-    const toggle = canvas.getByRole("button", { name: "Ver dados brutos" })
+    await expect(canvas.getByText("$1,234.56")).toBeVisible()
+    const toggle = canvas.getByRole("button", { name: "View raw data" })
     await expect(toggle).toHaveAttribute("aria-expanded", "false")
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute("aria-expanded", "true")
-    await expect(toggle).toHaveTextContent("Esconder dados brutos")
+    await expect(toggle).toHaveTextContent("Hide raw data")
     const json = await waitFor(() => canvas.getByText(/act_2841093/))
     await expect(getComputedStyle(json).fontSize).toBe("12px")
     await userEvent.click(toggle)
     await expect(canvas.queryByText(/act_2841093/)).toBeNull()
-    await expect(toggle).toHaveTextContent("Ver dados brutos")
+    await expect(toggle).toHaveTextContent("View raw data")
     toggle.blur()
   },
 }
 
-/* A caixa para em 288px com esmaecido embaixo, rola pelo teclado e avisa o corte. */
+/* The box stops at 288px with a fade at the bottom, scrolls with the keyboard and signals the cut. */
 export const Partial: Story = {
-  name: "Resultado parcial",
+  name: "Partial result",
   args: {
     platform: "instagram",
     verb: {
-      running: "Consultando comentários no Instagram",
-      done: "Consultou comentários no Instagram",
+      running: "Checking comments on Instagram",
+      done: "Checked comments on Instagram",
     },
-    object: "carrossel Kit Natal",
+    object: "Holiday Kit carousel",
     status: "done",
     duration: 4,
     defaultOpen: true,
     params: [
-      { label: "Conta", value: "@lumicosmeticos" },
+      { label: "Account", value: "@lumicosmetics" },
       {
         label: "Post",
-        value: `Carrossel Kit Natal, ${formatDay("2026-12-03")}`,
+        value: `Holiday Kit carousel, ${formatDay("2026-12-03")}`,
       },
-      { label: "Campos", value: "perfil, comentário e hora" },
+      { label: "Fields", value: "profile, comment and time" },
     ],
     result: (
       <PlatformQueryTable
-        label="Tabela: comentários do carrossel Kit Natal"
+        label="Table: comments on the Holiday Kit carousel"
         columns={[
-          { key: "who", label: "Perfil" },
-          { key: "text", label: "Comentário", wrap: true },
-          { key: "at", label: "Hora", align: "end" },
+          { key: "who", label: "Profile" },
+          { key: "text", label: "Comment", wrap: true },
+          { key: "at", label: "Time", align: "end" },
         ]}
         rows={comments.map(([who, text, at]) => ({ id: who, who, text, at }))}
       />
@@ -320,17 +320,17 @@ export const Partial: Story = {
     partial: { shown: 10, total: 148 },
     note: (
       <>
-        atualizado às{" "}
+        updated at{" "}
         <ChatTime date="2026-12-10T14:32:00-03:00" className="text-inherit" />
       </>
     ),
     onShowAll: fn(),
-    resultLabel: "Comentários consultados no Instagram",
+    resultLabel: "Comments read on Instagram",
   },
   play: async ({ args, canvas, canvasElement }) => {
     const region = await waitFor(() =>
       canvas.getByRole("region", {
-        name: "Comentários consultados no Instagram",
+        name: "Comments read on Instagram",
       }),
     )
     await expect(region.getBoundingClientRect().height).toBe(288)
@@ -341,19 +341,19 @@ export const Partial: Story = {
         ),
       ).toHaveAttribute("data-shown"),
     )
-    await expect(canvas.getByText(/Mostrando 10 de 148 linhas/)).toBeVisible()
+    await expect(canvas.getByText(/Showing 10 of 148 rows/)).toBeVisible()
     await userEvent.tab()
     await userEvent.tab()
     await expect(region).toHaveFocus()
-    await userEvent.click(canvas.getByRole("button", { name: "Ver todos" }))
+    await userEvent.click(canvas.getByRole("button", { name: "View all" }))
     await expect(args.onShowAll).toHaveBeenCalledOnce()
     ;(document.activeElement as HTMLElement).blur()
   },
 }
 
-/* Mostrou tudo, o "Ver todos" sai: o foco fica no cartão, e não volta para a página. */
+/* Once everything shows, "View all" goes away: the focus stays on the card and doesn't fall back to the page. */
 export const ShowAllLeaves: Story = {
-  name: "Ver todos some e o foco fica no cartão",
+  name: "View all goes away and the focus stays on the card",
   render: function Render(args) {
     const [whole, setWhole] = React.useState(false)
     return (
@@ -368,10 +368,10 @@ export const ShowAllLeaves: Story = {
     )
   },
   play: async ({ canvas, canvasElement }) => {
-    canvas.getByRole("button", { name: "Ver todos" }).focus()
+    canvas.getByRole("button", { name: "View all" }).focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
-      expect(canvas.queryByRole("button", { name: "Ver todos" })).toBeNull(),
+      expect(canvas.queryByRole("button", { name: "View all" })).toBeNull(),
     )
     await waitFor(() =>
       expect(
@@ -382,24 +382,24 @@ export const ShowAllLeaves: Story = {
   },
 }
 
-/* Colunas que chegam depois, com a caixa do mesmo tamanho, acendem o esmaecido da direita. */
+/* Columns that arrive later, with the box at the same size, turn on the fade on the right. */
 export const GrowingTable: Story = {
-  name: "Tabela que ganha colunas no celular",
+  name: "Table that gains columns on mobile",
   parameters: { narrow: true },
   render: function Render() {
     const [wide, setWide] = React.useState(false)
     const columns = [
-      { key: "set", label: "Conjunto" },
-      { key: "reach", label: "Alcance", align: "end" as const },
+      { key: "set", label: "Ad set" },
+      { key: "reach", label: "Reach", align: "end" as const },
     ]
     const extra = [
-      { key: "cpa", label: "Custo por compra", align: "end" as const },
-      { key: "spend", label: "Gasto no período", align: "end" as const },
+      { key: "cpa", label: "Cost per purchase", align: "end" as const },
+      { key: "spend", label: "Spend in the period", align: "end" as const },
     ]
     return (
       <>
         <PlatformQueryTable
-          label="Tabela: conjuntos da Campanha Natal 2026"
+          label="Table: ad sets in the Holiday 2026 campaign"
           columns={wide ? [...columns, ...extra] : columns}
           rows={adSets.map(([set, reach, cpa, spend]) => ({
             id: set,
@@ -410,7 +410,7 @@ export const GrowingTable: Story = {
           }))}
         />
         <button type="button" onClick={() => setWide(true)}>
-          Mais colunas
+          More columns
         </button>
       </>
     )
@@ -420,14 +420,14 @@ export const GrowingTable: Story = {
       "[data-slot=detail-box-fade][data-side=end]",
     )
     await expect(edge).not.toHaveAttribute("data-shown")
-    await userEvent.click(canvas.getByRole("button", { name: "Mais colunas" }))
+    await userEvent.click(canvas.getByRole("button", { name: "More columns" }))
     await waitFor(() => expect(edge).toHaveAttribute("data-shown"))
   },
 }
 
-/* Em 360px a tabela rola de lado com o esmaecido da direita, e o JSON quebra a linha em vez de rolar. */
+/* At 360px the table scrolls sideways with the fade on the right, and the JSON wraps instead of scrolling. */
 export const Mobile: Story = {
-  name: "No celular",
+  name: "On a phone",
   parameters: { narrow: true },
   args: {
     status: "done",
@@ -437,25 +437,25 @@ export const Mobile: Story = {
     result: adSetTable,
     raw,
     note: updated,
-    resultLabel: "Resultado da consulta ao Meta Ads",
+    resultLabel: "Meta Ads query result",
   },
   play: async ({ canvas }) => {
     const table = await waitFor(() =>
       canvas.getByRole("region", {
-        name: "Tabela: conjuntos da Campanha Natal 2026",
+        name: "Table: ad sets in the Holiday 2026 campaign",
       }),
     )
     const edge = table.parentElement?.querySelector(
       ":scope > [data-slot=detail-box-fade][data-side=end]",
     )
     await waitFor(() => expect(edge).toHaveAttribute("data-shown"))
-    await expect(
-      getComputedStyle(canvas.getByText("Conjunto")).paddingLeft,
-    ).toBe("8px")
+    await expect(getComputedStyle(canvas.getByText("Ad set")).paddingLeft).toBe(
+      "8px",
+    )
     table.scrollLeft = table.scrollWidth
     await waitFor(() => expect(edge).not.toHaveAttribute("data-shown"))
     table.scrollLeft = 0
-    const toggle = canvas.getByRole("button", { name: "Ver dados brutos" })
+    const toggle = canvas.getByRole("button", { name: "View raw data" })
     await userEvent.click(toggle)
     const json = await waitFor(() => canvas.getByText(/act_2841093/))
     await expect(json.tagName).toBe("PRE")

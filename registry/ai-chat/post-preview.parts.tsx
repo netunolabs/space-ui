@@ -38,10 +38,10 @@ function tokens(text: string) {
   return out
 }
 
-/* O corte da rede: o Instagram dobra a legenda por volta de 125 caracteres. */
+/* The network's cut: Instagram folds the caption at around 125 characters. */
 const FOLD = 125
 
-/* O "mais" some ao abrir: o foco passa para a legenda, e não cai no começo da página. */
+/* "more" goes away on open: the focus moves to the caption and doesn't fall to the top of the page. */
 function PostCaption({ handle, text }: { handle: string; text: string }) {
   const [open, setOpen] = React.useState(false)
   const paragraph = React.useRef<HTMLParagraphElement>(null)
@@ -70,14 +70,14 @@ function PostCaption({ handle, text }: { handle: string; text: string }) {
           …{" "}
           <button
             type="button"
-            aria-label="Ler mais da legenda"
+            aria-label="Read more of the caption"
             onClick={() => {
               paragraph.current?.focus()
               setOpen(true)
             }}
             className="rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
           >
-            mais
+            more
           </button>
         </>
       )}
@@ -92,7 +92,7 @@ type CaptionEditorProps = {
   onCancel: () => void
 }
 
-/* Cruzar o limite fala uma vez, na ida e na volta; o número exato está no contador. */
+/* Crossing the limit is announced once each way; the exact number is in the counter. */
 function CaptionEditor({
   initial,
   limit,
@@ -113,8 +113,8 @@ function CaptionEditor({
     if (next.length > limit !== over)
       announce(
         next.length > limit
-          ? `Passou do limite em ${formatCount(next.length - limit, "caractere", "caracteres")}`
-          : "Voltou ao limite",
+          ? `Over the limit by ${formatCount(next.length - limit, "character", "characters")}`
+          : "Back within the limit",
       )
     setDraft(next)
   }
@@ -122,7 +122,7 @@ function CaptionEditor({
     <div data-slot="post-caption-editor" className="grid gap-2 px-3 pt-1 pb-3">
       <Textarea
         ref={field}
-        aria-label="Legenda do post"
+        aria-label="Post caption"
         aria-keyshortcuts={`${save.ariaKeyshortcuts} Escape`}
         value={draft}
         onValueChange={change}
@@ -147,7 +147,7 @@ function CaptionEditor({
           {formatNumber(draft.length)}/{formatNumber(limit)}
         </span>
         <span className="ml-auto inline-flex items-center gap-1 text-xs text-faint-foreground max-sm:hidden">
-          <Kbd>{save.text}</Kbd> salva · <Kbd>Esc</Kbd> cancela
+          <Kbd>{save.text}</Kbd> saves · <Kbd>Esc</Kbd> cancels
         </span>
         <Button
           variant="quiet"
@@ -155,10 +155,10 @@ function CaptionEditor({
           className="max-sm:ml-auto"
           onClick={onCancel}
         >
-          Cancelar
+          Cancel
         </Button>
         <Button variant="raised" size="compact" onClick={() => onSave(draft)}>
-          Salvar
+          Save
         </Button>
       </div>
       {region}
@@ -166,7 +166,7 @@ function CaptionEditor({
   )
 }
 
-/* As setas vêm do ui-sdk: as do kit são botões outline a meia opacidade na ponta, e estas ficam sobre a foto e somem na ponta. */
+/* The arrows come from ui-sdk: the kit's are outline buttons at half opacity, and these sit over the photo and disappear at the ends. */
 const arrow =
   "absolute top-1/2 z-10 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-paper text-paper-ink shadow-control outline-none focus-visible:ring-[3px] focus-visible:ring-ring data-disabled:not-focus:hidden"
 
@@ -196,7 +196,7 @@ function Dots({ page, media }: { page: number; media: MediaItem[] }) {
   )
 }
 
-/* Vídeo sem pôster mostra o primeiro quadro do próprio arquivo. */
+/* A video without a poster shows the first frame of the file itself. */
 function Slide({ item }: { item: MediaItem }) {
   if (item.kind === "video" && !item.poster)
     return (
@@ -219,7 +219,7 @@ function Slide({ item }: { item: MediaItem }) {
   )
 }
 
-/* Focável pelo código: recebe o foco do visualizador que fechou quando a mídia voltou a carregar. */
+/* Focusable from code: it takes the focus from the viewer that closed when the media started loading again. */
 function WaitingMedia({
   ratio,
   frameRef,
@@ -232,7 +232,7 @@ function WaitingMedia({
       ref={frameRef}
       role="img"
       tabIndex={-1}
-      aria-label="Carregando mídia"
+      aria-label="Loading media"
       style={{ aspectRatio: ratio }}
       className="bg-surface-recessed outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"
     >
@@ -241,11 +241,11 @@ function WaitingMedia({
   )
 }
 
-/* O anel de foco do viewport fica num ::after por cima das fotos: no próprio viewport, elas o cobririam. */
+/* The viewport's focus ring is an ::after on top of the photos: on the viewport itself, they would cover it. */
 const mediaFrame =
   "relative after:pointer-events-none after:absolute after:inset-0 after:z-1 has-[[data-slot=carousel-viewport]:focus-visible]:after:inset-ring-[3px] has-[[data-slot=carousel-viewport]:focus-visible]:after:inset-ring-ring"
 
-/* Setas, arrasto e as setas do teclado no visualizador trocam a foto; clique ou Enter amplia. */
+/* Arrows, dragging and the arrow keys in the viewer change the photo; a click or Enter enlarges it. */
 function PostMedia({ media, ratio, pending, onOpenMedia }: PostMediaProps) {
   const [rawPage, setPage] = React.useState(1)
   const count = media.length
@@ -264,7 +264,7 @@ function PostMedia({ media, ratio, pending, onOpenMedia }: PostMediaProps) {
     onOpenMedia ? onOpenMedia(page - 1, media[page - 1]) : openAt(page - 1)
   return (
     <>
-      <Carousel aria-label="Mídia do post" page={page} onPageChange={setPage}>
+      <Carousel aria-label="Post media" page={page} onPageChange={setPage}>
         <div
           data-slot="post-media"
           style={{ aspectRatio: ratio }}
@@ -285,7 +285,7 @@ function PostMedia({ media, ratio, pending, onOpenMedia }: PostMediaProps) {
               {media.map((item, index) => (
                 <CarouselItem
                   key={`${index}-${item.id ?? item.src}`}
-                  aria-label={`Imagem ${index + 1} de ${count}`}
+                  aria-label={`Image ${index + 1} of ${count}`}
                   className="h-full"
                 >
                   <Slide item={item} />
@@ -303,7 +303,7 @@ function PostMedia({ media, ratio, pending, onOpenMedia }: PostMediaProps) {
               {page}/{count}
             </span>
             <CarouselPrevious
-              aria-label="Imagem anterior"
+              aria-label="Previous image"
               className={cn(arrow, "left-2")}
             >
               <IconChevronLeft
@@ -313,7 +313,7 @@ function PostMedia({ media, ratio, pending, onOpenMedia }: PostMediaProps) {
               />
             </CarouselPrevious>
             <CarouselNext
-              aria-label="Próxima imagem"
+              aria-label="Next image"
               className={cn(arrow, "right-2")}
             >
               <IconChevronRight
@@ -327,7 +327,7 @@ function PostMedia({ media, ratio, pending, onOpenMedia }: PostMediaProps) {
       </Carousel>
       {count > 1 && <Dots page={page} media={media} />}
       {!onOpenMedia && (
-        <ImageViewer items={media} title="Mídia do post" {...viewer} />
+        <ImageViewer items={media} title="Post media" {...viewer} />
       )}
     </>
   )

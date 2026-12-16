@@ -17,21 +17,21 @@ import {
 
 const NOW = new Date(2026, 11, 12, 14, 32)
 const UNTIL = new Date(2026, 11, 24)
-const brl = (value: number) => formatCurrency(value, { cents: false })
-/* O Intl separa "R$" do valor com espaço fixo; a busca por texto normaliza esse espaço. */
+const usd = (value: number) => formatCurrency(value, { cents: false })
+/* Intl may put a fixed space in the amount; the text search normalizes that space. */
 const plain = (text = "") => text.replace(/\s+/g, " ")
-const TODAY = brl(1200)
-const PROPOSED = brl(1600)
+const TODAY = usd(1200)
+const PROPOSED = usd(1600)
 
 const OUTCOMES: Partial<Record<MobileApprovalStatus, string>> = {
-  approved: `O orçamento do Natal 2026 passa a ${PROPOSED}/dia em até 15 min.`,
-  rejected: `A Mídia paga mantém ${TODAY}/dia e fica sabendo na conversa.`,
-  expired: `A Mídia paga pediu às ${formatTime(new Date(2026, 11, 12, 9, 10))} e o prazo era ${formatTime(new Date(2026, 11, 12, 12, 0))}. Nada mudou no orçamento.`,
+  approved: `The Holiday 2026 budget goes to ${PROPOSED}/day within 15 min.`,
+  rejected: `Paid media keeps ${TODAY}/day and is told in the conversation.`,
+  expired: `Paid media asked at ${formatTime(new Date(2026, 11, 12, 9, 10))} and the deadline was ${formatTime(new Date(2026, 11, 12, 12, 0))}. Nothing changed in the budget.`,
   "needs-desktop":
-    "São muitas mudanças para conferir numa tela pequena. No celular dá para ver o resumo, mas não editar.",
+    "There are many changes to check on a small screen. On the phone you can see the summary, but not edit.",
 }
 
-/* A tela do app atrás da folha, só para a captura ter o que escurecer. */
+/* The app screen behind the sheet, only so the capture has something to dim. */
 function AppBehind() {
   return (
     <div
@@ -46,7 +46,7 @@ function AppBehind() {
         <span className="grid size-5 place-items-center rounded-[5px] bg-foreground text-background">
           <IconTriangleInvertedFilled className="size-3" />
         </span>
-        Netuno
+        Orbit
       </div>
       <div className="h-2.5 w-[70%] rounded-full bg-accent" />
       <div className="h-2.5 w-[52%] rounded-full bg-accent" />
@@ -57,7 +57,7 @@ function AppBehind() {
   )
 }
 
-/* O papel do app: o Aprovar demora um pouco e o pedido seguinte troca a posição. */
+/* The app's role: Approve takes a moment and the next request changes the position. */
 function Flow(args: MobileApprovalProps) {
   const [status, setStatus] = React.useState(args.status ?? "pending")
   const [position, setPosition] = React.useState(args.position ?? 1)
@@ -90,25 +90,25 @@ function Flow(args: MobileApprovalProps) {
 }
 
 const meta = {
-  title: "AI Chat/Pedidos/Aprovação no celular",
+  title: "AI Chat/Requests/Mobile approval",
   component: MobileApproval,
   tags: ["autodocs"],
   args: {
-    agentName: "Mídia paga",
-    agentHue: "mare",
+    agentName: "Paid media",
+    agentHue: "tide",
     requestedAt: NOW,
     now: NOW,
-    summary: `Mídia paga quer aumentar o orçamento da campanha Natal 2026 de ${TODAY} para ${PROPOSED} por dia até ${formatDate(UNTIL)}.`,
+    summary: `Paid media wants to raise the budget of the Holiday 2026 campaign from ${TODAY} to ${PROPOSED} a day until ${formatDate(UNTIL)}.`,
     details: [
-      { label: "Hoje", value: `${TODAY}/dia` },
-      { label: "Proposto", value: `${PROPOSED}/dia` },
-      { label: "Até", value: formatDay(UNTIL) },
+      { label: "Today", value: `${TODAY}/day` },
+      { label: "Proposed", value: `${PROPOSED}/day` },
+      { label: "Until", value: formatDay(UNTIL) },
       {
-        label: "No período",
+        label: "Over the period",
         value: formatCurrency(5600, { signed: true, cents: false }),
       },
     ],
-    biometricHint: `Acima de ${brl(1000)} por dia, a aprovação pede sua digital.`,
+    biometricHint: `Above ${usd(1000)} a day, approval asks for your fingerprint.`,
     position: 2,
     total: 3,
     onAction: fn(),
@@ -124,15 +124,15 @@ const meta = {
     layout: "fullscreen",
     viewport: {
       options: {
-        celular: {
-          name: "Celular",
+        phone: {
+          name: "Phone",
           styles: { width: "360px", height: "720px" },
           type: "mobile",
         },
       },
     },
   },
-  globals: { viewport: { value: "celular", isRotated: false } },
+  globals: { viewport: { value: "phone", isRotated: false } },
 } satisfies Meta<typeof MobileApproval>
 
 export default meta
@@ -140,7 +140,7 @@ type Story = StoryObj<typeof meta>
 
 const sheet = () => within(document.body).getByRole("dialog") as HTMLElement
 
-/* A folha volta a encostar no pé da tela depois que o conteúdo encolhe. */
+/* The sheet touches the bottom of the screen again after its content shrinks. */
 const anchored = () =>
   waitFor(
     () =>
@@ -152,7 +152,7 @@ const anchored = () =>
 
 const announcer = () => sheet().querySelector("[data-slot=request-announcer]")
 
-/* Todo alvo da folha tem pelo menos 44px nos dois lados. */
+/* Every target in the sheet is at least 44px on both sides. */
 const targetsAreTall = async () => {
   for (const button of within(sheet()).getAllByRole("button")) {
     const box = button.getBoundingClientRect()
@@ -160,7 +160,7 @@ const targetsAreTall = async () => {
   }
 }
 
-/* Um arrasto de dedo direto no pedido, como o navegador entrega com `touch-action: pan-y`. */
+/* A finger drag straight on the request, as the browser delivers it with `touch-action: pan-y`. */
 const drag = (dx: number, dy = 8, pointerType = "touch") => {
   const area = sheet().querySelector(
     "[data-slot=mobile-approval-request]",
@@ -181,36 +181,36 @@ const drag = (dx: number, dy = 8, pointerType = "touch") => {
   )
 }
 
-/* Botões de 44px, as setas passam entre os pendentes e o Tab não sai da folha. */
+/* 44px buttons, the arrows move between the pending ones and Tab does not leave the sheet. */
 export const Pending: Story = {
-  name: "Pendente",
+  name: "Pending",
   play: async ({ args }) => {
     const dialog = await waitFor(sheet)
-    await expect(dialog).toHaveAccessibleName("Mídia paga")
-    await expect(dialog).toHaveAccessibleDescription(/de R\$\s1\.200 para/)
+    await expect(dialog).toHaveAccessibleName("Paid media")
+    await expect(dialog).toHaveAccessibleDescription(/from \$1,200 to/)
     await waitFor(() => expect(dialog).toHaveFocus())
     const view = within(dialog)
-    await expect(view.getByText(plain(`${PROPOSED}/dia`))).toBeVisible()
-    const approve = view.getByRole("button", { name: "Aprovar" })
+    await expect(view.getByText(plain(`${PROPOSED}/day`))).toBeVisible()
+    const approve = view.getByRole("button", { name: "Approve" })
     await targetsAreTall()
     await expect(
       approve.querySelector('svg.tabler-icon-fingerprint[data-show="idle"]'),
     ).toHaveAttribute("aria-hidden", "true")
     await expect(
-      view.getByText(
-        /Acima de R\$\s1\.000 por dia, a aprovação pede sua digital/,
-      ),
+      view.getByText(/Above \$1,000 a day, approval asks for your fingerprint/),
     ).toBeVisible()
-    await expect(view.getByText("2 de 3 pendentes")).toBeVisible()
+    await expect(view.getByText("2 of 3 pending")).toBeVisible()
 
-    await userEvent.click(view.getByRole("button", { name: "Próximo pedido" }))
+    await userEvent.click(view.getByRole("button", { name: "Next request" }))
     await expect(args.onAction).toHaveBeenLastCalledWith("next")
-    await expect(view.getByText("3 de 3 pendentes")).toBeVisible()
+    await expect(view.getByText("3 of 3 pending")).toBeVisible()
     await expect(
-      view.getByRole("button", { name: "Próximo pedido" }),
+      view.getByRole("button", { name: "Next request" }),
     ).toHaveAttribute("aria-disabled", "true")
-    await userEvent.click(view.getByRole("button", { name: "Pedido anterior" }))
-    await expect(view.getByText("2 de 3 pendentes")).toBeVisible()
+    await userEvent.click(
+      view.getByRole("button", { name: "Previous request" }),
+    )
+    await expect(view.getByText("2 of 3 pending")).toBeVisible()
 
     for (let step = 0; step < 8; step += 1) await userEvent.tab()
     await expect(dialog.contains(document.activeElement)).toBe(true)
@@ -218,86 +218,84 @@ export const Pending: Story = {
   },
 }
 
-/* Desfazer volta ao pedido; o Aprovar gira até o app responder e o resultado ganha o foco. */
+/* Undo returns to the request; Approve spins until the app answers and the result takes focus. */
 export const Approved: Story = {
-  name: "Aprovada",
+  name: "Approved",
   args: { status: "approved" },
   play: async ({ args }) => {
     const view = within(await waitFor(sheet))
-    await expect(view.getByText("Faltam 2 pendentes")).toBeVisible()
-    await userEvent.click(view.getByRole("button", { name: "Desfazer" }))
+    await expect(view.getByText("2 pending left")).toBeVisible()
+    await userEvent.click(view.getByRole("button", { name: "Undo" }))
     await expect(args.onAction).toHaveBeenLastCalledWith("undo")
     await waitFor(() =>
-      expect(view.getByText(/quer aumentar o orçamento/)).toHaveFocus(),
+      expect(view.getByText(/wants to raise the budget/)).toHaveFocus(),
     )
 
-    const approve = await view.findByRole("button", { name: "Aprovar" })
+    const approve = await view.findByRole("button", { name: "Approve" })
     await userEvent.click(approve)
     await expect(args.onAction).toHaveBeenLastCalledWith("approve")
-    const title = await view.findByRole("heading", { name: "Aprovado" })
+    const title = await view.findByRole("heading", { name: "Approved" })
     await expect(title).toBeVisible()
     await waitFor(() =>
       expect(
         sheet().querySelector("[data-slot=mobile-approval-result]"),
       ).toHaveFocus(),
     )
-    await expect(announcer()).toHaveTextContent("Aprovado.")
+    await expect(announcer()).toHaveTextContent("Approved.")
     await expect(
-      view.getByRole("button", { name: "Próximo pendente" }),
+      view.getByRole("button", { name: "Next pending" }),
     ).toBeVisible()
     await anchored()
     await targetsAreTall()
   },
 }
 
-/* Recusado, o próximo pendente abre; recusar de novo volta ao resultado e fala o que houve. */
+/* Once declined, the next pending one opens; declining again returns to the result and says what happened. */
 export const Rejected: Story = {
-  name: "Recusada",
+  name: "Declined",
   args: { status: "rejected" },
   play: async ({ args }) => {
     const view = within(await waitFor(sheet))
-    await expect(sheet()).toHaveAccessibleName("Recusado")
+    await expect(sheet()).toHaveAccessibleName("Declined")
     await expect(view.getByText(plain(OUTCOMES.rejected))).toBeVisible()
-    await userEvent.click(
-      view.getByRole("button", { name: "Próximo pendente" }),
-    )
+    await userEvent.click(view.getByRole("button", { name: "Next pending" }))
     await expect(args.onAction).toHaveBeenLastCalledWith("next")
-    await expect(await view.findByText("3 de 3 pendentes")).toBeVisible()
+    await expect(await view.findByText("3 of 3 pending")).toBeVisible()
     await waitFor(() =>
-      expect(view.getByText(/quer aumentar o orçamento/)).toHaveFocus(),
+      expect(view.getByText(/wants to raise the budget/)).toHaveFocus(),
     )
 
-    await userEvent.click(view.getByRole("button", { name: "Recusar" }))
+    await userEvent.click(view.getByRole("button", { name: "Decline" }))
     await expect(
-      await view.findByRole("heading", { name: "Recusado" }),
+      await view.findByRole("heading", { name: "Declined" }),
     ).toBeVisible()
-    await expect(announcer()).toHaveTextContent("Recusado.")
+    await expect(announcer()).toHaveTextContent("Declined.")
     await anchored()
     await expect(
-      view.getByRole("button", { name: "Dizer o motivo" }),
+      view.getByRole("button", { name: "Give the reason" }),
     ).toBeVisible()
     await targetsAreTall()
   },
 }
 
 export const Expired: Story = {
-  name: "Expirada",
+  name: "Expired",
   args: { status: "expired" },
   play: async () => {
     const view = within(await waitFor(sheet))
-    await expect(sheet()).toHaveAccessibleName("Este pedido expirou")
-    await expect(view.getByText(/o prazo era 12:00/)).toBeVisible()
-    await expect(view.getByRole("button", { name: "Dispensar" })).toBeVisible()
+    await expect(sheet()).toHaveAccessibleName("This request expired")
+    await expect(view.getByText(/the deadline was 12:00/)).toBeVisible()
+    await expect(view.getByRole("button", { name: "Dismiss" })).toBeVisible()
     await expect(
-      view.getByRole("button", { name: "Abrir conversa" }),
+      view.getByRole("button", { name: "Open conversation" }),
     ).toBeVisible()
     await targetsAreTall()
   },
 }
 
-/* Arrastar de lado com o dedo passa entre os pendentes; o mouse, o arrasto curto e o vertical não trocam. */
+/* A sideways finger swipe moves between the pending ones; the mouse, a short drag and a vertical one do not. */
 export const Swipe: Story = {
-  name: "Arrastar para o lado entre os pendentes",
+  name: "Swipe sideways between the pending ones",
   play: async ({ args }) => {
     const view = within(await waitFor(sheet))
     await expect(
@@ -310,24 +308,24 @@ export const Swipe: Story = {
 
     drag(-120)
     await expect(args.onAction).toHaveBeenLastCalledWith("next")
-    await expect(await view.findByText("3 de 3 pendentes")).toBeVisible()
+    await expect(await view.findByText("3 of 3 pending")).toBeVisible()
     drag(-120)
     await expect(args.onAction).toHaveBeenCalledTimes(1)
 
     drag(120)
     await expect(args.onAction).toHaveBeenLastCalledWith("previous")
-    await expect(await view.findByText("2 de 3 pendentes")).toBeVisible()
+    await expect(await view.findByText("2 of 3 pending")).toBeVisible()
     sheet().focus()
   },
 }
 
-/* Dispensar avisa o app e fecha a folha, mesmo sem o app controlar o `open`. */
+/* Dismiss tells the app and closes the sheet, even when the app does not control `open`. */
 export const Dismissed: Story = {
-  name: "Expirada e dispensada (a folha fecha)",
+  name: "Expired and dismissed (the sheet closes)",
   args: { status: "expired" },
   play: async ({ args }) => {
     const view = within(await waitFor(sheet))
-    await userEvent.click(view.getByRole("button", { name: "Dispensar" }))
+    await userEvent.click(view.getByRole("button", { name: "Dismiss" }))
     await expect(args.onAction).toHaveBeenLastCalledWith("dismiss")
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
     await waitFor(
@@ -337,27 +335,29 @@ export const Dismissed: Story = {
   },
 }
 
-/* Mudança grande demais para o celular: o resumo fica, a dica explica e o pedido abre no computador. */
+/* Too big a change for the phone: the summary stays, the hint explains and the request opens on the computer. */
 export const NeedsDesktop: Story = {
-  name: "Precisa do computador",
+  name: "Needs the computer",
   args: {
     status: "needs-desktop",
     requestedAt: new Date(NOW.getTime() - 5 * 60_000),
     summary:
-      "Mídia paga quer trocar os públicos de 3 conjuntos e pausar 12 anúncios da campanha Natal 2026.",
+      "Paid media wants to change the audiences of 3 ad sets and pause 12 ads in the Holiday 2026 campaign.",
     details: undefined,
     biometricHint: undefined,
   },
   play: async ({ args }) => {
     const view = within(await waitFor(sheet))
-    await expect(sheet()).toHaveAccessibleName("Mídia paga")
-    await expect(view.getByText(/trocar os públicos/)).toBeVisible()
-    await expect(view.getByText("Melhor revisar no computador")).toBeVisible()
+    await expect(sheet()).toHaveAccessibleName("Paid media")
+    await expect(view.getByText(/change the audiences/)).toBeVisible()
     await expect(
-      view.getByText(/na próxima vez que você entrar pelo computador/),
+      view.getByText("Better reviewed on the computer"),
+    ).toBeVisible()
+    await expect(
+      view.getByText(/the next time you sign in on the computer/),
     ).toBeVisible()
     await userEvent.click(
-      view.getByRole("button", { name: "Abrir no computador" }),
+      view.getByRole("button", { name: "Open on the computer" }),
     )
     await expect(args.onAction).toHaveBeenLastCalledWith("open-desktop")
     await targetsAreTall()

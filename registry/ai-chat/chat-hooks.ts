@@ -10,7 +10,7 @@ type ControllableStateOptions<T> = {
 
 type StateUpdate<T> = T | ((prev: T) => T)
 
-/* `value` manda quando vem, até `null`; sem ele, o estado é interno. `onChange` só avisa quando o valor muda. */
+/* `value` rules when it is passed, even `null`; without it, the state is internal. `onChange` only fires when the value changes. */
 function useControllableState<T>({
   value,
   defaultValue,
@@ -34,7 +34,7 @@ function useControllableState<T>({
       typeof next === "function" ? (next as (prev: T) => T)(now.current) : next
     if (Object.is(resolved, now.current)) return
     now.current = resolved
-    /* Controlado, o pedido vale até o fim do tique, como no input controlado do React: soma com o seguinte e não prende o que o app recusou. */
+    /* When controlled, a request lasts until the end of the tick, like React's controlled input: it adds to the next and drops what the app refused. */
     if (now.controlled)
       queueMicrotask(() => {
         now.current = now.rendered
@@ -46,11 +46,11 @@ function useControllableState<T>({
 }
 
 type SyncedStateOptions = {
-  /** O que diz se a prop mudou, comparado com `Object.is`; sem ele, a própria prop. */
+  /** What says whether the prop changed, compared with `Object.is`; without it, the prop itself. */
   key?: unknown
 }
 
-/* A cópia volta à prop no render em que a `key` muda, sem efeito. A `key` vai num objeto: função no useState vira inicializador. */
+/* The copy returns to the prop in the render where `key` changes, without an effect. `key` goes in an object: useState calls functions. */
 function useSyncedState<T>(
   prop: T,
   options: SyncedStateOptions = {},
@@ -66,7 +66,7 @@ function useSyncedState<T>(
   return [changed ? prop : state, setState]
 }
 
-/* Roda logo depois do render em que o valor mudou, com o valor de antes; a montagem não conta. */
+/* Runs right after the render in which the value changed, with the previous value; mounting doesn't count. */
 function useChange<T>(value: T, onChange: (next: T, previous: T) => void) {
   const previous = React.useRef(value)
   React.useLayoutEffect(() => {
@@ -78,15 +78,15 @@ function useChange<T>(value: T, onChange: (next: T, previous: T) => void) {
 }
 
 type RetryFocusOptions<S> = {
-  /** O container: o foco nele conta como perdido, e ele é o destino quando não há `target`. */
+  /** The container: focus on it counts as lost, and it is the destination when there is no `target`. */
   container?: React.RefObject<HTMLElement | null>
-  /** Para onde o foco volta no estado novo; `null` deixa onde está. */
+  /** Where focus goes in the new state; `null` leaves it where it is. */
   target?: (state: S) => HTMLElement | null | undefined
-  /** Enquanto der `false`, segue armada. Sem ele, a primeira troca desarma: um item com carregando no meio perde o foco depois. */
+  /** While it returns `false`, it stays armed. Without it, the first change disarms: an item with a loading step loses focus later. */
   settled?: (state: S) => boolean
 }
 
-/* Tentar de novo some quando o estado troca: depois do `arm`, o foco que caiu no body ou no container volta ao destino. */
+/* Try again disappears when the state changes: after `arm`, focus that fell to the body or the container goes back to the target. */
 function useRetryFocus<S>(state: S, options: RetryFocusOptions<S> = {}) {
   const armed = React.useRef(false)
   const latest = React.useRef(options)
@@ -122,7 +122,7 @@ function attachRef<T>(ref: RefTarget<T>, node: T | null) {
   }
 }
 
-/* No React 19 o `ref` é prop: o de quem usa viria no spread e trocaria o interno. Os dois recebem o mesmo nó. */
+/* In React 19 `ref` is a prop: the caller's would come in the spread and replace the internal one. Both get the same node. */
 function useMergedRef<T>(own: RefTarget<T>, outer: RefTarget<T>) {
   return React.useCallback(
     (node: T | null) => {
@@ -135,7 +135,7 @@ function useMergedRef<T>(own: RefTarget<T>, outer: RefTarget<T>) {
   )
 }
 
-/* O ancestral que rola na vertical; `null` quando quem rola é a página. */
+/* The ancestor that scrolls vertically; `null` when the page is what scrolls. */
 function scrollParent(node: Element | null): HTMLElement | null {
   for (let el = node?.parentElement; el; el = el.parentElement) {
     if (/auto|scroll|overlay/.test(getComputedStyle(el).overflowY)) return el
@@ -169,12 +169,12 @@ const noSubscription = () => () => {}
 const onClient = () => true
 const onServer = () => false
 
-/* `false` no servidor e na hidratação: o texto que lê o relógio espera por ele, senão diverge do HTML e o React refaz a árvore. */
+/* `false` on the server and during hydration: text that reads the clock waits for it, or it differs from the HTML and React redoes the tree. */
 function useHydrated(): boolean {
   return React.useSyncExternalStore(noSubscription, onClient, onServer)
 }
 
-/* No servidor e na hidratação vale `false`; a resposta certa chega logo depois de montar. */
+/* On the server and during hydration it is `false`; the right answer comes right after mounting. */
 function useMediaQuery(query: string): boolean {
   const subscribe = React.useCallback(
     (notify: () => void) => {
@@ -201,7 +201,7 @@ function overflowsOn(box: HTMLElement, axis: OverflowAxis) {
   return across || down
 }
 
-/* Um filho trocado entra no ResizeObserver de novo. Um texto trocado no lugar não muda tamanho nenhum: o MutationObserver mede. */
+/* A replaced child enters the ResizeObserver again. Text swapped in place changes no size: the MutationObserver measures it. */
 function useOverflow(box: HTMLElement | null, axis: OverflowAxis = "x") {
   const [overflows, setOverflows] = React.useState(false)
   React.useLayoutEffect(() => {

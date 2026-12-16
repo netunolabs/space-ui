@@ -9,8 +9,8 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* A aba ativa não tem fundo próprio: o `TabsIndicator` desliza por baixo dela,
-   medido pelo ui-sdk em `--active-tab-*`. */
+/* The active tab has no background of its own: `TabsIndicator` slides under it,
+   measured by ui-sdk in `--active-tab-*`. */
 
 function Tabs({
   className,

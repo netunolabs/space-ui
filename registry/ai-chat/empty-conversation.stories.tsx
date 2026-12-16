@@ -21,40 +21,39 @@ const SUGGESTIONS: EmptyConversationSuggestion[] = [
   {
     id: "weekly",
     icon: IconChartBar,
-    title: "Resumo da semana no Instagram",
-    hint: "Alcance, salvamentos e top 3 posts",
+    title: "Weekly Instagram summary",
+    hint: "Reach, saves and top 3 posts",
     prompt:
-      "Resumo da semana no Instagram: alcance, salvamentos e os 3 posts que mais renderam.",
+      "Weekly Instagram summary: reach, saves and the 3 posts that performed best.",
     requires: "Instagram",
   },
   {
     id: "comments",
     icon: IconMessageCircle,
-    title: "Responder comentários pendentes",
-    hint: "32 novos desde ontem",
+    title: "Reply to pending comments",
+    hint: "32 new since yesterday",
     prompt:
-      "Responder comentários pendentes: são 32 novos desde ontem. Me mostre as respostas antes de publicar.",
+      "Reply to pending comments: there are 32 new ones since yesterday. Show me the replies before you publish.",
     requires: "Instagram",
   },
   {
     id: "ideas",
     icon: IconBulb,
-    title: "Ideias de posts para o Natal",
-    hint: "5 pautas com legenda",
-    prompt:
-      "Ideias de posts para o Natal: 5 pautas, cada uma com legenda e hashtags.",
+    title: "Holiday post ideas",
+    hint: "5 ideas with captions",
+    prompt: "Holiday post ideas: 5 ideas, each with a caption and hashtags.",
   },
   {
     id: "review",
     icon: IconPencil,
-    title: "Revisar a legenda de um post",
-    hint: "Cole o texto ou cite com @",
-    prompt: "Revisar a legenda de um post: ",
+    title: "Review a post caption",
+    hint: "Paste the text or mention with @",
+    prompt: "Review a post caption: ",
   },
 ]
 
 const ACCOUNTS: ConnectedAccount[] = [
-  { label: "@lumicosmeticos no Instagram", platform: "Instagram" },
+  { label: "@lumicosmetics on Instagram", platform: "Instagram" },
   { label: "Meta Ads", platform: "Meta Ads" },
 ]
 
@@ -91,8 +90,8 @@ function Demo({
   const composer = (
     <SceneComposerField
       editorRef={input}
-      label="Mensagem para o Community manager"
-      placeholder="Peça algo ao Community manager…"
+      label="Message to the Community manager"
+      placeholder="Ask the Community manager for something…"
       value={value}
       working={sent !== null}
       onValueChange={setValue}
@@ -107,7 +106,7 @@ function Demo({
       {sent === null ? (
         <EmptyConversation
           name="Community manager"
-          description="Cuida do Instagram da Lumi: posts, comentários e mensagens."
+          description="Takes care of Lumi's Instagram: posts, comments and messages."
           suggestions={SUGGESTIONS}
           accounts={accounts}
           loading={loading}
@@ -128,7 +127,7 @@ function Demo({
             {sent}
           </p>
           <p className="flex min-h-7 items-center px-2">
-            <ShineText>Trabalhando…</ShineText>
+            <ShineText>Working…</ShineText>
           </p>
           {composer}
         </div>
@@ -140,7 +139,7 @@ function Demo({
 const backgroundOf = (element: Element) =>
   getComputedStyle(element).backgroundColor
 
-/* Fora do `waitFor`: a sonda mexe no DOM, e o observador dele rodaria o teste de novo sem parar. */
+/* Outside `waitFor`: the probe changes the DOM, and its observer would run the test again endlessly. */
 function accentIn(canvasElement: HTMLElement) {
   const probe = document.createElement("span")
   probe.className = "bg-accent"
@@ -153,7 +152,7 @@ function accentIn(canvasElement: HTMLElement) {
 const TRANSPARENT = "rgba(0, 0, 0, 0)"
 
 const meta = {
-  title: "AI Chat/Estados/Conversa vazia",
+  title: "AI Chat/States/Empty conversation",
   component: EmptyConversation,
   tags: ["autodocs"],
   args: { name: "Community manager" },
@@ -162,9 +161,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* O agente se apresenta e oferece 4 começos com base nas contas conectadas; o foco começa no composer. */
+/* The agent introduces itself and offers 4 starting points based on the connected accounts; focus starts in the composer. */
 export const WithAccounts: Story = {
-  name: "Com contas conectadas",
+  name: "With connected accounts",
   render: () => <Demo />,
   play: async ({ canvas, canvasElement }) => {
     const heading = canvas.getByRole("heading", {
@@ -173,11 +172,13 @@ export const WithAccounts: Story = {
     })
     await waitFor(() => expect(heading).toBeVisible())
     await waitFor(() => expect(canvas.getByRole("textbox")).toHaveFocus())
-    const list = canvas.getByRole("list", { name: "Sugestões para começar" })
+    const list = canvas.getByRole("list", {
+      name: "Suggestions to get started",
+    })
     const buttons = Array.from(list.querySelectorAll("button"))
     await expect(buttons).toHaveLength(4)
     await expect(buttons[0]).toHaveAccessibleName(
-      /^Resumo da semana no Instagram\s*Alcance, salvamentos e top 3 posts$/,
+      /^Weekly Instagram summary\s*Reach, saves and top 3 posts$/,
     )
     await expect(buttons[0]).toHaveAccessibleDescription(SUGGESTIONS[0].prompt)
     await expect(buttons.map((b) => b.tabIndex)).toEqual([0, -1, -1, -1])
@@ -191,29 +192,29 @@ export const WithAccounts: Story = {
       getComputedStyle(list).gridTemplateColumns.split(" "),
     ).toHaveLength(2)
     await expect(
-      canvas.getByText(/Conectado: @lumicosmeticos no Instagram, Meta Ads/),
+      canvas.getByText(/Connected: @lumicosmetics on Instagram, Meta Ads/),
     ).toBeVisible()
-    const manage = canvas.getByRole("button", { name: "Gerenciar" })
+    const manage = canvas.getByRole("button", { name: "Manage" })
     await userEvent.click(manage)
     await expect(onManageAccounts).toHaveBeenCalled()
     manage.blur()
   },
 }
 
-/* Sem contas, a primeira sugestão conecta e as que pedem dados ficam travadas e não acendem no hover (celular, 360px). */
+/* Without accounts, the first suggestion connects and the ones that need data are locked and don't light up on hover (mobile, 360px). */
 export const NoAccounts: Story = {
-  name: "Sem contas (sugestões pedem conexão)",
+  name: "Without accounts (suggestions ask to connect)",
   render: () => <Demo width={360} accounts={[]} />,
   play: async ({ canvas, canvasElement }) => {
     const connect = canvas.getByRole("button", {
-      name: /^Conectar uma conta\s*Instagram, Facebook ou Meta Ads$/,
+      name: /^Connect an account\s*Instagram, Facebook or Meta Ads$/,
     })
     const locked = canvas.getByRole("button", {
-      name: /^Resumo da semana no Instagram\s*Precisa do Instagram$/,
+      name: /^Weekly Instagram summary\s*Needs Instagram$/,
     })
     await expect(locked).not.toHaveAccessibleDescription()
     await expect(locked).toHaveAttribute("aria-disabled", "true")
-    await expect(canvas.getAllByText("Precisa do Instagram")).toHaveLength(2)
+    await expect(canvas.getAllByText("Needs Instagram")).toHaveLength(2)
     await withHover(locked, async () => {
       await new Promise((resolve) => setTimeout(resolve, 200))
       await expect(backgroundOf(locked)).toBe(TRANSPARENT)
@@ -226,19 +227,17 @@ export const NoAccounts: Story = {
     await expect(onSuggestionSelect).not.toHaveBeenCalled()
     await userEvent.click(connect)
     await expect(onConnect).toHaveBeenCalledTimes(1)
-    await expect(
-      canvas.getByText(/Nenhuma conta conectada ainda/),
-    ).toBeVisible()
+    await expect(canvas.getByText(/No account connected yet/)).toBeVisible()
     connect.blur()
   },
 }
 
-/* Quatro linhas de 44px no lugar das sugestões, com o nome para o leitor de tela. */
+/* Four 44px rows in place of the suggestions, with the name for the screen reader. */
 export const Loading: Story = {
-  name: "Sugestões carregando",
+  name: "Suggestions loading",
   render: () => <Demo loading />,
   play: async ({ canvas }) => {
-    const status = canvas.getByRole("status", { name: "Carregando sugestões" })
+    const status = canvas.getByRole("status", { name: "Loading suggestions" })
     const bones = status.querySelectorAll("[data-slot=skeleton]")
     await expect(bones).toHaveLength(4)
     await expect(bones[0].getBoundingClientRect().height).toBe(44)
@@ -246,9 +245,9 @@ export const Loading: Story = {
   },
 }
 
-/* Enter preenche o composer com o pedido inteiro; de volta à grade, um Tab entra e as setas andam. */
+/* Enter fills the composer with the full request; back in the grid, one Tab enters it and the arrows move. */
 export const FocusedSuggestion: Story = {
-  name: "Foco numa sugestão",
+  name: "Focus on a suggestion",
   render: () => <Demo />,
   play: async ({ canvas }) => {
     const list = canvas.getByRole("list")
@@ -275,9 +274,9 @@ export const FocusedSuggestion: Story = {
   },
 }
 
-/* Com texto no composer, as sugestões apagam e a grade vira uma coluna no celular. */
+/* With text in the composer, the suggestions fade and the grid becomes one column on mobile. */
 export const Typing: Story = {
-  name: "Pessoa digitando (sugestões apagadas)",
+  name: "Person typing (suggestions faded)",
   render: () => <Demo width={360} />,
   play: async ({ canvas }) => {
     const list = canvas.getByRole("list")
@@ -285,32 +284,32 @@ export const Typing: Story = {
     await userEvent.click(input)
     await userEvent.type(
       input,
-      "Quero um post de Natal com foco em presente para mãe",
+      "I want a holiday post focused on gifts for moms",
     )
     await expect(list).toHaveAttribute("data-typing")
     await expect(onSuggestionSelect).not.toHaveBeenCalled()
     const title = canvas.getByText(SUGGESTIONS[0].title)
-    const muted = canvas.getByText(/^Cuida do Instagram da Lumi/)
+    const muted = canvas.getByText(/^Takes care of Lumi's Instagram/)
     await expect(getComputedStyle(title).color).toBe(
       getComputedStyle(muted).color,
     )
     await expect(
       getComputedStyle(list).gridTemplateColumns.split(" "),
     ).toHaveLength(1)
-    await expect(canvas.getByRole("button", { name: "Enviar" })).toBeEnabled()
+    await expect(canvas.getByRole("button", { name: "Send" })).toBeEnabled()
   },
 }
 
-/* Num painel mais alto que o conteúdo, a coluna fica no meio da altura. */
+/* In a panel taller than the content, the column sits in the middle of the height. */
 export const CenteredInTallPane: Story = {
-  name: "Centrada num painel alto",
+  name: "Centered in a tall panel",
   render: () => <Demo tall />,
   play: async ({ canvas }) => {
     const pane = canvas.getByTestId("pane").getBoundingClientRect()
     const column = canvas
       .getByRole("heading", { level: 1 })
       .closest("[data-slot=empty-conversation]")
-    if (!column) throw new Error("a conversa vazia não renderizou")
+    if (!column) throw new Error("the empty conversation did not render")
     const box = column.getBoundingClientRect()
     await expect(box.top - pane.top).toBeGreaterThan(40)
     await expect(
@@ -331,7 +330,7 @@ function FieldWithoutSelection() {
           <input
             ref={field}
             type="email"
-            aria-label="Mensagem para o Community manager"
+            aria-label="Message to the Community manager"
             value={value}
             onChange={(event) => setValue(event.target.value)}
             className="h-10 rounded-lg px-3 ring-1 ring-border"
@@ -345,9 +344,9 @@ function FieldWithoutSelection() {
   )
 }
 
-/* Num input sem seleção, como email ou number, a sugestão foca o campo sem lançar erro no quadro seguinte. */
+/* In an input without selection, such as email or number, the suggestion focuses the field without throwing on the next frame. */
 export const FieldWithoutTextSelection: Story = {
-  name: "Campo do composer sem seleção de texto",
+  name: "Composer field without text selection",
   render: () => <FieldWithoutSelection />,
   play: async ({ canvas }) => {
     const errors: unknown[] = []
@@ -355,10 +354,10 @@ export const FieldWithoutTextSelection: Story = {
     window.addEventListener("error", record)
     try {
       await userEvent.click(
-        canvas.getByRole("button", { name: /^Ideias de posts para o Natal/ }),
+        canvas.getByRole("button", { name: /^Holiday post ideas/ }),
       )
       const field = canvas.getByRole("textbox", {
-        name: "Mensagem para o Community manager",
+        name: "Message to the Community manager",
       })
       await waitFor(() => expect(field).toHaveFocus())
       await new Promise((resolve) => requestAnimationFrame(resolve))
@@ -369,9 +368,9 @@ export const FieldWithoutTextSelection: Story = {
   },
 }
 
-/* ⌘ Enter numa sugestão envia: o vazio some, a conversa começa e o foco fica no composer. */
+/* ⌘ Enter on a suggestion sends it: the empty state leaves, the conversation starts and focus stays in the composer. */
 export const GoneAfterFirstMessage: Story = {
-  name: "Some depois da primeira mensagem",
+  name: "Disappears after the first message",
   render: () => <Demo width={360} />,
   play: async ({ canvas }) => {
     const [, comments] = canvas.getByRole("list").querySelectorAll("button")
@@ -380,7 +379,7 @@ export const GoneAfterFirstMessage: Story = {
     await expect(onSuggestionSend).toHaveBeenCalledWith(SUGGESTIONS[1])
     await expect(canvas.queryByRole("heading")).toBeNull()
     await expect(canvas.getByText(SUGGESTIONS[1].prompt)).toBeVisible()
-    await expect(canvas.getByRole("button", { name: "Parar" })).toBeVisible()
+    await expect(canvas.getByRole("button", { name: "Stop" })).toBeVisible()
     await waitFor(() => expect(canvas.getByRole("textbox")).toHaveFocus())
   },
 }

@@ -37,26 +37,26 @@ function statusActions(item: ReplyItem): ActionDef[] {
   const direct = item.platform.directLabel
   if (item.status === "failed")
     return [
-      { action: "retry", label: "Tentar de novo", icon: IconRefresh },
+      { action: "retry", label: "Try again", icon: IconRefresh },
       ...(direct ? [{ action: "direct", label: direct } as const] : []),
-      { action: "discard", label: "Descartar" },
+      { action: "discard", label: "Discard" },
     ]
   if (item.reply === undefined)
     return [
       {
         action: "forward",
-        label: "Encaminhar ao atendimento",
+        label: "Hand over to support",
         icon: IconHeadset,
       },
-      { action: "edit", label: "Escrever resposta", icon: IconPencil },
-      { action: "skip", label: "Pular" },
+      { action: "edit", label: "Write a reply", icon: IconPencil },
+      { action: "skip", label: "Skip" },
     ]
   return [
-    { action: "send", label: "Enviar", icon: IconSend },
-    { action: "edit", label: "Editar", icon: IconPencil },
-    { action: "skip", label: "Pular" },
-    { action: "hide", label: "Ocultar" },
-    { action: "forward", label: "Encaminhar ao atendimento" },
+    { action: "send", label: "Send", icon: IconSend },
+    { action: "edit", label: "Edit", icon: IconPencil },
+    { action: "skip", label: "Skip" },
+    { action: "hide", label: "Hide" },
+    { action: "forward", label: "Hand over to support" },
   ]
 }
 
@@ -83,8 +83,8 @@ function ReplyEditor({ item, onSave, onCancel }: EditorProps) {
         ref={ref}
         value={draft}
         onValueChange={setDraft}
-        aria-label={`${writing ? "Escrever" : "Editar"} resposta para ${item.author}`}
-        placeholder={writing ? "Escreva sua resposta…" : undefined}
+        aria-label={`${writing ? "Write" : "Edit"} reply to ${item.author}`}
+        placeholder={writing ? "Write your answer…" : undefined}
         autoResize
         className="min-h-16 resize-none rounded-[10px] bg-background leading-5 md:text-sm"
         onKeyDown={(event) => {
@@ -101,10 +101,10 @@ function ReplyEditor({ item, onSave, onCancel }: EditorProps) {
           focusableWhenDisabled={false}
           onClick={() => onSave(draft.trim())}
         >
-          Salvar
+          Save
         </RequestButton>
         <RequestButton look="ghost" onClick={onCancel}>
-          Cancelar
+          Cancel
         </RequestButton>
       </div>
     </div>
@@ -136,7 +136,7 @@ function ItemHeader({ item, now }: { item: ReplyItem; now?: DateInput }) {
       </span>
       {item.reply === undefined && (
         <span className={cn(tag, "text-status-warning-text")}>
-          Precisa de humano
+          Needs a person
         </span>
       )}
     </div>
@@ -159,7 +159,7 @@ type ItemProps = {
   }
 }
 
-/* Um comentário com a resposta sugerida; o status troca as ações pela linha do que aconteceu. */
+/* A comment with its suggested reply; the status replaces the actions with a line about what happened. */
 function PendingRequest({ item, editing, view, handlers }: ItemProps) {
   const status = statusOf(item)
   const open = status === "suggested" || status === "failed"
@@ -173,7 +173,7 @@ function PendingRequest({ item, editing, view, handlers }: ItemProps) {
   return (
     <article
       ref={(node) => handlers.register(item.id, node)}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: o item é a parada do teclado da fila (J, K, E, S e Enter), como num feed
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: the item is the queue's keyboard stop (J, K, E, S and Enter), as in a feed
       tabIndex={0}
       aria-label={itemLabel(item)}
       data-slot="pending-request"

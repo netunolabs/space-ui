@@ -20,7 +20,7 @@ import {
 } from "./chat-format"
 import { useHydrated } from "./chat-hooks"
 
-/* O relógio de quem mostra tempo correndo; desligado, não agenda nada. */
+/* The clock for whoever shows running time; when off, it schedules nothing. */
 function useNow(intervalMs: number, enabled = true) {
   const [now, setNow] = React.useState(() => Date.now())
   React.useEffect(() => {
@@ -40,7 +40,7 @@ type ChatTimeProps = Omit<
 > & {
   date: DateInput
   format?: ChatTimeFormat
-  /** Referência do `relative`. Sem ela, o texto se atualiza a cada minuto. */
+  /** Reference for `relative`. Without it, the text updates every minute. */
   now?: DateInput
   timeZone?: string
 }
@@ -51,7 +51,7 @@ const formats = {
   "day-time": formatDayTime,
 } as const
 
-/* Uma data inválida não derruba a lista: o horário some. O relativo sem `now` só aparece no cliente. */
+/* An invalid date doesn't break the list: the time disappears. Relative without `now` only shows on the client. */
 function ChatTime({
   date,
   format = "time",
@@ -90,13 +90,13 @@ type DurationProps = Omit<
   "children" | "dateTime"
 > & {
   seconds: number
-  /** Abaixo disso não mostra nada, como o "1 s" que a linha de trabalho esconde. */
+  /** Below this it shows nothing, like the "1 s" that the work row hides. */
   min?: number
-  /** `clock` é o relógio de mídia ("0:42"). */
+  /** `clock` is the media clock ("0:42"). */
   format?: "short" | "clock"
 }
 
-/* O leitor de tela ouve a palavra inteira ("7 segundos"); a tela mostra "7 s". */
+/* The screen reader hears the whole word ("7 seconds"); the screen shows "7 s". */
 function Duration({
   seconds,
   min = 0,
@@ -124,7 +124,7 @@ function Duration({
 
 type ElapsedTimeProps = Omit<DurationProps, "seconds" | "ref"> & {
   startedAt: DateInput
-  /** Relógio injetado (story, teste). Sem ele, conta a cada segundo enquanto está à vista. */
+  /** Injected clock (story, test). Without it, it counts every second while in view. */
   now?: DateInput
 }
 

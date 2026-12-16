@@ -1,4 +1,4 @@
-// Com os dados do site bloqueados, o navegador lança só de ler o localStorage: a doc segue com o valor padrão.
+// With site data blocked, the browser throws just on reading localStorage: the docs go on with the default value.
 export function readStored(key: string): string | null {
   try {
     return localStorage.getItem(key)

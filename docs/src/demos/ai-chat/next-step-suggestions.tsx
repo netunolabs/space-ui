@@ -8,12 +8,12 @@ import { NextStepSuggestions } from "@/components/ui/ai-chat/next-step-suggestio
 import { UserMessage } from "@/components/ui/ai-chat/user-message"
 
 const done =
-  "Pronto: as 3 legendas estão no rascunho do carrossel, e a capa já está no tamanho do feed."
+  "Done: the 3 captions are in the carousel draft, and the cover is already the right size for the feed."
 
 const suggestions = [
-  "Gerar 3 variações da imagem",
-  "Agendar para sexta às 18h",
-  "Ver o resultado por público",
+  "Generate 3 variations of the image",
+  "Schedule for Friday at 18:00",
+  "See the result by audience",
 ]
 
 export default function NextStepSuggestionsDemo() {

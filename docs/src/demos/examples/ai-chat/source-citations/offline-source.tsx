@@ -8,28 +8,28 @@ import {
 
 const research: CitationSource[] = [
   {
-    site: "mercado.example.com",
-    title: "Como o brasileiro comprou no Natal de 2025",
+    site: "market.example.com",
+    title: "How Brazilians shopped for the 2025 holidays",
     date: "2026-01-14",
-    href: "https://mercado.example.com/natal-2025",
+    href: "https://market.example.com/holidays-2025",
     offline: true,
     readAt: "2026-11-28",
     excerpt: (
       <>
-        <mark>Metade das compras de Natal começou numa rede social</mark>, quase
-        sempre num vídeo curto.
+        <mark>Half of holiday purchases started on a social network</mark>,
+        almost always in a short video.
       </>
     ),
   },
   {
-    site: "pesquisa.example.com",
-    title: "O que pesa na decisão de compra on-line",
+    site: "research.example.com",
+    title: "What weighs in on an online purchase",
     date: "2026-10-02",
-    href: "https://pesquisa.example.com/",
+    href: "https://research.example.com/",
     excerpt: (
       <>
-        Para 64% das pessoas, <mark>o frete grátis é o fator decisivo</mark> na
-        compra de presentes.
+        For 64% of people, <mark>free shipping is the deciding factor</mark>{" "}
+        when buying gifts.
       </>
     ),
   },
@@ -39,14 +39,14 @@ export default function SourceCitationsOfflineSource() {
   return (
     <Citations sources={research}>
       <AgentMessage
-        agentName="Pesquisa de pauta"
+        agentName="Topic research"
         className="w-full max-w-xl"
         sources={<CitationList defaultOpen className="m-0" />}
       >
         <p>
-          Metade das compras de Natal do ano passado começou numa rede social
-          <CitationMarker number={1} />, e o frete grátis ainda é o que mais
-          pesa na decisão
+          Half of last year's holiday purchases started on a social network
+          <CitationMarker number={1} />, and free shipping is still what weighs
+          most in the decision
           <CitationMarker number={2} />.
         </p>
       </AgentMessage>

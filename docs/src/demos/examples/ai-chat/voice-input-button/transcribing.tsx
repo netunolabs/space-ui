@@ -10,9 +10,9 @@ import {
 } from "@/components/ui/ai-chat/voice-recorder"
 
 const dictated =
-  "Agenda o carrossel do Kit Natal para quinta às 19h e me avisa quando publicar."
+  "Schedule the Holiday Kit carousel for Thursday at 19:00 and let me know when it's published."
 
-/* No app, os níveis vêm do microfone pelo Web Audio; aqui, uma onda calculada a cada décimo de segundo. */
+/* In the app, levels come from the microphone through Web Audio; here, a wave computed every tenth of a second. */
 const waveAt = (tenth: number) =>
   0.45 + 0.3 * Math.sin(tenth / 2) + 0.2 * Math.cos(tenth / 7)
 
@@ -30,7 +30,7 @@ export default function VoiceInputTranscribing() {
   const [state, setState] = useState<RecordingState | null>(null)
   const [tenths, setTenths] = useState(0)
   const take = useRef(0)
-  /* A transcrição volta depois de um await: o ref lê o rascunho de agora, não o do clique. */
+  /* The transcription comes back after an await: the ref reads the current draft, not the one at click time. */
   const latestDraft = useRef("")
 
   const changeDraft = (next: string) => {
@@ -76,9 +76,9 @@ export default function VoiceInputTranscribing() {
     <div className="flex w-full max-w-xl flex-col gap-3">
       {sent && <UserMessage text={sent} />}
       <Composer
-        label="Mensagem para Social media"
+        label="Message to Social media"
         shortcut={null}
-        placeholder="Peça algo ou dite pelo microfone"
+        placeholder="Ask for something or dictate with the microphone"
         value={draft}
         onValueChange={changeDraft}
         onSubmit={send}

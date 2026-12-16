@@ -32,7 +32,7 @@ import { IconAction, type IconActionProps } from "./icon-action"
 
 type MessageSide = "start" | "end"
 
-/* Sem hover (toque), a barra fica sempre à vista e com alvos maiores; `touch` decide à mão. */
+/* Without hover (touch), the bar is always in view with larger targets; `touch` decides by hand. */
 function useTouch(forced?: boolean) {
   const hoverless = useMediaQuery("(hover: none)")
   return forced ?? hoverless
@@ -40,7 +40,7 @@ function useTouch(forced?: boolean) {
 
 type TimeOptions = { now?: DateInput; timeZone?: string }
 
-/* Sem `now`, saber se é hoje lê o relógio: a hora espera a hidratação, senão o HTML diverge na virada do dia. */
+/* Without `now`, knowing if it's today reads the clock: the time waits for hydration, or the HTML would differ at midnight. */
 function useKnowsToday(now?: DateInput) {
   const hydrated = useHydrated()
   return now !== undefined || hydrated
@@ -50,10 +50,10 @@ function isToday(date: DateInput, { now = Date.now(), timeZone }: TimeOptions) {
   return calendarDayDiff(date, now, timeZone) === 0
 }
 
-/* "Hoje, 14:32" no rodapé do menu; outro dia, "qua, 9 dez, 14:32". */
+/* "Today, 14:32" at the foot of the menu; another day, "Wed, Dec 9, 14:32". */
 function dayLabel(date: DateInput, options: TimeOptions) {
   return isToday(date, options)
-    ? `Hoje, ${formatTime(date, options)}`
+    ? `Today, ${formatTime(date, options)}`
     : formatDayTime(date, options)
 }
 
@@ -61,11 +61,11 @@ const MessageSideContext = React.createContext<MessageSide>("start")
 
 type MessageActionsProps = React.ComponentProps<"div"> &
   TimeOptions & {
-    /** `end` na mensagem da pessoa (à direita, hora primeiro); `start` na do agente (hora no fim). */
+    /** `end` on the person's message (on the right, time first); `start` on the agent's (time at the end). */
     side?: MessageSide
-    /** `hover` aparece no hover ou no foco da mensagem; `always` fica à vista, como na última resposta. */
+    /** `hover` shows on hover or focus of the message; `always` stays in view, as on the last reply. */
     reveal?: "hover" | "always"
-    /** Alvos de 40px e barra sempre à vista. Sem valor, segue o `(hover: none)` do aparelho. */
+    /** 40px targets and a bar always in view. With no value, it follows the device's `(hover: none)`. */
     touch?: boolean
     time?: DateInput
   }
@@ -78,11 +78,11 @@ const touchTargets = cn(
   "data-touch:[&_[data-slot=version-switcher]_[data-slot=icon-action]]:w-7 data-touch:[&_[data-slot=version-switcher]_[data-slot=icon-action]>*]:size-3.5",
 )
 
-/* No toque, com versões numa coluna estreita, a hora sai da barra: ela continua no rodapé do "Mais". */
+/* On touch, with versions in a narrow column, the time leaves the bar: it stays at the foot of "More". */
 const crowdedTime =
   "data-touch:has-data-[slot=version-switcher]:@max-[25rem]:[&>time]:hidden"
 
-/* A faixa tem altura fixa embaixo de cada mensagem: aparecer não empurra a conversa. */
+/* The strip has a fixed height below each message: appearing doesn't push the conversation. */
 function MessageActions({
   side = "start",
   reveal = "hover",
@@ -142,7 +142,7 @@ type MessageActionProps = Omit<
   | "closeOnPress"
 >
 
-/* O IconAction da barra: 24px, dica embaixo e alinhada à borda do lado da barra. */
+/* The bar's IconAction: 24px, tooltip below and aligned to the edge on the bar's side. */
 function MessageAction({
   side = "bottom",
   align,
@@ -154,48 +154,48 @@ function MessageAction({
   )
 }
 
-/* Sem nenhum item, o botão "Mais ações" não aparece: a hora sozinha não faz um menu. */
+/* With no items, the "More actions" button doesn't show: the time alone doesn't make a menu. */
 type MessageMoreMenuProps = TimeOptions & {
-  /** Com valor, mostra "Copiar link da mensagem". */
+  /** When set, shows "Copy message link". */
   link?: string
-  /** Com valor, mostra "Citar na conversa": o app põe a citação no composer. */
+  /** When set, shows "Quote in the conversation": the app puts the quote in the composer. */
   onQuote?: () => void
-  /** Com valor, mostra "Copiar como texto simples". */
+  /** When set, shows "Copy as plain text". */
   plainText?: string | (() => string)
-  /** A hora da mensagem, no rodapé do menu. */
+  /** The message time, at the foot of the menu. */
   time?: DateInput
   side?: MessageSide
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** Itens a mais, entre os de cópia e o rodapé. */
+  /** Extra items, between the copy ones and the footer. */
   children?: React.ReactNode
 }
 
-/* A cópia pelo menu confirma num toast: o menu fecha e o botão não tem onde mostrar o check. */
+/* Copying from the menu confirms in a toast: the menu closes and the button has nowhere to show the check. */
 async function copyFromMenu(text: string, done: string) {
   try {
     await navigator.clipboard.writeText(text)
     toast(done)
   } catch {
-    toast.error("Não deu para copiar")
+    toast.error("Couldn't copy")
   }
 }
 
 type MessageMenuCopyItemProps = {
-  /** O texto copiado, ou uma função que o lê na hora da escolha. */
+  /** The copied text, or a function that reads it when chosen. */
   text: string | (() => string)
   icon: Icon
-  /** O toast de confirmação, como "Copiado com as fontes". */
+  /** The confirmation toast, such as "Copied with the sources". */
   done?: string
   children: React.ReactNode
 }
 
-/* Um item de cópia do "Mais", para os extras do app (como "Copiar com fontes"). */
+/* A copy item for "More", for the app's extras (such as "Copy with sources"). */
 function MessageMenuCopyItem({
   text,
   icon: Glyph,
-  done = "Copiado",
+  done = "Copied",
   children,
 }: MessageMenuCopyItemProps) {
   return (
@@ -232,8 +232,8 @@ function MessageMoreMenu({
       <MenuTrigger
         render={
           <MessageAction
-            label="Mais ações"
-            tooltip="Mais"
+            label="More actions"
+            tooltip="More"
             align={side}
             icon={IconDots}
             className="aria-expanded:bg-accent aria-expanded:text-foreground"
@@ -248,9 +248,9 @@ function MessageMoreMenu({
           <MessageMenuCopyItem
             text={link}
             icon={IconLink}
-            done="Link da mensagem copiado"
+            done="Message link copied"
           >
-            Copiar link da mensagem
+            Copy message link
           </MessageMenuCopyItem>
         )}
         {onQuote && (
@@ -258,12 +258,12 @@ function MessageMoreMenu({
             <MenuItemIcon>
               <IconQuote stroke={1.75} />
             </MenuItemIcon>
-            Citar na conversa
+            Quote in the conversation
           </MenuItem>
         )}
         {plainText !== undefined && (
           <MessageMenuCopyItem text={plainText} icon={IconClipboardText}>
-            Copiar como texto simples
+            Copy as plain text
           </MessageMenuCopyItem>
         )}
         {children}

@@ -16,17 +16,18 @@ export default function ToastExportReport() {
   const exportReport = () => {
     reportNotices.promise(buildSheet, {
       loading: {
-        title: "Exportando o relatório de novembro…",
-        description: "Leva alguns segundos. Pode seguir na conversa.",
+        title: "Exporting the November report…",
+        description:
+          "It takes a few seconds. You can carry on with the conversation.",
       },
       success: (rows) => ({
-        title: "Relatório exportado",
-        description: `${formatCount(rows, "linha", "linhas")} · Kit Natal, 1 a 30 nov`,
+        title: "Report exported",
+        description: `${formatCount(rows, "row", "rows")} · Holiday Kit, Nov 1 – 30`,
       }),
       error: {
-        title: "Não deu para exportar o relatório",
-        description: "O Meta Ads não respondeu. Nada se perdeu.",
-        action: { label: "Tentar de novo", onAction: exportReport },
+        title: "The report couldn't be exported",
+        description: "Meta Ads didn't respond. Nothing was lost.",
+        action: { label: "Try again", onAction: exportReport },
       },
     })
   }
@@ -34,14 +35,14 @@ export default function ToastExportReport() {
   return (
     <div className="flex w-full max-w-xl items-center gap-3 rounded-xl bg-background py-2.5 pr-2.5 pl-4 ring-1 ring-border">
       <div className="grid min-w-0 flex-1">
-        <p className="truncate text-sm font-medium">Desempenho de novembro</p>
+        <p className="truncate text-sm font-medium">November performance</p>
         <p className="truncate text-xs text-muted-foreground">
-          Meta Ads e Instagram · 30 dias
+          Meta Ads and Instagram · 30 days
         </p>
       </div>
       <Button variant="raised" size="compact" onClick={exportReport}>
         <IconFileSpreadsheet aria-hidden="true" />
-        Exportar planilha
+        Export spreadsheet
       </Button>
       <QuickNotices toaster={reportNotices} />
     </div>

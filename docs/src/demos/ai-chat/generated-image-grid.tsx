@@ -10,22 +10,22 @@ const images: GeneratedImage[] = [
   {
     id: "1",
     src: "/scenery/zoroaster-peak.jpg",
-    alt: "Cânion em tons quentes, com um rio ao fundo",
+    alt: "Canyon in warm tones, with a river in the background",
   },
   {
     id: "2",
     src: "/scenery/kanab-canyon.jpg",
-    alt: "Cânion com torres de pedra na névoa e um riacho entre as rochas",
+    alt: "Canyon with stone towers in the mist and a stream between the rocks",
   },
   {
     id: "3",
     src: "/scenery/natural-arch.jpg",
-    alt: "Arco de rocha à beira de um mar azul",
+    alt: "Rock arch beside a blue sea",
   },
   {
     id: "4",
     src: "/scenery/pink-terraces.jpg",
-    alt: "Terraços rosados com vapor descendo até um lago entre montanhas",
+    alt: "Pink terraces with steam stepping down to a lake between mountains",
   },
 ]
 
@@ -34,7 +34,7 @@ function downloadImage(id: string) {
   if (!image?.src) return
   const link = document.createElement("a")
   link.href = image.src
-  link.download = `kit-natal-${id}.jpg`
+  link.download = `holiday-kit-${id}.jpg`
   link.click()
 }
 
@@ -46,7 +46,7 @@ export default function GeneratedImageGridDemo() {
       <GeneratedImages
         images={images}
         ratio="4:5"
-        prompt="Kit Natal sobre mesa de madeira, luz de fim de tarde"
+        prompt="Holiday Kit on a wooden table, late afternoon light"
         credits={{ used: 4, left: 36 }}
         defaultSelected={["2", "4"]}
         onUse={setInCarousel}
@@ -54,7 +54,7 @@ export default function GeneratedImageGridDemo() {
       />
       <p role="status" className="text-[13px] text-muted-foreground">
         {inCarousel.length > 0 &&
-          `${formatCount(inCarousel.length, "imagem foi", "imagens foram")} para o post do Kit Natal.`}
+          `${formatCount(inCarousel.length, "image went", "images went")} to the Holiday Kit post.`}
       </p>
     </div>
   )

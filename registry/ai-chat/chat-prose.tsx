@@ -7,8 +7,8 @@ import * as React from "react"
 import { isExternalHref, safeHref } from "./chat-format"
 import { useMergedRef, useOverflow } from "./chat-hooks"
 
-/* Só os elementos crus do markdown: quem tem `data-slot` (um componente do kit) e o que está
-   dentro dele ficam de fora. h5 e h6 ficam como h4. */
+/* Only raw markdown elements: anything with `data-slot` (a kit component) and what is
+   inside it stay out. h5 and h6 look like h4. */
 const prose = cn(
   "min-w-0 text-sm leading-[22px] font-normal break-words text-foreground",
   "[&>:first-child]:mt-0 [&>:last-child]:mb-0",
@@ -39,7 +39,7 @@ const prose = cn(
   "[&_[data-variant=framed]_th:where(:not([data-slot],&_[data-slot]_*))]:border-t-0 [&_[data-variant=framed]_th:where(:not([data-slot],&_[data-slot]_*))]:text-muted-foreground",
 )
 
-/* O link de texto fora da prosa, num <a> ou num <button>: o sublinhado discreto acende no hover, e o foco ganha anel. */
+/* The text link outside prose, on an <a> or a <button>: the quiet underline lights up on hover, and focus gets a ring. */
 const textLink =
   "rounded-sm text-foreground underline decoration-input underline-offset-3 outline-none hover:decoration-current focus-visible:ring-[3px] focus-visible:ring-ring"
 
@@ -49,16 +49,16 @@ function ChatProse({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/* `node` é o que o react-markdown passa aos `components`: não vai para o DOM. */
+/* `node` is what react-markdown passes to `components`: it doesn't go to the DOM. */
 type MarkdownNode = { node?: unknown }
 
 type ChatProseLinkProps = React.ComponentProps<"a"> &
   MarkdownNode & {
-    /** Por padrão, todo link http(s) para outro site, inclusive o `//host`, abre numa aba nova com o ícone. */
+    /** By default, every http(s) link to another site, including `//host`, opens in a new tab with the icon. */
     external?: boolean
   }
 
-/* O href do modelo passa pelo safeHref (o inseguro vira texto, sem sublinhado), e o spread vem antes para ninguém trocar o `rel`. */
+/* The model's href goes through safeHref (an unsafe one becomes plain text), and the spread comes first so nobody replaces `rel`. */
 function ChatProseLink({
   href,
   external,
@@ -88,24 +88,24 @@ function ChatProseLink({
         stroke={1.75}
         className="ml-0.5 inline-block size-3 align-[-1px] text-icon"
       />
-      <span className="sr-only"> (abre numa aba nova)</span>
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )
 }
 
 type ChatProseTableProps = React.ComponentProps<"table"> &
   MarkdownNode & {
-    /** Nome da região quando a tabela rola: "Tabela: posts da semana". */
+    /** Name of the region when the table scrolls: "Table: posts of the week". */
     label?: string
-    /** Células sem quebra. Fica na coluna enquanto cabe; senão cresce centrada até 1000px, se a coluna der `--chat-breakout`. */
+    /** Cells don't wrap. Stays in the column while it fits; then grows centered up to 1000px, if the column sets `--chat-breakout`. */
     wide?: boolean
-    /** `framed`: moldura arredondada, só as divisórias entre linhas, 13px e largura total. */
+    /** `framed`: rounded frame, only the dividers between rows, 13px and full width. */
     variant?: "grid" | "framed"
   }
 
-/* Só vira região com foco quando rola: uma tabela que cabe não ganha parada de Tab. */
+/* Only becomes a focusable region when it scrolls: a table that fits gets no Tab stop. */
 function ChatProseTable({
-  label = "Tabela",
+  label = "Table",
   wide,
   variant = "grid",
   className,
@@ -144,13 +144,13 @@ function ChatProseTable({
 
 type ChatProsePreProps = React.ComponentProps<"pre"> &
   MarkdownNode & {
-    /** Nome da região quando o bloco rola. */
+    /** Name of the region when the block scrolls. */
     label?: string
   }
 
-/* O `pre` do markdown: como a tabela, só vira região com foco quando a linha longa rola. */
+/* The markdown `pre`: like the table, it only becomes a focusable region when a long line scrolls. */
 function ChatProsePre({
-  label = "Código",
+  label = "Code",
   className,
   node: _node,
   ref,

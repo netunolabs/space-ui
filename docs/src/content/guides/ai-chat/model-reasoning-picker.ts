@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "loading-and-error",
       title: "Loading and failing to load",
       description:
-        '`status` follows your request for the list. While it is `"loading"`, `valueLabel` keeps the current model\'s name on the trigger. Here the first request fails: the trigger turns red, and "Tentar de novo" inside calls `onRetry`.',
+        '`status` follows your request for the list. While it is `"loading"`, `valueLabel` keeps the current model\'s name on the trigger. Here the first request fails: the trigger turns red, and "Try again" inside calls `onRetry`.',
     },
     {
       id: "search-and-plan",
@@ -25,7 +25,7 @@ export const guide: Guide = {
     {
       component: "ModelPicker",
       description:
-        'A trigger that reads "Opus 5.5 · Médio" and opens the list of models with the reasoning effort under it. Picking a model closes it; changing the effort does not.',
+        'A trigger that reads "Opus 5.5 · Medium" and opens the list of models with the reasoning effort under it. Picking a model closes it; changing the effort does not.',
       props: [
         {
           name: "models",
@@ -39,7 +39,7 @@ export const guide: Guide = {
           type: "ModelOption[]",
           default: "[]",
           description:
-            'Older or comparison models, in a "Mais modelos" list that opens to the side.',
+            'Older or comparison models, in a "More models" list that opens to the side.',
         },
         {
           name: "value",
@@ -60,18 +60,18 @@ export const guide: Guide = {
           name: "valueLabel",
           type: "string",
           description:
-            'The current model\'s name while `models` has not arrived. Without it, the trigger reads "Modelo".',
+            'The current model\'s name while `models` has not arrived. Without it, the trigger reads "Model".',
         },
         {
           name: "effort",
           type: '"fast" | "medium" | "deep"',
           description: "The reasoning effort, controlled.",
           values: [
-            { name: "fast", description: "Rápido: short answers and triage." },
-            { name: "medium", description: "Médio: the default." },
+            { name: "fast", description: "Fast: short answers and triage." },
+            { name: "medium", description: "Medium: the default." },
             {
               name: "deep",
-              description: "Profundo: plans, reports and long texts.",
+              description: "Deep: plans, reports and long texts.",
             },
           ],
         },
@@ -102,7 +102,7 @@ export const guide: Guide = {
             {
               name: "error",
               description:
-                'The trigger reads "Modelos indisponíveis" in red, and the panel offers `onRetry` and `errorDetails`.',
+                'The trigger reads "Models unavailable" in red, and the panel offers `onRetry` and `errorDetails`.',
             },
           ],
         },
@@ -110,13 +110,13 @@ export const guide: Guide = {
           name: "errorDetails",
           type: "ReactNode",
           description:
-            'What went wrong, folded under "Detalhes" in the error panel.',
+            'What went wrong, folded under "Details" in the error panel.',
         },
         {
           name: "onRetry",
           type: "() => void",
           description:
-            'Adds "Tentar de novo" to the error panel. The focus follows the retry: the panel while loading, then the current model or a new "Tentar de novo".',
+            'Adds "Try again" to the error panel. The focus follows the retry: the panel while loading, then the current model or a new "Try again".',
         },
         {
           name: "open",
@@ -164,7 +164,7 @@ export const guide: Guide = {
             {
               name: "sheet",
               description:
-                'From the bottom of the screen, with "Modelo" as its title and 44px rows.',
+                'From the bottom of the screen, with "Model" as its title and 44px rows.',
             },
             {
               name: "auto",
@@ -206,19 +206,19 @@ export const guide: Guide = {
           name: "disabledReason",
           type: "string",
           description:
-            'Blocks the model and says why in its tooltip, such as "Disponível no plano Pro".',
+            'Blocks the model and says why in its tooltip, such as "Available on the Pro plan".',
         },
       ],
     },
   ],
   accessibility: [
-    'The trigger is a button named with the model and the effort: "Modelo e raciocínio: Opus 5.5, médio", or "modelos indisponíveis" after an error.',
+    'The trigger is a button named with the model and the effort: "Model and reasoning: Opus 5.5, medium", or "models unavailable" after an error.',
     "← and → on the closed trigger change the effort without opening. Each pick and effort change is said in a polite live region.",
-    'The panel is a dialog named "Modelo e raciocínio". It opens with the focus on the current model, or on the search field when there is one; the arrows move through the "Modelo" listbox and Enter picks. The effort is a radio group, "Raciocínio".',
+    'The panel is a dialog named "Model and reasoning". It opens with the focus on the current model, or on the search field when there is one; the arrows move through the "Model" listbox and Enter picks. The effort is a radio group, "Reasoning".',
     "Escape closes the panel and gives the focus back to the trigger.",
     "A model with `disabledReason` stays in the list at 50% opacity and the arrows skip it. Its option carries the reason for screen readers, and pointing at it shows the reason.",
-    'The search field, "Buscar modelo", says how many models it found; Enter picks the first one without sending the composer\'s draft, and ↓ moves into the list.',
-    'While loading, the list is a status named "Carregando modelos". `readOnly` renders plain text, out of the Tab order.',
-    'After "Tentar de novo", the focus waits on the panel while the list loads, then moves to the current model; if the request fails again, it goes back to "Tentar de novo". If the person already moved on, to the reasoning control or out of the panel, the focus stays there.',
+    'The search field, "Search models", says how many models it found; Enter picks the first one without sending the composer\'s draft, and ↓ moves into the list.',
+    'While loading, the list is a status named "Loading models". `readOnly` renders plain text, out of the Tab order.',
+    'After "Try again", the focus waits on the panel while the list loads, then moves to the current model; if the request fails again, it goes back to "Try again". If the person already moved on, to the reasoning control or out of the panel, the focus stays there.',
   ],
 }

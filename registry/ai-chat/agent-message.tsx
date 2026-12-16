@@ -24,32 +24,32 @@ import {
 } from "./message-versions"
 
 type AgentMessageProps = Omit<React.ComponentProps<"article">, "children"> & {
-  /** Quem responde: vira o título "Mídia paga disse" para o leitor de tela. */
+  /** Who answers: becomes the heading "Paid media said" for screen readers. */
   agentName: string
-  /** O nível desse título na hierarquia da página do app; padrão 4. */
+  /** The level of that heading in the app page's hierarchy; defaults to 4. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
   hue?: AgentHue
-  /** Mostra avatar, nome e hora acima do texto: quem fala mudou depois de uma delegação. */
+  /** Shows the avatar, name and time above the text: the speaker changed after a delegation. */
   showSpeaker?: boolean
   time?: DateInput
   timeZone?: string
-  /** A resposta ainda está chegando: `aria-busy` e a barra reservada, vazia. Outra versão é `dimmed` com `versions.generating`. */
+  /** The reply is still arriving: `aria-busy` and the bar reserved, empty. Another version is `dimmed` with `versions.generating`. */
   streaming?: boolean
-  /** Esmaecida a 60% (o mínimo que passa no contraste AA): a versão antiga ou o que vem depois de uma edição. */
+  /** Dimmed to 60% (the minimum that passes AA contrast): the old version or what comes after an edit. */
   dimmed?: boolean
-  /** Recolhe em 15 linhas com "Mostrar mais", como uma mensagem longa. */
+  /** Folds at 15 lines with "Show more", like a long message. */
   collapsible?: boolean
-  /** O texto da resposta (markdown já renderizado) e os blocos ricos no meio dele. */
+  /** The reply text (markdown already rendered) and the rich blocks inside it. */
   children: React.ReactNode
-  /** As fontes, entre o texto e a barra. */
+  /** The sources, between the text and the bar. */
   sources?: React.ReactNode
-  /** A barra de ações, como `<AgentMessageActions />`. Sem ela, nada fica reservado (dentro de um turno). */
+  /** The action bar, such as `<AgentMessageActions />`. Without it, nothing is reserved (inside a turn). */
   actions?: React.ReactNode
 }
 
 type HeadingTag = `h${NonNullable<AgentMessageProps["headingLevel"]>}`
 
-/* A hora fica fora do título: o leitor de tela ouve só "Revisor de textos disse". */
+/* The time stays out of the heading: screen readers hear only "Copy editor said". */
 function Speaker({
   agentName,
   heading: Heading,
@@ -67,18 +67,18 @@ function Speaker({
       <AgentAvatar hue={hue} size={14} />
       <Heading className="font-medium text-foreground">
         {agentName}
-        <span className="sr-only"> disse</span>
+        <span className="sr-only"> said</span>
       </Heading>
       {time !== undefined && <ChatTime date={time} timeZone={timeZone} />}
     </div>
   )
 }
 
-/* O que o copyCleanText (mention-pill) deixa fora do texto puro, mais os ícones; a menção já virou texto. */
+/* What copyCleanText (mention-pill) leaves out of the plain text, plus the icons; the mention is already text. */
 const IGNORED =
   "[data-clipboard-ignore], .sr-only, [hidden], button, [role=toolbar], svg"
 
-/* O link, o negrito e o código em volta de uma seleção que cabe dentro deles, como na cópia nativa. */
+/* The link, bold and code around a selection that fits inside them, as in a native copy. */
 const INLINE = "a, strong, b, em, i, code, s, del"
 
 function selectionHtml(range: Range) {
@@ -99,7 +99,7 @@ function selectionHtml(range: Range) {
   return box.innerHTML
 }
 
-/* O copyCleanText grava só o texto puro: sem o HTML ao lado, colar num editor rico perderia links, negrito e listas. */
+/* copyCleanText writes only the plain text: without the HTML beside it, pasting into a rich editor would lose links, bold and lists. */
 function copyAnswer(event: React.ClipboardEvent<HTMLElement>) {
   copyCleanText(event)
   const selection = document.getSelection()
@@ -110,7 +110,7 @@ function copyAnswer(event: React.ClipboardEvent<HTMLElement>) {
   )
 }
 
-/* Sem balão: a resposta lê como um documento, e os blocos ricos ocupam a largura da coluna. */
+/* No bubble: the reply reads like a document, and rich blocks take the column's width. */
 function AgentMessage({
   agentName,
   headingLevel = 4,
@@ -160,7 +160,7 @@ function AgentMessage({
           timeZone={timeZone}
         />
       ) : (
-        <Heading className="sr-only">{agentName} disse</Heading>
+        <Heading className="sr-only">{agentName} said</Heading>
       )}
       {collapsible ? (
         <LongMessage bodyClassName="leading-[22px]">{prose}</LongMessage>
@@ -177,22 +177,22 @@ function AgentMessage({
 type AgentMessageActionsProps = Omit<MessageActionsProps, "side" | "children"> &
   Pick<MessageMoreMenuProps, "link" | "onQuote" | "plainText"> &
   Pick<RetryActionProps, "onRetry" | "onRetryWith"> & {
-    /** O que o "Copiar" leva. */
+    /** What "Copy" takes. */
     text: string | (() => string)
-    /** Bloqueia o "Tentar de novo" com o motivo: "Espere o agente terminar". */
+    /** Blocks "Try again" with the reason: "Wait for the agent to finish". */
     retryDisabledReason?: string
-    /** Com duas versões ou mais, o seletor ‹ 2/3 › abre a barra. */
+    /** With two or more versions, the ‹ 2/3 › switcher opens the bar. */
     versions?: Pick<
       VersionSwitcherProps,
       "value" | "count" | "onValueChange" | "generating"
     >
-    /** A avaliação (gostei e não gostei), entre o tentar de novo e o "Mais". */
+    /** The feedback (good reply and bad reply), between try again and "More". */
     feedback?: React.ReactNode
-    /** Itens a mais no "Mais", como `<MessageMenuCopyItem>` com "Copiar com fontes". */
+    /** Extra items in "More", such as `<MessageMenuCopyItem>` with "Copy with sources". */
     moreItems?: React.ReactNode
   }
 
-/* A ordem do agente: versões, copiar, tentar de novo, avaliação, mais e a hora no fim. */
+/* The agent's order: versions, copy, try again, feedback, more, and the time at the end. */
 function AgentMessageActions({
   text,
   onRetry,

@@ -14,27 +14,27 @@ type CompactComposerProps = Omit<
   React.ComponentProps<"div">,
   "children" | "defaultValue"
 > & {
-  /** O nome do campo para o leitor de tela: "Mensagem para Mídia paga". */
+  /** The name of the field for screen readers: "Message to Paid media". */
   label: string
   placeholder?: string
   value?: string
   onValueChange?: (value: string) => void
-  /** Focar o campo, apertar nele ou digitar abre o composer inteiro. */
+  /** Focusing the field, pressing it or typing opens the full composer. */
   onExpand?: () => void
-  /** À esquerda: o contador de anexos. */
+  /** On the left: the attachment counter. */
   start?: React.ReactNode
-  /** À direita: o microfone e o enviar (ou parar). */
+  /** On the right: the microphone and send (or stop). */
   end?: React.ReactNode
-  /** Cobre a linha inteira, como a barra de gravação. */
+  /** Covers the whole row, like the recording bar. */
   overlay?: React.ReactNode
-  /** Celular: 56px, botões de 40px e texto de 16px. */
+  /** Phone: 56px, 40px buttons and 16px text. */
   touch?: boolean
 }
 
 const KEYBOARD_SHRINK = 80
 const KEYBOARD_WAIT_MS = 350
 
-/* No celular, abrir antes do teclado faz a tela pular: espera a área visível encolher. */
+/* On phones, opening before the keyboard makes the screen jump: it waits for the visible area to shrink. */
 function afterKeyboard(run: () => void) {
   const viewport = window.visualViewport
   const before = viewport?.height ?? window.innerHeight
@@ -54,7 +54,7 @@ function afterKeyboard(run: () => void) {
   return cancel
 }
 
-/* Uma espera por vez: as teclas dela não abrem de novo, e sair do campo ou desmontar desiste de abrir. */
+/* One wait at a time: its keys do not open again, and leaving the field or unmounting gives up on opening. */
 function useKeyboardWait() {
   const pending = React.useRef<(() => void) | null>(null)
   const stop = React.useCallback(() => {
@@ -76,14 +76,14 @@ const quietKeys = new Set(["Tab", "Shift", "Escape", "Meta", "Control", "Alt"])
 
 let quiet = false
 
-/* Foca o campo compacto sem abrir o composer: depois do "Recolher" e quando a gravação acaba. */
+/* Focuses the compact field without opening the composer: after "Collapse" and when recording ends. */
 function focusQuietly(node: HTMLElement | null | undefined) {
   quiet = true
   node?.focus()
   quiet = false
 }
 
-/* Uma linha de 48px: anexos, o rascunho numa linha só, microfone e enviar. */
+/* A 48px row: attachments, the draft on a single line, microphone and send. */
 function CompactComposer({
   label,
   placeholder,
@@ -165,16 +165,16 @@ type CollapsibleComposerProps = Omit<
   React.ComponentProps<"div">,
   "children"
 > & {
-  /** Recolhido pela pessoa; volta a abrir a cada conversa nova. */
+  /** Collapsed by the person; it opens again on every new conversation. */
   collapsed?: boolean
   defaultCollapsed?: boolean
   onCollapsedChange?: (collapsed: boolean) => void
-  /** O id da conversa aberta: trocar de conversa desfaz o recolhido. */
+  /** The id of the open conversation: switching conversations undoes the collapse. */
   conversation?: string
-  /** Compacta sozinho com até 480px de largura, tela de até 416px de altura e no celular sem foco. */
+  /** Compacts on its own up to 480px wide, on screens up to 416px tall and on phones without focus. */
   auto?: boolean
   touch?: boolean
-  /** Os dois modos se trocam por inteiro: o estado do que vai dentro (rascunho, modelo) mora no app. */
+  /** The two modes swap entirely: the state of what goes inside (draft, model) lives in the app. */
   expanded: (controls: { collapse: () => void }) => React.ReactNode
   compact: (controls: { expand: () => void }) => React.ReactNode
 }
@@ -208,7 +208,7 @@ const MORPH: KeyframeAnimationOptions = {
   easing: "cubic-bezier(0.22, 1, 0.36, 1)",
 }
 
-/* A caixa nova cresce ou encolhe a partir da altura da antiga; o observer guarda essa altura. */
+/* The new box grows or shrinks from the height of the old one; the observer keeps that height. */
 function useHeightMorph(node: HTMLElement | null, mode: string) {
   const height = React.useRef(0)
   React.useEffect(() => {
@@ -237,8 +237,8 @@ function useHeightMorph(node: HTMLElement | null, mode: string) {
   }, [node, mode])
 }
 
-/* Troca o composer inteiro pelo compacto. Focar dentro abre; apertar um controle nunca recolhe;
-   o foco saindo devolve ao compacto quando falta espaço. */
+/* Swaps the full composer for the compact one. Focus inside opens it; pressing a control never collapses;
+   focus leaving goes back to compact when space is short. */
 function CollapsibleComposer({
   collapsed,
   defaultCollapsed = false,
@@ -277,7 +277,7 @@ function CollapsibleComposer({
     editor?.focus()
     editor?.setSelectionRange(editor.value.length, editor.value.length)
   }, [isCompact, node])
-  /* A troca de compacto para inteiro tira o campo focado do DOM; só o quadro seguinte diz se o foco saiu. */
+  /* Swapping compact for full takes the focused field out of the DOM; only the next frame tells whether focus left. */
   React.useEffect(() => {
     if (!node) return
     let frame = 0

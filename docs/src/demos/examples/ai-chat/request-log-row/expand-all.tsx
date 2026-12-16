@@ -5,22 +5,22 @@ import { Button } from "@/components/ui/button"
 
 const answered = [
   {
-    id: "publico",
-    question: "Para quem é a campanha?",
-    full: "Para quem é a campanha de remarketing do carrinho?",
-    answer: "Carrinhos abandonados em 7 dias",
+    id: "audience",
+    question: "Who is the campaign for?",
+    full: "Who is the cart remarketing campaign for?",
+    answer: "Carts abandoned in the last 7 days",
   },
   {
-    id: "horario",
-    question: "Quando os anúncios rodam?",
-    full: "Os anúncios rodam o dia inteiro ou só em alguns horários?",
-    answer: "Das 18h às 23h",
+    id: "hours",
+    question: "When do the ads run?",
+    full: "Do the ads run all day or only at certain times?",
+    answer: "From 18:00 to 23:00",
   },
   {
-    id: "cupom",
-    question: "Tem cupom?",
-    full: "A campanha oferece algum cupom de desconto?",
-    answer: "VOLTA10, 10% na primeira compra",
+    id: "coupon",
+    question: "Is there a coupon?",
+    full: "Does the campaign offer a discount coupon?",
+    answer: "BACK10, 10% off the first purchase",
   },
 ]
 
@@ -38,7 +38,7 @@ export default function RequestLogRowExpandAll() {
         variant="outline"
         onClick={() => setOpen(allOpen ? [] : answered.map((item) => item.id))}
       >
-        {allOpen ? "Fechar as respostas" : "Abrir todas as respostas"}
+        {allOpen ? "Close the answers" : "Open all answers"}
       </Button>
       <div className="grid w-full gap-0.5">
         {answered.map((item) => (

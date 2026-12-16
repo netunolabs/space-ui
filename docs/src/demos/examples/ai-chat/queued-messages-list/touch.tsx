@@ -9,28 +9,24 @@ import {
 
 const waiting: QueuedMessage[] = [
   {
-    id: "comparar",
-    text: "Vê se a @Black Friday vendeu mais que a @Semana do Cliente",
+    id: "compare",
+    text: "See if @Black Friday sold more than @Customer Week",
     preview: (
       <>
-        Vê se a <MentionPill kind="campaign" label="Black Friday" /> vendeu mais
-        que a{" "}
-        <MentionPill kind="campaign" label="Semana do Cliente" status="ended" />
+        See if <MentionPill kind="campaign" label="Black Friday" /> sold more
+        than{" "}
+        <MentionPill kind="campaign" label="Customer Week" status="ended" />
       </>
     ),
   },
   {
-    id: "repostar",
-    text: "Reposta o @Tutorial de tranças nos Stories",
+    id: "repost",
+    text: "Repost @Braids tutorial on Stories",
     preview: (
       <>
-        Reposta o{" "}
-        <MentionPill
-          kind="post"
-          platform="tiktok"
-          label="Tutorial de tranças"
-        />{" "}
-        nos Stories
+        Repost{" "}
+        <MentionPill kind="post" platform="tiktok" label="Braids tutorial" /> in
+        Stories
       </>
     ),
   },
@@ -45,7 +41,7 @@ export default function QueuedMessagesListTouch() {
     <div className="w-[360px] max-w-full">
       <MessageQueue
         messages={queue}
-        agentName="a Análise"
+        agentName="Analysis"
         touch
         defaultOpen
         onSendNow={drop}
@@ -53,8 +49,8 @@ export default function QueuedMessagesListTouch() {
       />
       <Composer
         touch
-        label="Mensagem para Análise"
-        placeholder="Mande mais instruções"
+        label="Message to Analysis"
+        placeholder="Send more instructions"
         shortcut={null}
       />
     </div>

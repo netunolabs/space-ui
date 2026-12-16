@@ -6,16 +6,15 @@ import { Button } from "@/components/ui/button"
 
 const requests = [
   {
-    label: "Perguntar o que ele faz",
+    label: "Ask what it does",
     seconds: 1,
-    reply:
-      "Oi! Cuido dos posts, dos comentários e dos anúncios da Lumi Cosméticos.",
+    reply: "Hi! I take care of posts, comments and ads for Lumi Cosmetics.",
   },
   {
-    label: "Pedir 3 ideias de post",
+    label: "Ask for 3 post ideas",
     seconds: 5,
     reply:
-      "Separei 3 ideias para o fim de semana: um tutorial de embrulho, um antes e depois com o sérum e os bastidores da fábrica.",
+      "I picked 3 ideas for the weekend: a gift wrapping tutorial, a before and after with the serum and a behind-the-scenes look at the factory.",
   },
 ]
 
@@ -59,7 +58,7 @@ export default function WorkingIndicatorDelayed() {
         <WorkingIndicator
           visible={working}
           delay={1500}
-          announcement="Community manager está trabalhando"
+          announcement="Community manager is working"
           turnId={turn}
         />
       </div>

@@ -17,13 +17,13 @@ import {
 } from "@/components/ui/alert-dialog"
 import { partClass } from "@/lib/part-class"
 
-/* O gatilho fantasma de 24px do rodapé: marca e autonomia. Sem espaço, o rótulo só fica para o leitor de tela. */
+/* The footer's 24px ghost trigger: brand and autonomy. When space runs out, the label stays only for screen readers. */
 const footerTriggerClass =
   "h-6 gap-1 rounded-md px-1.5 text-xs text-muted-foreground has-[>svg]:px-1.5 hover:text-foreground aria-expanded:bg-state-active aria-expanded:text-foreground"
 
 const footerLabelClass = "truncate group-data-tight/composer-footer:sr-only"
 
-/* Os rótulos ficam enquanto a linha inteira cabe na largura natural; se não, o rodapé vira só ícones. */
+/* The labels stay while the whole row fits at its natural width; otherwise the footer becomes icons only. */
 function useFooterFit(footer: React.RefObject<HTMLElement | null>) {
   React.useLayoutEffect(() => {
     const node = footer.current
@@ -53,7 +53,7 @@ function useFooterFit(footer: React.RefObject<HTMLElement | null>) {
   }, [footer])
 }
 
-/* No celular (`presentation` sheet ou auto) o menu sobe do pé da tela, com alvos de 44px. */
+/* On phones (`presentation` sheet or auto) the menu rises from the bottom of the screen, with 44px targets. */
 const footerMenuClass =
   "border-0 shadow-popover data-[presentation=sheet]:w-auto data-[presentation=sheet]:rounded-t-xl data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:px-2 data-[presentation=sheet]:pt-2 data-[presentation=sheet]:pb-5"
 
@@ -74,7 +74,7 @@ type FooterRadioItemProps = React.ComponentProps<typeof MenuRadioItem> & {
   leading?: React.ReactNode
 }
 
-/* Item de escolha com o check à direita, como no protótipo; o do kit põe a bolinha à esquerda. */
+/* Choice item with the check on the right, as in the prototype; the kit's puts the dot on the left. */
 function FooterRadioItem({
   leading,
   className,
@@ -113,7 +113,7 @@ type FooterConfirmProps = {
   description: React.ReactNode
   confirmLabel: string
   onConfirm: () => void
-  /** Rótulo longo: os botões ficam um sobre o outro, o principal em cima. */
+  /** Long label: the buttons stack, with the main one on top. */
   stacked?: boolean
 }
 
@@ -145,7 +145,7 @@ function FooterConfirm({
           }
         >
           <AlertDialogCancel variant="raised" className="h-8 px-2.5">
-            Cancelar
+            Cancel
           </AlertDialogCancel>
           <AlertDialogAction className="h-8 px-2.5" onClick={onConfirm}>
             {confirmLabel}

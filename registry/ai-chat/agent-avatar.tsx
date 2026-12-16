@@ -3,7 +3,7 @@ import type * as React from "react"
 
 import { StatusDot, type StatusTone } from "./status-dot"
 
-type AgentHue = "netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"
+type AgentHue = "uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"
 
 type AgentAvatarSize = 14 | 16 | 20 | 24 | 32 | 40
 
@@ -25,7 +25,7 @@ const dotSizes: Record<AgentAvatarSize, string> = {
   40: "size-3 ring-2",
 }
 
-/* `--agent` para o elemento que leva a cor do agente: linha de 2px, fundo de 12%, avatar. */
+/* `--agent` for the element that carries the agent's color: 2px line, 12% background, avatar. */
 function agentHueStyle(hue: AgentHue) {
   return { "--agent": `var(--${hue})` } as React.CSSProperties
 }
@@ -33,14 +33,14 @@ function agentHueStyle(hue: AgentHue) {
 type AgentAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
   hue?: AgentHue
   size?: AgentAvatarSize
-  /** Ponto no canto. Decorativo como o planeta: o estado vai em texto ao lado. */
+  /** Dot in the corner. Decorative like the planet: the status goes in text beside it. */
   status?: StatusTone
   pulse?: boolean
 }
 
-/* Decorativo: o nome do agente vem sempre ao lado. Os tons (`--agent-lit`…) vêm do space-ui.css. */
+/* Decorative: the agent's name is always beside it. The shades (`--agent-lit`…) come from space-ui.css. */
 function AgentAvatar({
-  hue = "netuno",
+  hue = "uranus",
   size = 14,
   status,
   pulse,

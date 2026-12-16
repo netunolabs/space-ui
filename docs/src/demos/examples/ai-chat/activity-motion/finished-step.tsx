@@ -13,18 +13,18 @@ import { Button } from "@/components/ui/button"
 const steps = [
   {
     icon: IconMessageCircle,
-    running: "Lendo os 48 comentários de ontem",
-    done: "Li os 48 comentários de ontem",
+    running: "Reading yesterday's 48 comments",
+    done: "Read yesterday's 48 comments",
   },
   {
     icon: IconTags,
-    running: "Separando as dúvidas de preço e de entrega",
-    done: "Separei 9 dúvidas de preço e 4 de entrega",
+    running: "Sorting out the price and delivery questions",
+    done: "Sorted out 9 price questions and 4 delivery questions",
   },
   {
     icon: IconPencil,
-    running: "Escrevendo as respostas",
-    done: "Escrevi 13 respostas para você revisar",
+    running: "Writing the replies",
+    done: "Wrote 13 replies for you to review",
   },
 ]
 
@@ -58,7 +58,7 @@ export default function ActivityMotionFinishedStep() {
         variant="outline"
         onClick={() => setCurrent(finished ? 0 : current + 1)}
       >
-        {finished ? "Recomeçar" : "Concluir a etapa"}
+        {finished ? "Start over" : "Finish the step"}
       </Button>
     </div>
   )

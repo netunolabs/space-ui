@@ -14,14 +14,14 @@ type EmptyConversationSuggestion = {
   icon: Icon
   title: string
   hint: string
-  /** O pedido inteiro: vai para o composer e é o nome do botão. */
+  /** The full request: it goes to the composer and is the button's name. */
   prompt: string
-  /** A conta que a sugestão precisa, como "Instagram". Sem ela conectada, o botão trava. */
+  /** The account the suggestion needs, such as "Instagram". Without it connected, the button is locked. */
   requires?: string
 }
 
 type ConnectedAccount = {
-  /** Como aparece no rodapé: "@lumicosmeticos no Instagram". */
+  /** As shown in the footer: "@lumicosmetics on Instagram". */
   label: string
   platform: string
 }
@@ -32,18 +32,18 @@ type EmptyConversationProps = Omit<React.ComponentProps<"div">, "children"> & {
   hue?: AgentHue
   suggestions?: readonly EmptyConversationSuggestion[]
   loading?: boolean
-  /** As contas conectadas; sem a prop, nada trava. Vazio, "Conectar uma conta" abre a grade e só as três primeiras sugestões ficam. */
+  /** The connected accounts; without the prop, nothing locks. Empty, "Connect an account" opens the grid with the first three suggestions. */
   accounts?: readonly ConnectedAccount[]
-  /** A pessoa está escrevendo: as sugestões apagam. */
+  /** The person is typing: the suggestions fade. */
   typing?: boolean
   composer?: React.ReactNode
-  /** O campo do composer: recebe o foco ao montar e, depois de escolher ou enviar uma sugestão, com o cursor no fim. */
+  /** The composer field: focused on mount and, after a suggestion is picked or sent, with the cursor at the end. */
   composerRef?: React.RefObject<HTMLTextAreaElement | HTMLInputElement | null>
-  /** `false` quando o app cuida do foco inicial; por padrão, ele vai para o `composerRef` ao montar. */
+  /** `false` when the app handles the initial focus; by default, it goes to `composerRef` on mount. */
   autoFocusComposer?: boolean
-  /** O app põe o pedido no composer; o foco vai para o `composerRef` no quadro seguinte. */
+  /** The app puts the request in the composer; focus goes to `composerRef` on the next frame. */
   onSuggestionSelect?: (suggestion: EmptyConversationSuggestion) => void
-  /** ⌘ Enter ou Ctrl Enter numa sugestão envia o pedido direto. */
+  /** ⌘ Enter or Ctrl Enter on a suggestion sends the request right away. */
   onSuggestionSend?: (suggestion: EmptyConversationSuggestion) => void
   onConnect?: () => void
   onManageAccounts?: () => void
@@ -59,7 +59,7 @@ const NO_SUGGESTIONS: readonly EmptyConversationSuggestion[] = []
 function entriesFor({
   suggestions = NO_SUGGESTIONS,
   accounts,
-  connectHint = "Instagram, Facebook ou Meta Ads",
+  connectHint = "Instagram, Facebook or Meta Ads",
 }: Pick<EmptyConversationProps, "suggestions" | "accounts" | "connectHint">) {
   const has = (platform: string) =>
     accounts === undefined || accounts.some((a) => a.platform === platform)
@@ -71,7 +71,7 @@ function entriesFor({
   const connect: Entry = {
     kind: "connect",
     id: "connect",
-    title: "Conectar uma conta",
+    title: "Connect an account",
     hint: connectHint,
     icon: IconPlugConnected,
   }
@@ -82,7 +82,7 @@ function describe(entry: Entry) {
   if (entry.kind === "connect") return { ...entry, prompt: undefined }
   const { id, icon, title, hint, prompt, requires } = entry.suggestion
   if (entry.kind === "ready") return { id, icon, title, hint, prompt }
-  return { id, icon, title, hint: `Precisa do ${requires}`, prompt: undefined }
+  return { id, icon, title, hint: `Needs ${requires}`, prompt: undefined }
 }
 
 const ARROWS: Record<string, (cols: number) => number> = {
@@ -106,7 +106,7 @@ type SuggestionButtonProps = Omit<
   onArrow: (key: string) => void
 }
 
-/* O nome é o texto à vista; o pedido inteiro, que vai para o composer, é a descrição. */
+/* The name is the visible text; the full request, which goes to the composer, is the description. */
 function SuggestionButton({
   entry,
   onRun,
@@ -171,7 +171,7 @@ type SuggestionListProps = Pick<
   | "composerRef"
 > & { entries: Entry[] }
 
-/* O valor que o app acabou de pôr no composer só existe no quadro seguinte. */
+/* The value the app just put in the composer only exists on the next frame. */
 function focusComposer(ref: SuggestionListProps["composerRef"]) {
   requestAnimationFrame(() => {
     const field = ref?.current
@@ -182,7 +182,7 @@ function focusComposer(ref: SuggestionListProps["composerRef"]) {
   })
 }
 
-/* Um só botão entra no Tab; as setas andam pela grade, de uma ou duas colunas. */
+/* Only one button is in the Tab order; the arrows move through the grid, in one or two columns. */
 function SuggestionList({
   entries,
   typing,
@@ -211,7 +211,7 @@ function SuggestionList({
   return (
     <ul
       ref={list}
-      aria-label="Sugestões para começar"
+      aria-label="Suggestions to get started"
       data-slot="empty-conversation-suggestions"
       data-typing={typing || undefined}
       className="group/list grid grid-cols-1 gap-2 @[35rem]:grid-cols-2"
@@ -245,13 +245,13 @@ function AccountsLine({
   return (
     <p className="-mt-3 px-2 text-xs text-muted-foreground">
       {empty
-        ? "Nenhuma conta conectada ainda"
-        : `Conectado: ${accounts.map((a) => a.label).join(", ")}`}
+        ? "No account connected yet"
+        : `Connected: ${accounts.map((a) => a.label).join(", ")}`}
       {action && (
         <>
           {" · "}
           <button type="button" className={textLink} onClick={action}>
-            {empty ? "Conectar" : "Gerenciar"}
+            {empty ? "Connect" : "Manage"}
           </button>
         </>
       )}
@@ -259,11 +259,11 @@ function AccountsLine({
   )
 }
 
-/* O nome do agente é o h1. A coluna se centra na altura do pai flex ou grid. */
+/* The agent's name is the h1. The column centers in the height of its flex or grid parent. */
 function EmptyConversation({
   name,
   description,
-  hue = "netuno",
+  hue = "uranus",
   suggestions,
   loading = false,
   accounts,
@@ -307,7 +307,7 @@ function EmptyConversation({
         {loading ? (
           <div
             role="status"
-            aria-label="Carregando sugestões"
+            aria-label="Loading suggestions"
             className="grid grid-cols-1 gap-2 @[35rem]:grid-cols-2"
           >
             {[0, 1, 2, 3].map((key) => (

@@ -19,7 +19,7 @@ type Edges = { start: boolean; end: boolean }
 
 const flat: Edges = { start: false, end: false }
 
-/* Os esmaecidos de 24px só aparecem do lado em que há aba escondida; a aba da vez rola para a vista. */
+/* The 24px fades only show on the side with a hidden tab; the current tab scrolls into view. */
 function useTabStrip(index: number) {
   const [strip, setStrip] = React.useState<HTMLDivElement | null>(null)
   const [edges, setEdges] = React.useState(flat)
@@ -68,7 +68,7 @@ function QuestionTabs({ questions, answers, index, seen, onPick }: TabsProps) {
   const strip = useTabStrip(index)
   return (
     <fieldset
-      aria-label="Perguntas"
+      aria-label="Questions"
       className="m-0 mb-2.5 flex min-w-0 items-center gap-2 border-0 p-0"
     >
       <div
@@ -97,34 +97,34 @@ function QuestionTabs({ questions, answers, index, seen, onPick }: TabsProps) {
               className="h-7 shrink-0 rounded-lg px-2 text-[13px] whitespace-nowrap text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring aria-pressed:bg-state-active aria-pressed:text-foreground data-done:text-faint-foreground data-done:line-through"
             >
               {tabName(question, position)}
-              {done && <span className="sr-only">, respondida</span>}
+              {done && <span className="sr-only">, answered</span>}
             </button>
           )
         })}
       </div>
       <span className="ml-auto shrink-0 text-xs text-muted-foreground tabular-nums">
-        {index + 1} de {questions.length}
+        {index + 1} of {questions.length}
       </span>
     </fieldset>
   )
 }
 
 function blockedReason(flow: QuestionFlow) {
-  if (flow.current) return `Falta responder: ${flow.missing.join(", ")}`
+  if (flow.current) return `Still to answer: ${flow.missing.join(", ")}`
   return flow.question.options
-    ? "Escolha uma opção para responder"
-    : "Responda para continuar"
+    ? "Pick an option to answer"
+    : "Answer to continue"
 }
 
 type FooterProps = {
   flow: QuestionFlow
   sending: boolean
   onCancel?: () => void
-  /** Sem a moldura da faixa: botões de 28px. Nas duas densidades, o Cancelar só aparece com `onCancel`. */
+  /** Without the banner's frame: 28px buttons. In both densities, Cancel only shows with `onCancel`. */
   compact?: boolean
 }
 
-/* Desligado, o motivo fica no `title` para o ponteiro e num texto ligado por aria-describedby para o leitor de tela. */
+/* When off, the reason is in `title` for the pointer and in a text linked by aria-describedby for screen readers. */
 function QuestionFooter({ flow, sending, onCancel, compact }: FooterProps) {
   const reasonId = React.useId()
   const blocked = !flow.ready && !sending
@@ -133,7 +133,7 @@ function QuestionFooter({ flow, sending, onCancel, compact }: FooterProps) {
     title: why,
     "aria-describedby": blocked ? reasonId : undefined,
     onClick: flow.advance,
-    children: flow.last ? "Responder" : "Próxima",
+    children: flow.last ? "Answer" : "Next",
   }
   const reason = why && (
     <span id={reasonId} className="sr-only">
@@ -152,7 +152,7 @@ function QuestionFooter({ flow, sending, onCancel, compact }: FooterProps) {
             className="mr-auto"
             onClick={onCancel}
           >
-            Cancelar
+            Cancel
           </Button>
         )}
         {flow.index > 0 && (
@@ -162,7 +162,7 @@ function QuestionFooter({ flow, sending, onCancel, compact }: FooterProps) {
             disabled={sending}
             onClick={back}
           >
-            Voltar
+            Back
           </Button>
         )}
         <Button
@@ -183,14 +183,14 @@ function QuestionFooter({ flow, sending, onCancel, compact }: FooterProps) {
       start={
         onCancel && (
           <RequestButton look="ghost" disabled={sending} onClick={onCancel}>
-            Cancelar
+            Cancel
           </RequestButton>
         )
       }
     >
       {flow.index > 0 && (
         <RequestButton disabled={sending} onClick={back}>
-          Voltar
+          Back
         </RequestButton>
       )}
       <RequestButton

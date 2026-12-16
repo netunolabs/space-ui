@@ -9,35 +9,35 @@ import { ApprovalRecord } from "@/components/ui/ai-chat/request-record"
 
 const weeks = [
   {
-    title: "Semana 1, 5 a 11 de janeiro",
+    title: "Week 1, Jan 5 – 11",
     posts: [
-      "Seg: carrossel com a rotina de pele pós-festas",
-      "Qua: Reels do sérum com antes e depois",
-      "Sex: enquete nos Stories sobre a meta de cuidado do ano",
+      "Mon: carousel with the post-holiday skin routine",
+      "Wed: serum Reel with before and after",
+      "Fri: Stories poll about the year's skincare goal",
     ],
   },
   {
-    title: "Semana 2, 12 a 18 de janeiro",
+    title: "Week 2, Jan 12 – 18",
     posts: [
-      "Seg: post com a dermatologista parceira",
-      "Qua: Reels de 3 erros comuns no verão",
-      "Sex: caixinha de perguntas nos Stories",
+      "Mon: post with our partner dermatologist",
+      "Wed: Reel on 3 common summer mistakes",
+      "Fri: question box in Stories",
     ],
   },
   {
-    title: "Semana 3, 19 a 25 de janeiro",
+    title: "Week 3, Jan 19 – 25",
     posts: [
-      "Seg: carrossel do protetor com cor",
-      "Qua: Reels de clientes com o Kit Natal",
-      "Sex: post de liquidação do estoque de dezembro",
+      "Mon: tinted sunscreen carousel",
+      "Wed: Reel of customers with the Holiday Kit",
+      "Fri: clearance post for the December stock",
     ],
   },
   {
-    title: "Semana 4, 26 a 31 de janeiro",
+    title: "Week 4, Jan 26 – 31",
     posts: [
-      "Seg: bastidores da fábrica em Reels",
-      "Qua: carrossel com os mais vendidos do mês",
-      "Sex: anúncio do lançamento de fevereiro",
+      "Mon: behind the scenes at the factory in a Reel",
+      "Wed: carousel with the month's best sellers",
+      "Fri: announcement of the February launch",
     ],
   },
 ]
@@ -49,18 +49,18 @@ export default function PlanReviewLongPlan() {
     <div className="w-full max-w-xl">
       <PlanReview
         status={status}
-        summary="Calendário de janeiro, 12 posts"
-        title="Posso agendar o calendário de janeiro?"
-        planLabel="Calendário de janeiro"
-        impact="Vai agendar 12 posts no Instagram @lumicosmeticos, sempre às 18h"
-        approveLabel="Agendar 12 posts"
-        adjustLabel="Mudar o calendário"
+        summary="January calendar, 12 posts"
+        title="Can I schedule the January calendar?"
+        planLabel="January calendar"
+        impact="Will schedule 12 posts on Instagram @lumicosmetics, always at 18:00"
+        approveLabel="Schedule 12 posts"
+        adjustLabel="Change the calendar"
         onApprove={() => setStatus("approved")}
         onAdjust={() => setStatus("adjusting")}
         resolution={
           <ApprovalRecord
             status="approved"
-            action="agendar 12 posts de janeiro"
+            action="schedule 12 posts for January"
           />
         }
       >

@@ -16,22 +16,22 @@ import {
 
 const today: PlanItem[] = [
   {
-    id: "enquete",
-    text: "Publicar o story da enquete de presentes",
+    id: "poll",
+    text: "Publish the gift poll story",
     status: "done",
   },
-  { id: "cupom", text: "Publicar o story do cupom NATAL10", status: "done" },
+  { id: "coupon", text: "Publish the HOLIDAY10 coupon story", status: "done" },
   {
     id: "tiktok",
-    text: "Repostar no TikTok: a conta pediu login de novo",
+    text: "Repost on TikTok: the account asked to log in again",
     status: "failed",
   },
   {
-    id: "caixinha",
-    text: "Responder as 18 perguntas da caixinha",
+    id: "question-box",
+    text: "Answer the 18 questions from the question box",
     status: "active",
   },
-  { id: "resumo", text: "Mandar o resumo do dia", status: "pending" },
+  { id: "summary", text: "Send the day's summary", status: "pending" },
 ]
 
 export default function PlanChecklistAboveComposer() {
@@ -42,9 +42,9 @@ export default function PlanChecklistAboveComposer() {
     <div className="grid w-full max-w-md gap-2">
       <ChatCard variant="raised">
         <ChatCardHeader icon={IconListCheck}>
-          <ChatCardTitle id={titleId}>Stories de hoje</ChatCardTitle>
+          <ChatCardTitle id={titleId}>Today's stories</ChatCardTitle>
           <ChatCardMeta>
-            {done} de {today.length} feitos
+            {done} of {today.length} done
           </ChatCardMeta>
         </ChatCardHeader>
         <ChatCardBody className="p-1.5">
@@ -52,8 +52,8 @@ export default function PlanChecklistAboveComposer() {
         </ChatCardBody>
       </ChatCard>
       <Composer
-        label="Mensagem para Community manager"
-        placeholder="Peça algo ao Community manager"
+        label="Message to Community manager"
+        placeholder="Ask Community manager for something"
       />
     </div>
   )

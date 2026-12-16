@@ -29,11 +29,11 @@ const retry = fn()
 const retryDue = fn()
 
 const meta = {
-  title: "AI Chat/Estados/Erro na conversa",
+  title: "AI Chat/States/Conversation error",
   component: ConversationError,
   tags: ["autodocs"],
   args: {
-    title: "O Meta Ads continua sem responder",
+    title: "Meta Ads still isn't responding",
     onDetailsOpenChange: fn(),
   },
   decorators: [
@@ -61,13 +61,13 @@ const line = (canvasElement: HTMLElement) =>
 const glyphWidth = (control: HTMLElement) =>
   control.querySelector("svg")?.getBoundingClientRect().width
 
-const tryNow = (label = "Tentar agora") => (
+const tryNow = (label = "Try now") => (
   <ConversationErrorAction icon={IconRefresh} onClick={retry}>
     {label}
   </ConversationErrorAction>
 )
 
-/* Começa com 3 s para a contagem chegar a zero no teste; depois volta aos 30 s. */
+/* Starts at 3 s so the countdown reaches zero in the test; then goes back to 30 s. */
 function AutoRetryDemo() {
   const [attempt, setAttempt] = React.useState(2)
   const [retryAt, setRetryAt] = React.useState(() => Date.now() + 3000)
@@ -88,9 +88,9 @@ function AutoRetryDemo() {
   }, [run])
   return (
     <ConversationError
-      title="Reconectando ao Meta Ads…"
+      title="Reconnecting to Meta Ads…"
       attempt={{ current: attempt, total: 5 }}
-      description="O Meta Ads não respondeu. Nada foi alterado nas campanhas."
+      description="Meta Ads didn't respond. Nothing changed in the campaigns."
       retryAt={retryAt}
       onRetryDue={due}
       retrying={retrying}
@@ -101,7 +101,7 @@ function AutoRetryDemo() {
           focusableWhenDisabled
           onClick={run}
         >
-          Tentar agora
+          Try now
         </ConversationErrorAction>
       }
       details="meta_api 503 · req 8f2c"
@@ -109,60 +109,60 @@ function AutoRetryDemo() {
   )
 }
 
-/* O título conta as tentativas; a frase da contagem anda a cada segundo sem ser lida de novo. */
+/* The title counts the attempts; the countdown sentence moves every second without being read again. */
 export const AutoRetry: Story = {
-  name: "Tentando de novo sozinho (com contagem)",
+  name: "Retrying on its own (with countdown)",
   render: () => <AutoRetryDemo />,
   play: async ({ canvas, canvasElement }) => {
     const row = canvas.getByRole("status")
-    await expect(row).toHaveTextContent("Reconectando ao Meta Ads… 2 de 5")
+    await expect(row).toHaveTextContent("Reconnecting to Meta Ads… 2 of 5")
     await expect(row).not.toContainElement(
-      canvas.getByRole("button", { name: "Tentar agora" }),
+      canvas.getByRole("button", { name: "Try now" }),
     )
     const countdown = canvasElement.querySelector("[data-slot=retry-countdown]")
     await expect(countdown).toHaveAttribute("aria-live", "off")
-    await expect(countdown).toHaveTextContent(/em [23]\ss\.$/)
-    await waitFor(() => expect(row).toHaveTextContent("Tentando agora…"), {
+    await expect(countdown).toHaveTextContent(/in [23]\ss\.$/)
+    await waitFor(() => expect(row).toHaveTextContent("Trying now…"), {
       timeout: 4000,
     })
     await expect(retryDue).toHaveBeenCalledTimes(1)
     await expect(
       line(canvasElement)?.querySelector("[data-slot=spinner]"),
     ).not.toBeNull()
-    await waitFor(() => expect(row).toHaveTextContent("3 de 5"), {
+    await waitFor(() => expect(row).toHaveTextContent("3 of 5"), {
       timeout: 3000,
     })
-    await expect(row).toHaveTextContent(/em 30\ss\./)
-    await userEvent.click(canvas.getByRole("button", { name: "Tentar agora" }))
-    await expect(row).toHaveTextContent("Tentando agora…")
+    await expect(row).toHaveTextContent(/in 30\ss\./)
+    await userEvent.click(canvas.getByRole("button", { name: "Try now" }))
+    await expect(row).toHaveTextContent("Trying now…")
     await expect(
-      canvas.getByRole("button", { name: "Tentar agora" }),
+      canvas.getByRole("button", { name: "Try now" }),
     ).toHaveAttribute("aria-disabled", "true")
-    await waitFor(() => expect(row).toHaveTextContent("4 de 5"), {
+    await waitFor(() => expect(row).toHaveTextContent("4 of 5"), {
       timeout: 3000,
     })
-    await waitFor(() => expect(row).toHaveTextContent(/em 29\ss\./), {
+    await waitFor(() => expect(row).toHaveTextContent(/in 29\ss\./), {
       timeout: 2500,
     })
     await expect(retryDue).toHaveBeenCalledTimes(1)
-    canvas.getByRole("button", { name: "Tentar agora" }).blur()
+    canvas.getByRole("button", { name: "Try now" }).blur()
   },
 }
 
-/* Bloqueante: o leitor interrompe (role=alert) e o ícone é o círculo vermelho. */
+/* Blocking: the screen reader interrupts (role=alert) and the icon is the red circle. */
 export const Exhausted: Story = {
-  name: "Tentativas esgotadas",
+  name: "Attempts exhausted",
   args: {
     severity: "blocking",
-    title: "O Meta Ads continua sem responder",
-    description: "Tentei 5 vezes em 4 min. Nada foi alterado nas campanhas.",
-    action: tryNow("Tentar de novo"),
-    details: "meta_api 503 · 5 tentativas · req 8f2c",
+    title: "Meta Ads still isn't responding",
+    description: "I tried 5 times in 4 min. Nothing changed in the campaigns.",
+    action: tryNow("Try again"),
+    details: "meta_api 503 · 5 attempts · req 8f2c",
   },
   play: async ({ canvas, canvasElement }) => {
     const alert = canvas.getByRole("alert")
     await expect(alert).toHaveTextContent(
-      "O Meta Ads continua sem responderTentei 5 vezes em 4 min. Nada foi alterado nas campanhas.",
+      "Meta Ads still isn't respondingI tried 5 times in 4 min. Nothing changed in the campaigns.",
     )
     await expect(
       line(canvasElement)?.querySelector(
@@ -170,21 +170,19 @@ export const Exhausted: Story = {
       ),
     ).not.toBeNull()
     await expect(canvas.queryByRole("status")).toBeNull()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Tentar de novo" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Try again" }))
     await expect(retry).toHaveBeenCalledTimes(1)
-    canvas.getByRole("button", { name: "Tentar de novo" }).blur()
+    canvas.getByRole("button", { name: "Try again" }).blur()
   },
 }
 
-/* Recuperável: espera a vez (status) e o triângulo fica âmbar. Os detalhes abrem pelo teclado. */
+/* Recoverable: it waits its turn (status) and the triangle is amber. Details open from the keyboard. */
 export const RateLimit: Story = {
-  name: "Limite da plataforma",
+  name: "Platform limit",
   args: {
-    title: "O Instagram está limitando pedidos agora",
+    title: "Instagram is limiting requests right now",
     description:
-      "Nada foi alterado. Vou tentar de novo às 14:40, quando o limite reinicia.",
+      "Nothing changed. I'll try again at 14:40, when the limit resets.",
     action: tryNow(),
     details: "instagram_graph 429 · req 3a91",
   },
@@ -196,7 +194,7 @@ export const RateLimit: Story = {
         "[data-slot=icon-box][data-tone=warning]",
       ),
     ).not.toBeNull()
-    const toggle = canvas.getByRole("button", { name: "Detalhes" })
+    const toggle = canvas.getByRole("button", { name: "Details" })
     await expect(toggle).toHaveAttribute("aria-expanded", "false")
     await expect(
       canvas.queryByText("instagram_graph 429 · req 3a91"),
@@ -218,24 +216,24 @@ export const RateLimit: Story = {
 }
 
 export const Outage: Story = {
-  name: "Plataforma fora do ar",
+  name: "Platform down",
   args: {
-    title: "O Meta Ads está fora do ar desde 13:52",
+    title: "Meta Ads has been down since 13:52",
     description:
-      "Seus anúncios continuam rodando. Volto a consultar quando a Meta normalizar.",
+      "Your ads are still running. I'll check again when Meta is back to normal.",
     action: (
       <ConversationErrorLink
         icon={IconExternalLink}
         href="https://metastatus.com"
       >
-        Ver o status da Meta
+        See Meta status
       </ConversationErrorLink>
     ),
     details: "meta_api 502 · req 77d0",
   },
   play: async ({ canvas }) => {
     const link = canvas.getByRole("link", {
-      name: "Ver o status da Meta (abre numa aba nova)",
+      name: "See Meta status (opens in a new tab)",
     })
     await expect(link).toHaveAttribute("target", "_blank")
     await expect(link).toHaveAttribute("rel", "noopener noreferrer")
@@ -245,24 +243,24 @@ export const Outage: Story = {
 }
 
 export const Revoked: Story = {
-  name: "Acesso revogado",
+  name: "Access revoked",
   args: {
     severity: "blocking",
-    title: "A Netuno perdeu o acesso ao Instagram @lumicosmeticos",
+    title: "Orbit lost access to Instagram @lumicosmetics",
     description:
-      "A permissão foi removida no Meta Business. Nada foi publicado. Reconecte para continuar.",
+      "The permission was removed in Meta Business. Nothing was published. Reconnect to continue.",
     action: (
       <ConversationErrorAction icon={IconPlugConnected} onClick={retry}>
-        Reconectar conta
+        Reconnect account
       </ConversationErrorAction>
     ),
-    details: "oauth 190 · token revogado",
+    details: "oauth 190 · token revoked",
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("alert")).toHaveTextContent(
-      "A Netuno perdeu o acesso ao Instagram @lumicosmeticos",
+      "Orbit lost access to Instagram @lumicosmetics",
     )
-    const reconnect = canvas.getByRole("button", { name: "Reconectar conta" })
+    const reconnect = canvas.getByRole("button", { name: "Reconnect account" })
     await userEvent.click(reconnect)
     await expect(retry).toHaveBeenCalledTimes(1)
     reconnect.blur()
@@ -270,15 +268,15 @@ export const Revoked: Story = {
 }
 
 export const Policy: Story = {
-  name: "Bloqueado pela política",
+  name: "Blocked by policy",
   args: {
     severity: "blocking",
-    title: "A Meta não aceita este anúncio como está",
+    title: "Meta doesn't accept this ad as it is",
     description:
-      "A política de anúncios não permite promessa de resultado, como “acaba com a acne em 7 dias”. Nada foi enviado.",
+      "The ad policy doesn't allow promises of results, such as “ends acne in 7 days”. Nothing was sent.",
     action: (
       <ConversationErrorAction icon={IconPencil} onClick={retry}>
-        Reescrever o trecho
+        Rewrite the excerpt
       </ConversationErrorAction>
     ),
     details: "ad_policy · personal_health · req c41a",
@@ -286,28 +284,28 @@ export const Policy: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("alert")).toBeVisible()
     await expect(
-      canvas.getByRole("button", { name: "Reescrever o trecho" }),
+      canvas.getByRole("button", { name: "Rewrite the excerpt" }),
     ).toBeVisible()
   },
 }
 
-/* Sem código técnico, sem "Detalhes": a saída é uma conversa nova com resumo. */
+/* Without a technical code, there is no "Details": the way out is a new conversation with a summary. */
 export const TooLong: Story = {
-  name: "Conversa longa demais",
+  name: "Conversation too long",
   args: {
-    title: "Esta conversa ficou longa demais para eu continuar",
+    title: "This conversation got too long for me to continue",
     description:
-      "Nada se perdeu. Abro uma conversa nova com um resumo do que já combinamos.",
+      "Nothing was lost. I'll open a new conversation with a summary of what we agreed on.",
     action: (
       <ConversationErrorAction icon={IconMessageCircle} onClick={retry}>
-        Continuar numa conversa nova com resumo
+        Continue in a new conversation with a summary
       </ConversationErrorAction>
     ),
   },
   play: async ({ canvas }) => {
-    await expect(canvas.queryByRole("button", { name: "Detalhes" })).toBeNull()
+    await expect(canvas.queryByRole("button", { name: "Details" })).toBeNull()
     const next = canvas.getByRole("button", {
-      name: "Continuar numa conversa nova com resumo",
+      name: "Continue in a new conversation with a summary",
     })
     await expect(glyphWidth(next)).toBe(14)
     await userEvent.click(next)
@@ -316,24 +314,24 @@ export const TooLong: Story = {
   },
 }
 
-/* No lugar do composer de verdade, só a moldura. */
+/* In place of the real composer, just the frame. */
 function ComposerFrame() {
   return (
     <div className="mt-2 grid min-h-[88px] gap-1 rounded-[14px] bg-background p-2 shadow-composer">
       <textarea
         rows={1}
-        aria-label="Mensagem para a Mídia paga"
-        placeholder="Peça algo à Mídia paga…"
+        aria-label="Message to Paid media"
+        placeholder="Ask Paid media for something…"
         className="min-h-6.5 resize-none bg-transparent px-1.5 py-0.5 text-sm leading-[22px] outline-none placeholder:text-faint-foreground"
       />
       <div className="mt-auto flex items-center gap-0.5">
-        <IconAction label="Anexar e mais" icon={IconPlus} />
+        <IconAction label="Attach and more" icon={IconPlus} />
         <Button
           variant="ghost"
           size="sm"
           className="h-7 gap-1 rounded-lg px-1.5 font-normal text-muted-foreground has-[>svg]:px-1.5"
         >
-          <span className="sr-only">Modelo: </span>Opus 5.5 · Médio
+          <span className="sr-only">Model: </span>Opus 5.5 · Medium
           <IconChevronDown
             aria-hidden="true"
             stroke={1.75}
@@ -341,8 +339,8 @@ function ComposerFrame() {
           />
         </Button>
         <span className="flex-1" />
-        <IconAction label="Ditar" icon={IconMicrophone} />
-        <Button size="icon-sm" aria-label="Enviar" disabled className="ml-1">
+        <IconAction label="Dictate" icon={IconMicrophone} />
+        <Button size="icon-sm" aria-label="Send" disabled className="ml-1">
           <IconArrowUp aria-hidden="true" stroke={2} />
         </Button>
       </div>
@@ -350,11 +348,10 @@ function ComposerFrame() {
   )
 }
 
-const STOP_REASON =
-  "O Meta Ads não respondeu depois de 5 tentativas. Nada foi alterado."
+const STOP_REASON = "Meta Ads didn't respond after 5 attempts. Nothing changed."
 
 export const TurnStopped: Story = {
-  name: "Turno parou (cartão acima do composer)",
+  name: "Turn stopped (card above the composer)",
   decorators: [
     (Story) => (
       <div className="w-[min(728px,calc(100vw-4rem))]">
@@ -370,22 +367,22 @@ export const TurnStopped: Story = {
   ),
   play: async ({ canvas }) => {
     const message = canvas.getByRole("status")
-    await expect(message).toHaveTextContent(`O trabalho parou${STOP_REASON}`)
+    await expect(message).toHaveTextContent(`The work stopped${STOP_REASON}`)
     await expect(message).not.toContainElement(
-      canvas.getByRole("button", { name: "Continuar" }),
+      canvas.getByRole("button", { name: "Continue" }),
     )
     const reason = canvas.getByTitle(STOP_REASON)
     await expect(getComputedStyle(reason).whiteSpace).toBe("nowrap")
     await expect(getComputedStyle(reason).textOverflow).toBe("ellipsis")
-    await userEvent.click(canvas.getByRole("button", { name: "Continuar" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Continue" }))
     await expect(retry).toHaveBeenCalledTimes(1)
-    canvas.getByRole("button", { name: "Continuar" }).blur()
+    canvas.getByRole("button", { name: "Continue" }).blur()
   },
 }
 
-/* Num cartão estreito o motivo desce para a própria linha e quebra, em vez de sumir no corte. */
+/* In a narrow card the reason drops to its own line and wraps, instead of getting cut off. */
 export const TurnStoppedMobile: Story = {
-  name: "Turno parou no celular",
+  name: "Turn stopped on a phone",
   parameters: { width: 360 },
   render: () => (
     <>
@@ -397,11 +394,11 @@ export const TurnStoppedMobile: Story = {
     const reason = canvas.getByTitle(STOP_REASON)
     await expect(getComputedStyle(reason).whiteSpace).toBe("normal")
     await expect(reason.scrollHeight).toBeLessThanOrEqual(reason.clientHeight)
-    const title = canvas.getByText("O trabalho parou").getBoundingClientRect()
+    const title = canvas.getByText("The work stopped").getBoundingClientRect()
     const below = reason.getBoundingClientRect()
     await expect(below.top).toBeGreaterThan(title.bottom - 1)
     await expect(below.left).toBe(title.left)
-    const action = canvas.getByRole("button", { name: "Continuar" })
+    const action = canvas.getByRole("button", { name: "Continue" })
     await expect(action.getBoundingClientRect().bottom).toBeLessThan(below.top)
     await expect(below.right).toBeGreaterThan(
       action.getBoundingClientRect().left,
@@ -410,23 +407,23 @@ export const TurnStoppedMobile: Story = {
   },
 }
 
-/* Ao reabrir a conversa, o que já foi lido volta sem região viva; só a região vazia da cópia do código aparece. */
+/* On reopening the conversation, what was already read comes back without a live region; only the empty one for copying the code shows. */
 export const Reopened: Story = {
-  name: "Ao reabrir a conversa (sem região viva)",
+  name: "On reopening the conversation (no live region)",
   render: () => (
     <div className="grid gap-3">
       <ConversationError
         live={false}
-        title="O Instagram está limitando pedidos agora"
-        description="Nada foi alterado. Tentei de novo às 14:40 e deu certo."
+        title="Instagram is limiting requests right now"
+        description="Nothing changed. I tried again at 14:40 and it worked."
       />
       <ConversationError
         live={false}
         severity="blocking"
-        title="O Meta Ads continua sem responder"
-        description="Tentei 5 vezes em 4 min. Nada foi alterado nas campanhas."
-        action={tryNow("Tentar de novo")}
-        details="meta_api 503 · 5 tentativas · req 8f2c"
+        title="Meta Ads still isn't responding"
+        description="I tried 5 times in 4 min. Nothing changed in the campaigns."
+        action={tryNow("Try again")}
+        details="meta_api 503 · 5 attempts · req 8f2c"
       />
       <TurnStoppedCard live={false} reason={STOP_REASON} onContinue={retry} />
     </div>
@@ -444,7 +441,7 @@ export const Reopened: Story = {
       await expect(message).not.toHaveAttribute("role")
     await expect(canvas.queryByRole("alert")).toBeNull()
     await expect(canvas.queryByRole("status")).toBeNull()
-    await userEvent.click(canvas.getByRole("button", { name: "Detalhes" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Details" }))
     await expect(canvas.queryByRole("alert")).toBeNull()
     const copyRegions = canvas.queryAllByRole("status")
     await expect(
@@ -452,22 +449,22 @@ export const Reopened: Story = {
         (node) => node.dataset.slot === "copy-announcer" && !node.textContent,
       ),
     ).toBe(true)
-    await userEvent.click(canvas.getByRole("button", { name: "Detalhes" }))
-    canvas.getByRole("button", { name: "Detalhes" }).blur()
+    await userEvent.click(canvas.getByRole("button", { name: "Details" }))
+    canvas.getByRole("button", { name: "Details" }).blur()
   },
 }
 
-const UNKNOWN_CODE = "internal_error · turno 4b1e · 14:32:08"
+const UNKNOWN_CODE = "internal_error · turn 4b1e · 14:32:08"
 
-/* O código vai para o suporte com um clique; o leitor ouve "Detalhes copiados". */
+/* The code goes to support with one click; the screen reader hears "Details copied". */
 export const Unknown: Story = {
-  name: "Desconhecido com detalhes",
+  name: "Unknown with details",
   args: {
     severity: "blocking",
-    title: "Algo deu errado do nosso lado",
+    title: "Something went wrong on our side",
     description:
-      "Não sei se a legenda foi salva. Confira o rascunho antes de tentar de novo.",
-    action: tryNow("Tentar de novo"),
+      "I don't know if the caption was saved. Check the draft before you try again.",
+    action: tryNow("Try again"),
     details: UNKNOWN_CODE,
     defaultDetailsOpen: true,
   },
@@ -477,29 +474,28 @@ export const Unknown: Story = {
     await expect(canvas.getByText(UNKNOWN_CODE)).toBeVisible()
     await expect(alert).not.toContainElement(canvas.getByText(UNKNOWN_CODE))
     await expect(
-      canvas.getByRole("button", { name: "Detalhes" }),
+      canvas.getByRole("button", { name: "Details" }),
     ).toHaveAttribute("aria-expanded", "true")
     const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue()
-    const copy = canvas.getByRole("button", { name: "Copiar para o suporte" })
+    const copy = canvas.getByRole("button", { name: "Copy for support" })
     await userEvent.click(copy)
     await expect(write).toHaveBeenCalledWith(UNKNOWN_CODE)
-    await waitFor(() => expect(copy).toHaveTextContent("Copiado"))
+    await waitFor(() => expect(copy).toHaveTextContent("Copied"))
     await expect(
       canvasElement.querySelector("[data-slot=copy-announcer]"),
-    ).toHaveTextContent("Detalhes copiados")
+    ).toHaveTextContent("Details copied")
     await expect(alert.textContent).toBe(said)
     write.mockRestore()
-    await waitFor(
-      () => expect(copy).toHaveTextContent("Copiar para o suporte"),
-      { timeout: 3000 },
-    )
+    await waitFor(() => expect(copy).toHaveTextContent("Copy for support"), {
+      timeout: 3000,
+    })
     copy.blur()
   },
 }
 
-/* O HTML do servidor hidrata 2 s depois: a contagem só entra no cliente, sem o React acusar divergência. */
+/* The server HTML hydrates 2 s later: the countdown only starts on the client, without React reporting a mismatch. */
 export const Hydrated: Story = {
-  name: "Hidratado depois do servidor",
+  name: "Hydrated after the server",
   render: () => <div data-testid="ssr" />,
   play: async ({ canvas }) => {
     const realNow = Date.now
@@ -508,21 +504,21 @@ export const Hydrated: Story = {
     Date.now = () => realNow() + shift
     const tree = (
       <ConversationError
-        title="O Meta Ads continua sem responder"
+        title="Meta Ads still isn't responding"
         retryAt={start + 30_000}
       />
     )
     const host = canvas.getByTestId("ssr")
     host.innerHTML = renderToString(tree)
-    await expect(host).toHaveTextContent("O Meta Ads continua sem responder")
-    await expect(host).not.toHaveTextContent("Vou tentar")
+    await expect(host).toHaveTextContent("Meta Ads still isn't responding")
+    await expect(host).not.toHaveTextContent("Trying again")
     shift = 2_000
     const errors: unknown[] = []
     const root = hydrateRoot(host, tree, {
       onRecoverableError: (error) => errors.push(error),
     })
     try {
-      await waitFor(() => expect(host).toHaveTextContent(/em 2[78] s/))
+      await waitFor(() => expect(host).toHaveTextContent(/in 2[78] s/))
       await expect(errors).toEqual([])
     } finally {
       Date.now = realNow

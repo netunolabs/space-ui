@@ -9,7 +9,7 @@ import { RetryAction, VersionSwitcher } from "./message-versions"
 import { FeedbackThumbs, ResponseFeedback } from "./response-feedback"
 
 const meta = {
-  title: "AI Chat/Mensagens/Tentar de novo e versões",
+  title: "AI Chat/Messages/Retry and versions",
   component: RetryAction,
   tags: ["autodocs"],
   decorators: [
@@ -31,16 +31,16 @@ type Version = readonly [title: string, caption: string]
 
 const VERSIONS: Version[] = [
   [
-    "Legenda revisada:",
-    "Kit Natal Lumi: presente que cuida de quem você ama, com frete grátis e entrega em até 2 dias úteis. #presentedenatal",
+    "Revised caption:",
+    "Lumi Holiday Kit: a gift that takes care of the people you love, with free shipping and delivery within 2 business days. #holidaygift",
   ],
   [
-    "Versão mais curta:",
-    "Kit Natal Lumi: presente que cuida, entrega em 2 dias.",
+    "Shorter version:",
+    "Lumi Holiday Kit: a gift that cares, delivered in 2 days.",
   ],
   [
-    "Versão mais descontraída:",
-    "Bateu a dúvida do presente? O Kit Natal Lumi resolve e ainda chega em 2 dias. #presentedenatal",
+    "More casual version:",
+    "Stuck on what to give? The Lumi Holiday Kit has you covered and still arrives in 2 days. #holidaygift",
   ],
 ]
 
@@ -52,14 +52,14 @@ type ReplyProps = Partial<React.ComponentProps<typeof AgentMessageActions>> & {
   dimmed?: boolean
 }
 
-/* A barra completa do protótipo: avaliação de verdade e o "Mais" com os três itens. */
+/* The prototype's full bar: real feedback and "More" with its three items. */
 function Reply({ version = VERSIONS[0], dimmed, ...props }: ReplyProps) {
   const [title, caption] = version
   const text = `${title}\n\n${caption}`
   return (
     <ResponseFeedback>
       <AgentMessage
-        agentName="Revisor de textos"
+        agentName="Copy editor"
         dimmed={dimmed}
         actions={
           <AgentMessageActions
@@ -70,7 +70,7 @@ function Reply({ version = VERSIONS[0], dimmed, ...props }: ReplyProps) {
             onRetry={retry}
             onRetryWith={retryWith}
             feedback={<FeedbackThumbs />}
-            link="https://example.com/c/kit-natal#m-42"
+            link="https://example.com/c/holiday-kit#m-42"
             onQuote={() => {}}
             plainText={text}
             {...props}
@@ -97,41 +97,41 @@ function Versions() {
 const announcer = (root: HTMLElement, slot: string) =>
   root.querySelector(`[data-slot=${slot}]`)
 
-/* Com uma versão só, não há seletor; o "Tentar de novo" pede outra e avisa o leitor de tela. */
+/* With a single version there is no switcher; "Try again" asks for another and tells the screen reader. */
 export const OneVersion: Story = {
-  name: "Uma versão (sem seletor)",
+  name: "One version (no switcher)",
   render: () => <Reply />,
   play: async ({ canvas, canvasElement }) => {
     retry.mockClear()
     await expect(
-      canvas.queryByRole("button", { name: "Versão anterior" }),
+      canvas.queryByRole("button", { name: "Previous version" }),
     ).toBeNull()
     await userEvent.tab()
     await userEvent.tab()
-    const button = canvas.getByRole("button", { name: "Tentar de novo" })
+    const button = canvas.getByRole("button", { name: "Try again" })
     await expect(button).toHaveFocus()
     await userEvent.keyboard("{Enter}")
     await expect(retry).toHaveBeenCalledOnce()
     const region = announcer(canvasElement, "retry-announcer") as HTMLElement
-    await expect(region).toHaveTextContent("Gerando outra versão")
+    await expect(region).toHaveTextContent("Generating another version")
     const said = region.firstElementChild
     await userEvent.keyboard("{Enter}")
     await expect(retry).toHaveBeenCalledTimes(2)
-    await expect(region).toHaveTextContent("Gerando outra versão")
+    await expect(region).toHaveTextContent("Generating another version")
     await expect(region.firstElementChild).not.toBe(said)
     button.blur()
   },
 }
 
-/* Enquanto a nova chega, a antiga esmaece, o contador gira e nada troca a versão. */
+/* While the new one arrives, the old one fades, the counter spins and nothing switches the version. */
 export const Generating: Story = {
-  name: "Gerando outra (a antiga a 60%)",
+  name: "Generating another (the old one at 60%)",
   render: () => (
     <Reply
       version={VERSIONS[1]}
       dimmed
       versions={{ value: 2, count: 3, generating: true }}
-      retryDisabledReason="Gerando outra versão"
+      retryDisabledReason="Generating another version"
     />
   ),
   play: async ({ canvas, canvasElement }) => {
@@ -143,18 +143,20 @@ export const Generating: Story = {
     ) as HTMLElement
     await expect(switcher.querySelector("[data-slot=spinner]")).toBeTruthy()
     await expect(switcher).toHaveTextContent("3/3")
-    const back = canvas.getByRole("button", { name: "Versão anterior" })
+    const back = canvas.getByRole("button", { name: "Previous version" })
     await expect(back).toHaveAttribute("aria-disabled", "true")
     await expect(
-      canvas.getByRole("button", { name: "Próxima versão" }),
+      canvas.getByRole("button", { name: "Next version" }),
     ).toHaveAttribute("aria-disabled", "true")
     await userEvent.tab()
     await expect(back).toHaveFocus()
     await userEvent.keyboard("{Alt>}{ArrowLeft}{/Alt}")
-    await expect(within(switcher).getByText("Versão 3 de 3")).toBeTruthy()
-    const again = canvas.getByRole("button", { name: "Tentar de novo" })
+    await expect(within(switcher).getByText("Version 3 of 3")).toBeTruthy()
+    const again = canvas.getByRole("button", { name: "Try again" })
     await expect(again).toHaveAttribute("aria-disabled", "true")
-    await expect(again).toHaveAccessibleDescription("Gerando outra versão")
+    await expect(again).toHaveAccessibleDescription(
+      "Generating another version",
+    )
     await userEvent.click(again)
     await expect(retry).not.toHaveBeenCalled()
     await userEvent.unhover(again)
@@ -162,9 +164,9 @@ export const Generating: Story = {
   },
 }
 
-/* As setas e Alt + ← → trocam a versão; nas pontas, a seta para. */
+/* The arrows and Alt + ← → switch the version; at the ends, the arrow stops. */
 export const ManyVersions: Story = {
-  name: "Várias versões ‹ 2/3 ›",
+  name: "Several versions ‹ 2/3 ›",
   render: () => <Versions />,
   play: async ({ canvas, canvasElement }) => {
     const switcher = canvasElement.querySelector(
@@ -172,13 +174,13 @@ export const ManyVersions: Story = {
     ) as HTMLElement
     await expect(switcher).toHaveTextContent("2/3")
     await expect(canvas.getByText(VERSIONS[1][1])).toBeVisible()
-    const next = canvas.getByRole("button", { name: "Próxima versão" })
+    const next = canvas.getByRole("button", { name: "Next version" })
     await userEvent.click(next)
     await expect(canvas.getByText(VERSIONS[2][1])).toBeVisible()
-    await expect(within(switcher).getByText("Versão 3 de 3")).toBeTruthy()
+    await expect(within(switcher).getByText("Version 3 of 3")).toBeTruthy()
     await expect(
       announcer(canvasElement, "version-announcer"),
-    ).toHaveTextContent("Mostrando a versão 3 de 3")
+    ).toHaveTextContent("Showing version 3 of 3")
     await expect(next).toHaveAttribute("aria-disabled", "true")
     await expect(next).toHaveFocus()
     await userEvent.keyboard("{Enter}")
@@ -191,9 +193,9 @@ export const ManyVersions: Story = {
   },
 }
 
-/* A seta ao lado abre os ajustes; escolher um pede a versão ajustada e avisa o leitor de tela. */
+/* The arrow next to it opens the changes; picking one asks for that version and tells the screen reader. */
 export const AdjustMenuOpen: Story = {
-  name: "Menu de ajustes aberto",
+  name: "Changes menu open",
   render: () => (
     <div className="pb-48">
       <Reply />
@@ -205,27 +207,27 @@ export const AdjustMenuOpen: Story = {
     await userEvent.tab()
     await userEvent.tab()
     const chevron = canvas.getByRole("button", {
-      name: "Tentar de novo com ajuste",
+      name: "Try again with a change",
     })
     await expect(chevron).toHaveFocus()
     const tip = await screen.findByRole("tooltip")
-    await waitFor(() => expect(tip).toHaveTextContent(/^Ajustes$/))
-    await expect(chevron).toHaveAccessibleName("Tentar de novo com ajuste")
+    await waitFor(() => expect(tip).toHaveTextContent(/^Changes$/))
+    await expect(chevron).toHaveAccessibleName("Try again with a change")
     await userEvent.keyboard("{Enter}")
     const menu = await screen.findByRole("menu")
     const items = within(menu).getAllByRole("menuitem")
     await expect(items.map((item) => item.textContent)).toEqual([
-      "Mais curto",
-      "Mais longo",
-      "Mais formal",
-      "Mais descontraído",
-      "Outra abordagem",
+      "Shorter",
+      "Longer",
+      "More formal",
+      "More casual",
+      "Another approach",
     ])
     await waitFor(() => expect(items[0]).toHaveAttribute("data-highlighted"))
     await userEvent.keyboard("{Enter}")
     await expect(retryWith).toHaveBeenCalledWith("shorter")
     await expect(announcer(canvasElement, "retry-announcer")).toHaveTextContent(
-      "Gerando uma versão mais curta",
+      "Generating a shorter version",
     )
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
     await expect(chevron).toHaveFocus()
@@ -237,58 +239,60 @@ export const AdjustMenuOpen: Story = {
   },
 }
 
-/* Com o agente ocupado, os dois botões ficam no Tab, mas não agem: a dica diz por quê. */
+/* While the agent is busy, both buttons stay in the Tab order but do nothing: the tooltip says why. */
 export const DisabledDuringWork: Story = {
-  name: "Desabilitado durante outro trabalho",
-  render: () => <Reply retryDisabledReason="Espere o agente terminar" />,
+  name: "Disabled during other work",
+  render: () => <Reply retryDisabledReason="Wait for the agent to finish" />,
   play: async ({ canvas }) => {
     retry.mockClear()
     await userEvent.tab()
     await userEvent.tab()
-    const again = canvas.getByRole("button", { name: "Tentar de novo" })
+    const again = canvas.getByRole("button", { name: "Try again" })
     await expect(again).toHaveFocus()
     await expect(again).toHaveAttribute("aria-disabled", "true")
-    await expect(again).toHaveAccessibleDescription("Espere o agente terminar")
+    await expect(again).toHaveAccessibleDescription(
+      "Wait for the agent to finish",
+    )
     await userEvent.keyboard("{Enter}")
     await expect(retry).not.toHaveBeenCalled()
     const chevron = canvas.getByRole("button", {
-      name: "Tentar de novo com ajuste",
+      name: "Try again with a change",
     })
     await expect(chevron).toHaveAttribute("aria-disabled", "true")
     const tip = await screen.findByRole("tooltip")
     await waitFor(() => expect(tip).toBeVisible())
-    await expect(tip).toHaveTextContent("Espere o agente terminar")
+    await expect(tip).toHaveTextContent("Wait for the agent to finish")
   },
 }
 
-/* Só com os ajustes, o "Tentar de novo" fica desligado: sem `onRetry`, ele não teria o que fazer. */
+/* With only the changes, "Try again" is off: without `onRetry` it would have nothing to do. */
 export const OnlyAdjustments: Story = {
-  name: "Só com ajustes (sem onRetry)",
+  name: "Changes only (no onRetry)",
   render: () => <Reply onRetry={undefined} />,
   play: async ({ canvas }) => {
-    const again = canvas.getByRole("button", { name: "Tentar de novo" })
+    const again = canvas.getByRole("button", { name: "Try again" })
     await expect(again).toBeDisabled()
     const chevron = canvas.getByRole("button", {
-      name: "Tentar de novo com ajuste",
+      name: "Try again with a change",
     })
     await expect(chevron).toBeEnabled()
     await expect(chevron).not.toHaveAttribute("aria-disabled")
   },
 }
 
-/* Depois que a resposta publicou, tentar de novo não volta atrás: o clique não age. */
+/* Once the reply has published, trying again does not undo it: the click does nothing. */
 export const BlockedPublished: Story = {
-  name: "Bloqueado (a resposta já publicou)",
+  name: "Blocked (the reply already published)",
   render: () => (
-    <Reply retryDisabledReason="Esta resposta já publicou um post" />
+    <Reply retryDisabledReason="This reply already published a post" />
   ),
   play: async ({ canvas }) => {
     retry.mockClear()
-    const again = canvas.getByRole("button", { name: "Tentar de novo" })
+    const again = canvas.getByRole("button", { name: "Try again" })
     await userEvent.click(again)
     await expect(retry).not.toHaveBeenCalled()
     const chevron = canvas.getByRole("button", {
-      name: "Tentar de novo com ajuste",
+      name: "Try again with a change",
     })
     await userEvent.click(chevron)
     await expect(screen.queryByRole("menu")).toBeNull()
@@ -297,18 +301,18 @@ export const BlockedPublished: Story = {
     const tip = document.getElementById(
       again.getAttribute("aria-describedby") ?? "",
     )
-    await expect(tip).toHaveTextContent("Esta resposta já publicou um post")
+    await expect(tip).toHaveTextContent("This reply already published a post")
     await waitFor(() => expect(tip).toBeVisible())
   },
 }
 
-/* O campo "Conte mais" da avaliação é de outro componente: aqui, só um Textarea dentro da mensagem. */
+/* The feedback's "Tell us more" field belongs to another component: here it is just a Textarea inside the message. */
 function VersionsWithField() {
   const [value, setValue] = React.useState(1)
   const [title, caption] = VERSIONS[value]
   return (
     <AgentMessage
-      agentName="Revisor de textos"
+      agentName="Copy editor"
       actions={
         <AgentMessageActions
           text={caption}
@@ -323,33 +327,36 @@ function VersionsWithField() {
       <p>{title}</p>
       <p>{caption}</p>
       <div data-slot="feedback-placeholder">
-        <Textarea aria-label="Conte mais" defaultValue="Ficou longa demais" />
+        <Textarea
+          aria-label="Tell us more"
+          defaultValue="It came out too long"
+        />
       </div>
     </AgentMessage>
   )
 }
 
-/* Num campo da mensagem, Alt + ← é andar por palavra: a versão não troca e o cursor anda. */
+/* In a message field, Alt + ← moves by word: the version does not switch and the caret moves. */
 export const AltInField: Story = {
-  name: "Alt + seta dentro de um campo",
+  name: "Alt + arrow inside a field",
   render: () => <VersionsWithField />,
   play: async ({ canvas, canvasElement }) => {
     const switcher = canvasElement.querySelector(
       "[data-slot=version-switcher]",
     ) as HTMLElement
     const field = canvas.getByRole("textbox", {
-      name: "Conte mais",
+      name: "Tell us more",
     }) as HTMLTextAreaElement
     await userEvent.click(field)
     field.setSelectionRange(field.value.length, field.value.length)
     await userEvent.keyboard("{Alt>}{ArrowLeft}{/Alt}")
     await expect(switcher).toHaveTextContent("2/3")
     await expect(field.selectionStart).toBeLessThan(field.value.length)
-    canvas.getByRole("button", { name: "Copiar" }).focus()
+    canvas.getByRole("button", { name: "Copy" }).focus()
     await userEvent.keyboard("{Alt>}{ArrowLeft}{/Alt}")
     await expect(switcher).toHaveTextContent("1/3")
     await expect(canvas.getByText(VERSIONS[0][1])).toBeVisible()
-    canvas.getByRole("button", { name: "Copiar" }).blur()
+    canvas.getByRole("button", { name: "Copy" }).blur()
   },
 }
 
@@ -359,7 +366,7 @@ function FirstVersion() {
   const [value, setValue] = React.useState(0)
   return (
     <AgentMessage
-      agentName="Revisor de textos"
+      agentName="Copy editor"
       actions={
         <VersionSwitcher
           ref={switcherRef}
@@ -374,9 +381,9 @@ function FirstVersion() {
   )
 }
 
-/* Na ponta, Alt + seta não troca nada e a tecla fica com a mensagem: no Windows, Alt + ← é Voltar. O ref do app chega ao seletor. */
+/* At the end, Alt + arrow switches nothing and the message keeps the key: on Windows, Alt + ← is Back. The app's ref reaches the switcher. */
 export const AltAtEnds: Story = {
-  name: "Alt + seta na primeira versão",
+  name: "Alt + arrow on the first version",
   render: () => <FirstVersion />,
   play: async ({ canvasElement }) => {
     const switcher = canvasElement.querySelector(
@@ -389,7 +396,7 @@ export const AltAtEnds: Story = {
     }
     window.addEventListener("keydown", record)
     const next = within(switcher).getByRole("button", {
-      name: "Próxima versão",
+      name: "Next version",
     })
     next.focus()
     await userEvent.keyboard("{Alt>}{ArrowLeft}{/Alt}")

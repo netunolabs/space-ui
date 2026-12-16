@@ -6,19 +6,19 @@ export const guide: Guide = {
       id: "single-request",
       title: "One request on its own",
       description:
-        "Without `position` and `total` there is no pager, and after the answer the sheet offers Fechar instead of Próximo pendente. `onAction` returns a Promise for Aprovar and Recusar, so the button spins until the app settles, and Desfazer brings the request back.",
+        "Without `position` and `total` there is no pager, and after the answer the sheet offers Close instead of Next pending. `onAction` returns a Promise for Approve and Decline, so the button spins until the app settles, and Undo brings the request back.",
     },
     {
       id: "expired",
       title: "A request that expired",
       description:
-        "`expired` swaps the buttons for Abrir conversa and Dispensar, and `outcome` says what stayed the same. Dispensar closes the sheet by itself; the app only handles Abrir conversa.",
+        "`expired` swaps the buttons for Open conversation and Dismiss, and `outcome` says what stayed the same. Dismiss closes the sheet by itself; the app only handles Open conversation.",
     },
     {
       id: "needs-desktop",
       title: "Too big for the phone",
       description:
-        "`needs-desktop` keeps the agent and the summary but takes Aprovar away. Abrir no computador and Ver resumo reach `onAction`; here both close the sheet and the page says what comes next.",
+        "`needs-desktop` keeps the agent and the summary but takes Approve away. Open on the computer and View summary reach `onAction`; here both close the sheet and the page says what comes next.",
     },
   ],
   api: [
@@ -35,14 +35,14 @@ export const guide: Guide = {
         },
         {
           name: "agentHue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "The color of the agent's avatar.",
         },
         {
           name: "requestedAt",
           type: "string | number | Date",
           required: true,
-          description: 'When it was asked, shown as "há 5 min".',
+          description: 'When it was asked, shown as "5 min ago".',
         },
         {
           name: "now",
@@ -61,7 +61,7 @@ export const guide: Guide = {
           name: "details",
           type: "{ label: string; value: string }[]",
           description:
-            "The before and after in label and value rows, such as Hoje, Proposto and Até.",
+            "The before and after in label and value rows, such as Today, Proposed and Until.",
         },
         {
           name: "status",
@@ -72,27 +72,26 @@ export const guide: Guide = {
             {
               name: "pending",
               description:
-                "The request with Aprovar, Recusar and Abrir conversa.",
+                "The request with Approve, Decline and Open conversation.",
             },
             {
               name: "approved",
-              description:
-                "The result, with Próximo pendente or Fechar, and Desfazer.",
+              description: "The result, with Next pending or Close, and Undo.",
             },
             {
               name: "rejected",
               description:
-                "The result, with Próximo pendente or Fechar, and Dizer o motivo.",
+                "The result, with Next pending or Close, and Give the reason.",
             },
             {
               name: "expired",
               description:
-                "Nobody answered in time: Abrir conversa and Dispensar.",
+                "Nobody answered in time: Open conversation and Dismiss.",
             },
             {
               name: "needs-desktop",
               description:
-                "Too much to check on a small screen: the summary stays, with Abrir no computador and Ver resumo.",
+                "Too much to check on a small screen: the summary stays, with Open on the computer and View summary.",
             },
           ],
         },
@@ -108,11 +107,12 @@ export const guide: Guide = {
           description:
             "Every button of the sheet. Return a Promise from `approve` and `reject` to keep the button spinning until it settles. `dismiss` also closes the sheet.",
           values: [
-            { name: "approve", description: "Aprovar." },
-            { name: "reject", description: "Recusar." },
+            { name: "approve", description: "Approve." },
+            { name: "reject", description: "Decline." },
             {
               name: "open-conversation",
-              description: "Abrir conversa, on a pending or expired request.",
+              description:
+                "Open conversation, on a pending or expired request.",
             },
             {
               name: "previous",
@@ -121,24 +121,24 @@ export const guide: Guide = {
             {
               name: "next",
               description:
-                "The pager's right arrow, a swipe to the left, or Próximo pendente.",
+                "The pager's right arrow, a swipe to the left, or Next pending.",
             },
-            { name: "undo", description: "Desfazer, after approving." },
+            { name: "undo", description: "Undo, after approving." },
             {
               name: "explain",
-              description: "Dizer o motivo, after rejecting.",
+              description: "Give the reason, after rejecting.",
             },
             {
               name: "dismiss",
-              description: "Fechar or Dispensar. The sheet closes by itself.",
+              description: "Close or Dismiss. The sheet closes by itself.",
             },
             {
               name: "open-desktop",
-              description: "Abrir no computador, on `needs-desktop`.",
+              description: "Open on the computer, on `needs-desktop`.",
             },
             {
               name: "show-summary",
-              description: "Ver resumo, on `needs-desktop`.",
+              description: "View summary, on `needs-desktop`.",
             },
           ],
         },
@@ -146,19 +146,19 @@ export const guide: Guide = {
           name: "biometricHint",
           type: "string",
           description:
-            "Puts a fingerprint on Aprovar and this line under the buttons. Asking for the fingerprint is up to your `onAction`.",
+            "Puts a fingerprint on Approve and this line under the buttons. Asking for the fingerprint is up to your `onAction`.",
         },
         {
           name: "position",
           type: "number",
           description:
-            'Where this request is among the pending ones, from 1. With `total` above 1, it adds the pager "2 de 3 pendentes".',
+            'Where this request is among the pending ones, from 1. With `total` above 1, it adds the pager "2 of 3 pending".',
         },
         {
           name: "total",
           type: "number",
           description:
-            "How many are pending, this one included. Above 1, the result offers Próximo pendente instead of Fechar, so leave out the requests already decided.",
+            "How many are pending, this one included. Above 1, the result offers Next pending instead of Close, so leave out the requests already decided.",
         },
         {
           name: "open",
@@ -197,9 +197,9 @@ export const guide: Guide = {
   accessibility: [
     "The sheet is a modal dialog named by the agent and described by `summary`; on approved, rejected and expired, the result's title names it instead. Tab stays inside it, and Escape closes it.",
     "It opens with the focus on the sheet itself, so screen readers start from the name and the summary.",
-    'When `status` leaves `pending`, the result is announced, such as "Aprovado.", and takes the focus. Back on `pending`, as after Desfazer, the focus goes to the summary.',
-    'Aprovar and Recusar announce "Aprovando" and "Recusando" when the Promise from `onAction` takes more than a second.',
-    'Every button is at least 44px on both sides. The pager\'s arrows stay focusable with `aria-disabled` at the ends, and "2 de 3 pendentes" is a polite live region.',
+    'When `status` leaves `pending`, the result is announced, such as "Approved.", and takes the focus. Back on `pending`, as after Undo, the focus goes to the summary.',
+    'Approve and Decline announce "Approving" and "Declining" when the Promise from `onAction` takes more than a second.',
+    'Every button is at least 44px on both sides. The pager\'s arrows stay focusable with `aria-disabled` at the ends, and "2 of 3 pending" is a polite live region.',
     "Swiping sideways between requests works with touch or a pen, not a mouse; the arrows do the same for everyone. The drag handle is hidden from screen readers.",
   ],
 }

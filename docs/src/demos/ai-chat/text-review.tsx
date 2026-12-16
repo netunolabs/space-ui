@@ -7,24 +7,24 @@ import {
 
 const caption: CopySegment[] = [
   {
-    id: "verbo",
-    remove: "Nos presenteia",
-    insert: "Presenteie",
-    reason: "Concordância",
+    id: "verb",
+    remove: "Treats",
+    insert: "Treat",
+    reason: "Agreement",
   },
-  " quem você ama com o Kit Natal Lumi: sérum, hidratante e máscara facial numa nécessaire exclusiva. E tem ",
+  " the people you love to the Lumi Holiday Kit: serum, moisturizer and face mask in an exclusive pouch. It comes with ",
   {
-    id: "frete",
-    remove: "frete grátis",
-    insert: "frete sem custo",
-    reason: "Termo proibido no guia da marca: grátis",
+    id: "shipping",
+    remove: "free shipping",
+    insert: "shipping at no cost",
+    reason: "Term banned in the brand guide: free",
   },
-  " para todo o Brasil até 20/12. ",
+  " across Brazil until Dec 20. ",
   {
-    id: "tom",
-    remove: "Corre que acaba rápido!",
-    insert: "São poucas unidades.",
-    reason: "Tom da marca",
+    id: "tone",
+    remove: "Hurry, it won't last!",
+    insert: "Only a few left.",
+    reason: "Brand voice",
   },
 ]
 
@@ -44,7 +44,7 @@ export default function TextReviewDemo() {
 
   return (
     <CopyReview
-      label="Revisão da legenda do Kit Natal"
+      label="Holiday Kit caption review"
       segments={caption}
       appliedAt={appliedAt}
       onApply={apply}

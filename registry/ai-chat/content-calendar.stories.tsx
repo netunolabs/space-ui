@@ -5,17 +5,17 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { sampleImages } from "../.storybook/samples"
 import { type CalendarPost, ContentCalendar } from "./content-calendar"
 
-const agent = { name: "Community manager", hue: "netuno" as const }
+const agent = { name: "Community manager", hue: "uranus" as const }
 
 const carousel: CalendarPost = {
-  id: "carrossel",
+  id: "carousel",
   date: "2026-12-17",
   time: "18:00",
   platform: "instagram",
-  title: "Carrossel Kit Natal",
+  title: "Holiday Kit carousel",
   image: sampleImages[3],
   caption:
-    "Três fotos do kit e a legenda “Presente que cuida de quem você ama”. Melhor horário da semana para a conta.",
+    "Three photos of the kit and the caption “A gift that cares for the people you love”. Best time of the week for the account.",
   agent,
 }
 
@@ -25,15 +25,15 @@ const week: CalendarPost[] = [
     date: "2026-12-14",
     time: "18:00",
     platform: "instagram",
-    title: "Reels Ritual da noite",
+    title: "Night ritual Reel",
     agent,
   },
   {
-    id: "enquete",
+    id: "poll",
     date: "2026-12-15",
     time: "12:30",
     platform: "instagram",
-    title: "Stories Enquete de presentes",
+    title: "Gift poll Stories",
     agent,
   },
   {
@@ -41,7 +41,7 @@ const week: CalendarPost[] = [
     date: "2026-12-15",
     time: "20:00",
     platform: "instagram",
-    title: "Live com a dermatologista",
+    title: "Live with the dermatologist",
     status: "existing",
   },
   {
@@ -49,7 +49,7 @@ const week: CalendarPost[] = [
     date: "2026-12-16",
     time: "19:00",
     platform: "tiktok",
-    title: "Tutorial do sérum",
+    title: "Serum tutorial",
     agent,
   },
   carousel,
@@ -58,39 +58,39 @@ const week: CalendarPost[] = [
     date: "2026-12-18",
     time: "12:30",
     platform: "tiktok",
-    title: "Unboxing do kit",
+    title: "Kit unboxing",
     image: sampleImages[0],
     agent,
   },
   {
-    id: "frete",
+    id: "shipping",
     date: "2026-12-19",
     time: "10:00",
     platform: "instagram",
-    title: "Último dia de frete grátis",
+    title: "Last day of free shipping",
     agent,
   },
   {
-    id: "bastidores",
+    id: "behind-the-scenes",
     date: "2026-12-20",
     time: "11:00",
     platform: "linkedin",
-    title: "Bastidores do fim de ano",
+    title: "Year-end behind the scenes",
     status: "existing",
   },
 ]
 
 const christmasLive: CalendarPost = {
-  id: "live-natal",
+  id: "holiday-live",
   date: "2026-12-17",
   time: "18:00",
   platform: "instagram",
-  title: "Live de Natal",
+  title: "Holiday live",
   status: "existing",
 }
 
 const meta = {
-  title: "AI Chat/Mídia/Calendário de conteúdo",
+  title: "AI Chat/Media/Content calendar",
   component: ContentCalendar,
   tags: ["autodocs"],
   args: {
@@ -117,97 +117,97 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const carouselName = (day: string, time = "18:00") =>
-  `Instagram, ${day}, ${time}, Carrossel Kit Natal, proposto`
+  `Instagram, ${day}, ${time}, Holiday Kit carousel, proposed`
 
 const moveHint =
-  "Arraste ou use as setas: esquerda e direita mudam o dia, cima e baixo mudam a hora em 30 minutos."
+  "Drag or use the arrow keys: left and right change the day, up and down change the time by 30 minutes."
 
-/* As setas movem o post de dia e de hora, o foco fica nele e o leitor ouve "Movido para sexta, 18, 18:00". */
+/* The arrows move the post by day and time, focus stays on it and the screen reader hears "Moved to Friday, 18, 18:00". */
 export const Proposed: Story = {
-  name: "Proposto",
+  name: "Proposed",
   play: async ({ args, canvas }) => {
     await expect(
-      canvas.getByText("Plano de 14 a 20 dez · 6 posts"),
+      canvas.getByText("Plan for Dec 14 – 20 · 6 posts"),
     ).toBeVisible()
     await expect(
-      canvas.getByRole("table", { name: "Semana de 14 a 20 dez" }),
+      canvas.getByRole("table", { name: "Week of Dec 14 – 20" }),
     ).toBeInTheDocument()
     const headers = canvas.getAllByRole("columnheader")
     await expect(headers.map((header) => header.textContent)).toEqual([
-      "seg 14",
-      "ter 15",
-      "qua 16",
-      "qui 17",
-      "sex 18",
-      "sáb 19",
-      "dom 20",
+      "Mon 14",
+      "Tue 15",
+      "Wed 16",
+      "Thu 17",
+      "Fri 18",
+      "Sat 19",
+      "Sun 20",
     ])
     const slot = canvas.getByRole("button", {
-      name: carouselName("quinta, 17"),
+      name: carouselName("Thursday, 17"),
     })
     await expect(slot).toHaveAccessibleDescription(moveHint)
     slot.focus()
     await userEvent.keyboard("{ArrowRight}")
     await expect(args.onMove).toHaveBeenCalledWith(
-      expect.objectContaining({ id: "carrossel" }),
+      expect.objectContaining({ id: "carousel" }),
       { date: "2026-12-18", time: "18:00" },
     )
     await waitFor(() =>
       expect(
-        canvas.getByRole("button", { name: carouselName("sexta, 18") }),
+        canvas.getByRole("button", { name: carouselName("Friday, 18") }),
       ).toHaveFocus(),
     )
     await expect(canvas.getByRole("status")).toHaveTextContent(
-      "Movido para sexta, 18, 18:00",
+      "Moved to Friday, 18, 18:00",
     )
     await userEvent.keyboard("{ArrowLeft}")
     await waitFor(() =>
       expect(
-        canvas.getByRole("button", { name: carouselName("quinta, 17") }),
+        canvas.getByRole("button", { name: carouselName("Thursday, 17") }),
       ).toHaveFocus(),
     )
     await userEvent.keyboard("{ArrowDown}")
     await expect(args.onMove).toHaveBeenLastCalledWith(
-      expect.objectContaining({ id: "carrossel" }),
+      expect.objectContaining({ id: "carousel" }),
       { date: "2026-12-17", time: "18:30" },
     )
     await waitFor(() =>
       expect(
         canvas.getByRole("button", {
-          name: carouselName("quinta, 17", "18:30"),
+          name: carouselName("Thursday, 17", "18:30"),
         }),
       ).toHaveFocus(),
     )
     await expect(canvas.getByRole("status")).toHaveTextContent(
-      "Movido para quinta, 17, 18:30",
+      "Moved to Thursday, 17, 18:30",
     )
     await userEvent.keyboard("{ArrowUp}")
     await waitFor(() =>
       expect(
-        canvas.getByRole("button", { name: carouselName("quinta, 17") }),
+        canvas.getByRole("button", { name: carouselName("Thursday, 17") }),
       ).toHaveFocus(),
     )
     await expect(
-      canvas.getByRole("button", { name: "Aprovar todos" }),
+      canvas.getByRole("button", { name: "Approve all" }),
     ).toBeVisible()
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* O pedido sobrevive à troca de largura: o botão muda de lugar e continua em "Aprovação pedida". */
+/* The request survives a width change: the button moves and still says "Approval requested". */
 export const ApprovalRequested: Story = {
-  name: "Aprovação pedida",
+  name: "Approval requested",
   play: async ({ args, canvas, canvasElement }) => {
     const frame = canvasElement.querySelector("[data-slot=content-calendar]")
       ?.parentElement as HTMLElement
-    await userEvent.click(canvas.getByRole("button", { name: "Aprovar todos" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Approve all" }))
     await expect(args.onApproveAll).toHaveBeenCalledOnce()
     const requested = () =>
-      canvas.getByRole("button", { name: "Aprovação pedida" })
+      canvas.getByRole("button", { name: "Approval requested" })
     await expect(requested()).toHaveAttribute("aria-disabled", "true")
     frame.style.width = "360px"
     await waitFor(() =>
-      expect(canvas.getByRole("radio", { name: "Lista" })).toBeChecked(),
+      expect(canvas.getByRole("radio", { name: "List" })).toBeChecked(),
     )
     await expect(requested()).toBeVisible()
     frame.style.width = ""
@@ -219,9 +219,9 @@ export const ApprovalRequested: Story = {
   },
 }
 
-/* Quando o app aprova, o botão vira o rótulo: o foco que estava no botão vai para o rótulo, não cai no body. */
+/* When the app approves, the button becomes the label: focus on the button goes to the label, not to the body. */
 export const ApprovalDone: Story = {
-  name: "Aprovação concluída",
+  name: "Approval done",
   render: function Render(args) {
     const [posts, setPosts] = React.useState(args.posts)
     const approveAll = () => {
@@ -235,44 +235,44 @@ export const ApprovalDone: Story = {
     return <ContentCalendar {...args} posts={posts} onApproveAll={approveAll} />
   },
   play: async ({ canvas }) => {
-    const approve = canvas.getByRole("button", { name: "Aprovar todos" })
+    const approve = canvas.getByRole("button", { name: "Approve all" })
     approve.focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
       expect(
-        canvas.getByText("Aprovado · 6 agendados").closest("[tabindex]"),
+        canvas.getByText("Approved · 6 scheduled").closest("[tabindex]"),
       ).toHaveFocus(),
     )
     ;(document.activeElement as HTMLElement | null)?.blur()
   },
 }
 
-/* O "+" some quando o dia ganha o post: o foco vai para o post novo. */
+/* The "+" disappears when the day gets the post: focus goes to the new post. */
 export const AddToEmptyDay: Story = {
-  name: "Post novo num dia vazio",
+  name: "New post on an empty day",
   args: { posts: week.filter((post) => post.id !== "unboxing") },
   render: function Render(args) {
     const [posts, setPosts] = React.useState(args.posts)
     const addDraft = (date: string) => {
       args.onAddPost?.(date)
       const draft: CalendarPost = {
-        id: `novo-${date}`,
+        id: `new-${date}`,
         date,
         time: "12:00",
         platform: "tiktok",
-        title: "Rascunho",
+        title: "Draft",
       }
       setPosts([...posts, draft])
     }
     return <ContentCalendar {...args} posts={posts} onAddPost={addDraft} />
   },
   play: async ({ canvas }) => {
-    canvas.getByRole("button", { name: "Adicionar post em sex 18" }).focus()
+    canvas.getByRole("button", { name: "Add post on Fri 18" }).focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() =>
       expect(
         canvas.getByRole("button", {
-          name: "TikTok, sexta, 18, 12:00, Rascunho, proposto",
+          name: "TikTok, Friday, 18, 12:00, Draft, proposed",
         }),
       ).toHaveFocus(),
     )
@@ -281,45 +281,45 @@ export const AddToEmptyDay: Story = {
 }
 
 export const Approved: Story = {
-  name: "Aprovado",
+  name: "Approved",
   args: {
     posts: week.map((post) =>
       post.status === "existing" ? post : { ...post, status: "approved" },
     ),
   },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText("Aprovado · 6 agendados")).toBeVisible()
+    await expect(canvas.getByText("Approved · 6 scheduled")).toBeVisible()
     await expect(
-      canvas.queryByRole("button", { name: "Aprovar todos" }),
+      canvas.queryByRole("button", { name: "Approve all" }),
     ).not.toBeInTheDocument()
     const slot = canvas.getByRole("button", {
-      name: "TikTok, sexta, 18, 12:30, Unboxing do kit, aprovado",
+      name: "TikTok, Friday, 18, 12:30, Kit unboxing, approved",
     })
     await expect(slot).toHaveAttribute("draggable", "false")
     await expect(slot).not.toHaveAccessibleDescription(moveHint)
   },
 }
 
-/* O que já estava agendado aparece apagado e sem ações; o dia vazio mostra o "+" ao passar o mouse. */
+/* What was already scheduled shows faded and without actions; the empty day shows the "+" on hover. */
 export const Existing: Story = {
-  name: "Existente (contexto)",
+  name: "Existing (context)",
   args: {
-    posts: week.filter((post) => !["unboxing", "frete"].includes(post.id)),
+    posts: week.filter((post) => !["unboxing", "shipping"].includes(post.id)),
     onAddPost: fn(),
   },
   play: async ({ args, canvas }) => {
     await expect(
-      canvas.getByText("Plano de 14 a 20 dez · 4 posts"),
+      canvas.getByText("Plan for Dec 14 – 20 · 4 posts"),
     ).toBeVisible()
     await expect(
       canvas.getByText(
-        "Instagram, terça, 15, 20:00, Live com a dermatologista, já agendado",
+        "Instagram, Tuesday, 15, 20:00, Live with the dermatologist, already scheduled",
       ),
     ).toHaveClass("sr-only")
     await expect(
-      canvas.queryByRole("button", { name: /Live com a dermatologista/ }),
+      canvas.queryByRole("button", { name: /Live with the dermatologist/ }),
     ).not.toBeInTheDocument()
-    const add = canvas.getByRole("button", { name: "Adicionar post em sex 18" })
+    const add = canvas.getByRole("button", { name: "Add post on Fri 18" })
     await expect(add).toHaveClass("opacity-0", "group-hover/day:opacity-100")
     await expect(getComputedStyle(add).opacity).toBe("0")
     add.focus()
@@ -327,34 +327,34 @@ export const Existing: Story = {
     await userEvent.click(add)
     await expect(args.onAddPost).toHaveBeenCalledWith("2026-12-18")
     await userEvent.click(
-      canvas.getByRole("button", { name: /Tutorial do sérum/ }),
+      canvas.getByRole("button", { name: /Serum tutorial/ }),
     )
     await userEvent.click(
-      canvas.getByRole("button", { name: "Tirar do plano" }),
+      canvas.getByRole("button", { name: "Remove from the plan" }),
     )
     await expect(args.onRemove).toHaveBeenCalledWith(
       expect.objectContaining({ id: "tutorial" }),
     )
     await expect(
-      canvas.getByRole("heading", { name: "Plano de 14 a 20 dez · 3 posts" }),
+      canvas.getByRole("heading", { name: "Plan for Dec 14 – 20 · 3 posts" }),
     ).toHaveFocus()
     await expect(canvas.getByRole("status")).toHaveTextContent(
-      "Tutorial do sérum saiu do plano",
+      "Serum tutorial left the plan",
     )
   },
 }
 
 export const Conflict: Story = {
-  name: "Conflito",
+  name: "Conflict",
   args: {
     posts: [
-      ...week.filter((post) => post.id !== "carrossel"),
+      ...week.filter((post) => post.id !== "carousel"),
       { ...carousel, conflict: true },
       christmasLive,
     ],
     conflict: {
-      message: "qui 17, 18:00: o carrossel bate com a Live de Natal.",
-      resolveLabel: "Mover para 19:30",
+      message: "Thu 17, 18:00: the carousel clashes with the Holiday live.",
+      resolveLabel: "Move to 19:30",
       onResolve: fn(),
       onKeep: fn(),
     },
@@ -362,21 +362,19 @@ export const Conflict: Story = {
   play: async ({ args, canvas }) => {
     await expect(
       canvas.getByRole("button", {
-        name: `${carouselName("quinta, 17")}, conflito de horário`,
+        name: `${carouselName("Thursday, 17")}, time conflict`,
       }),
     ).toBeInTheDocument()
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Mover para 19:30" }),
-    )
+    await userEvent.click(canvas.getByRole("button", { name: "Move to 19:30" }))
     await expect(args.conflict?.onResolve).toHaveBeenCalledOnce()
-    await userEvent.click(canvas.getByRole("button", { name: "Manter" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Keep" }))
     await expect(args.conflict?.onKeep).toHaveBeenCalledOnce()
   },
 }
 
 const frame = () => new Promise((resolve) => requestAnimationFrame(resolve))
 
-/* Cada evento espera um quadro, como num arraste de verdade: o React renderiza entre eles. */
+/* Each event waits a frame, as in a real drag: React renders between them. */
 async function drag(source: Element, target: Element, drop: boolean) {
   const dataTransfer = new DataTransfer()
   const init = { bubbles: true, cancelable: true, dataTransfer }
@@ -387,14 +385,14 @@ async function drag(source: Element, target: Element, drop: boolean) {
   if (drop) target.dispatchEvent(new DragEvent("drop", init))
 }
 
-/* Solta num dia e o post muda; a captura fica no meio de um arraste, com a prévia no sábado. */
+/* It drops on a day and the post changes; the screenshot is taken mid-drag, with the preview on Saturday. */
 export const Dragging: Story = {
-  name: "Arrastando",
+  name: "Dragging",
   play: async ({ args, canvas, canvasElement }) => {
     const day = (date: string) =>
       canvasElement.querySelector(`[data-date="${date}"]`) as Element
     await drag(
-      canvas.getByRole("button", { name: /Tutorial do sérum/ }),
+      canvas.getByRole("button", { name: /Serum tutorial/ }),
       day("2026-12-17"),
       true,
     )
@@ -405,17 +403,17 @@ export const Dragging: Story = {
     await waitFor(() =>
       expect(
         within(day("2026-12-17") as HTMLElement).getByRole("button", {
-          name: /Tutorial do sérum/,
+          name: /Serum tutorial/,
         }),
       ).toBeInTheDocument(),
     )
-    canvas.getByRole("button", { name: /Tutorial do sérum/ }).focus()
+    canvas.getByRole("button", { name: /Serum tutorial/ }).focus()
     await userEvent.keyboard("{ArrowLeft}")
-    const unboxing = canvas.getByRole("button", { name: /Unboxing do kit/ })
+    const unboxing = canvas.getByRole("button", { name: /Kit unboxing/ })
     await drag(unboxing, day("2026-12-19"), false)
     await waitFor(() =>
       expect(
-        canvas.getByText("Solte para mover Unboxing do kit para sáb 19, 12:30"),
+        canvas.getByText("Drop to move Kit unboxing to Sat 19, 12:30"),
       ).toBeVisible(),
     )
     await expect(unboxing).toHaveClass("opacity-35")
@@ -424,21 +422,21 @@ export const Dragging: Story = {
 }
 
 export const OpenPost: Story = {
-  name: "Post aberto",
-  args: { defaultOpenPostId: "carrossel" },
+  name: "Post open",
+  args: { defaultOpenPostId: "carousel" },
   play: async ({ args, canvas }) => {
     const slot = canvas.getByRole("button", {
-      name: carouselName("quinta, 17"),
+      name: carouselName("Thursday, 17"),
     })
     await expect(slot).toHaveAttribute("aria-expanded", "true")
-    const detail = canvas.getByRole("region", { name: "Carrossel Kit Natal" })
+    const detail = canvas.getByRole("region", { name: "Holiday Kit carousel" })
     await expect(slot).toHaveAttribute("aria-controls", detail.id)
-    await expect(detail).toHaveTextContent("Instagram · qui 17, 18:00")
-    await expect(detail).toHaveTextContent("proposto pelo Community manager")
+    await expect(detail).toHaveTextContent("Instagram · Thu 17, 18:00")
+    await expect(detail).toHaveTextContent("proposed by Community manager")
     const panel = within(detail)
-    await userEvent.click(panel.getByRole("button", { name: "Abrir prévia" }))
+    await userEvent.click(panel.getByRole("button", { name: "Open preview" }))
     await expect(args.onPreview).toHaveBeenCalledWith(carousel)
-    await userEvent.click(panel.getByRole("button", { name: "Mudar horário" }))
+    await userEvent.click(panel.getByRole("button", { name: "Change time" }))
     await expect(args.onReschedule).toHaveBeenCalledWith(carousel)
     await userEvent.keyboard("{Escape}")
     await expect(detail).not.toBeInTheDocument()
@@ -451,13 +449,13 @@ export const OpenPost: Story = {
     await expect(slot).toHaveAttribute("aria-expanded", "false")
     await expect(slot).toHaveFocus()
     await userEvent.click(slot)
-    await expect(args.onOpenPostChange).toHaveBeenLastCalledWith("carrossel")
+    await expect(args.onOpenPostChange).toHaveBeenLastCalledWith("carousel")
   },
 }
 
-/* No celular a semana vira lista; "Semana" ainda abre a grade, com rolagem lateral. */
+/* On phones the week becomes a list; "Week" still opens the grid, with sideways scrolling. */
 export const MobileList: Story = {
-  name: "Lista no celular",
+  name: "List on a phone",
   decorators: [
     (Story) => (
       <div className="w-[360px]">
@@ -466,33 +464,33 @@ export const MobileList: Story = {
     ),
   ],
   play: async ({ args, canvas }) => {
-    await expect(canvas.getByText("14 a 20 dez · 6 posts")).toBeVisible()
-    await expect(canvas.getByRole("radio", { name: "Lista" })).toBeChecked()
+    await expect(canvas.getByText("Dec 14 – 20 · 6 posts")).toBeVisible()
+    await expect(canvas.getByRole("radio", { name: "List" })).toBeChecked()
     await expect(canvas.queryByRole("table")).not.toBeInTheDocument()
     await expect(canvas.getAllByRole("list")).toHaveLength(7)
     const item = canvas.getByRole("button", {
-      name: carouselName("quinta, 17"),
+      name: carouselName("Thursday, 17"),
     })
     await userEvent.click(item)
     await expect(item).toHaveAttribute("aria-expanded", "true")
     await userEvent.click(item)
-    await userEvent.click(canvas.getByRole("radio", { name: "Semana" }))
+    await userEvent.click(canvas.getByRole("radio", { name: "Week" }))
     await expect(args.onViewChange).toHaveBeenCalledWith("week")
     await expect(canvas.getByRole("table")).toBeInTheDocument()
-    await userEvent.click(canvas.getByRole("radio", { name: "Lista" }))
+    await userEvent.click(canvas.getByRole("radio", { name: "List" }))
     await expect(
-      canvas.getByRole("button", { name: "Aprovar todos" }),
+      canvas.getByRole("button", { name: "Approve all" }),
     ).toBeVisible()
   },
 }
 
-/* Uma hora fora de HH:MM (vinda do app) não anda pelas setas de cima e de baixo: nada vira "NaN:NaN". */
+/* A time outside HH:MM (coming from the app) does not move with the up and down arrows: nothing becomes "NaN:NaN". */
 export const MalformedTime: Story = {
-  name: "Hora fora do formato",
-  args: { posts: [{ ...carousel, time: "18h" }] },
+  name: "Time outside the format",
+  args: { posts: [{ ...carousel, time: "6 pm" }] },
   play: async ({ args, canvas }) => {
     const slot = canvas.getByRole("button", {
-      name: carouselName("quinta, 17", "18h"),
+      name: carouselName("Thursday, 17", "6 pm"),
     })
     slot.focus()
     await userEvent.keyboard("{ArrowDown}")
@@ -504,36 +502,38 @@ export const MalformedTime: Story = {
   },
 }
 
-/* Minutos fora de 00 a 59 não são HH:MM: nenhuma seta move o post nem normaliza "10:75" para outra hora. */
+/* Minutes outside 00 to 59 are not HH:MM: no arrow moves the post or normalizes "10:75" to another time. */
 export const OutOfRangeTime: Story = {
-  name: "Hora fora da faixa",
+  name: "Time outside the range",
   args: { posts: [{ ...carousel, time: "10:75" }] },
   play: async ({ args, canvas }) => {
     const slot = canvas.getByRole("button", {
-      name: carouselName("quinta, 17", "10:75"),
+      name: carouselName("Thursday, 17", "10:75"),
     })
     slot.focus()
     await userEvent.keyboard("{ArrowDown}")
     await userEvent.keyboard("{ArrowLeft}")
     await expect(args.onMove).not.toHaveBeenCalled()
-    await expect(slot).toHaveAccessibleName(carouselName("quinta, 17", "10:75"))
+    await expect(slot).toHaveAccessibleName(
+      carouselName("Thursday, 17", "10:75"),
+    )
     await expect(slot).toHaveFocus()
     slot.blur()
   },
 }
 
 const morning: CalendarPost = {
-  id: "bom-dia",
+  id: "good-morning",
   date: "2026-12-17",
   time: "9:00",
   platform: "instagram",
-  title: "Stories Bom dia",
+  title: "Good morning Stories",
   agent,
 }
 
-/* A hora de um dígito vira "09:00": abre o dia antes das 18:00 e anda pelas setas, em vez de ficar parada e no fim da coluna. */
+/* A one-digit hour becomes "09:00": it opens the day before 18:00 and moves with the arrows, instead of getting stuck at the end. */
 export const SingleDigitHour: Story = {
-  name: "Hora com um dígito",
+  name: "One-digit hour",
   args: { posts: [carousel, morning] },
   play: async ({ args, canvas, canvasElement }) => {
     const day = canvasElement.querySelector(
@@ -541,22 +541,22 @@ export const SingleDigitHour: Story = {
     ) as HTMLElement
     const slots = within(day).getAllByRole("button")
     await expect(slots.map((slot) => slot.textContent)).toEqual([
-      "09:00 Stories Bom dia",
-      "18:00 Carrossel Kit Natal",
+      "09:00 Good morning Stories",
+      "18:00 Holiday Kit carousel",
     ])
     const slot = canvas.getByRole("button", {
-      name: "Instagram, quinta, 17, 09:00, Stories Bom dia, proposto",
+      name: "Instagram, Thursday, 17, 09:00, Good morning Stories, proposed",
     })
     slot.focus()
     await userEvent.keyboard("{ArrowDown}")
     await expect(args.onMove).toHaveBeenCalledWith(
-      expect.objectContaining({ id: "bom-dia" }),
+      expect.objectContaining({ id: "good-morning" }),
       { date: "2026-12-17", time: "09:30" },
     )
     await waitFor(() =>
       expect(
         canvas.getByRole("button", {
-          name: "Instagram, quinta, 17, 09:30, Stories Bom dia, proposto",
+          name: "Instagram, Thursday, 17, 09:30, Good morning Stories, proposed",
         }),
       ).toHaveFocus(),
     )
@@ -564,13 +564,13 @@ export const SingleDigitHour: Story = {
   },
 }
 
-/* Numa resposta com `headingLevel={2}`, o plano vira h3 e o sumário de títulos não pula níveis. */
+/* In a reply with `headingLevel={2}`, the plan becomes an h3 and the heading outline skips no levels. */
 export const HeadingLevel: Story = {
-  name: "Nível do título",
+  name: "Title level",
   args: { headingLevel: 3 },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("heading", { level: 3, name: /^Plano de / }),
+      canvas.getByRole("heading", { level: 3, name: /^Plan for / }),
     ).toBeVisible()
     await expect(canvas.queryByRole("heading", { level: 5 })).toBeNull()
   },

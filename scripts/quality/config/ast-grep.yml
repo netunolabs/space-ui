@@ -1,10 +1,10 @@
-# As regras da casa (passo 7). Uma regra tem o gêmeo `-ts`, e as de cor e de supressão
-# também o `-css`: mudou um, mude os outros.
+# The house rules (step 7). A rule has a `-ts` twin, and the color and suppression ones
+# also a `-css` twin: change one, change the others.
 id: suppression-without-reason
 language: Tsx
 severity: error
-message: "Uma supressão diz por quê: @ts-ignore e @ts-nocheck são proibidos; @ts-expect-error, biome-ignore, oxlint-disable, jscpd:ignore-start e ast-grep-ignore pedem o motivo depois."
-note: "Escreva `// @ts-expect-error: motivo`, `// biome-ignore lint/grupo/regra: motivo` ou `// oxlint-disable-next-line regra -- motivo`."
+message: "A suppression says why: @ts-ignore and @ts-nocheck are forbidden; @ts-expect-error, biome-ignore, oxlint-disable, jscpd:ignore-start and ast-grep-ignore need the reason after them."
+note: "Write `// @ts-expect-error: reason`, `// biome-ignore lint/group/rule: reason` or `// oxlint-disable-next-line rule -- reason`."
 rule:
   any:
     - kind: comment
@@ -25,7 +25,7 @@ rule:
 id: suppression-without-reason-ts
 language: TypeScript
 severity: error
-message: "Uma supressão diz por quê: @ts-ignore e @ts-nocheck são proibidos; @ts-expect-error, biome-ignore, oxlint-disable, jscpd:ignore-start e ast-grep-ignore pedem o motivo depois."
+message: "A suppression says why: @ts-ignore and @ts-nocheck are forbidden; @ts-expect-error, biome-ignore, oxlint-disable, jscpd:ignore-start and ast-grep-ignore need the reason after them."
 rule:
   any:
     - kind: comment
@@ -46,7 +46,7 @@ rule:
 id: suppression-without-reason-css
 language: Css
 severity: error
-message: "Um ast-grep-ignore sem motivo: escreva `/* ast-grep-ignore: regra -- motivo */`."
+message: "An ast-grep-ignore without a reason: write `/* ast-grep-ignore: rule -- reason */`."
 rule:
   kind: stylesheet
   has:
@@ -58,7 +58,7 @@ rule:
 id: hex-color
 language: Tsx
 severity: error
-message: "Cor hex escrita à mão: use um token de registry/setup/space-ui.css, o único arquivo com cor à mão."
+message: "Hand-written hex color: use a token from registry/setup/space-ui.css, the only file with hand-written colors."
 rule:
   kind: string_fragment
   regex: "#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\\b"
@@ -66,7 +66,7 @@ rule:
 id: hex-color-ts
 language: TypeScript
 severity: error
-message: "Cor hex escrita à mão: use um token de registry/setup/space-ui.css, o único arquivo com cor à mão."
+message: "Hand-written hex color: use a token from registry/setup/space-ui.css, the only file with hand-written colors."
 rule:
   kind: string_fragment
   regex: "#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\\b"
@@ -74,7 +74,7 @@ rule:
 id: hex-color-css
 language: Css
 severity: error
-message: "Cor hex escrita à mão no CSS: use um token de registry/setup/space-ui.css, o único arquivo com cor à mão."
+message: "Hand-written hex color in CSS: use a token from registry/setup/space-ui.css, the only file with hand-written colors."
 rule:
   kind: color_value
 ignores:
@@ -83,7 +83,7 @@ ignores:
 id: color-function
 language: Tsx
 severity: error
-message: "rgb()/rgba()/hsl()/oklch() escrito à mão: uma cor é um token de registry/setup/space-ui.css."
+message: "Hand-written rgb()/rgba()/hsl()/oklch(): a color is a token from registry/setup/space-ui.css."
 rule:
   kind: string_fragment
   regex: "\\b(rgba?|hsla?|oklch)\\("
@@ -91,7 +91,7 @@ rule:
 id: color-function-ts
 language: TypeScript
 severity: error
-message: "rgb()/rgba()/hsl()/oklch() escrito à mão: uma cor é um token de registry/setup/space-ui.css."
+message: "Hand-written rgb()/rgba()/hsl()/oklch(): a color is a token from registry/setup/space-ui.css."
 rule:
   kind: string_fragment
   regex: "\\b(rgba?|hsla?|oklch)\\("
@@ -99,18 +99,18 @@ rule:
 id: color-function-css
 language: Css
 severity: error
-message: "rgb()/rgba()/hsl()/oklch() no CSS: uma cor é um token de registry/setup/space-ui.css."
+message: "rgb()/rgba()/hsl()/oklch() in CSS: a color is a token from registry/setup/space-ui.css."
 rule:
   kind: call_expression
   has: { kind: function_name, regex: "^(rgba?|hsla?|oklch)$" }
 ignores:
   - "registry/setup/space-ui.css"
 ---
-# Um componente do kit recebe dados por props; quem busca é o app que o copia.
+# A kit component gets its data from props; the app that copies it does the fetching.
 id: kit-no-network
 language: Tsx
 severity: error
-message: "Chamada de rede dentro do kit: um componente recebe os dados por props, quem busca é o app."
+message: "Network call inside the kit: a component gets its data from props, the app does the fetching."
 files:
   - "registry/**"
 rule:
@@ -126,7 +126,7 @@ rule:
 id: kit-no-network-ts
 language: TypeScript
 severity: error
-message: "Chamada de rede dentro do kit: um componente recebe os dados por props, quem busca é o app."
+message: "Network call inside the kit: a component gets its data from props, the app does the fetching."
 files:
   - "registry/**"
 rule:
@@ -142,7 +142,7 @@ rule:
 id: kit-no-browser-storage
 language: Tsx
 severity: error
-message: "localStorage ou sessionStorage dentro do kit: o estado é do app, que o passa por props."
+message: "localStorage or sessionStorage inside the kit: the state belongs to the app, which passes it as props."
 files:
   - "registry/**"
 rule:
@@ -152,7 +152,7 @@ rule:
 id: kit-no-browser-storage-ts
 language: TypeScript
 severity: error
-message: "localStorage ou sessionStorage dentro do kit: o estado é do app, que o passa por props."
+message: "localStorage or sessionStorage inside the kit: the state belongs to the app, which passes it as props."
 files:
   - "registry/**"
 rule:
@@ -162,13 +162,13 @@ rule:
 id: loading-text
 language: Tsx
 severity: error
-message: "Carregamento é skeleton, nunca o texto visível “Carregando…”."
-note: "Um rótulo no próprio skeleton (aria-label, label) é como o leitor de tela o ouve, e vale."
+message: "Loading is a skeleton, never the visible text “Loading…”."
+note: "A label on the skeleton itself (aria-label, label) is how a screen reader hears it, and is fine."
 rule:
   any:
-    - { kind: jsx_text, regex: "(?i)\\bcarregando\\b" }
+    - { kind: jsx_text, regex: "(?i)\\bloading\\b" }
     - kind: string_fragment
-      regex: "(?i)^carregando *(…|\\.\\.\\.)?$"
+      regex: "^Loading$|^(?i:loading) *(…|\\.\\.\\.)$"
       not:
         inside:
           stopBy: end
@@ -178,15 +178,15 @@ rule:
 id: loading-text-ts
 language: TypeScript
 severity: error
-message: "Carregamento é skeleton, nunca o texto visível “Carregando…”."
+message: "Loading is a skeleton, never the visible text “Loading…”."
 rule:
   kind: string_fragment
-  regex: "(?i)^carregando *(…|\\.\\.\\.)?$"
+  regex: "^Loading$|^(?i:loading) *(…|\\.\\.\\.)$"
 ---
 id: native-dialog
 language: Tsx
 severity: error
-message: "window.confirm, alert e prompt desenham o sistema operacional no meio da tela: use o Dialog ou o AlertDialog do kit."
+message: "window.confirm, alert and prompt draw the operating system in the middle of the screen: use the kit's Dialog or AlertDialog."
 rule:
   any:
     - pattern: window.confirm($$$A)
@@ -197,7 +197,7 @@ rule:
     - pattern: globalThis.prompt($$$A)
     - pattern: alert($$$A)
     - pattern: prompt($$$A)
-    # O confirm() do kit (alert-dialog) desenha o AlertDialog da marca: só o confirm global é o do navegador.
+    # The kit's confirm() (alert-dialog) draws its own AlertDialog: only the global confirm is the browser's.
     - all:
         - pattern: confirm($$$A)
         - not:
@@ -211,7 +211,7 @@ rule:
 id: native-dialog-ts
 language: TypeScript
 severity: error
-message: "window.confirm, alert e prompt desenham o sistema operacional no meio da tela: use o Dialog ou o AlertDialog do kit."
+message: "window.confirm, alert and prompt draw the operating system in the middle of the screen: use the kit's Dialog or AlertDialog."
 rule:
   any:
     - pattern: window.confirm($$$A)
@@ -222,7 +222,7 @@ rule:
     - pattern: globalThis.prompt($$$A)
     - pattern: alert($$$A)
     - pattern: prompt($$$A)
-    # O confirm() do kit (alert-dialog) desenha o AlertDialog da marca: só o confirm global é o do navegador.
+    # The kit's confirm() (alert-dialog) draws its own AlertDialog: only the global confirm is the browser's.
     - all:
         - pattern: confirm($$$A)
         - not:

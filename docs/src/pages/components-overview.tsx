@@ -53,14 +53,14 @@ export function GeneralOverview() {
         description={`${general.length} building blocks in the registry. Each one wraps a ui-sdk primitive, styled for the brand.`}
       />
       <ProductShowcase
-        title="Netuno · Settings"
+        title="Settings"
         caption="A settings screen made only of the kit: fields, a select, switches, a checkbox, buttons and a confirmation dialog."
         painting={paintingNamed("calm-sea")}
         load={products.settings}
         className="mb-6"
       />
       <ProductShowcase
-        title="Netuno · Schedule a post"
+        title="Schedule a post"
         caption="A post scheduler made only of the kit: pick the networks, write within the strictest limit, choose the time and confirm."
         painting={paintingNamed("kanab-canyon")}
         load={products.schedulePost}
@@ -86,14 +86,14 @@ export function ChatOverview() {
         description={`${chatCount} components for conversations with AI agents: the foundations, the screen, messages, the agent's work, media, requests for approval, the composer and the states in between.`}
       />
       <ProductShowcase
-        title="Netuno · AI Chat"
+        title="AI Chat"
         caption="The screen, the messages, the agent's work, metrics, an approval and the composer, working together."
         painting={paintingNamed("twilight")}
         load={products.aiChat}
         className="mb-6"
       />
       <ProductShowcase
-        title="Netuno · Content planning"
+        title="Content planning"
         caption="A social media agent plans the week: a content calendar, the post that leads it and a plan to approve before anything is scheduled."
         painting={paintingNamed("zoroaster-peak")}
         load={products.contentPlanning}

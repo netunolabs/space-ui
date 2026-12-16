@@ -11,8 +11,8 @@ import { SendButton } from "@/components/ui/ai-chat/send-button"
 import { WorkRow } from "@/components/ui/ai-chat/work-row"
 
 const announcements: Partial<Record<PlanStatus, string>> = {
-  approved: "Plano aprovado. A Mídia paga começou a criar os conjuntos.",
-  adjusting: "Escreva no campo de mensagem o que mudar no plano.",
+  approved: "Plan approved. Paid media started creating the ad sets.",
+  adjusting: "Write what to change in the plan in the message field.",
 }
 
 export default function PlanReviewDemo() {
@@ -31,7 +31,7 @@ export default function PlanReviewDemo() {
   const askForChanges = () => {
     window.clearTimeout(timer.current)
     setStatus("adjusting")
-    setDraft("Mude no plano: ")
+    setDraft("Change in the plan: ")
     composer.current?.focus()
   }
 
@@ -45,9 +45,9 @@ export default function PlanReviewDemo() {
     <div className="flex w-full max-w-xl flex-col gap-2">
       <PlanReview
         status={status}
-        summary="Campanha Natal 2026, 3 conjuntos"
-        planLabel="Plano da campanha"
-        impact="Vai criar 3 conjuntos de anúncios no Meta Ads e usar até R$ 1.200/dia"
+        summary="Holiday 2026 campaign, 3 ad sets"
+        planLabel="Campaign plan"
+        impact="Will create 3 ad sets in Meta Ads and use up to $1,200/day"
         announcement={announcements[status]}
         onApprove={approve}
         onAdjust={askForChanges}
@@ -55,37 +55,37 @@ export default function PlanReviewDemo() {
           <>
             <WorkRow
               icon={IconListCheck}
-              verb="Plano aprovado por você:"
-              object="campanha Natal 2026"
+              verb="Plan approved by you:"
+              object="Holiday 2026 campaign"
             />
             <WorkRow
               icon={IconBrandMeta}
               status="running"
-              verb="Criando"
-              object="3 conjuntos de anúncios no Meta Ads"
+              verb="Creating"
+              object="3 ad sets in Meta Ads"
             />
           </>
         }
       >
         <ChatProse>
           <p>
-            <strong>Plano da campanha Natal 2026</strong>
+            <strong>Holiday 2026 campaign plan</strong>
           </p>
           <ol>
-            <li>Público de recompra: R$ 500/dia</li>
-            <li>Semelhante a compradores: R$ 400/dia</li>
-            <li>Remarketing de carrinho: R$ 300/dia</li>
+            <li>Repeat buyers audience: $500/day</li>
+            <li>Buyer lookalike: $400/day</li>
+            <li>Cart remarketing: $300/day</li>
           </ol>
           <p>
-            Começa amanhã, sex, 11 dez, às 8h e vai até 24/12. Os anúncios usam
-            o carrossel do Kit Natal e o Reels de lançamento.
+            Starts tomorrow, Fri, Dec 11, at 8:00 and runs until Dec 24. The ads
+            use the Holiday Kit carousel and the launch Reel.
           </p>
         </ChatProse>
       </PlanReview>
       <Composer
         apiRef={composer}
-        label="Mensagem para a Mídia paga"
-        placeholder="Peça algo à Mídia paga…"
+        label="Message to Paid media"
+        placeholder="Ask Paid media for something…"
         value={draft}
         onValueChange={setDraft}
         onSubmit={sendChanges}

@@ -15,21 +15,19 @@ export default function AutonomyPickerNoPermission() {
     <div className="flex w-full max-w-md items-center justify-between gap-3">
       <SegmentedControl
         size="compact"
-        aria-label="Ver como"
+        aria-label="View as"
         value={role}
         onValueChange={(next) => next && setRole(next)}
       >
-        <SegmentedControlItem value="editor">Editora</SegmentedControlItem>
-        <SegmentedControlItem value="admin">
-          Administradora
-        </SegmentedControlItem>
+        <SegmentedControlItem value="editor">Editor</SegmentedControlItem>
+        <SegmentedControlItem value="admin">Admin</SegmentedControlItem>
       </SegmentedControl>
       <AutonomyPicker
         defaultValue="reply"
-        agentName="a Mídia paga"
+        agentName="Paid media"
         disabledReason={
           role === "editor"
-            ? "Só quem administra a Lumi muda a autonomia"
+            ? "Only Lumi admins can change the autonomy"
             : undefined
         }
       />

@@ -105,7 +105,7 @@ export const guide: Guide = {
           name: "--status-warning",
           type: "bg-status-warning",
           description:
-            "Waits on the person or nears a limit. Saturno, about 3.5:1 on white.",
+            "Waits on the person or nears a limit. Saturn, about 3.5:1 on white.",
         },
         {
           name: "--status-danger",

@@ -44,7 +44,7 @@ const formats: Record<
   { label: string; icon: Icon; ratio: string }
 > = {
   feed: { label: "Feed", icon: IconBrandInstagram, ratio: "1 / 1" },
-  carousel: { label: "Carrossel", icon: IconLayoutGrid, ratio: "4 / 5" },
+  carousel: { label: "Carousel", icon: IconLayoutGrid, ratio: "4 / 5" },
   reels: { label: "Reels", icon: IconMovie, ratio: "9 / 16" },
   stories: { label: "Stories", icon: IconCircleDashed, ratio: "9 / 16" },
   tiktok: { label: "TikTok", icon: IconBrandTiktok, ratio: "9 / 16" },
@@ -61,7 +61,7 @@ type FormatTabsProps = {
 function FormatTabs({ value, options, onChange }: FormatTabsProps) {
   return (
     <SegmentedControl<PostFormat>
-      aria-label="Formato do post"
+      aria-label="Post format"
       value={value}
       onValueChange={(next) => next && onChange(next)}
       loop
@@ -96,7 +96,7 @@ const chipStatus: Record<PostStatus, PublishStatus> = {
   failed: "failed",
 }
 
-/* O rascunho da prévia não leva o ponto da etiqueta, como no protótipo. */
+/* The preview's draft doesn't have the label's dot, as in the prototype. */
 function PostStatusChip({
   status,
   at,
@@ -120,9 +120,9 @@ function firstFormat(count: number, options: PostFormat[]): PostFormat {
 }
 
 type PostPreviewProps = PostHandlers & {
-  /** Sem o @: "lumicosmeticos". */
+  /** Without the @: "lumicosmetics". */
   handle: string
-  /** A foto da conta; sem ela, as iniciais do @. */
+  /** The account photo; without it, the initials of the @. */
   avatar?: React.ReactNode
   network?: string
   sponsored?: boolean
@@ -138,15 +138,15 @@ type PostPreviewProps = PostHandlers & {
   editing?: boolean
   defaultEditing?: boolean
   onEditingChange?: (editing: boolean) => void
-  /** O limite de caracteres da rede; passar dele bloqueia a aprovação. */
+  /** The network's character limit; going over it blocks the approval. */
   limit?: number
   status?: PostStatus
   scheduledAt?: DateInput
-  /** Como "sex, 18h". */
+  /** Such as "Fri, 18:00". */
   bestTime?: string
-  /** O botão de quando falhou, como "Reconectar e publicar"; padrão "Tentar de novo". */
+  /** The button for when it failed, such as "Reconnect and publish"; defaults to "Try again". */
   retryLabel?: string
-  /** A linha de contexto do estado, como para quem publica ou o erro da rede. */
+  /** The context line of the status, such as who it publishes to or the network's error. */
   note?: React.ReactNode
   publishedAt?: DateInput
   updatedAt?: DateInput
@@ -158,7 +158,7 @@ type PostPreviewProps = PostHandlers & {
   className?: string
 }
 
-/* Editar troca a legenda, a linha de dados e as ações pelo campo; sair devolve o foco a "Editar legenda". */
+/* Editing swaps the caption, the data line and the actions for the field; leaving returns the focus to "Edit caption". */
 function PostPreview({
   handle,
   avatar,
@@ -201,7 +201,7 @@ function PostPreview({
   const armReturn = useRetryFocus(editing, {
     target: (now) => (now ? null : editRef.current),
   })
-  /* Aprovar ou publicar troca os botões pelo app: o foco do botão que sumiu fica no post. */
+  /* Approving or publishing swaps the buttons through the app: the focus of the button that left stays on the post. */
   const article = React.useRef<HTMLElement>(null)
   const armStatus = useRetryFocus(status, { container: article })
   const finish = (next?: string) => {
@@ -213,7 +213,7 @@ function PostPreview({
     <article
       ref={article}
       tabIndex={-1}
-      aria-label={`Prévia do post no ${network} de @${handle}`}
+      aria-label={`Preview of the ${network} post by @${handle}`}
       data-slot="post-preview"
       data-status={status}
       className={cn(
@@ -226,10 +226,10 @@ function PostPreview({
         <PostStatusChip status={status} at={scheduledAt} />
       </div>
       <div className="flex h-11 items-center gap-2 px-3">
-        {avatar ?? <PersonAvatar name={handle} size={28} hue="marte" />}
+        {avatar ?? <PersonAvatar name={handle} size={28} hue="mars" />}
         <span className="text-[13px] font-medium">{handle}</span>
         {sponsored && (
-          <span className="text-xs text-muted-foreground">Patrocinado</span>
+          <span className="text-xs text-muted-foreground">Sponsored</span>
         )}
         <IconDots aria-hidden="true" stroke={1.75} className="ml-auto size-4" />
       </div>

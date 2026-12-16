@@ -31,14 +31,14 @@ function DelegateMenu({ delegates, onDelegate, disabled }: DelegateMenuProps) {
     <Menu onAction={(value) => onDelegate?.(String(value))}>
       <MenuTrigger
         disabled={disabled}
-        aria-label="Mais opções"
+        aria-label="More options"
         render={<Button variant="quiet" size="icon-sm" />}
       >
         <IconDots aria-hidden="true" stroke={1.75} className="size-3.5" />
       </MenuTrigger>
       <MenuContent side="top" align="end" className="min-w-60">
         <MenuGroup>
-          <MenuGroupLabel>Pedir aprovação a…</MenuGroupLabel>
+          <MenuGroupLabel>Ask for approval from…</MenuGroupLabel>
           {delegates.map(({ id, label, icon: Glyph }) => (
             <MenuItem key={id} value={id}>
               {Glyph && (
@@ -69,7 +69,7 @@ function DontAskAgain({
   onCheckedChange,
 }: ApprovalDontAsk) {
   return (
-    // biome-ignore lint/a11y/noLabelWithoutControl: o Checkbox do ui-sdk é o controle
+    // biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox is the control
     <label className="mt-2.5 flex w-fit items-center gap-2 text-[13px] leading-[18px] text-muted-foreground">
       <Checkbox
         variant="neutral"
@@ -89,7 +89,7 @@ type ReasonStepProps = {
   onDeny?: (reason?: string) => void
 }
 
-/* A pergunta visível é o nome do campo; a volta fica no botão que a pessoa apertou. */
+/* The visible question names the field; the spinner stays on the button the person pressed. */
 function ReasonStep({
   prompt,
   placeholder,
@@ -119,7 +119,7 @@ function ReasonStep({
         className="mt-2 max-h-40 min-h-20 resize-none bg-background dark:bg-background"
       />
       <span id={`${id}-hint`} className="sr-only">
-        Opcional
+        Optional
       </span>
       <RequestActions
         start={
@@ -129,7 +129,7 @@ function ReasonStep({
             busy={resolving && skipped}
             onClick={() => send(true)}
           >
-            Pular
+            Skip
           </RequestButton>
         }
       >
@@ -138,7 +138,7 @@ function ReasonStep({
           busy={resolving && !skipped}
           onClick={() => send(false)}
         >
-          Enviar motivo
+          Send reason
         </RequestButton>
       </RequestActions>
     </>

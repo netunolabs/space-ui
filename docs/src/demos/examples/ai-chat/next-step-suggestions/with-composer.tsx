@@ -6,9 +6,9 @@ import { UserMessage } from "@/components/ui/ai-chat/user-message"
 import { Textarea } from "@/components/ui/textarea"
 
 const steps = [
-  "Montar o calendário de janeiro",
-  "Comparar com dezembro de 2025",
-  "Sugerir 5 pautas de Reels",
+  "Build the January calendar",
+  "Compare with December 2025",
+  "Suggest 5 Reels ideas",
 ]
 
 const wait = (ms: number) =>
@@ -32,10 +32,10 @@ export default function NextStepSuggestionsWithComposer() {
 
   return (
     <div className="flex w-full max-w-xl flex-col">
-      <AgentMessage agentName="Planejamento">
+      <AgentMessage agentName="Planning">
         <p>
-          Dezembro fechou com 42 posts e alcance 18% acima de novembro. O que
-          fazemos agora?
+          December closed with 42 posts and reach 18% above November. What do we
+          do now?
         </p>
       </AgentMessage>
       <NextStepSuggestions
@@ -51,8 +51,8 @@ export default function NextStepSuggestionsWithComposer() {
       <Textarea
         ref={composer}
         rows={2}
-        aria-label="Mensagem para o Planejamento"
-        placeholder="Escreva, ou Shift + clique numa sugestão para editar"
+        aria-label="Message to Planning"
+        placeholder="Write, or Shift + click a suggestion to edit it"
         value={draft}
         onValueChange={setDraft}
         className="mt-4"

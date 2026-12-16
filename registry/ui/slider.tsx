@@ -13,7 +13,7 @@ import type * as React from "react"
 import { partClass } from "@/lib/part-class"
 
 type ThumbLabels = {
-  /** O nome de cada polegar, na ordem, como "Preço mínimo" e "Preço máximo". Num Field, o rótulo nomeia o único. */
+  /** The name of each thumb, in order, such as "Minimum price" and "Maximum price". In a Field, the label names the only one. */
   thumbLabels?: string[]
 }
 
@@ -22,7 +22,7 @@ type SliderProps<Value extends number | number[]> = React.ComponentProps<
 > &
   ThumbLabels
 
-/* Sem filhos, monta o controle com um polegar por número do valor. */
+/* Without children, it builds the control with one thumb per number in the value. */
 function Slider<Value extends number | number[] = number | number[]>({
   className,
   children,
@@ -106,7 +106,7 @@ function SliderIndicator({
   )
 }
 
-/* O foco fica no `<input type="range">` escondido dentro do polegar: o anel vem do `has-focus-visible`. */
+/* The focus is on the `<input type="range">` hidden inside the thumb: the ring comes from `has-focus-visible`. */
 function SliderThumb({
   className,
   ...props

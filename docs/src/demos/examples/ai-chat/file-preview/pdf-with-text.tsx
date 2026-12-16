@@ -6,16 +6,16 @@ import {
 
 const plan = [
   {
-    heading: "Verba",
-    body: "R$ 24.000 no mês: 60% em Meta Ads, 30% em TikTok Ads e 10% em testes de criativo.",
+    heading: "Budget",
+    body: "$24,000 for the month: 60% on Meta Ads, 30% on TikTok Ads and 10% on creative tests.",
   },
   {
-    heading: "Calendário",
-    body: "Liquidação de verão de 5 a 18 de janeiro e campanha de volta às aulas a partir do dia 25.",
+    heading: "Calendar",
+    body: "Summer sale from January 5 to 18 and back-to-school campaign from the 25th on.",
   },
   {
-    heading: "Metas",
-    body: "Custo por compra abaixo de R$ 28 e 900 vendas no site até o fim do mês.",
+    heading: "Goals",
+    body: "Cost per purchase below $28 and 900 sales on the website by the end of the month.",
   },
 ]
 
@@ -23,8 +23,8 @@ export default function FilePreviewPdfWithText() {
   return (
     <div className="h-[380px] w-full max-w-md overflow-hidden rounded-xl border">
       <FilePreview
-        name="plano-de-midia-janeiro.pdf"
-        note="3 páginas · 184 KB"
+        name="january-media-plan.pdf"
+        note="3 pages · 184 KB"
         copyText={plan
           .map((part) => `${part.heading}: ${part.body}`)
           .join("\n")}
@@ -37,9 +37,9 @@ export default function FilePreviewPdfWithText() {
         <FilePreviewDocument page={1} pageCount={3}>
           <FilePreviewPage>
             <p className="text-[15px] leading-5 font-semibold">
-              Plano de mídia · janeiro de 2027
+              Media plan · January 2027
             </p>
-            <p className="text-paper-muted">Lumi Cosméticos</p>
+            <p className="text-paper-muted">Lumi Cosmetics</p>
             {plan.map((part) => (
               <p key={part.heading}>
                 <span className="font-semibold">{part.heading}</span>

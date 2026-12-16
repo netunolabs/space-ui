@@ -8,22 +8,22 @@ import { Button } from "@/components/ui/button"
 const backstage: MediaItem[] = [
   {
     src: "/scenery/pink-terraces.jpg",
-    alt: "Terraços rosados com vapor descendo até um lago",
-    name: "bastidores-ensaio-1.jpg",
+    alt: "Pink terraces with steam stepping down to a lake",
+    name: "shoot-behind-the-scenes-1.jpg",
     width: 800,
     height: 498,
   },
   {
     src: "/scenery/white-terraces.jpg",
-    alt: "Terraços brancos de calcário refletidos na água",
-    name: "bastidores-ensaio-2.jpg",
+    alt: "White limestone terraces reflected in the water",
+    name: "shoot-behind-the-scenes-2.jpg",
     width: 800,
     height: 489,
   },
   {
     src: "/scenery/sierra-nevada.jpg",
-    alt: "Montanhas e uma cachoeira sob luz dourada",
-    name: "bastidores-ensaio-3.jpg",
+    alt: "Mountains and a waterfall in golden light",
+    name: "shoot-behind-the-scenes-3.jpg",
     width: 800,
     height: 476,
   },
@@ -36,7 +36,7 @@ export default function MessageAttachmentsUploading() {
   return (
     <div className="flex w-full max-w-xl flex-col items-end gap-3">
       <UserMessage
-        text="Fotos dos bastidores do ensaio de verão."
+        text="Behind-the-scenes photos from the summer shoot."
         delivery={uploaded ? "sent" : "sending"}
         attachments={<MessageAttachments media={media} />}
       />
@@ -45,7 +45,7 @@ export default function MessageAttachmentsUploading() {
         variant="outline"
         onClick={() => setUploaded((current) => !current)}
       >
-        {uploaded ? "Enviar de novo" : "Concluir o envio"}
+        {uploaded ? "Send again" : "Finish sending"}
       </Button>
     </div>
   )

@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button"
 
 type Phase = "opening" | "catching-up" | "ready"
 
-// Simula a rede lenta: a conversa chega em 1,8 s e as mensagens mais novas, em 5 s.
+// Simulates a slow network: the conversation arrives in 1.8 s and the newest messages in 5 s.
 function useSlowConversation() {
   const [phase, setPhase] = useState<Phase>("opening")
   const [older, setOlder] = useState<OlderMessagesState>("idle")
@@ -53,10 +53,10 @@ export default function ConversationLoadingDemo() {
   return (
     <div className="grid w-full max-w-xl gap-2">
       <div className="flex items-center justify-between gap-3 px-1">
-        <p className="truncate text-sm font-medium">Pesquisa de pauta</p>
+        <p className="truncate text-sm font-medium">Topic research</p>
         <Button variant="raised" size="compact" onClick={reopen}>
           <IconRefresh aria-hidden="true" />
-          Abrir de novo
+          Open again
         </Button>
       </div>
       <div className="min-h-100 rounded-xl bg-background p-4 ring-1 ring-border">
@@ -73,16 +73,16 @@ export default function ConversationLoadingDemo() {
               <UserMessage
                 ref={firstMessage}
                 tabIndex={-1}
-                text="Quero pautas de Natal que façam as pessoas salvarem o post."
+                text="I want holiday ideas that make people save the post."
               />
             )}
-            <UserMessage text="Quais pautas de Natal rendem mais salvamentos?" />
+            <UserMessage text="Which holiday ideas get the most saves?" />
             <AgentMessage agentName="Community manager">
               <p>
-                As pautas de presente rendem {formatNumber(2.4)} vezes mais
-                salvamentos que as de bastidores. No Natal passado, o post “3
-                kits até {formatCurrency(150, { cents: false })}” teve{" "}
-                {formatNumber(1212)} salvamentos.
+                Gift ideas get {formatNumber(2.4)} times more saves than
+                behind-the-scenes ones. Last holiday season, the post “3 kits
+                under {formatCurrency(150, { cents: false })}” got{" "}
+                {formatNumber(1212)} saves.
               </p>
             </AgentMessage>
             {phase === "catching-up" && (
@@ -90,11 +90,11 @@ export default function ConversationLoadingDemo() {
             )}
             {phase === "ready" && (
               <>
-                <UserMessage text="Me traz 5 pautas para a semana do Natal" />
+                <UserMessage text="Give me 5 ideas for the week of the holidays" />
                 <AgentMessage agentName="Community manager">
                   <p>
-                    Separei 5 pautas, da mais salva para a menos. A primeira é
-                    um guia de presentes por faixa de preço.
+                    I picked 5 ideas, from most saved to least. The first is a
+                    gift guide by price range.
                   </p>
                 </AgentMessage>
               </>

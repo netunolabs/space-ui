@@ -13,14 +13,14 @@ import { clipboardText, copyCleanText } from "./mention-pill"
 type SelectionAction = "quote" | "adjust" | "copy"
 
 type SelectionMenuProps = Omit<React.ComponentProps<"div">, "onCopy"> & {
-  /** "Citar na conversa": o app põe o trecho como citação no campo de mensagem. */
+  /** "Quote in the conversation": the app puts the excerpt as a quote in the message field. */
   onQuote?: (text: string) => void
-  /** "Pedir ajuste": o app põe a citação e "Ajuste este trecho: " no campo. */
+  /** "Request changes": the app puts the quote and "Change this excerpt: " in the field. */
   onAdjust?: (text: string) => void
   onCopy?: (text: string) => void
-  /** A ação desligada e o motivo, que vira o `title`: `{ adjust: "Espere o agente terminar" }`. */
+  /** The disabled action and the reason, which becomes the `title`: `{ adjust: "Wait for the agent to finish" }`. */
   disabledActions?: Partial<Record<SelectionAction, string>>
-  /** Abre 24px abaixo da última linha, com botões de 36px. Sem valor, segue o último toque na área. */
+  /** Opens 24px below the last line, with 36px buttons. Without a value, it follows the last touch in the area. */
   touch?: boolean
   onOpenChange?: (open: boolean) => void
 }
@@ -51,7 +51,7 @@ function place(bar: HTMLElement, range: Range, touch: boolean) {
 const within = (rect: DOMRect, top: number, bottom: number) =>
   rect.bottom > top && rect.top < bottom
 
-/* O trecho só vale com as duas pontas dentro da área: seleção que cruza mensagens não abre o menu. */
+/* The excerpt only counts with both ends inside the area: a selection across messages doesn't open the menu. */
 function useSelectionIn(
   area: React.RefObject<HTMLElement | null>,
   bar: React.RefObject<HTMLElement | null>,
@@ -81,7 +81,7 @@ function useSelectionIn(
 
 type Dismiss = { clear?: boolean }
 
-/* Fecha no Esc, num clique fora e quando o trecho sai da tela ou da rolagem que o contém. */
+/* Closes on Esc, on a click outside and when the excerpt leaves the screen or the scroll area that holds it. */
 function useDismiss(
   picked: Picked | null,
   touch: boolean,
@@ -167,9 +167,9 @@ function ActionButton({
 const separator = "mx-0.5 h-4 w-px shrink-0 bg-border"
 
 const actions: { action: SelectionAction; icon: Icon; label: string }[] = [
-  { action: "quote", icon: IconQuote, label: "Citar na conversa" },
-  { action: "adjust", icon: IconWand, label: "Pedir ajuste" },
-  { action: "copy", icon: IconCopy, label: "Copiar" },
+  { action: "quote", icon: IconQuote, label: "Quote in the conversation" },
+  { action: "adjust", icon: IconWand, label: "Request changes" },
+  { action: "copy", icon: IconCopy, label: "Copy" },
 ]
 
 type SelectionBarProps = {
@@ -180,7 +180,7 @@ type SelectionBarProps = {
   onFocus: (event: React.FocusEvent<HTMLDivElement>) => void
 }
 
-/* Fica montada e só some do top layer: o `display` e o `overlay` discretos deixam a saída animar. */
+/* Stays mounted and only leaves the top layer: the discrete `display` and `overlay` let the exit animate. */
 const barMotion =
   "transition-[opacity,scale,display,overlay] transition-discrete duration-100 ease-out not-open:hidden not-open:scale-[0.97] not-open:opacity-0 starting:scale-[0.97] starting:opacity-0 reduced-motion:transition-none"
 
@@ -195,7 +195,7 @@ function SelectionBar({
     <Toolbar
       ref={ref}
       popover="manual"
-      aria-label="Ações do trecho"
+      aria-label="Excerpt actions"
       data-slot="selection-menu-bar"
       data-touch={touch || undefined}
       className={cn(
@@ -210,7 +210,7 @@ function SelectionBar({
           {index > 0 && <ToolbarSeparator className={separator} />}
           <ActionButton
             icon={icon}
-            label={touch && action === "quote" ? "Citar" : label}
+            label={touch && action === "quote" ? "Quote" : label}
             reason={disabledActions?.[action]}
             touch={touch}
             onPress={() => onAction(action)}
@@ -221,7 +221,7 @@ function SelectionBar({
   )
 }
 
-/* O menu sai com o foco dentro: volta para quem o tinha antes, ou para a própria área. */
+/* The menu leaves with the focus inside: it goes back to whoever had it before, or to the area itself. */
 function restoreFocus(before: HTMLElement | null, area: HTMLElement | null) {
   const target = before?.isConnected ? before : area
   if (target === area && area && !area.hasAttribute("tabindex"))
@@ -230,13 +230,13 @@ function restoreFocus(before: HTMLElement | null, area: HTMLElement | null) {
 }
 
 const spoken: Record<SelectionAction, string> = {
-  quote: "Trecho citado",
-  adjust: "Trecho citado com pedido de ajuste",
+  quote: "Excerpt quoted",
+  adjust: "Excerpt quoted with a change request",
   copy: "",
 }
 
-/* Em volta da resposta do agente. O menu não tira o foco de onde está: o clique nele não
-   desfaz a seleção e o Tab chega nele depois do texto. */
+/* Wraps the agent's reply. The menu doesn't take the focus: clicking it doesn't
+   undo the selection, and Tab reaches it after the text. */
 function SelectionMenu({
   onQuote,
   onAdjust,
@@ -272,7 +272,7 @@ function SelectionMenu({
   useChange(picked !== null, (open) => onOpenChange?.(open))
   const copier = useCopy({
     text: () => picked?.text ?? "",
-    announcement: "Trecho copiado",
+    announcement: "Excerpt copied",
     onCopy,
   })
 

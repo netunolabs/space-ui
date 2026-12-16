@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "router-link",
       title: "With your router's link",
       description:
-        '`render` swaps the `<a>` for your router\'s link, which receives `href` and `data-slot`; here a small link calls `navigate` and leaves ⌘-click to the browser. `statusLabel` turns the amber text into "Aguardando sua resposta", and the open agent hides its green dot.',
+        '`render` swaps the `<a>` for your router\'s link, which receives `href` and `data-slot`; here a small link calls `navigate` and leaves ⌘-click to the browser. `statusLabel` turns the amber text into "Waiting for your answer", and the open agent hides its green dot.',
     },
   ],
   api: [
@@ -36,7 +36,7 @@ export const guide: Guide = {
         },
         {
           name: "hue",
-          type: '"netuno" | "mare" | "nebulosa" | "saturno" | "aurora" | "marte"',
+          type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "The agent's color, on the avatar.",
         },
         {
@@ -75,7 +75,7 @@ export const guide: Guide = {
           name: "statusLabel",
           type: "string",
           description:
-            'Replaces the text of the tooltip and the description, such as "Aguardando sua resposta" for a question.',
+            'Replaces the text of the tooltip and the description, such as "Waiting for your answer" for a question.',
         },
         {
           name: "current",
@@ -102,7 +102,7 @@ export const guide: Guide = {
           type: '"idle" | "waiting" | "working" | "unread" | "failed"',
           required: true,
           description:
-            '`unread` and `failed` open at the `"anchor"`, the "Novas" divider or the error; the others open at the end. Only `waiting` expands the banner and only `unread` clears the dot.',
+            '`unread` and `failed` open at the `"anchor"`, the "New" divider or the error; the others open at the end. Only `waiting` expands the banner and only `unread` clears the dot.',
         },
         {
           name: "savedScrollTop",
@@ -115,7 +115,7 @@ export const guide: Guide = {
   ],
   accessibility: [
     "Each item is a real link, so it can open in a new tab and shows up in the screen reader's list of links; `href` is required for that.",
-    'The dot is only color. The tooltip stays in the DOM and describes the link, so screen readers hear the name and then the state, such as "Aguardando sua aprovação".',
+    'The dot is only color. The tooltip stays in the DOM and describes the link, so screen readers hear the name and then the state, such as "Waiting for your approval".',
     'The open agent gets `aria-current="page"`, and the row is marked for sighted users too.',
     "The focus ring is drawn inside the row, so it is not clipped by the sidebar's edges.",
     "The working dot pulses only while it is on screen, and stops under reduced motion.",

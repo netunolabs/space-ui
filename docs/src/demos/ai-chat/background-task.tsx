@@ -11,15 +11,15 @@ export default function BackgroundTaskDemo() {
       {cancelled ? (
         <BackgroundTask
           status="cancelled"
-          verb="Gerar"
-          object="o Reels de Natal"
+          verb="Generate"
+          object="the holiday Reel"
         />
       ) : (
         <BackgroundTask
           status="running"
-          verb="Gerando"
-          object="o Reels de Natal"
-          meta="faltam 3 min"
+          verb="Generating"
+          object="the holiday Reel"
+          meta="3 min left"
           progress={{ value: 2, max: 3 }}
           notify={notify}
           onNotifyChange={setNotify}
@@ -28,7 +28,7 @@ export default function BackgroundTaskDemo() {
       )}
       <BackgroundTask
         status="waiting"
-        verb="Vou conferir o CPA amanhã às 9h, depois de 24 h de dados"
+        verb="I'll check the CPA tomorrow at 9:00, after 24 h of data"
       />
     </div>
   )

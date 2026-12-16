@@ -4,14 +4,14 @@ import { expect } from "storybook/test"
 import { AgentAvatar, type AgentHue, agentHueStyle } from "./agent-avatar"
 
 const meta = {
-  title: "AI Chat/Base/Avatar do agente",
+  title: "AI Chat/Base/Agent avatar",
   component: AgentAvatar,
   tags: ["autodocs"],
-  args: { hue: "netuno", size: 32 },
+  args: { hue: "uranus", size: 32 },
   argTypes: {
     hue: {
       control: "select",
-      options: ["netuno", "mare", "nebulosa", "saturno", "aurora", "marte"],
+      options: ["uranus", "tide", "nebula", "saturn", "aurora", "mars"],
     },
     size: { control: "select", options: [14, 16, 20, 24, 32, 40] },
     status: {
@@ -33,13 +33,13 @@ const fills = (avatar: HTMLElement) =>
     (shape) => getComputedStyle(shape).fill,
   )
 
-/* Decorativo: o nome do agente sempre vem ao lado. Os três tons saem da cor do agente. */
+/* Decorative: the agent's name is always beside it. The three shades come from the agent's color. */
 export const Default: Story = {
-  name: "Padrão",
+  name: "Default",
   play: async ({ canvasElement }) => {
     const [avatar] = avatarsIn(canvasElement)
     await expect(avatar).toHaveAttribute("aria-hidden", "true")
-    await expect(avatar.style.getPropertyValue("--agent")).toBe("var(--netuno)")
+    await expect(avatar.style.getPropertyValue("--agent")).toBe("var(--uranus)")
     await expect(avatar.getBoundingClientRect().width).toBe(32)
     const [lit, shade, crater] = fills(avatar)
     await expect(new Set([lit, shade, crater]).size).toBe(3)
@@ -47,17 +47,17 @@ export const Default: Story = {
 }
 
 const agents: { hue: AgentHue; name: string }[] = [
-  { hue: "netuno", name: "Community manager" },
-  { hue: "mare", name: "Mídia paga" },
-  { hue: "nebulosa", name: "Controle de verba" },
-  { hue: "saturno", name: "Pesquisa de pauta" },
-  { hue: "aurora", name: "Revisor de textos" },
-  { hue: "marte", name: "Exportação de dados" },
+  { hue: "uranus", name: "Community manager" },
+  { hue: "tide", name: "Paid media" },
+  { hue: "nebula", name: "Budget control" },
+  { hue: "saturn", name: "Topic research" },
+  { hue: "aurora", name: "Copy editor" },
+  { hue: "mars", name: "Data export" },
 ]
 
-/* A cor do agente só no planeta, em linhas de 2px e em fundos de 12%; nunca no texto. */
+/* The agent's color only on the planet, on 2px lines and on 12% backgrounds; never on text. */
 export const Hues: Story = {
-  name: "Cores dos agentes",
+  name: "Agent colors",
   render: () => (
     <ul className="grid w-[30rem] grid-cols-2 gap-2 text-sm font-medium">
       {agents.map((agent) => (
@@ -81,7 +81,7 @@ export const Hues: Story = {
 const sizes = [14, 16, 20, 24, 32, 40] as const
 
 export const Sizes: Story = {
-  name: "Tamanhos",
+  name: "Sizes",
   render: () => (
     <div className="flex items-end gap-4">
       {sizes.map((size) => (
@@ -89,7 +89,7 @@ export const Sizes: Story = {
           key={size}
           className="grid justify-items-center gap-1 text-xs text-muted-foreground"
         >
-          <AgentAvatar hue="saturno" size={size} />
+          <AgentAvatar hue="saturn" size={size} />
           {size}px
         </div>
       ))}
@@ -103,25 +103,25 @@ export const Sizes: Story = {
   },
 }
 
-/* O ponto no canto, com o estado dito em texto ao lado. */
+/* The dot in the corner, with the status said in text beside it. */
 export const WithStatus: Story = {
-  name: "Com ponto de status",
+  name: "With a status dot",
   render: () => (
     <ul className="grid gap-3 text-sm">
       <li className="flex items-center gap-2">
-        <AgentAvatar hue="mare" size={20} status="info" pulse />
-        <span className="font-medium">Mídia paga</span>
-        <span className="text-muted-foreground">trabalhando</span>
+        <AgentAvatar hue="tide" size={20} status="info" pulse />
+        <span className="font-medium">Paid media</span>
+        <span className="text-muted-foreground">working</span>
       </li>
       <li className="flex items-center gap-2">
-        <AgentAvatar hue="netuno" size={32} status="warning" />
+        <AgentAvatar hue="uranus" size={32} status="warning" />
         <span className="font-medium">Community manager</span>
-        <span className="text-muted-foreground">espera você</span>
+        <span className="text-muted-foreground">waiting for you</span>
       </li>
       <li className="flex items-center gap-2">
         <AgentAvatar hue="aurora" size={40} status="success" />
-        <span className="font-medium">Revisor de textos</span>
-        <span className="text-muted-foreground">terminou</span>
+        <span className="font-medium">Copy editor</span>
+        <span className="text-muted-foreground">finished</span>
       </li>
     </ul>
   ),
@@ -134,20 +134,20 @@ export const WithStatus: Story = {
   },
 }
 
-/* Numa linha de trabalho, do tamanho do ícone (14px). */
+/* In a work row, at icon size (14px). */
 export const InRow: Story = {
-  name: "Numa linha",
+  name: "In a row",
   render: () => (
     <p className="flex h-7 items-center gap-1.5 px-2 text-sm text-muted-foreground">
-      <AgentAvatar hue="nebulosa" />
-      Pediu ao{" "}
-      <span className="font-medium text-foreground/80">Controle de verba</span>
-      para revisar o orçamento
+      <AgentAvatar hue="nebula" />
+      Asked{" "}
+      <span className="font-medium text-foreground/80">Budget control</span> to
+      review the budget
     </p>
   ),
   play: async ({ canvasElement }) => {
     const [avatar] = avatarsIn(canvasElement)
     await expect(avatar.getBoundingClientRect().width).toBe(14)
-    await expect(avatar).toHaveAttribute("data-hue", "nebulosa")
+    await expect(avatar).toHaveAttribute("data-hue", "nebula")
   },
 }

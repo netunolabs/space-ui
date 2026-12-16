@@ -15,28 +15,28 @@ import { Button } from "@/components/ui/button"
 
 const items: SidePanelItem[] = [
   {
-    value: "texto",
-    label: "Texto revisado",
+    value: "text",
+    label: "Reviewed text",
     icon: IconFileText,
     content: (
       <p className="leading-6">
-        Cuidar da pele no verão é simples: protetor de manhã, hidratante à noite
-        e muita água. O Kit Verão Lumi junta os três numa nécessaire que cabe na
-        bolsa.
+        Taking care of your skin in summer is simple: sunscreen in the morning,
+        moisturizer at night and plenty of water. The Lumi Summer Kit brings all
+        three together in a pouch that fits in your bag.
       </p>
     ),
   },
   {
-    value: "leitura",
-    label: "Leitura",
+    value: "reading",
+    label: "Reading",
     icon: IconChartDots,
     content: (
       <dl className="grid grid-cols-[1fr_auto] gap-y-2">
-        <dt className="text-muted-foreground">Frases longas</dt>
+        <dt className="text-muted-foreground">Long sentences</dt>
         <dd className="tabular-nums">{formatPercent(8)}</dd>
-        <dt className="text-muted-foreground">Voz passiva</dt>
+        <dt className="text-muted-foreground">Passive voice</dt>
         <dd className="tabular-nums">{formatPercent(3)}</dd>
-        <dt className="text-muted-foreground">Tempo de leitura</dt>
+        <dt className="text-muted-foreground">Reading time</dt>
         <dd className="tabular-nums">20 s</dd>
       </dl>
     ),
@@ -50,26 +50,26 @@ function Review({ onPick }: { onPick: (tab: string) => void }) {
     show()
   }
   return (
-    <ConversationColumn label="Conversa com Revisor de textos">
-      <AgentMessage agentName="Revisor de textos">
+    <ConversationColumn label="Conversation with Copy editor">
+      <AgentMessage agentName="Copy editor">
         <p>
-          Revisei o texto do post de verão: cortei duas frases longas e troquei
-          a voz passiva.
+          I reviewed the summer post text: I cut two long sentences and replaced
+          the passive voice.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button
             size="compact"
             variant="raised"
-            onClick={() => openAt("texto")}
+            onClick={() => openAt("text")}
           >
-            Ver o texto
+            View the text
           </Button>
           <Button
             size="compact"
             variant="raised"
-            onClick={() => openAt("leitura")}
+            onClick={() => openAt("reading")}
           >
-            Ver a leitura
+            View the reading stats
           </Button>
         </div>
       </AgentMessage>
@@ -78,7 +78,7 @@ function Review({ onPick }: { onPick: (tab: string) => void }) {
 }
 
 export default function SecondaryPanelOpenATab() {
-  const [tab, setTab] = useState("texto")
+  const [tab, setTab] = useState("text")
 
   return (
     <div className="flex h-80 w-full overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
@@ -86,7 +86,7 @@ export default function SecondaryPanelOpenATab() {
         panel={<SidePanel items={items} value={tab} onValueChange={setTab} />}
       >
         <div className="flex h-12 shrink-0 items-center justify-between border-b pr-3 pl-4">
-          <span className="font-medium">Revisor de textos</span>
+          <span className="font-medium">Copy editor</span>
           <SidePanelToggle />
         </div>
         <Review onPick={setTab} />

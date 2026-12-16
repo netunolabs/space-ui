@@ -14,27 +14,27 @@ import { ApprovalRecord } from "@/components/ui/ai-chat/request-record"
 const lines: BudgetLine[] = [
   {
     id: "remarketing",
-    name: "Remarketing de carrinho",
+    name: "Cart remarketing",
     current: 300,
     proposed: 700,
   },
-  { id: "alcance", name: "Alcance amplo", current: 600, proposed: 200 },
-  { id: "recompra", name: "Público de recompra", current: 300, proposed: 300 },
+  { id: "reach", name: "Broad reach", current: 600, proposed: 200 },
+  { id: "repurchase", name: "Repeat buyers", current: 300, proposed: 300 },
 ]
 
-const brl = (value: number) => formatCurrency(value, { cents: false })
+const usd = (value: number) => formatCurrency(value, { cents: false })
 
 const changesOf = (values: BudgetValues) =>
   lines
     .filter((line) => values[line.id] !== line.current)
     .map((line) => ({
       label: line.name,
-      value: `${brl(line.current)} → ${brl(values[line.id])}`,
+      value: `${usd(line.current)} → ${usd(values[line.id])}`,
     }))
 
 const announcements: Partial<Record<BudgetStatus, string>> = {
-  applied: "Orçamento alterado no Meta Ads. Dá para desfazer por 10 minutos.",
-  declined: "Proposta recusada. Nada mudou no Meta Ads.",
+  applied: "Budget changed in Meta Ads. You can undo it for 10 minutes.",
+  declined: "Proposal declined. Nothing changed in Meta Ads.",
 }
 
 export default function BudgetProposalDemo() {
@@ -57,12 +57,12 @@ export default function BudgetProposalDemo() {
     <div className="w-full max-w-2xl">
       <BudgetProposal
         status={status}
-        summary="Mover R$ 400/dia para o Remarketing de carrinho"
-        title="Mover R$ 400/dia do Alcance amplo para o Remarketing de carrinho"
-        reason="Nos últimos 7 dias, o remarketing teve CPA de R$ 18,40, contra R$ 52,10 no alcance amplo. Dados do Meta Ads de hoje, 14:20."
+        summary="Move $400/day to Cart remarketing"
+        title="Move $400/day from Broad reach to Cart remarketing"
+        reason="In the last 7 days, remarketing had a CPA of $18.40, against $52.10 for broad reach. Meta Ads data from today, 14:20."
         lines={lines}
         effect={{
-          label: "Efeito esperado: CPA médio −8% (estimativa)",
+          label: "Expected effect: average CPA −8% (estimate)",
           icon: IconTrendingDown,
         }}
         limit={{ monthly: 40000, usedPercent: 78 }}
@@ -73,18 +73,18 @@ export default function BudgetProposalDemo() {
           applied ? (
             <ActionReceipt
               status={undoneAt ? "undone" : "done"}
-              meta={undoneAt ? undefined : "Aprovado por você"}
+              meta={undoneAt ? undefined : "Approved by you"}
               undoUntil={applied.at.getTime() + 10 * 60_000}
               onUndo={() => setUndoneAt(new Date())}
               undoneAt={undoneAt}
               details={changesOf(applied.values)}
             >
-              Orçamento alterado no Meta Ads
+              Budget changed in Meta Ads
             </ActionReceipt>
           ) : (
             <ApprovalRecord
               status="rejected"
-              action="mover R$ 400/dia para o Remarketing de carrinho"
+              action="move $400/day to Cart remarketing"
             />
           )
         }

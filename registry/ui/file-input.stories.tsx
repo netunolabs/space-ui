@@ -16,21 +16,21 @@ import {
 
 const MB = 1024 * 1024
 
-const motivos: Record<string, string> = {
-  "file-type": "tipo não aceito",
-  "file-too-large": "maior que 8 MB",
-  "file-too-small": "arquivo vazio",
-  "too-many-files": "passou de 10 mídias",
-  duplicate: "já foi adicionado",
+const reasonText: Record<string, string> = {
+  "file-type": "type not accepted",
+  "file-too-large": "larger than 8 MB",
+  "file-too-small": "empty file",
+  "too-many-files": "over 10 media files",
+  duplicate: "already added",
 }
 
-function Rejeitados({ itens }: { itens: FileRejection[] }) {
-  if (itens.length === 0) return null
+function Rejected({ items }: { items: FileRejection[] }) {
+  if (items.length === 0) return null
   return (
     <ul className="text-xs text-destructive" aria-live="polite">
-      {itens.map(({ file, reasons }) => (
+      {items.map(({ file, reasons }) => (
         <li key={`${file.name}-${file.size}`}>
-          {file.name}: {reasons.map((r) => motivos[r] ?? r).join(", ")}
+          {file.name}: {reasons.map((r) => reasonText[r] ?? r).join(", ")}
         </li>
       ))}
     </ul>
@@ -38,7 +38,7 @@ function Rejeitados({ itens }: { itens: FileRejection[] }) {
 }
 
 const meta = {
-  title: "Componentes/FileInput",
+  title: "Components/FileInput",
   component: FileInput,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
@@ -55,31 +55,33 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /*
-  Arraste fotos e vídeos, cole um print (Ctrl/⌘+V com a área focada) ou use o
-  botão. Só imagem e vídeo, até 8 MB cada, no máximo 10.
+  Drag photos and videos, paste a screenshot (Ctrl/⌘+V with the area focused) or use the
+  button. Images and videos only, up to 8 MB each, 10 at most.
 */
-export const MidiasDoPost: Story = {
+export const PostMedia: Story = {
   render: () => {
-    const [rejeitados, setRejeitados] = React.useState<FileRejection[]>([])
+    const [rejected, setRejected] = React.useState<FileRejection[]>([])
     return (
       <FileInput
         multiple
         accept={["image/*", "video/*"]}
         maxFiles={10}
         maxSize={8 * MB}
-        onReject={setRejeitados}
-        onValueChange={() => setRejeitados([])}
+        onReject={setRejected}
+        onValueChange={() => setRejected([])}
       >
         <FileInputDropzone>
           <IconPhotoPlus aria-hidden="true" />
           <p className="font-medium text-foreground">
-            Arraste fotos e vídeos para cá
+            Drag photos and videos here
           </p>
-          <p className="text-xs">Ou cole do clipboard. Até 8 MB cada.</p>
-          <FileInputTrigger>Escolher arquivos</FileInputTrigger>
+          <p className="text-xs">
+            Or paste from the clipboard. Up to 8 MB each.
+          </p>
+          <FileInputTrigger>Choose files</FileInputTrigger>
         </FileInputDropzone>
-        <Rejeitados itens={rejeitados} />
-        <FileInputList aria-label="Mídias do post">
+        <Rejected items={rejected} />
+        <FileInputList aria-label="Post media">
           <FileInputCard />
         </FileInputList>
       </FileInput>
@@ -87,40 +89,40 @@ export const MidiasDoPost: Story = {
   },
 }
 
-/* Uma validação própria: recusa o mesmo arquivo duas vezes. */
-export const SemDuplicados: Story = {
+/* Custom validation: rejects the same file twice. */
+export const NoDuplicates: Story = {
   render: () => {
-    const [arquivos, setArquivos] = React.useState<File[]>([])
-    const [rejeitados, setRejeitados] = React.useState<FileRejection[]>([])
+    const [files, setFiles] = React.useState<File[]>([])
+    const [rejected, setRejected] = React.useState<FileRejection[]>([])
     return (
       <FileInput
         multiple
         accept="image/*"
-        value={arquivos}
+        value={files}
         onValueChange={(next) => {
-          setArquivos(next)
-          setRejeitados([])
+          setFiles(next)
+          setRejected([])
         }}
         validate={(file) =>
-          arquivos.some((f) => f.name === file.name && f.size === file.size)
+          files.some((f) => f.name === file.name && f.size === file.size)
             ? "duplicate"
             : null
         }
-        onReject={setRejeitados}
+        onReject={setRejected}
       >
         <FileInputDropzone>
-          <p>Arraste imagens. Repita uma para ver a recusa.</p>
-          <FileInputTrigger>Escolher imagens</FileInputTrigger>
+          <p>Drag images. Repeat one to see it rejected.</p>
+          <FileInputTrigger>Choose images</FileInputTrigger>
         </FileInputDropzone>
-        <Rejeitados itens={rejeitados} />
-        <FileInputList aria-label="Imagens">
+        <Rejected items={rejected} />
+        <FileInputList aria-label="Images">
           <FileInputCard />
         </FileInputList>
         <p className="text-xs text-muted-foreground">
-          {arquivos.length} arquivo(s),{" "}
+          {files.length} file(s),{" "}
           {formatFileSize(
-            arquivos.reduce((t, f) => t + f.size, 0),
-            "pt-BR",
+            files.reduce((t, f) => t + f.size, 0),
+            "en-US",
           )}
         </p>
       </FileInput>
@@ -128,43 +130,43 @@ export const SemDuplicados: Story = {
   },
 }
 
-/* Num <form>: os arquivos vão no FormData; `required` segura o envio vazio. */
-export const NoFormulario: Story = {
+/* In a <form>: the files go in the FormData; `required` blocks an empty submit. */
+export const InForm: Story = {
   render: () => {
-    const [enviado, setEnviado] = React.useState<string | null>(null)
+    const [submitted, setSubmitted] = React.useState<string | null>(null)
     return (
       <form
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          const files = new FormData(event.currentTarget).getAll("midias")
-          setEnviado(
+          const files = new FormData(event.currentTarget).getAll("media")
+          setSubmitted(
             files
               .map((f) => (f instanceof File ? f.name : String(f)))
               .join(", "),
           )
         }}
       >
-        <FileInput name="midias" multiple required accept="image/*">
+        <FileInput name="media" multiple required accept="image/*">
           <div className="flex items-center gap-3">
-            <FileInputTrigger>Anexar capa</FileInputTrigger>
+            <FileInputTrigger>Attach cover</FileInputTrigger>
             <span className="text-sm text-muted-foreground">
-              Obrigatório para publicar.
+              Required to publish.
             </span>
           </div>
-          <FileInputList aria-label="Capa">
+          <FileInputList aria-label="Cover">
             <FileInputCard />
           </FileInputList>
         </FileInput>
         <div className="flex gap-2">
-          <Button type="submit">Publicar</Button>
+          <Button type="submit">Publish</Button>
           <Button type="reset" variant="ghost">
-            Limpar
+            Clear
           </Button>
         </div>
-        {enviado !== null && (
+        {submitted !== null && (
           <output className="font-mono text-xs text-muted-foreground">
-            FormData.midias: {enviado || "(vazio)"}
+            FormData.media: {submitted || "(empty)"}
           </output>
         )}
       </form>
@@ -175,16 +177,16 @@ export const NoFormulario: Story = {
 function Banner({ locale }: { locale?: string }) {
   return (
     <FileInput accept="image/*">
-      <FileInputTrigger>{locale ?? "Padrão"}</FileInputTrigger>
-      <FileInputList aria-label={`Banner, ${locale ?? "padrão"}`}>
+      <FileInputTrigger>{locale ?? "Default"}</FileInputTrigger>
+      <FileInputList aria-label={`Banner, ${locale ?? "default"}`}>
         <FileInputCard locale={locale} />
       </FileInputList>
     </FileInput>
   )
 }
 
-/* O tamanho sai em pt-BR por padrão; `locale` troca o idioma, como no DatePicker e no TimeInput. */
-export const TamanhoNoIdioma: Story = {
+/* The size is formatted in en-US by default; `locale` changes the language, as in DatePicker and TimeInput. */
+export const SizeInLocale: Story = {
   render: () => (
     <div className="grid grid-cols-2 gap-4">
       <Banner />
@@ -192,7 +194,7 @@ export const TamanhoNoIdioma: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const banner = new File([new Uint8Array(1_200_000)], "banner-natal.jpg", {
+    const banner = new File([new Uint8Array(1_200_000)], "holiday-banner.jpg", {
       type: "image/jpeg",
     })
     const inputs =
@@ -204,8 +206,8 @@ export const TamanhoNoIdioma: Story = {
       fireEvent.change(input, { target: { files: picked.files } })
     const canvas = within(canvasElement)
     await expect(
-      within(canvas.getByRole("list", { name: "Banner, padrão" })).getByText(
-        "1,2 MB",
+      within(canvas.getByRole("list", { name: "Banner, default" })).getByText(
+        "1.2 MB",
       ),
     ).toBeVisible()
     await expect(
@@ -216,16 +218,16 @@ export const TamanhoNoIdioma: Story = {
   },
 }
 
-export const Desabilitado: Story = {
-  // Texto de um controle desabilitado é isento de contraste (WCAG 1.4.3).
+export const Disabled: Story = {
+  // Text of a disabled control is exempt from contrast (WCAG 1.4.3).
   parameters: {
     a11y: { config: { rules: [{ id: "color-contrast", enabled: false }] } },
   },
   render: () => (
     <FileInput disabled>
       <FileInputDropzone>
-        <p>Envio de mídia pausado durante a revisão.</p>
-        <FileInputTrigger>Escolher arquivos</FileInputTrigger>
+        <p>Media upload paused during the review.</p>
+        <FileInputTrigger>Choose files</FileInputTrigger>
       </FileInputDropzone>
     </FileInput>
   ),

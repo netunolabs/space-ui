@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button"
 type Step = "waiting" | "running" | "done"
 
 const readPins = {
-  running: "Lendo os pins salvos no Pinterest",
-  done: "Leu os pins salvos no Pinterest",
-  failed: "Ler os pins salvos no Pinterest",
+  running: "Reading the pins saved on Pinterest",
+  done: "Read the pins saved on Pinterest",
+  failed: "Read the pins saved on Pinterest",
 }
 
 const response = JSON.stringify(
-  { board: "Presentes de Natal", pins: 42, maisSalvo: "kit-skincare-laco" },
+  { board: "Holiday gifts", pins: 42, mostSaved: "skincare-kit-bow" },
   null,
   2,
 )
@@ -35,17 +35,19 @@ export default function PlatformQueryPermission() {
       <PlatformQuery
         className="w-full"
         icon={IconBrandPinterest}
-        verb={waiting ? "Aguardando permissão para ler o Pinterest" : readPins}
-        object={waiting ? undefined : "Presentes de Natal"}
+        verb={waiting ? "Waiting for permission to read Pinterest" : readPins}
+        object={waiting ? undefined : "Holiday gifts"}
         status={step}
         duration={step === "done" ? 2 : undefined}
         params={[
-          { label: "Pasta", value: "Presentes de Natal" },
-          { label: "Ordem", value: "mais salvos primeiro" },
+          { label: "Board", value: "Holiday gifts" },
+          { label: "Order", value: "most saved first" },
         ]}
         raw={step === "done" ? response : undefined}
         note={
-          step === "done" ? "42 pins; o mais salvo é o kit com laço" : undefined
+          step === "done"
+            ? "42 pins; the most saved is the kit with a bow"
+            : undefined
         }
       />
       <Button
@@ -55,7 +57,7 @@ export default function PlatformQueryPermission() {
         focusableWhenDisabled
         onClick={allow}
       >
-        {waiting ? "Permitir a leitura" : "Leitura permitida"}
+        {waiting ? "Allow the read" : "Read allowed"}
       </Button>
     </div>
   )
