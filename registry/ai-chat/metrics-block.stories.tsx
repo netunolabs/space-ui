@@ -146,7 +146,7 @@ type Story = StoryObj<typeof meta>
 /* Intl may put a fixed space in the amount: the name matches with any space. */
 const named = (text: string) =>
   new RegExp(
-    `^${text.replace(/[$.*+?()|[\]{}^]/g, "\\$&").replace(/ /g, "\\s")}$`,
+    `^${text.replace(/[\\$.*+?()|[\]{}^]/g, "\\$&").replace(/ /g, "\\s")}$`,
   )
 
 const cpaLabel = named(
