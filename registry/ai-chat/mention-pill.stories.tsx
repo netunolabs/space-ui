@@ -129,6 +129,33 @@ export const InSentence: Story = {
   },
 }
 
+export const LineBreak: Story = {
+  name: "A line break in the copied text",
+  render: () => (
+    <Reply>
+      First line
+      <br />
+      second line
+    </Reply>
+  ),
+  play: async ({ canvas }) => {
+    const text = canvas.getByText(/First line/)
+    const selection = selectContents(text)
+    const clipboard = new DataTransfer()
+    text.dispatchEvent(
+      new ClipboardEvent("copy", {
+        clipboardData: clipboard,
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+    await expect(clipboard.getData("text/plain")).toBe(
+      "First line\nsecond line",
+    )
+    selection?.removeAllRanges()
+  },
+}
+
 /* The agent's avatar in front; Enter and Space lead to it. */
 export const Agent: Story = {
   name: "Agent",

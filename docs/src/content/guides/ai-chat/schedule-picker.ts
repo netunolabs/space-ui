@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "loading-suggestions",
       title: "Scheduling a change, with suggestions still loading",
       description:
-        "`loadingSuggestions` holds empty rows where the suggestions go, while the calendar and the time already work; Fetch suggestions again loads them again. `label` and `submitLabel` turn the picker into one for pausing a campaign.",
+        '`loadingSuggestions` holds empty rows where the suggestions go, while the calendar and the time already work. In the example, the "Fetch suggestions again" button loads them once more. `label` and `submitLabel` turn the picker into one for pausing a campaign.',
     },
     {
       id: "time-zone",

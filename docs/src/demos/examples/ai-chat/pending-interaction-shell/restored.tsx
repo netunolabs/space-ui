@@ -40,7 +40,7 @@ export default function RequestBannerRestored() {
       <RequestActions
         start={
           <RequestButton look="ghost" onClick={() => setOpen(false)}>
-            After
+            Later
           </RequestButton>
         }
       >

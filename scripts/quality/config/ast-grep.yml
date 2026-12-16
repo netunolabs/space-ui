@@ -168,7 +168,7 @@ rule:
   any:
     - { kind: jsx_text, regex: "(?i)\\bloading\\b" }
     - kind: string_fragment
-      regex: "^Loading *(…|\\.\\.\\.)?$"
+      regex: "^Loading$|^(?i:loading) *(…|\\.\\.\\.)$"
       not:
         inside:
           stopBy: end
@@ -181,7 +181,7 @@ severity: error
 message: "Loading is a skeleton, never the visible text “Loading…”."
 rule:
   kind: string_fragment
-  regex: "^Loading *(…|\\.\\.\\.)?$"
+  regex: "^Loading$|^(?i:loading) *(…|\\.\\.\\.)$"
 ---
 id: native-dialog
 language: Tsx

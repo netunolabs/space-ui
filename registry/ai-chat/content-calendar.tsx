@@ -10,7 +10,12 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control"
 
-import { formatCount, formatDateRange, formatWeekdayDay } from "./chat-format"
+import {
+  formatCount,
+  formatDateRange,
+  formatNumber,
+  formatWeekdayDay,
+} from "./chat-format"
 import { useControllableState, useRetryFocus } from "./chat-hooks"
 import { CalendarList } from "./content-calendar.list"
 import {
@@ -109,7 +114,7 @@ function Approval({
         status="approved"
         className="outline-ring focus-visible:outline-2"
       >
-        Approved · {formatCount(approved, "scheduled", "scheduled")}
+        Approved · {formatNumber(approved)} scheduled
       </StatusLabel>
     )
   if (!pending || !onApproveAll) return null

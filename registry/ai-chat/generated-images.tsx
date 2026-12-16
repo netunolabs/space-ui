@@ -146,9 +146,7 @@ function useArrivalAnnouncement(images: GeneratedImage[]) {
     if (!settled || !busy.current) return
     busy.current = false
     const done = formatCount(ready, "image ready", "images ready")
-    announce(
-      failed ? `${done}, ${formatCount(failed, "failed", "failed")}` : done,
-    )
+    announce(failed ? `${done}, ${formatNumber(failed)} failed` : done)
   }, [settled, ready, failed, announce])
   return region
 }

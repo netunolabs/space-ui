@@ -291,7 +291,7 @@ export const guide: Guide = {
   ],
   accessibility: [
     "Once it has a body, the row's header is a button with `aria-expanded`, opened by Enter and Space. While `calling`, it is static text.",
-    'When the body scrolls, it is a region named "Research agent\'s work", after the agent, which Tab reaches to scroll by keyboard.',
+    'When the body scrolls, it is a region named after the agent, as in "Budget control\'s work", which Tab reaches to scroll by keyboard.',
     'The states "failed" and "declined" are words, not only colors, and the full sentence stays in the `title` of the header.',
     "`AgentHandoff` is a `note`, and its details button has `aria-expanded`. With `announce`, a polite live region says who came in or came back.",
     "`AgentReturnLink` is a real `button`. It goes away once clicked, so your click handler moves the focus, as to the composer.",

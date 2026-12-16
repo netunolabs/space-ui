@@ -43,7 +43,7 @@ export default function ModelPickerSearchAndPlan() {
   return (
     <div className="flex w-full max-w-xl items-center gap-3 rounded-xl border border-border px-4 py-3">
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-medium">Paid media's model</p>
+        <p className="text-sm font-medium">Paid media model</p>
         <p className="text-xs text-muted-foreground">
           The next conversations start with {chosen?.name}.
         </p>

@@ -141,8 +141,8 @@ export const InRow: Story = {
     <p className="flex h-7 items-center gap-1.5 px-2 text-sm text-muted-foreground">
       <AgentAvatar hue="nebula" />
       Asked{" "}
-      <span className="font-medium text-foreground/80">Budget control</span>
-      to review the budget
+      <span className="font-medium text-foreground/80">Budget control</span> to
+      review the budget
     </p>
   ),
   play: async ({ canvasElement }) => {

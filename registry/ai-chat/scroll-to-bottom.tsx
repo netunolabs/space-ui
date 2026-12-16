@@ -6,7 +6,7 @@ import { cn } from "cn"
 import { Button, type ButtonProps } from "@/components/ui/button"
 
 import { ShineIcon } from "./activity-motion"
-import { formatCount } from "./chat-format"
+import { formatNumber } from "./chat-format"
 
 type ScrollToBottomProps = Omit<
   ButtonProps,
@@ -28,7 +28,7 @@ function ScrollToBottom({
   className,
   ...props
 }: ScrollToBottomProps) {
-  const count = newCount > 0 ? formatCount(newCount, "new", "new") : undefined
+  const count = newCount > 0 ? `${formatNumber(newCount)} new` : undefined
   return (
     <Button
       type="button"

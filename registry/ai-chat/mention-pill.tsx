@@ -280,7 +280,7 @@ function selectedText(node: Text, range: Range) {
 
 /* The mention goes in whole, even when the selection cuts it. */
 function atomText(element: Element) {
-  if (element.tagName === "US") return "\n"
+  if (element.tagName === "BR") return "\n"
   return element.getAttribute("data-mention")
 }
 

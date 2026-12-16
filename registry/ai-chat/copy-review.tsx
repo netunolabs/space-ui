@@ -6,7 +6,7 @@ import * as React from "react"
 import type { AgentHue } from "./agent-avatar"
 import { useAnnouncer } from "./announcer"
 import { ChatCard, ChatCardBody } from "./chat-card"
-import { type DateInput, formatCount } from "./chat-format"
+import { type DateInput, formatCount, formatNumber } from "./chat-format"
 import { useChange, useControllableState } from "./chat-hooks"
 import {
   Finish,
@@ -54,8 +54,8 @@ function tally(ids: string[], decisions: CopyDecisions) {
   const rejected = ids.filter((id) => decisions[id] === "rejected").length
   const pending = ids.filter((id) => !decisions[id])
   const done = [
-    accepted && formatCount(accepted, "accepted", "accepted"),
-    rejected && formatCount(rejected, "declined", "declined"),
+    accepted && `${formatNumber(accepted)} accepted`,
+    rejected && `${formatNumber(rejected)} declined`,
   ].filter(Boolean)
   const head = pending.length
     ? formatCount(pending.length, "suggestion", "suggestions")

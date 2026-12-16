@@ -7,7 +7,7 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 
 import { useAnnouncer } from "./announcer"
-import { formatCount } from "./chat-format"
+import { formatNumber } from "./chat-format"
 import { type StateUpdate, useControllableState } from "./chat-hooks"
 import {
   type CreativeRedo,
@@ -110,7 +110,7 @@ function Footer({
         onClick={() => onCreateTest?.(selected)}
       >
         {ready
-          ? `${formatCount(selected.length, "selected", "selected")} · Create A/B test`
+          ? `${formatNumber(selected.length)} selected · Create A/B test`
           : selectHint(count)}
       </Button>
       <Button
