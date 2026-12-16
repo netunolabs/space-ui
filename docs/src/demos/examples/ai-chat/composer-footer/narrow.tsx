@@ -13,7 +13,7 @@ const brands: ComposerBrand[] = [
     name: "Wheat & Honey Bakery",
     shortName: "Wheat & Honey",
     hue: "saturn",
-    initial: "T",
+    initial: "W",
   },
 ]
 

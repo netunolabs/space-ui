@@ -434,7 +434,7 @@ export const TableThatStartsScrolling: Story = {
 }
 
 const columns = [
-  "Data",
+  "Date",
   "Format",
   "Reach",
   "Impressions",

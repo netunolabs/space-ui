@@ -35,7 +35,7 @@ const comments: [string, string][] = [
   ["@camila.t", "Used it all week, my skin looks like new"],
   ["@isa.rocha", "Is it on the website or only in the app?"],
   ["@bia.santos", "How long does the serum last?"],
-  ["@hol.alves", "Bought two, one for me"],
+  ["@nat.alves", "Bought two, one for me"],
 ]
 
 function CommentList({

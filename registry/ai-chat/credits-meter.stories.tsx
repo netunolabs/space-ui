@@ -75,7 +75,7 @@ export const Warning: Story = {
   play: async ({ canvasElement, args, step }) => {
     const { trigger, dialog } = await openMeter(
       canvasElement,
-      "Credits for image: 72% used",
+      "Image credits: 72% used",
     )
     await step("the ring is amber and 24px", async () => {
       await expect(trigger).toHaveAttribute("data-tone", "warning")
@@ -115,7 +115,7 @@ export const Exhausted: Story = {
   play: async ({ canvasElement, args }) => {
     const { trigger, dialog } = await openMeter(
       canvasElement,
-      "Credits for image: used up",
+      "Image credits: used up",
     )
     await expect(trigger).toHaveAttribute("data-tone", "danger")
     await expect(hoverValue(trigger, "color")).toMatch(/status-danger/)
@@ -140,7 +140,7 @@ export const NoBillingRights: Story = {
   play: async ({ canvasElement, args }) => {
     const { trigger, dialog } = await openMeter(
       canvasElement,
-      "Credits for image: 97% used",
+      "Image credits: 97% used",
     )
     await expect(trigger).toHaveAttribute("data-tone", "danger")
     await expect(
@@ -166,10 +166,7 @@ export const ExhaustedNoBillingRights: Story = {
     canManageBilling: false,
   },
   play: async ({ canvasElement }) => {
-    const { dialog } = await openMeter(
-      canvasElement,
-      "Credits for image: used up",
-    )
+    const { dialog } = await openMeter(canvasElement, "Image credits: used up")
     await expect(
       dialog.getByText(
         "You're out of images. Only an account admin can upgrade the plan. Renews on January 1.",
@@ -187,10 +184,7 @@ export const EmptyExhaustedNote: Story = {
   name: "Used up, with its own sentence empty",
   args: { usage: usage(100, 4), exhaustedNote: "" },
   play: async ({ canvasElement }) => {
-    const { dialog } = await openMeter(
-      canvasElement,
-      "Credits for image: used up",
-    )
+    const { dialog } = await openMeter(canvasElement, "Image credits: used up")
     await expect(
       dialog.getByText("You ran out of image credits. Renews on January 1."),
     ).toBeVisible()
@@ -262,10 +256,7 @@ function UpgradeFlow({ toComposer, richField, ...props }: UpgradeFlowProps) {
 }
 
 async function upgradeFromRing(canvasElement: HTMLElement) {
-  const { dialog } = await openMeter(
-    canvasElement,
-    "Credits for image: used up",
-  )
+  const { dialog } = await openMeter(canvasElement, "Image credits: used up")
   const upgrade = dialog.getByRole("button", { name: "Upgrade the plan" })
   await expect(upgrade).toHaveFocus()
   await userEvent.keyboard("{Enter}")
@@ -300,7 +291,7 @@ export const HidesWithFocusInside: Story = {
           canvas.getByRole("button", { name: "Spend 70 images" }),
         )
         const ring = await canvas.findByRole("button", {
-          name: "Credits for image: 79% used",
+          name: "Image credits: 79% used",
         })
         await expect(ring).toHaveAttribute("aria-expanded", "false")
         await expect(
@@ -346,10 +337,7 @@ export const HidesOpenWithFocusOutside: Story = {
   render: (args) => <UpgradeFlow {...args} />,
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const { dialog } = await openMeter(
-      canvasElement,
-      "Credits for image: used up",
-    )
+    const { dialog } = await openMeter(canvasElement, "Image credits: used up")
     const upgrade = dialog.getByRole("button", { name: "Upgrade the plan" })
     /* Native `click()` doesn't focus the button, like a click in Safari: so focus is outside when the meter disappears. */
     upgrade.blur()
@@ -362,7 +350,7 @@ export const HidesOpenWithFocusOutside: Story = {
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false)
     canvas.getByRole("button", { name: "Spend 70 images" }).click()
     const ring = await canvas.findByRole("button", {
-      name: "Credits for image: 79% used",
+      name: "Image credits: 79% used",
     })
     await expect(ring).toHaveAttribute("aria-expanded", "false")
     await expect(

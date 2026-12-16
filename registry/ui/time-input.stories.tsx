@@ -23,7 +23,7 @@ export const OutOfRange: Story = {
   args: { min: "08:00", max: "20:00", defaultValue: "22:15" },
 }
 
-export const Clock12h: Story = { args: { hourCycle: 12, locale: "en-US" } }
+export const Clock24h: Story = { args: { hourCycle: 24 } }
 
 export const Disabled: Story = { args: { disabled: true } }
 

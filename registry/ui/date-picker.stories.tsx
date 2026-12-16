@@ -60,9 +60,9 @@ export const SchedulePost: Story = {
       >
         <div className="flex items-start gap-3">
           <Field className="flex w-48 flex-col gap-1.5">
-            <FieldLabel className={label}>Data</FieldLabel>
+            <FieldLabel className={label}>Date</FieldLabel>
             <DatePicker
-              name="data"
+              name="date"
               required
               min="2026-11-13"
               unavailable={[{ weekday: [0, 6] }]}

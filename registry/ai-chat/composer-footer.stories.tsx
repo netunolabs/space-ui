@@ -577,7 +577,7 @@ export const WithCredits: Story = {
       name: "Autonomy: asks for approval",
     })
     const meter = canvas.getByRole("button", {
-      name: "Credits for image: 72% used",
+      name: "Image credits: 72% used",
     })
     await expect(
       autonomy.compareDocumentPosition(meter) &

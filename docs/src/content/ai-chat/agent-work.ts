@@ -247,7 +247,7 @@ export const agentWork: ChatEntry[] = [
       "failed",
     ],
     example:
-      "'Generating the holiday Reels video · about 3 min · step 2 of 3', and 'I will check the CPA tomorrow at 9 AM, after 24 h of data.'",
+      "'Generating the holiday Reels video · about 3 min · step 2 of 3', and 'I will check the CPA tomorrow at 9:00, after 24 h of data.'",
   },
   {
     slug: "agent-workflow",

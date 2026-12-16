@@ -153,7 +153,7 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'The ring is a button named after the most used quota, such as "Credits for image: 72% used" or "Credits for image: used up", so the color is never the only sign.',
+    'The ring is a button named after the most used quota, such as "Image credits: 72% used" or "Image credits: used up", so the color is never the only sign.',
     'It opens a popover titled "Plan credits"; Escape closes it and returns focus to the ring.',
     "When usage drops below `threshold` with focus on the ring or in the popover, the popover closes and focus moves to `finalFocus`, or to the control before the ring, instead of dropping to the page. It comes back closed when usage rises again.",
     'Each quota is a `meter` named by its `label`, with the value read as "72 of 100".',

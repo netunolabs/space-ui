@@ -25,7 +25,7 @@ export default function TimeInputBusinessHours() {
         onValueChange={setTime}
       />
       <FieldDescription>
-        Support answers from {OPENS} to {CLOSES}.
+        Support answers from 8:00 AM to 8:00 PM.
       </FieldDescription>
       <FieldError match={outside}>Pick a time inside support hours.</FieldError>
     </Field>

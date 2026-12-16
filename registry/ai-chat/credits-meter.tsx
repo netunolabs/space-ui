@@ -34,7 +34,7 @@ type CreditUsage = {
   id: string
   /** The name of the row: "Images". */
   label: string
-  /** What the credit buys, in the singular: "image" becomes "You ran out of image credits." */
+  /** What the credit buys, in the singular: "image" names the ring "Image credits: 72% used". */
   unit: string
   used: number
   total: number
@@ -136,6 +136,9 @@ function UsageRow({ item }: { item: CreditUsage }) {
 type Situation = { exhausted: CreditUsage | undefined; canManage: boolean }
 
 type NoteTexts = { renews: string; exhaustedNote?: string }
+
+const capitalize = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1)
 
 function noteFor({ exhausted, canManage }: Situation, texts: NoteTexts) {
   const renews = texts.renews && ` Renews on ${texts.renews}.`
@@ -295,7 +298,7 @@ function MeterPopover({
             size="icon-xs"
             data-slot="credits-meter"
             data-tone={tone}
-            aria-label={`Credits for ${top.unit}: ${percent >= 100 ? "used up" : `${formatPercent(percent, { fractionDigits: 0 })} used`}`}
+            aria-label={`${capitalize(top.unit)} credits: ${percent >= 100 ? "used up" : `${formatPercent(percent, { fractionDigits: 0 })} used`}`}
             className={cn(
               "rounded-full hover:bg-accent aria-expanded:bg-state-active",
               tone === "danger"

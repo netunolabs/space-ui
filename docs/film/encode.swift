@@ -66,8 +66,10 @@ let space = CGColorSpace(name: CGColorSpace.sRGB)!
 let layout = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
 
 func load(_ url: URL) -> CGImage {
-  let source = CGImageSourceCreateWithURL(url as CFURL, nil)!
-  return CGImageSourceCreateImageAtIndex(source, 0, nil)!
+  guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+    let image = CGImageSourceCreateImageAtIndex(source, 0, nil)
+  else { fail("cannot read \(url.lastPathComponent)") }
+  return image
 }
 
 // The end dissolves into the first frame: the video loops without a cut.
