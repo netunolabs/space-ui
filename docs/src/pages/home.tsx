@@ -55,18 +55,14 @@ function SiteFooter() {
       <div className="site-column flex flex-col gap-2 px-5 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
           Made by{" "}
-          {author.linkedin ? (
-            <a
-              href={author.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              {author.name}
-            </a>
-          ) : (
-            <span className="font-medium text-foreground">{author.name}</span>
-          )}
+          <a
+            href={author.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-foreground underline-offset-4 hover:underline"
+          >
+            {author.name}
+          </a>
         </p>
         <p className="text-xs">
           Painting in the video:{" "}
