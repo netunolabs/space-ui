@@ -72,7 +72,11 @@ function NextStepSuggestions({
   React.useEffect(() => {
     if (visible && announce)
       say(
-        `${formatCount(items.length, "next step suggestion", "next step suggestions")}`,
+        formatCount(
+          items.length,
+          "next step suggestion",
+          "next step suggestions",
+        ),
       )
   }, [visible, announce, items.length, say])
 

@@ -38,7 +38,7 @@ const goals = [
 export const Default: Story = {
   render: () => (
     <Field className="w-72">
-      <FieldLabel>Campaign objective</FieldLabel>
+      <FieldLabel>Campaign goal</FieldLabel>
       <Select placeholder="Choose a goal">
         <SelectTrigger className="w-full" />
         <SelectContent>
@@ -118,7 +118,7 @@ export const Multiple: Story = {
   },
 }
 
-const paises = [
+const countries = [
   "Argentina",
   "Brazil",
   "Chile",
@@ -140,9 +140,9 @@ export const WithSearch: Story = {
         <SelectContent>
           <SelectInput aria-label="Search countries" placeholder="Search…" />
           <SelectList>
-            {paises.map((pais) => (
-              <SelectItem key={pais} value={pais}>
-                {pais}
+            {countries.map((country) => (
+              <SelectItem key={country} value={country}>
+                {country}
               </SelectItem>
             ))}
           </SelectList>
@@ -197,7 +197,7 @@ export const InNativeForm: Story = {
         <Button type="submit" className="self-start">
           Continue
         </Button>
-        {sent && <p className="text-sm">objective = {sent}</p>}
+        {sent && <p className="text-sm">goal = {sent}</p>}
       </form>
     )
   },

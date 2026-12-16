@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-url=$1
+url=${1:?usage: shoot.sh <url>}
 fps=30
 kbps=1700
 work=$(mktemp -d)

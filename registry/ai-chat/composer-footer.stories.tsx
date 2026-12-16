@@ -27,7 +27,7 @@ const brands: ComposerBrand[] = [
     id: "salt",
     name: "Sea Salt Studio",
     hue: "tide",
-    initial: "F",
+    initial: "S",
     accountsLabel: "Instagram",
   },
 ]

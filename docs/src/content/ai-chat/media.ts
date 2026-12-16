@@ -5,7 +5,6 @@ export const media: ChatEntry[] = [
     slug: "message-attachments",
     name: "Message attachments",
     imports: ["MessageAttachments"],
-    catalogId: "images-and-attachments-in-the-message",
     registry: "message-attachments",
     priority: "essential",
     description:
@@ -26,7 +25,6 @@ export const media: ChatEntry[] = [
     slug: "image-lightbox",
     name: "Image lightbox",
     imports: ["ImageViewer"],
-    catalogId: "image-viewer",
     registry: "image-viewer",
     priority: "important",
     description:
@@ -46,7 +44,6 @@ export const media: ChatEntry[] = [
     slug: "post-preview",
     name: "Post preview",
     imports: ["PostPreview"],
-    catalogId: "post-preview",
     registry: "post-preview",
     priority: "important",
     description:
@@ -70,7 +67,6 @@ export const media: ChatEntry[] = [
     slug: "generated-image-grid",
     name: "Generated image grid",
     imports: ["GeneratedImages"],
-    catalogId: "generated-image-grid",
     registry: "generated-images",
     priority: "important",
     description:
@@ -93,7 +89,6 @@ export const media: ChatEntry[] = [
     slug: "metrics-block",
     name: "Metrics block",
     imports: ["MetricsBlock"],
-    catalogId: "metrics-block",
     registry: "metrics-block",
     priority: "important",
     description:
@@ -113,7 +108,6 @@ export const media: ChatEntry[] = [
     slug: "creative-variants",
     name: "Creative variants",
     imports: ["CreativeVariations"],
-    catalogId: "creative-variations",
     registry: "creative-variations",
     priority: "later",
     description:
@@ -134,7 +128,6 @@ export const media: ChatEntry[] = [
     slug: "content-calendar",
     name: "Content calendar",
     imports: ["ContentCalendar"],
-    catalogId: "content-calendar",
     registry: "content-calendar",
     priority: "later",
     description:
@@ -155,7 +148,6 @@ export const media: ChatEntry[] = [
     slug: "suggested-topics",
     name: "Suggested topics",
     imports: ["ContentIdeas"],
-    catalogId: "suggested-ideas",
     registry: "content-ideas",
     priority: "later",
     description:
@@ -174,7 +166,6 @@ export const media: ChatEntry[] = [
     slug: "file-preview",
     name: "File preview",
     imports: ["FilePreview"],
-    catalogId: "file-preview",
     registry: "file-preview",
     priority: "later",
     description:
@@ -196,7 +187,6 @@ export const media: ChatEntry[] = [
     slug: "audio-attachment",
     name: "Audio attachment",
     imports: ["AudioAttachment"],
-    catalogId: "audio-attachment",
     registry: "audio-attachment",
     priority: "later",
     description:

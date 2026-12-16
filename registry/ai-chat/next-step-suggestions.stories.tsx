@@ -138,7 +138,7 @@ export const Visible: Story = {
       ).toHaveTextContent("3 next step suggestions"),
     )
     const chips = canvas.getAllByRole("button", {
-      name: /^(Generate|Schedule|See|View)/,
+      name: /^(Generate|Schedule|See)/,
     })
     await expect(chips).toHaveLength(3)
     await expect(canvas.queryByText("Duplicate for TikTok")).toBeNull()

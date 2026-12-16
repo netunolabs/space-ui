@@ -13,7 +13,7 @@ import {
 const profiles = [
   "aurora.studio",
   "bia.photographer",
-  "casa.tide",
+  "tide.home",
   "cafe.saturn",
   "lumi.cosmetics",
   "studio.mars",

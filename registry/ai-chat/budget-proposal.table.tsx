@@ -122,7 +122,7 @@ type ProposedInputProps = {
   onCommit: (id: string, amount: number) => void
 }
 
-/* parseAmount reads the comma as a thousands separator: cents go to the field with a period. */
+/* No thousands comma in the field: `parseAmount` would drop it, and the caret would jump. */
 const editable = (amount: number) => String(amount)
 
 /* Enter rounds and moves to the next one (leaving the field rounds too); Esc bubbles up to the table. */

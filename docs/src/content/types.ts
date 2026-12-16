@@ -22,8 +22,6 @@ type EntryBase = {
 export type GeneralEntry = EntryBase
 
 export type ChatEntry = EntryBase & {
-  /** The id of the entry in the AI Chat catalog; the base pieces have none. */
-  catalogId?: string
   priority: Priority
   states: string[]
   example: string

@@ -5,7 +5,6 @@ export const agentWork: ChatEntry[] = [
     slug: "work-row",
     name: "Work row",
     imports: ["WorkRow", "WorkRowLines"],
-    catalogId: "work-row",
     registry: "work-row",
     priority: "essential",
     description:
@@ -28,7 +27,6 @@ export const agentWork: ChatEntry[] = [
     slug: "reasoning-row",
     name: "Reasoning row",
     imports: ["ReasoningRow"],
-    catalogId: "reasoning-row",
     registry: "reasoning-row",
     priority: "essential",
     description:
@@ -47,7 +45,6 @@ export const agentWork: ChatEntry[] = [
     slug: "step-summary",
     name: "Step summary",
     imports: ["StepsSummary"],
-    catalogId: "steps-summary",
     registry: "steps-summary",
     priority: "essential",
     description:
@@ -67,7 +64,6 @@ export const agentWork: ChatEntry[] = [
     slug: "turn-summary",
     name: "Turn summary",
     imports: ["TurnSummary"],
-    catalogId: "turn-summary",
     registry: "turn-summary",
     priority: "essential",
     description:
@@ -88,7 +84,6 @@ export const agentWork: ChatEntry[] = [
     slug: "working-indicator",
     name: "Working indicator",
     imports: ["WorkingIndicator"],
-    catalogId: "working-indicator",
     registry: "working-indicator",
     priority: "essential",
     description:
@@ -106,7 +101,6 @@ export const agentWork: ChatEntry[] = [
     slug: "platform-query-row",
     name: "Platform query row",
     imports: ["PlatformQuery"],
-    catalogId: "platform-query",
     registry: "platform-query",
     priority: "important",
     description:
@@ -127,7 +121,6 @@ export const agentWork: ChatEntry[] = [
     slug: "before-after-change",
     name: "Before and after change",
     imports: ["ChangeDiff"],
-    catalogId: "before-and-after-change",
     registry: "change-diff",
     priority: "important",
     description:
@@ -147,7 +140,6 @@ export const agentWork: ChatEntry[] = [
     slug: "web-search-row",
     name: "Web search row",
     imports: ["WebSearch"],
-    catalogId: "web-search",
     registry: "web-search",
     priority: "important",
     description:
@@ -167,7 +159,6 @@ export const agentWork: ChatEntry[] = [
     slug: "detail-scroll",
     name: "Detail scroll",
     imports: ["DetailBox"],
-    catalogId: "detail-box",
     registry: "detail-box",
     priority: "important",
     description:
@@ -186,7 +177,6 @@ export const agentWork: ChatEntry[] = [
     slug: "plan-checklist",
     name: "Plan checklist",
     imports: ["PlanChecklist"],
-    catalogId: "plan-checklist",
     registry: "plan-checklist",
     priority: "important",
     description:
@@ -206,7 +196,6 @@ export const agentWork: ChatEntry[] = [
     slug: "agent-delegation",
     name: "Agent delegation",
     imports: ["AgentDelegation"],
-    catalogId: "agent-delegation",
     registry: "agent-delegation",
     priority: "important",
     description:
@@ -226,7 +215,6 @@ export const agentWork: ChatEntry[] = [
     slug: "action-receipt",
     name: "Action receipt",
     imports: ["ActionReceipt"],
-    catalogId: "action-receipt",
     registry: "action-receipt",
     priority: "important",
     description:
@@ -246,7 +234,6 @@ export const agentWork: ChatEntry[] = [
     slug: "background-task",
     name: "Background task",
     imports: ["BackgroundTask"],
-    catalogId: "background-task",
     registry: "background-task",
     priority: "later",
     description:
@@ -266,7 +253,6 @@ export const agentWork: ChatEntry[] = [
     slug: "agent-workflow",
     name: "Multi-agent workflow",
     imports: ["MultiAgentFlow"],
-    catalogId: "multi-agent-workflow",
     registry: "multi-agent-flow",
     priority: "later",
     description:

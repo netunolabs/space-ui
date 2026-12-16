@@ -13,7 +13,7 @@ const adCopy: CopySegment[] = [
     id: "plural",
     remove: "these product",
     insert: "these products",
-    reason: "Agreement",
+    reason: "Plural form",
   },
   " in your cart. ",
   {
@@ -24,7 +24,7 @@ const adCopy: CopySegment[] = [
   },
   " Valid until ",
   {
-    id: "data",
+    id: "date",
     remove: "Sunday",
     insert: "Sunday, Dec 20",
     reason: "Date without the day of the month",

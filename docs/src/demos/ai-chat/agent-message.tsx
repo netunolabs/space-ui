@@ -23,10 +23,10 @@ const options = [
   "The kits with a free gift are running out. Get yours before the 20th. #holidaygift",
 ]
 
-const other =
+const closing =
   "All three are under 150 characters. I left the carousel as a draft with the first one:"
 
-const reply = [intro, ...options.map((o, i) => `${i + 1}. ${o}`), other].join(
+const reply = [intro, ...options.map((o, i) => `${i + 1}. ${o}`), closing].join(
   "\n",
 )
 
@@ -96,7 +96,7 @@ export default function AgentMessageDemo() {
           <li key={option}>{option}</li>
         ))}
       </ol>
-      <p>{other}</p>
+      <p>{closing}</p>
       <CarouselDraft />
     </AgentMessage>
   )

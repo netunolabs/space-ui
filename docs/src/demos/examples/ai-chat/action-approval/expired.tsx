@@ -34,7 +34,7 @@ export default function ActionApprovalExpired() {
             {
               date: "2026-12-11",
               time: "07:30",
-              reason: "before the work",
+              reason: "before work",
               activity: 0.52,
             },
           ],

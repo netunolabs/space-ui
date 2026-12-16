@@ -57,9 +57,8 @@ export default function ScrollToBottomButtonDemo() {
         />
         <AgentMessage agentName="Paid media">
           <p>
-            Starting with the carousel: it converts best, with a cost per
-            purchase of {formatCurrency(16.2)} and a CTR of {formatPercent(2.9)}
-            .
+            Starting with the carousel: at {formatCurrency(16.2)} per purchase
+            and a CTR of {formatPercent(2.9)}, it converts best.
           </p>
           <p>
             The 30 s video spends more and sells less: a CTR of{" "}

@@ -12,7 +12,7 @@ const badge: Record<Tone, string> = {
 }
 
 const campaigns: { name: string; tone: Tone; status: string }[] = [
-  { name: "Holiday 2026", tone: "success", status: "No ar" },
+  { name: "Holiday 2026", tone: "success", status: "Live" },
   {
     name: "Cart remarketing",
     tone: "warning",

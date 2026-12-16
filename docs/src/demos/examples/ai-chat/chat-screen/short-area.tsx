@@ -63,8 +63,8 @@ export default function ChatScreenShortArea() {
             <UserMessage text="Can you review the new Instagram bio?" />
             <AgentMessage agentName="Copy editor">
               <p>
-                I fixed the “it's” that should be “its” and cut it to 148
-                characters, which fit without the “more” on phones.
+                I cut it from 190 to 148 characters, so the link shows without
+                tapping “more” on a phone.
               </p>
             </AgentMessage>
           </ConversationColumn>

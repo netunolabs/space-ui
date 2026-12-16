@@ -210,7 +210,7 @@ function SelectionBar({
           {index > 0 && <ToolbarSeparator className={separator} />}
           <ActionButton
             icon={icon}
-            label={touch && action === "quote" ? "Mention" : label}
+            label={touch && action === "quote" ? "Quote" : label}
             reason={disabledActions?.[action]}
             touch={touch}
             onPress={() => onAction(action)}

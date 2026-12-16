@@ -9,7 +9,7 @@ import {
 const team: MentionItem[] = [
   {
     value: "u-natalia",
-    label: "Nicholas Souza",
+    label: "Natalia Souza",
     context: "social media",
     avatar: "person",
   },

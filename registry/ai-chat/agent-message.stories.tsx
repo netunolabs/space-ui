@@ -64,9 +64,9 @@ const OPTIONS = [
 ]
 const INTRO =
   "I made three options. The first leans on the gift, the second on shipping and the third on urgency:"
-const OTHER =
+const CLOSING =
   "All three are under 150 characters. Do you want me to build the carousel with the first one?"
-const PLAIN = [INTRO, ...OPTIONS.map((o, i) => `${i + 1}. ${o}`), OTHER].join(
+const PLAIN = [INTRO, ...OPTIONS.map((o, i) => `${i + 1}. ${o}`), CLOSING].join(
   "\n",
 )
 
@@ -102,7 +102,7 @@ function Options() {
           <li key={option}>{option}</li>
         ))}
       </ol>
-      <p>{OTHER}</p>
+      <p>{CLOSING}</p>
     </>
   )
 }
@@ -422,7 +422,9 @@ export const CopyRichText: Story = {
     await expect(html).toContain('href="https://example.com/report"')
     await expect(html).toContain("<strong>week</strong>")
     await expect(html).toContain("<li>Holiday kits</li>")
-    await expect(html).not.toMatch(/⁠|data-citation|<svg|opens in a new tab/)
+    await expect(html).not.toMatch(
+      /\u2060|data-citation|<svg|opens in a new tab/,
+    )
     const word = canvas.getByText("report").firstChild as Node
     await expect(copySelection(word).getData("text/html")).toMatch(
       /^<a [^>]*href="https:\/\/example\.com\/report"[^>]*>report<\/a>$/,

@@ -429,7 +429,7 @@ export const ExpandableSteps: Story = {
   ),
   play: async ({ canvas, canvasElement }) => {
     await expect(
-      canvas.getByRole("button", { name: /(3|three) steps/i }),
+      canvas.getByRole("button", { name: /Gift in 3 steps Reel/ }),
     ).toHaveAttribute("aria-expanded", "false")
     const viewport = canvasElement.querySelector<HTMLElement>(
       "[data-slot=detail-box-scroll]",

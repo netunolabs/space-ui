@@ -485,7 +485,7 @@ export const MediaLoading: Story = {
     const approve = canvas.getByRole("button", { name: "Approve" })
     await expect(approve).toHaveAttribute("aria-disabled", "true")
     await expect(approve).toHaveAccessibleDescription(
-      "You can approve once the media finishes loading.",
+      "You can approve once the media is ready.",
     )
     await expect(canvas.getByRole("button", { name: "Schedule" })).toBeEnabled()
   },

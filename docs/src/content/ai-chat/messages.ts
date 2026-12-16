@@ -5,7 +5,6 @@ export const messages: ChatEntry[] = [
     slug: "user-message",
     name: "User message",
     imports: ["UserMessage", "UserMessageActions"],
-    catalogId: "user-message",
     registry: "user-message",
     priority: "essential",
     description:
@@ -28,7 +27,6 @@ export const messages: ChatEntry[] = [
     slug: "agent-message",
     name: "Agent message",
     imports: ["AgentMessage", "AgentMessageActions"],
-    catalogId: "agent-message",
     registry: "agent-message",
     priority: "essential",
     description:
@@ -49,7 +47,6 @@ export const messages: ChatEntry[] = [
     slug: "message-markdown",
     name: "Message markdown",
     imports: ["ChatProse", "ChatProseLink", "ChatProsePre", "ChatProseTable"],
-    catalogId: "reply-typography",
     registry: "chat-prose",
     priority: "essential",
     description:
@@ -77,7 +74,6 @@ export const messages: ChatEntry[] = [
       "MessageMoreMenu",
       "MessageMenuCopyItem",
     ],
-    catalogId: "message-action-bar",
     registry: "message-actions",
     priority: "essential",
     description:
@@ -97,7 +93,6 @@ export const messages: ChatEntry[] = [
     slug: "copy-block",
     name: "Copy block",
     imports: ["CopyBlock"],
-    catalogId: "copy-block",
     registry: "copy-block",
     priority: "important",
     description:
@@ -117,7 +112,6 @@ export const messages: ChatEntry[] = [
     slug: "long-message",
     name: "Long message",
     imports: ["LongMessage"],
-    catalogId: "long-message",
     registry: "long-message",
     priority: "important",
     description:
@@ -134,7 +128,6 @@ export const messages: ChatEntry[] = [
     slug: "inline-message-editor",
     name: "Inline message editor",
     imports: ["MessageEditor"],
-    catalogId: "edit-message",
     registry: "message-editor",
     priority: "important",
     description:
@@ -153,7 +146,6 @@ export const messages: ChatEntry[] = [
     slug: "retry-and-versions",
     name: "Retry and versions",
     imports: ["RetryAction", "VersionSwitcher"],
-    catalogId: "try-again-and-versions",
     registry: "message-versions",
     priority: "important",
     description:
@@ -173,7 +165,6 @@ export const messages: ChatEntry[] = [
     slug: "response-feedback",
     name: "Response feedback",
     imports: ["ResponseFeedback", "FeedbackThumbs", "FeedbackPanel"],
-    catalogId: "reply-rating",
     registry: "response-feedback",
     priority: "important",
     description:
@@ -192,7 +183,6 @@ export const messages: ChatEntry[] = [
     slug: "mention-pill",
     name: "Mention pill",
     imports: ["MentionPill", "copyCleanText", "clipboardText"],
-    catalogId: "mention-pill",
     registry: "mention-pill",
     priority: "important",
     description:
@@ -214,7 +204,6 @@ export const messages: ChatEntry[] = [
     slug: "next-step-suggestions",
     name: "Next step suggestions",
     imports: ["NextStepSuggestions"],
-    catalogId: "next-step-suggestions",
     registry: "next-step-suggestions",
     priority: "important",
     description:
@@ -233,7 +222,6 @@ export const messages: ChatEntry[] = [
     slug: "source-citations",
     name: "Sources and citations",
     imports: ["Citations", "CitationMarker", "CitationList"],
-    catalogId: "sources-and-citations",
     registry: "citations",
     priority: "important",
     description:
@@ -253,7 +241,6 @@ export const messages: ChatEntry[] = [
     slug: "generated-conversation-message",
     name: "Agent or routine message",
     imports: ["PeerAgentMessage"],
-    catalogId: "message-from-another-agent",
     registry: "peer-agent-message",
     priority: "important",
     description:
@@ -275,7 +262,6 @@ export const messages: ChatEntry[] = [
     slug: "text-selection-menu",
     name: "Text selection menu",
     imports: ["SelectionMenu"],
-    catalogId: "selected-text-menu",
     registry: "selection-menu",
     priority: "later",
     description:

@@ -5,7 +5,6 @@ export const layout: ChatEntry[] = [
     slug: "chat-tokens",
     name: "Chat tokens",
     imports: [],
-    catalogId: "tokens-do-chat",
     registry: "setup",
     priority: "essential",
     description:
@@ -24,7 +23,6 @@ export const layout: ChatEntry[] = [
     slug: "chat-screen",
     name: "Chat screen",
     imports: ["ChatScreen"],
-    catalogId: "chat-screen",
     registry: "chat-screen",
     priority: "essential",
     description:
@@ -43,7 +41,6 @@ export const layout: ChatEntry[] = [
     slug: "sidebar-agent-link",
     name: "Open chat from sidebar",
     imports: ["SidebarAgentItem"],
-    catalogId: "open-chat-from-the-sidebar",
     registry: "sidebar-agent-item",
     priority: "essential",
     description:
@@ -63,7 +60,6 @@ export const layout: ChatEntry[] = [
     slug: "agent-header",
     name: "Agent header",
     imports: ["AgentHeader"],
-    catalogId: "agent-header",
     registry: "agent-header",
     priority: "essential",
     description:
@@ -85,7 +81,6 @@ export const layout: ChatEntry[] = [
     slug: "conversation-column",
     name: "Conversation column",
     imports: ["ConversationColumn"],
-    catalogId: "conversation-column",
     registry: "conversation-column",
     priority: "essential",
     description:
@@ -104,7 +99,6 @@ export const layout: ChatEntry[] = [
     slug: "scroll-to-bottom-button",
     name: "Scroll to bottom button",
     imports: ["ScrollToBottom"],
-    catalogId: "go-to-end-button",
     registry: "scroll-to-bottom",
     priority: "important",
     description:
@@ -124,7 +118,6 @@ export const layout: ChatEntry[] = [
     slug: "unread-divider",
     name: "Unread divider",
     imports: ["NewMessagesDivider"],
-    catalogId: "unread-divider",
     registry: "new-messages-divider",
     priority: "important",
     description:
@@ -141,7 +134,6 @@ export const layout: ChatEntry[] = [
     slug: "conversation-history",
     name: "Previous conversations",
     imports: ["ConversationHistory"],
-    catalogId: "conversation-history",
     registry: "conversation-history",
     priority: "important",
     description:
@@ -160,7 +152,6 @@ export const layout: ChatEntry[] = [
     slug: "secondary-panel",
     name: "Side panel",
     imports: ["SidePanel", "SidePanelLayout", "SidePanelToggle"],
-    catalogId: "side-panel",
     registry: "side-panel",
     priority: "later",
     description:
@@ -179,7 +170,6 @@ export const layout: ChatEntry[] = [
     slug: "conversation-outline",
     name: "Conversation outline",
     imports: ["ConversationOutline"],
-    catalogId: "conversation-outline",
     registry: "conversation-outline",
     priority: "later",
     description:

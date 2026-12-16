@@ -336,9 +336,8 @@ function formatDateRange(
   if (from.days === to.days) return last
   if (from.year !== to.year)
     return `${formatDate(start, { ...options, year })} – ${last}`
-  if (from.month === to.month)
-    return `${formatDate(start, options)} – ${year ? `${to.day}, ${to.year}` : to.day}`
-  return `${formatDate(start, options)} – ${last}`
+  const until = year ? `${to.day}, ${to.year}` : to.day
+  return `${formatDate(start, options)} – ${from.month === to.month ? until : last}`
 }
 
 function relativeDay(days: number, time: string, fallback: string) {

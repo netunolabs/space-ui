@@ -5,7 +5,6 @@ export const requests: ChatEntry[] = [
     slug: "pending-interaction-shell",
     name: "Pending interaction shell",
     imports: ["RequestBanner"],
-    catalogId: "request-banner",
     registry: "request-banner",
     priority: "essential",
     description:
@@ -24,7 +23,6 @@ export const requests: ChatEntry[] = [
     slug: "action-approval",
     name: "Action approval",
     imports: ["ActionApproval"],
-    catalogId: "action-approval",
     registry: "action-approval",
     priority: "essential",
     description:
@@ -45,7 +43,6 @@ export const requests: ChatEntry[] = [
     slug: "question-form",
     name: "Question form",
     imports: ["ChoiceQuestion"],
-    catalogId: "question-with-options",
     registry: "choice-question",
     priority: "important",
     description:
@@ -69,7 +66,6 @@ export const requests: ChatEntry[] = [
     slug: "plan-review",
     name: "Plan review",
     imports: ["PlanReview"],
-    catalogId: "plan-review",
     registry: "plan-review",
     priority: "important",
     description:
@@ -88,7 +84,6 @@ export const requests: ChatEntry[] = [
     slug: "budget-proposal",
     name: "Budget proposal",
     imports: ["BudgetProposal"],
-    catalogId: "budget-proposal",
     registry: "budget-proposal",
     priority: "important",
     description:
@@ -110,7 +105,6 @@ export const requests: ChatEntry[] = [
     slug: "schedule-picker",
     name: "Schedule picker",
     imports: ["SchedulePost"],
-    catalogId: "schedule-post",
     registry: "schedule-post",
     priority: "important",
     description:
@@ -130,7 +124,6 @@ export const requests: ChatEntry[] = [
     slug: "connect-account",
     name: "Connect account",
     imports: ["ConnectAccount"],
-    catalogId: "connect-account",
     registry: "connect-account",
     priority: "important",
     description:
@@ -152,7 +145,6 @@ export const requests: ChatEntry[] = [
     slug: "request-log-row",
     name: "Request log row",
     imports: ["ApprovalRecord", "QuestionRecord"],
-    catalogId: "request-record",
     registry: "request-record",
     priority: "important",
     description:
@@ -172,7 +164,6 @@ export const requests: ChatEntry[] = [
     slug: "text-review",
     name: "Text review",
     imports: ["CopyReview"],
-    catalogId: "copy-review",
     registry: "copy-review",
     priority: "important",
     description:
@@ -191,7 +182,6 @@ export const requests: ChatEntry[] = [
     slug: "active-agents",
     name: "Active agents",
     imports: ["ActiveAgents"],
-    catalogId: "active-agents",
     registry: "active-agents",
     priority: "later",
     description:
@@ -210,7 +200,6 @@ export const requests: ChatEntry[] = [
     slug: "reply-queue",
     name: "Reply queue",
     imports: ["PendingRequests"],
-    catalogId: "reply-queue",
     registry: "pending-requests",
     priority: "later",
     description:
@@ -232,7 +221,6 @@ export const requests: ChatEntry[] = [
     slug: "mobile-approval-sheet",
     name: "Mobile approval sheet",
     imports: ["MobileApproval"],
-    catalogId: "mobile-approval",
     registry: "mobile-approval",
     priority: "later",
     description:

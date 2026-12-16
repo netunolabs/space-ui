@@ -1,4 +1,4 @@
-import { IconLanguage, IconMoodHappy } from "@tabler/icons-react"
+import { IconMoodHappy, IconTie } from "@tabler/icons-react"
 import { useState } from "react"
 
 import { AgentMessage } from "@/components/ui/ai-chat/agent-message"
@@ -19,10 +19,10 @@ const modifiers: RetryModifier[] = [
     announcement: "Generating a version with emoji",
   },
   {
-    value: "english",
-    label: "Reworded",
-    icon: IconLanguage,
-    announcement: "Generating a reworded version",
+    value: "formal",
+    label: "More formal",
+    icon: IconTie,
+    announcement: "Generating a formal version",
   },
 ]
 
@@ -32,8 +32,8 @@ const rewrites: Record<string, string> = {
   shorter: "Lumi Holiday Kit: a gift ready in 2 days.",
   emoji:
     "🎁 Lumi Holiday Kit: serum, moisturizer and an embroidered pouch, ready to give ✨",
-  english:
-    "Lumi Holiday Kit: serum, moisturizer and an embroidered pouch, ready to gift.",
+  formal:
+    "The Lumi Holiday Kit includes a serum, a moisturizer and an embroidered pouch, presented in a gift box.",
 }
 
 export default function RetryAndVersionsCustomModifiers() {

@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "twelve-hour-form",
       title: "12-hour clock in a form",
       description:
-        "With `hourCycle={12}` the field shows AM and PM, and still submits a 24-hour time under its `name`. `required` blocks a submit while it is empty.",
+        "`hourCycle={12}` shows AM and PM whatever the `locale`, and the field still submits a 24-hour time under its `name`. `required` blocks a submit while it is empty.",
     },
   ],
   api: [

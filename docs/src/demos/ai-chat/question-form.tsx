@@ -69,7 +69,7 @@ const questions: ChoiceQuestionItem[] = [
     fields: [
       {
         id: "end",
-        label: "Data final",
+        label: "End date",
         type: "date",
         description: "The suggestion is Christmas Eve.",
         min: "2026-12-11",

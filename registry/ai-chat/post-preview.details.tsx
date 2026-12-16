@@ -404,7 +404,7 @@ function PostDetails(props: PostDetailsProps) {
       )}
       {props.mediaPending && !over && (
         <span id={id} className="sr-only">
-          You can approve once the media finishes loading.
+          You can approve once the media is ready.
         </span>
       )}
       <PostActions {...props} reasonId={reasonId} />

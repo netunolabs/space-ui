@@ -103,7 +103,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/* Type "tik" or "paulo": the filter also looks at the network (keywords). */
+/* Type "tik": the filter also looks at the network (keywords). */
 export const OneAccount: Story = {
   render: () => (
     <Combobox>

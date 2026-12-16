@@ -71,7 +71,7 @@ const filters: QueueFilter[] = [
   {
     value: "questions",
     label: "Questions",
-    match: (item) => item.intent.startsWith("question"),
+    match: (item) => item.intent.includes("question"),
   },
   {
     value: "open",

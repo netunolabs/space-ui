@@ -59,7 +59,7 @@ const sources: CitationSource[] = [
 ]
 
 const answer =
-  "Searches for “skincare gift set” rose 340% in the last week [1]. A holiday kit unboxing Reel passed 1.2M views [2], and the CTR of your Holiday 2026 campaign is at 2.4%, above the account average [3]."
+  "Searches for “skincare gift set” rose 340% in the last week [1]. A holiday kit unboxing Reel passed 1.2M views [2], and the CTR of your Holiday 2026 campaign is 2.4%, above the account average [3]."
 
 export default function SourceCitationsDemo() {
   return (

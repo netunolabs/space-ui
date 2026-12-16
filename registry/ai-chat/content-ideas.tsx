@@ -295,7 +295,7 @@ function IdeaRow({ idea, number, ...actions }: RowProps) {
             onClick={() => discard(false)}
           >
             Undo
-            <span className="sr-only"> the dismissal of {idea.title}</span>
+            <span className="sr-only"> discarding {idea.title}</span>
           </button>
         </p>
       ) : (

@@ -166,7 +166,7 @@ message: "Loading is a skeleton, never the visible text “Loading…”."
 note: "A label on the skeleton itself (aria-label, label) is how a screen reader hears it, and is fine."
 rule:
   any:
-    - { kind: jsx_text, regex: "^\\s*Loading\\s*(…|\\.\\.\\.)?\\s*$" }
+    - { kind: jsx_text, regex: "(?i)\\bloading\\b" }
     - kind: string_fragment
       regex: "^Loading *(…|\\.\\.\\.)?$"
       not:

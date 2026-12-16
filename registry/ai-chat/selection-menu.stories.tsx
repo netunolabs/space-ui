@@ -147,7 +147,7 @@ export const BelowTouch: Story = {
       ),
     ).toBe(24)
     const buttons = within(toolbar).getAllByRole("button")
-    await expect(buttons[0]).toHaveTextContent("Mention")
+    await expect(buttons[0]).toHaveTextContent("Quote")
     await expect(buttons[0].getBoundingClientRect().height).toBe(36)
     await userEvent.click(within(toolbar).getByRole("button", { name: "Copy" }))
     await waitFor(() => expect(write).toHaveBeenCalledWith(fragment))

@@ -181,9 +181,9 @@ export const Cooling: Story = {
   },
 }
 
-/* Dismissing leaves the title struck through with Undo, and focus goes back and forth between the two. */
+/* Discarding leaves the title struck through with Undo, and focus goes back and forth between the two. */
 export const Discarded: Story = {
-  name: "Dismissed",
+  name: "Discarded",
   args: { ideas: [packaging], start: 5 },
   render: function Render(args) {
     const [ideas, setIdeas] = React.useState(args.ideas)
@@ -203,7 +203,7 @@ export const Discarded: Story = {
     )
   },
   play: async ({ args, canvas }) => {
-    const undoName = "Undo the dismissal of Sustainable gift packaging"
+    const undoName = "Undo discarding Sustainable gift packaging"
     const undo = canvas.getByRole("button", { name: undoName })
     await expect(canvas.getByText("· discarded")).toBeVisible()
     await userEvent.click(undo)

@@ -28,11 +28,11 @@ export default function FieldFieldSet() {
         <FieldGroup>
           <Field name="company">
             <FieldLabel>Company name</FieldLabel>
-            <Input placeholder="Mar Studio LLC" />
+            <Input placeholder="Tide Studio LLC" />
           </Field>
           <Field name="tax-id">
-            <FieldLabel>CNPJ</FieldLabel>
-            <Input inputMode="numeric" placeholder="00.000.000/0000-00" />
+            <FieldLabel>Tax ID</FieldLabel>
+            <Input inputMode="numeric" placeholder="00-0000000" />
           </Field>
         </FieldGroup>
       </FieldSet>

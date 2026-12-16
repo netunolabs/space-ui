@@ -43,7 +43,7 @@ export const WithForm: Story = {
     return (
       <Popover>
         <PopoverTrigger className={buttonVariants({ variant: "outline" })}>
-          Daily budget: $ {budget}
+          Daily budget: ${budget}
         </PopoverTrigger>
         <PopoverContent side="bottom" align="start">
           <PopoverTitle>Daily budget</PopoverTitle>

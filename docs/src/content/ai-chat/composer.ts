@@ -5,7 +5,6 @@ export const composer: ChatEntry[] = [
     slug: "composer",
     name: "Composer",
     imports: ["Composer"],
-    catalogId: "composer-box",
     registry: "composer",
     priority: "essential",
     description:
@@ -27,7 +26,6 @@ export const composer: ChatEntry[] = [
     slug: "send-stop-button",
     name: "Send and stop button",
     imports: ["SendButton"],
-    catalogId: "send-and-stop",
     registry: "send-button",
     priority: "essential",
     description:
@@ -49,7 +47,6 @@ export const composer: ChatEntry[] = [
     slug: "model-reasoning-picker",
     name: "Model reasoning picker",
     imports: ["ModelPicker"],
-    catalogId: "model-picker",
     registry: "model-picker",
     priority: "essential",
     description:
@@ -71,7 +68,6 @@ export const composer: ChatEntry[] = [
     slug: "voice-input-button",
     name: "Voice input button",
     imports: ["VoiceButton", "RecordingBar"],
-    catalogId: "microphone-and-recording",
     registry: "voice-recorder",
     priority: "essential",
     description:
@@ -93,7 +89,6 @@ export const composer: ChatEntry[] = [
     slug: "composer-actions-menu",
     name: "Composer actions menu",
     imports: ["ComposerMenu"],
-    catalogId: "plus-menu",
     registry: "composer-menu",
     priority: "essential",
     description:
@@ -106,7 +101,6 @@ export const composer: ChatEntry[] = [
     slug: "attachment-preview",
     name: "Attachment preview",
     imports: ["ComposerAttachments"],
-    catalogId: "composer-attachments",
     registry: "composer-attachments",
     priority: "essential",
     description:
@@ -128,7 +122,6 @@ export const composer: ChatEntry[] = [
     slug: "mention-menu",
     name: "Mention menu",
     imports: ["MentionMenu"],
-    catalogId: "mention-menu",
     registry: "mention-menu",
     priority: "important",
     description:
@@ -149,7 +142,6 @@ export const composer: ChatEntry[] = [
     slug: "composer-footer",
     name: "Composer footer",
     imports: ["ComposerFooter"],
-    catalogId: "composer-footer",
     registry: "composer-footer",
     priority: "important",
     description:
@@ -169,7 +161,6 @@ export const composer: ChatEntry[] = [
     slug: "autonomy-picker",
     name: "Autonomy picker",
     imports: ["AutonomyPicker"],
-    catalogId: "autonomy-picker",
     registry: "autonomy-picker",
     priority: "important",
     description:
@@ -188,7 +179,6 @@ export const composer: ChatEntry[] = [
     slug: "prompt-stack",
     name: "Prompt stack",
     imports: ["ComposerStack", "StackCard"],
-    catalogId: "stack-above-the-composer",
     registry: "composer-stack",
     priority: "important",
     description:
@@ -209,7 +199,6 @@ export const composer: ChatEntry[] = [
     slug: "queued-messages-list",
     name: "Queued messages list",
     imports: ["MessageQueue"],
-    catalogId: "message-queue",
     registry: "message-queue",
     priority: "important",
     description:
@@ -231,7 +220,6 @@ export const composer: ChatEntry[] = [
     slug: "compact-composer",
     name: "Compact composer",
     imports: ["CompactComposer"],
-    catalogId: "compact-composer",
     registry: "compact-composer",
     priority: "important",
     description:
@@ -250,7 +238,6 @@ export const composer: ChatEntry[] = [
     slug: "credit-meter",
     name: "Credit meter",
     imports: ["CreditsMeter"],
-    catalogId: "credit-meter",
     registry: "credits-meter",
     priority: "later",
     description: "Warns before the plan's image and video credits run out.",
@@ -266,7 +253,6 @@ export const composer: ChatEntry[] = [
     slug: "microphone-preferences",
     name: "Microphone preferences",
     imports: ["MicPreferences"],
-    catalogId: "microphone-preferences",
     registry: "mic-preferences",
     priority: "later",
     description:

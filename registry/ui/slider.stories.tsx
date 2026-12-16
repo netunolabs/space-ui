@@ -89,12 +89,12 @@ export const InField: Story = {
   ),
   play: async ({ canvas }) => {
     const thumb = canvas.getByRole("slider", { name: "Daily budget" })
-    await expect(canvas.getByText(/\$60/)).toBeVisible()
+    await expect(canvas.getByText(/^\$60$/)).toBeVisible()
     await userEvent.click(canvas.getByText("Daily budget"))
     await expect(thumb).toHaveFocus()
     await userEvent.keyboard("{ArrowRight}")
     await expect(thumbValue(thumb)).toBe(70)
-    await expect(canvas.getByText(/\$70/)).toBeVisible()
+    await expect(canvas.getByText(/^\$70$/)).toBeVisible()
     await expect(thumb).toHaveAccessibleDescription(
       "The agent never goes over this amount.",
     )

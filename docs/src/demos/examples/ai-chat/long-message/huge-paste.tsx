@@ -7,7 +7,7 @@ const orders = Array.from({ length: 400 }, (_, index) => {
   const product = products[index % products.length]
   const city = cities[(index * 3) % cities.length]
   const day = String((index % 14) + 1).padStart(2, "0")
-  return `${48_000 + index};12/${day}/2026;${product};${city};${index % 5 === 0 ? "exchange" : "delivered"}`
+  return `${48_000 + index};2026-12-${day};${product};${city};${index % 5 === 0 ? "exchange" : "delivered"}`
 })
 
 const exported = ["order;date;product;city;status", ...orders].join("\n")
