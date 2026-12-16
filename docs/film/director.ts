@@ -78,6 +78,13 @@ function between(from: View, to: View, u: number): View {
   return { x: mix(from.x, to.x, v), y: mix(from.y, to.y, v), zoom }
 }
 
+function placeWorld() {
+  const world = document.getElementById("world")
+  if (!world) return
+  const origin = toScreen({ x: 0, y: 0 })
+  world.style.transform = `translate(${origin.x}px, ${origin.y}px) scale(${camera.zoom})`
+}
+
 function moveCamera(t: number, dt: number) {
   const index = currentOf(shots, t)
   const fresh = index !== shotIndex
@@ -91,10 +98,7 @@ function moveCamera(t: number, dt: number) {
   const drift = (t - shot.at) / (end - shot.at)
   const zoom = shot.zoom[0] * (shot.zoom[1] / shot.zoom[0]) ** drift
   camera = between(shotFrom, { ...point, zoom }, progress(shot, t))
-  const world = document.getElementById("world")
-  if (!world) return
-  const origin = toScreen({ x: 0, y: 0 })
-  world.style.transform = `translate(${origin.x}px, ${origin.y}px) scale(${camera.zoom})`
+  placeWorld()
 }
 
 const hand = new Follower()
@@ -165,6 +169,7 @@ function stepAnimations(dt: number) {
 function frame(t: number, dt: number): Point {
   stepAnimations(dt)
   smoothScroll(dt)
+  if (t === 0) placeWorld()
   moveCamera(t, dt)
   return moveCursor(t, dt)
 }

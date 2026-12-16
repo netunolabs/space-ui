@@ -170,7 +170,7 @@ export const guide: Guide = {
     {
       component: "CarouselItem",
       description:
-        'One slide, full width by default (`basis-full`). Set the width with `basis-*`. It is a group named by its position, "1 de 5", counted among the `CarouselItem`s of its `CarouselContent`.',
+        'One slide, full width by default (`basis-full`). Set the width with `basis-*`. It is a group named by its position, "1 of 5", counted among the `CarouselItem`s of its `CarouselContent`.',
       props: [
         {
           name: "aria-label",

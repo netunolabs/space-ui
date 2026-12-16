@@ -36,7 +36,7 @@ export function DemoPage() {
   if (!demo) return <Navigate replace to="/demo" />
   return (
     <div className="flex h-dvh flex-col">
-      <SiteHeader />
+      <SiteHeader wide />
       <main className="flex min-h-0 flex-1 flex-col">
         <div className="flex h-12 shrink-0 items-center gap-3 border-b border-rule px-4 sm:px-6">
           <h1 className="text-sm font-medium">{demo.title}</h1>
