@@ -50,7 +50,7 @@ function PlatformPickerItem({
     <parts.Item
       className={(state) =>
         cn(
-          "inline-flex h-8 cursor-default items-center gap-1.5 rounded-full border border-input bg-background ps-3 pe-3 text-sm font-medium transition-colors outline-none select-none",
+          "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-input bg-background ps-3 pe-3 text-sm font-medium transition-colors outline-none select-none",
           "hover:bg-accent/60",
           "focus-visible:ring-[3px] focus-visible:ring-ring",
           "data-selected:border-primary data-selected:bg-accent data-selected:ps-2 data-selected:text-accent-foreground",

@@ -29,7 +29,7 @@ const rootVariants = cva(
 )
 
 const itemVariants = cva(
-  "inline-flex h-full flex-1 cursor-default items-center justify-center gap-1.5 border border-transparent whitespace-nowrap transition-colors outline-none select-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring data-checked:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex h-full flex-1 cursor-pointer items-center justify-center gap-1.5 border border-transparent whitespace-nowrap transition-colors outline-none select-none hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring data-checked:text-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       size: {

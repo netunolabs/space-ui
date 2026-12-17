@@ -29,10 +29,9 @@ const variantHover: Record<ButtonVariant, string> = {
   link: "hover:underline",
 }
 
-/* Text on Aurora is always black. `link` puts Aurora only on the
-   underline: Aurora on white fails text contrast. */
+/* `link` puts Aurora only on the underline: Aurora text on white fails contrast. */
 const variantClasses = cva(
-  "inline-flex shrink-0 cursor-default items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:cursor-progress aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&:not([data-pending])_[data-show=pending]]:hidden data-pending:[&_[data-show=idle]]:hidden",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-pending:cursor-progress aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&:not([data-pending])_[data-show=pending]]:hidden data-pending:[&_[data-show=idle]]:hidden",
   {
     variants: {
       variant: {
