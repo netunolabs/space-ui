@@ -13,6 +13,8 @@ const withTheme: Decorator = (Story, context) => {
   return <Story />
 }
 
+const onPrimary = '[class~="bg-primary"], [class~="data-selected:bg-primary"]'
+
 export default definePreview({
   addons: [docs(), a11y()],
   parameters: {
@@ -24,8 +26,7 @@ export default definePreview({
         rules: [
           {
             id: "color-contrast",
-            selector:
-              '*:not([class*="bg-primary"]):not([class*="bg-primary"] *)',
+            selector: `*:not(${onPrimary}):not(:is(${onPrimary}) *)`,
           },
         ],
       },
