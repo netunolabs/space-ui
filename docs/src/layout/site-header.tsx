@@ -1,4 +1,5 @@
 import { cn } from "cn"
+import type { ReactNode } from "react"
 import { NavLink } from "react-router"
 
 import { BrandLink, GithubButton } from "./brand"
@@ -10,9 +11,13 @@ const links = [
   { title: "Demo", href: "/demo" },
 ]
 
-type SiteHeaderProps = { className?: string; wide?: boolean }
+type SiteHeaderProps = {
+  className?: string
+  wide?: boolean
+  center?: ReactNode
+}
 
-export function SiteHeader({ className, wide }: SiteHeaderProps) {
+export function SiteHeader({ className, wide, center }: SiteHeaderProps) {
   return (
     <header
       className={cn(
@@ -22,13 +27,22 @@ export function SiteHeader({ className, wide }: SiteHeaderProps) {
     >
       <div
         className={cn(
-          "flex h-full items-center gap-1 px-4 sm:px-6",
+          "relative flex h-full items-center gap-1 px-4 sm:px-6",
           !wide && "site-column",
         )}
       >
         <BrandLink />
         <div className="flex-1" />
-        <nav aria-label="Site" className="mr-2 hidden items-center sm:flex">
+        {center && (
+          <div className="absolute left-1/2 -translate-x-1/2">{center}</div>
+        )}
+        <nav
+          aria-label="Site"
+          className={cn(
+            "mr-2 hidden items-center",
+            center ? "lg:flex" : "sm:flex",
+          )}
+        >
           {links.map((link) => (
             <NavLink
               key={link.href}

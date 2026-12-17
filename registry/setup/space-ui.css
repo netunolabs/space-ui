@@ -27,9 +27,9 @@
   --popover: light-dark(var(--white), #141414);
   --popover-foreground: var(--foreground);
 
-  /* Action: Aurora, with black text in both themes. */
+  /* Action: Aurora with white text, 3.5:1: below WCAG AA by choice of the brand. */
   --primary: var(--aurora);
-  --primary-foreground: var(--black);
+  --primary-foreground: var(--white);
 
   --secondary: light-dark(#f2f2f2, #1f1f1f);
   --secondary-foreground: var(--foreground);
@@ -330,5 +330,10 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* Tailwind's preflight gives buttons the default cursor; the kit wants the pointer. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }

@@ -41,7 +41,7 @@ export const guide: Guide = {
           values: [
             {
               name: "default",
-              description: "Aurora with a black mark. Forms and settings.",
+              description: "Aurora with a white mark. Forms and settings.",
             },
             {
               name: "neutral",

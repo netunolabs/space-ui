@@ -11,9 +11,13 @@ const messages: Record<Status, string> = {
   failed: "Copy failed",
 }
 
-type CopyButtonProps = { text: string; label?: string }
+type CopyButtonProps = { text: string; label?: string; showLabel?: boolean }
 
-export function CopyButton({ text, label = "Copy code" }: CopyButtonProps) {
+export function CopyButton({
+  text,
+  label = "Copy code",
+  showLabel = false,
+}: CopyButtonProps) {
   const [status, setStatus] = useState<Status>("idle")
 
   useEffect(() => {
@@ -34,15 +38,18 @@ export function CopyButton({ text, label = "Copy code" }: CopyButtonProps) {
   return (
     <>
       <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label={label}
+        variant={showLabel ? "outline" : "ghost"}
+        size={showLabel ? "sm" : "icon-sm"}
+        aria-label={showLabel ? undefined : label}
         onClick={copy}
-        className="text-muted-foreground hover:text-foreground"
+        className={
+          showLabel ? undefined : "text-muted-foreground hover:text-foreground"
+        }
       >
         {status === "copied" && <IconCheck className="text-eyebrow" />}
         {status === "failed" && <IconX className="text-destructive" />}
         {status === "idle" && <IconCopy />}
+        {showLabel && label}
       </Button>
       <span role="status" className="sr-only">
         {messages[status]}

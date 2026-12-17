@@ -20,7 +20,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
       >
         <div className="sticky top-0 z-10 flex h-(--docs-navbar) items-center justify-between border-b border-rule bg-background px-5">
           <DialogTitle className="text-[15px] font-medium">
-            space-ui
+            SPACE UI
           </DialogTitle>
           <DialogClose
             aria-label="Close navigation"
