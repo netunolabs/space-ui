@@ -1,7 +1,9 @@
 import {
   agentBridge,
   componentsJson,
+  fontsCss,
   indexCss,
+  tsconfigPaths,
   viteConfig,
 } from "~/content/setup-snippets"
 import { DocPage } from "~/layout/doc-page"
@@ -117,6 +119,13 @@ function ViteSection() {
         reloads the page the first time you visit each new component.
       </p>
       <CodeBlock file="vite.config.ts" code={viteConfig} />
+      <p>
+        The components import each other through <code>@</code>. If your app
+        doesn't have that alias yet, add it to TypeScript too, in{" "}
+        <code>tsconfig.json</code>, where the shadcn CLI looks for it, and in{" "}
+        <code>tsconfig.app.json</code>:
+      </p>
+      <CodeBlock file="tsconfig.app.json" code={tsconfigPaths} />
     </Section>
   )
 }
@@ -139,11 +148,12 @@ function FontsSection() {
     <Section id="fonts-and-theme" title="Fonts and theme">
       <p>
         The typeface is Geist. The tokens look for the <code>"Geist"</code> and{" "}
-        <code>"Geist Mono"</code> families by name; load them as you prefer
-        (Google Fonts or <code>@fontsource-variable/geist</code>). The{" "}
-        <code>--font-geist-sans</code> and <code>--font-geist-mono</code>{" "}
-        variables win when you set them.
+        <code>"Geist Mono"</code> families by name, the ones Google Fonts uses.
+        The Fontsource packages register other names, so set{" "}
+        <code>--font-geist-sans</code> and <code>--font-geist-mono</code> after
+        the imports:
       </p>
+      <CodeBlock file="src/index.css" code={fontsCss} />
       <p>
         The theme comes from the <code>data-theme</code> attribute on{" "}
         <code>&lt;html&gt;</code>: <code>light</code> (default),{" "}

@@ -381,6 +381,13 @@ for (const item of registry.items) {
   }
 }
 
+const { componentsJson } = await importData(join(CONTENT, "setup-snippets.ts"))
+const registryUrl = JSON.parse(componentsJson).registries["@space-ui"]
+if (!readFileSync(join(ROOT, "README.md"), "utf8").includes(registryUrl))
+  problems.push(
+    `README.md: the registry URL is not the one in docs/src/content/setup-snippets.ts (${registryUrl})`,
+  )
+
 const failures = [...problems, ...missingGuides]
 if (failures.length > 0) {
   for (const problem of failures) console.error(`FAILED: ${problem}`)

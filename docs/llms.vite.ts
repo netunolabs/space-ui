@@ -12,8 +12,10 @@ import { states } from "./src/content/ai-chat/states.ts"
 import { generalEntries } from "./src/content/general-entries.ts"
 import {
   componentsJson,
+  fontsCss,
   indexCss,
   rootMounts,
+  tsconfigPaths,
   viteConfig,
 } from "./src/content/setup-snippets.ts"
 
@@ -93,6 +95,10 @@ export function llmsText(): string {
     "",
     "## Setup",
     "",
+    "Point `@` to `src` in both `tsconfig.json`, where the shadcn CLI looks for it, and `tsconfig.app.json`:",
+    "",
+    fence("json", tsconfigPaths),
+    "",
     "Add the registry to `components.json`:",
     "",
     fence(
@@ -104,13 +110,17 @@ export function llmsText(): string {
     "",
     fence("bash", "npx shadcn@latest add @space-ui/setup"),
     "",
-    "Register the plugin in `vite.config.ts`:",
+    "Register the plugin and the `@` alias in `vite.config.ts`, and keep what the app already has there:",
     "",
     fence("ts", viteConfig),
     "",
     "Import the tokens after Tailwind in the app's CSS, with `@layer ui-sdk` first:",
     "",
     fence("css", indexCss),
+    "",
+    "Install the fonts with `npm install @fontsource-variable/geist @fontsource-variable/geist-mono` and load them after those lines:",
+    "",
+    fence("css", fontsCss),
     "",
     "Mount the toaster and the confirm dialog once near the root, after `npx shadcn@latest add @space-ui/alert-dialog @space-ui/toast`:",
     "",

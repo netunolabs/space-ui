@@ -22,19 +22,38 @@ export const componentsJson = `{
   }
 }`
 
-export const viteConfig = `import tailwindcss from "@tailwindcss/vite"
+export const tsconfigPaths = `{
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  }
+}`
+
+export const viteConfig = `import { fileURLToPath } from "node:url"
+
+import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
-import { spaceUi } from "./space-ui.vite"
+import { spaceUi } from "./space-ui.vite.ts"
 
 export default defineConfig({
+  resolve: {
+    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+  },
   plugins: [react(), tailwindcss(), spaceUi()],
 })`
 
 export const indexCss = `@layer ui-sdk;
 @import "tailwindcss";
 @import "./lib/space-ui.css";`
+
+export const fontsCss = `@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+:root {
+  --font-geist-sans: "Geist Variable";
+  --font-geist-mono: "Geist Mono Variable";
+}`
 
 export const firstComponent = `import { Button } from "@/components/ui/button"
 
