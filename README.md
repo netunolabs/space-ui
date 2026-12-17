@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://spaceui.xyz">
-    <img src=".github/assets/cover.webp" alt="space-ui, UI components for the AI age. A chat where an agent shows the results of a campaign and asks for approval to activate an ad." width="100%">
+    <img src=".github/assets/cover.webp" alt="SPACE UI, UI components for the AI age. A chat where an agent shows the results of a campaign and asks for approval to activate an ad." width="100%">
   </a>
 </p>
 
