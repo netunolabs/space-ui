@@ -151,7 +151,7 @@
   }
 }
 
-/* The hero's dot grid: 2px squares every 18px, with a group in Aurora, visible only on the right. */
+/* The hero's dot grid, visible only on the right: a light sweeps across it and the Aurora group breathes. */
 @layer components {
   .hero-dots {
     position: absolute;
@@ -160,13 +160,8 @@
     height: 300px;
     pointer-events: none;
     --dots-ink: color-mix(in srgb, var(--foreground) 15%, transparent);
+    --dots-glow: color-mix(in srgb, var(--foreground) 45%, transparent);
     background:
-      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px) 75% 96px /
-      18px 18px no-repeat,
-      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px)
-      calc(75% + 18px) 96px / 18px 18px no-repeat,
-      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px)
-      calc(75% + 18px) 114px / 18px 18px no-repeat,
       radial-gradient(circle, var(--dots-ink) 1px, transparent 1.2px) 0 0 / 18px
       18px;
     mask-image:
@@ -186,6 +181,64 @@
         transparent
       );
     mask-composite: intersect;
+  }
+
+  .hero-dots::before,
+  .hero-dots::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-dots::before {
+    background:
+      radial-gradient(circle, var(--dots-glow) 1px, transparent 1.2px) 0 0 /
+      18px 18px;
+    mask-image: radial-gradient(
+      ellipse 50% 60% at center,
+      var(--black),
+      transparent
+    );
+    mask-size: 30% 100%;
+    mask-repeat: no-repeat;
+    animation: dots-sweep 9s linear infinite;
+  }
+
+  .hero-dots::after {
+    background:
+      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px) 75% 96px /
+      18px 18px no-repeat,
+      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px)
+      calc(75% + 18px) 96px / 18px 18px no-repeat,
+      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px)
+      calc(75% + 18px) 114px / 18px 18px no-repeat;
+    animation: dots-breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes dots-sweep {
+    from {
+      mask-position: 40% 0;
+    }
+    to {
+      mask-position: 140% 0;
+    }
+  }
+
+  @keyframes dots-breathe {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-dots::before {
+      animation: none;
+      opacity: 0;
+    }
+
+    .hero-dots::after {
+      animation: none;
+    }
   }
 }
 
