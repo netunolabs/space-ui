@@ -77,7 +77,7 @@ function TokenInputTokenRemove({
   return (
     <TK.TokenInputTokenRemove
       className={partClass(
-        "-me-0.5 inline-flex size-3.5 cursor-default items-center justify-center rounded-sm opacity-60 hover:bg-foreground/10 hover:opacity-100 data-disabled:hidden data-readonly:hidden [&_svg]:size-3",
+        "-me-0.5 inline-flex size-3.5 cursor-pointer items-center justify-center rounded-sm opacity-60 hover:bg-foreground/10 hover:opacity-100 data-disabled:hidden data-readonly:hidden [&_svg]:size-3",
         className,
       )}
       {...props}
