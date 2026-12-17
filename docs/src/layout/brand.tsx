@@ -12,7 +12,7 @@ export function BrandLink({ children }: { children?: ReactNode }) {
     >
       <img src="/icon.svg" alt="" className="size-6" />
       <span className="text-[15px] font-medium tracking-[-0.01em]">
-        space-ui
+        SPACE UI
       </span>
       {children}
     </Link>

@@ -1,50 +1,51 @@
-import { IconArrowRight } from "@tabler/icons-react"
-import { Link } from "react-router"
-import { buttonVariants } from "@/components/ui/button"
 import { author } from "~/content/author"
 import { paintingNamed } from "~/content/scenery"
+import { useAudience } from "~/layout/audience"
 import { usePageTitle } from "~/layout/page-title"
 import { SiteHeader } from "~/layout/site-header"
+import { AgentPrompt } from "~/ui/agent-prompt"
+import { AudienceToggle } from "~/ui/audience-toggle"
+import { HomeBlocks } from "~/ui/home-blocks"
 import { HomeVideo } from "~/ui/home-video"
 
 export function Home() {
   usePageTitle()
+  const [audience, setAudience] = useAudience()
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
-      <SiteHeader className="sticky top-0 z-30" />
+      <SiteHeader
+        className="sticky top-0 z-30"
+        center={<AudienceToggle value={audience} onChange={setAudience} />}
+      />
       <main className="site-column w-full flex-1 px-5 pt-10 pb-16 sm:px-6 lg:pt-14">
-        <header className="relative isolate">
-          <div aria-hidden="true" className="hero-dots hidden md:block" />
-          <p className="eyebrow mb-4 text-eyebrow">space-ui</p>
-          <h1 className="text-[2.25rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance sm:text-[3rem]">
-            UI components for the AI age
-          </h1>
-          <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-pretty text-muted-foreground">
-            Chat, agent work, approvals and the building blocks around them.
-            React components that you copy into your app and own.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            <Link to="/components" className={buttonVariants()}>
-              View components
-              <IconArrowRight aria-hidden="true" />
-            </Link>
-            <Link
-              to="/introduction"
-              className={buttonVariants({ variant: "outline" })}
-            >
-              Docs
-            </Link>
-            <Link to="/demo" className={buttonVariants({ variant: "outline" })}>
-              Demo
-            </Link>
-          </div>
-        </header>
-        <section aria-label="space-ui in motion" className="mt-10">
-          <HomeVideo />
-        </section>
+        {audience === "agent" ? <AgentPrompt /> : <HumanHome />}
       </main>
       <SiteFooter />
     </div>
+  )
+}
+
+function HumanHome() {
+  return (
+    <>
+      <header className="relative isolate">
+        <div aria-hidden="true" className="hero-dots hidden md:block" />
+        <p className="eyebrow mb-4 text-eyebrow">SPACE UI</p>
+        <h1 className="text-[2.25rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance sm:text-[3rem]">
+          UI components for the AI age
+        </h1>
+        <p className="mt-4 max-w-[38rem] text-lg leading-relaxed text-pretty text-muted-foreground">
+          Chat, agent work, approvals and the building blocks around them. React
+          components that you copy into your app and own.
+        </p>
+      </header>
+      <section aria-label="SPACE UI in motion" className="mt-10">
+        <HomeVideo />
+      </section>
+      <section aria-label="Explore SPACE UI" className="mt-10">
+        <HomeBlocks />
+      </section>
+    </>
   )
 }
 

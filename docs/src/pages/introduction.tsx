@@ -53,7 +53,7 @@ export function Introduction() {
     >
       <div aria-hidden="true" className="hero-dots hidden md:block" />
       <header>
-        <p className="eyebrow mb-4 text-eyebrow">space-ui</p>
+        <p className="eyebrow mb-4 text-eyebrow">SPACE UI</p>
         <h1 className="max-w-[18ch] text-[2.25rem] leading-[1.1] font-medium tracking-[-0.035em] text-balance sm:text-[3rem]">
           The UI kit for apps and agents
         </h1>

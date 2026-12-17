@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin } from "vite"
 
 import { spaceUi } from "../registry/setup/space-ui.vite.ts"
+import { llms } from "./llms.vite.ts"
 
 const path = (relative: string) =>
   fileURLToPath(new URL(relative, import.meta.url))
@@ -29,7 +30,7 @@ function demos(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [demos(), react(), tailwindcss(), spaceUi()],
+  plugins: [demos(), react(), tailwindcss(), spaceUi(), llms()],
   // The kit's `@/` paths point to `registry/`, as in an app after `shadcn add`.
   resolve: {
     alias: [
