@@ -23,21 +23,43 @@ function promptFor(text: string, origin: string) {
   ].join("\n")
 }
 
-function usePrompt(): string | undefined {
-  const [prompt, setPrompt] = useState<string>()
+type PromptState =
+  | { status: "loading" }
+  | { status: "ready"; prompt: string }
+  | { status: "failed" }
+
+function usePrompt(): PromptState {
+  const [state, setState] = useState<PromptState>({ status: "loading" })
   useEffect(() => {
     const controller = new AbortController()
     fetch(SOURCE, { signal: controller.signal })
-      .then((response) => (response.ok ? response.text() : Promise.reject()))
-      .then((text) => setPrompt(promptFor(text, window.location.origin)))
-      .catch(() => {})
+      .then((response) =>
+        response.ok
+          ? response.text()
+          : Promise.reject(new Error(String(response.status))),
+      )
+      .then((text) =>
+        setState({
+          status: "ready",
+          prompt: promptFor(text, window.location.origin),
+        }),
+      )
+      .catch(() => {
+        if (!controller.signal.aborted) setState({ status: "failed" })
+      })
     return () => controller.abort()
   }, [])
-  return prompt
+  return state
+}
+
+const placeholders = {
+  loading: "Loading the prompt…",
+  failed: "The prompt didn't load. Open llms.txt above and copy it from there.",
 }
 
 export function AgentPrompt() {
-  const prompt = usePrompt()
+  const state = usePrompt()
+  const prompt = state.status === "ready" ? state.prompt : undefined
   return (
     <section
       aria-label="Prompt for AI agents"
@@ -60,10 +82,10 @@ export function AgentPrompt() {
         to set up SPACE UI and which components exist.
       </p>
       <pre
-        aria-busy={!prompt}
+        aria-busy={state.status === "loading"}
         className="mt-6 font-mono text-[13px] leading-[1.8] wrap-anywhere whitespace-pre-wrap text-foreground/90"
       >
-        {prompt ?? "Loading the prompt…"}
+        {state.status === "ready" ? state.prompt : placeholders[state.status]}
       </pre>
     </section>
   )

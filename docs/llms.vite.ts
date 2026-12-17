@@ -49,7 +49,11 @@ const fence = (lang: string, code: string) =>
   [`${FENCE}${lang}`, code, FENCE].join("\n")
 
 function registryUrl(): string {
-  return JSON.parse(componentsJson).registries["@space-ui"]
+  const url = JSON.parse(componentsJson).registries?.["@space-ui"]
+  if (typeof url !== "string") {
+    throw new Error("llms.txt: componentsJson has no @space-ui registry")
+  }
+  return url
 }
 
 function componentLines(names: Set<string>): string[] {
@@ -130,9 +134,14 @@ export function llms(): Plugin {
   return {
     name: "space-ui-docs:llms",
     configureServer(server) {
-      server.middlewares.use(`/${FILE}`, (_request, response) => {
-        response.setHeader("Content-Type", "text/plain; charset=utf-8")
-        response.end(llmsText())
+      server.middlewares.use(`/${FILE}`, (_request, response, next) => {
+        try {
+          const text = llmsText()
+          response.setHeader("Content-Type", "text/plain; charset=utf-8")
+          response.end(text)
+        } catch (error) {
+          next(error)
+        }
       })
     },
     generateBundle() {
