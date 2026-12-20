@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..")
 const PACKAGES = {
-  registry: ["ui/", "ai-chat/", "lib/", "setup/"],
+  registry: ["ui/", "ai-chat/", "app/", "lib/", "setup/"],
   docs: ["src/"],
 }
 

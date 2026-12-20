@@ -33,7 +33,7 @@ module.exports = {
         "lib/ is the base of the kit: a component uses lib/, never the other way around.",
       severity: "error",
       from: { path: `${KIT}/lib/` },
-      to: { path: `${KIT}/(ui|ai-chat|setup)/` },
+      to: { path: `${KIT}/(ui|ai-chat|app|setup)/` },
     },
     {
       name: "ui-ignores-ai-chat",
@@ -42,6 +42,14 @@ module.exports = {
       severity: "error",
       from: { path: `${KIT}/ui/` },
       to: { path: `${KIT}/ai-chat/` },
+    },
+    {
+      name: "app-is-the-top",
+      comment:
+        "The app pieces are made with the base kit and the chat; neither imports one of them.",
+      severity: "error",
+      from: { path: `${KIT}/(ui|ai-chat)/` },
+      to: { path: `${KIT}/app/` },
     },
     {
       name: "kit-stands-alone",

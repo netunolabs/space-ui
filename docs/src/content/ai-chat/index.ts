@@ -1,6 +1,6 @@
 import { bySlug } from "../demo-files"
-import { inRegistry } from "../registry"
-import type { ChatEntry, ChatSection, Demo, DemoLoader } from "../types"
+import { findInSections, readiness, withShowcases } from "../sections"
+import type { ChatSection, Demo, DemoLoader } from "../types"
 import { agentWork } from "./agent-work"
 import { composer } from "./composer"
 import { foundations } from "./foundations"
@@ -34,28 +34,9 @@ const showcases: Partial<Record<string, DemoLoader>> = bySlug(
   }),
 )
 
-export const chatSections: ChatSection[] = sections.map((section) => ({
-  ...section,
-  entries: section.entries.map((entry) => {
-    const load = showcases[entry.slug]
-    return load ? { ...entry, media: { kind: "demo", load } } : entry
-  }),
-}))
+export const chatSections = withShowcases(sections, showcases)
 
-export function findChatEntry(
-  slug: string,
-): { entry: ChatEntry; section: ChatSection } | undefined {
-  for (const section of chatSections) {
-    const entry = section.entries.find((item) => item.slug === slug)
-    if (entry) return { entry, section }
-  }
-  return undefined
-}
+export const findChatEntry = (slug: string) =>
+  findInSections(chatSections, slug)
 
-const chatEntries = chatSections.flatMap((section) => section.entries)
-
-export const chatCount = chatEntries.length
-
-export const chatReady = chatEntries.filter((entry) =>
-  inRegistry(entry.registry),
-).length
+export const { count: chatCount, ready: chatReady } = readiness(chatSections)

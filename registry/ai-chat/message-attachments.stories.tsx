@@ -152,6 +152,34 @@ export const OnlyFiles: Story = {
   },
 }
 
+/* In a narrow column, a long file name ends in an ellipsis inside its chip. */
+export const LongFileNarrow: Story = {
+  name: "Long file name, narrow",
+  args: {
+    from: "agent",
+    files: [
+      { name: "holiday-kit-campaign-briefing-final-version.pdf", size: 2048 },
+    ],
+  },
+  render: (args) => (
+    <div className="w-48">
+      <MessageAttachments {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector(
+      '[data-slot="message-attachments"]',
+    )
+    const chip = canvasElement.querySelector(
+      '[data-slot="message-attachment-file"]',
+    )
+    if (!root || !chip) throw new Error("attachment missing")
+    await expect(chip.getBoundingClientRect().right).toBeLessThanOrEqual(
+      root.getBoundingClientRect().right,
+    )
+  },
+}
+
 export const ImagesAndFiles: Story = {
   name: "Images and files",
   args: { media: photos, files: [briefing] },

@@ -2,13 +2,17 @@ import { type ReactNode, Suspense } from "react"
 import { useParams } from "react-router"
 
 import { findChatEntry } from "~/content/ai-chat"
+import { findAppEntry } from "~/content/app"
 import { findGeneralEntry } from "~/content/general"
 import { useGuide } from "~/content/guides"
 import { fileNameOf, importOf, inRegistry } from "~/content/registry"
 import type {
+  AppEntry,
+  AppSection,
   ChatEntry,
   ChatSection,
   GeneralEntry,
+  Kit,
   Media,
   Priority,
 } from "~/content/types"
@@ -66,6 +70,16 @@ export function ChatComponentRoute() {
   )
 }
 
+export function AppComponentRoute() {
+  const found = findAppEntry(useParams().slug ?? "")
+  if (!found) return <NotFound />
+  return (
+    <GuideBoundary>
+      <AppComponentPage key={found.entry.slug} {...found} />
+    </GuideBoundary>
+  )
+}
+
 function GeneralComponentPage({ entry }: { entry: GeneralEntry }) {
   const guide = useGuide("general", entry.slug)
   const imports = importOf(entry.slug, entry.imports)
@@ -95,24 +109,37 @@ function GeneralComponentPage({ entry }: { entry: GeneralEntry }) {
   )
 }
 
-function ChatComponentPage({
+type KitPageProps = {
+  kit: Exclude<Kit, "general">
+  kitTitle: string
+  entry: ChatEntry | AppEntry
+  section: { id: string; title: string }
+  chips?: ReactNode
+  states?: number
+  children?: ReactNode
+}
+
+function KitComponentPage({
+  kit,
+  kitTitle,
   entry,
   section,
-}: {
-  entry: ChatEntry
-  section: ChatSection
-}) {
-  const guide = useGuide("ai-chat", entry.slug)
+  chips,
+  states,
+  children,
+}: KitPageProps) {
+  const guide = useGuide(kit, entry.slug)
   const registry = inRegistry(entry.registry) ? entry.registry : undefined
   const ready = registry !== undefined
   const imports = registry && importOf(registry, entry.imports)
+  const href = `/components/${kit}`
   return (
     <DocPage>
       <PageHeader
         trail={[
           { label: "Components" },
-          { label: "AI Chat", href: "/components/ai-chat" },
-          { label: section.title, href: `/components/ai-chat#${section.id}` },
+          { label: kitTitle, href },
+          { label: section.title, href: `${href}#${section.id}` },
         ]}
         title={entry.name}
         description={entry.description}
@@ -121,18 +148,18 @@ function ChatComponentPage({
           <Chip tone={ready ? "accent" : "pending"}>
             {ready ? "Ready" : "In progress"}
           </Chip>
-          <Chip>{priorityLabel[entry.priority]}</Chip>
+          {chips}
         </div>
       </PageHeader>
       <Showcase
-        kit="ai-chat"
+        kit={kit}
         entry={entry}
         file={registry && fileNameOf(registry)}
         badge={
           <RegistryBadge
             label={registry ? `@space-ui/${registry}` : entry.name}
             ready={ready}
-            states={entry.states.length}
+            states={states}
           />
         }
       />
@@ -149,12 +176,51 @@ function ChatComponentPage({
       <Section id="usage" title="Usage">
         <UsageCode imports={imports} media={entry.media}>
           {!ready &&
+            states !== undefined &&
             "The states below are the plan the component is built from."}
         </UsageCode>
       </Section>
-      {guide && <GuideSections kit="ai-chat" slug={entry.slug} guide={guide} />}
-      <ChatContext entry={entry} />
+      {guide && <GuideSections kit={kit} slug={entry.slug} guide={guide} />}
+      {children}
     </DocPage>
+  )
+}
+
+function ChatComponentPage({
+  entry,
+  section,
+}: {
+  entry: ChatEntry
+  section: ChatSection
+}) {
+  return (
+    <KitComponentPage
+      kit="ai-chat"
+      kitTitle="AI Chat"
+      entry={entry}
+      section={section}
+      chips={<Chip>{priorityLabel[entry.priority]}</Chip>}
+      states={entry.states.length}
+    >
+      <ChatContext entry={entry} />
+    </KitComponentPage>
+  )
+}
+
+function AppComponentPage({
+  entry,
+  section,
+}: {
+  entry: AppEntry
+  section: AppSection
+}) {
+  return (
+    <KitComponentPage
+      kit="app"
+      kitTitle="App"
+      entry={entry}
+      section={section}
+    />
   )
 }
 

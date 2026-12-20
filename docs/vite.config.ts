@@ -40,6 +40,10 @@ export default defineConfig({
         replacement: `${path("../registry/ai-chat")}/`,
       },
       {
+        find: /^@\/components\/ui\/app\//,
+        replacement: `${path("../registry/app")}/`,
+      },
+      {
         find: /^@\/components\/ui\//,
         replacement: `${path("../registry/ui")}/`,
       },

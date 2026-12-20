@@ -3464,6 +3464,249 @@
           "target": "@ui/ai-chat/working-indicator.tsx"
         }
       ]
+    },
+    {
+      "name": "account-menu",
+      "type": "registry:ui",
+      "title": "Account Menu",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/menu",
+        "@space-ui/person-avatar",
+        "@space-ui/setup",
+        "@space-ui/workspace-switcher"
+      ],
+      "files": [
+        {
+          "path": "registry/app/account-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/account-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App Shell",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@ui-sdk/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/app-shell.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-log",
+      "type": "registry:ui",
+      "title": "Event Log",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/json-view",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/event-log.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/event-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "json-view",
+      "type": "registry:ui",
+      "title": "Json View",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/icon-action",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/json-view.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/json-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nav-rail",
+      "type": "registry:ui",
+      "title": "Nav Rail",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup",
+        "@space-ui/status-dot",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/app/nav-rail.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/nav-rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "property-list",
+      "type": "registry:ui",
+      "title": "Property List",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/icon-action",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/property-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/property-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/kbd",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/app/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timing-waterfall",
+      "type": "registry:ui",
+      "title": "Timing Waterfall",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/timing-waterfall.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/timing-waterfall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "title-bar",
+      "type": "registry:ui",
+      "title": "Title Bar",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/title-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/title-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-switcher",
+      "type": "registry:ui",
+      "title": "Workspace Switcher",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/menu",
+        "@space-ui/person-avatar",
+        "@space-ui/setup",
+        "@space-ui/status-dot"
+      ],
+      "files": [
+        {
+          "path": "registry/app/workspace-switcher.choice.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/workspace-switcher.choice.tsx"
+        },
+        {
+          "path": "registry/app/workspace-switcher.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/workspace-switcher.tsx"
+        }
+      ]
     }
   ]
 }

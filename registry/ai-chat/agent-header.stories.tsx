@@ -438,3 +438,24 @@ export const LongTitle: Story = {
     )
   },
 }
+
+/* Without a title, the name takes the row up to the buttons instead of stopping at 60%. */
+export const LongNameWithoutTitle: Story = {
+  name: "Long name, no title",
+  args: {
+    agent: { name: "Customer research and interviews", hue: "uranus" },
+    defaultTitle: undefined,
+    leading: <IconAction label="Open menu" icon={IconLayoutSidebar} />,
+  },
+  parameters: { frame: { width: 360 } },
+  play: async ({ canvas }) => {
+    const trigger = canvas.getByRole("button", {
+      name: /^Customer research and interviews/,
+    })
+    const name = trigger.querySelector<HTMLElement>(".truncate")
+    if (!name) throw new Error("name missing")
+    await expect(textWidth(name)).toBeLessThanOrEqual(
+      name.getBoundingClientRect().width,
+    )
+  },
+}

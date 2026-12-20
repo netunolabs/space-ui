@@ -10,6 +10,7 @@
     "paths": {
       "~/*": ["./src/*"],
       "@/components/ui/ai-chat/*": ["../registry/ai-chat/*"],
+      "@/components/ui/app/*": ["../registry/app/*"],
       "@/components/ui/*": ["../registry/ui/*"],
       "@/lib/*": ["../registry/lib/*"]
     },

@@ -36,7 +36,19 @@ export type ChatSection = {
   entries: ChatEntry[]
 }
 
-export type Kit = "general" | "ai-chat"
+export type AppEntry = EntryBase & {
+  /** The name in `shadcn add`. Outside registry.json, the page shows the component as under construction. */
+  registry: string
+}
+
+export type AppSection = {
+  id: string
+  title: string
+  lead: string
+  entries: AppEntry[]
+}
+
+export type Kit = "general" | "ai-chat" | "app"
 
 export type GuideExample = {
   /** The file name in `docs/src/demos/examples/<slug>/<id>.tsx`. */

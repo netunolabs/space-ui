@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-shell",
+  "title": "App Shell",
+  "dependencies": [
+    "@ui-sdk/react",
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/app/app-shell.tsx",
+      "content": "import { type RenderProp, renderElement } from \"@ui-sdk/react/primitive\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\n/* In `inset`, the menu beside the main area loses its own border and background: it sits on the shell's gray. */\nconst appShellVariants = cva(\n  \"group/app-shell flex h-full w-full min-w-0 overflow-hidden text-sm text-foreground\",\n  {\n    variants: {\n      variant: {\n        flush: \"bg-background\",\n        inset:\n          \"bg-rail [&>:not([data-slot=app-shell-main])]:border-e-0 [&>:not([data-slot=app-shell-main])]:bg-transparent\",\n      },\n    },\n    defaultVariants: { variant: \"flush\" },\n  },\n)\n\ntype AppShellVariant = NonNullable<\n  VariantProps<typeof appShellVariants>[\"variant\"]\n>\n\ntype AppShellProps = React.ComponentProps<\"div\"> & {\n  /** `flush`: the menu and the main area share one border. `inset`: the main area is a rounded card on the menu's gray. */\n  variant?: AppShellVariant\n  /** The menu on the left (a `NavRail` or a `Sidebar`), then the `AppShellMain`. */\n  children?: React.ReactNode\n}\n\nfunction AppShell({ variant = \"flush\", className, ...props }: AppShellProps) {\n  return (\n    <div\n      data-slot=\"app-shell\"\n      data-variant={variant}\n      className={cn(appShellVariants({ variant }), className)}\n      {...props}\n    />\n  )\n}\n\ntype AppShellMainProps = React.ComponentProps<\"main\"> & {\n  /** Another element in place of the `main`, such as `<div />` when the page already has one. */\n  render?: RenderProp\n}\n\nfunction AppShellMain({ className, render, ...props }: AppShellMainProps) {\n  return renderElement(\n    \"main\",\n    {\n      \"data-slot\": \"app-shell-main\",\n      className: cn(\n        \"relative flex min-h-0 min-w-0 flex-1 overflow-hidden bg-background\",\n        \"group-data-[variant=inset]/app-shell:my-2 group-data-[variant=inset]/app-shell:me-2 group-data-[variant=inset]/app-shell:rounded-xl group-data-[variant=inset]/app-shell:border\",\n        className,\n      ),\n      ...props,\n    },\n    render,\n  )\n}\n\nexport type { AppShellMainProps, AppShellProps, AppShellVariant }\nexport { AppShell, AppShellMain }\n",
+      "type": "registry:ui",
+      "target": "@ui/app/app-shell.tsx"
+    }
+  ],
+  "categories": [
+    "app"
+  ],
+  "type": "registry:ui"
+}

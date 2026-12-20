@@ -1,8 +1,9 @@
 import { Link } from "react-router"
 
 import { chatCount, chatReady, chatSections } from "~/content/ai-chat"
+import { appCount, appReady, appSections } from "~/content/app"
 import { general } from "~/content/general"
-import { chatHref, generalHref } from "~/content/nav"
+import { appHref, chatHref, generalHref } from "~/content/nav"
 import { products } from "~/content/products"
 import { paintingNamed } from "~/content/scenery"
 import { DocPage } from "~/layout/doc-page"
@@ -99,30 +100,82 @@ export function ChatOverview() {
         load={products.contentPlanning}
         className="mb-12"
       />
-      {chatReady < chatCount && (
-        <Callout title="Being built now">
-          {chatReady} of {chatCount} components are in the registry. The others
-          already show what they are for and every state they cover; the install
-          command arrives as each one ships.
-        </Callout>
-      )}
-      {chatSections.map((section) => (
-        <Section
-          key={section.id}
-          id={section.id}
-          title={section.title}
-          lead={section.lead}
-        >
-          <CardGrid
-            items={section.entries.map((entry) => ({
-              href: chatHref(entry.slug),
-              name: entry.name,
-              description: entry.description,
-              chip: priorityLabel[entry.priority],
-            }))}
-          />
-        </Section>
-      ))}
+      <InProgress ready={chatReady} count={chatCount} />
+      <SectionCards
+        sections={chatSections}
+        hrefOf={chatHref}
+        chipOf={(entry) => priorityLabel[entry.priority]}
+      />
     </DocPage>
   )
+}
+
+export function AppOverview() {
+  return (
+    <DocPage>
+      <PageHeader
+        trail={[{ label: "Components" }]}
+        title="App"
+        description={`${appCount} components for the app around the chat: the frame, the menus, the account and the panels that inspect a request.`}
+      />
+      <ProductShowcase
+        title="Workspace"
+        caption="An icon rail, the page's own list of conversations and the chat beside it, made only of the kit."
+        painting={paintingNamed("white-terraces")}
+        load={products.workspace}
+        className="mb-6"
+      />
+      <ProductShowcase
+        title="Inspector"
+        caption="A developer tool: a text sidebar with the workspace switcher, a chat and a panel with the events, the timings and the turn."
+        painting={paintingNamed("natural-arch")}
+        load={products.inspector}
+        className="mb-12"
+      />
+      <InProgress ready={appReady} count={appCount} />
+      <SectionCards sections={appSections} hrefOf={appHref} />
+    </DocPage>
+  )
+}
+
+function InProgress({ ready, count }: { ready: number; count: number }) {
+  if (ready >= count) return null
+  return (
+    <Callout title="Being built now">
+      {ready} of {count} components are in the registry. The others already show
+      what they are for; the install command arrives as each one ships.
+    </Callout>
+  )
+}
+
+type CardEntry = { slug: string; name: string; description: string }
+
+type SectionCardsProps<E extends CardEntry> = {
+  sections: { id: string; title: string; lead?: string; entries: E[] }[]
+  hrefOf: (slug: string) => string
+  chipOf?: (entry: E) => string
+}
+
+function SectionCards<E extends CardEntry>({
+  sections,
+  hrefOf,
+  chipOf,
+}: SectionCardsProps<E>) {
+  return sections.map((section) => (
+    <Section
+      key={section.id}
+      id={section.id}
+      title={section.title}
+      lead={section.lead}
+    >
+      <CardGrid
+        items={section.entries.map((entry) => ({
+          href: hrefOf(entry.slug),
+          name: entry.name,
+          description: entry.description,
+          chip: chipOf?.(entry),
+        }))}
+      />
+    </Section>
+  ))
 }

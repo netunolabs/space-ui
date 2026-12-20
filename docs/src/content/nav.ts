@@ -1,4 +1,5 @@
 import { chatSections } from "./ai-chat"
+import { appSections } from "./app"
 import { general } from "./general"
 
 export type NavLink = { title: string; href: string }
@@ -19,6 +20,24 @@ export type NavGroup = {
 
 export const generalHref = (slug: string) => `/components/${slug}`
 export const chatHref = (slug: string) => `/components/ai-chat/${slug}`
+export const appHref = (slug: string) => `/components/app/${slug}`
+
+type LinkedSection = {
+  title: string
+  entries: { slug: string; name: string }[]
+}
+
+const sectionLinks = (
+  sections: LinkedSection[],
+  href: (slug: string) => string,
+): NavSection[] =>
+  sections.map((section) => ({
+    title: section.title,
+    links: section.entries.map((entry) => ({
+      title: entry.name,
+      href: href(entry.slug),
+    })),
+  }))
 
 export const nav: NavGroup[] = [
   {
@@ -47,13 +66,12 @@ export const nav: NavGroup[] = [
       {
         title: "AI Chat",
         href: "/components/ai-chat",
-        sections: chatSections.map((section) => ({
-          title: section.title,
-          links: section.entries.map((entry) => ({
-            title: entry.name,
-            href: chatHref(entry.slug),
-          })),
-        })),
+        sections: sectionLinks(chatSections, chatHref),
+      },
+      {
+        title: "App",
+        href: "/components/app",
+        sections: sectionLinks(appSections, appHref),
       },
     ],
   },

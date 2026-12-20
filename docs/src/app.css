@@ -6,6 +6,7 @@
 /* The kit is outside the docs: without this line Tailwind misses the components' classes, and the build stays silent. */
 @source "../../registry/ui";
 @source "../../registry/ai-chat";
+@source "../../registry/app";
 
 :root {
   --font-geist-sans: "Geist Variable";

@@ -14,10 +14,20 @@
     "forceConsistentCasingInFileNames": true,
     "types": ["node"],
     "paths": {
+      "@/components/ui/ai-chat/*": ["./ai-chat/*"],
+      "@/components/ui/app/*": ["./app/*"],
       "@/components/ui/*": ["./ui/*"],
       "@/lib/*": ["./lib/*"]
     },
     "allowImportingTsExtensions": true
   },
-  "include": ["ui", "ai-chat", "lib", "setup", ".storybook", "vitest.config.ts"]
+  "include": [
+    "ui",
+    "ai-chat",
+    "app",
+    "lib",
+    "setup",
+    ".storybook",
+    "vitest.config.ts"
+  ]
 }

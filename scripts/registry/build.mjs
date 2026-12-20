@@ -15,10 +15,11 @@ import { fileURLToPath } from "node:url"
 const ROOT = fileURLToPath(new URL("../..", import.meta.url))
 const NAMESPACE = "@space-ui"
 
-// Each folder becomes registry items; the chat one installs in a subfolder of the app's `ui`.
+// Each folder becomes registry items; the chat and app ones install in a subfolder of the app's `ui`.
 const FOLDERS = [
   { dir: "registry/ui", target: "@ui/" },
   { dir: "registry/ai-chat", target: "@ui/ai-chat/", category: "ai-chat" },
+  { dir: "registry/app", target: "@ui/app/", category: "app" },
 ]
 
 // What the app already has: the CLI doesn't declare React as a component dependency.
@@ -109,11 +110,15 @@ function folderFiles(folder) {
 function classify(specifier, folder) {
   const sibling = specifier.match(/^\.\/([\w.-]+)$/)?.[1]
   const ui = specifier.match(/^@\/components\/ui\/([\w-]+)$/)?.[1]
+  const [, category, inCategory] =
+    specifier.match(/^@\/components\/ui\/(ai-chat|app)\/([\w-]+)$/) ?? []
   const lib = specifier.match(/^@\/lib\/([\w-]+)$/)?.[1]
   // `./owner.part` is a companion: depending on it is depending on the `owner` item.
   if (sibling)
     return { kind: "item", name: sibling.split(".")[0], dir: folder.dir }
   if (ui) return { kind: "item", name: ui, dir: "registry/ui" }
+  if (category)
+    return { kind: "item", name: inCategory, dir: `registry/${category}` }
   if (lib) return { kind: "lib", name: lib }
   if (/^[.#/~@]/.test(specifier) && !/^@[\w-]+\//.test(specifier))
     return { kind: "outside" }
@@ -143,7 +148,7 @@ function itemDependencies(own, folder, itemDirs, errors) {
         errors.push(`${path}: "${specifier}" is not in the setup`)
       } else if (found.kind === "outside") {
         errors.push(
-          `${path}: "${specifier}" breaks the contract (@/lib, @/components/ui or ./sibling)`,
+          `${path}: "${specifier}" breaks the contract (@/lib, @/components/ui, @/components/ui/ai-chat, @/components/ui/app or ./sibling)`,
         )
       } else if (found.kind === "package") {
         if (!declared.has(found.pkg))

@@ -9,6 +9,8 @@
       "**/registry/ui/**/*.tsx",
       "**/registry/ai-chat/**/*.ts",
       "**/registry/ai-chat/**/*.tsx",
+      "**/registry/app/**/*.ts",
+      "**/registry/app/**/*.tsx",
       "**/registry/lib/**/*.ts",
       "**/registry/setup/**/*.ts",
       "**/docs/src/**/*.ts",
