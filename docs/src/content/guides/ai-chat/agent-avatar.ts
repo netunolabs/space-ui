@@ -20,12 +20,18 @@ export const guide: Guide = {
       description:
         "32px next to the name in a header, 20px in a list row and the default 14px inside a sentence, right before the agent's name.",
     },
+    {
+      id: "with-a-face",
+      title: "With a face",
+      description:
+        "`face` draws any node in place of the planet, such as a `Face` from the Faces kit at the same `size`. It fills the box and is clipped to it, so the status dot stays on top: the face shows the motion, such as `work`, and `status` the dot.",
+    },
   ],
   api: [
     {
       component: "AgentAvatar",
       description:
-        "A `span` with the planet drawn in SVG. It is decorative: the agent's name always goes beside it.",
+        "A `span` with the planet drawn in SVG, or the `face` you pass. It is decorative: the agent's name always goes beside it.",
       props: [
         {
           name: "hue",
@@ -51,6 +57,12 @@ export const guide: Guide = {
             { name: "32", description: "The header of a conversation." },
             { name: "40", description: "An empty conversation or a profile." },
           ],
+        },
+        {
+          name: "face",
+          type: "ReactNode",
+          description:
+            "Drawn in place of the planet, such as a `Face` with the same `size`. It fills the box, is clipped to it and sits under the status dot. `hue` still sets `--agent` for the parents that read it.",
         },
         {
           name: "status",
@@ -81,7 +93,7 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    "The avatar has `aria-hidden`, and so does its status dot: put the agent's name in text next to it, as every chat component does.",
+    "The avatar has `aria-hidden`, and so do its status dot and its `face`, even one with a `label`: put the agent's name in text next to it, as every chat component does.",
     "The status is only color, so say it in words too, such as a line under the name or visually hidden text.",
     '`pulse` stops with reduced motion, the system setting or `data-motion="reduce"` on a parent, and pauses when the avatar is off screen or the tab is hidden.',
   ],

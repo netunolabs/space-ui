@@ -1,5 +1,6 @@
 import { chatSections } from "./ai-chat"
 import { appSections } from "./app"
+import { facesSections } from "./faces"
 import { general } from "./general"
 import { kitHref } from "./kit-paths"
 
@@ -23,6 +24,7 @@ export { kitHref }
 export const generalHref = (slug: string) => `${kitHref("general")}/${slug}`
 export const chatHref = (slug: string) => `${kitHref("ai-chat")}/${slug}`
 export const appHref = (slug: string) => `${kitHref("app")}/${slug}`
+export const facesHref = (slug: string) => `${kitHref("faces")}/${slug}`
 
 type LinkedSection = {
   title: string
@@ -74,6 +76,11 @@ export const nav: NavGroup[] = [
         title: "App",
         href: kitHref("app"),
         sections: sectionLinks(appSections, appHref),
+      },
+      {
+        title: "Faces",
+        href: kitHref("faces"),
+        sections: sectionLinks(facesSections, facesHref),
       },
     ],
   },

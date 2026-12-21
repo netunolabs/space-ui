@@ -44,6 +44,10 @@ export default defineConfig({
         replacement: `${path("../registry/app")}/`,
       },
       {
+        find: /^@\/components\/ui\/faces\//,
+        replacement: `${path("../registry/faces")}/`,
+      },
+      {
         find: /^@\/components\/ui\//,
         replacement: `${path("../registry/ui")}/`,
       },

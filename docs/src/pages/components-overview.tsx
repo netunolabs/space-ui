@@ -2,8 +2,9 @@ import { Link } from "react-router"
 
 import { chatCount, chatReady, chatSections } from "~/content/ai-chat"
 import { appCount, appReady, appSections } from "~/content/app"
+import { facesCount, facesReady, facesSections } from "~/content/faces"
 import { general } from "~/content/general"
-import { appHref, chatHref, generalHref } from "~/content/nav"
+import { appHref, chatHref, facesHref, generalHref } from "~/content/nav"
 import { products } from "~/content/products"
 import { paintingNamed } from "~/content/scenery"
 import { DocPage } from "~/layout/doc-page"
@@ -134,6 +135,20 @@ export function AppOverview() {
       />
       <InProgress ready={appReady} count={appCount} />
       <SectionCards sections={appSections} hrefOf={appHref} />
+    </DocPage>
+  )
+}
+
+export function FacesOverview() {
+  return (
+    <DocPage>
+      <PageHeader
+        trail={[{ label: "Components" }]}
+        title="Faces"
+        description={`${facesCount} components that give each AI agent a face of its own. A face is a recipe saved with the agent, so it looks the same on every screen and shows what the agent is doing: thinking, working, waiting for you, done or stuck.`}
+      />
+      <InProgress ready={facesReady} count={facesCount} />
+      <SectionCards sections={facesSections} hrefOf={facesHref} />
     </DocPage>
   )
 }

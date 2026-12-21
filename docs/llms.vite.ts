@@ -13,6 +13,9 @@ import { account } from "./src/content/app/account.ts"
 import { inspect } from "./src/content/app/inspect.ts"
 import { navigation } from "./src/content/app/navigation.ts"
 import { shell } from "./src/content/app/shell.ts"
+import { building } from "./src/content/faces/building.ts"
+import { faces } from "./src/content/faces/faces.ts"
+import { patterns } from "./src/content/faces/patterns.ts"
 import { generalEntries } from "./src/content/general-entries.ts"
 import { kitHref } from "./src/content/kit-paths.ts"
 import {
@@ -42,6 +45,12 @@ const appSections = [
   { title: "Navigation", entries: navigation },
   { title: "Account", entries: account },
   { title: "Inspect", entries: inspect },
+]
+
+const facesSections = [
+  { title: "Base", entries: faces },
+  { title: "Patterns", entries: patterns },
+  { title: "Building", entries: building },
 ]
 
 type Entry = { slug: string; name: string; description: string }
@@ -87,6 +96,7 @@ function componentLines(names: Set<string>): string[] {
   const kits: SectionedKit[] = [
     { title: "AI Chat", path: kitHref("ai-chat"), sections: chatSections },
     { title: "App", path: kitHref("app"), sections: appSections },
+    { title: "Faces", path: kitHref("faces"), sections: facesSections },
   ]
   const sectioned = kits.flatMap((kit) =>
     kit.sections.flatMap((section) => {
@@ -162,6 +172,7 @@ export function llmsText(): string {
     `- [General components](${kitHref("general")}): the kit for any app.`,
     `- [AI Chat components](${kitHref("ai-chat")}): the kit for conversations with AI agents.`,
     `- [App components](${kitHref("app")}): the frame, the menus, the account and the inspector panels around the chat.`,
+    `- [Faces components](${kitHref("faces")}): a face for each AI agent, in eight patterns, saved as a recipe and drawn with its state.`,
     "- [Demo](/demo): a product screen built only with SPACE UI.",
     "",
     ...componentLines(registryNames()),

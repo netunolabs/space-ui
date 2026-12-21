@@ -33,15 +33,43 @@ function agentHueStyle(hue: AgentHue) {
 type AgentAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
   hue?: AgentHue
   size?: AgentAvatarSize
+  /** Drawn in place of the planet, such as a face of the same size. It fills the box and is clipped to it, under the dot. */
+  face?: React.ReactNode
   /** Dot in the corner. Decorative like the planet: the status goes in text beside it. */
   status?: StatusTone
   pulse?: boolean
+}
+
+function AgentPlanet() {
+  return (
+    <svg viewBox="0 0 32 32" className="block size-full" aria-hidden="true">
+      <circle cx="16" cy="16" r="16" className="fill-(--agent-lit)" />
+      <path
+        d="M16 0a16 16 0 0 1 0 32a22 22 0 0 0 5 -16a22 22 0 0 0 -5 -16z"
+        transform="rotate(38 16 16)"
+        className="fill-(--agent-shade)"
+      />
+      <circle
+        cx="11"
+        cy="11.5"
+        r="2.6"
+        className="fill-(--agent-crater) opacity-75"
+      />
+      <circle
+        cx="9.5"
+        cy="19"
+        r="1.5"
+        className="fill-(--agent-crater) opacity-60"
+      />
+    </svg>
+  )
 }
 
 /* Decorative: the agent's name is always beside it. The shades (`--agent-lit`…) come from space-ui.css. */
 function AgentAvatar({
   hue = "uranus",
   size = 14,
+  face,
   status,
   pulse,
   className,
@@ -57,26 +85,16 @@ function AgentAvatar({
       style={{ ...agentHueStyle(hue), ...style }}
       {...props}
     >
-      <svg viewBox="0 0 32 32" className="block size-full" aria-hidden="true">
-        <circle cx="16" cy="16" r="16" className="fill-(--agent-lit)" />
-        <path
-          d="M16 0a16 16 0 0 1 0 32a22 22 0 0 0 5 -16a22 22 0 0 0 -5 -16z"
-          transform="rotate(38 16 16)"
-          className="fill-(--agent-shade)"
-        />
-        <circle
-          cx="11"
-          cy="11.5"
-          r="2.6"
-          className="fill-(--agent-crater) opacity-75"
-        />
-        <circle
-          cx="9.5"
-          cy="19"
-          r="1.5"
-          className="fill-(--agent-crater) opacity-60"
-        />
-      </svg>
+      {face ? (
+        <span
+          data-slot="agent-avatar-face"
+          className="flex size-full overflow-hidden *:size-full!"
+        >
+          {face}
+        </span>
+      ) : (
+        <AgentPlanet />
+      )}
       {status && (
         <StatusDot
           tone={status}

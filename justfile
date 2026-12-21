@@ -94,13 +94,13 @@ check-docs: _deps
 release-dry-run: _deps
     pnpm exec semantic-release --dry-run --no-ci
 
-# Every component in registry/ui/, registry/ai-chat/ and registry/app/ has a story.
+# Every component in registry/ui/, registry/ai-chat/, registry/app/ and registry/faces/ has a story.
 [doc("Every component has a story")]
 check-stories:
     #!/usr/bin/env bash
     set -euo pipefail
     failed=0
-    for f in registry/ui/*.tsx registry/ai-chat/*.tsx registry/app/*.tsx; do
+    for f in registry/ui/*.tsx registry/ai-chat/*.tsx registry/app/*.tsx registry/faces/*.tsx; do
       [ -e "$f" ] || continue
       # A companion (`owner.part.tsx`) ships in its owner's item, and the owner's story tests it.
       case "$(basename "$f")" in *.*.tsx) continue ;; esac

@@ -15,11 +15,12 @@ import { fileURLToPath } from "node:url"
 const ROOT = fileURLToPath(new URL("../..", import.meta.url))
 const NAMESPACE = "@space-ui"
 
-// Each folder becomes registry items; the chat and app ones install in a subfolder of the app's `ui`.
+// Each folder becomes registry items; the chat, app and faces ones install in a subfolder of the app's `ui`.
 const FOLDERS = [
   { dir: "registry/ui", target: "@ui/" },
   { dir: "registry/ai-chat", target: "@ui/ai-chat/", category: "ai-chat" },
   { dir: "registry/app", target: "@ui/app/", category: "app" },
+  { dir: "registry/faces", target: "@ui/faces/", category: "faces" },
 ]
 
 // What the app already has: the CLI doesn't declare React as a component dependency.
@@ -111,7 +112,7 @@ function classify(specifier, folder) {
   const sibling = specifier.match(/^\.\/([\w.-]+)$/)?.[1]
   const ui = specifier.match(/^@\/components\/ui\/([\w-]+)$/)?.[1]
   const [, category, inCategory] =
-    specifier.match(/^@\/components\/ui\/(ai-chat|app)\/([\w-]+)$/) ?? []
+    specifier.match(/^@\/components\/ui\/(ai-chat|app|faces)\/([\w-]+)$/) ?? []
   const lib = specifier.match(/^@\/lib\/([\w-]+)$/)?.[1]
   // `./owner.part` is a companion: depending on it is depending on the `owner` item.
   if (sibling)

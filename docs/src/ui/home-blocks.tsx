@@ -8,6 +8,7 @@ import { Link } from "react-router"
 import { buttonVariants } from "@/components/ui/button"
 import { chatReady } from "~/content/ai-chat"
 import { appReady } from "~/content/app"
+import { facesReady } from "~/content/faces"
 import { general } from "~/content/general"
 import { type Painting, paintingNamed, paintingStyle } from "~/content/scenery"
 
@@ -28,7 +29,7 @@ const blocks: Block[] = [
     eyebrow: "Components",
     title: "Every component, live",
     description:
-      "The general, AI Chat and App kits, each component with a live demo, the code to copy and its API.",
+      "The general, AI Chat, App and Faces kits, each component with a live demo, the code to copy and its API.",
     primary: { label: "View components", href: "/components" },
     secondary: { label: "AI Chat", href: "/components/ai-chat" },
     painting: paintingNamed("calm-sea"),
@@ -110,7 +111,7 @@ function ComponentCount() {
   return (
     <div className="flex items-baseline gap-2">
       <span className="text-3xl font-medium tracking-[-0.03em] tabular-nums">
-        {general.length + chatReady + appReady}
+        {general.length + chatReady + appReady + facesReady}
       </span>
       <span className="text-sm text-muted-foreground">
         components in the registry

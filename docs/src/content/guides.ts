@@ -3,7 +3,7 @@ import { use } from "react"
 import { bySlug, loadOnce } from "./demo-files"
 import type { Demo, DemoLoader, Guide, Kit } from "./types"
 
-// The guides are data only, which `just check-docs` reads in Node; chat and app have their own folders because one slug, `toast`, exists in two kits.
+// The guides are data only, which `just check-docs` reads in Node; each kit but the general one has its own folder: `toast` is a slug in two kits.
 const guides: Record<Kit, Partial<Record<string, () => Promise<Guide>>>> = {
   general: bySlug(
     import.meta.glob<Guide>("./guides/*.ts", { import: "guide" }),
@@ -14,6 +14,9 @@ const guides: Record<Kit, Partial<Record<string, () => Promise<Guide>>>> = {
   app: bySlug(
     import.meta.glob<Guide>("./guides/app/*.ts", { import: "guide" }),
   ),
+  faces: bySlug(
+    import.meta.glob<Guide>("./guides/faces/*.ts", { import: "guide" }),
+  ),
 }
 
 const examples: Record<Kit, Partial<Record<string, DemoLoader>>> = {
@@ -22,6 +25,7 @@ const examples: Record<Kit, Partial<Record<string, DemoLoader>>> = {
       "../demos/examples/*/*.tsx",
       "!../demos/examples/ai-chat/**",
       "!../demos/examples/app/**",
+      "!../demos/examples/faces/**",
     ],
     { query: "?demo", import: "default" },
   ),
@@ -33,12 +37,17 @@ const examples: Record<Kit, Partial<Record<string, DemoLoader>>> = {
     query: "?demo",
     import: "default",
   }),
+  faces: import.meta.glob<Demo>("../demos/examples/faces/*/*.tsx", {
+    query: "?demo",
+    import: "default",
+  }),
 }
 
 const examplesDir: Record<Kit, string> = {
   general: "../demos/examples",
   "ai-chat": "../demos/examples/ai-chat",
   app: "../demos/examples/app",
+  faces: "../demos/examples/faces",
 }
 
 export function useGuide(kit: Kit, slug: string): Guide | undefined {

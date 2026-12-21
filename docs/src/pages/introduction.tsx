@@ -2,11 +2,13 @@ import {
   IconBoxMultiple,
   IconLayoutSidebar,
   IconMessageChatbot,
+  IconMoodSmile,
   IconPalette,
 } from "@tabler/icons-react"
 
 import { chatCount, chatReady } from "~/content/ai-chat"
 import { appCount, appReady } from "~/content/app"
+import { facesCount, facesReady } from "~/content/faces"
 import { general } from "~/content/general"
 import { products } from "~/content/products"
 import { paintingNamed, paintings } from "~/content/scenery"
@@ -151,6 +153,15 @@ function ExploreSection() {
                 appReady < appCount
                   ? `${appCount} components for the app around the chat, ${appReady} in the registry so far.`
                   : `${appCount} components for the app around the chat, from the frame to the inspector.`,
+            },
+            {
+              href: "/components/faces",
+              icon: <IconMoodSmile />,
+              title: "Faces",
+              description:
+                facesReady < facesCount
+                  ? `${facesCount} components that give each agent a face, ${facesReady} in the registry so far.`
+                  : `${facesCount} components that give each agent a face, from eight patterns to the creator.`,
             },
             {
               href: "/installation",

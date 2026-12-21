@@ -24,10 +24,11 @@
         "ui/*.tsx!",
         "ai-chat/*.{ts,tsx}!",
         "app/*.{ts,tsx}!",
+        "faces/*.{ts,tsx}!",
         "setup/*.ts!",
         ".storybook/*.{ts,tsx}"
       ],
-      "project": ["{ui,ai-chat,app,lib,setup}/**/*.{ts,tsx,css}!"],
+      "project": ["{ui,ai-chat,app,faces,lib,setup}/**/*.{ts,tsx,css}!"],
       // The `@import "tailwindcss"` in the Storybook CSS, which knip does not read.
       "ignoreDependencies": ["tailwindcss"]
     },

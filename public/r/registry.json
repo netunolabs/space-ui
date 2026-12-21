@@ -3707,6 +3707,390 @@
           "target": "@ui/app/workspace-switcher.tsx"
         }
       ]
+    },
+    {
+      "name": "face-creator",
+      "type": "registry:ui",
+      "title": "Face Creator",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/face",
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/rune-face",
+        "@space-ui/segmented-control",
+        "@space-ui/setup",
+        "@space-ui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/face-creator.model.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/face-creator.model.ts"
+        },
+        {
+          "path": "registry/faces/face-creator.parts.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/face-creator.parts.tsx"
+        },
+        {
+          "path": "registry/faces/face-creator.runes.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/face-creator.runes.tsx"
+        },
+        {
+          "path": "registry/faces/face-creator.sections.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/face-creator.sections.tsx"
+        },
+        {
+          "path": "registry/faces/face-creator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/face-creator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "face-frame",
+      "type": "registry:ui",
+      "title": "Face Frame",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/face-frame.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/face-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "face-gl",
+      "type": "registry:lib",
+      "title": "Face Gl",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/face-gl.engine.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/face-gl.engine.ts"
+        },
+        {
+          "path": "registry/faces/face-gl.glsl.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/face-gl.glsl.ts"
+        },
+        {
+          "path": "registry/faces/face-gl.motion.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/face-gl.motion.ts"
+        },
+        {
+          "path": "registry/faces/face-gl.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/face-gl.ts"
+        }
+      ]
+    },
+    {
+      "name": "face-picker",
+      "type": "registry:ui",
+      "title": "Face Picker",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/face",
+        "@space-ui/face-recipe",
+        "@space-ui/field",
+        "@space-ui/radio-group",
+        "@space-ui/segmented-control",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/face-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/face-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "face-recipe",
+      "type": "registry:lib",
+      "title": "Face Recipe",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/face-recipe.samples.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/face-recipe.samples.ts"
+        },
+        {
+          "path": "registry/faces/face-recipe.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/face-recipe.ts"
+        }
+      ]
+    },
+    {
+      "name": "face",
+      "type": "registry:ui",
+      "title": "Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/mask-face",
+        "@space-ui/native-face",
+        "@space-ui/orb-face",
+        "@space-ui/person-face",
+        "@space-ui/phase-face",
+        "@space-ui/rune-face",
+        "@space-ui/setup",
+        "@space-ui/visor-face",
+        "@space-ui/world-face"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mask-face",
+      "type": "registry:ui",
+      "title": "Mask Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/mask-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/mask-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "native-face",
+      "type": "registry:ui",
+      "title": "Native Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-gl",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/native-face.glsl.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/native-face.glsl.ts"
+        },
+        {
+          "path": "registry/faces/native-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/native-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orb-face",
+      "type": "registry:ui",
+      "title": "Orb Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/orb-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/orb-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "person-face",
+      "type": "registry:ui",
+      "title": "Person Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/person-face.drawing.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/person-face.drawing.tsx"
+        },
+        {
+          "path": "registry/faces/person-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/person-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phase-face",
+      "type": "registry:ui",
+      "title": "Phase Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/phase-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/phase-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rune-face",
+      "type": "registry:ui",
+      "title": "Rune Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/rune-face.glyphs.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/rune-face.glyphs.ts"
+        },
+        {
+          "path": "registry/faces/rune-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/rune-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "visor-face",
+      "type": "registry:ui",
+      "title": "Visor Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-gl",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/visor-face.glsl.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/visor-face.glsl.ts"
+        },
+        {
+          "path": "registry/faces/visor-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/visor-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "world-face",
+      "type": "registry:ui",
+      "title": "World Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-gl",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/world-face.glsl.ts",
+          "type": "registry:lib",
+          "target": "@ui/faces/world-face.glsl.ts"
+        },
+        {
+          "path": "registry/faces/world-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/world-face.tsx"
+        }
+      ]
     }
   ]
 }

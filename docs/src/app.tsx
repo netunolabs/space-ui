@@ -7,11 +7,13 @@ import { Shell } from "./layout/shell"
 import {
   AppComponentRoute,
   ChatComponentRoute,
+  FacesComponentRoute,
   GeneralComponentRoute,
 } from "./pages/component-page"
 import {
   AppOverview,
   ChatOverview,
+  FacesOverview,
   GeneralOverview,
 } from "./pages/components-overview"
 import { DemoPage } from "./pages/demo"
@@ -42,6 +44,11 @@ export function App() {
             <Route
               path="components/app/:slug"
               element={<AppComponentRoute />}
+            />
+            <Route path="components/faces" element={<FacesOverview />} />
+            <Route
+              path="components/faces/:slug"
+              element={<FacesComponentRoute />}
             />
             <Route
               path="components/:slug"
