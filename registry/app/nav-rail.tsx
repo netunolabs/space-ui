@@ -25,7 +25,7 @@ function NavRail({
       data-slot="nav-rail"
       aria-label={ariaLabel}
       className={cn(
-        "flex h-full w-13 shrink-0 flex-col items-center border-e bg-rail pb-3",
+        "flex h-full w-13 shrink-0 flex-col items-center border-e border-rail-border bg-rail pb-3",
         className,
       )}
       {...props}
@@ -87,7 +87,7 @@ type NavRailItemProps = Omit<
   href?: string
   /** Another element in place of the `<a>`, such as the app router's link; gets `href`, `data-slot` and the item. */
   render?: RenderProp
-  /** A dot in the corner for something new in that section. */
+  /** A gray dot in the corner for something new in that section, like the unread dot of a sidebar row. */
   badge?: boolean
   /** What the dot means, added to the accessible name. */
   badgeLabel?: string
@@ -131,7 +131,7 @@ function NavRailItem({
           {icon}
         </span>
         {badge && (
-          <StatusDot tone="success" className="absolute top-1 right-1" />
+          <StatusDot tone="neutral" className="absolute top-1 right-1" />
         )}
       </TooltipTrigger>
       <TooltipContent side="right" className="px-2 py-1 font-medium">

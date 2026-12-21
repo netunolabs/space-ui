@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "open-a-tab",
       title: "Opening at the right tab",
       description:
-        "A button in the conversation sets the panel's `value` and calls `show()` from `useSidePanel()`, which opens the panel and moves the focus to that tab. Esc inside the panel closes it and returns the focus to the `SidePanelToggle`.",
+        "A button in the conversation sets the panel's `value` and calls `show()` from `useSidePanel()`, which opens the panel and moves the focus to that tab. Esc inside the panel closes it and returns the focus to the button that opened it.",
     },
     {
       id: "empty-panel",
@@ -19,7 +19,7 @@ export const guide: Guide = {
     {
       component: "SidePanelLayout",
       description:
-        "Splits the space between the conversation and the panel, or turns the panel into a drawer; the conversation stays mounted when it switches. Inside it, `useSidePanel()` returns `{ open, setOpen, show, close }`: `show` opens and focuses the selected tab, `close` closes and focuses the toggle. A `ChatScreen` with `panel` mounts it for you.",
+        "Splits the space between the conversation and the panel, or turns the panel into a drawer; the conversation stays mounted when it switches. Inside it, `useSidePanel()` returns `{ open, setOpen, show, close }`: `show` opens and focuses the selected tab, `close` closes and returns the focus to what opened the panel, or to the toggle. A `ChatScreen` with `panel` mounts it for you.",
       props: [
         {
           name: "children",
@@ -143,14 +143,21 @@ export const guide: Guide = {
         {
           name: "className",
           type: "string",
-          description: "Classes for the panel's content.",
+          description:
+            "Classes for the root, around the tabs and their content.",
+        },
+        {
+          name: "contentClassName",
+          type: "string",
+          description:
+            "Classes for the box around each item's `content`, merged over its 16px padding and 12px gap: `p-0` lets a log or a table run edge to edge.",
         },
       ],
     },
     {
       component: "SidePanelToggle",
       description:
-        "The button that opens and closes the panel; it receives the focus when the panel closes. The `AgentHeader` renders one by itself inside a `SidePanelLayout`. It takes the props of `IconAction`, such as `side` and `onClick`.",
+        "The button that opens and closes the panel; the focus falls back to it when the panel closes and what opened it is gone. The `AgentHeader` renders one by itself inside a `SidePanelLayout`. It takes the props of `IconAction`, such as `side` and `onClick`.",
       props: [
         {
           name: "label",
@@ -162,11 +169,11 @@ export const guide: Guide = {
     },
   ],
   accessibility: [
-    'Beside the conversation the panel is an `aside` named "Side panel"; as a drawer it is a dialog with the same name, which returns the focus to the toggle when it closes.',
+    'Beside the conversation the panel is an `aside` named "Side panel"; as a drawer it is a dialog with the same name.',
     "`SidePanelToggle` announces `aria-pressed` and points to the panel with `aria-controls` while the panel is on the page.",
-    'Esc inside the panel, or its "Close panel" button, closes it and returns the focus to the toggle.',
+    'Esc inside the panel, or its "Close panel" button, closes it and returns the focus to what had it when the panel opened, such as a card\'s button, also when the app opens it through `open`. When that is gone, or the panel opened on load, the focus goes to the toggle.',
     'The resize handle is named "Side panel width" and reads the width, "Panel at 50% of the width". ← and → move it 16px, and Home and End take the panel to its smallest and largest width.',
-    'The open items are a tab list named "Open in the panel".',
+    "The open items are a tab list named \"Open in the panel\". Each item's box draws its focus ring inside, where the panel's edges can't clip it.",
     "The width changes instantly while dragging and under reduced motion.",
   ],
 }

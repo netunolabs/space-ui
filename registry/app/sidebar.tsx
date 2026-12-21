@@ -28,12 +28,12 @@ const SidebarContext = React.createContext<SidebarContextValue | null>(null)
 const SidebarListContext = React.createContext(false)
 
 const sidebarVariants = cva(
-  "flex h-full min-h-0 shrink-0 flex-col border-e text-sm",
+  "flex h-full min-h-0 w-64 shrink-0 flex-col border-e text-sm",
   {
     variants: {
       variant: {
-        nav: "w-65 bg-sidebar text-sidebar-foreground",
-        page: "w-64 bg-background text-foreground",
+        nav: "bg-sidebar text-sidebar-foreground",
+        page: "bg-background text-foreground",
       },
     },
     defaultVariants: { variant: "nav" },
@@ -142,7 +142,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const row =
-  "flex h-6.5 w-full min-w-0 cursor-pointer items-center gap-2.25 rounded-[8px] ps-1.5 pe-2 text-start text-[12.5px] leading-4.5 font-medium tracking-[-0.06px] text-foreground no-underline outline-none select-none hover:bg-foreground/4 focus-visible:inset-ring-2 focus-visible:inset-ring-ring disabled:pointer-events-none disabled:opacity-50 aria-[current=page]:bg-foreground/6"
+  "flex h-6.5 w-full min-w-0 cursor-pointer items-center gap-2.25 rounded-[8px] ps-1.5 pe-2 text-start text-[12.5px] leading-4.5 font-medium tracking-[-0.06px] text-foreground no-underline outline-none select-none hover:bg-foreground/4 focus-visible:inset-ring-2 focus-visible:inset-ring-ring disabled:pointer-events-none disabled:opacity-50 aria-[current=page]:bg-foreground/6 aria-[current=page]:font-semibold"
 
 const label = "min-w-0 flex-1 truncate"
 

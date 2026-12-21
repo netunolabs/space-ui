@@ -31,4 +31,44 @@ function useInMotion(open: boolean, durationMs: number) {
   return moving
 }
 
-export { useInMotion, useWidth }
+function focusedOutside(panelId: string) {
+  const active = document.activeElement
+  if (!(active instanceof HTMLElement) || active === document.body) return null
+  return document.getElementById(panelId)?.contains(active) ? null : active
+}
+
+const usable = (element: HTMLElement | null) =>
+  element?.isConnected &&
+  element.getClientRects().length > 0 &&
+  !element.matches(":disabled")
+    ? element
+    : null
+
+function useFocusReturn(
+  open: boolean,
+  panelId: string,
+  toggleRef: React.RefObject<HTMLElement | null>,
+) {
+  const opener = React.useRef<HTMLElement | null>(null)
+  const wasOpen = React.useRef(open)
+  /* A layout effect runs before the drawer mounts and takes the focus: what has the focus here is still what opened the panel. */
+  React.useLayoutEffect(() => {
+    if (open && !wasOpen.current) opener.current = focusedOutside(panelId)
+    wasOpen.current = open
+  }, [open, panelId])
+  const remember = React.useCallback(() => {
+    opener.current = focusedOutside(panelId) ?? opener.current
+  }, [panelId])
+  const returnTarget = React.useCallback(
+    () => usable(opener.current) ?? toggleRef.current,
+    [toggleRef],
+  )
+  const returnFocus = React.useCallback(() => {
+    const target = returnTarget()
+    target?.focus()
+    if (document.activeElement !== target) toggleRef.current?.focus()
+  }, [returnTarget, toggleRef])
+  return { remember, returnTarget, returnFocus }
+}
+
+export { useFocusReturn, useInMotion, useWidth }

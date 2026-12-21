@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { IconCalendar, IconChartBar, IconPhoto } from "@tabler/icons-react"
 import * as React from "react"
+import { expect } from "storybook/test"
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from "./tabs"
 
@@ -101,6 +102,35 @@ export const DisabledTab: Story = {
       </TabsPanel>
     </Tabs>
   ),
+}
+
+/* The track is a tint of the text, not a gray of its own: on the sidebar gray it stays one step darker, as on the page. */
+export const OnSidebarGray: Story = {
+  name: "On the sidebar gray",
+  render: () => (
+    <div className="w-96 rounded-lg bg-sidebar p-3">
+      <Tabs defaultValue="events">
+        <TabsList aria-label="Turn">
+          <TabsTab value="events">Events</TabsTab>
+          <TabsTab value="timings">Timings</TabsTab>
+        </TabsList>
+        <TabsPanel value="events" className="p-2 text-sm">
+          12 events.
+        </TabsPanel>
+        <TabsPanel value="timings" className="p-2 text-sm">
+          First text after 840 ms.
+        </TabsPanel>
+      </Tabs>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole("tablist", { name: "Turn" })
+    const surface = list.closest<HTMLElement>(".bg-sidebar")
+    if (!surface) throw new Error("surface missing")
+    const track = getComputedStyle(list).backgroundColor
+    await expect(track).not.toBe(getComputedStyle(surface).backgroundColor)
+    await expect(track).not.toBe("rgba(0, 0, 0, 0)")
+  },
 }
 
 export const Controlled: Story = {

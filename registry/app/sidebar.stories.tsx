@@ -207,7 +207,7 @@ export const Page: Story = {
   },
 }
 
-/* The current row gets `aria-current="page"` and the darker tint. */
+/* The current row gets `aria-current="page"`, the darker tint and semibold text, so the tint isn't the only cue. */
 export const Current: Story = {
   name: "Current item",
   render: () => <ConversationsSidebar />,
@@ -219,6 +219,8 @@ export const Current: Story = {
     await expect(getComputedStyle(current).backgroundColor).not.toBe(
       getComputedStyle(other).backgroundColor,
     )
+    await expect(getComputedStyle(current).fontWeight).toBe("600")
+    await expect(getComputedStyle(other).fontWeight).toBe("500")
   },
 }
 
@@ -362,7 +364,7 @@ export const Nav: Story = {
   play: async ({ canvas, args }) => {
     const nav = canvas.getByRole("navigation", { name: "Main" })
     await expect(nav).toHaveAttribute("data-variant", "nav")
-    await expect(nav.getBoundingClientRect().width).toBe(260)
+    await expect(nav.getBoundingClientRect().width).toBe(256)
     await expect(canvas.getByRole("link", { name: "Inbox 12" })).toBeVisible()
     await expect(canvas.getByRole("link", { name: "Home" })).toHaveAttribute(
       "aria-current",

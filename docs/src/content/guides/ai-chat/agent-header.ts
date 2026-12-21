@@ -214,6 +214,6 @@ export const guide: Guide = {
     'The title is a button described as "Double-click or press Enter to rename". Enter or F2 open the field "Conversation name" with the text selected; Enter saves and Esc cancels, both returning the focus to the title, and clicking away saves.',
     "Toggles such as the star and the panel button announce `aria-pressed`; folded, they become checkbox items of the menu.",
     'The items of ⋯ that open something, "About this agent" and "Rename conversation", wait for the menu to close, so the focus returning to ⋯ does not close what they opened.',
-    "Folded inside a `SidePanelLayout`, ⋯ receives the focus when the panel closes, since the panel button is inside the menu.",
+    "Folded inside a `SidePanelLayout`, ⋯ takes the panel button's place: the panel opened from its menu returns the focus to ⋯ when it closes.",
   ],
 }

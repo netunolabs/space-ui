@@ -159,7 +159,7 @@ export function InspectorPanel({
       <div className="flex h-12 shrink-0 items-center gap-1.5 border-b px-2.5">
         <TabsList
           aria-label="What to see of the turn"
-          className="flex-1 bg-foreground/6 data-[orientation=horizontal]:h-7.5"
+          className="flex-1 data-[orientation=horizontal]:h-7.5"
         >
           <TabsTab value="events" className="px-1.5 text-xs">
             Events

@@ -173,7 +173,7 @@ export const Ghost: Story = {
   },
   decorators: [
     (Story) => (
-      <div className="flex h-11 w-65 items-center border-b bg-sidebar px-2.5">
+      <div className="flex h-11 w-64 items-center border-b bg-sidebar px-2.5">
         <Story />
       </div>
     ),

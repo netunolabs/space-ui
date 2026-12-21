@@ -67,6 +67,8 @@
   /* The icon rail, the app's first-level menu: one step past the sidebar, with quieter icons. */
   --rail: light-dark(#ededed, #1c1c1c);
   --rail-icon: light-dark(#85878c, #7d7d7d);
+  /* Equals --rail in light, so the rail meets the page with no line: retune them together. */
+  --rail-border: light-dark(#ededed, #262626);
 
   /* Third level of text (time, key, finished work). It still passes 4.5:1 on
      the background and the sunken surface: the stories' a11y gate requires it. */
@@ -207,6 +209,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-rail: var(--rail);
   --color-rail-icon: var(--rail-icon);
+  --color-rail-border: var(--rail-border);
 
   --color-aurora: var(--aurora);
   --color-aurora-soft: var(--aurora-soft);
