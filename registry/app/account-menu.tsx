@@ -98,7 +98,7 @@ type AccountMenuTriggerProps = Omit<
   }
 
 const faceButton =
-  "shrink-0 cursor-pointer rounded-lg outline-none transition-colors select-none focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none"
+  "shrink-0 cursor-pointer rounded-lg outline-none transition-colors select-none focus-visible:ring-[3px] focus-visible:ring-ring reduced-motion:transition-none"
 
 /* The avatar's offset matches the rail it sits on, like the rail's own items. */
 const accountTriggers: Record<AccountMenuTriggerVariant, string> = {
@@ -220,14 +220,11 @@ function AccountMenuWorkspaces({
 
 type AccountMenuWorkspaceProps = Omit<
   React.ComponentProps<typeof WorkspaceChoice>,
-  "leading" | "hiddenLabel"
-> & {
-  /** In place of the initial: a logo or an avatar, sized for 16px. */
-  avatar?: React.ReactNode
-}
+  "hiddenLabel"
+>
 
-function AccountMenuWorkspace({ avatar, ...props }: AccountMenuWorkspaceProps) {
-  return <WorkspaceChoice leading={avatar} {...props} />
+function AccountMenuWorkspace(props: AccountMenuWorkspaceProps) {
+  return <WorkspaceChoice {...props} />
 }
 
 export type {

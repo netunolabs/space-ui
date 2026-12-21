@@ -97,7 +97,7 @@ type NavRailItemProps = Omit<
 
 /* Aurora at 15%, not --accent: the solid tint disappears on the rail's gray. */
 const itemClass =
-  "relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-rail-icon no-underline outline-none transition-colors select-none hover:bg-aurora/15 hover:text-icon focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-rail aria-[current=page]:bg-aurora/15 aria-[current=page]:text-icon motion-reduce:transition-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5"
+  "relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-rail-icon no-underline outline-none transition-colors select-none hover:bg-aurora/15 hover:text-icon focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-rail aria-[current=page]:bg-aurora/15 aria-[current=page]:text-icon reduced-motion:transition-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5"
 
 function NavRailItem({
   icon,

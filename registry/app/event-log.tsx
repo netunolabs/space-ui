@@ -74,7 +74,7 @@ function Cells({
       {expandable ? (
         <IconChevronRight
           aria-hidden="true"
-          className="size-3 text-faint-foreground transition-transform group-data-open/event:rotate-90 motion-reduce:transition-none"
+          className="size-3 text-faint-foreground transition-transform group-data-open/event:rotate-90 reduced-motion:transition-none"
         />
       ) : (
         <span aria-hidden="true" />
@@ -82,12 +82,12 @@ function Cells({
       <span className="text-right whitespace-nowrap text-faint-foreground tabular-nums group-hover/event:text-muted-foreground">
         {formatTime(event.at)}
       </span>
-      <span className="grid grid-cols-[fit-content(60%)_minmax(0,1fr)] gap-x-1.5">
+      <span className="grid grid-cols-[fit-content(60%)_minmax(0,1fr)] gap-x-1.5 @max-xs/event-log:grid-cols-1">
         <span
           data-slot="event-log-kind"
           title={event.kind}
           className={cn(
-            "truncate rounded-sm px-1.5 leading-[18px] font-medium",
+            "truncate rounded-sm px-1.5 leading-[18px] font-medium @max-xs/event-log:max-w-full @max-xs/event-log:justify-self-start",
             tones[event.tone ?? "neutral"],
           )}
         >
@@ -168,7 +168,10 @@ function EventLog({
   return (
     <div
       data-slot="event-log"
-      className={cn("min-w-0 font-mono text-[11px]", className)}
+      className={cn(
+        "@container/event-log min-w-0 font-mono text-[11px]",
+        className,
+      )}
       {...props}
     >
       {events.length === 0 ? (

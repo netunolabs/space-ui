@@ -6,7 +6,7 @@ export default function PropertyListCopyValues() {
   return (
     <PropertyList
       className="w-full max-w-xs"
-      copyLabel={(label) => `Copy the ${label.toLowerCase()}`}
+      getCopyLabel={(label) => `Copy the ${label.toLowerCase()}`}
       copiedLabel="Copied to the clipboard"
       items={[
         {

@@ -80,7 +80,7 @@ export const CustomLabels: Story = {
         copyText: "https://api.example.com/v1/runs",
       },
     ],
-    copyLabel: (label) => `Copy the ${label.toLowerCase()}`,
+    getCopyLabel: (label) => `Copy the ${label.toLowerCase()}`,
     copiedLabel: "Copied to the clipboard",
   },
   play: async ({ canvas }) => {
@@ -180,9 +180,13 @@ export const RepeatedLabels: Story = {
 /* With `emptyLabel`, an empty list becomes a line of faint text; without it, an empty `dl`. */
 export const Empty: Story = {
   name: "Empty",
-  args: { items: [], emptyLabel: "No details yet." },
+  args: { items: [], emptyLabel: "No details yet.", id: "turn-details" },
   play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByText("No details yet.")).toBeVisible()
+    await expect(canvas.getByText("No details yet.")).toHaveAttribute(
+      "id",
+      "turn-details",
+    )
     await expect(
       canvasElement.querySelector("[data-slot=property-list]"),
     ).toBeNull()

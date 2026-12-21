@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "sidebar-header",
       title: "In a sidebar header",
       description:
-        '`variant="ghost"` is a plain row for the 44px header of a `Sidebar`, with the role in `meta` on the right of each item.',
+        '`variant="ghost"` is a plain row for the 44px header of a `Sidebar`, with the role in `end` on the right of each item.',
     },
     {
       id: "first-workspace",
@@ -29,10 +29,10 @@ export const guide: Guide = {
       props: [
         {
           name: "items",
-          type: "{ id, label, description?, meta?, avatar?, status? }[]",
+          type: "{ id, label, description?, end?, icon?, status? }[]",
           required: true,
           description:
-            'The workspaces, in order. `description` is the trigger\'s second line, such as the plan or an address. `meta` is short text on the right of the item in the menu. `avatar` replaces the initial square with a logo sized for 16px. `status` replaces it with a dot: `"online"`, `"offline"`, `"checking"` or `"unknown"`.',
+            'The workspaces, in order. `description` is the trigger\'s second line, such as the plan or an address. `end` is short text on the right of the item in the menu. `icon` replaces the initial square with a logo sized for 16px. `status` replaces it with a dot: `"online"`, `"offline"`, `"checking"` or `"unknown"`.',
         },
         {
           name: "value",

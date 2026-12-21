@@ -147,7 +147,10 @@ function ExploreSection() {
               href: "/components/app",
               icon: <IconLayoutSidebar />,
               title: "App",
-              description: `${appCount} components for the app around the chat, ${appReady} in the registry so far.`,
+              description:
+                appReady < appCount
+                  ? `${appCount} components for the app around the chat, ${appReady} in the registry so far.`
+                  : `${appCount} components for the app around the chat, from the frame to the inspector.`,
             },
             {
               href: "/installation",

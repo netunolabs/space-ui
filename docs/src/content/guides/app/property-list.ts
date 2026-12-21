@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "copy-values",
       title: "Values worth copying",
       description:
-        "`copyText` adds a copy button next to the value. `copyLabel` names each button from the item's label, and `copiedLabel` is the name while the check shows.",
+        "`copyText` adds a copy button next to the value. `getCopyLabel` names each button from the item's label, and `copiedLabel` is the name while the check shows.",
     },
     {
       id: "empty",
@@ -35,7 +35,7 @@ export const guide: Guide = {
             "The pairs, in order. `value` is any node; `mono` sets it in the monospaced face; `copyText` adds a button that copies that text, not the rendered value. A label can repeat.",
         },
         {
-          name: "copyLabel",
+          name: "getCopyLabel",
           type: "(label: string) => string",
           default: '"Copy " + label',
           description: "The name of each copy button, from the item's label.",
@@ -51,7 +51,7 @@ export const guide: Guide = {
           name: "emptyLabel",
           type: "ReactNode",
           description:
-            "Shown in place of the list when `items` is empty. Without it, an empty list renders an empty `dl`.",
+            "Shown in a `p` in place of the list when `items` is empty; the other props go on it, and `ref` stays on the list. Without it, an empty list renders an empty `dl`.",
         },
       ],
     },

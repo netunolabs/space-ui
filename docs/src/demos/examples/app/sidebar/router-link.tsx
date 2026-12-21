@@ -46,8 +46,11 @@ export default function SidebarRouterLink() {
   const link = <AppLink go={setPath} />
 
   return (
-    <div className="flex h-80 w-full max-w-xl overflow-hidden rounded-xl bg-background ring-1 ring-border">
-      <Sidebar variant="page" className="w-56">
+    <div className="@container flex h-80 w-full max-w-xl overflow-hidden rounded-xl bg-background ring-1 ring-border">
+      <Sidebar
+        variant="page"
+        className="w-56 @max-md:w-auto @max-md:flex-1 @max-md:border-e-0"
+      >
         <SidebarHeader>
           <SidebarTitle>Settings</SidebarTitle>
         </SidebarHeader>
@@ -66,7 +69,9 @@ export default function SidebarRouterLink() {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
-      <p className="m-auto font-mono text-xs text-muted-foreground">{path}</p>
+      <p className="m-auto font-mono text-xs text-muted-foreground @max-md:hidden">
+        {path}
+      </p>
     </div>
   )
 }

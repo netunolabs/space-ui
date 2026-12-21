@@ -37,9 +37,9 @@ export default function AccountMenuWorkspaceLogos() {
               key={id}
               value={id}
               label={name}
-              meta={note}
+              end={note}
               disabled={note === "Suspended"}
-              avatar={
+              icon={
                 <PersonAvatar
                   name={name}
                   initials={1}

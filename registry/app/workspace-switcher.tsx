@@ -29,10 +29,10 @@ type WorkspaceSwitcherItem = {
   readonly label: string
   /** The trigger's second line, such as the plan or the address. */
   readonly description?: string
-  /** Short text on the right of the item in the menu, such as the role or the region. */
-  readonly meta?: string
+  /** Short text at the end of the item in the menu, such as the role or the region. */
+  readonly end?: string
   /** In place of the initial: a logo or an avatar, sized for 16px. */
-  readonly avatar?: React.ReactNode
+  readonly icon?: React.ReactNode
   /** A dot in place of the avatar, for environments and servers. */
   readonly status?: WorkspaceStatus
 }
@@ -73,7 +73,7 @@ const defaultStatusLabels: Record<WorkspaceStatus, string> = {
 }
 
 const triggerClass =
-  "flex w-full min-w-0 cursor-pointer items-center text-left outline-none transition-[background-color,box-shadow] select-none focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none"
+  "flex w-full min-w-0 cursor-pointer items-center text-left outline-none transition-[background-color,box-shadow] select-none focus-visible:ring-[3px] focus-visible:ring-ring reduced-motion:transition-none"
 
 const variantClass: Record<WorkspaceSwitcherVariant, string> = {
   control:
@@ -93,7 +93,7 @@ function Mark({ item, size }: MarkProps) {
         halo={item.status !== "unknown"}
       />
     )
-  return item.avatar ?? <WorkspaceInitial label={item.label} size={size} />
+  return item.icon ?? <WorkspaceInitial label={item.label} size={size} />
 }
 
 type CurrentProps = {
@@ -191,8 +191,8 @@ function WorkspaceSwitcher({
                 key={item.id}
                 value={item.id}
                 label={item.label}
-                meta={item.meta}
-                leading={<Mark item={item} size={16} />}
+                end={item.end}
+                icon={<Mark item={item} size={16} />}
                 hiddenLabel={item.status && labels[item.status]}
               />
             ))}

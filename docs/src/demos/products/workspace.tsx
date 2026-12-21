@@ -105,18 +105,29 @@ function ConversationsPage({
 export default function WorkspaceProduct() {
   const [section, setSection] = useState<Section>("Conversations")
   const workspace = useWorkspace()
+  const shell = useRef<HTMLDivElement>(null)
+
+  /* The button that had the focus unmounts: the current conversation takes it. */
+  function backToConversations() {
+    setSection("Conversations")
+    requestAnimationFrame(() =>
+      shell.current
+        ?.querySelector<HTMLElement>(
+          "[data-slot=app-shell-main] [aria-current=page]",
+        )
+        ?.focus(),
+    )
+  }
+
   return (
-    <AppShell>
+    <AppShell ref={shell}>
       <WorkspaceRail section={section} onSectionChange={setSection} />
       {/* The docs page has its own main; in an app, leave out `render`. */}
       <AppShellMain render={<div />} className="@container/app">
         {section === "Conversations" ? (
           <ConversationsPage workspace={workspace} />
         ) : (
-          <OtherPage
-            name={section}
-            onLeave={() => setSection("Conversations")}
-          />
+          <OtherPage name={section} onLeave={backToConversations} />
         )}
       </AppShellMain>
     </AppShell>

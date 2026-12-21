@@ -35,14 +35,14 @@ type TimingStepTimes = { readonly start: string; readonly duration: string }
 
 type TimingWaterfallProps = Omit<React.ComponentProps<"div">, "children"> & {
   lanes: readonly TimingLane[]
-  /** The end of the scale. Without it, the latest mark. */
+  /** The least end of the scale: a later mark stretches it. Without it, the latest mark. */
   total?: number
   unit?: string
   formatValue?: (value: number) => string
   totalLabel?: string
   emptyLabel?: React.ReactNode
   /** What screen readers hear for each bar. Without it, "Starts at 0 ms, lasts 120 ms". */
-  barLabel?: (mark: TimingMark, times: TimingStepTimes) => string
+  getBarLabel?: (mark: TimingMark, times: TimingStepTimes) => string
 }
 
 const tones: Record<TimingTone, string> = {
@@ -82,7 +82,7 @@ type LaneProps = {
   range: [number, number]
   format: (value: number) => string
   emptyLabel?: React.ReactNode
-  barLabel?: TimingWaterfallProps["barLabel"]
+  getBarLabel?: TimingWaterfallProps["getBarLabel"]
 }
 
 function StepRow({
@@ -134,15 +134,15 @@ function StepRow({
   )
 }
 
-function Lane({ lane, range, format, emptyLabel, barLabel }: LaneProps) {
+function Lane({ lane, range, format, emptyLabel, getBarLabel }: LaneProps) {
   const titleId = React.useId()
   const descriptionId = React.useId()
   const steps = stepsOf(lane.marks)
-  const getBarLabel =
-    barLabel &&
+  const getItemLabel =
+    getBarLabel &&
     ((item: WaterfallDataItem, times: TimingStepTimes) => {
       const step = steps.find((candidate) => candidate.value === item.value)
-      return step ? barLabel(step.mark, times) : ""
+      return step ? getBarLabel(step.mark, times) : ""
     })
   return (
     <div data-slot="timing-waterfall-lane" className={cn(line, "gap-y-1.5")}>
@@ -166,7 +166,7 @@ function Lane({ lane, range, format, emptyLabel, barLabel }: LaneProps) {
           range={range}
           value={null}
           format={format}
-          getBarLabel={getBarLabel}
+          getBarLabel={getItemLabel}
           aria-labelledby={titleId}
           aria-describedby={lane.description ? descriptionId : undefined}
           className={cn(line, "gap-y-1.5 text-xs")}
@@ -187,7 +187,7 @@ function TimingWaterfall({
   formatValue,
   totalLabel = "Total",
   emptyLabel = "No timings yet",
-  barLabel,
+  getBarLabel,
   className,
   ...props
 }: TimingWaterfallProps) {
@@ -222,7 +222,7 @@ function TimingWaterfall({
             range={range}
             format={format}
             emptyLabel={emptyLabel}
-            barLabel={barLabel}
+            getBarLabel={getBarLabel}
           />
         ))
       )}

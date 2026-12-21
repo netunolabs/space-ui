@@ -269,7 +269,7 @@ export const OddKeys: Story = {
   },
 }
 
-/* A long string wraps anywhere inside the box, at any width. */
+/* A long string wraps at its spaces, and inside a word only when the word alone is wider than the box. */
 export const LongValues: Story = {
   name: "Long values, narrow",
   args: {

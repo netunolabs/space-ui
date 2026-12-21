@@ -32,7 +32,7 @@ export default function AppShellPageMenu() {
   const current = conversations.find(({ id }) => id === currentId)
 
   return (
-    <div className="h-96 w-full max-w-2xl overflow-hidden rounded-xl ring-1 ring-border">
+    <div className="@container h-96 w-full max-w-2xl overflow-hidden rounded-xl ring-1 ring-border">
       <AppShell>
         <NavRail>
           <NavRailHeader>
@@ -56,7 +56,10 @@ export default function AppShellPageMenu() {
         </NavRail>
         {/* The docs page has its own main; in an app, leave out `render`. */}
         <AppShellMain render={<div />}>
-          <Sidebar variant="page" className="w-56">
+          <Sidebar
+            variant="page"
+            className="w-56 @max-md:w-auto @max-md:flex-1 @max-md:border-e-0"
+          >
             <SidebarHeader>
               <SidebarTitle>Conversations</SidebarTitle>
             </SidebarHeader>
@@ -75,7 +78,7 @@ export default function AppShellPageMenu() {
               ))}
             </SidebarContent>
           </Sidebar>
-          <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col @max-md:hidden">
             <div className="flex h-11 shrink-0 items-center border-b px-4 font-medium">
               <span className="truncate">{current?.title}</span>
             </div>

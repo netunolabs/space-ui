@@ -91,7 +91,7 @@ export default function SidebarMainMenu() {
           />
           <AccountMenu>
             <AccountMenuTrigger variant="row" {...person} />
-            <AccountMenuContent>
+            <AccountMenuContent side="top" align="start" sideOffset={6}>
               <AccountMenuHeader {...person} />
               <MenuSeparator />
               <MenuItem>

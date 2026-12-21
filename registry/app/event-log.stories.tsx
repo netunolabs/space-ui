@@ -208,7 +208,7 @@ export const CustomTime: Story = {
   },
 }
 
-/* The times share one column, so the kinds line up; a long kind leaves at least 40% of the rest for the summary. */
+/* The times share one column, so the kinds line up; under 20rem the summary moves under its kind. */
 export const LongNames: Story = {
   name: "Long names, narrow",
   args: {
@@ -251,6 +251,11 @@ export const LongNames: Story = {
     await expect(kind).toHaveAttribute(
       "title",
       "workspace.knowledge.reindex.completed",
+    )
+    const summary = kind.nextElementSibling
+    if (!summary) throw new Error("summary not found")
+    await expect(summary.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      kind.getBoundingClientRect().bottom,
     )
   },
 }

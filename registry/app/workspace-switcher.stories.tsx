@@ -21,15 +21,15 @@ const workspaces: WorkspaceSwitcherItem[] = [
     id: "northwind",
     label: "Northwind",
     description: "Pro plan",
-    meta: "Owner",
+    end: "Owner",
   },
   {
     id: "acme",
     label: "Acme Studio",
     description: "Team plan",
-    meta: "Member",
+    end: "Member",
   },
-  { id: "globex", label: "Globex", description: "Free plan", meta: "Guest" },
+  { id: "globex", label: "Globex", description: "Free plan", end: "Guest" },
 ]
 
 const environments: WorkspaceSwitcherItem[] = [
@@ -37,28 +37,28 @@ const environments: WorkspaceSwitcherItem[] = [
     id: "production",
     label: "Production",
     description: "api.example.com",
-    meta: "us-east",
+    end: "us-east",
     status: "online",
   },
   {
     id: "staging",
     label: "Staging",
     description: "staging.example.com",
-    meta: "eu-west",
+    end: "eu-west",
     status: "checking",
   },
   {
     id: "preview",
     label: "Preview",
     description: "preview.example.com",
-    meta: "us-west",
+    end: "us-west",
     status: "offline",
   },
   {
     id: "local",
     label: "Local",
     description: "localhost:8787",
-    meta: "local",
+    end: "local",
     status: "unknown",
   },
 ]
@@ -169,7 +169,7 @@ export const Ghost: Story = {
   name: "Ghost, in a sidebar header",
   args: {
     variant: "ghost",
-    items: workspaces.map(({ id, label, meta }) => ({ id, label, meta })),
+    items: workspaces.map(({ id, label, end }) => ({ id, label, end })),
   },
   decorators: [
     (Story) => (
@@ -261,7 +261,7 @@ export const CustomAvatars: Story = {
       {
         id: "northwind",
         label: "Northwind",
-        avatar: (
+        icon: (
           <PersonAvatar
             name="Northwind"
             initials={1}
@@ -274,7 +274,7 @@ export const CustomAvatars: Story = {
       {
         id: "acme",
         label: "Acme Studio",
-        avatar: (
+        icon: (
           <PersonAvatar
             name="Acme Studio"
             shape="square"
@@ -342,9 +342,9 @@ export const LongNames: Story = {
         id: "northwind",
         label: "Northwind Trading Company International",
         description: "Enterprise plan with priority support and audit logs",
-        meta: "Owner",
+        end: "Owner",
       },
-      { id: "acme", label: "Acme Studio of Design and Motion", meta: "Member" },
+      { id: "acme", label: "Acme Studio of Design and Motion", end: "Member" },
     ],
   },
   decorators: [

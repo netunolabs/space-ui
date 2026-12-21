@@ -28,7 +28,7 @@ const blocks: Block[] = [
     eyebrow: "Components",
     title: "Every component, live",
     description:
-      "The general kit and the AI Chat kit, each component with a live demo, the code to copy and its API.",
+      "The general, AI Chat and App kits, each component with a live demo, the code to copy and its API.",
     primary: { label: "View components", href: "/components" },
     secondary: { label: "AI Chat", href: "/components/ai-chat" },
     painting: paintingNamed("calm-sea"),

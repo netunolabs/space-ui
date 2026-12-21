@@ -37,16 +37,17 @@ type WorkspaceChoiceProps = Omit<
 > & {
   label: string
   /** Before the label, in a 16px slot. Without it, the label's initial in a square. */
-  leading?: React.ReactNode
-  meta?: React.ReactNode
+  icon?: React.ReactNode
+  /** Short text at the end of the row, such as the role. */
+  end?: React.ReactNode
   /** Read after the label by screen readers only, such as the status a dot shows. */
   hiddenLabel?: string
 }
 
 function WorkspaceChoice({
   label,
-  leading,
-  meta,
+  icon,
+  end,
   hiddenLabel,
   closeOnSelect = true,
   className,
@@ -60,15 +61,15 @@ function WorkspaceChoice({
       {...props}
     >
       <span className="grid size-4 shrink-0 place-items-center">
-        {leading ?? <WorkspaceInitial label={label} />}
+        {icon ?? <WorkspaceInitial label={label} />}
       </span>
       <span className="min-w-0 flex-1 truncate">
         {label}
         {hiddenLabel && <span className="sr-only">, {hiddenLabel}</span>}
       </span>
-      {meta !== undefined && (
+      {end !== undefined && (
         <span className="shrink-0 text-[11.5px] leading-4 font-normal text-muted-foreground">
-          {meta}
+          {end}
         </span>
       )}
       <span className="grid size-4 shrink-0 place-items-center">

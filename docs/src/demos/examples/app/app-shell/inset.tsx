@@ -17,9 +17,9 @@ import {
 
 export default function AppShellInset() {
   return (
-    <div className="h-80 w-full max-w-xl overflow-hidden rounded-xl ring-1 ring-border">
+    <div className="@container h-80 w-full max-w-xl overflow-hidden rounded-xl ring-1 ring-border">
       <AppShell variant="inset" className="bg-sidebar">
-        <Sidebar aria-label="Main" className="w-48">
+        <Sidebar aria-label="Main" className="w-48 @max-md:w-36">
           <SidebarHeader>
             <SidebarTitle>Northwind</SidebarTitle>
           </SidebarHeader>
@@ -48,7 +48,7 @@ export default function AppShellInset() {
         </Sidebar>
         {/* The docs page has its own main; in an app, leave out `render`. */}
         <AppShellMain render={<div />}>
-          <section className="flex-1 overflow-y-auto p-6">
+          <section className="flex-1 overflow-y-auto p-6 @max-md:p-4">
             <h2 className="text-base font-medium">Good morning, Maya</h2>
             <p className="mt-1 text-muted-foreground">
               Three conversations are waiting for your reply.

@@ -19,7 +19,7 @@ import {
   AccountMenuWorkspaces,
 } from "./account-menu"
 
-type Workspace = { id: string; label: string; meta?: string }
+type Workspace = { id: string; label: string; end?: string }
 
 const workspaces: Workspace[] = [
   { id: "northwind", label: "Northwind" },
@@ -83,7 +83,7 @@ function Account({
                 key={item.id}
                 value={item.id}
                 label={item.label}
-                meta={item.meta}
+                end={item.end}
               />
             ))}
           </AccountMenuWorkspaces>
@@ -350,9 +350,9 @@ export const LongNames: Story = {
           {
             id: "northwind",
             label: "Northwind Trading Company International",
-            meta: "Owner",
+            end: "Owner",
           },
-          { id: "acme", label: "Acme Studio", meta: "Member" },
+          { id: "acme", label: "Acme Studio", end: "Member" },
         ]}
       />
     </div>

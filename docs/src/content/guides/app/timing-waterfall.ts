@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "job-steps",
       title: "The steps of a job",
       description:
-        "One lane is enough for a job. `at` can be in any unit: here it is in seconds, and `formatValue` writes it. `barLabel` is the sentence that a screen reader hears for each bar.",
+        "One lane is enough for a job. `at` can be in any unit: here it is in seconds, and `formatValue` writes it. `getBarLabel` is the sentence that a screen reader hears for each bar.",
     },
     {
       id: "missing-lane",
@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "failed-request",
       title: "A request that failed",
       description:
-        "`tone` colors each bar: here the retry is a warning and the timeout is the danger one. A `PropertyList` below gives the error.",
+        "`tone` colors each bar: here the retry is `warning` and the timeout is `danger`. A `PropertyList` below gives the error.",
     },
   ],
   api: [
@@ -38,7 +38,7 @@ export const guide: Guide = {
           name: "total",
           type: "number",
           description:
-            "The end of the scale, also written on a last line. Without it, the scale ends at the latest mark and there is no last line.",
+            "The least end of the scale, written on a last line: a mark after it stretches the scale, and the line still shows `total`. Without it, the scale ends at the latest mark and there is no last line.",
         },
         {
           name: "totalLabel",
@@ -67,7 +67,7 @@ export const guide: Guide = {
             "Shown when there are no lanes, and in a lane with no marks and no `emptyLabel` of its own.",
         },
         {
-          name: "barLabel",
+          name: "getBarLabel",
           type: "(mark, { start, duration }) => string",
           default: '"Starts at 0 ms, lasts 42 ms"',
           description:
@@ -141,13 +141,17 @@ export const guide: Guide = {
           name: "tone",
           type: "TimingTone",
           default: '"info"',
-          description: "The color of the bar.",
+          description:
+            "The color of the bar. The default is `info`, because a gray bar barely shows on its gray track.",
           values: [
-            { name: "neutral", description: "Waiting, or closing up." },
+            {
+              name: "neutral",
+              description: "A step that waits, such as a queue.",
+            },
             { name: "info", description: "A normal step." },
             {
               name: "success",
-              description: "A step worth finding, such as the first text.",
+              description: "A milestone, such as the first text received.",
             },
             { name: "warning", description: "A retry or a slow step." },
             { name: "danger", description: "The step that failed." },

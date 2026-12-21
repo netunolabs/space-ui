@@ -11,9 +11,9 @@ import { WorkspaceSwitcher } from "@/components/ui/app/workspace-switcher"
 import { MenuItem } from "@/components/ui/menu"
 
 const teams = [
-  { id: "acme", label: "Acme Studio", meta: "Admin" },
-  { id: "initech", label: "Initech", meta: "Member" },
-  { id: "umbrella", label: "Umbrella Labs", meta: "Guest" },
+  { id: "acme", label: "Acme Studio", end: "Admin" },
+  { id: "initech", label: "Initech", end: "Member" },
+  { id: "umbrella", label: "Umbrella Labs", end: "Guest" },
 ]
 
 export default function WorkspaceSwitcherSidebarHeader() {

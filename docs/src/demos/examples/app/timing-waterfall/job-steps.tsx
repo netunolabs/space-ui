@@ -9,7 +9,7 @@ export default function TimingWaterfallJobSteps() {
       total={96.5}
       totalLabel="Deploy"
       formatValue={formatSeconds}
-      barLabel={(mark, { duration }) => `${mark.label} took ${duration}`}
+      getBarLabel={(mark, { duration }) => `${mark.label} took ${duration}`}
       lanes={[
         {
           id: "deploy",

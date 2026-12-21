@@ -137,7 +137,7 @@ function withChanges(
 function Primitive({ value }: { value: unknown }) {
   if (typeof value === "string")
     return (
-      <span className="break-all text-status-success-text">
+      <span className="[overflow-wrap:anywhere] text-status-success-text">
         {JSON.stringify(value)}
       </span>
     )
@@ -234,7 +234,7 @@ function JsonRows({ item, depth, last, opened }: JsonRowsProps) {
       >
         <TreeItemLabel className={row}>
           {children && (
-            <TreeItemIndicator className="absolute top-0.5 -ml-4 inline-flex size-4 cursor-pointer items-center justify-center rounded-sm text-faint-foreground transition-transform hover:text-foreground data-expanded:rotate-90 motion-reduce:transition-none">
+            <TreeItemIndicator className="absolute top-0.5 -ml-4 inline-flex size-4 cursor-pointer items-center justify-center rounded-sm text-faint-foreground transition-transform hover:text-foreground data-expanded:rotate-90 reduced-motion:transition-none">
               <IconChevronRight aria-hidden="true" className="size-3" />
             </TreeItemIndicator>
           )}

@@ -31,7 +31,7 @@ export const guide: Guide = {
     {
       component: "EventLog",
       description:
-        "An `ol` with one row per event: its time, its kind and a summary in a single line. A row with a `detail` is a button that opens a `JsonView`.",
+        "An `ol` with one row per event: its time, its kind and a summary in a single line, or the summary under the kind when the log is under 20rem wide. A row with a `detail` is a button that opens a `JsonView`.",
       props: [
         {
           name: "events",
@@ -55,7 +55,7 @@ export const guide: Guide = {
         {
           name: "formatTime",
           type: "(at: number) => string",
-          default: '"+" + at + " ms"',
+          default: '"+" + Math.round(at) + " ms"',
           description:
             "Writes each event's time. Define it outside the component: a new function on each render makes every row render again.",
         },
@@ -111,11 +111,12 @@ export const guide: Guide = {
           name: "tone",
           type: "EventLogTone",
           default: '"neutral"',
-          description: "The color of the kind.",
+          description:
+            "The color of the kind. The default is `neutral`, because most events in a log only carry content.",
           values: [
             {
               name: "neutral",
-              description: "The many events that only carry content.",
+              description: "An event that only carries content.",
             },
             { name: "info", description: "Something started or connected." },
             { name: "success", description: "It finished well." },

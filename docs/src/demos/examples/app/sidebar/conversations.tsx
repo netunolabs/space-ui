@@ -118,8 +118,11 @@ export default function SidebarConversations() {
       ))
 
   return (
-    <div className="flex h-[400px] w-full max-w-xl overflow-hidden rounded-xl bg-background ring-1 ring-border">
-      <Sidebar variant="page">
+    <div className="@container flex h-[400px] w-full max-w-xl overflow-hidden rounded-xl bg-background ring-1 ring-border">
+      <Sidebar
+        variant="page"
+        className="@max-md:w-auto @max-md:flex-1 @max-md:border-e-0"
+      >
         <SidebarHeader>
           <SidebarTitle>Conversations</SidebarTitle>
         </SidebarHeader>
@@ -143,7 +146,10 @@ export default function SidebarConversations() {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
-      <p role="status" className="m-auto px-4 text-xs text-muted-foreground">
+      <p
+        role="status"
+        className="m-auto px-4 text-xs text-muted-foreground @max-md:sr-only"
+      >
         {status}
       </p>
     </div>

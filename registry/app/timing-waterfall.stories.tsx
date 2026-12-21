@@ -153,7 +153,7 @@ export const CustomFormat: Story = {
   args: {
     total: 96.5,
     formatValue: inSeconds,
-    barLabel: (mark, { duration }) => `${mark.label} took ${duration}`,
+    getBarLabel: (mark, { duration }) => `${mark.label} took ${duration}`,
     lanes: [
       {
         id: "deploy",

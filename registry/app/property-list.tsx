@@ -14,23 +14,26 @@ type PropertyListItem = {
   readonly copyText?: string
 }
 
-type PropertyListProps = Omit<React.ComponentProps<"dl">, "children"> & {
+/* On HTMLElement: the props go on the `dl`, or on the `p` that takes its place while empty. */
+type PropertyListProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
+  ref?: React.Ref<HTMLDListElement>
   items: readonly PropertyListItem[]
   /** The name of each copy button, from the item's label. */
-  copyLabel?: (label: string) => string
+  getCopyLabel?: (label: string) => string
   copiedLabel?: string
   /** Shown in place of the list when `items` is empty. */
   emptyLabel?: React.ReactNode
 }
 
-const copyLabelOf = (label: string) => `Copy ${label}`
+const defaultCopyLabel = (label: string) => `Copy ${label}`
 
 function PropertyList({
   items,
-  copyLabel = copyLabelOf,
+  getCopyLabel = defaultCopyLabel,
   copiedLabel = "Copied",
   emptyLabel,
   className,
+  ref,
   ...props
 }: PropertyListProps) {
   if (items.length === 0 && emptyLabel !== undefined) {
@@ -38,6 +41,7 @@ function PropertyList({
       <p
         data-slot="property-list-empty"
         className={cn("text-xs text-faint-foreground", className)}
+        {...props}
       >
         {emptyLabel}
       </p>
@@ -45,6 +49,7 @@ function PropertyList({
   }
   return (
     <dl
+      ref={ref}
       data-slot="property-list"
       className={cn(
         "grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1.5 text-xs",
@@ -65,7 +70,7 @@ function PropertyList({
             {item.copyText !== undefined && (
               <CopyAction
                 text={item.copyText}
-                label={copyLabel(item.label)}
+                label={getCopyLabel(item.label)}
                 copiedLabel={copiedLabel}
                 size="xs"
                 side="left"

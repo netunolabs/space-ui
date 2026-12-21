@@ -18,7 +18,7 @@ export const guide: Guide = {
       id: "workspace-logos",
       title: "Workspaces with logos and roles",
       description:
-        "`avatar` replaces the initial with a logo, `meta` puts the role on the right and `disabled` keeps a suspended workspace in the list without letting it be picked. `label` renames the group.",
+        "`icon` replaces the initial with a logo, `end` puts the role on the right and `disabled` keeps a suspended workspace in the list without letting it be picked. `label` renames the group.",
     },
   ],
   api: [
@@ -200,13 +200,13 @@ export const guide: Guide = {
             "The name; its first letter fills the square, and typing it jumps to the item.",
         },
         {
-          name: "avatar",
+          name: "icon",
           type: "ReactNode",
           description:
             "In place of the initial: a logo or a colored `PersonAvatar`, sized for 16px.",
         },
         {
-          name: "meta",
+          name: "end",
           type: "ReactNode",
           description: "Short text on the right, such as the role.",
         },
