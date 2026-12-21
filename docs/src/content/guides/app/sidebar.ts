@@ -31,7 +31,7 @@ export const guide: Guide = {
     {
       component: "Sidebar",
       description:
-        "The column with the menu, a `<nav>` in both variants. It fills the height of its parent and keeps its width; `className` changes it, such as `w-full` on a phone.",
+        "The column with the menu, a `<nav>` 256px wide in both variants. It fills the height of its parent and keeps its width; `className` changes it, such as `w-full` on a phone.",
       props: [
         {
           name: "variant",
@@ -42,12 +42,12 @@ export const guide: Guide = {
             {
               name: "nav",
               description:
-                "The app's main menu: 260px on the `--sidebar` gray, with a workspace in the header and the account in the footer.",
+                "The app's main menu, on the `--sidebar` gray, with a workspace in the header and the account in the footer.",
             },
             {
               name: "page",
               description:
-                "A page's own list, such as the conversations: 256px on the page background, with a title in the header.",
+                "A page's own list, such as the conversations, on the page background, with a title in the header.",
             },
           ],
         },
@@ -168,7 +168,7 @@ export const guide: Guide = {
           type: "boolean",
           default: "false",
           description:
-            'The page that is open: `aria-current="page"` and a darker tint.',
+            'The page that is open: `aria-current="page"`, a darker tint and semibold text.',
         },
         {
           name: "unread",
@@ -226,7 +226,7 @@ export const guide: Guide = {
   accessibility: [
     "Both variants are a navigation landmark, so an app with a rail and a page list has two: each takes its name from the `SidebarTitle`, or from `aria-label` when there is no title.",
     'Each group is a `role="group"` named by its label, with a list inside: screen readers announce the group and how many rows it has.',
-    'The current row has `aria-current="page"`, and the tint marks it for sighted users too.',
+    'The current row has `aria-current="page"`. For sighted users, semibold text marks it along with the tint, so color is not the only cue.',
     'The unread dot is only color: `unreadLabel` is read after the name, such as "Design review, 3 unread". A count in `end` is read too.',
     "A collapsible group's label is a button with `aria-expanded`. Closed, its rows leave the page, so Tab skips them.",
     "The shortcut's `Kbd` is hidden from screen readers, and the row announces the keys through `aria-keyshortcuts`.",

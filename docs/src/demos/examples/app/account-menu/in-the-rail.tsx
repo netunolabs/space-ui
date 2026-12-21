@@ -33,7 +33,7 @@ export default function AccountMenuInTheRail() {
   const [teamId, setTeamId] = useState("acme")
 
   return (
-    <NavRail className="h-80 overflow-hidden rounded-xl border pt-3">
+    <NavRail className="h-80 overflow-hidden rounded-xl border border-border pt-3">
       <NavRailContent>
         <NavRailItem icon={<IconHome />} label="Home" current />
         <NavRailItem icon={<IconFolder />} label="Files" />

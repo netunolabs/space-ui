@@ -187,6 +187,19 @@ export const Default: Story = {
   },
 }
 
+/* The edge is --rail-border: the rail's own gray in light, so no line shows against the page, and a line in dark. */
+export const Edge: Story = {
+  name: "Edge against the page",
+  render: () => <Rail />,
+  play: async ({ canvasElement, globals }) => {
+    const nav = railOf(canvasElement)
+    const style = getComputedStyle(nav)
+    await expect(style.borderInlineEndWidth).toBe("1px")
+    const line = style.borderInlineEndColor !== style.backgroundColor
+    await expect(line).toBe(globals.theme === "dark")
+  },
+}
+
 /* The current item and the hovered one share the tint; the icon goes from --rail-icon to --icon. */
 export const Current: Story = {
   name: "Current item",
@@ -250,7 +263,7 @@ export const Keyboard: Story = {
   },
 }
 
-/* The dot is only color: `badgeLabel` goes into the name, "New activity" by default. */
+/* Gray like a sidebar row's unread dot, and only color: `badgeLabel` goes into the name, "New activity" by default. */
 export const Badge: Story = {
   name: "Badge",
   render: () => (
@@ -289,6 +302,7 @@ export const Badge: Story = {
     const dot = conversations.querySelector("[data-slot=status-dot]")
     if (!dot) throw new Error("badge not found")
     await expect(dot).toHaveAttribute("aria-hidden", "true")
+    await expect(dot).toHaveAttribute("data-tone", "neutral")
     await expect(box(dot).right).toBeLessThanOrEqual(box(conversations).right)
     await expect(box(dot).top).toBeGreaterThanOrEqual(box(conversations).top)
     await expect(

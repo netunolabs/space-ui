@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "badges",
       title: "Something new in a section",
       description:
-        "`badge` puts a dot in the item's corner, and `badgeLabel` says what it means to a screen reader, such as the unread count. Opening the section clears it here.",
+        "`badge` puts a gray dot in the item's corner, the same gray as a sidebar row's `unread` dot, and `badgeLabel` says what it means to a screen reader, such as the unread count. Opening the section clears it here.",
     },
     {
       id: "shortcuts",
@@ -31,7 +31,7 @@ export const guide: Guide = {
     {
       component: "NavRail",
       description:
-        "The `nav` on the left edge: 52px wide, the rail's gray with a border on the right, and the full height of its parent. It keeps its width when the page beside it shrinks.",
+        "The `nav` on the left edge: 52px wide, on the rail's gray, and the full height of its parent. It keeps its width when the page beside it shrinks. Its right edge is `--rail-border`: no line in light, a faint one in dark.",
       props: [
         {
           name: "aria-label",
@@ -102,7 +102,7 @@ export const guide: Guide = {
           type: "boolean",
           default: "false",
           description:
-            "A dot in the top right corner, for something new in the section.",
+            "A gray dot in the top right corner, for something new in the section, like the unread dot of a sidebar row.",
         },
         {
           name: "badgeLabel",

@@ -128,7 +128,7 @@ export default function InspectorProduct() {
         <Drawer side="left" open={menuOpen} onOpenChange={setMenuOpen}>
           <DrawerContent
             aria-label="Menu"
-            className="p-0 data-[side=left]:w-65"
+            className="p-0 data-[side=left]:w-64"
           >
             {sidebar("w-full border-e-0")}
           </DrawerContent>

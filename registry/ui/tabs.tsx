@@ -35,7 +35,7 @@ function TabsList({
   return (
     <TabsListPrimitive
       className={partClass(
-        "relative isolate inline-flex w-fit items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground data-[orientation=horizontal]:h-9 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+        "relative isolate inline-flex w-fit items-center justify-center rounded-lg bg-foreground/4 p-[3px] text-muted-foreground data-[orientation=horizontal]:h-9 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
         className,
       )}
       {...props}

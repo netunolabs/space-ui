@@ -227,10 +227,11 @@ const settled = async (element: Element | null, expected: number) => {
   await waitFor(() => expect(width(element)).toBe(expected))
 }
 
+const postOpen = () =>
+  screen.getByRole("button", { name: "Open the post in the panel" })
+
 async function openFromPost() {
-  await userEvent.click(
-    screen.getByRole("button", { name: "Open the post in the panel" }),
-  )
+  await userEvent.click(postOpen())
 }
 
 const meta = {
@@ -442,7 +443,7 @@ export const MobileDrawer: Story = {
   },
 }
 
-/* With nothing open, the panel shows only the title, the X and a dashed empty state; without tabs, opening focuses the X. */
+/* With nothing open, the panel shows only the title, the X and a dashed empty state; opened from the card, it focuses the X and Esc returns to the card. */
 export const Empty: Story = {
   name: "Empty",
   render: () => <Frame width={720} height={300} defaultOpen items={[]} />,
@@ -458,7 +459,7 @@ export const Empty: Story = {
     await expect(close()).toHaveAttribute("data-slot", "icon-action")
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(aside()).toBeNull())
-    await expect(toggle()).toHaveFocus()
+    await expect(postOpen()).toHaveFocus()
     await userEvent.click(toggle())
     await waitFor(() => expect(aside()).toBeVisible())
     await settled(aside(), 360)
@@ -637,6 +638,137 @@ export const ToggleWithRef: Story = {
     await waitFor(() => expect(aside()).toBeNull())
     await expect(toggle()).toHaveFocus()
     toggle().blur()
+  },
+}
+
+/* Opens with show() and leaves the page once the panel is open, as a card can when the conversation changes. */
+function OpenOnce() {
+  const { open, show } = useSidePanel()
+  const [clicked, setClicked] = React.useState(false)
+  const [gone, setGone] = React.useState(false)
+  React.useEffect(() => {
+    if (open && clicked) setGone(true)
+  }, [open, clicked])
+  if (gone) return null
+  return (
+    <Button
+      variant="raised"
+      onClick={() => {
+        setClicked(true)
+        show()
+      }}
+    >
+      Open once
+    </Button>
+  )
+}
+
+function OpenerDrawer() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <div className="flex h-[300px] w-[720px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
+      <SidePanelLayout
+        presentation="drawer"
+        open={open}
+        onOpenChange={setOpen}
+        panel={<SidePanel items={[]} />}
+      >
+        <div className="flex h-12 items-center justify-end border-b px-3">
+          <SidePanelToggle />
+        </div>
+        <div className="flex gap-2 p-3">
+          <Button variant="raised" onClick={() => setOpen(true)}>
+            Inspect the turn
+          </Button>
+          <OpenOnce />
+        </div>
+      </SidePanelLayout>
+    </div>
+  )
+}
+
+const drawerClosed = () =>
+  waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+
+/* Closing returns the focus to what opened the panel, also when the app opens it through `open`; once that is gone, to the toggle. */
+export const FocusReturnsToOpener: Story = {
+  name: "Closing returns the focus to what opened it",
+  render: () => <OpenerDrawer />,
+  play: async () => {
+    const inspect = () =>
+      screen.getByRole("button", { name: "Inspect the turn" })
+    await userEvent.click(inspect())
+    const sheet = await screen.findByRole("dialog", { name: "Side panel" })
+    await waitFor(() =>
+      expect(sheet.contains(document.activeElement)).toBe(true),
+    )
+    await userEvent.keyboard("{Escape}")
+    await drawerClosed()
+    await waitFor(() => expect(inspect()).toHaveFocus())
+    await userEvent.click(inspect())
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Close panel" }),
+    )
+    await drawerClosed()
+    await waitFor(() => expect(inspect()).toHaveFocus())
+    await userEvent.click(screen.getByRole("button", { name: "Open once" }))
+    await screen.findByRole("dialog", { name: "Side panel" })
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Open once" })).toBeNull(),
+    )
+    await userEvent.keyboard("{Escape}")
+    await drawerClosed()
+    await waitFor(() => expect(toggle()).toHaveFocus())
+    toggle().blur()
+  },
+}
+
+const logItems: SidePanelItem[] = [
+  {
+    value: "log",
+    label: "Run log",
+    content: (
+      <pre className="bg-surface-recessed px-4 py-3 font-mono text-xs leading-5">
+        {
+          "12:01 Read the 3 latest posts\n12:02 Drafted the caption\n12:02 Checked the link in bio"
+        }
+      </pre>
+    ),
+  },
+]
+
+/* `p-0` lets a log run edge to edge; the focus ring is an outline drawn inside, over the log's background, where the panel's edges can't clip it. */
+export const ContentPadding: Story = {
+  name: "Content padding and focus ring",
+  render: () => (
+    <div className="flex h-[300px] w-[720px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-background text-sm ring-1 ring-border">
+      <SidePanelLayout
+        presentation="inline"
+        defaultOpen
+        panel={<SidePanel items={logItems} contentClassName="p-0" />}
+      >
+        <div className="flex h-12 items-center justify-end border-b px-3">
+          <SidePanelToggle />
+        </div>
+      </SidePanelLayout>
+    </div>
+  ),
+  play: async () => {
+    const panel = screen.getByRole("tabpanel", { name: "Run log" })
+    await expect(getComputedStyle(panel).padding).toBe("0px")
+    await expect(getComputedStyle(panel).rowGap).toBe("12px")
+    const log = panel.querySelector("pre") as HTMLElement
+    await expect(log.getBoundingClientRect().top).toBe(
+      panel.getBoundingClientRect().top,
+    )
+    closeButton().focus()
+    await userEvent.tab()
+    await expect(panel).toHaveFocus()
+    const ring = getComputedStyle(panel)
+    await expect(ring.outlineStyle).toBe("solid")
+    await expect(ring.outlineWidth).toBe("2px")
+    await expect(ring.outlineOffset).toBe("-2px")
+    panel.blur()
   },
 }
 

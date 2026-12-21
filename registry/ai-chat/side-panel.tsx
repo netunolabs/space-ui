@@ -15,7 +15,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
 
 import { useControllableState, useMediaQuery, useMergedRef } from "./chat-hooks"
 import { IconAction, type IconActionProps } from "./icon-action"
-import { useInMotion, useWidth } from "./side-panel.hooks"
+import { useFocusReturn, useInMotion, useWidth } from "./side-panel.hooks"
 
 type SidePanelPresentation = "auto" | "inline" | "drawer"
 
@@ -24,7 +24,7 @@ type SidePanelContextValue = {
   setOpen: (open: boolean) => void
   /** Opens and moves the focus to the selected tab: what an "Open" in the middle of the conversation uses. */
   show: () => void
-  /** Closes the panel and returns the focus to the button at the top. */
+  /** Closes the panel and returns the focus to what opened it, or to the toggle once that is gone. */
   close: () => void
   /** The panel's id while it is in the DOM, for the `aria-controls` of whatever opens it. */
   panelId?: string
@@ -237,6 +237,11 @@ function SidePanelLayout({
   const toggleRef = React.useRef<HTMLButtonElement>(null)
   const panelRef = React.useRef<HTMLElement>(null)
   const focusPanel = useFocusOnOpen(panelRef, shown && !drawer)
+  const { remember, returnTarget, returnFocus } = useFocusReturn(
+    shown,
+    panelId,
+    toggleRef,
+  )
   const context = React.useMemo(
     () => ({
       open: shown,
@@ -244,15 +249,16 @@ function SidePanelLayout({
       toggleRef,
       panelId: drawer && !shown ? undefined : panelId,
       show: () => {
+        if (shown) remember()
         if (!drawer) focusPanel()
         setOpen(true)
       },
       close: () => {
         setOpen(false)
-        toggleRef.current?.focus()
+        returnFocus()
       },
     }),
-    [shown, setOpen, drawer, panelId, focusPanel],
+    [shown, setOpen, drawer, panelId, focusPanel, remember, returnFocus],
   )
   return (
     <SidePanelContext.Provider value={context}>
@@ -280,7 +286,7 @@ function SidePanelLayout({
               id={panelId}
               aria-label="Side panel"
               render={<div data-slot="side-panel" />}
-              finalFocus={() => toggleRef.current}
+              finalFocus={returnTarget}
               className="gap-0 bg-sidebar p-0 text-sm data-[side=right]:w-[min(85vw,420px)]"
             >
               {panel}
@@ -308,6 +314,8 @@ type SidePanelProps = {
   title?: string
   emptyLabel?: string
   className?: string
+  /** Merged over the 16px padding and 12px gap around each item's `content`. */
+  contentClassName?: string
 }
 
 const NO_ITEMS: SidePanelItem[] = []
@@ -337,6 +345,7 @@ function SidePanel({
   title = "Side panel",
   emptyLabel = "Nothing open here",
   className,
+  contentClassName,
 }: SidePanelProps) {
   if (items.length === 0)
     return (
@@ -383,7 +392,10 @@ function SidePanel({
         <TabsPanel
           key={item.value}
           value={item.value}
-          className="grid min-h-0 flex-1 content-start gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:thin]"
+          className={cn(
+            "grid min-h-0 flex-1 content-start gap-3 overflow-y-auto rounded-none p-4 [scrollbar-width:thin] outline-ring focus-visible:ring-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2",
+            contentClassName,
+          )}
         >
           {item.content}
         </TabsPanel>
@@ -397,7 +409,7 @@ type SidePanelToggleProps = Omit<
   "label" | "icon" | "pressed" | "onPressedChange"
 > & { label?: string }
 
-/* The button at the top of the conversation: opens and closes, and gets the focus when the panel closes. */
+/* The button at the top of the conversation: opens and closes, and is where the focus falls back to when the panel closes. */
 function SidePanelToggle({
   label = "Side panel",
   ref,

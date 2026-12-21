@@ -95,7 +95,7 @@ export const guide: Guide = {
     {
       component: "TabsList",
       description:
-        "The row of tabs on a muted track, with the indicator that slides under the selected tab. Children as a function drop the indicator, so you can render `TabsIndicator` yourself.",
+        "The row of tabs on a faint track, a tint of the text that shows on the page and on a gray such as a sidebar, with the indicator that slides under the selected tab. Children as a function drop the indicator, so you can render `TabsIndicator` yourself.",
       props: [],
     },
     {
