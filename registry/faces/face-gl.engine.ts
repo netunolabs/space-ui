@@ -60,28 +60,41 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   if (!shader) return null
   gl.shaderSource(shader, source)
   gl.compileShader(shader)
-  return shader
+  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader
+  console.warn("face-gl:", gl.getShaderInfoLog(shader))
+  gl.deleteShader(shader)
+  return null
 }
 
-function link(gl: WebGL2RenderingContext, fragment: string): Program | null {
-  const program: WebGLProgram | null = gl.createProgram()
-  const vertex = compile(gl, gl.VERTEX_SHADER, GL_VERTEX)
-  const pixel = compile(gl, gl.FRAGMENT_SHADER, GL_COMMON + fragment)
-  if (!program || !vertex || !pixel) return null
+function attachAndLink(
+  gl: WebGL2RenderingContext,
+  program: WebGLProgram,
+  vertex: WebGLShader,
+  pixel: WebGLShader,
+) {
   gl.attachShader(program, vertex)
   gl.attachShader(program, pixel)
   gl.bindAttribLocation(program, 0, "a")
   gl.linkProgram(program)
-  const linked = gl.getProgramParameter(program, gl.LINK_STATUS)
-  if (!linked)
-    console.warn(
-      "face-gl:",
-      gl.getShaderInfoLog(pixel) || gl.getProgramInfoLog(program),
-    )
-  gl.deleteShader(vertex)
-  gl.deleteShader(pixel)
-  if (!linked) {
-    gl.deleteProgram(program)
+  const linked = gl.getProgramParameter(program, gl.LINK_STATUS) === true
+  if (!linked) console.warn("face-gl:", gl.getProgramInfoLog(program))
+  return linked
+}
+
+/* The shaders go once the program is linked; on any failure, whatever was created goes too. */
+function link(gl: WebGL2RenderingContext, fragment: string): Program | null {
+  const program: WebGLProgram | null = gl.createProgram()
+  const vertex = compile(gl, gl.VERTEX_SHADER, GL_VERTEX)
+  const pixel = compile(gl, gl.FRAGMENT_SHADER, GL_COMMON + fragment)
+  const linked =
+    !!program &&
+    !!vertex &&
+    !!pixel &&
+    attachAndLink(gl, program, vertex, pixel)
+  if (vertex) gl.deleteShader(vertex)
+  if (pixel) gl.deleteShader(pixel)
+  if (!program || !linked) {
+    if (program) gl.deleteProgram(program)
     return null
   }
   const uniforms = new Map<string, Uniform>()
