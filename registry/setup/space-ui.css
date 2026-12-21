@@ -18,6 +18,18 @@
   --saturn: #ac8137;
   --nebula: #7861a0;
   --tide: #2a787d;
+  --graphite: #3f444c;
+
+  /* Faces: the skin, hair and the two warm shirts of the people pattern. */
+  --face-skin-1: #ffffff;
+  --face-skin-2: #f4dcc8;
+  --face-skin-3: #dcad86;
+  --face-skin-4: #a8714a;
+  --face-skin-5: #6d4630;
+  --face-hair: #141414;
+  --face-hair-grey: #8a8a8a;
+  --face-sun: #e8c547;
+  --face-coral: #e07b5f;
 
   --background: light-dark(var(--white), var(--black));
   --foreground: light-dark(var(--black), #f5f5f5);
@@ -220,6 +232,7 @@
   --color-saturn: var(--saturn);
   --color-nebula: var(--nebula);
   --color-tide: var(--tide);
+  --color-graphite: var(--graphite);
 
   --color-faint-foreground: var(--faint-foreground);
   --color-icon: var(--icon);

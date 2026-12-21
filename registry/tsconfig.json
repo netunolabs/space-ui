@@ -16,6 +16,7 @@
     "paths": {
       "@/components/ui/ai-chat/*": ["./ai-chat/*"],
       "@/components/ui/app/*": ["./app/*"],
+      "@/components/ui/faces/*": ["./faces/*"],
       "@/components/ui/*": ["./ui/*"],
       "@/lib/*": ["./lib/*"]
     },
@@ -25,6 +26,7 @@
     "ui",
     "ai-chat",
     "app",
+    "faces",
     "lib",
     "setup",
     ".storybook",

@@ -13,6 +13,7 @@ export default defineMain({
     "../ui/**/*.stories.@(ts|tsx)",
     "../ai-chat/**/*.stories.@(ts|tsx)",
     "../app/**/*.stories.@(ts|tsx)",
+    "../faces/**/*.stories.@(ts|tsx)",
   ],
   addons: [
     "@storybook/addon-docs",

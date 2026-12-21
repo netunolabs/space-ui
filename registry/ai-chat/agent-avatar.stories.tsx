@@ -151,3 +151,77 @@ export const InRow: Story = {
     await expect(avatar).toHaveAttribute("data-hue", "nebula")
   },
 }
+
+/* Any drawing in place of the planet, such as a face from faces/: here a plain SVG, twice the box, filled in and clipped. */
+function Mask() {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      aria-hidden="true"
+      style={{ width: 64, height: 64 }}
+    >
+      <rect width="32" height="32" rx="7" className="fill-(--agent)" />
+      <rect
+        x="10"
+        y="10"
+        width="3.5"
+        height="10"
+        rx="1.75"
+        className="fill-white"
+      />
+      <rect
+        x="18.5"
+        y="10"
+        width="3.5"
+        height="10"
+        rx="1.75"
+        className="fill-white"
+      />
+    </svg>
+  )
+}
+
+export const WithFace: Story = {
+  name: "With a face",
+  render: () => (
+    <ul className="grid gap-3 text-sm">
+      <li className="flex items-center gap-2">
+        <AgentAvatar hue="tide" size={20} face={<Mask />} status="info" pulse />
+        <span className="font-medium">Paid media</span>
+        <span className="text-muted-foreground">working</span>
+      </li>
+      <li className="flex items-center gap-2">
+        <AgentAvatar hue="nebula" size={32} face={<Mask />} status="warning" />
+        <span className="font-medium">Budget control</span>
+        <span className="text-muted-foreground">waiting for you</span>
+      </li>
+      <li className="flex items-center gap-2">
+        <AgentAvatar hue="mars" size={40} face={<Mask />} />
+        <span className="font-medium">Data export</span>
+      </li>
+    </ul>
+  ),
+  play: async ({ canvasElement }) => {
+    const avatars = avatarsIn(canvasElement)
+    for (const avatar of avatars) {
+      const box = avatar.getBoundingClientRect()
+      const slot = avatar.querySelector<HTMLElement>(
+        "[data-slot=agent-avatar-face]",
+      )
+      await expect(slot).toBeInTheDocument()
+      await expect(avatar.querySelector("circle")).toBeNull()
+      await expect(slot && getComputedStyle(slot).overflow).toBe("hidden")
+      const art = slot?.firstElementChild?.getBoundingClientRect()
+      await expect([art?.width, art?.height]).toEqual([box.width, box.height])
+    }
+    const dot = avatars[1].querySelector<HTMLElement>("[data-slot=status-dot]")
+    const rect = dot?.getBoundingClientRect()
+    await expect(rect).toBeDefined()
+    if (!dot || !rect) return
+    const top = document.elementFromPoint(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+    )
+    await expect(dot.contains(top)).toBe(true)
+  },
+}

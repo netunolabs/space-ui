@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "visor-face",
+  "title": "Visor Face",
+  "dependencies": [],
+  "registryDependencies": [
+    "@space-ui/face-frame",
+    "@space-ui/face-gl",
+    "@space-ui/face-recipe",
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/faces/visor-face.glsl.ts",
+      "content": "/* uA: the helmet, uB: the visor. The glass is a dark gradient of the shade, and the eyes are light on it. */\nconst VISOR_GLSL = `\nvec3 sup(vec2 p,vec2 ab,float n,float c,out float f){vec2 q=abs(p)/ab;float s=pow(q.x,n)+pow(q.y,n);f=pow(s,1./n);float z=pow(max(1.-s,0.),1./n);\n vec3 N=vec3(sign(p)*pow(q,vec2(n-1.))/ab,pow(z,n-1.)/c);return normalize(N+vec3(0,0,1e-4));}\nvec3 shell(vec3 c,vec3 N){float nl=dot(N,normalize(vec3(-.55,.75,.62)));\n vec3 o=mix(mix(c,uShade,.55),c*1.04,smoothstep(-.55,.75,nl));\n return mix(o,uShade,.45*uDim);}\nvoid helmet(out vec2 ab,out float n){\n if(uA==0){ab=vec2(.74,.72);n=2.25;}else if(uA==1){ab=vec2(.74,.64);n=4.2;}else if(uA==2){ab=vec2(.60,.78);n=2.6;}\n else if(uA==3){ab=vec2(.84,.58);n=2.7;}else{ab=vec2(.74,.74);n=2.;}}\nvoid visor(out vec2 vd,out vec2 vo,out float vr){\n if(uB==0){vd=vec2(.80,.56);vo=vec2(0,-.02);vr=.30;}else if(uB==1){vd=vec2(.60,.60);vo=vec2(0);vr=.60;}\n else if(uB==2){vd=vec2(.84,.36);vo=vec2(0,.04);vr=.36;}else if(uB==3){vd=vec2(.66,.66);vo=vec2(0,-.05);vr=.16;}\n else{vd=vec2(.82,.76);vo=vec2(0,.02);vr=.72;}}\nvoid main(){\n vec2 p=vP/uZoom;p.y-=uLift;p=R(-uRoll)*p;p.y-=.02;\n vec2 ab,vd,vo;float n,vr,f;const float c=.8;\n helmet(ab,n);visor(vd,vo,vr);\n vec3 N=sup(p,ab,n,c,f);float d=(f-1.)*min(ab.x,ab.y);\n float yaw=uLook.x*.50,pit=uLook.y*.34;\n float z=pow(max(1.-pow(min(f,1.),n),0.),1./n)*c;vec3 H=vec3(p,z);H.xz=R(yaw)*H.xz;H.yz=R(pit)*H.yz;\n vec2 q=H.xy/ab-vo;float vdv;{vec2 b=vd*vec2(1.,ab.y/ab.x);vec2 pp=q*vec2(1.,ab.y/ab.x);float rr=min(vr,min(b.x,b.y));vec2 k=abs(pp)-(b-rr);vdv=H.z>0.?(length(max(k,0.))+min(max(k.x,k.y),0.)-rr)*ab.x:1.;}\n vec3 col=shell(uBase,N);\n col=mix(col,mix(uBase,uShade,.60),cov(vdv-.050,uPx));\n vec2 g=q/vd;\n vec3 t=mix(uShade*.42,uShade*.80,smoothstep(-1.,1.2,g.y))*uBright;\n t=mix(t,vec3(.23,.07,.05),uEcl*.75);t*=mix(1.,.6,uDim);\n vec2 e=vec2(H.x,H.y-vo.y*ab.y)*1.38;float ed=eyes(e);\n vec3 ec=mix(uHi,vec3(1.,.60,.46),uEcl)*mix(.45,1.,uGlow);\n float sw=g.x*.8+g.y*.5-uGlint;t+=.14*edge(.16-abs(sw))*step(-1.6,uGlint);\n t=mix(t,ec,cov(ed,uPx*1.38));\n col=mix(col,t,cov(vdv,uPx));\n vec4 o=pre(col,cov(d,uPx));\n vec3 neck=mix(mix(uBase,uShade,.25),uShade,.28+.3*uDim);\n O=over(o,pre(neck,cov(pill(p-vec2(0.,-ab.y-.015),vec2(ab.x*.58,.080)),uPx)));\n}\n`\n\nexport { VISOR_GLSL }\n",
+      "type": "registry:lib",
+      "target": "@ui/faces/visor-face.glsl.ts"
+    },
+    {
+      "path": "registry/faces/visor-face.tsx",
+      "content": "\"use client\"\n\nimport type { FaceProps } from \"./face-frame\"\nimport { GlFace, type GlPattern, type GlShape } from \"./face-gl\"\nimport {\n  FACE_PARTS,\n  type FacePartValue,\n  type FaceRecipeOf,\n} from \"./face-recipe\"\nimport { VISOR_GLSL } from \"./visor-face.glsl\"\n\ntype VisorRecipe = FaceRecipeOf<\"visors\">\n\nconst EYES: Record<FacePartValue<\"visors\", \"eyes\">, GlShape[\"eyes\"]> = {\n  high: [0.085, 0.2, 0.25, 0, 0],\n  round: [0.095, 0.19, 0.22, 0, 0],\n  dots: [0.1, 0.1, 0.24, 0, 0],\n  dashes: [0.13, 0.095, 0.27, 0, 0],\n  thin: [0.075, 0.21, 0.18, 0, 0],\n  wide: [0.1, 0.16, 0.31, 0, 0],\n  big: [0.09, 0.22, 0.25, 0, 0],\n  lidded: [0.12, 0.12, 0.27, 0, 0.4],\n}\n\nfunction visorShape(recipe: VisorRecipe): GlShape {\n  return {\n    a: FACE_PARTS.visors.helmet.indexOf(recipe.helmet),\n    b: FACE_PARTS.visors.visor.indexOf(recipe.visor),\n    eyes: EYES[recipe.eyes],\n    rest: -0.9,\n    zoom: recipe.look === \"tile\" ? 0.9 * 1.14 : 0.94,\n  }\n}\n\nconst VISOR: GlPattern<\"visors\"> = {\n  style: \"visors\",\n  fragment: VISOR_GLSL,\n  shape: visorShape,\n  pulse: 0.22,\n}\n\n/* An astronaut helmet in one color, drawn in WebGL2. The face is the dark glass, with two eyes of light that move with each state. */\nfunction VisorFace(props: FaceProps<VisorRecipe>) {\n  return <GlFace pattern={VISOR} {...props} />\n}\n\nexport { VisorFace }\n",
+      "type": "registry:ui",
+      "target": "@ui/faces/visor-face.tsx"
+    }
+  ],
+  "categories": [
+    "faces"
+  ],
+  "type": "registry:ui"
+}

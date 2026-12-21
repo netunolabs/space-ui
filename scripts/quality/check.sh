@@ -8,7 +8,7 @@ cd "$QUALITY_ROOT" || exit 2
 
 BIN="$QUALITY_ROOT/node_modules/.bin"
 CFG="$QUALITY_ROOT/scripts/quality/config"
-SRC=(registry/ui registry/ai-chat registry/app registry/lib registry/setup docs/src)
+SRC=(registry/ui registry/ai-chat registry/app registry/faces registry/lib registry/setup docs/src)
 
 # Stories are the visual test bench: they stay out of the gate.
 IGNORED=('**/*.d.ts' '**/*.stories.tsx')

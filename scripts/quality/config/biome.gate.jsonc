@@ -11,6 +11,8 @@
       "**/registry/ai-chat/**/*.tsx",
       "**/registry/app/**/*.ts",
       "**/registry/app/**/*.tsx",
+      "**/registry/faces/**/*.ts",
+      "**/registry/faces/**/*.tsx",
       "**/registry/lib/**/*.ts",
       "**/registry/setup/**/*.ts",
       "**/docs/src/**/*.ts",

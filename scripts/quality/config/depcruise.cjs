@@ -33,7 +33,7 @@ module.exports = {
         "lib/ is the base of the kit: a component uses lib/, never the other way around.",
       severity: "error",
       from: { path: `${KIT}/lib/` },
-      to: { path: `${KIT}/(ui|ai-chat|app|setup)/` },
+      to: { path: `${KIT}/(ui|ai-chat|app|faces|setup)/` },
     },
     {
       name: "ui-ignores-ai-chat",
@@ -50,6 +50,21 @@ module.exports = {
       severity: "error",
       from: { path: `${KIT}/(ui|ai-chat)/` },
       to: { path: `${KIT}/app/` },
+    },
+    {
+      name: "faces-stand-on-ui",
+      comment:
+        "The faces are made with the base kit; the chat and the app may show them, never the other way around.",
+      severity: "error",
+      from: { path: `${KIT}/faces/` },
+      to: { path: `${KIT}/(ai-chat|app)/` },
+    },
+    {
+      name: "ui-ignores-faces",
+      comment: "A base component never imports a face.",
+      severity: "error",
+      from: { path: `${KIT}/ui/` },
+      to: { path: `${KIT}/faces/` },
     },
     {
       name: "kit-stands-alone",

@@ -3,6 +3,7 @@ import { useParams } from "react-router"
 
 import { findChatEntry } from "~/content/ai-chat"
 import { findAppEntry } from "~/content/app"
+import { findFacesEntry } from "~/content/faces"
 import { findGeneralEntry } from "~/content/general"
 import { useGuide } from "~/content/guides"
 import { kitHref } from "~/content/nav"
@@ -12,6 +13,8 @@ import type {
   AppSection,
   ChatEntry,
   ChatSection,
+  FacesEntry,
+  FacesSection,
   GeneralEntry,
   Kit,
   Media,
@@ -81,6 +84,16 @@ export function AppComponentRoute() {
   )
 }
 
+export function FacesComponentRoute() {
+  const found = findFacesEntry(useParams().slug ?? "")
+  if (!found) return <NotFound />
+  return (
+    <GuideBoundary>
+      <FacesComponentPage key={found.entry.slug} {...found} />
+    </GuideBoundary>
+  )
+}
+
 function GeneralComponentPage({ entry }: { entry: GeneralEntry }) {
   const guide = useGuide("general", entry.slug)
   const imports = importOf(entry.slug, entry.imports)
@@ -113,7 +126,7 @@ function GeneralComponentPage({ entry }: { entry: GeneralEntry }) {
 type KitPageProps = {
   kit: Exclude<Kit, "general">
   kitTitle: string
-  entry: ChatEntry | AppEntry
+  entry: ChatEntry | AppEntry | FacesEntry
   section: { id: string; title: string }
   chips?: ReactNode
   states?: number
@@ -219,6 +232,23 @@ function AppComponentPage({
     <KitComponentPage
       kit="app"
       kitTitle="App"
+      entry={entry}
+      section={section}
+    />
+  )
+}
+
+function FacesComponentPage({
+  entry,
+  section,
+}: {
+  entry: FacesEntry
+  section: FacesSection
+}) {
+  return (
+    <KitComponentPage
+      kit="faces"
+      kitTitle="Faces"
       entry={entry}
       section={section}
     />
