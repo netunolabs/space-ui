@@ -14,6 +14,7 @@ import { inspect } from "./src/content/app/inspect.ts"
 import { navigation } from "./src/content/app/navigation.ts"
 import { shell } from "./src/content/app/shell.ts"
 import { generalEntries } from "./src/content/general-entries.ts"
+import { kitHref } from "./src/content/kit-paths.ts"
 import {
   componentsJson,
   fontsCss,
@@ -80,10 +81,12 @@ function registryUrl(): string {
 function componentLines(names: Set<string>): string[] {
   const general = generalEntries
     .filter((entry) => names.has(entry.slug))
-    .map((entry) => line(entry, `/components/${entry.slug}`, entry.slug))
+    .map((entry) =>
+      line(entry, `${kitHref("general")}/${entry.slug}`, entry.slug),
+    )
   const kits: SectionedKit[] = [
-    { title: "AI Chat", path: "/components/ai-chat", sections: chatSections },
-    { title: "App", path: "/components/app", sections: appSections },
+    { title: "AI Chat", path: kitHref("ai-chat"), sections: chatSections },
+    { title: "App", path: kitHref("app"), sections: appSections },
   ]
   const sectioned = kits.flatMap((kit) =>
     kit.sections.flatMap((section) => {
@@ -156,9 +159,9 @@ export function llmsText(): string {
     "- [Introduction](/introduction): what SPACE UI is and how the kit is organized.",
     "- [Quick start](/quick-start): add SPACE UI to a Vite and React app and render the first component.",
     "- [Installation](/installation): the registry, the setup, the fonts, the themes and the agent bridge.",
-    "- [General components](/components): the kit for any app.",
-    "- [AI Chat components](/components/ai-chat): the kit for conversations with AI agents.",
-    "- [App components](/components/app): the frame, the menus, the account and the inspector panels around the chat.",
+    `- [General components](${kitHref("general")}): the kit for any app.`,
+    `- [AI Chat components](${kitHref("ai-chat")}): the kit for conversations with AI agents.`,
+    `- [App components](${kitHref("app")}): the frame, the menus, the account and the inspector panels around the chat.`,
     "- [Demo](/demo): a product screen built only with SPACE UI.",
     "",
     ...componentLines(registryNames()),
