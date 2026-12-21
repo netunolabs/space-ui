@@ -11,11 +11,21 @@ const stored = [
   },
   { name: "Topic research", face: '{"v":2,"style":"masks"}' },
   { name: "Copy editor", face: null },
+  { name: "Reports", face: "{not json" },
 ]
 
+/* Text that isn't JSON counts as no recipe, like JSON that isn't a recipe. */
+function readRecipe(text: string | null) {
+  if (!text) return undefined
+  try {
+    return parseFaceRecipe(JSON.parse(text))
+  } catch {
+    return undefined
+  }
+}
+
 function faceOf(name: string, text: string | null) {
-  const saved = text ? parseFaceRecipe(JSON.parse(text)) : undefined
-  return saved ?? rollFaceRecipe("masks", name)
+  return readRecipe(text) ?? rollFaceRecipe("masks", name)
 }
 
 export default function FaceSavedRecipe() {

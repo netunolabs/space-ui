@@ -115,7 +115,7 @@ function usePace(state: FaceState) {
   const rate = 1 / (PACE[state] ?? 1)
   React.useLayoutEffect(() => {
     const orb = ref.current
-    if (!orb) return
+    if (!orb || typeof orb.getAnimations !== "function") return
     const apply = () => {
       for (const turn of orb.getAnimations({ subtree: true }))
         if (

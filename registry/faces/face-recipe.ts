@@ -204,7 +204,20 @@ function parseFaceRecipe(value: unknown): FaceRecipe | undefined {
     isCount(data.seed, 9999) &&
     (data.painting === undefined || isCount(data.painting, 999)) &&
     partsAreValid(style, data)
-  return valid ? (data as FaceRecipe) : undefined
+  if (!valid) return undefined
+  const keys = [
+    "v",
+    "style",
+    "look",
+    "seed",
+    "color",
+    ...Object.keys(FACE_PARTS[style]),
+    "painting",
+  ]
+  const recipe = keys
+    .filter((key) => data[key] !== undefined)
+    .map((key) => [key, data[key]])
+  return Object.fromEntries(recipe) as FaceRecipe
 }
 
 /* Mulberry32: the same seed always gives the same faces. */
@@ -295,6 +308,15 @@ function settle(out: Rolled, rules: Rules) {
   settleHue(out, "third", rules, (h) => h !== out.color && h !== out.second)
 }
 
+/* A kept value has to be one the pattern knows, or the dice roll that part. */
+function canKeep(style: FaceStyle, key: string, value: unknown) {
+  if (key === "color") return isOneOf(FACE_HUES, value)
+  if (key === "look") return isOneOf<unknown>(FACE_LOOKS[style], value)
+  const parts: Record<string, readonly unknown[] | undefined> =
+    FACE_PARTS[style]
+  return isOneOf(parts[key] ?? [], value)
+}
+
 /* A whole recipe from a seed or a name. The same input gives the same face on any screen. */
 function rollFaceRecipe<S extends FaceStyle>(
   style: S,
@@ -316,8 +338,8 @@ function rollFaceRecipe<S extends FaceStyle>(
   Object.assign(out, rollParts(style, pick))
   const locked = new Set<string>()
   for (const key of options.lock ?? [])
-    if (options.keep?.[key] !== undefined) {
-      out[key] = options.keep[key]
+    if (canKeep(style, key, options.keep?.[key])) {
+      out[key] = options.keep?.[key]
       locked.add(key)
     }
   settle(out, { pick, locked, hues })

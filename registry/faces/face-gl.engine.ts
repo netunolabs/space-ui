@@ -64,15 +64,26 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
 }
 
 function link(gl: WebGL2RenderingContext, fragment: string): Program | null {
-  const program = gl.createProgram()
+  const program: WebGLProgram | null = gl.createProgram()
   const vertex = compile(gl, gl.VERTEX_SHADER, GL_VERTEX)
   const pixel = compile(gl, gl.FRAGMENT_SHADER, GL_COMMON + fragment)
-  if (!vertex || !pixel) return null
+  if (!program || !vertex || !pixel) return null
   gl.attachShader(program, vertex)
   gl.attachShader(program, pixel)
   gl.bindAttribLocation(program, 0, "a")
   gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
+  const linked = gl.getProgramParameter(program, gl.LINK_STATUS)
+  if (!linked)
+    console.warn(
+      "face-gl:",
+      gl.getShaderInfoLog(pixel) || gl.getProgramInfoLog(program),
+    )
+  gl.deleteShader(vertex)
+  gl.deleteShader(pixel)
+  if (!linked) {
+    gl.deleteProgram(program)
+    return null
+  }
   const uniforms = new Map<string, Uniform>()
   const count: number = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS)
   for (let i = 0; i < count; i++) {
@@ -124,6 +135,7 @@ function onLost(event: Event) {
   event.preventDefault()
   if (!engine) return
   engine.lost = true
+  window.clearTimeout(lossTimer)
   lossTimer = window.setTimeout(giveUp, LOSS_GRACE)
 }
 
@@ -139,6 +151,7 @@ function onRestored() {
 function giveUp() {
   if (!engine?.lost) return
   for (const face of faces.values()) face.fail()
+  faces.clear()
   teardown(engine)
 }
 
@@ -214,6 +227,7 @@ function teardown(gone: Engine) {
   watcher = undefined
   sizer = undefined
   switches = undefined
+  motion = undefined
   pointer = undefined
 }
 

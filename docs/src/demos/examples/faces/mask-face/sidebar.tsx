@@ -30,9 +30,11 @@ export default function MaskFaceSidebar() {
               size={20}
             />
             <span className="flex-1 truncate">{agent.name}</span>
-            <span className="text-xs font-normal text-muted-foreground">
-              {agent.status}
-            </span>
+            {agent.status && (
+              <span className="text-xs font-normal text-muted-foreground">
+                {agent.status}
+              </span>
+            )}
           </li>
         ))}
       </ul>

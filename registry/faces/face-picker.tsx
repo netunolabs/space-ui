@@ -21,7 +21,7 @@ import {
   faceLooks,
   faceText,
 } from "./face"
-import { allFaceSamples } from "./face-recipe.samples"
+import { faceSamples } from "./face-recipe.samples"
 
 const PREVIEW_COUNT = 4
 
@@ -53,6 +53,17 @@ function lookFor(
   return looks.includes(look) ? look : looks[0]
 }
 
+const sampleCache = new Map<FaceStyle, readonly FaceRecipe[]>()
+
+function samplesOf(style: FaceStyle) {
+  let samples = sampleCache.get(style)
+  if (!samples) {
+    samples = faceSamples(style)
+    sampleCache.set(style, samples)
+  }
+  return samples
+}
+
 const inLook = (recipe: FaceRecipe, look: FaceLook, painting?: string) =>
   ({ ...recipe, look, painting: painting ? 0 : undefined }) as FaceRecipe
 
@@ -77,7 +88,7 @@ function PickerOption({
   const checked = style === value.style
   const look = checked ? value.look : lookFor(style, value.look, paintings)
   const painting = look === "painting" ? paintings?.[0] : undefined
-  const samples = allFaceSamples().filter((sample) => sample.style === style)
+  const samples = samplesOf(style)
   const looks = faceLooks(style, paintings)
   return (
     <div

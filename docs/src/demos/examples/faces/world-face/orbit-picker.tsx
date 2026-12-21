@@ -10,7 +10,7 @@ import { WorldFace } from "@/components/ui/faces/world-face"
 
 type Orbit = FacePartValue<"worlds", "orbit">
 
-const calendar: FaceRecipeOf<"worlds"> = {
+const base: FaceRecipeOf<"worlds"> = {
   v: 1,
   style: "worlds",
   look: "tile",
@@ -27,7 +27,7 @@ export default function WorldFaceOrbitPicker() {
 
   return (
     <div className="grid w-full max-w-sm justify-items-center gap-4">
-      <WorldFace recipe={{ ...calendar, orbit }} size={96} />
+      <WorldFace recipe={{ ...base, orbit }} size={96} />
       <fieldset className="grid w-full grid-cols-5 gap-1">
         <legend className="sr-only">Orbit</legend>
         {FACE_PARTS.worlds.orbit.map((option) => (
@@ -38,11 +38,7 @@ export default function WorldFaceOrbitPicker() {
             onClick={() => setOrbit(option)}
             className="grid justify-items-center gap-1 rounded-lg p-1.5 text-xs text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
           >
-            <WorldFace
-              recipe={{ ...calendar, orbit: option }}
-              size={40}
-              still
-            />
+            <WorldFace recipe={{ ...base, orbit: option }} size={40} still />
             {faceLabel(option)}
           </button>
         ))}

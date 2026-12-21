@@ -34,8 +34,10 @@ const PATTERNS: {
 
 /* Any saved face: the recipe's `style` picks the pattern that draws it. */
 function Face({ recipe, ...props }: FaceProps) {
-  const Pattern = PATTERNS[recipe.style] as React.ComponentType<FaceProps>
-  return <Pattern recipe={recipe} {...props} />
+  const Pattern = PATTERNS[recipe.style] as
+    | React.ComponentType<FaceProps>
+    | undefined
+  return Pattern ? <Pattern recipe={recipe} {...props} /> : null
 }
 
 /* The looks a pattern offers: `painting` only when the app has images for it. */
@@ -86,6 +88,9 @@ const VALUES: Record<string, Record<string, string>> = {
   },
 }
 
+/* Parts counted from 0 in the recipe, shown from 1. */
+const ZERO_BASED = ["variant", "sign", "painting"]
+
 /* The English default of `getLabel`: `faceLabel` for any id, plus the words an id can't give, such as "Waiting for you". */
 function faceText(key: string, value?: FaceTextValue): string {
   if (value === undefined) return NAMES[key] ?? faceLabel(key)
@@ -93,8 +98,9 @@ function faceText(key: string, value?: FaceTextValue): string {
   const named = VALUES[key]?.[String(value)]
   if (named) return named
   if (typeof value === "boolean") return value ? "Yes" : "No"
+  if (key === "skin") return `Tone ${value}`
   if (typeof value === "number")
-    return key === "skin" ? `Tone ${value}` : String(value + 1)
+    return String(ZERO_BASED.includes(key) ? value + 1 : value)
   return faceLabel(value)
 }
 

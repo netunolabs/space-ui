@@ -180,7 +180,11 @@ function node(letter: string) {
   return [25 + 25 * Math.floor(n / 4), y] as const
 }
 
-const glyph = (sign: number) => (GLYPHS.at(sign) ?? GLYPHS[0]).split(",")
+const glyph = (sign: number) =>
+  (Number.isInteger(sign) && sign >= 0 && sign < GLYPHS.length
+    ? GLYPHS[sign]
+    : GLYPHS[0]
+  ).split(",")
 
 const fix = (value: number) => String(Math.round(value * 100) / 100)
 

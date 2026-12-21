@@ -129,7 +129,10 @@ function FaceCreator({
     locks,
     toggleLock,
   }
-  const suggestions = suggestionsFor({ value, seed, draw, locks, hues })
+  const suggestions = React.useMemo(
+    () => suggestionsFor({ value, seed, draw, locks, hues }),
+    [value, seed, draw, locks, hues],
+  )
   const painted = value.look === "painting" && !!paintings?.length
 
   return (

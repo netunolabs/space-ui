@@ -126,6 +126,7 @@ class GlRuntime {
     const due = this.dirty || !this.calm
     this.calm = calm
     if (calm) {
+      this.last = 0
       if (!due) return false
       this.dirty = false
       motion.settle(state, shape.rest)

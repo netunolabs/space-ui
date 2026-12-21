@@ -88,7 +88,7 @@ function FaceFrame({
   const vars = {
     "--face": faceHueVar(recipe.color),
     "--face-size": `${size}px`,
-    "--face-seed": (recipe.seed ?? 0) % 9,
+    "--face-seed": (((recipe.seed ?? 0) % 9) + 9) % 9,
     "--face-painting": painting
       ? `url(${JSON.stringify(painting)})`
       : undefined,
@@ -103,10 +103,10 @@ function FaceFrame({
       data-look={recipe.look}
       data-state={state}
       data-still={still || undefined}
-      {...a11y}
       className={cn("relative inline-block shrink-0", className)}
       style={{ ...vars, width: size, height: size, ...style }}
       {...props}
+      {...a11y}
     >
       <FaceStyleSheet name="frame" css={FRAME_CSS} />
       {children}

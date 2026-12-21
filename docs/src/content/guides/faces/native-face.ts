@@ -6,7 +6,7 @@ export const guide: Guide = {
       id: "status-board",
       title: "The state in the eyes",
       description:
-        "The eyes are caves with a light inside. At rest they stay dark; `think`, `work`, `speak` and `done` light them, `error` turns them orange on a grey creature and `pause` closes them. Each card also says the state in words.",
+        "Four agents at work, replying, waiting for you and failing. The eyes are caves with a light inside: `think`, `work`, `speak` and `done` light them, `error` turns them orange on a grey creature and `pause` closes them. Each card says in words what the agent is doing.",
     },
     {
       id: "reply",
