@@ -9,7 +9,12 @@ import { media } from "./src/content/ai-chat/media.ts"
 import { messages } from "./src/content/ai-chat/messages.ts"
 import { requests } from "./src/content/ai-chat/requests.ts"
 import { states } from "./src/content/ai-chat/states.ts"
+import { account } from "./src/content/app/account.ts"
+import { inspect } from "./src/content/app/inspect.ts"
+import { navigation } from "./src/content/app/navigation.ts"
+import { shell } from "./src/content/app/shell.ts"
 import { generalEntries } from "./src/content/general-entries.ts"
+import { kitHref } from "./src/content/kit-paths.ts"
 import {
   componentsJson,
   fontsCss,
@@ -32,7 +37,22 @@ const chatSections = [
   { title: "States", entries: states },
 ]
 
+const appSections = [
+  { title: "Shell", entries: shell },
+  { title: "Navigation", entries: navigation },
+  { title: "Account", entries: account },
+  { title: "Inspect", entries: inspect },
+]
+
 type Entry = { slug: string; name: string; description: string }
+
+type SectionedEntry = Entry & { registry?: string }
+
+type SectionedKit = {
+  title: string
+  path: string
+  sections: { title: string; entries: SectionedEntry[] }[]
+}
 
 function registryNames(): Set<string> {
   const url = new URL("../registry.json", import.meta.url)
@@ -61,18 +81,26 @@ function registryUrl(): string {
 function componentLines(names: Set<string>): string[] {
   const general = generalEntries
     .filter((entry) => names.has(entry.slug))
-    .map((entry) => line(entry, `/components/${entry.slug}`, entry.slug))
-  const chat = chatSections.flatMap((section) => {
-    const ready = section.entries.flatMap((entry) =>
-      entry.registry && names.has(entry.registry)
-        ? [line(entry, `/components/ai-chat/${entry.slug}`, entry.registry)]
-        : [],
+    .map((entry) =>
+      line(entry, `${kitHref("general")}/${entry.slug}`, entry.slug),
     )
-    return ready.length > 0
-      ? ["", `## AI Chat: ${section.title}`, "", ...ready]
-      : []
-  })
-  return ["## Components", "", ...general, ...chat]
+  const kits: SectionedKit[] = [
+    { title: "AI Chat", path: kitHref("ai-chat"), sections: chatSections },
+    { title: "App", path: kitHref("app"), sections: appSections },
+  ]
+  const sectioned = kits.flatMap((kit) =>
+    kit.sections.flatMap((section) => {
+      const ready = section.entries.flatMap((entry) =>
+        entry.registry && names.has(entry.registry)
+          ? [line(entry, `${kit.path}/${entry.slug}`, entry.registry)]
+          : [],
+      )
+      return ready.length > 0
+        ? ["", `## ${kit.title}: ${section.title}`, "", ...ready]
+        : []
+    }),
+  )
+  return ["## Components", "", ...general, ...sectioned]
 }
 
 export function llmsText(): string {
@@ -131,8 +159,9 @@ export function llmsText(): string {
     "- [Introduction](/introduction): what SPACE UI is and how the kit is organized.",
     "- [Quick start](/quick-start): add SPACE UI to a Vite and React app and render the first component.",
     "- [Installation](/installation): the registry, the setup, the fonts, the themes and the agent bridge.",
-    "- [General components](/components): the kit for any app.",
-    "- [AI Chat components](/components/ai-chat): the kit for conversations with AI agents.",
+    `- [General components](${kitHref("general")}): the kit for any app.`,
+    `- [AI Chat components](${kitHref("ai-chat")}): the kit for conversations with AI agents.`,
+    `- [App components](${kitHref("app")}): the frame, the menus, the account and the inspector panels around the chat.`,
     "- [Demo](/demo): a product screen built only with SPACE UI.",
     "",
     ...componentLines(registryNames()),

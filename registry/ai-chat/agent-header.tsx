@@ -389,6 +389,7 @@ function AgentHeader({
         open={aboutOpen}
         onOpenChange={setAboutOpen}
         onOpenSettings={onOpenSettings}
+        className={title ? undefined : "max-w-none"}
       />
       {title && (
         <ConversationTitle

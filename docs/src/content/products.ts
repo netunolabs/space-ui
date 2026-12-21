@@ -17,4 +17,12 @@ export const products = {
     import("../demos/products/settings.tsx?demo").then(
       (module) => module.default,
     ),
+  workspace: () =>
+    import("../demos/products/workspace.tsx?demo").then(
+      (module) => module.default,
+    ),
+  inspector: () =>
+    import("../demos/products/inspector.tsx?demo").then(
+      (module) => module.default,
+    ),
 } satisfies Record<string, DemoLoader>

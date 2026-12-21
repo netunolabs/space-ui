@@ -212,7 +212,7 @@ function MessageAttachments({
     <div
       data-slot="message-attachments"
       data-from={from}
-      className={cn("mt-2 grid gap-2", className)}
+      className={cn("mt-2 grid grid-cols-1 gap-2", className)}
       {...props}
     >
       {media.length > 0 && (

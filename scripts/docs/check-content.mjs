@@ -9,13 +9,14 @@ import { moduleFile } from "../../docs/src/content/registry-files.ts"
 const ROOT = fileURLToPath(new URL("../..", import.meta.url))
 const CONTENT = join(ROOT, "docs/src/content")
 const CHAT = join(CONTENT, "ai-chat")
+const APP = join(CONTENT, "app")
 const DEMOS = join(ROOT, "docs/src/demos")
 const SDK_DOCS = join(
   ROOT,
   "registry/node_modules/@ui-sdk/react/docs/components",
 )
 
-// The chat guide and examples live in their own folder: `toast` is a slug in both kits.
+// The chat and app guides and examples live in their own folders: `toast` is a slug in two kits.
 const KITS = {
   general: {
     guides: join(CONTENT, "guides"),
@@ -26,6 +27,11 @@ const KITS = {
     guides: join(CONTENT, "guides/ai-chat"),
     showcases: join(DEMOS, "ai-chat"),
     examples: join(DEMOS, "examples/ai-chat"),
+  },
+  app: {
+    guides: join(CONTENT, "guides/app"),
+    showcases: join(DEMOS, "app"),
+    examples: join(DEMOS, "examples/app"),
   },
 }
 
@@ -105,12 +111,18 @@ const registry = JSON.parse(readFileSync(join(ROOT, "registry.json"), "utf8"))
 const items = new Map(registry.items.map((item) => [item.name, item]))
 
 const generalEntries = await load(join(CONTENT, "general-entries.ts"))
-const chatEntries = []
-for (const file of tsFiles(CHAT).filter((name) => name !== "index.ts")) {
-  for (const entry of await load(join(CHAT, file))) {
-    chatEntries.push({ ...entry, where: `ai-chat/${file} (${entry.slug})` })
+async function sectionEntries(dir, kit) {
+  const entries = []
+  for (const file of tsFiles(dir).filter((name) => name !== "index.ts")) {
+    for (const entry of await load(join(dir, file))) {
+      entries.push({ ...entry, where: `${kit}/${file} (${entry.slug})` })
+    }
   }
+  return entries
 }
+
+const chatEntries = await sectionEntries(CHAT, "ai-chat")
+const appEntries = await sectionEntries(APP, "app")
 
 // The page imports from the item's file by its name (the target becomes `@/components/ui/…`), the same one the docs show.
 function checkImports(entry, item, where) {
@@ -144,27 +156,32 @@ for (const entry of generalEntries) {
   pages.push({ kit: "general", slug: entry.slug, item, where })
 }
 
-const chatSlugs = new Set()
-for (const entry of chatEntries) {
-  if (chatSlugs.has(entry.slug))
-    problems.push(`${entry.where}: repeated slug in AI Chat`)
-  chatSlugs.add(entry.slug)
-  if (entry.registry === undefined) continue
-  const item = items.get(entry.registry)
-  if (!item) {
-    problems.push(
-      `${entry.where}: registry "${entry.registry}" doesn't exist in registry.json`,
-    )
-    continue
+// A sectioned kit lists entries before they ship: only the ones with a registry item get a page to check.
+function sectionPages(kit, entries) {
+  const slugs = new Set()
+  for (const entry of entries) {
+    if (slugs.has(entry.slug))
+      problems.push(`${entry.where}: repeated slug in ${kit}`)
+    slugs.add(entry.slug)
+    if (entry.registry === undefined) continue
+    const item = items.get(entry.registry)
+    if (!item) {
+      problems.push(
+        `${entry.where}: registry "${entry.registry}" doesn't exist in registry.json`,
+      )
+      continue
+    }
+    claim(entry.registry, entry.where)
+    checkImports(entry, item, entry.where)
+    pages.push({ kit, slug: entry.slug, item, where: entry.where })
   }
-  claim(entry.registry, entry.where)
-  checkImports(entry, item, entry.where)
-  pages.push({ kit: "ai-chat", slug: entry.slug, item, where: entry.where })
+  return slugs
 }
 
 const slugsOf = {
   general: new Set(generalEntries.map((entry) => entry.slug)),
-  "ai-chat": chatSlugs,
+  "ai-chat": sectionPages("ai-chat", chatEntries),
+  app: sectionPages("app", appEntries),
 }
 
 // The demo code becomes the page's Usage or example: it imports the kit as an app does after `shadcn add`, no fixtures or docs paths.
@@ -183,7 +200,7 @@ function checkDemoImports(file) {
   for (const from of importsOf(file)) {
     if (!DEMO_SOURCES.test(from))
       problems.push(
-        `${rel(file)}: imports "${from}"; a demo imports like an app (@/components/ui/ai-chat/<name>, @/components/ui/<name>, react), in a single file`,
+        `${rel(file)}: imports "${from}"; a demo imports like an app (@/components/ui/<name>, @/components/ui/ai-chat/<name>, @/components/ui/app/<name>, react), in a single file`,
       )
   }
 }
@@ -365,7 +382,7 @@ for (const [kit, dirs] of Object.entries(KITS)) {
       )
   }
   for (const slug of subdirs(dirs.examples)) {
-    if (kit === "general" && slug === "ai-chat") continue
+    if (kit === "general" && (slug === "ai-chat" || slug === "app")) continue
     if (!documented.has(slug))
       problems.push(
         `${rel(join(dirs.examples, slug))}: there is no registry page with this slug in ${kit}`,
@@ -376,7 +393,7 @@ for (const [kit, dirs] of Object.entries(KITS)) {
 for (const item of registry.items) {
   if (item.type === "registry:ui" && !claims.has(item.name)) {
     problems.push(
-      `${item.name}: is in the registry and has no page. Create the entry in docs/src/content/general-entries.ts or fill in the entry's registry in docs/src/content/ai-chat/`,
+      `${item.name}: is in the registry and has no page. Create the entry in docs/src/content/general-entries.ts or fill in the entry's registry in docs/src/content/ai-chat/ or docs/src/content/app/`,
     )
   }
 }
@@ -393,10 +410,10 @@ if (failures.length > 0) {
   for (const problem of failures) console.error(`FAILED: ${problem}`)
   if (missingGuides.length > 0)
     console.error(
-      `[check-docs] ${guideCount} guides checked and ${missingGuides.length} pages without a guide. The format is in docs/src/content/guides/dialog.ts (kit) and guides/ai-chat/agent-message.ts (chat).`,
+      `[check-docs] ${guideCount} guides checked and ${missingGuides.length} pages without a guide. The format is in docs/src/content/guides/dialog.ts (kit), guides/ai-chat/agent-message.ts (chat) and guides/app/property-list.ts (app).`,
     )
   process.exit(1)
 }
 console.log(
-  `[check-docs] ${claims.size} registry components with a page, ${guideCount} guides, ${chatEntries.length} AI Chat entries`,
+  `[check-docs] ${claims.size} registry components with a page, ${guideCount} guides, ${chatEntries.length} AI Chat entries, ${appEntries.length} App entries`,
 )

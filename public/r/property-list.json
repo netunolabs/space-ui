@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "property-list",
+  "title": "Property List",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/icon-action",
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/app/property-list.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { CopyAction } from \"@/components/ui/ai-chat/icon-action\"\n\ntype PropertyListItem = {\n  readonly label: string\n  readonly value: React.ReactNode\n  /** Monospaced, for ids, codes and addresses. */\n  readonly mono?: boolean\n  /** With it, the value gets a button that copies this text. */\n  readonly copyText?: string\n}\n\n/* On HTMLElement: the props go on the `dl`, or on the `p` that takes its place while empty. */\ntype PropertyListProps = Omit<React.HTMLAttributes<HTMLElement>, \"children\"> & {\n  ref?: React.Ref<HTMLDListElement>\n  items: readonly PropertyListItem[]\n  /** The name of each copy button, from the item's label. */\n  getCopyLabel?: (label: string) => string\n  copiedLabel?: string\n  /** Shown in place of the list when `items` is empty. */\n  emptyLabel?: React.ReactNode\n}\n\nconst defaultCopyLabel = (label: string) => `Copy ${label}`\n\nfunction PropertyList({\n  items,\n  getCopyLabel = defaultCopyLabel,\n  copiedLabel = \"Copied\",\n  emptyLabel,\n  className,\n  ref,\n  ...props\n}: PropertyListProps) {\n  if (items.length === 0 && emptyLabel !== undefined) {\n    return (\n      <p\n        data-slot=\"property-list-empty\"\n        className={cn(\"text-xs text-faint-foreground\", className)}\n        {...props}\n      >\n        {emptyLabel}\n      </p>\n    )\n  }\n  return (\n    <dl\n      ref={ref}\n      data-slot=\"property-list\"\n      className={cn(\n        \"grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1.5 text-xs\",\n        className,\n      )}\n      {...props}\n    >\n      {items.map((item, index) => (\n        <div key={`${item.label}-${index}`} className=\"contents\">\n          <dt className=\"text-faint-foreground\">{item.label}</dt>\n          <dd\n            className={cn(\n              \"flex min-w-0 items-center justify-end gap-1 text-right [overflow-wrap:anywhere] text-foreground\",\n              item.mono && \"font-mono text-[11px]\",\n            )}\n          >\n            <span className=\"min-w-0\">{item.value}</span>\n            {item.copyText !== undefined && (\n              <CopyAction\n                text={item.copyText}\n                label={getCopyLabel(item.label)}\n                copiedLabel={copiedLabel}\n                size=\"xs\"\n                side=\"left\"\n                className=\"-my-1 shrink-0 focus-visible:ring-2 focus-visible:ring-offset-0\"\n              />\n            )}\n          </dd>\n        </div>\n      ))}\n    </dl>\n  )\n}\n\nexport type { PropertyListItem, PropertyListProps }\nexport { PropertyList }\n",
+      "type": "registry:ui",
+      "target": "@ui/app/property-list.tsx"
+    }
+  ],
+  "categories": [
+    "app"
+  ],
+  "type": "registry:ui"
+}

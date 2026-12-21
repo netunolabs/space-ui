@@ -5,10 +5,15 @@ import { Toaster } from "@/components/ui/toast"
 import { Root } from "./layout/root"
 import { Shell } from "./layout/shell"
 import {
+  AppComponentRoute,
   ChatComponentRoute,
   GeneralComponentRoute,
 } from "./pages/component-page"
-import { ChatOverview, GeneralOverview } from "./pages/components-overview"
+import {
+  AppOverview,
+  ChatOverview,
+  GeneralOverview,
+} from "./pages/components-overview"
 import { DemoPage } from "./pages/demo"
 import { Home } from "./pages/home"
 import { Installation } from "./pages/installation"
@@ -32,6 +37,11 @@ export function App() {
             <Route
               path="components/ai-chat/:slug"
               element={<ChatComponentRoute />}
+            />
+            <Route path="components/app" element={<AppOverview />} />
+            <Route
+              path="components/app/:slug"
+              element={<AppComponentRoute />}
             />
             <Route
               path="components/:slug"

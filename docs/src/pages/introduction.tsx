@@ -1,10 +1,12 @@
 import {
   IconBoxMultiple,
+  IconLayoutSidebar,
   IconMessageChatbot,
   IconPalette,
 } from "@tabler/icons-react"
 
 import { chatCount, chatReady } from "~/content/ai-chat"
+import { appCount, appReady } from "~/content/app"
 import { general } from "~/content/general"
 import { products } from "~/content/products"
 import { paintingNamed, paintings } from "~/content/scenery"
@@ -140,6 +142,15 @@ function ExploreSection() {
                 chatReady < chatCount
                   ? `${chatCount} components for talking to agents, ${chatReady} in the registry so far.`
                   : `${chatCount} components for talking to agents, from the message to the approval.`,
+            },
+            {
+              href: "/components/app",
+              icon: <IconLayoutSidebar />,
+              title: "App",
+              description:
+                appReady < appCount
+                  ? `${appCount} components for the app around the chat, ${appReady} in the registry so far.`
+                  : `${appCount} components for the app around the chat, from the frame to the inspector.`,
             },
             {
               href: "/installation",
