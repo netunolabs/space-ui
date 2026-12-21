@@ -47,7 +47,7 @@ type Entry = { slug: string; name: string; description: string }
 
 type SectionedEntry = Entry & { registry?: string }
 
-type Kit = {
+type SectionedKit = {
   title: string
   path: string
   sections: { title: string; entries: SectionedEntry[] }[]
@@ -81,7 +81,7 @@ function componentLines(names: Set<string>): string[] {
   const general = generalEntries
     .filter((entry) => names.has(entry.slug))
     .map((entry) => line(entry, `/components/${entry.slug}`, entry.slug))
-  const kits: Kit[] = [
+  const kits: SectionedKit[] = [
     { title: "AI Chat", path: "/components/ai-chat", sections: chatSections },
     { title: "App", path: "/components/app", sections: appSections },
   ]

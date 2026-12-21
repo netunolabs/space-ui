@@ -1,6 +1,7 @@
 import { chatSections } from "./ai-chat"
 import { appSections } from "./app"
 import { general } from "./general"
+import type { Kit } from "./types"
 
 export type NavLink = { title: string; href: string }
 
@@ -18,9 +19,16 @@ export type NavGroup = {
   subgroups?: NavSubgroup[]
 }
 
-export const generalHref = (slug: string) => `/components/${slug}`
-export const chatHref = (slug: string) => `/components/ai-chat/${slug}`
-export const appHref = (slug: string) => `/components/app/${slug}`
+const kitPaths: Record<Kit, string> = {
+  general: "/components",
+  "ai-chat": "/components/ai-chat",
+  app: "/components/app",
+}
+
+export const kitHref = (kit: Kit) => kitPaths[kit]
+export const generalHref = (slug: string) => `${kitPaths.general}/${slug}`
+export const chatHref = (slug: string) => `${kitPaths["ai-chat"]}/${slug}`
+export const appHref = (slug: string) => `${kitPaths.app}/${slug}`
 
 type LinkedSection = {
   title: string
@@ -53,7 +61,7 @@ export const nav: NavGroup[] = [
     subgroups: [
       {
         title: "General",
-        href: "/components",
+        href: kitPaths.general,
         sections: [
           {
             links: general.map((entry) => ({
@@ -65,12 +73,12 @@ export const nav: NavGroup[] = [
       },
       {
         title: "AI Chat",
-        href: "/components/ai-chat",
+        href: kitPaths["ai-chat"],
         sections: sectionLinks(chatSections, chatHref),
       },
       {
         title: "App",
-        href: "/components/app",
+        href: kitPaths.app,
         sections: sectionLinks(appSections, appHref),
       },
     ],

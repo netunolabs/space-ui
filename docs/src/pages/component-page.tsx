@@ -5,6 +5,7 @@ import { findChatEntry } from "~/content/ai-chat"
 import { findAppEntry } from "~/content/app"
 import { findGeneralEntry } from "~/content/general"
 import { useGuide } from "~/content/guides"
+import { kitHref } from "~/content/nav"
 import { fileNameOf, importOf, inRegistry } from "~/content/registry"
 import type {
   AppEntry,
@@ -88,7 +89,7 @@ function GeneralComponentPage({ entry }: { entry: GeneralEntry }) {
       <PageHeader
         trail={[
           { label: "Components" },
-          { label: "General", href: "/components" },
+          { label: "General", href: kitHref("general") },
         ]}
         title={entry.name}
         description={entry.description}
@@ -132,7 +133,7 @@ function KitComponentPage({
   const registry = inRegistry(entry.registry) ? entry.registry : undefined
   const ready = registry !== undefined
   const imports = registry && importOf(registry, entry.imports)
-  const href = `/components/${kit}`
+  const href = kitHref(kit)
   return (
     <DocPage>
       <PageHeader

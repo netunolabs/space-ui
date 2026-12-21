@@ -136,7 +136,7 @@ export const guide: Guide = {
           name: "emptyLabel",
           type: "ReactNode",
           description:
-            "Shown in place of the list when the group has no rows. Without it, an empty group shows only its label.",
+            "Shown in place of the list when `children` is empty, such as an empty array. A fragment or a component counts as a row, even one that renders nothing. Without it, an empty group shows only its label.",
         },
       ],
     },

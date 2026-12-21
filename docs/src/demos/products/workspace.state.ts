@@ -93,25 +93,33 @@ export function useWorkspace() {
     conversations: start,
     currentId: "website-launch",
   })
-  const timers = useRef<number[]>([])
-  useEffect(() => () => timers.current.forEach(window.clearTimeout), [])
+  const replies = useRef(new Map<string, number>())
+  useEffect(
+    () => () => {
+      replies.current.forEach(window.clearTimeout)
+      replies.current.clear()
+    },
+    [],
+  )
 
   const { conversations, currentId } = state
   const current =
     conversations.find(({ id }) => id === currentId) ?? conversations[0]
 
   function send(text: string, files?: FileAttachment[]) {
-    const { id, working } = current
+    const { id } = current
     const agent = agentOf(current)
     dispatch({ type: "send", id, message: today(ME, text, files) })
-    if (!agent || working) return
-    const answer = () =>
+    if (!agent || replies.current.has(id)) return
+    const answer = () => {
+      replies.current.delete(id)
       dispatch({
         type: "reply",
         id,
         message: today(agent, "On it. I'll post the result here."),
       })
-    timers.current.push(window.setTimeout(answer, REPLY_MS))
+    }
+    replies.current.set(id, window.setTimeout(answer, REPLY_MS))
   }
 
   return {

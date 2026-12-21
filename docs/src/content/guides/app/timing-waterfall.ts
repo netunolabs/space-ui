@@ -121,7 +121,8 @@ export const guide: Guide = {
           name: "id",
           type: "string",
           required: true,
-          description: "Identifies the mark inside its lane.",
+          description:
+            "Identifies the mark, and must be unique inside its lane: the step's row and bar are found by it.",
         },
         {
           name: "label",

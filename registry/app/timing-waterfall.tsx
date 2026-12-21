@@ -14,6 +14,7 @@ import * as React from "react"
 type TimingTone = "neutral" | "info" | "success" | "warning" | "danger"
 
 type TimingMark = {
+  /** Unique in its lane: the waterfall finds the step's row and bar by it. */
   readonly id: string
   readonly label: string
   /** When the step ended, on the lane's clock. Its bar starts at the mark before it. */

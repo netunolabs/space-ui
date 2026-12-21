@@ -44,6 +44,7 @@ type WorkspaceChoiceProps = Omit<
   hiddenLabel?: string
 }
 
+/* The ui-sdk's item, not the kit's `MenuRadioItem`: the check goes at the end, and the kit's puts a dot at the start. */
 function WorkspaceChoice({
   label,
   icon,

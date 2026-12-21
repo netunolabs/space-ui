@@ -226,21 +226,48 @@ export const Containers: Story = {
 const dated = {
   startedAt: new Date("2025-03-04T14:30:00.000Z"),
   endpoint: new URL("https://api.example.com/v1/runs"),
+  price: { cents: 1250, toJSON: () => ({ amount: "12.50" }) },
 }
 
-/* A value with `toJSON`, such as a Date, shows the text that the copy has. */
+/* A value with `toJSON`, such as a Date, shows what it returns, as the copy does. */
 export const DatesAndUrls: Story = {
-  name: "Dates and URLs",
+  name: "Dates, URLs and toJSON",
   render: () => <JsonView value={dated} />,
   play: async ({ canvas }) => {
     await expect(canvas.getByText('"2025-03-04T14:30:00.000Z"')).toBeVisible()
     await expect(
       canvas.getByText('"https://api.example.com/v1/runs"'),
     ).toBeVisible()
+    await expect(
+      canvas.getByRole("treeitem", { name: 'amount: "12.50"' }),
+    ).toBeVisible()
+    await expect(canvas.queryByText("1250")).toBeNull()
     await expect(JSON.parse(stringifyJson(dated))).toEqual({
       startedAt: "2025-03-04T14:30:00.000Z",
       endpoint: "https://api.example.com/v1/runs",
+      price: { amount: "12.50" },
     })
+  },
+}
+
+class Unreadable {
+  readonly id = 7
+  toJSON(): never {
+    throw new Error("Not serializable")
+  }
+}
+
+const looping = { toJSON: (): unknown => ({ next: looping }) }
+
+/* A `toJSON` that throws leaves the value as it is, and one that returns its owner again stops at [Circular]. */
+export const OddToJson: Story = {
+  name: "A toJSON that throws or loops",
+  render: () => <JsonView value={{ unreadable: new Unreadable(), looping }} />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("treeitem", { name: "id: 7" })).toBeVisible()
+    await expect(
+      canvas.getByRole("treeitem", { name: "next: [Circular]" }),
+    ).toBeVisible()
   },
 }
 

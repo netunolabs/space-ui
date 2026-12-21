@@ -29,25 +29,27 @@ type Container = readonly unknown[] | Readonly<Record<string, unknown>>
 type Overrides = ReadonlyMap<string, boolean>
 
 const ROOT = "$"
-const NO_ANCESTORS: readonly object[] = []
+const NO_ANCESTORS: readonly unknown[] = []
 
 function isContainer(value: unknown): value is Container {
   return typeof value === "object" && value !== null
 }
 
-/* A Date or a URL has no entries of its own: it shows as the text that JSON.stringify writes. */
+/* Shows what JSON.stringify writes, as the copy does; a toJSON that throws leaves the value as it is. */
 function toPlain(value: unknown): unknown {
   if (!isContainer(value) || !("toJSON" in value)) return value
   if (typeof value.toJSON !== "function") return value
-  const json: unknown = value.toJSON()
-  return isContainer(json) ? value : json
+  try {
+    return value.toJSON()
+  } catch {
+    return value
+  }
 }
 
 function entriesOf(value: Container): [string, unknown][] {
-  const entries: [string, unknown][] = Array.isArray(value)
+  return Array.isArray(value)
     ? value.map((item, index) => [String(index), item])
     : Object.entries(value)
-  return entries.map(([key, item]) => [key, toPlain(item)])
 }
 
 /* Escaped like a JSON Pointer, so a key with "/" never collides with a nested key. */
@@ -84,19 +86,22 @@ type JsonItem = {
   children?: JsonItem[]
 }
 
+/* The original counts as an ancestor too: a toJSON that returns a new object holding its owner is still a cycle. */
 function itemOf(
-  json: unknown,
+  raw: unknown,
   path: string,
   label: string,
-  ancestors: readonly object[],
+  ancestors: readonly unknown[],
 ): JsonItem {
+  const json = toPlain(raw)
   const item = { value: path, label, json, indexed: false, circular: false }
   if (!isContainer(json)) return item
-  if (ancestors.includes(json)) return { ...item, circular: true }
+  if (ancestors.includes(json) || ancestors.includes(raw))
+    return { ...item, circular: true }
   const entries = entriesOf(json)
   if (entries.length === 0) return item
   const indexed = Array.isArray(json)
-  const inside = [...ancestors, json]
+  const inside = [...ancestors, raw, json]
   return {
     ...item,
     children: entries.map(([key, child]) => ({
@@ -283,7 +288,7 @@ function JsonView({
 }: JsonViewProps) {
   const [overrides, setOverrides] = React.useState<Overrides>(() => new Map())
   const root = React.useMemo(
-    () => itemOf(toPlain(value), ROOT, rootLabel, NO_ANCESTORS),
+    () => itemOf(value, ROOT, rootLabel, NO_ANCESTORS),
     [value, rootLabel],
   )
   const items = React.useMemo(() => [root], [root])

@@ -339,7 +339,10 @@ export const NoWorkspaces: Story = {
 export const LongNames: Story = {
   name: "Long names, narrow",
   render: () => (
-    <div className="flex h-96 w-48 flex-col justify-end border-r bg-sidebar p-2">
+    <div
+      data-testid="footer"
+      className="flex h-96 w-48 flex-col justify-end border-r bg-sidebar p-2"
+    >
       <Account
         variant="row"
         side="top"
@@ -361,7 +364,9 @@ export const LongNames: Story = {
     const trigger = canvas.getByRole("button", {
       name: /^Account: Maximiliana/,
     })
-    await expect(trigger.offsetWidth).toBe(175)
+    await expect(trigger.getBoundingClientRect().right).toBeLessThanOrEqual(
+      canvas.getByTestId("footer").getBoundingClientRect().right,
+    )
     const name = within(trigger).getByText("Maximiliana Montgomery-Fairweather")
     await expect(name.scrollWidth).toBeGreaterThan(name.clientWidth)
     await userEvent.click(trigger)

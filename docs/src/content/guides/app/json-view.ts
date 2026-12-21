@@ -31,7 +31,7 @@ export const guide: Guide = {
     {
       component: "JsonView",
       description:
-        "The box with the tree and the copy button. Strings, numbers, booleans and `null` each have their color. A `Date` or a `URL` shows as the text it has in JSON, and a reference back to an ancestor shows as `[Circular]`.",
+        "The box with the tree and the copy button. Strings, numbers, booleans and `null` each have their color. A value with `toJSON`, such as a `Date` or a `URL`, shows what `toJSON` returns, as the copy does, and a reference back to an ancestor shows as `[Circular]`.",
       props: [
         {
           name: "value",

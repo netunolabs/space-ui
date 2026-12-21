@@ -19,7 +19,7 @@ type SidebarVariant = "nav" | "page"
 
 type SidebarContextValue = {
   variant: SidebarVariant
-  setTitleId: (id: string | undefined) => void
+  setTitleId: React.Dispatch<React.SetStateAction<string | undefined>>
 }
 
 const SidebarContext = React.createContext<SidebarContextValue | null>(null)
@@ -96,7 +96,8 @@ function SidebarTitle({ render, id, className, ...props }: SidebarTitleProps) {
   const { variant, setTitleId } = React.useContext(SidebarContext) ?? {}
   React.useLayoutEffect(() => {
     setTitleId?.(titleId)
-    return () => setTitleId?.(undefined)
+    return () =>
+      setTitleId?.((current) => (current === titleId ? undefined : current))
   }, [setTitleId, titleId])
   return renderElement(
     "h2",
@@ -275,7 +276,7 @@ type SidebarGroupProps = Omit<React.ComponentProps<"div">, "children"> &
     action?: React.ReactNode
     /** The label becomes a button that opens and closes the group. */
     collapsible?: boolean
-    /** Shown in place of the list when the group has no children. */
+    /** Shown in place of the list when `children` is empty, such as `[]`. A fragment or a component counts as a row, even if it renders nothing. */
     emptyLabel?: React.ReactNode
     children?: React.ReactNode
   }
