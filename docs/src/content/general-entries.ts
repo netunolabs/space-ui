@@ -2,6 +2,13 @@ import type { GeneralEntry } from "./types"
 
 export const generalEntries: GeneralEntry[] = [
   {
+    slug: "alert",
+    name: "Alert",
+    description:
+      "A message that stays on the page, in a neutral tone or in one of four status tones. For news that comes and goes, use a toast.",
+    imports: ["Alert", "AlertTitle", "AlertDescription"],
+  },
+  {
     slug: "alert-dialog",
     name: "Alert dialog",
     description:
@@ -14,11 +21,32 @@ export const generalEntries: GeneralEntry[] = [
     ],
   },
   {
+    slug: "auto-height",
+    name: "Auto height",
+    description:
+      "A box that animates its height when the content changes. Put it inside a card or a dialog and the panel follows along.",
+    imports: ["AutoHeight"],
+  },
+  {
     slug: "button",
     name: "Button",
     description:
       "A button with style variants and sizes. An onClick that returns a Promise puts it in a pending state until it resolves.",
     imports: ["Button"],
+  },
+  {
+    slug: "card",
+    name: "Card",
+    description:
+      "A bordered surface that groups a title, its content and its actions.",
+    imports: [
+      "Card",
+      "CardHeader",
+      "CardTitle",
+      "CardDescription",
+      "CardContent",
+      "CardFooter",
+    ],
   },
   {
     slug: "carousel",
@@ -127,6 +155,13 @@ export const generalEntries: GeneralEntry[] = [
     imports: ["Meter", "MeterLabel", "MeterTrack", "MeterIndicator"],
   },
   {
+    slug: "otp-input",
+    name: "OTP input",
+    description:
+      "A field for a one-time code, with a slot per character. Pasting or autofill completes every slot at once.",
+    imports: ["OTPInput", "OTPInputGroup", "OTPInputSlot", "OTPInputSeparator"],
+  },
+  {
     slug: "password-input",
     name: "Password input",
     description:
@@ -167,6 +202,13 @@ export const generalEntries: GeneralEntry[] = [
     description:
       "Picks one or more options from a popup list. Supports groups, multiple selection and a search field inside the popup.",
     imports: ["Select", "SelectTrigger", "SelectContent", "SelectItem"],
+  },
+  {
+    slug: "separator",
+    name: "Separator",
+    description:
+      'A horizontal or vertical line between groups of content. SeparatorLabel puts a word in the middle, such as "or".',
+    imports: ["Separator", "SeparatorLabel"],
   },
   {
     slug: "slider",

@@ -181,3 +181,41 @@ export const SharedShortcut: Story = {
     }
   },
 }
+
+const alerts = createToaster({ duration: Number.POSITIVE_INFINITY })
+
+/* From the top, the stack grows down: the newest is at the edge and the older ones show below it. */
+export const Top: Story = {
+  render: () => <Toaster toaster={alerts} side="top" aria-label="Alerts" />,
+  play: async () => {
+    const page = within(document.body)
+    alerts.dismiss()
+    try {
+      alerts.error("Check the email")
+      alerts.error("Check the fields", {
+        description: "Fix the highlighted fields to continue.",
+      })
+      const newest = await page.findByText("Check the fields")
+      const region = page.getByRole("region", { name: "Alerts" })
+      const cards = () =>
+        Array.from(region.querySelectorAll("li"), (card) =>
+          card.getBoundingClientRect(),
+        )
+      const front = newest.closest("li") as HTMLElement
+      await waitFor(() => {
+        expect(front.getBoundingClientRect().top).toBeCloseTo(16, 0)
+        expect(Math.max(...cards().map((card) => card.bottom))).toBeGreaterThan(
+          front.getBoundingClientRect().bottom + 4,
+        )
+      })
+      within(front).getByRole("button", { name: "Close" }).focus()
+      await waitFor(() => {
+        const [first, second] = cards().sort((a, b) => a.top - b.top)
+        expect(second.top - first.bottom).toBeCloseTo(12, 0)
+      })
+    } finally {
+      ;(document.activeElement as HTMLElement | null)?.blur()
+      alerts.dismiss()
+    }
+  },
+}

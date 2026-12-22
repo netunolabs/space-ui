@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auto-height",
+  "title": "Auto Height",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/auto-height.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"cn\"\nimport * as React from \"react\"\n\nconst reducedMotion = (node: Element) =>\n  window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches ||\n  node.closest(\"[data-motion=reduce]\") !== null\n\n/* The height stays `auto` at rest and only the animation sets it, so nothing is cut off once it ends. */\nfunction useHeightAnimation(duration: number) {\n  const outer = React.useRef<HTMLDivElement>(null)\n  const inner = React.useRef<HTMLDivElement>(null)\n  const latest = React.useRef(duration)\n  React.useLayoutEffect(() => {\n    latest.current = duration\n  })\n\n  React.useLayoutEffect(() => {\n    const box = outer.current\n    const content = inner.current\n    if (!box || !content) return\n    let running: Animation | undefined\n    let width = content.offsetWidth\n    let height = content.offsetHeight\n\n    const stop = () => {\n      running?.cancel()\n      running = undefined\n      delete box.dataset.resizing\n    }\n    const observer = new ResizeObserver(() => {\n      const from = running ? box.offsetHeight : height\n      const sameWidth = content.offsetWidth === width\n      width = content.offsetWidth\n      if (content.offsetHeight === height) return\n      height = content.offsetHeight\n      stop()\n      /* A new width rewraps the text: following it with an animation would lag behind the window. */\n      if (!sameWidth || from === 0 || height === 0 || reducedMotion(box)) return\n      box.dataset.resizing = \"\"\n      running = box.animate(\n        [{ height: `${from}px` }, { height: `${height}px` }],\n        {\n          duration: latest.current,\n          easing: \"cubic-bezier(0.22, 1, 0.36, 1)\",\n        },\n      )\n      running.onfinish = stop\n    })\n    observer.observe(content)\n    return () => {\n      observer.disconnect()\n      stop()\n    }\n  }, [])\n\n  return { outer, inner }\n}\n\ntype AutoHeightProps = Omit<React.ComponentProps<\"div\">, \"ref\"> & {\n  /** How long the height takes to follow the content, in ms. */\n  duration?: number\n}\n\nfunction AutoHeight({\n  className,\n  children,\n  duration = 260,\n  ...props\n}: AutoHeightProps) {\n  const { outer, inner } = useHeightAnimation(duration)\n  return (\n    <div\n      ref={outer}\n      data-slot=\"auto-height\"\n      className={cn(\n        \"w-full min-w-0 [overflow-clip-margin:4px] data-resizing:overflow-clip\",\n        className,\n      )}\n      {...props}\n    >\n      {/* `flow-root` keeps the margins of the content inside the measured height. */}\n      <div ref={inner} className=\"flow-root\">\n        {children}\n      </div>\n    </div>\n  )\n}\n\nexport type { AutoHeightProps }\nexport { AutoHeight }\n",
+      "type": "registry:ui",
+      "target": "@ui/auto-height.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "title": "Otp Input",
+  "dependencies": [
+    "@tabler/icons-react",
+    "@ui-sdk/react"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/otp-input.tsx",
+      "content": "\"use client\"\n\nimport { IconMinus } from \"@tabler/icons-react\"\nimport {\n  createOTPInputController,\n  type OTPInputController,\n  OTPInputGroup as OTPInputGroupPrimitive,\n  OTPInput as OTPInputPrimitive,\n  OTPInputSeparator as OTPInputSeparatorPrimitive,\n  OTPInputSlot as OTPInputSlotPrimitive,\n} from \"@ui-sdk/react/otp-input\"\nimport type * as React from \"react\"\n\nimport { partClass } from \"@/lib/part-class\"\n\n/* Without children, one group with a slot per character of `maxLength`. */\nfunction OTPInput({\n  className,\n  children,\n  maxLength = 6,\n  ...props\n}: React.ComponentProps<typeof OTPInputPrimitive>) {\n  return (\n    <OTPInputPrimitive\n      maxLength={maxLength}\n      className={partClass(\n        \"group/otp relative flex w-full items-center gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      {children ?? (\n        <OTPInputGroup>\n          {Array.from({ length: maxLength }, (_, index) => (\n            <OTPInputSlot key={index} index={index} />\n          ))}\n        </OTPInputGroup>\n      )}\n    </OTPInputPrimitive>\n  )\n}\n\nfunction OTPInputGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof OTPInputGroupPrimitive>) {\n  return (\n    <OTPInputGroupPrimitive\n      className={partClass(\"flex min-w-0 flex-1 gap-2\", className)}\n      {...props}\n    />\n  )\n}\n\n/* `aria-invalid` lands on the only real input, a sibling of the slots: they read it through the root. */\nconst slotBase =\n  \"relative flex h-12 min-w-0 flex-1 items-center justify-center rounded-lg border border-input bg-transparent font-mono text-xl font-medium shadow-xs transition-[color,box-shadow,border-color] group-has-[input[aria-invalid=true]]/otp:border-destructive group-has-[input:read-only]/otp:bg-muted data-active:z-1 data-active:border-ring data-active:ring-[3px] data-active:ring-ring motion-reduce:transition-none dark:bg-input/30 data-fake-caret:after:h-5 data-fake-caret:after:w-px data-fake-caret:after:animate-blink data-fake-caret:after:bg-foreground motion-reduce:data-fake-caret:after:animate-none\"\n\nfunction OTPInputSlot({\n  className,\n  ...props\n}: React.ComponentProps<typeof OTPInputSlotPrimitive>) {\n  return (\n    <OTPInputSlotPrimitive\n      className={partClass(slotBase, className)}\n      {...props}\n    />\n  )\n}\n\nfunction OTPInputSeparator({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<typeof OTPInputSeparatorPrimitive>) {\n  return (\n    <OTPInputSeparatorPrimitive\n      className={partClass(\n        \"flex shrink-0 items-center text-muted-foreground [&_svg]:size-4\",\n        className,\n      )}\n      {...props}\n    >\n      {children ?? <IconMinus aria-hidden=\"true\" />}\n    </OTPInputSeparatorPrimitive>\n  )\n}\n\nexport type { OTPInputController }\nexport {\n  createOTPInputController,\n  OTPInput,\n  OTPInputGroup,\n  OTPInputSeparator,\n  OTPInputSlot,\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/otp-input.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

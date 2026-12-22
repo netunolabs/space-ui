@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "Alert",
+  "dependencies": [
+    "@tabler/icons-react",
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/alert.tsx",
+      "content": "import {\n  IconAlertCircle,\n  IconAlertTriangle,\n  IconCircleCheck,\n  IconInfoCircle,\n} from \"@tabler/icons-react\"\nimport { cva } from \"class-variance-authority\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\ntype AlertVariant = \"default\" | \"info\" | \"success\" | \"warning\" | \"danger\"\n\nconst alertVariants = cva(\n  \"flex w-full items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm text-foreground\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-surface-recessed [&>svg]:text-icon\",\n        info: \"border-status-info/25 bg-status-info/12 [&>svg]:text-status-info-text\",\n        success:\n          \"border-status-success/25 bg-status-success/12 [&>svg]:text-status-success-text\",\n        warning:\n          \"border-status-warning/25 bg-status-warning/12 [&>svg]:text-status-warning-text\",\n        danger:\n          \"border-status-danger/25 bg-status-danger/12 [&>svg]:text-status-danger-text\",\n      },\n    },\n    defaultVariants: { variant: \"default\" },\n  },\n)\n\nconst icons: Record<AlertVariant, React.ReactNode> = {\n  default: null,\n  info: <IconInfoCircle aria-hidden=\"true\" />,\n  success: <IconCircleCheck aria-hidden=\"true\" />,\n  warning: <IconAlertTriangle aria-hidden=\"true\" />,\n  danger: <IconAlertCircle aria-hidden=\"true\" />,\n}\n\ntype AlertProps = React.ComponentProps<\"div\"> & {\n  variant?: AlertVariant\n  /** Replaces the icon of the variant; `null` removes it. */\n  icon?: React.ReactNode\n}\n\nfunction Alert({\n  className,\n  variant = \"default\",\n  icon = icons[variant],\n  children,\n  ...props\n}: AlertProps) {\n  return (\n    <div\n      role={variant === \"danger\" ? \"alert\" : \"status\"}\n      data-slot=\"alert\"\n      data-variant={variant}\n      className={cn(\n        alertVariants({ variant }),\n        \"[&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0\",\n        className,\n      )}\n      {...props}\n    >\n      {icon}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">{children}</div>\n    </div>\n  )\n}\n\nfunction AlertTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-title\"\n      className={cn(\"font-medium\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction AlertDescription({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-description\"\n      className={cn(\n        \"text-pretty [&_a]:underline [&_a]:underline-offset-4\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type { AlertProps, AlertVariant }\nexport { Alert, AlertDescription, AlertTitle }\n",
+      "type": "registry:ui",
+      "target": "@ui/alert.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

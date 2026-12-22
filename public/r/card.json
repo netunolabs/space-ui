@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "title": "Card",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/card.tsx",
+      "content": "import { cn } from \"cn\"\nimport type * as React from \"react\"\n\nfunction Card({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card\"\n      className={cn(\n        \"flex w-full min-w-0 flex-col gap-6 rounded-xl border bg-card p-6 text-card-foreground\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CardHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-header\"\n      className={cn(\"flex min-w-0 flex-col gap-2\", className)}\n      {...props}\n    />\n  )\n}\n\ntype CardTitleProps = React.ComponentProps<\"div\"> & {\n  /** Renders an `h1` to `h6`. Without it, the title is a `div`, outside the outline of the page. */\n  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6\n}\n\nfunction CardTitle({ className, headingLevel, ...props }: CardTitleProps) {\n  const Title = headingLevel ? (`h${headingLevel}` as const) : \"div\"\n  return (\n    <Title\n      data-slot=\"card-title\"\n      className={cn(\n        \"text-lg leading-tight font-medium text-balance\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CardDescription({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-description\"\n      className={cn(\"text-sm text-pretty text-muted-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction CardContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-content\"\n      className={cn(\"min-w-0\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction CardFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-footer\"\n      className={cn(\"flex min-w-0 flex-wrap items-center gap-2\", className)}\n      {...props}\n    />\n  )\n}\n\nexport type { CardTitleProps }\nexport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }\n",
+      "type": "registry:ui",
+      "target": "@ui/card.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -52,6 +52,7 @@ const variantClasses = cva(
         compact:
           "h-7 gap-1.5 px-2.5 text-[13px] has-[>svg]:px-2 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-10 px-6 has-[>svg]:px-4",
+        xl: "h-11 gap-3 px-6 has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-[18px]",
         icon: "size-9",
         "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8 rounded-md",

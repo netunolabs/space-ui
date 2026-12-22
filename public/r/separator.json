@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "title": "Separator",
+  "dependencies": [
+    "@ui-sdk/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/separator.tsx",
+      "content": "import { Separator as SeparatorPrimitive } from \"@ui-sdk/react/separator\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { partClass } from \"@/lib/part-class\"\n\nfunction Separator({\n  className,\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive>) {\n  return (\n    <SeparatorPrimitive\n      className={partClass(\n        \"shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\n/* The text already says that the two sides are apart, so the lines are only decoration. */\nfunction SeparatorLabel({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"separator-label\"\n      className={cn(\n        \"flex w-full items-center gap-4 text-[13px] text-faint-foreground\",\n        className,\n      )}\n      {...props}\n    >\n      <Separator decorative className=\"min-w-0 flex-1\" />\n      {children}\n      <Separator decorative className=\"min-w-0 flex-1\" />\n    </div>\n  )\n}\n\nexport { Separator, SeparatorLabel }\n",
+      "type": "registry:ui",
+      "target": "@ui/separator.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

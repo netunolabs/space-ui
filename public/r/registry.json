@@ -55,6 +55,44 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "dependencies": [
+        "@tabler/icons-react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auto-height",
+      "type": "registry:ui",
+      "title": "Auto Height",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/auto-height.tsx",
+          "type": "registry:ui",
+          "target": "@ui/auto-height.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -71,6 +109,24 @@
           "path": "registry/ui/button.tsx",
           "type": "registry:ui",
           "target": "@ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
         }
       ]
     },
@@ -312,6 +368,25 @@
       ]
     },
     {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "Otp Input",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/otp-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "password-input",
       "type": "registry:ui",
       "title": "Password Input",
@@ -429,6 +504,25 @@
           "path": "registry/ui/select.tsx",
           "type": "registry:ui",
           "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
         }
       ]
     },

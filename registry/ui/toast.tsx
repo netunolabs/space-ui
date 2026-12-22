@@ -24,20 +24,20 @@ import * as React from "react"
 
 import { buttonVariants } from "./button"
 
-/* ui-sdk only gives `--toast-*`, `data-front` and `data-expanded`: the stack is made by the
-   classes below, tuned only for `side="bottom"`. */
+/* ui-sdk only gives `--toast-*` and the `data-*` states: these classes make the stack.
+   `--away` is the sign of the way from the edge to the middle. */
 
 const region =
-  "group/toaster fixed inset-auto bottom-4 m-0 h-(--toast-front-height) w-[356px] max-w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0 data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] data-[align=center]:left-1/2 data-[align=center]:-translate-x-1/2 data-[align=end]:right-4 data-[align=start]:left-4"
+  "group/toaster fixed inset-auto bottom-4 [--away:-1] m-0 h-(--toast-front-height) w-[356px] max-w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0 data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*0.75rem)] data-[align=center]:left-1/2 data-[align=center]:-translate-x-1/2 data-[align=end]:right-4 data-[align=start]:left-4 data-[side=top]:top-4 data-[side=top]:bottom-auto data-[side=top]:[--away:1]"
 
 const card = cn(
-  "absolute inset-x-0 bottom-0 z-[calc(100-var(--toast-index))] flex h-(--toast-height) items-start gap-3 overflow-hidden rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-lg select-none",
-  // the stack: each toast moves up 12px and shrinks 5% per position
-  "[--y:calc(var(--toast-index)*-0.75rem)] [scale:calc(1-var(--toast-index)*0.05)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))]",
+  "absolute inset-x-0 bottom-0 group-data-[side=top]/toaster:top-0 group-data-[side=top]/toaster:bottom-auto z-[calc(100-var(--toast-index))] flex h-(--toast-height) items-start gap-3 overflow-hidden rounded-xl border bg-popover p-4 text-sm text-popover-foreground shadow-lg select-none",
+  // the stack: each toast moves 12px away from the edge and shrinks 5% per position
+  "[--y:calc(var(--away)*var(--toast-index)*0.75rem)] [scale:calc(1-var(--toast-index)*0.05)] [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))]",
   "transition-[translate,scale,opacity,height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
   "[&:not([data-front]):not([data-expanded])]:h-(--toast-front-height)",
-  "data-expanded:[--y:calc(-1*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:[scale:1]",
-  "data-starting-style:transition-none data-starting-style:data-front:[--y:100%]",
+  "data-expanded:[--y:calc(var(--away)*(var(--toast-offset)+var(--toast-index)*0.75rem))] data-expanded:[scale:1]",
+  "data-starting-style:transition-none data-starting-style:data-front:[--y:calc(var(--away)*-100%)]",
   "[&[data-starting-style]:not([data-front])]:opacity-0 data-ending-style:opacity-0",
   "data-swiping:transition-none motion-reduce:transition-[opacity]",
 )
@@ -164,7 +164,7 @@ function useToastShortcut(
   }
 }
 
-type ToasterProps = Omit<ToastRegionProps, "children" | "side">
+type ToasterProps = Omit<ToastRegionProps, "children">
 
 function Toaster({
   className,

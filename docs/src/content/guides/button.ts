@@ -81,10 +81,10 @@ export const guide: Guide = {
         },
         {
           name: "size",
-          type: '"xs" | "compact" | "sm" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg"',
+          type: '"xs" | "compact" | "sm" | "default" | "lg" | "xl" | "icon-xs" | "icon-sm" | "icon" | "icon-lg"',
           default: '"default"',
           description:
-            "Height and padding: `xs` is 24px, `compact` 28px, `sm` 32px, `default` 36px and `lg` 40px. The `icon-*` sizes are square.",
+            "Height and padding: `xs` is 24px, `compact` 28px, `sm` 32px, `default` 36px, `lg` 40px and `xl` 44px, the touch target for sign-in and other full-width actions. The `icon-*` sizes are square.",
         },
         {
           name: "onClick",

@@ -43,6 +43,7 @@ const meta = {
         "compact",
         "default",
         "lg",
+        "xl",
         "icon-xs",
         "icon-sm",
         "icon",
@@ -77,6 +78,7 @@ export const Sizes: Story = {
       <Button size="sm">sm</Button>
       <Button size="default">default</Button>
       <Button size="lg">lg</Button>
+      <Button size="xl">xl</Button>
     </div>
   ),
 }
