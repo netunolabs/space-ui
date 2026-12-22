@@ -34,6 +34,26 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
@@ -3703,6 +3723,52 @@
       ]
     },
     {
+      "name": "settings-dialog",
+      "type": "registry:ui",
+      "title": "Settings Dialog",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/dialog",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/settings-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/settings-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-list",
+      "type": "registry:ui",
+      "title": "Settings List",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/settings-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/settings-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -3725,6 +3791,29 @@
           "path": "registry/app/sidebar.tsx",
           "type": "registry:ui",
           "target": "@ui/app/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-picker",
+      "type": "registry:ui",
+      "title": "Theme Picker",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/radio-group",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/theme-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/theme-picker.tsx"
         }
       ]
     },

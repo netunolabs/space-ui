@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-list",
+  "title": "Settings List",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/app/settings-list.tsx",
+      "content": "import { cn } from \"cn\"\nimport type * as React from \"react\"\n\nfunction SettingsList({ className, ...props }: React.ComponentProps<\"ul\">) {\n  return (\n    <ul\n      data-slot=\"settings-list\"\n      className={cn(\"w-full min-w-0 divide-y rounded-xl border\", className)}\n      {...props}\n    />\n  )\n}\n\ntype SettingsRowProps = React.ComponentProps<\"li\"> & {\n  label: React.ReactNode\n  description?: React.ReactNode\n  /** A Tabler icon or a logo, 18px. Decorative: the label says it. */\n  icon?: React.ReactNode\n}\n\n/* `children` is the control on the right; it drops below the text when both don't fit. */\nfunction SettingsRow({\n  label,\n  description,\n  icon,\n  className,\n  children,\n  ...props\n}: SettingsRowProps) {\n  return (\n    <li\n      data-slot=\"settings-row\"\n      className={cn(\n        \"flex min-h-16 flex-wrap items-center gap-3 px-4 py-3 text-sm\",\n        className,\n      )}\n      {...props}\n    >\n      {icon !== undefined && (\n        <span\n          aria-hidden=\"true\"\n          className=\"shrink-0 text-icon [&>svg:not([class*='size-'])]:size-4.5\"\n        >\n          {icon}\n        </span>\n      )}\n      <div className=\"flex min-w-0 flex-[1_1_11rem] flex-col\">\n        <span className=\"font-medium break-words\">{label}</span>\n        {description !== undefined && (\n          <span className=\"text-pretty break-words text-muted-foreground\">\n            {description}\n          </span>\n        )}\n      </div>\n      {children}\n    </li>\n  )\n}\n\nexport type { SettingsRowProps }\nexport { SettingsList, SettingsRow }\n",
+      "type": "registry:ui",
+      "target": "@ui/app/settings-list.tsx"
+    }
+  ],
+  "categories": [
+    "app"
+  ],
+  "type": "registry:ui"
+}

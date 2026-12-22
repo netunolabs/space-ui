@@ -2,6 +2,18 @@ import type { GeneralEntry } from "./types"
 
 export const generalEntries: GeneralEntry[] = [
   {
+    slug: "accordion",
+    name: "Accordion",
+    description:
+      "A bordered list of headings that open to show their content, one at a time or several. For questions, licenses and other text people look up.",
+    imports: [
+      "Accordion",
+      "AccordionItem",
+      "AccordionTrigger",
+      "AccordionPanel",
+    ],
+  },
+  {
     slug: "alert",
     name: "Alert",
     description:

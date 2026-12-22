@@ -4,6 +4,7 @@ import type { AppSection, Demo, DemoLoader } from "../types"
 import { account } from "./account"
 import { inspect } from "./inspect"
 import { navigation } from "./navigation"
+import { settings } from "./settings"
 import { shell } from "./shell"
 
 const sections: AppSection[] = [
@@ -24,6 +25,12 @@ const sections: AppSection[] = [
     title: "Account",
     lead: "Who is signed in and where they are working, one click from any screen.",
     entries: account,
+  },
+  {
+    id: "settings",
+    title: "Settings",
+    lead: "The window where people change how the app works for them, and the rows and choices inside it.",
+    entries: settings,
   },
   {
     id: "inspect",

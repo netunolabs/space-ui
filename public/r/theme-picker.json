@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-picker",
+  "title": "Theme Picker",
+  "dependencies": [
+    "@ui-sdk/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/radio-group",
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/app/theme-picker.tsx",
+      "content": "\"use client\"\n\nimport { Radio } from \"@ui-sdk/react/radio\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { RadioGroup } from \"@/components/ui/radio-group\"\nimport { partClass } from \"@/lib/part-class\"\n\ntype Theme = \"light\" | \"dark\" | \"system\"\n\nconst themes: readonly Theme[] = [\"light\", \"dark\", \"system\"]\n\nconst defaultLabels: Record<Theme, string> = {\n  light: \"Light\",\n  dark: \"Dark\",\n  system: \"System\",\n}\n\n/* The tokens are `light-dark()`, so `scheme-*` paints each theme whatever the page's own is. */\nfunction Scene({ className }: { className: string }) {\n  return (\n    <span className={cn(\"absolute inset-0 block bg-background\", className)}>\n      <span className=\"absolute inset-y-0 left-0 w-[14%] bg-rail\" />\n      <span className=\"absolute top-[20%] left-[24%] h-[8%] w-[34%] rounded-full bg-input\" />\n      <span className=\"absolute inset-x-[10%] top-[40%] bottom-[16%] left-[24%] rounded-[5px] border\" />\n      <span className=\"absolute top-[54%] left-[30%] h-[11%] w-[22%] rounded-full bg-primary\" />\n    </span>\n  )\n}\n\ntype ThemePickerProps = Omit<\n  React.ComponentProps<typeof RadioGroup<Theme>>,\n  \"children\"\n> & {\n  /** The name of each option, for an app in another language. */\n  labels?: Record<Theme, string>\n}\n\nfunction ThemePicker({\n  labels = defaultLabels,\n  className,\n  ...props\n}: ThemePickerProps) {\n  return (\n    <RadioGroup<Theme>\n      className={partClass(\n        \"w-full grid-cols-[repeat(3,minmax(0,1fr))]\",\n        className,\n      )}\n      {...props}\n    >\n      {themes.map((theme) => (\n        <Radio\n          key={theme}\n          value={theme}\n          className=\"group/theme flex min-w-0 cursor-pointer flex-col gap-2 text-center text-[13px] leading-5 outline-none select-none data-disabled:cursor-not-allowed data-disabled:opacity-50\"\n        >\n          <span\n            aria-hidden=\"true\"\n            className=\"relative block aspect-8/5 w-full overflow-hidden rounded-lg border border-input outline-offset-2 outline-ring group-focus-visible/theme:outline-3 group-data-checked/theme:border-primary group-data-checked/theme:ring-1 group-data-checked/theme:ring-primary\"\n          >\n            <Scene\n              className={theme === \"dark\" ? \"scheme-dark\" : \"scheme-light\"}\n            />\n            {theme === \"system\" && (\n              <Scene className=\"scheme-dark [clip-path:inset(0_0_0_50%)]\" />\n            )}\n          </span>\n          {labels[theme]}\n        </Radio>\n      ))}\n    </RadioGroup>\n  )\n}\n\nexport type { Theme, ThemePickerProps }\nexport { ThemePicker }\n",
+      "type": "registry:ui",
+      "target": "@ui/app/theme-picker.tsx"
+    }
+  ],
+  "categories": [
+    "app"
+  ],
+  "type": "registry:ui"
+}

@@ -1,6 +1,15 @@
 /* The only definition of color, type and shape in the kit.
    The theme follows `data-theme` on <html> through `light-dark()`. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme="system"], [data-theme="system"] *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   color-scheme: light;
