@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "dependencies": [
+    "@tabler/icons-react",
+    "@ui-sdk/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/accordion.tsx",
+      "content": "\"use client\"\n\nimport { IconChevronDown } from \"@tabler/icons-react\"\nimport {\n  AccordionHeader,\n  AccordionItem as AccordionItemPrimitive,\n  AccordionPanel as AccordionPanelPrimitive,\n  Accordion as AccordionPrimitive,\n  AccordionTrigger as AccordionTriggerPrimitive,\n} from \"@ui-sdk/react/accordion\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { partClass } from \"@/lib/part-class\"\n\nfunction Accordion({\n  className,\n  ...props\n}: React.ComponentProps<typeof AccordionPrimitive>) {\n  return (\n    <AccordionPrimitive\n      className={partClass(\n        \"w-full min-w-0 divide-y overflow-hidden rounded-xl border\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AccordionItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof AccordionItemPrimitive>) {\n  return (\n    <AccordionItemPrimitive\n      className={partClass(\"min-w-0\", className)}\n      {...props}\n    />\n  )\n}\n\ntype AccordionTriggerProps = Omit<\n  React.ComponentProps<typeof AccordionTriggerPrimitive>,\n  \"children\"\n> & {\n  /** Beside the label, in the muted color, such as an author. */\n  description?: React.ReactNode\n  /** Before the arrow, such as a count or a license name. */\n  end?: React.ReactNode\n  /** The heading around the button. Match it to the page's outline. */\n  headingLevel?: 2 | 3 | 4 | 5 | 6\n  children?: React.ReactNode\n}\n\nfunction AccordionTrigger({\n  description,\n  end,\n  headingLevel = 3,\n  className,\n  children,\n  ...props\n}: AccordionTriggerProps) {\n  const Heading = `h${headingLevel}` as const\n  return (\n    <AccordionHeader render={<Heading />}>\n      <AccordionTriggerPrimitive\n        className={partClass(\n          \"group/accordion-trigger flex min-h-11 w-full cursor-pointer items-center gap-3 px-4 py-2 text-left text-sm font-normal outline-none hover:bg-foreground/4 focus-visible:inset-ring-2 focus-visible:inset-ring-ring aria-disabled:cursor-not-allowed aria-disabled:opacity-50\",\n          className,\n        )}\n        {...props}\n      >\n        <span className=\"flex min-w-0 flex-1 flex-wrap gap-x-2\">\n          <span className=\"min-w-0 font-medium break-words\">{children}</span>\n          {!!description && (\n            <span className=\"min-w-0 break-words text-muted-foreground\">\n              {\" \"}\n              {description}\n            </span>\n          )}\n        </span>\n        {end !== undefined && end !== null && end !== false && (\n          <span className=\"shrink-0 text-[13px] text-muted-foreground\">\n            {\" \"}\n            {end}\n          </span>\n        )}\n        <IconChevronDown\n          aria-hidden=\"true\"\n          className=\"size-4 shrink-0 text-icon transition-[rotate] duration-150 group-data-open/accordion-trigger:rotate-180 reduced-motion:transition-none\"\n        />\n      </AccordionTriggerPrimitive>\n    </AccordionHeader>\n  )\n}\n\n/* The class goes on the inside: padding on the panel itself would keep it from closing to 0. */\nfunction AccordionPanel({\n  className,\n  children,\n  ...props\n}: Omit<\n  React.ComponentProps<typeof AccordionPanelPrimitive>,\n  \"className\" | \"children\"\n> & { className?: string; children?: React.ReactNode }) {\n  return (\n    <AccordionPanelPrimitive\n      className=\"h-(--accordion-panel-height) overflow-hidden text-sm transition-[height,opacity] duration-150 ease-out data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 reduced-motion:transition-none\"\n      {...props}\n    >\n      <div className={cn(\"px-4 pt-1 pb-4 text-muted-foreground\", className)}>\n        {children}\n      </div>\n    </AccordionPanelPrimitive>\n  )\n}\n\nexport type { AccordionTriggerProps }\nexport { Accordion, AccordionItem, AccordionPanel, AccordionTrigger }\n",
+      "type": "registry:ui",
+      "target": "@ui/accordion.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

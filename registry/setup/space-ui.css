@@ -1,6 +1,15 @@
 /* The only definition of color, type and shape in the kit.
    The theme follows `data-theme` on <html> through `light-dark()`. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where([data-theme="system"], [data-theme="system"] *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   color-scheme: light;
@@ -30,7 +39,12 @@
   --face-hair-grey: #8a8a8a;
   --face-sun: #e8c547;
   --face-coral: #e07b5f;
+}
 
+/* `[data-theme]` too: a build for older browsers resolves `light-dark()`
+   where the token is declared, so each themed part declares them again. */
+:root,
+[data-theme] {
   --background: light-dark(var(--white), var(--black));
   --foreground: light-dark(var(--black), #f5f5f5);
 
