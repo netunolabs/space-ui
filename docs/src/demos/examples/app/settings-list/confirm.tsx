@@ -6,6 +6,12 @@ import { Button } from "@/components/ui/button"
 
 export default function SettingsListConfirm() {
   const [asking, setAsking] = useState(false)
+  const [answered, setAnswered] = useState(false)
+
+  function answer() {
+    setAsking(false)
+    setAnswered(true)
+  }
 
   return (
     <SettingsList aria-label="Linked accounts" className="max-w-md">
@@ -18,24 +24,21 @@ export default function SettingsListConfirm() {
       >
         {asking ? (
           <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setAsking(false)}
-            >
+            <Button variant="outline" size="sm" onClick={answer}>
               Yes, unlink
             </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              autoFocus
-              onClick={() => setAsking(false)}
-            >
+            <Button variant="ghost" size="sm" autoFocus onClick={answer}>
               Cancel
             </Button>
           </div>
         ) : (
-          <Button variant="outline" size="sm" onClick={() => setAsking(true)}>
+          // The focused button left the screen: only then does this one take the focus.
+          <Button
+            variant="outline"
+            size="sm"
+            autoFocus={answered}
+            onClick={() => setAsking(true)}
+          >
             Unlink
           </Button>
         )}

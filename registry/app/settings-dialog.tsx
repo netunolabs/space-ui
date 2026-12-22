@@ -149,7 +149,7 @@ function SettingsDialogItem({
       )}
       {...props}
     >
-      {icon !== undefined && (
+      {icon && (
         <span
           aria-hidden="true"
           className="grid size-4 shrink-0 place-items-center text-icon [&>svg:not([class*='size-'])]:size-4"
@@ -190,7 +190,7 @@ function SettingsDialogPanel({
         <h3 className="text-lg leading-6 font-semibold text-balance">
           {title}
         </h3>
-        {description !== undefined && (
+        {description && (
           <p className="text-sm text-pretty text-muted-foreground">
             {description}
           </p>

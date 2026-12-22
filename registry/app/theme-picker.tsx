@@ -32,7 +32,7 @@ function Scene({
     >
       <span className="absolute inset-y-0 left-0 w-[14%] bg-rail" />
       <span className="absolute top-[20%] left-[24%] h-[8%] w-[34%] rounded-full bg-input" />
-      <span className="absolute inset-x-[10%] top-[40%] bottom-[16%] left-[24%] rounded-[5px] border" />
+      <span className="absolute top-[40%] right-[10%] bottom-[16%] left-[24%] rounded-[5px] border" />
       <span className="absolute top-[54%] left-[30%] h-[11%] w-[22%] rounded-full bg-primary" />
     </span>
   )
