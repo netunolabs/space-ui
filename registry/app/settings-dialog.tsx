@@ -83,7 +83,7 @@ function SettingsDialogContent({
         aria-label={closeLabel}
         className={cn(
           buttonVariants({ variant: "ghost", size: "icon-sm" }),
-          "absolute top-3.5 right-3.5 text-muted-foreground",
+          "absolute top-3.5 right-3.5 text-muted-foreground sm:bg-background",
         )}
       >
         <IconX aria-hidden="true" />
