@@ -37,7 +37,7 @@ You need an app with Vite, React and Tailwind CSS.
 {
   "style": "ui-sdk-space",
   "registries": {
-    "@space-ui": "https://raw.githubusercontent.com/netunolabs/space-ui/v0.7.0/public/r/{name}.json"
+    "@space-ui": "https://raw.githubusercontent.com/netunolabs/space-ui/v0.8.0/public/r/{name}.json"
   }
 }
 ```
