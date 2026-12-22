@@ -25,7 +25,8 @@ export const guide: Guide = {
           name: "maxLength",
           type: "number",
           default: "6",
-          description: "How many characters the code has.",
+          description:
+            "How many characters the code has. With children, render this many slots.",
         },
         {
           name: "pattern",

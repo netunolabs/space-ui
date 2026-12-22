@@ -159,7 +159,7 @@ export const generalEntries: GeneralEntry[] = [
     name: "OTP input",
     description:
       "A field for a one-time code, with a slot per character. Pasting or autofill completes every slot at once.",
-    imports: ["OTPInput"],
+    imports: ["OTPInput", "OTPInputGroup", "OTPInputSlot", "OTPInputSeparator"],
   },
   {
     slug: "password-input",

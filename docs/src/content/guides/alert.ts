@@ -12,7 +12,7 @@ export const guide: Guide = {
       id: "with-action",
       title: "With an action",
       description:
-        "Children stack under the title, so a small `Button` fits after the description. `icon` swaps the icon of the variant, and `icon={null}` removes it.",
+        "Children stack under the title, so a small `Button` fits after the description. `icon` swaps the icon of the variant, and `icon={null}` removes it. The same `Alert` stays mounted when the state changes, so the new text is announced.",
     },
   ],
   api: [
