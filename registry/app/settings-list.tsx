@@ -36,7 +36,7 @@ function SettingsRow({
       )}
       {...props}
     >
-      {icon && (
+      {!!icon && (
         <span
           aria-hidden="true"
           className="shrink-0 text-icon [&>svg:not([class*='size-'])]:size-4.5"
@@ -46,7 +46,7 @@ function SettingsRow({
       )}
       <div className="flex min-w-0 flex-[1_1_11rem] flex-col">
         <span className="font-medium break-words">{label}</span>
-        {description && (
+        {!!description && (
           <span className="text-pretty break-words text-muted-foreground">
             {description}
           </span>

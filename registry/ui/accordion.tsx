@@ -73,14 +73,14 @@ function AccordionTrigger({
       >
         <span className="flex min-w-0 flex-1 flex-wrap gap-x-2">
           <span className="min-w-0 font-medium break-words">{children}</span>
-          {description && (
+          {!!description && (
             <span className="min-w-0 break-words text-muted-foreground">
               {" "}
               {description}
             </span>
           )}
         </span>
-        {end != null && end !== false && (
+        {end !== undefined && end !== null && end !== false && (
           <span className="shrink-0 text-[13px] text-muted-foreground">
             {" "}
             {end}
