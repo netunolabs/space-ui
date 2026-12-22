@@ -17,10 +17,19 @@ const defaultLabels: Record<Theme, string> = {
   system: "System",
 }
 
-/* The tokens are `light-dark()`, so `scheme-*` paints each theme whatever the page's own is. */
-function Scene({ className }: { className: string }) {
+/* `data-theme` repaints the tokens, so each preview keeps its colors whatever the page's theme is. */
+function Scene({
+  theme,
+  className,
+}: {
+  theme: "light" | "dark"
+  className?: string
+}) {
   return (
-    <span className={cn("absolute inset-0 block bg-background", className)}>
+    <span
+      data-theme={theme}
+      className={cn("absolute inset-0 block bg-background", className)}
+    >
       <span className="absolute inset-y-0 left-0 w-[14%] bg-rail" />
       <span className="absolute top-[20%] left-[24%] h-[8%] w-[34%] rounded-full bg-input" />
       <span className="absolute inset-x-[10%] top-[40%] bottom-[16%] left-[24%] rounded-[5px] border" />
@@ -60,11 +69,9 @@ function ThemePicker({
             aria-hidden="true"
             className="relative block aspect-8/5 w-full overflow-hidden rounded-lg border border-input outline-offset-2 outline-ring group-focus-visible/theme:outline-3 group-data-checked/theme:border-primary group-data-checked/theme:ring-1 group-data-checked/theme:ring-primary"
           >
-            <Scene
-              className={theme === "dark" ? "scheme-dark" : "scheme-light"}
-            />
+            <Scene theme={theme === "dark" ? "dark" : "light"} />
             {theme === "system" && (
-              <Scene className="scheme-dark [clip-path:inset(0_0_0_50%)]" />
+              <Scene theme="dark" className="[clip-path:inset(0_0_0_50%)]" />
             )}
           </span>
           {labels[theme]}
