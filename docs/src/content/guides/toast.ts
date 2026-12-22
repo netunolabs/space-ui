@@ -20,6 +20,12 @@ export const guide: Guide = {
       description:
         "`toast.loading()` with your own `id` lets `toast.update()` change that same toast, here a percentage and then the success. `toast.update()` returns `false` once the toast is gone, so the export stops when someone closes it, and `toast.dismiss(id)` closes it from code.",
     },
+    {
+      id: "top",
+      title: "At the top",
+      description:
+        '`side="top"` puts the stack at the top of the screen, where it does not cover the buttons at the end of a form. The example has its own queue; in your app, set `side` on the one `Toaster` at the root.',
+    },
   ],
   api: [
     {
@@ -131,13 +137,20 @@ export const guide: Guide = {
     {
       component: "Toaster",
       description:
-        "The stack the toasts show in, fixed to the bottom of the viewport. Render it once, near the root of your app: `toast()` only queues, and nothing shows without it.",
+        "The stack the toasts show in, fixed to the bottom of the viewport, or to the top with `side`. Render it once, near the root of your app: `toast()` only queues, and nothing shows without it.",
       props: [
+        {
+          name: "side",
+          type: '"bottom" | "top"',
+          default: '"bottom"',
+          description:
+            "The edge the stack sits on. It grows away from that edge, and a swipe toward it closes a toast.",
+        },
         {
           name: "align",
           type: '"start" | "center" | "end"',
           default: '"end"',
-          description: "Where along the bottom edge the stack sits.",
+          description: "Where along that edge the stack sits.",
           values: [
             {
               name: "start",
