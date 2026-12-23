@@ -6,6 +6,10 @@ url=${1:?$usage}
 shift
 films=("$@")
 [ ${#films[@]} -gt 0 ] || films=(general app ai-chat faces)
+for film in "${films[@]}"; do
+  [ -f "docs/film/films/$film.ts" ] && [ "$film" != index ] || { echo "$usage" >&2; exit 2; }
+done
+command -v ffmpeg >/dev/null || { echo "shoot.sh needs ffmpeg" >&2; exit 1; }
 fps=30
 parts=3
 out=docs/public/home

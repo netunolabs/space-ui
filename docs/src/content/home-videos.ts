@@ -9,7 +9,7 @@ export const videoAlt: Record<Kit, string> = {
     "A person picks the networks and the format of a post, finishes the caption, chooses another date and schedules it",
   app: "A person opens a conversation, searches for another one, writes to an agent, gets its answer and switches workspace",
   "ai-chat":
-    "A person asks an agent for a post, picks two of the generated photos, approves the schedule and then approves a whole week of posts",
+    "A person asks an agent for a post, picks two of the generated photos and approves the schedule",
   faces:
     "A person picks an agent, sees its face think, wait and finish, changes the pattern, shuffles the suggestions and saves the new face",
 }
