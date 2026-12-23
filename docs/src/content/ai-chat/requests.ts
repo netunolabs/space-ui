@@ -4,6 +4,7 @@ export const requests: ChatEntry[] = [
   {
     slug: "pending-interaction-shell",
     name: "Pending interaction shell",
+    shortName: "Pending interaction",
     imports: ["RequestBanner"],
     registry: "request-banner",
     priority: "essential",
@@ -220,6 +221,7 @@ export const requests: ChatEntry[] = [
   {
     slug: "mobile-approval-sheet",
     name: "Mobile approval sheet",
+    shortName: "Mobile approval",
     imports: ["MobileApproval"],
     registry: "mobile-approval",
     priority: "later",

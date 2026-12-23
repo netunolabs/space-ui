@@ -4,6 +4,7 @@ export const media: ChatEntry[] = [
   {
     slug: "message-attachments",
     name: "Message attachments",
+    shortName: "Attachments",
     imports: ["MessageAttachments"],
     registry: "message-attachments",
     priority: "essential",
@@ -66,6 +67,7 @@ export const media: ChatEntry[] = [
   {
     slug: "generated-image-grid",
     name: "Generated image grid",
+    shortName: "Image grid",
     imports: ["GeneratedImages"],
     registry: "generated-images",
     priority: "important",

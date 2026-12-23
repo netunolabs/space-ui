@@ -25,6 +25,7 @@ export const composer: ChatEntry[] = [
   {
     slug: "send-stop-button",
     name: "Send and stop button",
+    shortName: "Send and stop",
     imports: ["SendButton"],
     registry: "send-button",
     priority: "essential",
@@ -46,6 +47,7 @@ export const composer: ChatEntry[] = [
   {
     slug: "model-reasoning-picker",
     name: "Model reasoning picker",
+    shortName: "Model picker",
     imports: ["ModelPicker"],
     registry: "model-picker",
     priority: "essential",
@@ -88,6 +90,7 @@ export const composer: ChatEntry[] = [
   {
     slug: "composer-actions-menu",
     name: "Composer actions menu",
+    shortName: "Composer actions",
     imports: ["ComposerMenu"],
     registry: "composer-menu",
     priority: "essential",
@@ -198,6 +201,7 @@ export const composer: ChatEntry[] = [
   {
     slug: "queued-messages-list",
     name: "Queued messages list",
+    shortName: "Queued messages",
     imports: ["MessageQueue"],
     registry: "message-queue",
     priority: "important",
@@ -252,6 +256,7 @@ export const composer: ChatEntry[] = [
   {
     slug: "microphone-preferences",
     name: "Microphone preferences",
+    shortName: "Microphone",
     imports: ["MicPreferences"],
     registry: "mic-preferences",
     priority: "later",

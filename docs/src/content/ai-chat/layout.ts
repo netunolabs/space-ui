@@ -40,6 +40,7 @@ export const layout: ChatEntry[] = [
   {
     slug: "sidebar-agent-link",
     name: "Open chat from sidebar",
+    shortName: "Sidebar chat link",
     imports: ["SidebarAgentItem"],
     registry: "sidebar-agent-item",
     priority: "essential",
@@ -98,6 +99,7 @@ export const layout: ChatEntry[] = [
   {
     slug: "scroll-to-bottom-button",
     name: "Scroll to bottom button",
+    shortName: "Scroll to bottom",
     imports: ["ScrollToBottom"],
     registry: "scroll-to-bottom",
     priority: "important",
@@ -133,6 +135,7 @@ export const layout: ChatEntry[] = [
   {
     slug: "conversation-history",
     name: "Previous conversations",
+    shortName: "Past conversations",
     imports: ["ConversationHistory"],
     registry: "conversation-history",
     priority: "important",

@@ -58,6 +58,7 @@ function SidebarLink({ link, onNavigate }: { link: Link } & SidebarProps) {
     <NavLink
       to={link.href}
       end
+      title={link.shortTitle && link.title}
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
@@ -68,7 +69,7 @@ function SidebarLink({ link, onNavigate }: { link: Link } & SidebarProps) {
         )
       }
     >
-      {link.title}
+      {link.shortTitle ?? link.title}
     </NavLink>
   )
 }

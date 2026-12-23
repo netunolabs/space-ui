@@ -127,6 +127,7 @@ export const messages: ChatEntry[] = [
   {
     slug: "inline-message-editor",
     name: "Inline message editor",
+    shortName: "Message editor",
     imports: ["MessageEditor"],
     registry: "message-editor",
     priority: "important",
@@ -203,6 +204,7 @@ export const messages: ChatEntry[] = [
   {
     slug: "next-step-suggestions",
     name: "Next step suggestions",
+    shortName: "Next steps",
     imports: ["NextStepSuggestions"],
     registry: "next-step-suggestions",
     priority: "important",
@@ -221,6 +223,7 @@ export const messages: ChatEntry[] = [
   {
     slug: "source-citations",
     name: "Sources and citations",
+    shortName: "Sources",
     imports: ["Citations", "CitationMarker", "CitationList"],
     registry: "citations",
     priority: "important",
@@ -240,6 +243,7 @@ export const messages: ChatEntry[] = [
   {
     slug: "generated-conversation-message",
     name: "Agent or routine message",
+    shortName: "Agent or routine",
     imports: ["PeerAgentMessage"],
     registry: "peer-agent-message",
     priority: "important",

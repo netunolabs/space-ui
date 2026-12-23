@@ -120,6 +120,7 @@ export const agentWork: ChatEntry[] = [
   {
     slug: "before-after-change",
     name: "Before and after change",
+    shortName: "Before and after",
     imports: ["ChangeDiff"],
     registry: "change-diff",
     priority: "important",
@@ -252,6 +253,7 @@ export const agentWork: ChatEntry[] = [
   {
     slug: "agent-workflow",
     name: "Multi-agent workflow",
+    shortName: "Multi-agent",
     imports: ["MultiAgentFlow"],
     registry: "multi-agent-flow",
     priority: "later",
