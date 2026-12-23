@@ -17,4 +17,12 @@ export const shell: AppEntry[] = [
     description:
       "The top bar of a desktop window, with a centered title, room for the system's window buttons and a region that drags the window.",
   },
+  {
+    slug: "page-header",
+    name: "Page header",
+    imports: ["PageHeader"],
+    registry: "page-header",
+    description:
+      "The 44px bar at the top of a page, with its icon, its name, a line about it and its buttons.",
+  },
 ]

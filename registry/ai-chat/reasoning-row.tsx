@@ -4,11 +4,14 @@ import { type Icon, IconBrain } from "@tabler/icons-react"
 import { cn } from "cn"
 import type * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import type { DateInput } from "./chat-format"
 import { ChatProse } from "./chat-prose"
 import { DetailBox } from "./detail-box"
+import { reasoningRowText } from "./reasoning-row.text"
 import {
-  STATUS_WORDS,
+  useStatusWord,
   WorkRowHeader,
   WorkRowIcon,
   WorkRowNested,
@@ -19,7 +22,7 @@ import {
 import {
   hasContent,
   SpentVerb,
-  spentTitle,
+  useSpentTitle,
   useWorkOpen,
   WorkMeta,
   type WorkOpenProps,
@@ -43,8 +46,6 @@ type ReasoningRowProps = WorkRootAttrs &
     children?: React.ReactNode
   }
 
-const VERB = { running: "Thinking…", done: "Thought" }
-
 /* A stretch of reasoning: opens by itself while the text arrives and collapses when it ends. */
 function ReasoningRow({
   status = "done",
@@ -65,7 +66,10 @@ function ReasoningRow({
     defaultOpen,
     onOpenChange,
   })
-  const spent = { verb: VERB, running, duration }
+  const words = useKitText(reasoningRowText)
+  const spent = { verb: words, running, duration }
+  const title = useSpentTitle(spent)
+  const word = useStatusWord(status)
   return (
     <WorkRowRoot
       status={status}
@@ -76,9 +80,7 @@ function ReasoningRow({
     >
       <WorkRowHeader>
         {icon && <WorkRowIcon icon={icon} />}
-        <WorkRowTitle
-          title={workTitle([spentTitle(spent)], STATUS_WORDS[status])}
-        >
+        <WorkRowTitle title={workTitle([title], word)}>
           <SpentVerb {...spent} />
         </WorkRowTitle>
         <WorkMeta status={status} startedAt={startedAt} now={now} />
@@ -86,7 +88,7 @@ function ReasoningRow({
       {body && (
         <WorkRowPanel>
           <WorkRowNested variant="deep">
-            <DetailBox label="Reasoning" size="reasoning" follow={running}>
+            <DetailBox label={words.detail} size="reasoning" follow={running}>
               <ChatProse className="text-[13px] leading-5 text-muted-foreground">
                 {children}
               </ChatProse>
@@ -115,4 +117,4 @@ function ReasoningImage({ alt, className }: ReasoningImageProps) {
 }
 
 export type { ReasoningImageProps, ReasoningRowProps, ReasoningStatus }
-export { ReasoningImage, ReasoningRow }
+export { ReasoningImage, ReasoningRow, reasoningRowText }

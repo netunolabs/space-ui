@@ -25,7 +25,7 @@ export const guide: Guide = {
     {
       component: "Face",
       description:
-        "Draws any recipe: `recipe.style` picks the pattern (`MaskFace`, `RuneFace`, `PhaseFace`, `PersonFace`, `OrbFace`, `WorldFace`, `VisorFace` or `NativeFace`), and the props go to it. A `span` that takes the span props.",
+        "Draws any recipe: `recipe.style` picks the pattern (`MaskFace`, `RuneFace`, `PhaseFace`, `PersonFace`, `OrbFace`, `PlanetFace`, `WorldFace`, `VisorFace` or `NativeFace`), and the props go to it. A `span` that takes the span props.",
       props: [
         {
           name: "recipe",
@@ -100,6 +100,7 @@ export const guide: Guide = {
             { name: "worlds", description: "A small planet with two eyes." },
             { name: "visors", description: "An astronaut helmet." },
             { name: "natives", description: "A creature of terrain." },
+            { name: "planets", description: "A flat planet of one color." },
           ],
         },
         {

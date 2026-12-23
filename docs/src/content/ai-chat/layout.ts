@@ -188,4 +188,23 @@ export const layout: ChatEntry[] = [
     example:
       "A list with 'Write 3 captions for the Holiday Kit post', 'Now a shorter version' and 'Schedule it for Friday at 18:00'.",
   },
+  {
+    slug: "detail-panel",
+    name: "Detail panel",
+    imports: ["DetailPanel", "DetailProfile", "DetailSection", "DetailRow"],
+    registry: "detail-panel",
+    priority: "important",
+    description:
+      "A side panel about one thing: the details of a conversation, a profile or the replies to a message.",
+    states: [
+      "with sections",
+      "with a profile",
+      "following the last item as content arrives",
+      "with a footer",
+      "in a side panel",
+      "without a close button",
+    ],
+    example:
+      "'About this conversation' with the goal, three members and what the 'Paid media' agent is doing.",
+  },
 ]

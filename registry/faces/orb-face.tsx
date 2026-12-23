@@ -20,13 +20,14 @@ const CSS = `
 [data-slot=face-orb]{position:absolute;inset:12%;border-radius:50%;overflow:hidden;isolation:isolate;
  background:color-mix(in srgb,var(--face) 92%,var(--white));filter:saturate(1.35) brightness(1.08);transition:scale .4s,filter .4s}
 [data-style=orbs][data-look=free] [data-slot=face-orb]{inset:2%}
+[data-style=orbs][data-look=square] [data-slot=face-orb]{inset:0;border-radius:22.4%}
 [data-slot=face-orb-turn],[data-slot=face-orb-glow]{position:absolute;inset:0}
 [data-slot=face-orb-turn]{animation:face-orb-spin linear infinite;animation-duration:var(--face-orb-turn);
  animation-delay:calc(var(--face-seed,0)*-3s);animation-direction:var(--face-orb-way,normal)}
 [data-slot=face-orb-blob]{position:absolute;aspect-ratio:1;border-radius:50%;filter:blur(7cqw);
  background:radial-gradient(circle,var(--face-orb-tone) 0,color-mix(in srgb,var(--face-orb-tone) 55%,transparent) 38%,transparent 68%)}
 @container face-orb (width<=16px){[data-slot=face-orb-blob]{filter:blur(4cqw)}}
-[data-slot=face-orb-glow]{border-radius:50%;
+[data-slot=face-orb-glow]{border-radius:inherit;
  box-shadow:inset 0 0 6cqw color-mix(in srgb,var(--white) 35%,transparent),inset 0 0 0 .7cqw color-mix(in srgb,var(--white) 22%,transparent)}
 [data-style=orbs][data-state=think] [data-slot=face-orb]{animation:face-orb-breath 2.4s ease-in-out infinite}
 [data-style=orbs][data-state=speak] [data-slot=face-orb]{animation:face-orb-speak 1.3s ease-in-out infinite}

@@ -33,6 +33,8 @@ function agentHueStyle(hue: AgentHue) {
 type AgentAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
   hue?: AgentHue
   size?: AgentAvatarSize
+  /** `square` rounds the corners like a square face, and the planet or the face fills them. */
+  shape?: "circle" | "square"
   /** Drawn in place of the planet, such as a face of the same size. It fills the box and is clipped to it, under the dot. */
   face?: React.ReactNode
   /** Dot in the corner. Decorative like the planet: the status goes in text beside it. */
@@ -40,9 +42,13 @@ type AgentAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
   pulse?: boolean
 }
 
-function AgentPlanet() {
+function AgentPlanet({ square }: { square: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" className="block size-full" aria-hidden="true">
+    <svg
+      viewBox="0 0 32 32"
+      className={cn("block size-full", square && "scale-142")}
+      aria-hidden="true"
+    >
       <circle cx="16" cy="16" r="16" className="fill-(--agent-lit)" />
       <path
         d="M16 0a16 16 0 0 1 0 32a22 22 0 0 0 5 -16a22 22 0 0 0 -5 -16z"
@@ -69,6 +75,7 @@ function AgentPlanet() {
 function AgentAvatar({
   hue = "uranus",
   size = 14,
+  shape = "circle",
   face,
   status,
   pulse,
@@ -76,25 +83,27 @@ function AgentAvatar({
   style,
   ...props
 }: AgentAvatarProps) {
+  const square = shape === "square"
   return (
     <span
       data-slot="agent-avatar"
       data-hue={hue}
+      data-shape={shape}
       aria-hidden="true"
       className={cn("relative inline-block shrink-0", sizes[size], className)}
       style={{ ...agentHueStyle(hue), ...style }}
       {...props}
     >
-      {face ? (
-        <span
-          data-slot="agent-avatar-face"
-          className="flex size-full overflow-hidden *:size-full!"
-        >
-          {face}
-        </span>
-      ) : (
-        <AgentPlanet />
-      )}
+      <span
+        data-slot={face ? "agent-avatar-face" : undefined}
+        className={cn(
+          "flex size-full overflow-hidden",
+          face && "*:size-full!",
+          square && "rounded-[22.4%]",
+        )}
+      >
+        {face ?? <AgentPlanet square={square} />}
+      </span>
       {status && (
         <StatusDot
           tone={status}

@@ -4,9 +4,12 @@ import { IconChevronDown } from "@tabler/icons-react"
 import { cn } from "cn"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import { useAnnouncer } from "./announcer"
 import { useControllableState, useOverflow } from "./chat-hooks"
 import { IconAction } from "./icon-action"
+import { requestBannerText } from "./request-banner.text"
 import { StatusDot } from "./status-dot"
 
 type RequestBannerProps = Omit<React.ComponentProps<"section">, "title"> & {
@@ -66,6 +69,7 @@ function Header({
   onToggle,
   chevronRef,
 }: HeaderProps) {
+  const words = useKitText(requestBannerText)
   const expand = { "aria-expanded": open, "aria-controls": `${id}-body` }
   return (
     <div className="flex min-h-10 min-w-0 items-center gap-2 pr-1.5 pl-3">
@@ -84,7 +88,7 @@ function Header({
           {!open && error && (
             <span className="font-normal text-status-danger-text">
               {" "}
-              · has an error
+              · {words.hasError}
             </span>
           )}
           {!open && summary && <span className={headerText}> · {summary}</span>}
@@ -97,7 +101,7 @@ function Header({
       )}
       <IconAction
         ref={chevronRef}
-        label={open ? "Hide details" : "Show details"}
+        label={open ? words.hide : words.show}
         icon={IconChevronDown}
         onClick={onToggle}
         iconClassName={cn(
@@ -122,13 +126,14 @@ type BodyProps = React.PropsWithChildren<{
 
 /* Stays mounted while collapsed: the draft of an answer survives. */
 function Body({ id, label, open, children }: BodyProps) {
+  const words = useKitText(requestBannerText)
   const [node, setNode] = React.useState<HTMLDivElement | null>(null)
   const scrolls = useOverflow(node, "y")
   const region = scrolls
     ? {
         role: "region",
         tabIndex: 0,
-        "aria-label": `${label}: details, scrollable`,
+        "aria-label": words.region(label),
       }
     : {}
   return (
@@ -232,4 +237,4 @@ function RequestBanner({
 }
 
 export type { RequestBannerProps }
-export { RequestBanner }
+export { RequestBanner, requestBannerText }

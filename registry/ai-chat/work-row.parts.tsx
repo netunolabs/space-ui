@@ -2,8 +2,9 @@
 
 import { cn } from "cn"
 import * as React from "react"
-
+import { useKitText } from "@/components/ui/kit-text"
 import { ShineText } from "./activity-motion"
+import { workRowText } from "./work-row.text"
 
 /* Enters at once and leaves in 150ms, like the sidebar's ink. */
 const ink =
@@ -88,11 +89,27 @@ const WorkRowNote = textPart(
   "text-xs leading-5 text-faint-foreground",
 )
 
-export type { WorkRowTextProps, WorkRowTitleProps }
+type WorkRowStatus = "running" | "done" | "error" | "stopped" | "waiting"
+
+/* Only the English defaults; `useStatusWord` gives the words of the app. */
+const STATUS_WORDS: Partial<Record<WorkRowStatus, string>> = {
+  error: workRowText.defaults.error,
+  stopped: workRowText.defaults.stopped,
+}
+
+/* "failed" and "interrupted" in the app's words; the other states have none. */
+function useStatusWord(status: WorkRowStatus) {
+  const words = useKitText(workRowText)
+  return status === "error" || status === "stopped" ? words[status] : undefined
+}
+
+export type { WorkRowStatus, WorkRowTextProps, WorkRowTitleProps }
 export {
   hasContent,
   ink,
+  STATUS_WORDS,
   TitleShineContext,
+  useStatusWord,
   WorkRowLines,
   WorkRowNote,
   WorkRowObject,

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reply-summary",
+  "title": "Reply Summary",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/button",
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ai-chat/reply-summary.tsx",
+      "content": "import { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { Button, type ButtonProps } from \"@/components/ui/button\"\n\ntype ReplySummaryProps = Omit<\n  ButtonProps,\n  \"children\" | \"size\" | \"variant\" | \"className\"\n> & {\n  /** Who replied, at 20px, up to three or four. */\n  avatars?: React.ReactNode\n  /** The count in words: \"3 replies\". */\n  label: string\n  /** After the count, fainter: \"last one 5 min ago\". */\n  detail?: React.ReactNode\n  className?: string\n}\n\n/* Below a message: one line with who replied and how many times, which opens the replies. */\nfunction ReplySummary({\n  avatars,\n  label,\n  detail,\n  className,\n  ...props\n}: ReplySummaryProps) {\n  return (\n    <Button\n      type=\"button\"\n      variant=\"ghost\"\n      size=\"compact\"\n      data-clipboard-ignore=\"\"\n      className={cn(\n        \"mt-1 -ml-1.5 max-w-full gap-2 px-1.5 text-xs font-normal\",\n        className,\n      )}\n      {...props}\n    >\n      {avatars && <span className=\"flex shrink-0 gap-0.5\">{avatars}</span>}\n      <span className=\"shrink-0 font-medium\">{label}</span>\n      {detail && (\n        <span className=\"min-w-0 truncate text-muted-foreground tabular-nums\">\n          {detail}\n        </span>\n      )}\n    </Button>\n  )\n}\n\nexport type { ReplySummaryProps }\nexport { ReplySummary }\n",
+      "type": "registry:ui",
+      "target": "@ui/ai-chat/reply-summary.tsx"
+    }
+  ],
+  "categories": [
+    "ai-chat"
+  ],
+  "type": "registry:ui"
+}

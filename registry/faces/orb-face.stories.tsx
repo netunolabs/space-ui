@@ -198,15 +198,15 @@ export const ChangingState: Story = {
   },
 }
 
-/* `tile` sits the orb on a tinted tile; `free` drops the tile and the orb fills the box. */
+/* `tile` sits the orb on a tinted tile, `free` lets it fill the box, and `square` fills a rounded square. */
 export const Looks: Story = {
-  name: "Both looks",
+  name: "Looks",
   render: () => (
-    <div className="grid w-fit grid-cols-4 gap-4">
+    <div className="grid w-fit grid-cols-3 gap-4">
       {samples
         .slice(0, 4)
         .flatMap((recipe, i) =>
-          (["tile", "free"] as const).map((look) => (
+          (["tile", "free", "square"] as const).map((look) => (
             <Labeled
               key={`${jobs[i]}-${look}`}
               recipe={{ ...recipe, look }}
@@ -217,7 +217,7 @@ export const Looks: Story = {
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const [tile, free] = facesIn(canvasElement)
+    const [tile, free, square] = facesIn(canvasElement)
     await expect(tile).toHaveAttribute("data-look", "tile")
     await expect(free).toHaveAttribute("data-look", "free")
     await expect(getComputedStyle(free).backgroundColor).toBe(
@@ -226,6 +226,9 @@ export const Looks: Story = {
     await expect(orbOf(free).getBoundingClientRect().width).toBeGreaterThan(
       orbOf(tile).getBoundingClientRect().width,
     )
+    await expect(square).toHaveAttribute("data-look", "square")
+    await expect(orbOf(square).getBoundingClientRect().width).toBe(96)
+    await expect(getComputedStyle(orbOf(square)).borderRadius).toBe("22.4%")
   },
 }
 

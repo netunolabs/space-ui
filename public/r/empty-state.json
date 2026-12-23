@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty State",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/empty-state.tsx",
+      "content": "import { cn } from \"cn\"\nimport type * as React from \"react\"\n\ntype EmptyStateProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  icon?: React.ReactNode\n  /** What is missing, in a few words: \"No conversations yet\". */\n  title: React.ReactNode\n  /** Why it is empty, or what will show up here. */\n  description?: React.ReactNode\n  /** The next step: one or two buttons. */\n  children?: React.ReactNode\n}\n\n/* It centers itself in a flex or grid parent. */\nfunction EmptyState({\n  icon,\n  title,\n  description,\n  className,\n  children,\n  ...props\n}: EmptyStateProps) {\n  return (\n    <div\n      data-slot=\"empty-state\"\n      className={cn(\n        \"m-auto flex max-w-sm flex-col items-center gap-1 px-6 py-10 text-center text-sm\",\n        className,\n      )}\n      {...props}\n    >\n      {icon && (\n        <span\n          aria-hidden=\"true\"\n          className=\"mb-2 text-icon [&>svg:not([class*='size-'])]:size-6\"\n        >\n          {icon}\n        </span>\n      )}\n      <p className=\"font-medium\">{title}</p>\n      {description && (\n        <p className=\"text-pretty text-muted-foreground\">{description}</p>\n      )}\n      {children && (\n        <div className=\"mt-3 flex flex-wrap justify-center gap-2\">\n          {children}\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport type { EmptyStateProps }\nexport { EmptyState }\n",
+      "type": "registry:ui",
+      "target": "@ui/empty-state.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

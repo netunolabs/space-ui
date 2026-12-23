@@ -42,6 +42,14 @@ export const patterns: FacesEntry[] = [
       "Vivid colored spheres with no face, three colors turning inside, where the rhythm and the glow show the state.",
   },
   {
+    slug: "planet-face",
+    name: "Planets",
+    imports: ["PlanetFace"],
+    registry: "planet-face",
+    description:
+      "Flat planets of one color, round or square, with a shadow and craters that turn while the agent works.",
+  },
+  {
     slug: "world-face",
     name: "Worlds",
     imports: ["WorldFace"],

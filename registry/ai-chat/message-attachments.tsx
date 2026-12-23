@@ -4,11 +4,14 @@ import { IconPhotoOff, IconPlayerPlayFilled } from "@tabler/icons-react"
 import { cn } from "cn"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import { Skeleton } from "./activity-motion"
 import { formatBytes, formatClock } from "./chat-format"
 import { fileKind, fileKindIcon } from "./file-kind"
 import { ImageViewer, type MediaItem } from "./image-viewer"
 import { useImageLoad, useViewerState } from "./image-viewer.state"
+import { messageAttachmentsText } from "./message-attachments.text"
 
 type FileAttachment = {
   name: string
@@ -29,12 +32,14 @@ const onMedia = "absolute bg-media-control text-white"
 
 type ThumbState = "waiting" | "first-frame" | "broken" | "picture"
 
-function thumbLabel(item: MediaItem, state: ThumbState) {
+type Words = typeof messageAttachmentsText.defaults
+
+function thumbLabel(item: MediaItem, state: ThumbState, words: Words) {
   const name = item.name ?? item.alt
-  if (state === "waiting") return `${name}, loading`
-  if (state === "broken") return `${name}, image unavailable`
+  if (state === "waiting") return words.thumbLoading(name)
+  if (state === "broken") return words.thumbUnavailable(name)
   return item.kind === "video" && item.duration !== undefined
-    ? `${name}, ${formatClock(item.duration)} video`
+    ? words.thumbVideo(name, formatClock(item.duration))
     : name
 }
 
@@ -97,6 +102,7 @@ function ThumbPicture({ item, state, height, load }: PictureProps) {
 }
 
 function MediaThumb({ item, large, onOpen }: ThumbProps) {
+  const words = useKitText(messageAttachmentsText)
   const still = item.kind !== "video" || !!item.poster
   const load = useImageLoad(
     item.pending || !still ? undefined : (item.poster ?? item.src),
@@ -107,7 +113,7 @@ function MediaThumb({ item, large, onOpen }: ThumbProps) {
   return (
     <button
       type="button"
-      aria-label={thumbLabel(item, state)}
+      aria-label={thumbLabel(item, state, words)}
       onClick={onOpen}
       data-slot="message-attachment-thumb"
       data-state={state}
@@ -282,12 +288,13 @@ function MissingImage({
   className?: string
   frameRef: FrameRef
 }) {
+  const words = useKitText(messageAttachmentsText)
   return (
     <div
       ref={frameRef}
       role="img"
       tabIndex={-1}
-      aria-label="Image unavailable"
+      aria-label={words.unavailable}
       data-slot="message-image"
       className={cn(
         "my-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-input px-3 py-6 text-center text-[13px] leading-[18px] text-muted-foreground",
@@ -300,7 +307,7 @@ function MissingImage({
         stroke={1.75}
         className="size-4 shrink-0 text-faint-foreground"
       />
-      Image unavailable
+      {words.unavailable}
     </div>
   )
 }
@@ -316,6 +323,7 @@ function MessageImage({
   onDownload,
   className,
 }: MessageImageProps) {
+  const words = useKitText(messageAttachmentsText)
   const load = useImageLoad(pending ? undefined : src)
   const shown = !!src && !pending && load.state !== "failed"
   const current = React.useRef<HTMLElement | null>(null)
@@ -323,7 +331,7 @@ function MessageImage({
     current.current = node
   }
   const [viewer, openAt] = useViewerState(shown ? 1 : 0, () => current.current)
-  const label = alt || "Image"
+  const label = alt || words.image
   const size = reservedSize(width, height)
   if (load.state === "failed" || (!src && !pending))
     return <MissingImage className={className} frameRef={frameRef} />
@@ -333,7 +341,7 @@ function MessageImage({
         ref={frameRef}
         role="img"
         tabIndex={-1}
-        aria-label="Loading image"
+        aria-label={words.loading}
         data-slot="message-image"
         style={size ?? { width: "min(100%, 307px)", aspectRatio: "4 / 5" }}
         className={cn(frame, focusRing, className)}
@@ -390,4 +398,4 @@ function MessageImage({
 }
 
 export type { FileAttachment, MessageAttachmentsProps, MessageImageProps }
-export { MessageAttachments, MessageImage }
+export { MessageAttachments, MessageImage, messageAttachmentsText }

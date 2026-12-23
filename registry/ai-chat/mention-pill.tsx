@@ -15,8 +15,11 @@ import {
 import { cn } from "cn"
 import type * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import { AgentAvatar, type AgentHue } from "./agent-avatar"
 import { IconBox } from "./icon-box"
+import { mentionPillText } from "./mention-pill.text"
 import { PersonAvatar } from "./person-avatar"
 import { StatusDot, type StatusTone } from "./status-dot"
 
@@ -32,14 +35,7 @@ type CampaignStatus = "active" | "problem" | "paused" | "ended"
 
 type PostPlatform = "instagram" | "tiktok" | "linkedin" | "facebook" | "youtube"
 
-const kinds: Record<MentionKind, { name: string; token: string }> = {
-  agent: { name: "Agent", token: "agent" },
-  campaign: { name: "Campaign", token: "campaign" },
-  post: { name: "Post", token: "post" },
-  file: { name: "Brand file", token: "file" },
-  person: { name: "Person", token: "person" },
-  conversation: { name: "Conversation", token: "conversation" },
-}
+type Words = typeof mentionPillText.defaults
 
 const platforms: Record<PostPlatform, { name: string; icon: Icon }> = {
   instagram: { name: "Instagram", icon: IconBrandInstagram },
@@ -49,21 +45,16 @@ const platforms: Record<PostPlatform, { name: string; icon: Icon }> = {
   youtube: { name: "YouTube", icon: IconBrandYoutube },
 }
 
-const campaignStatuses: Record<
-  CampaignStatus,
-  { word: string; tone?: StatusTone }
-> = {
-  active: { word: "active", tone: "success" },
-  problem: { word: "has a problem", tone: "danger" },
-  paused: { word: "paused" },
-  ended: { word: "ended" },
+const campaignTones: Partial<Record<CampaignStatus, StatusTone>> = {
+  active: "success",
+  problem: "danger",
 }
 
 const IMAGE_FILE = /\.(avif|gif|heic|jpe?g|png|svg|webp)$/i
 
 /* The form that goes into the copied text and the prompt: "@campaign:Holiday 2026". */
 function serializeMention(kind: MentionKind, label: string) {
-  return `@${kinds[kind].token}:${label}`
+  return `@${kind}:${label}`
 }
 
 type MentionTarget = {
@@ -74,19 +65,24 @@ type MentionTarget = {
 }
 
 /* "Campaign: Holiday 2026 · active", "Post on Instagram: Holiday Kit carousel". */
-function describeMention({ kind, label, platform, status }: MentionTarget) {
+function describeMention(
+  { kind, label, platform, status }: MentionTarget,
+  words: Words = mentionPillText.defaults,
+) {
   if (kind === "post" && platform)
-    return `Post on ${platforms[platform].name}: ${label}`
-  const word = kind === "campaign" && status && campaignStatuses[status].word
-  return `${kinds[kind].name}: ${label}${word ? ` · ${word}` : ""}`
+    return `${words.postOn(platforms[platform].name)}: ${label}`
+  const word = kind === "campaign" && status && words[status]
+  return `${words[kind]}: ${label}${word ? ` · ${word}` : ""}`
 }
 
 /* In a pill without a link the `title` doesn't reach screen readers: the state also goes in as text. */
-function spokenState({ kind, status }: MentionTarget, removed?: boolean) {
-  if (removed) return " (no longer exists)"
-  return kind === "campaign" && status
-    ? ` · ${campaignStatuses[status].word}`
-    : ""
+function spokenState(
+  { kind, status }: MentionTarget,
+  words: Words,
+  removed?: boolean,
+) {
+  if (removed) return ` (${words.removedNote})`
+  return kind === "campaign" && status ? ` · ${words[status]}` : ""
 }
 
 function glyphFor({ kind, label, platform }: MentionTarget): Icon {
@@ -155,6 +151,8 @@ type MentionPillProps = Omit<
 > &
   MentionTarget & {
     hue?: AgentHue
+    /** Drawn in place of the planet, the initials or the icon, such as a 14px face. */
+    leading?: React.ReactNode
     /** With `href`, the pill is a link: it leads to the item. */
     href?: string
     /** Without `href`, it opens the item (in the side panel, for example) and becomes a button. */
@@ -176,6 +174,7 @@ function MentionPill({
   platform,
   status,
   hue,
+  leading,
   href,
   onOpen,
   selected,
@@ -186,15 +185,16 @@ function MentionPill({
   onKeyDown,
   ...props
 }: MentionPillProps) {
+  const words = useKitText(mentionPillText)
   const target = { kind, label, platform, status }
   const description =
-    title ?? (removed ? "No longer exists" : describeMention(target))
-  const tone = kind === "campaign" && status && campaignStatuses[status].tone
+    title ?? (removed ? words.removed : describeMention(target, words))
+  const tone = kind === "campaign" && status && campaignTones[status]
   const inert = removed || (href === undefined && !onOpen)
-  const spoken = inert ? spokenState(target, removed) : ""
+  const spoken = inert ? spokenState(target, words, removed) : ""
   const content = (
     <>
-      <Leading hue={hue} removed={removed} {...target} />
+      {leading ?? <Leading hue={hue} removed={removed} {...target} />}
       <span className="min-w-0 truncate">{label}</span>
       {tone && !removed && <StatusDot tone={tone} className="ml-px size-1.5" />}
       {spoken && <span className="sr-only">{spoken}</span>}
@@ -368,5 +368,6 @@ export {
   copyCleanText,
   describeMention,
   MentionPill,
+  mentionPillText,
   serializeMention,
 }

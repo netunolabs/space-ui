@@ -19,7 +19,7 @@ import { type DateInput, formatNumber } from "./chat-format"
 import { ChatProseTable } from "./chat-prose"
 import { DetailBox, DetailFade, DetailList } from "./detail-box"
 import {
-  STATUS_WORDS,
+  useStatusWord,
   verbFor,
   WorkRow,
   type WorkRowStatus,
@@ -190,11 +190,8 @@ function PlatformQuery({
 }: PlatformQueryProps) {
   const card = Boolean(params?.length || hasContent(result) || raw)
   const waiting = status === "waiting"
-  const plain = workTitle(
-    [verbFor(verb, status), object],
-    STATUS_WORDS[status],
-    " · ",
-  )
+  const word = useStatusWord(status)
+  const plain = workTitle([verbFor(verb, status), object], word, " · ")
   return (
     <WorkRow
       icon={icon ?? (platform ? platformIcons[platform] : IconTool)}

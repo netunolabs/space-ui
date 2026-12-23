@@ -40,4 +40,12 @@ export const navigation: AppEntry[] = [
     description:
       "A trigger with the current workspace that opens a menu to pick another one, with a status for each and your own actions below.",
   },
+  {
+    slug: "item-list",
+    name: "Item list",
+    imports: ["ItemList", "ItemRow"],
+    registry: "item-list",
+    description:
+      "Rows that each open something, with buttons that act without opening, such as an inbox of what waits for the person.",
+  },
 ]

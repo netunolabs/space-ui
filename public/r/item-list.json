@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item-list",
+  "title": "Item List",
+  "dependencies": [
+    "@ui-sdk/react",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/app/item-list.tsx",
+      "content": "import { type RenderProp, renderElement } from \"@ui-sdk/react/primitive\"\nimport { cn } from \"cn\"\nimport * as React from \"react\"\n\ntype ItemListProps = Omit<React.ComponentProps<\"section\">, \"title\"> & {\n  /** Above the rows. Without it, name the list with `aria-label`. */\n  title?: React.ReactNode\n}\n\n/* A group of rows that each open something, such as what waits for the person. */\nfunction ItemList({ title, className, children, ...props }: ItemListProps) {\n  const id = React.useId()\n  return (\n    <section\n      data-slot=\"item-list\"\n      aria-labelledby={title ? id : undefined}\n      className={cn(\"min-w-0\", className)}\n      {...props}\n    >\n      {title && (\n        <h2\n          id={id}\n          className=\"border-b px-3 pb-2 text-[13px] leading-5 font-medium\"\n        >\n          {title}\n        </h2>\n      )}\n      <ul className=\"divide-y\">{children}</ul>\n    </section>\n  )\n}\n\ntype ItemRowProps = {\n  /** An avatar, a face or an icon, on the left. */\n  media?: React.ReactNode\n  title: string\n  /** Up to two lines, below the title. */\n  detail?: React.ReactNode\n  /** Beside the title, faint, such as the time. */\n  note?: React.ReactNode\n  /** Where the whole row leads. */\n  href?: string\n  /** The router's link, such as `<Link to=\"/tasks\" />`, in place of the `<a>`. */\n  render?: RenderProp\n  /** Without `href` or `render`, the whole row is a button. */\n  onOpen?: () => void\n  /** A button on the right, always in view. */\n  action?: React.ReactNode\n  /** Buttons that show on hover and focus, before the `action`; on touch they are always in view. */\n  hoverAction?: React.ReactNode\n  /** Below the row, such as a reply box. */\n  children?: React.ReactNode\n  className?: string\n}\n\nconst target =\n  \"min-w-0 cursor-pointer truncate text-left text-sm font-medium text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring\"\n\ntype TargetProps = Pick<ItemRowProps, \"title\" | \"href\" | \"render\" | \"onOpen\">\n\n/* The title is the link and covers the row, so the buttons on the right are not inside another control. */\nfunction ItemTarget({ title, href, render, onOpen }: TargetProps) {\n  if (href === undefined && !render && !onOpen)\n    return <span className=\"truncate text-sm font-medium\">{title}</span>\n  const button = href === undefined && !render\n  return renderElement(\n    button ? \"button\" : \"a\",\n    {\n      href,\n      type: button ? \"button\" : undefined,\n      onClick: onOpen,\n      \"data-slot\": \"item-row-target\",\n      className: target,\n      children: title,\n    },\n    render,\n  )\n}\n\nfunction ItemRow({\n  media,\n  title,\n  detail,\n  note,\n  href,\n  render,\n  onOpen,\n  action,\n  hoverAction,\n  children,\n  className,\n}: ItemRowProps) {\n  const opens = href !== undefined || Boolean(render || onOpen)\n  return (\n    <li data-slot=\"item-row\" className={cn(\"py-1\", className)}>\n      <div\n        className={cn(\n          \"group/item relative flex items-start gap-3 rounded-lg px-3 py-2.5 text-[13px] leading-5\",\n          opens && \"hover:bg-surface-raised\",\n        )}\n      >\n        {media}\n        <div className=\"min-w-0 flex-1\">\n          <div className=\"flex items-baseline gap-2\">\n            <ItemTarget {...{ title, href, render, onOpen }} />\n            {note && (\n              <span className=\"shrink-0 text-xs text-faint-foreground tabular-nums\">\n                {note}\n              </span>\n            )}\n          </div>\n          {detail && (\n            <p className=\"line-clamp-2 text-pretty text-muted-foreground\">\n              {detail}\n            </p>\n          )}\n        </div>\n        {(hoverAction || action) && (\n          <div className=\"relative z-1 flex shrink-0 items-center gap-1.5 self-center\">\n            {hoverAction && (\n              <span className=\"opacity-0 transition-opacity group-hover/item:opacity-100 group-focus-within/item:opacity-100 has-aria-expanded:opacity-100 reduced-motion:transition-none [@media(hover:none)]:opacity-100\">\n                {hoverAction}\n              </span>\n            )}\n            {action}\n          </div>\n        )}\n      </div>\n      {children}\n    </li>\n  )\n}\n\nexport type { ItemListProps, ItemRowProps }\nexport { ItemList, ItemRow }\n",
+      "type": "registry:ui",
+      "target": "@ui/app/item-list.tsx"
+    }
+  ],
+  "categories": [
+    "app"
+  ],
+  "type": "registry:ui"
+}

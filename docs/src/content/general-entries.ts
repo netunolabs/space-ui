@@ -103,6 +103,14 @@ export const generalEntries: GeneralEntry[] = [
     ],
   },
   {
+    slug: "command-palette",
+    name: "Command palette",
+    section: "overlays",
+    description:
+      "A search over everything in the app, usually behind a shortcut. It goes to a page, opens an item or runs an action.",
+    imports: ["CommandPalette"],
+  },
+  {
     slug: "date-picker",
     name: "Date picker",
     section: "selection",
@@ -132,6 +140,22 @@ export const generalEntries: GeneralEntry[] = [
     imports: ["Drawer", "DrawerTrigger", "DrawerContent", "DrawerTitle"],
   },
   {
+    slug: "emoji-picker",
+    name: "Emoji picker",
+    section: "overlays",
+    description:
+      "A short grid of emojis the app chooses, to react to a message or to pick the icon of a page.",
+    imports: ["EmojiPicker"],
+  },
+  {
+    slug: "empty-state",
+    name: "Empty state",
+    section: "feedback",
+    description:
+      "What a page, a list or a panel shows with nothing in it: what is missing, why, and the next step.",
+    imports: ["EmptyState"],
+  },
+  {
     slug: "field",
     name: "Field",
     section: "fields",
@@ -153,6 +177,14 @@ export const generalEntries: GeneralEntry[] = [
     ],
   },
   {
+    slug: "icon-tile",
+    name: "Icon tile",
+    section: "layout",
+    description:
+      "An icon or an emoji on a tint of one color, in three sizes, to tell pages, folders and projects apart.",
+    imports: ["IconTile"],
+  },
+  {
     slug: "input",
     name: "Input",
     section: "fields",
@@ -167,6 +199,14 @@ export const generalEntries: GeneralEntry[] = [
     description:
       "Shows a key or a shortcut, such as ⌘ K. KbdGroup lines up the keys of a combination, and the inverse variant sits on dark surfaces like a tooltip.",
     imports: ["Kbd", "KbdGroup"],
+  },
+  {
+    slug: "kit-text",
+    name: "Kit text",
+    section: "layout",
+    description:
+      "The fixed words of the components, in the language of your app. Translate the ones you need and the rest stays in English.",
+    imports: ["KitTextProvider", "translate", "defineText", "useKitText"],
   },
   {
     slug: "menu",

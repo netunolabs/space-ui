@@ -225,3 +225,32 @@ export const WithFace: Story = {
     await expect(dot.contains(top)).toBe(true)
   },
 }
+
+/* The planet grows past the corners, and the status dot stays outside the clip. */
+export const Square: Story = {
+  name: "Square",
+  render: () => (
+    <div className="flex items-center gap-4">
+      {([14, 16, 20, 24, 32, 40] as const).map((size, index) => (
+        <AgentAvatar
+          key={size}
+          hue={agents[index].hue}
+          size={size}
+          shape="square"
+          status="success"
+        />
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const avatars = avatarsIn(canvasElement)
+    await expect(
+      avatars.map((avatar) => avatar.getBoundingClientRect().width),
+    ).toEqual([14, 16, 20, 24, 32, 40])
+    const planet = avatars[5].querySelector("svg")
+    await expect(planet?.getBoundingClientRect().width).toBeGreaterThan(40)
+    await expect(
+      avatars[5].querySelector("[data-slot=status-dot]"),
+    ).toBeVisible()
+  },
+}

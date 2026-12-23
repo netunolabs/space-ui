@@ -19,7 +19,7 @@ import {
 import type { StatusTone } from "./status-dot"
 import { StatusLabel } from "./status-label"
 import {
-  STATUS_WORDS,
+  useStatusWord,
   verbFor,
   WorkRowDuration,
   WorkRowHeader,
@@ -377,7 +377,7 @@ function MultiAgentFlow({
   const summary = queued
     ? formatCount(total, "step", "steps")
     : progressText(status, phases)
-  const word = STATUS_WORDS[rowStatus[status]]
+  const word = useStatusWord(rowStatus[status])
   return (
     <WorkRowRoot
       status={rowStatus[status]}

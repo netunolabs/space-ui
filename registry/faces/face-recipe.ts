@@ -28,6 +28,7 @@ const FACE_STYLES = [
   "worlds",
   "visors",
   "natives",
+  "planets",
 ] as const
 
 type FaceHue = (typeof FACE_HUES)[number]
@@ -36,16 +37,18 @@ type FaceStyle = (typeof FACE_STYLES)[number]
 
 const FLAT_LOOKS = ["soft", "color", "black", "painting"] as const
 const SOLID_LOOKS = ["tile", "free"] as const
+const FULL_LOOKS = ["tile", "free", "square"] as const
 
 const FACE_LOOKS = {
   masks: FLAT_LOOKS,
   runes: FLAT_LOOKS,
   phases: FLAT_LOOKS,
   people: ["soft", "color"],
-  orbs: SOLID_LOOKS,
+  orbs: FULL_LOOKS,
   worlds: SOLID_LOOKS,
   visors: SOLID_LOOKS,
   natives: SOLID_LOOKS,
+  planets: FULL_LOOKS,
 } as const satisfies Record<FaceStyle, readonly string[]>
 
 type FaceLook<S extends FaceStyle = FaceStyle> = (typeof FACE_LOOKS)[S][number]
@@ -123,6 +126,10 @@ const FACE_PARTS = {
       "mesa",
     ],
   },
+  planets: {
+    shade: ["crescent", "thin", "half", "none"],
+    craters: ["pair", "trio", "single", "none"],
+  },
 } as const satisfies Record<
   FaceStyle,
   Record<string, readonly (string | number | boolean)[]>
@@ -134,6 +141,7 @@ const DICE: Partial<Record<string, readonly unknown[]>> = {
   "people.beard": ["none", "none", "none", "full", "mustache"],
   "people.glasses": ["none", "none", "round", "square"],
   "people.grey": [false, false, false, false, false, false, false, true],
+  "planets.shade": ["crescent", "crescent", "thin", "half"],
   "people.cheeks": [false, false, false, true, true],
 }
 
@@ -324,7 +332,8 @@ function rollFaceRecipe<S extends FaceStyle>(
   options: RollOptions<S> = {},
 ): FaceRecipeOf<S> {
   const random = faceRandom(typeof seed === "string" ? faceSeed(seed) : seed)
-  const pick: Chooser = (list) => list[Math.floor(random() * list.length)]
+  const pick = <T>(list: readonly T[]) =>
+    list[Math.floor(random() * list.length)]
   /* Color and seed come first, so a name keeps its color when the workspace changes pattern. */
   const hues = options.hues?.length ? options.hues : FACE_HUES
   const color = pick(hues)

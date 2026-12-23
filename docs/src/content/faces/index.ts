@@ -15,7 +15,7 @@ const sections: FacesSection[] = [
   {
     id: "patterns",
     title: "Patterns",
-    lead: "Eight ways to draw an agent, five in SVG and CSS and three as small 3D scenes. A workspace picks one, and each agent gets its own face in it.",
+    lead: "Nine ways to draw an agent, six in SVG and CSS and three as small 3D scenes. A workspace picks one, and each agent gets its own face in it.",
     entries: patterns,
   },
   {

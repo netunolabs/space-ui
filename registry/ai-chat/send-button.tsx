@@ -14,6 +14,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
+import { useKitText } from "@/components/ui/kit-text"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 import {
   Tooltip,
@@ -26,6 +27,7 @@ import { useChange, useControllableState } from "./chat-hooks"
 import { useComposer } from "./composer"
 import { keepEditorFocus, useChoiceFocus } from "./composer.hooks"
 import { menuPanel, oneLineTip, sheetItem } from "./composer.parts"
+import { sendButtonText } from "./send-button.text"
 
 type SendOption = "now" | "later" | "draft"
 
@@ -45,6 +47,8 @@ type SendButtonProps = {
   stopHint?: string
   /** Phone: 40px, without the options segment; holding the button opens the options in a sheet. */
   touch?: boolean
+  /** `false` leaves only the send button: no options segment and nothing on a long press. */
+  options?: boolean
   onSend?: () => void
   onStop?: () => void
   onOption?: (option: SendOption) => void
@@ -64,6 +68,8 @@ type Look = {
   keys?: string
 }
 
+type Words = typeof sendButtonText.defaults
+
 type LookInput = Pick<
   SendButtonProps,
   | "hasDraft"
@@ -72,38 +78,43 @@ type LookInput = Pick<
   | "sending"
   | "uploading"
   | "stopHint"
-> & { nowKeys: string }
+> & { nowKeys: string; words: Words }
 
 function lookOf(input: LookInput): Look {
-  const { hasDraft, working, pendingRequest, sending, uploading } = input
-  if (sending) return { mode: "sending", label: "Sending", hint: "Sending…" }
+  const { hasDraft, working, pendingRequest, sending, uploading, words } = input
+  if (sending)
+    return { mode: "sending", label: words.sending, hint: words.sendingHint }
   if (working && !hasDraft)
-    return { mode: "stop", label: "Stop", hint: input.stopHint ?? "Stop" }
+    return {
+      mode: "stop",
+      label: words.stop,
+      hint: input.stopHint ?? words.stop,
+    }
   if (uploading)
     return {
       mode: "send",
-      label: "Send. Waiting for the attachments",
-      hint: "Sending attachments…",
+      label: words.uploading,
+      hint: words.uploadingHint,
       disabled: true,
     }
   if (!hasDraft)
     return {
       mode: "send",
-      label: "Send",
-      hint: "Write a message",
+      label: words.send,
+      hint: words.empty,
       disabled: true,
     }
   if (pendingRequest || working) {
     const hint = pendingRequest
-      ? "Send after you answer the request (Enter)"
-      : `Send when it finishes (Enter) · ${input.nowKeys} to send now`
+      ? words.afterRequestHint
+      : words.queueHint(input.nowKeys)
     const keys = "enter mod+enter"
-    return { mode: "queue", label: "Send when it finishes", hint, keys }
+    return { mode: "queue", label: words.queue, hint, keys }
   }
   return {
     mode: "send",
-    label: "Send",
-    hint: "Send (Enter)",
+    label: words.send,
+    hint: words.sendHint,
     keys: "enter",
   }
 }
@@ -147,6 +158,7 @@ function SendMenu({
   finalFocus,
   anchor,
 }: SendMenuProps) {
+  const words = useKitText(sendButtonText)
   return (
     <Menu
       open={open}
@@ -156,7 +168,7 @@ function SendMenu({
     >
       <MenuTrigger
         render={<Button size="icon-sm" data-slot="send-options" />}
-        aria-label="More send options"
+        aria-label={words.options}
         inert={!split}
         tabIndex={split ? undefined : -1}
         onMouseDown={keepEditorFocus}
@@ -180,17 +192,17 @@ function SendMenu({
         {working && (
           <MenuItem value="now" className={menuItem}>
             <IconCornerDownRight />
-            Send now to the running work
+            {words.now}
             {!sheet && <Kbd className="ml-auto">{nowKeys}</Kbd>}
           </MenuItem>
         )}
         <MenuItem value="later" className={menuItem}>
           <IconCalendarTime />
-          Send later…
+          {words.later}
         </MenuItem>
         <MenuItem value="draft" className={menuItem}>
           <IconBookmark />
-          Save as draft
+          {words.draft}
         </MenuItem>
       </MenuContent>
     </Menu>
@@ -245,9 +257,13 @@ function useLongPress(enabled: boolean, onHold: () => void) {
   return { handlers: enabled ? handlers : idle, consume }
 }
 
-function mainButtonProps(look: Look, keys: string, touch?: boolean) {
+type Segment = { touch?: boolean; options: boolean }
+
+function mainButtonProps(look: Look, keys: string, segment: Segment) {
   const busy = look.mode === "sending"
-  const split = (look.mode === "send" || look.mode === "queue") && !touch
+  const { touch, options } = segment
+  const sends = look.mode === "send" || look.mode === "queue"
+  const split = sends && options && !touch
   return {
     "aria-label": look.label,
     "aria-disabled": look.disabled || busy || undefined,
@@ -265,6 +281,7 @@ function mainButtonProps(look: Look, keys: string, touch?: boolean) {
 /* Disabled, it stays focusable (aria-disabled) so the tooltip gives the reason; pressing it announces the reason. */
 function SendButton({
   touch,
+  options = true,
   onSend,
   onStop,
   onOption,
@@ -279,10 +296,11 @@ function SendButton({
   const [wrapper, setWrapper] = React.useState<HTMLSpanElement | null>(null)
   const main = React.useRef<HTMLButtonElement>(null)
   const now = useShortcutHint("mod+enter")
-  const look = lookOf({ ...state, nowKeys: now.text })
+  const words = useKitText(sendButtonText)
+  const look = lookOf({ ...state, nowKeys: now.text, words })
   const keys = useShortcutHint(look.keys ?? "enter")
-  const offers =
-    (look.mode === "send" || look.mode === "queue") && !look.disabled
+  const sends = look.mode === "send" || look.mode === "queue"
+  const offers = options && sends && !look.disabled
   const [open, setOpen] = useControllableState({
     value: menuOpen,
     defaultValue: defaultMenuOpen ?? false,
@@ -316,7 +334,7 @@ function SendButton({
               variant={look.mode === "stop" ? "raised" : "default"}
             />
           }
-          {...mainButtonProps(look, keys.ariaKeyshortcuts, touch)}
+          {...mainButtonProps(look, keys.ariaKeyshortcuts, { touch, options })}
           onMouseDown={keepEditorFocus}
           onClick={press}
           {...hold.handlers}
@@ -327,26 +345,28 @@ function SendButton({
           {look.hint}
         </TooltipContent>
       </Tooltip>
-      <SendMenu
-        anchor={wrapper}
-        split={offers && !touch}
-        sheet={Boolean(touch)}
-        working={look.mode === "queue" && Boolean(state.working)}
-        nowKeys={now.text}
-        onOption={(option) => {
-          focus.chosen()
-          onOption?.(option)
-        }}
-        open={open}
-        onOpenChange={(next) => {
-          if (next) focus.opened()
-          setOpen(next)
-        }}
-        finalFocus={finalFocus ?? focus.finalFocus}
-      />
+      {options && (
+        <SendMenu
+          anchor={wrapper}
+          split={offers && !touch}
+          sheet={Boolean(touch)}
+          working={look.mode === "queue" && Boolean(state.working)}
+          nowKeys={now.text}
+          onOption={(option) => {
+            focus.chosen()
+            onOption?.(option)
+          }}
+          open={open}
+          onOpenChange={(next) => {
+            if (next) focus.opened()
+            setOpen(next)
+          }}
+          finalFocus={finalFocus ?? focus.finalFocus}
+        />
+      )}
     </span>
   )
 }
 
 export type { SendButtonProps, SendMode, SendOption }
-export { SendButton }
+export { SendButton, sendButtonText }

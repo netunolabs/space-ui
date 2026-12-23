@@ -212,6 +212,28 @@
       ]
     },
     {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "dependencies": [
+        "@tabler/icons-react",
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/dialog",
+        "@space-ui/kit-text",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "@ui/command-palette.tsx"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
@@ -241,6 +263,7 @@
         "cn"
       ],
       "registryDependencies": [
+        "@space-ui/kit-text",
         "@space-ui/setup"
       ],
       "files": [
@@ -267,6 +290,42 @@
           "path": "registry/ui/drawer.tsx",
           "type": "registry:ui",
           "target": "@ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji Picker",
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/kit-text",
+        "@space-ui/popover",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/emoji-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/emoji-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty-state.tsx"
         }
       ]
     },
@@ -311,6 +370,25 @@
       ]
     },
     {
+      "name": "icon-tile",
+      "type": "registry:ui",
+      "title": "Icon Tile",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/icon-tile.tsx",
+          "type": "registry:ui",
+          "target": "@ui/icon-tile.tsx"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -345,6 +423,22 @@
           "path": "registry/ui/kbd.tsx",
           "type": "registry:ui",
           "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kit-text",
+      "type": "registry:ui",
+      "title": "Kit Text",
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/kit-text.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kit-text.tsx"
         }
       ]
     },
@@ -648,6 +742,7 @@
       ],
       "registryDependencies": [
         "@space-ui/button",
+        "@space-ui/kit-text",
         "@space-ui/setup"
       ],
       "files": [
@@ -714,6 +809,7 @@
         "@space-ui/chat-prose",
         "@space-ui/checkbox",
         "@space-ui/icon-box",
+        "@space-ui/kit-text",
         "@space-ui/menu",
         "@space-ui/request-banner",
         "@space-ui/request-frame",
@@ -731,6 +827,11 @@
           "path": "registry/ai-chat/action-approval.preview.tsx",
           "type": "registry:ui",
           "target": "@ui/ai-chat/action-approval.preview.tsx"
+        },
+        {
+          "path": "registry/ai-chat/action-approval.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/action-approval.text.ts"
         },
         {
           "path": "registry/ai-chat/action-approval.tsx",
@@ -1088,6 +1189,7 @@
         "@space-ui/chat-format",
         "@space-ui/chat-hooks",
         "@space-ui/input",
+        "@space-ui/kit-text",
         "@space-ui/request-banner",
         "@space-ui/request-frame",
         "@space-ui/schedule-post",
@@ -1260,9 +1362,15 @@
         "@space-ui/activity-motion",
         "@space-ui/chat-format",
         "@space-ui/chat-hooks",
+        "@space-ui/kit-text",
         "@space-ui/setup"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/chat-time.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/chat-time.text.ts"
+        },
         {
           "path": "registry/ai-chat/chat-time.tsx",
           "type": "registry:ui",
@@ -1418,10 +1526,16 @@
         "@space-ui/chat-time",
         "@space-ui/composer",
         "@space-ui/file-kind",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/toast"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/composer-attachments.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/composer-attachments.text.ts"
+        },
         {
           "path": "registry/ai-chat/composer-attachments.tsx",
           "type": "registry:ui",
@@ -1555,6 +1669,7 @@
         "@space-ui/chat-hooks",
         "@space-ui/icon-action",
         "@space-ui/kbd",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/textarea"
       ],
@@ -1568,6 +1683,11 @@
           "path": "registry/ai-chat/composer.parts.tsx",
           "type": "registry:ui",
           "target": "@ui/ai-chat/composer.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/composer.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/composer.text.ts"
         },
         {
           "path": "registry/ai-chat/composer.tsx",
@@ -1988,6 +2108,31 @@
       ]
     },
     {
+      "name": "detail-panel",
+      "type": "registry:ui",
+      "title": "Detail Panel",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/icon-action",
+        "@space-ui/kit-text",
+        "@space-ui/setup",
+        "@space-ui/side-panel"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/detail-panel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/detail-panel.tsx"
+        }
+      ]
+    },
+    {
       "name": "empty-conversation",
       "type": "registry:ui",
       "title": "Empty Conversation",
@@ -2176,7 +2321,9 @@
         "@space-ui/button",
         "@space-ui/chat-format",
         "@space-ui/chat-hooks",
+        "@space-ui/chat-time",
         "@space-ui/dialog",
+        "@space-ui/kit-text",
         "@space-ui/setup"
       ],
       "files": [
@@ -2189,6 +2336,11 @@
           "path": "registry/ai-chat/image-viewer.state.ts",
           "type": "registry:lib",
           "target": "@ui/ai-chat/image-viewer.state.ts"
+        },
+        {
+          "path": "registry/ai-chat/image-viewer.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/image-viewer.text.ts"
         },
         {
           "path": "registry/ai-chat/image-viewer.tsx",
@@ -2276,11 +2428,17 @@
         "@space-ui/chat-format",
         "@space-ui/chat-prose",
         "@space-ui/icon-box",
+        "@space-ui/kit-text",
         "@space-ui/person-avatar",
         "@space-ui/setup",
         "@space-ui/status-dot"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/mention-menu.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/mention-menu.text.ts"
+        },
         {
           "path": "registry/ai-chat/mention-menu.tsx",
           "type": "registry:ui",
@@ -2302,11 +2460,17 @@
       "registryDependencies": [
         "@space-ui/agent-avatar",
         "@space-ui/icon-box",
+        "@space-ui/kit-text",
         "@space-ui/person-avatar",
         "@space-ui/setup",
         "@space-ui/status-dot"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/mention-pill.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/mention-pill.text.ts"
+        },
         {
           "path": "registry/ai-chat/mention-pill.tsx",
           "type": "registry:ui",
@@ -2330,11 +2494,17 @@
         "@space-ui/chat-hooks",
         "@space-ui/chat-time",
         "@space-ui/icon-action",
+        "@space-ui/kit-text",
         "@space-ui/menu",
         "@space-ui/setup",
         "@space-ui/toast"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/message-actions.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/message-actions.text.ts"
+        },
         {
           "path": "registry/ai-chat/message-actions.tsx",
           "type": "registry:ui",
@@ -2358,9 +2528,15 @@
         "@space-ui/chat-format",
         "@space-ui/file-kind",
         "@space-ui/image-viewer",
+        "@space-ui/kit-text",
         "@space-ui/setup"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/message-attachments.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/message-attachments.text.ts"
+        },
         {
           "path": "registry/ai-chat/message-attachments.tsx",
           "type": "registry:ui",
@@ -2806,6 +2982,7 @@
         "ai-chat"
       ],
       "dependencies": [
+        "@ui-sdk/react",
         "class-variance-authority",
         "cn"
       ],
@@ -2983,6 +3160,34 @@
       ]
     },
     {
+      "name": "reaction-bar",
+      "type": "registry:ui",
+      "title": "Reaction Bar",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-format",
+        "@space-ui/kit-text",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/reaction-bar.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/reaction-bar.text.ts"
+        },
+        {
+          "path": "registry/ai-chat/reaction-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/reaction-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "reasoning-row",
       "type": "registry:ui",
       "title": "Reasoning Row",
@@ -2997,14 +3202,63 @@
         "@space-ui/chat-format",
         "@space-ui/chat-prose",
         "@space-ui/detail-box",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/work-row"
       ],
       "files": [
         {
+          "path": "registry/ai-chat/reasoning-row.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/reasoning-row.text.ts"
+        },
+        {
           "path": "registry/ai-chat/reasoning-row.tsx",
           "type": "registry:ui",
           "target": "@ui/ai-chat/reasoning-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reference-card",
+      "type": "registry:ui",
+      "title": "Reference Card",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/reference-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/reference-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reply-summary",
+      "type": "registry:ui",
+      "title": "Reply Summary",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/button",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/reply-summary.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/reply-summary.tsx"
         }
       ]
     },
@@ -3023,10 +3277,16 @@
         "@space-ui/announcer",
         "@space-ui/chat-hooks",
         "@space-ui/icon-action",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/status-dot"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/request-banner.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/request-banner.text.ts"
+        },
         {
           "path": "registry/ai-chat/request-banner.tsx",
           "type": "registry:ui",
@@ -3055,12 +3315,18 @@
         "@space-ui/chat-hooks",
         "@space-ui/chat-time",
         "@space-ui/icon-box",
+        "@space-ui/kit-text",
         "@space-ui/person-avatar",
         "@space-ui/request-banner",
         "@space-ui/segmented-control",
         "@space-ui/setup"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/request-frame.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/request-frame.text.ts"
+        },
         {
           "path": "registry/ai-chat/request-frame.tsx",
           "type": "registry:ui",
@@ -3179,9 +3445,15 @@
         "@space-ui/activity-motion",
         "@space-ui/button",
         "@space-ui/chat-format",
+        "@space-ui/kit-text",
         "@space-ui/setup"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/scroll-to-bottom.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/scroll-to-bottom.text.ts"
+        },
         {
           "path": "registry/ai-chat/scroll-to-bottom.tsx",
           "type": "registry:ui",
@@ -3234,11 +3506,17 @@
         "@space-ui/chat-hooks",
         "@space-ui/composer",
         "@space-ui/kbd",
+        "@space-ui/kit-text",
         "@space-ui/menu",
         "@space-ui/setup",
         "@space-ui/tooltip"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/send-button.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/send-button.text.ts"
+        },
         {
           "path": "registry/ai-chat/send-button.tsx",
           "type": "registry:ui",
@@ -3262,6 +3540,7 @@
         "@space-ui/chat-hooks",
         "@space-ui/drawer",
         "@space-ui/icon-action",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/tabs"
       ],
@@ -3270,6 +3549,11 @@
           "path": "registry/ai-chat/side-panel.hooks.ts",
           "type": "registry:lib",
           "target": "@ui/ai-chat/side-panel.hooks.ts"
+        },
+        {
+          "path": "registry/ai-chat/side-panel.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/side-panel.text.ts"
         },
         {
           "path": "registry/ai-chat/side-panel.tsx",
@@ -3340,10 +3624,17 @@
       ],
       "registryDependencies": [
         "@space-ui/chat-format",
+        "@space-ui/chat-time",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/status-dot"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/status-label.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/status-label.text.ts"
+        },
         {
           "path": "registry/ai-chat/status-label.tsx",
           "type": "registry:ui",
@@ -3396,6 +3687,31 @@
       ]
     },
     {
+      "name": "thread-message",
+      "type": "registry:ui",
+      "title": "Thread Message",
+      "categories": [
+        "ai-chat"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/chat-prose",
+        "@space-ui/mention-pill",
+        "@space-ui/message-actions",
+        "@space-ui/setup",
+        "@space-ui/status-label"
+      ],
+      "files": [
+        {
+          "path": "registry/ai-chat/thread-message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/ai-chat/thread-message.tsx"
+        }
+      ]
+    },
+    {
       "name": "turn-summary",
       "type": "registry:ui",
       "title": "Turn Summary",
@@ -3412,10 +3728,16 @@
         "@space-ui/chat-format",
         "@space-ui/chat-hooks",
         "@space-ui/detail-box",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/work-row"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/turn-summary.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/turn-summary.text.ts"
+        },
         {
           "path": "registry/ai-chat/turn-summary.tsx",
           "type": "registry:ui",
@@ -3531,6 +3853,7 @@
         "@space-ui/chat-format",
         "@space-ui/chat-time",
         "@space-ui/icon-box",
+        "@space-ui/kit-text",
         "@space-ui/setup"
       ],
       "files": [
@@ -3543,6 +3866,11 @@
           "path": "registry/ai-chat/work-row.parts.tsx",
           "type": "registry:ui",
           "target": "@ui/ai-chat/work-row.parts.tsx"
+        },
+        {
+          "path": "registry/ai-chat/work-row.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/work-row.text.ts"
         },
         {
           "path": "registry/ai-chat/work-row.tsx",
@@ -3588,7 +3916,6 @@
       ],
       "dependencies": [
         "@tabler/icons-react",
-        "@ui-sdk/react",
         "cn"
       ],
       "registryDependencies": [
@@ -3653,6 +3980,28 @@
       ]
     },
     {
+      "name": "item-list",
+      "type": "registry:ui",
+      "title": "Item List",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@ui-sdk/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/item-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/item-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "json-view",
       "type": "registry:ui",
       "title": "Json View",
@@ -3697,6 +4046,27 @@
           "path": "registry/app/nav-rail.tsx",
           "type": "registry:ui",
           "target": "@ui/app/nav-rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page Header",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/app/page-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/app/page-header.tsx"
         }
       ]
     },
@@ -4065,6 +4435,7 @@
         "@space-ui/orb-face",
         "@space-ui/person-face",
         "@space-ui/phase-face",
+        "@space-ui/planet-face",
         "@space-ui/rune-face",
         "@space-ui/setup",
         "@space-ui/visor-face",
@@ -4191,6 +4562,27 @@
           "path": "registry/faces/phase-face.tsx",
           "type": "registry:ui",
           "target": "@ui/faces/phase-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "planet-face",
+      "type": "registry:ui",
+      "title": "Planet Face",
+      "categories": [
+        "faces"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "@space-ui/face-frame",
+        "@space-ui/face-recipe",
+        "@space-ui/setup"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/planet-face.tsx",
+          "type": "registry:ui",
+          "target": "@ui/faces/planet-face.tsx"
         }
       ]
     },

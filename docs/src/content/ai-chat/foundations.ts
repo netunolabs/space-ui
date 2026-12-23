@@ -26,10 +26,12 @@ export const foundations: ChatEntry[] = [
     registry: "person-avatar",
     priority: "essential",
     description:
-      "The initials of a person or a brand, from 14 to 28px. It takes an agent's tint, the default blue, or a square shape for a brand without a logo.",
+      "The photo, the face or the initials of a person or a brand, from 14 to 40px. It takes an agent's tint, the default blue, or a square shape for a brand without a logo.",
     states: [
       "default (two initials)",
-      "sizes from 14 to 28px",
+      "sizes from 14 to 40px",
+      "with a photo",
+      "with a face",
       "with the name beside it",
       "tinted with an agent color",
       "a single initial",

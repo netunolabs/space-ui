@@ -17,17 +17,19 @@ import { IconBox, type IconBoxProps, type IconBoxTone } from "./icon-box"
 import {
   hasContent,
   ink,
+  STATUS_WORDS,
   TitleShineContext,
+  useStatusWord,
   WorkRowLines,
   WorkRowNote,
   WorkRowObject,
   WorkRowPill,
+  type WorkRowStatus,
   WorkRowTally,
   WorkRowTitle,
   type WorkRowTitleProps,
 } from "./work-row.parts"
-
-type WorkRowStatus = "running" | "done" | "error" | "stopped" | "waiting"
+import { workRowText } from "./work-row.text"
 
 type WorkRowTone = "live" | "finished" | "strong"
 
@@ -303,11 +305,6 @@ function WorkRowNested({
 /* The verb in the row's tenses: "Checking", "Checked" and, on error, "Check". */
 type WorkVerb = string | { running: string; done: string; failed?: string }
 
-const STATUS_WORDS: Partial<Record<WorkRowStatus, string>> = {
-  error: "failed",
-  stopped: "interrupted",
-}
-
 function verbFor(verb: WorkVerb, status: WorkRowStatus) {
   if (typeof verb === "string") return verb
   if (status === "running" || status === "waiting") return verb.running
@@ -373,7 +370,8 @@ function WorkRow({
   const running = status === "running"
   const verbText = verbFor(verb, status)
   const verbShines = shine === undefined ? running : shine === true
-  const word = statusText ?? STATUS_WORDS[status]
+  const statusWord = useStatusWord(status)
+  const word = statusText ?? statusWord
   const detail = hasContent(children)
   const plain = [verbText, typeof object === "string" ? object : ""]
     .filter(Boolean)
@@ -432,6 +430,7 @@ export type {
 }
 export {
   STATUS_WORDS,
+  useStatusWord,
   verbFor,
   WorkRow,
   WorkRowDuration,
@@ -448,4 +447,5 @@ export {
   WorkRowTally,
   WorkRowTitle,
   WorkRowVerb,
+  workRowText,
 }

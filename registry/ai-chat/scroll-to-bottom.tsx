@@ -4,9 +4,10 @@ import { IconArrowDown } from "@tabler/icons-react"
 import { cn } from "cn"
 
 import { Button, type ButtonProps } from "@/components/ui/button"
+import { useKitText } from "@/components/ui/kit-text"
 
 import { ShineIcon } from "./activity-motion"
-import { formatNumber } from "./chat-format"
+import { scrollToBottomText } from "./scroll-to-bottom.text"
 
 type ScrollToBottomProps = Omit<
   ButtonProps,
@@ -28,18 +29,15 @@ function ScrollToBottom({
   className,
   ...props
 }: ScrollToBottomProps) {
-  const count = newCount > 0 ? `${formatNumber(newCount)} new` : undefined
+  const words = useKitText(scrollToBottomText)
+  const count = newCount > 0 ? words.newCount(newCount) : undefined
   return (
     <Button
       type="button"
       data-slot="scroll-to-bottom"
       variant="raised"
       size="icon-sm"
-      aria-label={
-        count
-          ? `Go to the latest message, ${count}`
-          : "Go to the latest message"
-      }
+      aria-label={count ? `${words.label}, ${count}` : words.label}
       data-visible={visible || undefined}
       data-working={working || undefined}
       className={cn(
@@ -69,4 +67,4 @@ function ScrollToBottom({
 }
 
 export type { ScrollToBottomProps }
-export { ScrollToBottom }
+export { ScrollToBottom, scrollToBottomText }

@@ -4,12 +4,14 @@ import { IconHistory } from "@tabler/icons-react"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import { useKitText } from "@/components/ui/kit-text"
 
 import { Spinner } from "./activity-motion"
 import { useAnnouncer } from "./announcer"
 import type { DateInput } from "./chat-format"
 import { useChange } from "./chat-hooks"
 import { DetailError, DetailSkeleton } from "./detail-box"
+import { turnSummaryText } from "./turn-summary.text"
 import {
   WorkRowDuration,
   WorkRowHeader,
@@ -21,8 +23,8 @@ import {
 import {
   hasContent,
   SpentVerb,
-  spentTitle,
   useKeepFocus,
+  useSpentTitle,
   useWorkOpen,
   type WorkOpenProps,
   type WorkRootAttrs,
@@ -51,10 +53,6 @@ type TurnSummaryProps = Omit<WorkRootAttrs, "onLoad"> &
   }
 
 const PRELOAD_MS = 80
-
-const VERB = { running: "Working", done: "Worked" }
-
-const LOADING_LABEL = "Loading the details"
 
 const focusRing =
   "rounded-lg outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring"
@@ -96,11 +94,12 @@ function useFocusTarget(detail: TurnDetail) {
 
 /* Only with the line open: the hover preload stays silent, and the error is already an alert. */
 function useDetailAnnouncer(detail: TurnDetail, open: boolean) {
+  const words = useKitText(turnSummaryText)
   const { announce, region } = useAnnouncer("turn-summary-announcer")
   useChange(detail, (next, previous) => {
     if (!open) return
-    if (next === "loading" && previous === "idle") announce(LOADING_LABEL)
-    if (next === "ready" && previous === "loading") announce("Details loaded")
+    if (next === "loading" && previous === "idle") announce(words.loading)
+    if (next === "ready" && previous === "loading") announce(words.loaded)
   })
   return region
 }
@@ -111,6 +110,7 @@ type OlderProps = {
 }
 
 function Older({ onLoad, keep }: OlderProps) {
+  const words = useKitText(turnSummaryText)
   return (
     <div className="flex">
       <Button
@@ -118,7 +118,7 @@ function Older({ onLoad, keep }: OlderProps) {
         variant="ghost"
         size="xs"
         className="font-normal text-muted-foreground hover:bg-transparent hover:text-foreground"
-        pendingAnnouncement="Fetching earlier activity"
+        pendingAnnouncement={words.loadingOlder}
         onClick={() => onLoad()}
       >
         <IconHistory
@@ -130,7 +130,7 @@ function Older({ onLoad, keep }: OlderProps) {
         <span data-show="pending">
           <Spinner className="size-3.5" />
         </span>
-        Load earlier activity
+        {words.older}
       </Button>
     </div>
   )
@@ -153,7 +153,8 @@ function TurnSummary({
   ...props
 }: TurnSummaryProps) {
   const running = status === "running"
-  const spent = { verb: VERB, running, duration }
+  const words = useKitText(turnSummaryText)
+  const spent = { verb: words, running, duration }
   const lazy = detail !== "ready" || onLoad !== undefined
   const expandable = lazy || hasContent(children)
   const [isOpen, setOpen] = useWorkOpen(false, {
@@ -171,6 +172,7 @@ function TurnSummary({
   const preload = usePreload(load)
   const focus = useFocusTarget(detail)
   const announcer = useDetailAnnouncer(detail, expandable && isOpen)
+  const title = useSpentTitle(spent)
   return (
     <WorkRowRoot
       status={status}
@@ -180,7 +182,7 @@ function TurnSummary({
       {...props}
     >
       <WorkRowHeader {...(lazy ? preload : {})}>
-        <WorkRowTitle title={spentTitle(spent)}>
+        <WorkRowTitle title={title}>
           <SpentVerb {...spent} />
         </WorkRowTitle>
         {running && <WorkRowDuration startedAt={startedAt} now={now} strong />}
@@ -194,7 +196,7 @@ function TurnSummary({
             <DetailSkeleton
               ref={focus.target}
               tabIndex={-1}
-              label={LOADING_LABEL}
+              label={words.loading}
               className="outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring"
             />
           )}
@@ -216,4 +218,4 @@ function TurnSummary({
 }
 
 export type { TurnDetail, TurnSummaryProps }
-export { TurnSummary }
+export { TurnSummary, turnSummaryText }

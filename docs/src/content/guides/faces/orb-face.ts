@@ -10,9 +10,9 @@ export const guide: Guide = {
     },
     {
       id: "looks",
-      title: "With or without the tile",
+      title: "On a tile, round or square",
       description:
-        'The `look` in the recipe: `"tile"` sits the orb on a tile tinted with its main color, for lists and headers; `"free"` drops the tile and lets the orb fill the box, for a large face on an empty screen.',
+        'The `look` in the recipe: `"tile"` sits the orb on a tile tinted with its main color, for lists and headers; `"free"` drops the tile and lets the orb fill the box, for a large face on an empty screen; `"square"` fills a square with rounded corners.',
     },
     {
       id: "from-a-name",
@@ -32,7 +32,7 @@ export const guide: Guide = {
           type: 'FaceRecipeOf<"orbs">',
           required: true,
           description:
-            '`{ v: 1, style: "orbs", look, color, second, third, seed }`. `color` is the main color and tints the tile, `second` and `third` turn inside it, and `seed` places the blobs and staggers the motion. `look` is `"tile"` or `"free"`.',
+            '`{ v: 1, style: "orbs", look, color, second, third, seed }`. `color` is the main color and tints the tile, `second` and `third` turn inside it, and `seed` places the blobs and staggers the motion. `look` is `"tile"`, `"free"` or `"square"`.',
         },
         {
           name: "state",

@@ -4,7 +4,7 @@ import { IconSearch, IconWorld } from "@tabler/icons-react"
 import type * as React from "react"
 
 import type { DateInput } from "./chat-format"
-import { STATUS_WORDS, verbFor, WorkRow } from "./work-row"
+import { useStatusWord, verbFor, WorkRow } from "./work-row"
 import { type WorkRootAttrs, workTitle } from "./work-row.helpers"
 
 type WebSearchStatus = "running" | "done" | "error" | "stopped"
@@ -77,6 +77,7 @@ function PageLink({ url }: { url: string }) {
 
 /* A search or an opened page in a static row; several in a row become a steps summary. */
 function WebSearch({ status = "done", url, query, ...props }: WebSearchProps) {
+  const word = useStatusWord(status)
   const verb = url === undefined ? SEARCH : OPEN
   const object: React.ReactNode =
     url === undefined ? (
@@ -91,7 +92,7 @@ function WebSearch({ status = "done", url, query, ...props }: WebSearchProps) {
       verb={verb}
       object={object}
       status={status}
-      title={workTitle([verbFor(verb, status), subject], STATUS_WORDS[status])}
+      title={workTitle([verbFor(verb, status), subject], word)}
       {...props}
     />
   )

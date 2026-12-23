@@ -63,6 +63,7 @@ export const Default: Story = {
       "Worlds",
       "Visors",
       "Natives",
+      "Planets",
     ])
     const masks = canvas.getByRole("radio", { name: "Masks" })
     await expect(masks).toBeChecked()

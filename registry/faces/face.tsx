@@ -13,6 +13,7 @@ import { NativeFace } from "./native-face"
 import { OrbFace } from "./orb-face"
 import { PersonFace } from "./person-face"
 import { PhaseFace } from "./phase-face"
+import { PlanetFace } from "./planet-face"
 import { RuneFace } from "./rune-face"
 import { VisorFace } from "./visor-face"
 import { WorldFace } from "./world-face"
@@ -30,6 +31,7 @@ const PATTERNS: {
   worlds: WorldFace,
   visors: VisorFace,
   natives: NativeFace,
+  planets: PlanetFace,
 }
 
 /* Any saved face: the recipe's `style` picks the pattern that draws it. */
@@ -85,6 +87,7 @@ const VALUES: Record<string, Record<string, string>> = {
     worlds: "Small planets and moons with two eyes.",
     visors: "Astronaut helmets, with the face in the dark glass.",
     natives: "Creatures made of terrain, like blocks of clay.",
+    planets: "Flat planets in one color, with a shadow and craters.",
   },
 }
 

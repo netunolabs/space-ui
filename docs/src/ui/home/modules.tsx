@@ -39,7 +39,7 @@ const cards: Record<Kit, Card> = {
   faces: {
     Preview: lazy(() => import("~/demos/home/faces")),
     painting: "pink-terraces",
-    text: "Eight patterns that turn a name into a face, always the same one. It thinks, works and waits along with the agent.",
+    text: "Nine patterns that turn a name into a face, always the same one. It thinks, works and waits along with the agent.",
   },
 }
 

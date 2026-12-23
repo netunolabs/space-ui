@@ -90,7 +90,7 @@ export const Gallery: Story = {
   ),
   play: async ({ canvasElement }) => {
     const faces = facesIn(canvasElement)
-    await expect(faces).toHaveLength(64)
+    await expect(faces).toHaveLength(72)
     const styles = faces.map((face) => face.dataset.style)
     await expect(styles).toEqual(FACE_STYLES.flatMap((s) => Array(8).fill(s)))
     for (const face of faces)
@@ -135,7 +135,7 @@ export const ChangingState: Story = {
     await userEvent.click(canvas.getByRole("radio", { name: "Error" }))
     await expect(faces().every((f) => f.dataset.state === "error")).toBe(true)
     const badges = canvasElement.querySelectorAll("[data-slot=face-badge]")
-    await expect(badges).toHaveLength(8)
+    await expect(badges).toHaveLength(9)
   },
 }
 
@@ -154,9 +154,9 @@ export const EveryState: Story = {
   ),
   play: async ({ canvasElement }) => {
     const faces = facesIn(canvasElement)
-    await expect(faces).toHaveLength(64)
-    await expect(faces[8]).toHaveAttribute("data-state", "think")
-    await expect(faces[63]).toHaveAttribute("data-state", "pause")
+    await expect(faces).toHaveLength(72)
+    await expect(faces[9]).toHaveAttribute("data-state", "think")
+    await expect(faces[71]).toHaveAttribute("data-state", "pause")
   },
 }
 
@@ -185,7 +185,8 @@ export const Looks: Story = {
   play: async ({ canvasElement }) => {
     const looks = facesIn(canvasElement).map((face) => face.dataset.look)
     await expect(looks.filter((look) => look === "painting")).toHaveLength(3)
-    await expect(looks.filter((look) => look === "free")).toHaveLength(4)
+    await expect(looks.filter((look) => look === "free")).toHaveLength(5)
+    await expect(looks.filter((look) => look === "square")).toHaveLength(2)
   },
 }
 
@@ -282,3 +283,4 @@ export const Orbs = styleStory("orbs")
 export const Worlds = styleStory("worlds")
 export const Visors = styleStory("visors")
 export const Natives = styleStory("natives")
+export const Planets = styleStory("planets")

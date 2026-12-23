@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "planet-face",
+  "title": "Planet Face",
+  "dependencies": [],
+  "registryDependencies": [
+    "@space-ui/face-frame",
+    "@space-ui/face-recipe",
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/faces/planet-face.tsx",
+      "content": "import { FaceFrame, type FaceProps, FaceStyleSheet } from \"./face-frame\"\nimport type { FacePartValue, FaceRecipeOf } from \"./face-recipe\"\n\n/* Square, the planet is wider than the box, so its edge covers the corners. */\nconst CSS = `\n[data-slot=face-planet]{--face-planet-lit:color-mix(in oklab,var(--face) 84%,white);--face-planet-shade:color-mix(in oklab,var(--face) 88%,black);\n --face-planet-crater:color-mix(in oklab,var(--face) 45%,white);\n position:absolute;inset:14%;border-radius:50%;overflow:hidden;isolation:isolate;transition:scale .4s,filter .4s}\n[data-look=free]>*>[data-slot=face-planet]{inset:2%}\n[data-look=square]>*>[data-slot=face-planet]{inset:0;border-radius:22.4%}\n[data-slot=face-planet]>svg{display:block;width:100%;height:100%}\n[data-look=square]>*>[data-slot=face-planet]>svg{scale:1.42}\n[data-slot=face-planet-turn]{transform-origin:16px 16px;animation:face-planet-spin 9s linear infinite paused;animation-delay:calc(var(--face-seed,0)*-1ms)}\n[data-state=think] [data-slot=face-planet-turn][data-part=shade],[data-state=work] [data-slot=face-planet-turn]{animation-play-state:running}\n[data-state=work] [data-slot=face-planet-turn][data-part=craters]{animation-duration:3.6s}\n[data-state=speak] [data-slot=face-planet]{animation:face-planet-speak 1.3s ease-in-out infinite}\n[data-state=wait] [data-slot=face-planet]{animation:face-planet-breath 3.2s ease-in-out infinite}\n[data-state=done] [data-slot=face-planet]{filter:brightness(1.08) saturate(1.2)}\n[data-state=error] [data-slot=face-planet]{filter:saturate(.6)}\n@keyframes face-planet-spin{to{rotate:360deg}}\n@keyframes face-planet-breath{0%,100%{scale:1}50%{scale:.92}}\n@keyframes face-planet-speak{0%,100%{scale:1}18%{scale:1.06}32%{scale:.98}52%{scale:1.04}70%{scale:.99}}\n`\n\ntype Planets = FaceRecipeOf<\"planets\">\n\n/* The night side in a 32×32 box: the outer edge is the planet's, and the inner one curves with the light. */\nconst SHADES: Record<FacePartValue<\"planets\", \"shade\">, string | null> = {\n  crescent: \"M16 0a16 16 0 0 1 0 32a22 22 0 0 0 5 -16a22 22 0 0 0 -5 -16z\",\n  thin: \"M16 0a16 16 0 0 1 0 32a10 16 0 0 0 0 -32z\",\n  half: \"M16 0a16 16 0 0 1 0 32z\",\n  none: null,\n}\n\ntype Crater = readonly [x: number, y: number, r: number, opacity: number]\n\nconst CRATERS: Record<\n  FacePartValue<\"planets\", \"craters\">,\n  readonly Crater[]\n> = {\n  pair: [\n    [11, 11.5, 2.6, 0.75],\n    [9.5, 19, 1.5, 0.6],\n  ],\n  trio: [\n    [12.5, 9, 1.9, 0.7],\n    [8.5, 16, 2.7, 0.75],\n    [14.5, 20.5, 1.4, 0.6],\n  ],\n  single: [[11, 14, 3.4, 0.75]],\n  none: [],\n}\n\ntype PlanetFaceProps = FaceProps<Planets>\n\n/* A flat planet of one color, with no face: the shadow and the craters turn while the agent works. */\nfunction PlanetFace({ recipe, ...props }: PlanetFaceProps) {\n  const shade = SHADES[recipe.shade]\n  return (\n    <FaceFrame recipe={recipe} {...props}>\n      <FaceStyleSheet name=\"planets\" css={CSS} />\n      <span data-slot=\"face-art\">\n        <span data-slot=\"face-planet\">\n          <svg viewBox=\"0 0 32 32\" aria-hidden=\"true\">\n            <circle cx=\"16\" cy=\"16\" r=\"16\" fill=\"var(--face-planet-lit)\" />\n            {shade && (\n              <g data-slot=\"face-planet-turn\" data-part=\"shade\">\n                <path\n                  d={shade}\n                  transform=\"rotate(38 16 16)\"\n                  fill=\"var(--face-planet-shade)\"\n                />\n              </g>\n            )}\n            <g data-slot=\"face-planet-turn\" data-part=\"craters\">\n              {CRATERS[recipe.craters].map(([cx, cy, r, opacity]) => (\n                <circle\n                  key={`${cx} ${cy}`}\n                  cx={cx}\n                  cy={cy}\n                  r={r}\n                  opacity={opacity}\n                  fill=\"var(--face-planet-crater)\"\n                />\n              ))}\n            </g>\n          </svg>\n        </span>\n      </span>\n    </FaceFrame>\n  )\n}\n\nexport type { PlanetFaceProps }\nexport { PlanetFace }\n",
+      "type": "registry:ui",
+      "target": "@ui/faces/planet-face.tsx"
+    }
+  ],
+  "categories": [
+    "faces"
+  ],
+  "type": "registry:ui"
+}

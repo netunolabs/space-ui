@@ -3,6 +3,8 @@
 import { type Icon, IconClock } from "@tabler/icons-react"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import {
   type ApprovalDelegate,
   type ApprovalDontAsk,
@@ -10,6 +12,7 @@ import {
   DontAskAgain,
   ReasonStep,
 } from "./action-approval.parts"
+import { actionApprovalText } from "./action-approval.text"
 import { IconBox } from "./icon-box"
 import type { RequestBannerProps } from "./request-banner"
 import {
@@ -22,6 +25,7 @@ import {
   RequestTitle,
   useConfirmedAction,
 } from "./request-frame"
+import { requestFrameText } from "./request-frame.text"
 import {
   type RequestWaitingProps,
   reminderAnnouncement,
@@ -102,6 +106,7 @@ type StepProps = ActionApprovalProps & {
 }
 
 function DecisionActions(props: StepProps) {
+  const words = useKitText(actionApprovalText)
   const { status = "pending", choice, error, extraAction } = props
   const resolving = status === "resolving"
   const failed = status === "error" || Boolean(error)
@@ -142,7 +147,7 @@ function DecisionActions(props: StepProps) {
       )}
       {props.onSchedule && !failed && (
         <ScheduleAction
-          label={props.scheduleLabel ?? "Schedule"}
+          label={props.scheduleLabel ?? words.schedule}
           picker={props.schedulePicker}
           onSchedule={props.onSchedule}
           disabled={resolving}
@@ -155,7 +160,7 @@ function DecisionActions(props: StepProps) {
         busy={resolving && choice !== "deny" && choice !== "schedule"}
         onClick={failed ? props.onRetry : approve}
       >
-        {failed ? "Try again" : props.approveLabel}
+        {failed ? words.retry : props.approveLabel}
       </RequestButton>
       {dialog}
     </RequestActions>
@@ -163,18 +168,19 @@ function DecisionActions(props: StepProps) {
 }
 
 function ExpiredActions(props: StepProps) {
+  const words = useKitText(actionApprovalText)
   return (
     <RequestActions
       ref={props.stepRef}
       start={
         <RequestButton look="ghost" onClick={props.onDismiss}>
-          Dismiss
+          {words.dismiss}
         </RequestButton>
       }
     >
       {props.onSchedule && (
         <ScheduleAction
-          label="Pick another time"
+          label={words.pickAnotherTime}
           picker={props.schedulePicker}
           onSchedule={props.onSchedule}
         />
@@ -211,19 +217,24 @@ function Decision(props: StepProps) {
   )
 }
 
-function bannerHead({ status, waitingFor }: ActionApprovalProps) {
-  if (status === "waiting") return waitingHead(waitingFor)
+function useBannerHead({ status, waitingFor }: ActionApprovalProps) {
+  const words = useKitText(actionApprovalText)
+  const waiting = useKitText(requestFrameText)
+  if (status === "waiting") return waitingHead(waitingFor, waiting)
   if (status === "expired")
     return {
-      label: "Approval expired",
+      label: words.expired,
       leading: <IconBox icon={IconClock} />,
     }
-  return { label: "Approval needed" }
+  return { label: words.needed }
 }
 
 /* For everything that leaves the app: the title states the consequence and the yes is never a single key. */
 function ActionApproval(props: ActionApprovalProps) {
   const { status = "pending", resolution } = props
+  const words = useKitText(actionApprovalText)
+  const waiting = useKitText(requestFrameText)
+  const head = useBannerHead(props)
   const [askingReason, setAskingReason] = React.useState(false)
   const stepRef = useStepFocus()
   const deciding =
@@ -238,14 +249,11 @@ function ActionApproval(props: ActionApprovalProps) {
       resolution={resolution}
       announcement={
         props.announcement ||
-        reminderAnnouncement(props.waitingFor, props.reminded)
+        reminderAnnouncement(props.waitingFor, props.reminded, waiting)
       }
-      {...bannerHead(props)}
+      {...head}
       summary={props.summary}
-      error={
-        props.error ||
-        (status === "error" ? "That didn't go through. Try again." : undefined)
-      }
+      error={props.error || (status === "error" ? words.failed : undefined)}
       busy={status === "resolving"}
       open={props.open}
       defaultOpen={props.defaultOpen}
@@ -278,4 +286,4 @@ export type {
   ApprovalDelegate,
   ApprovalStatus,
 }
-export { ActionApproval }
+export { ActionApproval, actionApprovalText }

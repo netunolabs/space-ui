@@ -26,6 +26,12 @@ export const guide: Guide = {
       description:
         "`face` draws any node in place of the planet, such as a `Face` from the Faces kit at the same `size`. It fills the box and is clipped to it, so the status dot stays on top: the face shows the motion, such as `work`, and `status` the dot.",
     },
+    {
+      id: "square",
+      title: "Square, beside people",
+      description:
+        '`shape="square"` tells the agents from the people at a glance in a list with both. The label says it in words too.',
+    },
   ],
   api: [
     {
@@ -57,6 +63,13 @@ export const guide: Guide = {
             { name: "32", description: "The header of a conversation." },
             { name: "40", description: "An empty conversation or a profile." },
           ],
+        },
+        {
+          name: "shape",
+          type: '"circle" | "square"',
+          default: '"circle"',
+          description:
+            "The outline. `square` has rounded corners, to tell agents from people in the same list.",
         },
         {
           name: "face",

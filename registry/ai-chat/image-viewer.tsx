@@ -19,6 +19,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { useKitText } from "@/components/ui/kit-text"
 
 import { formatClock } from "./chat-format"
 import { useControllableState } from "./chat-hooks"
@@ -29,6 +30,9 @@ import {
   ViewerMedia,
 } from "./image-viewer.media"
 import { useMountFocus } from "./image-viewer.state"
+import { imageViewerText } from "./image-viewer.text"
+
+type Words = typeof imageViewerText.defaults
 
 type Point = { x: number; y: number }
 
@@ -66,10 +70,10 @@ const captionOf = ({ caption, alt, duration }: MediaItem) =>
     ? (caption ?? alt)
     : `${caption ?? alt} · ${formatClock(duration)}`
 
-function describe(item: MediaItem, count: number) {
+function describe(item: MediaItem, count: number, words: Words) {
   const hints = [
-    count > 1 && "The arrow keys switch items",
-    isZoomable(item) && "+ and - change the zoom and 0 fits to the screen",
+    count > 1 && words.arrowsHint,
+    isZoomable(item) && words.zoomHint,
   ].filter(Boolean)
   return hints.length ? `${hints.join("; ")}.` : ""
 }
@@ -226,6 +230,7 @@ type ControlsProps = {
 }
 
 function Controls(props: ControlsProps) {
+  const words = useKitText(imageViewerText)
   const { zoomed, paging, onFit, onDownload, go, closeRef, actions } = props
   const side = "absolute top-1/2 z-10 -translate-y-1/2"
   return (
@@ -234,11 +239,11 @@ function Controls(props: ControlsProps) {
       <div className="pointer-events-none absolute top-(--edge) right-(--edge) z-10 flex max-w-[calc(100%-2*var(--edge)-3.25rem)] flex-row-reverse flex-wrap gap-2 *:pointer-events-auto">
         <DialogClose
           ref={closeRef}
-          render={<ImageViewerAction label="Close" icon={IconX} />}
+          render={<ImageViewerAction label={words.close} icon={IconX} />}
         />
         {onDownload && (
           <ImageViewerAction
-            label="Download"
+            label={words.download}
             icon={IconDownload}
             onClick={onDownload}
           />
@@ -247,7 +252,7 @@ function Controls(props: ControlsProps) {
       </div>
       {zoomed && (
         <ImageViewerAction
-          label="Fit to screen"
+          label={words.fit}
           icon={IconArrowsMinimize}
           onClick={onFit}
           className="absolute top-(--edge) left-(--edge) z-10"
@@ -256,13 +261,13 @@ function Controls(props: ControlsProps) {
       {paging && (
         <>
           <ImageViewerAction
-            label="Previous image"
+            label={words.previous}
             icon={IconChevronLeft}
             onClick={() => go(-1)}
             className={cn(side, "left-(--edge)")}
           />
           <ImageViewerAction
-            label="Next image"
+            label={words.next}
             icon={IconChevronRight}
             onClick={() => go(1)}
             className={cn(side, "right-(--edge)")}
@@ -282,6 +287,8 @@ function Footer({
   index: number
   count: number
 }) {
+  const words = useKitText(imageViewerText)
+  const position = item.kind === "video" ? words.video : words.image
   return (
     <div className="pointer-events-none absolute inset-x-16 bottom-(--foot) z-10 grid justify-items-center gap-0.5 text-center [text-shadow:0_1px_2px_var(--media-control)]">
       {count > 1 && (
@@ -289,9 +296,7 @@ function Footer({
           <span aria-hidden="true">
             {index + 1} / {count}
           </span>
-          <span className="sr-only">
-            {item.kind === "video" ? "Video" : "Image"} {index + 1} of {count}
-          </span>
+          <span className="sr-only">{position(index + 1, count)}</span>
         </span>
       )}
       {!isWaiting(item) && (
@@ -335,9 +340,10 @@ function ImageViewer({
   actions,
   inline = false,
   autoFocus,
-  title = "Conversation images",
+  title,
   className,
 }: ImageViewerProps) {
+  const words = useKitText(imageViewerText)
   const mount = useMountFocus({ inline, autoFocus, open, defaultOpen })
   const [rawIndex, setIndex] = useControllableState({
     value: indexProp,
@@ -362,7 +368,7 @@ function ImageViewer({
     action()
   }
   if (!item) return null
-  const description = describe(item, count)
+  const description = describe(item, count, words)
   return (
     <Dialog
       open={open}
@@ -395,7 +401,7 @@ function ImageViewer({
           className,
         )}
       >
-        <DialogTitle className="sr-only">{title}</DialogTitle>
+        <DialogTitle className="sr-only">{title ?? words.title}</DialogTitle>
         {description && (
           <DialogDescription className="sr-only">
             {description}
@@ -426,4 +432,4 @@ function ImageViewer({
 
 export type { MediaItem } from "./image-viewer.media"
 export type { ImageViewerActionProps, ImageViewerProps }
-export { ImageViewer, ImageViewerAction }
+export { ImageViewer, ImageViewerAction, imageViewerText }

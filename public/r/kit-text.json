@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kit-text",
+  "title": "Kit Text",
+  "dependencies": [],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/kit-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\n/* The object is the key: a component and its translation meet on the same `defineText`, with no names to keep unique. */\ntype KitText<T extends object = object> = { readonly defaults: T }\n\ntype KitTranslation = { readonly text: KitText; readonly values: object }\n\n/* The fixed words of a component, in English. A text that depends on a value is a function. */\nfunction defineText<T extends object>(defaults: T): KitText<T> {\n  return { defaults }\n}\n\n/* A translation can be partial: what it leaves out stays in English. */\nfunction translate<T extends object>(\n  text: KitText<T>,\n  values: Partial<NoInfer<T>>,\n): KitTranslation {\n  return { text, values }\n}\n\nconst KitTextContext = React.createContext<ReadonlyMap<KitText, object>>(\n  new Map(),\n)\n\ntype KitTextProviderProps = {\n  /** One `translate(text, values)` per component. Keep the list outside the render. */\n  texts: readonly KitTranslation[]\n  children?: React.ReactNode\n}\n\n/* An explicit `undefined` would leave the component with no text. */\nconst defined = (values: object) =>\n  Object.fromEntries(\n    Object.entries(values).filter(([, value]) => value !== undefined),\n  )\n\n/* Nested, each provider adds to the ones around it. */\nfunction KitTextProvider({ texts, children }: KitTextProviderProps) {\n  const outer = React.useContext(KitTextContext)\n  const value = React.useMemo(() => {\n    const merged = new Map(outer)\n    for (const { text, values } of texts)\n      merged.set(text, {\n        ...text.defaults,\n        ...merged.get(text),\n        ...defined(values),\n      })\n    return merged\n  }, [outer, texts])\n  return <KitTextContext value={value}>{children}</KitTextContext>\n}\n\n/* The words a component shows: the app's, or the English ones outside a provider. */\nfunction useKitText<T extends object>(text: KitText<T>) {\n  const values = React.useContext(KitTextContext).get(text)\n  return (values ?? text.defaults) as T\n}\n\nexport type { KitText, KitTextProviderProps, KitTranslation }\nexport { defineText, KitTextProvider, translate, useKitText }\n",
+      "type": "registry:ui",
+      "target": "@ui/kit-text.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
