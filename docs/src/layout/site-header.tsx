@@ -8,7 +8,7 @@ import { ThemeToggle } from "./theme-toggle"
 const links = [
   { title: "Components", href: "/components" },
   { title: "Docs", href: "/introduction" },
-  { title: "Demo", href: "/demo" },
+  { title: "Demos", href: "/demo" },
 ]
 
 type SiteHeaderProps = {

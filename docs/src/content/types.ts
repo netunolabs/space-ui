@@ -21,7 +21,22 @@ type EntryBase = {
   media?: Media
 }
 
-export type GeneralEntry = EntryBase
+export type GeneralSectionId =
+  | "actions"
+  | "fields"
+  | "selection"
+  | "overlays"
+  | "feedback"
+  | "layout"
+
+export type GeneralEntry = EntryBase & { section: GeneralSectionId }
+
+export type GeneralSection = {
+  id: GeneralSectionId
+  title: string
+  lead: string
+  entries: GeneralEntry[]
+}
 
 export type ChatEntry = EntryBase & {
   priority: Priority

@@ -1,20 +1,9 @@
-import {
-  IconBoxMultiple,
-  IconLayoutSidebar,
-  IconMessageChatbot,
-  IconMoodSmile,
-  IconPalette,
-} from "@tabler/icons-react"
-
-import { chatCount, chatReady } from "~/content/ai-chat"
-import { appCount, appReady } from "~/content/app"
-import { facesCount, facesReady } from "~/content/faces"
-import { general } from "~/content/general"
 import { products } from "~/content/products"
-import { paintingNamed, paintings } from "~/content/scenery"
+import { paintingNamed } from "~/content/scenery"
 import { usePageTitle } from "~/layout/page-title"
-import { Lattice } from "~/ui/lattice"
+import { KitTree } from "~/ui/kit-tree"
 import { PaintedCard } from "~/ui/painted-card"
+import { PaintingCredits } from "~/ui/painting-credits"
 import { ProductShowcase } from "~/ui/product-showcase"
 
 const steps = [
@@ -33,18 +22,18 @@ const steps = [
     painting: "pink-terraces",
   },
   {
-    title: "Browse the components",
-    description:
-      "The general building blocks: buttons, fields, dialogs and menus.",
-    href: "/components",
-    painting: "calm-sea",
-  },
-  {
     title: "Build an agent chat",
     description:
       "Messages, agent work, approvals and the composer, made for AI agents.",
     href: "/components/ai-chat",
     painting: "twilight",
+  },
+  {
+    title: "Open a full screen",
+    description:
+      "Complete product screens made only of the kit, each in its own tab.",
+    href: "/demo",
+    painting: "calm-sea",
   },
 ]
 
@@ -67,33 +56,22 @@ export function Introduction() {
         </p>
       </header>
 
-      <ProductShowcase
-        title="AI Chat"
-        caption="A conversation with a paid media agent, made only of space-ui components. Approve the ad or send a message."
-        painting={paintingNamed("twilight")}
-        load={products.aiChat}
-        className="mt-12"
-      />
+      <section aria-labelledby="map" className="mt-14">
+        <SectionHeading
+          id="map"
+          title="How it is organized"
+          lead="One kit, four modules. Pick a module, or go straight to a type of component."
+        />
+        <KitTree />
+      </section>
 
-      <ProductShowcase
-        title="Schedule a post"
-        caption="A post scheduler for the same brand, made only of the general components. Go over the X limit, change the time or schedule it."
-        painting={paintingNamed("kanab-canyon")}
-        load={products.schedulePost}
-        className="mt-6"
-      />
-
-      <section aria-labelledby="start-here" className="mt-16">
-        <h2
+      <section aria-labelledby="start-here" className="mt-20">
+        <SectionHeading
           id="start-here"
-          className="text-[1.75rem] leading-tight font-medium tracking-[-0.02em]"
-        >
-          Start here
-        </h2>
-        <p className="mt-2 text-muted-foreground">
-          From an empty app to an agent chat.
-        </p>
-        <ol className="mt-7 grid gap-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4 lg:gap-5">
+          title="Start here"
+          lead="From an empty app to an agent chat."
+        />
+        <ol className="grid gap-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4 lg:gap-5">
           {steps.map((step, index) => (
             <li key={step.href}>
               <PaintedCard
@@ -108,94 +86,39 @@ export function Introduction() {
         </ol>
       </section>
 
-      <ExploreSection />
+      <section aria-labelledby="live" className="mt-20">
+        <SectionHeading
+          id="live"
+          title="Try it here"
+          lead="A conversation with a paid media agent, made only of the kit. Approve the ad or send a message."
+        />
+        <ProductShowcase
+          title="AI Chat"
+          caption="The screen, the messages, the metrics, an approval and the composer, working together."
+          painting={paintingNamed("twilight")}
+          load={products.aiChat}
+        />
+      </section>
 
-      <PaintingCredits />
+      <footer className="mt-24 border-t border-rule pt-6">
+        <PaintingCredits />
+      </footer>
     </article>
   )
 }
 
-function ExploreSection() {
+type SectionHeadingProps = { id: string; title: string; lead: string }
+
+function SectionHeading({ id, title, lead }: SectionHeadingProps) {
   return (
-    <section aria-labelledby="explore" className="mt-24">
+    <header className="mb-7">
       <h2
-        id="explore"
+        id={id}
         className="text-[1.75rem] leading-tight font-medium tracking-[-0.02em]"
       >
-        Explore the docs
+        {title}
       </h2>
-      <p className="mt-2 text-muted-foreground">
-        What lives in the kit today, and what is on the way.
-      </p>
-      <div className="mt-7">
-        <Lattice
-          items={[
-            {
-              href: "/components",
-              icon: <IconBoxMultiple />,
-              title: "General components",
-              description: `${general.length} components in the registry, from Button to Tooltip.`,
-            },
-            {
-              href: "/components/ai-chat",
-              icon: <IconMessageChatbot />,
-              title: "AI Chat",
-              description:
-                chatReady < chatCount
-                  ? `${chatCount} components for talking to agents, ${chatReady} in the registry so far.`
-                  : `${chatCount} components for talking to agents, from the message to the approval.`,
-            },
-            {
-              href: "/components/app",
-              icon: <IconLayoutSidebar />,
-              title: "App",
-              description:
-                appReady < appCount
-                  ? `${appCount} components for the app around the chat, ${appReady} in the registry so far.`
-                  : `${appCount} components for the app around the chat, from the frame to the inspector.`,
-            },
-            {
-              href: "/components/faces",
-              icon: <IconMoodSmile />,
-              title: "Faces",
-              description:
-                facesReady < facesCount
-                  ? `${facesCount} components that give each agent a face, ${facesReady} in the registry so far.`
-                  : `${facesCount} components that give each agent a face, from eight patterns to the creator.`,
-            },
-            {
-              href: "/installation",
-              icon: <IconPalette />,
-              title: "Setup",
-              description:
-                "The registry, the setup, the Vite plugin, the CSS order and the fonts.",
-            },
-          ]}
-        />
-      </div>
-    </section>
-  )
-}
-
-function PaintingCredits() {
-  return (
-    <footer className="mt-24 border-t border-rule pt-6 text-xs leading-relaxed text-muted-foreground">
-      Paintings in the public domain:{" "}
-      {paintings.map((painting, index) => (
-        <span key={painting.id}>
-          {index > 0 && ", "}
-          <a
-            href={painting.source}
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-foreground hover:underline"
-          >
-            {painting.title}
-          </a>{" "}
-          ({painting.author}, {painting.year})
-        </span>
-      ))}
-      .
-    </footer>
+      <p className="mt-2 text-pretty text-muted-foreground">{lead}</p>
+    </header>
   )
 }

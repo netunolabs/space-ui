@@ -1,7 +1,9 @@
 import { bySlug } from "./demo-files"
 import { generalEntries } from "./general-entries"
+import { generalSectionList } from "./general-sections"
 import { inRegistry } from "./registry"
-import type { Demo, DemoLoader, GeneralEntry } from "./types"
+import { findInSections, withShowcases } from "./sections"
+import type { Demo, DemoLoader, GeneralSection } from "./types"
 
 // The Showcase of a kit component is `demos/general/<slug>.tsx`, loaded when the page opens.
 const showcases: Partial<Record<string, DemoLoader>> = bySlug(
@@ -11,13 +13,16 @@ const showcases: Partial<Record<string, DemoLoader>> = bySlug(
   }),
 )
 
-export const general: GeneralEntry[] = generalEntries
-  .filter((entry) => inRegistry(entry.slug))
-  .map((entry) => {
-    const load = showcases[entry.slug]
-    return load ? { ...entry, media: { kind: "demo", load } } : entry
-  })
+const general = generalEntries.filter((entry) => inRegistry(entry.slug))
 
-export function findGeneralEntry(slug: string): GeneralEntry | undefined {
-  return general.find((entry) => entry.slug === slug)
-}
+const sections: GeneralSection[] = generalSectionList.map((section) => ({
+  ...section,
+  entries: general.filter((entry) => entry.section === section.id),
+}))
+
+export const generalSections = withShowcases(sections, showcases)
+
+export const findGeneralEntry = (slug: string) =>
+  findInSections(generalSections, slug)
+
+export const generalCount = general.length

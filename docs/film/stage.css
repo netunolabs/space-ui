@@ -1,18 +1,11 @@
-/* The world is 1440x810 and the camera scales it to 1920x1080: the interface looks larger than on a common screen. */
-html {
-  scrollbar-gutter: auto;
-}
-
+/* The stage: the world is 1440x810 and the camera scales it to 1920x1080: the interface looks larger than on a common screen. */
 body {
+  margin: 0;
   width: 1920px;
   height: 1080px;
   overflow: hidden;
   background: #0a0a0a;
   cursor: none;
-}
-
-textarea {
-  caret-animation: manual;
 }
 
 #world {
@@ -29,20 +22,18 @@ textarea {
   inset: -200px;
   background:
     linear-gradient(rgb(10 10 10 / 0.35), rgb(10 10 10 / 0.35)),
-    url("/scenery/twilight.jpg") center / cover;
+    var(--painting) center / cover;
   filter: blur(6px) saturate(1.15);
 }
 
-/* Video compression erases faint borders: here they are one step lighter. */
 #window {
-  --border: #343434;
-  --input: #3c3c3c;
-
   position: absolute;
-  inset: 44px 190px;
-  overflow: hidden;
+  top: 44px;
+  left: 190px;
+  width: 1060px;
+  height: 722px;
+  border: 0;
   border-radius: 16px;
-  background: var(--background);
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.1),
     0 0 0 9px rgb(255 255 255 / 0.1),

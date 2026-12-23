@@ -244,6 +244,88 @@
   }
 }
 
+/* The branches from SPACE UI to its modules: down the side in a narrow column, across the top in a wide one. */
+@layer components {
+  .kit-tree {
+    --branch: 1.5rem;
+    --tree-gap: 0.75rem;
+    display: grid;
+    gap: var(--tree-gap);
+    padding: var(--tree-gap) 0 0 calc(var(--branch) * 2);
+  }
+
+  .kit-tree > li {
+    position: relative;
+  }
+
+  .kit-tree > li::before,
+  .kit-tree > li::after {
+    content: "";
+    position: absolute;
+    background: var(--border);
+  }
+
+  .kit-tree > li::before {
+    top: 1.625rem;
+    left: calc(var(--branch) * -1);
+    width: var(--branch);
+    height: 1px;
+  }
+
+  .kit-tree > li::after {
+    top: calc(var(--tree-gap) * -1);
+    bottom: 0;
+    left: calc(var(--branch) * -1);
+    width: 1px;
+  }
+
+  .kit-tree > li:last-child::after {
+    bottom: auto;
+    height: calc(1.625rem + var(--tree-gap));
+  }
+
+  @container (width >= 48rem) {
+    .kit-tree {
+      position: relative;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: calc(var(--branch) * 2) 0 0;
+    }
+
+    .kit-tree::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1px;
+      height: var(--branch);
+      background: var(--border);
+    }
+
+    .kit-tree > li::before {
+      top: calc(var(--branch) * -1);
+      left: calc(var(--tree-gap) / -2);
+      width: calc(100% + var(--tree-gap));
+    }
+
+    .kit-tree > li:first-child::before {
+      left: 50%;
+      width: calc(50% + var(--tree-gap) / 2);
+    }
+
+    .kit-tree > li:last-child::before {
+      width: calc(50% + var(--tree-gap) / 2);
+    }
+
+    .kit-tree > li::after,
+    .kit-tree > li:last-child::after {
+      top: calc(var(--branch) * -1);
+      bottom: auto;
+      left: 50%;
+      height: var(--branch);
+    }
+  }
+}
+
 /* The painting: the image with a 1px blur under a dark veil, so that white text reads on any picture. */
 @layer components {
   .painting {

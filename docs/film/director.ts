@@ -1,12 +1,4 @@
-import {
-  acts,
-  DURATION,
-  type Glide,
-  glides,
-  type Shot,
-  shots,
-  type Target,
-} from "./script"
+import type { Film, Glide, Shot, Target } from "./script"
 
 type Point = { x: number; y: number }
 type View = Point & { zoom: number }
@@ -24,21 +16,42 @@ const blend = (dt: number, tau: number) => 1 - Math.exp(-dt / tau)
 
 let camera: View = { x: 720, y: 405, zoom: FRAME.width / 1440 }
 
+let film: Film
+let scene: Document
+
 const isShown = (node: Element) => node.getClientRects().length > 0
 
-function locate({ find, text, at = [0.5, 0.5] }: Target): Point | null {
-  const node = [...document.querySelectorAll(find)]
+const layoutOf = ({
+  offsetLeft,
+  offsetTop,
+  offsetWidth,
+  offsetHeight,
+}: HTMLElement) => ({
+  left: offsetLeft,
+  top: offsetTop,
+  width: offsetWidth,
+  height: offsetHeight,
+})
+
+/* The product lives in the frame, which has its own coordinates: the window's place in the world is added to them. */
+function boxOf(find: string, text?: string) {
+  const outside = document.querySelector<HTMLElement>(find)
+  if (outside) return layoutOf(outside)
+  const node = [...scene.querySelectorAll(find)]
     .filter((item) => !text || item.textContent?.includes(text))
     .filter(isShown)
     .at(-1)
-  if (!node) return null
-  const box = node.getBoundingClientRect()
-  const left = box.left + box.width * at[0]
-  const top = box.top + box.height * at[1]
-  return {
-    x: camera.x + (left - FRAME.width / 2) / camera.zoom,
-    y: camera.y + (top - FRAME.height / 2) / camera.zoom,
-  }
+  const frame = document.querySelector<HTMLElement>("#window")
+  if (!node || !frame) return null
+  const { left, top, width, height } = node.getBoundingClientRect()
+  const origin = layoutOf(frame)
+  return { left: left + origin.left, top: top + origin.top, width, height }
+}
+
+function locate({ find, text, at = [0.5, 0.5] }: Target): Point | null {
+  const box = boxOf(find, text)
+  if (!box) return null
+  return { x: box.left + box.width * at[0], y: box.top + box.height * at[1] }
 }
 
 const toScreen = ({ x, y }: Point): Point => ({
@@ -86,15 +99,15 @@ function placeWorld() {
 }
 
 function moveCamera(t: number, dt: number) {
-  const index = currentOf(shots, t)
+  const index = currentOf(film.shots, t)
   const fresh = index !== shotIndex
   if (fresh) {
     shotIndex = index
     shotFrom = camera
   }
-  const shot = shots[index]
+  const shot = film.shots[index]
   const point = lens.aim(shot.look, dt, fresh) ?? camera
-  const end = shots[index + 1]?.at ?? DURATION
+  const end = film.shots[index + 1]?.at ?? film.duration
   const drift = (t - shot.at) / (end - shot.at)
   const zoom = shot.zoom[0] * (shot.zoom[1] / shot.zoom[0]) ** drift
   camera = between(shotFrom, { ...point, zoom }, progress(shot, t))
@@ -107,20 +120,20 @@ let pointer: Point = { x: 0, y: 0 }
 let glideFrom: Point = pointer
 
 function pressOf(t: number) {
-  const near = acts
+  const near = film.acts
     .filter((act) => act.do === "click")
     .map((act) => Math.abs(t - act.at))
   return 1 - 0.16 * Math.max(0, 1 - Math.min(...near) / 0.13)
 }
 
 function moveCursor(t: number, dt: number): Point {
-  const index = currentOf(glides, t)
+  const index = currentOf(film.glides, t)
   const fresh = index !== glideIndex
   if (fresh) {
     glideIndex = index
     glideFrom = pointer
   }
-  const glide = glides[index]
+  const glide = film.glides[index]
   const to = hand.aim(glide.to, dt, fresh) ?? pointer
   const u = progress(glide, t)
   const bow = Math.sin(Math.PI * u) * 0.07
@@ -140,8 +153,8 @@ const scrolled = { top: 0, offset: 0 }
 
 /* The conversation jumps to the end as it grows; here the jump becomes a glide, without touching its scroll. */
 function smoothScroll(dt: number) {
-  const view = document.querySelector('[data-slot="conversation-viewport"]')
-  const list = document.querySelector<HTMLElement>(
+  const view = scene.querySelector('[data-slot="conversation-viewport"]')
+  const list = scene.querySelector<HTMLElement>(
     '[data-slot="conversation-list"]',
   )
   if (!view || !list) return
@@ -151,11 +164,23 @@ function smoothScroll(dt: number) {
   list.style.transform = `translateY(${scrolled.offset}px)`
 }
 
+const starts = new Map<number, number>()
+
+function moveScrolls(t: number) {
+  for (const { at, move, find, by } of film.scrolls ?? []) {
+    const box = scene.querySelector(find)
+    if (!box || t < at || t > at + move + 0.1) continue
+    const start = starts.get(at) ?? box.scrollTop
+    starts.set(at, start)
+    box.scrollTop = start + by * ease((t - at) / move)
+  }
+}
+
 const clocks = new WeakMap<Animation, number>()
 
 /* CSS animations run on the film's clock, not the browser's. */
 function stepAnimations(dt: number) {
-  for (const animation of document.getAnimations()) {
+  for (const animation of scene.getAnimations()) {
     const known = clocks.get(animation)
     if (known === undefined) animation.pause()
     const time = known === undefined ? 0 : known + dt * 1000
@@ -169,15 +194,19 @@ function stepAnimations(dt: number) {
 function frame(t: number, dt: number): Point {
   stepAnimations(dt)
   smoothScroll(dt)
+  moveScrolls(t)
   if (t === 0) placeWorld()
   moveCamera(t, dt)
   return moveCursor(t, dt)
 }
 
 /* The recorder (`record.mjs`) calls `frame` on every frame and reads the acts from the script. */
-export function direct() {
-  const scrollTo = Element.prototype.scrollTo
-  Element.prototype.scrollTo = function (this: Element, ...args: unknown[]) {
+export function direct(script: Film, view: Window & typeof globalThis) {
+  film = script
+  scene = view.document
+  const { prototype } = view.Element
+  const { scrollTo } = prototype
+  prototype.scrollTo = function (this: Element, ...args: unknown[]) {
     const [first] = args
     const options =
       first && typeof first === "object"
@@ -185,5 +214,6 @@ export function direct() {
         : undefined
     Reflect.apply(scrollTo, this, options ? [options] : args)
   }
-  Object.assign(window, { film: { frame, acts, duration: DURATION } })
+  const { acts, duration } = film
+  Object.assign(window, { film: { frame, acts, duration } })
 }
