@@ -7,9 +7,6 @@ import type * as React from "react"
 
 import { platformPicker } from "./platform-picker.primitive"
 
-/* The text of a selected chip uses deep Aurora, which passes contrast
-   over `bg-accent`. */
-
 const parts = createParts(platformPicker, { root: "div", item: "div" })
 
 function PlatformPicker({
@@ -53,7 +50,7 @@ function PlatformPickerItem({
           "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-input bg-background ps-3 pe-3 text-sm font-medium transition-colors outline-none select-none",
           "hover:bg-accent/60",
           "focus-visible:ring-[3px] focus-visible:ring-ring",
-          "data-selected:border-primary data-selected:bg-accent data-selected:ps-2 data-selected:text-accent-foreground",
+          "data-selected:border-emphasis data-selected:bg-accent data-selected:ps-2 data-selected:text-accent-foreground",
           "data-disabled:pointer-events-none data-disabled:opacity-50",
           "[&_svg]:size-4 [&_svg]:shrink-0",
           typeof className === "function" ? className(state) : className,

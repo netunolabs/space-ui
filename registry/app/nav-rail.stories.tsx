@@ -82,7 +82,7 @@ function Account() {
           <Button
             variant="quiet"
             size="icon"
-            className="hover:bg-aurora/15 focus-visible:ring-offset-rail aria-expanded:bg-aurora/15"
+            className="hover:bg-emphasis/15 focus-visible:ring-offset-rail aria-expanded:bg-emphasis/15"
           />
         }
       >

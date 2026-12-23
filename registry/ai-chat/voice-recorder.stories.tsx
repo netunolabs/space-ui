@@ -423,7 +423,7 @@ export const Failed: Story = {
   },
 }
 
-/* On mobile, with an empty draft, the microphone takes the place of send: Aurora, 40px. */
+/* On mobile, with an empty draft, the microphone takes the place of send: the primary color, 40px. */
 export const MobilePrimary: Story = {
   name: "Main button on mobile (empty draft)",
   args: { primary: true, touch: true },

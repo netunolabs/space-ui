@@ -13,23 +13,12 @@ const withTheme: Decorator = (Story, context) => {
   return <Story />
 }
 
-const onPrimary = '[class~="bg-primary"], [class~="data-selected:bg-primary"]'
-
 export default definePreview({
   addons: [docs(), a11y()],
   parameters: {
     layout: "centered",
     a11y: {
       test: "error",
-      // White on Aurora (3.5:1) is a brand choice below AA: axe skips text on the primary fill.
-      config: {
-        rules: [
-          {
-            id: "color-contrast",
-            selector: `*:not(${onPrimary}):not(:is(${onPrimary}) *)`,
-          },
-        ],
-      },
     },
     backgrounds: {
       options: { page: { name: "Page", value: "var(--background)" } },

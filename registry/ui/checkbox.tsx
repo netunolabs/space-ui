@@ -11,7 +11,7 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* `neutral` is the chat look: checked in `--foreground`, without Aurora. */
+/* `neutral` is the chat look: checked in `--foreground`. */
 type CheckboxVariant = "default" | "neutral"
 
 const checkboxBase =
@@ -19,7 +19,7 @@ const checkboxBase =
 
 const checkboxChecked: Record<CheckboxVariant, string> = {
   default:
-    "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground",
+    "data-checked:border-emphasis data-checked:bg-emphasis data-checked:text-emphasis-foreground data-indeterminate:border-emphasis data-indeterminate:bg-emphasis data-indeterminate:text-emphasis-foreground",
   neutral:
     "data-checked:border-foreground data-checked:bg-foreground data-checked:text-background data-indeterminate:border-foreground data-indeterminate:bg-foreground data-indeterminate:text-background",
 }

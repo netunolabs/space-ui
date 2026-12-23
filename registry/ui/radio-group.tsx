@@ -19,7 +19,7 @@ const radioBase =
 
 const radioChecked: Record<RadioVariant, string> = {
   default:
-    "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground",
+    "data-checked:border-emphasis data-checked:bg-emphasis data-checked:text-emphasis-foreground",
   neutral:
     "data-checked:border-foreground data-checked:bg-foreground data-checked:text-background",
 }
@@ -84,7 +84,7 @@ const markBase =
 
 const markChecked: Record<RadioVariant, string> = {
   default:
-    "group-data-checked/radio-option:border-primary group-data-checked/radio-option:bg-primary group-data-checked/radio-option:text-primary-foreground",
+    "group-data-checked/radio-option:border-emphasis group-data-checked/radio-option:bg-emphasis group-data-checked/radio-option:text-emphasis-foreground",
   neutral:
     "group-data-checked/radio-option:border-foreground group-data-checked/radio-option:bg-foreground group-data-checked/radio-option:text-background",
 }

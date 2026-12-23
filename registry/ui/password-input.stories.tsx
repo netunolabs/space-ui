@@ -37,7 +37,7 @@ export const Default: Story = {
     await expect(field).toHaveAttribute("type", "password")
     await expect(field).toHaveAccessibleDescription("At least 8 characters.")
     await expect(getComputedStyle(field, "::selection").backgroundColor).toBe(
-      "rgb(86, 149, 113)",
+      "rgb(57, 57, 57)",
     )
     await userEvent.type(field, "Lumi2026")
     await userEvent.click(toggle)

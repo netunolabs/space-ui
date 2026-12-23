@@ -43,7 +43,7 @@ const card = cn(
 )
 
 const icons = {
-  success: <IconCircleCheck className="text-primary" />,
+  success: <IconCircleCheck className="text-status-success" />,
   error: <IconAlertCircle className="text-destructive" />,
   warning: <IconAlertTriangle className="text-chart-4" />,
   info: <IconInfoCircle className="text-muted-foreground" />,

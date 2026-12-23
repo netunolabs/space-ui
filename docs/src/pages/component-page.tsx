@@ -268,7 +268,7 @@ function ChatContext({ entry }: { entry: ChatEntry }) {
   return (
     <>
       <Section id="in-the-product" title="In the product">
-        <blockquote className="border-l-2 border-aurora pl-4 text-muted-foreground">
+        <blockquote className="border-l-2 border-emphasis pl-4 text-muted-foreground">
           {entry.example}
         </blockquote>
       </Section>
@@ -320,7 +320,7 @@ function RegistryBadge({ label, ready, states }: RegistryBadgeProps) {
           aria-hidden="true"
           className={
             ready
-              ? "size-2 rounded-[2px] bg-aurora"
+              ? "size-2 rounded-[2px] bg-emphasis"
               : "size-2 rounded-[2px] bg-chart-4"
           }
         />

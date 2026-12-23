@@ -273,7 +273,7 @@ export const guide: Guide = {
           values: [
             {
               name: "default",
-              description: "Aurora, with a dot under today.",
+              description: "The primary color, with a dot under today.",
             },
             {
               name: "neutral",

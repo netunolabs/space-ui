@@ -25,7 +25,7 @@ export const guide: Guide = {
     {
       component: "Switch",
       description:
-        "A button with the `switch` role, 32px wide, with the thumb inside. On, it is Aurora with a white thumb in both themes.",
+        "A button with the `switch` role, 32px wide, with the thumb inside. On, it is dark gray with a white thumb in light, and light gray with a black thumb in dark.",
       props: [
         {
           name: "checked",

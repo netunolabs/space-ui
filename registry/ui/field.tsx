@@ -55,7 +55,7 @@ function FieldDescription({
   return (
     <FieldDescriptionPrimitive
       className={partClass(
-        "text-sm text-muted-foreground [&_a]:underline [&_a]:decoration-primary [&_a]:underline-offset-4",
+        "text-sm text-muted-foreground [&_a]:underline [&_a]:decoration-emphasis [&_a]:underline-offset-4",
         className,
       )}
       {...props}

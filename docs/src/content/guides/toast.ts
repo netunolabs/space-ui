@@ -54,7 +54,7 @@ export const guide: Guide = {
             { name: "default", description: "No icon: neutral news." },
             {
               name: "success",
-              description: "A check in the primary color: something finished.",
+              description: "A green check: something finished.",
             },
             {
               name: "info",

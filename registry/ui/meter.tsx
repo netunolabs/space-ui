@@ -77,7 +77,7 @@ function MeterIndicator({
       className={(state) =>
         cn(
           "h-full rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none",
-          state.percent >= alertAt ? "bg-destructive" : "bg-primary",
+          state.percent >= alertAt ? "bg-destructive" : "bg-emphasis",
           typeof className === "function" ? className(state) : className,
         )
       }

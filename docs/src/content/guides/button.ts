@@ -42,7 +42,7 @@ export const guide: Guide = {
             {
               name: "default",
               description:
-                "The main action on the screen. One per area: it is Aurora, and the brand saves the color for what matters.",
+                "The main action on the screen. One per area: it is the darkest button on the screen, a gray that stays the same in both themes.",
             },
             {
               name: "secondary",

@@ -33,7 +33,7 @@ const tokenColor = (root: HTMLElement, className: string) => {
   return { color, backgroundColor }
 }
 
-/* Checked in `--foreground`, with the check mark in the background color: the chat's checkboxes, without Aurora. */
+/* Checked in `--foreground`, with the check mark in the background color: the chat's checkboxes. */
 export const Neutral: Story = {
   name: "Neutral",
   render: () => (
@@ -56,7 +56,7 @@ export const Neutral: Story = {
       {/* biome-ignore lint/a11y/noLabelWithoutControl: the ui-sdk Checkbox/Switch is the control */}
       <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
         <Checkbox defaultChecked />
-        Default, in Aurora
+        Default, for forms
       </label>
     </div>
   ),
@@ -68,12 +68,12 @@ export const Neutral: Story = {
       name: "Approve all suggested",
     })
     const mixed = canvas.getByRole("checkbox", { name: "Some variations" })
-    const brand = canvas.getByRole("checkbox", { name: "Default, in Aurora" })
+    const brand = canvas.getByRole("checkbox", { name: "Default, for forms" })
     const foreground = tokenColor(
       canvasElement,
       "bg-foreground text-background",
     )
-    const primary = tokenColor(canvasElement, "bg-primary").backgroundColor
+    const primary = tokenColor(canvasElement, "bg-emphasis").backgroundColor
     await expect(checked).toHaveAttribute("data-variant", "neutral")
     for (const box of [checked, mixed]) {
       await expect(getComputedStyle(box).backgroundColor).toBe(

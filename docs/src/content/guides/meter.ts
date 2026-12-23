@@ -90,7 +90,7 @@ export const guide: Guide = {
     {
       component: "MeterIndicator",
       description:
-        "The fill, as wide as the value. It is the primary color, and red from `alertAt` on.",
+        "The fill, as wide as the value. It is the emphasis color, and red from `alertAt` on.",
       props: [
         {
           name: "alertAt",

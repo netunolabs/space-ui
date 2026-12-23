@@ -57,6 +57,6 @@ export const guide: Guide = {
     "Follows the WAI-ARIA radio group pattern: a single tab stop, and the arrow keys move and choose.",
     "Name the group with `aria-label` or with a `FieldLabel` inside a `Field`.",
     "The previews are hidden from screen readers. Each option is named by its text.",
-    "The chosen option has a border in the primary color, and the keyboard focus adds a second ring outside it.",
+    "The chosen option has a border in the emphasis color, and the keyboard focus adds a second ring outside it.",
   ],
 }

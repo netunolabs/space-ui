@@ -88,7 +88,7 @@ function Progress({ value }: { value: number }) {
       style={{ "--progress": value } as CSSProperties}
       className="absolute inset-x-0 -bottom-px h-0.5 bg-border"
     >
-      <span className="block size-full origin-left scale-x-(--progress) bg-aurora transition-transform duration-250 ease-linear motion-reduce:transition-none" />
+      <span className="block size-full origin-left scale-x-(--progress) bg-emphasis transition-transform duration-250 ease-linear motion-reduce:transition-none" />
     </span>
   )
 }
