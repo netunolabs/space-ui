@@ -9,6 +9,7 @@ export default function CommandPaletteActionFromQuery() {
   const [query, setQuery] = useState("")
   const [names, setNames] = useState(["Ana Ribeiro", "Holiday campaign"])
   const name = query.trim()
+  const isNew = name !== "" && !names.includes(name)
 
   const conversations = {
     id: "conversations",
@@ -26,6 +27,7 @@ export default function CommandPaletteActionFromQuery() {
         value: "create",
         label: `New conversation: ${name}`,
         icon: <IconPlus />,
+        // The palette filters by the raw query, so a space at the end still matches.
         keywords: [query],
       },
     ],
@@ -43,7 +45,7 @@ export default function CommandPaletteActionFromQuery() {
         title="Find or create a conversation"
         query={query}
         onQueryChange={setQuery}
-        groups={name ? [conversations, create] : [conversations]}
+        groups={isNew ? [conversations, create] : [conversations]}
         onSelect={(value) => {
           if (value === "create") setNames((now) => [...now, name])
           setQuery("")
