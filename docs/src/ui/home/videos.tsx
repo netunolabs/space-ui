@@ -106,12 +106,13 @@ function ModuleVideo({ module, onProgress, onEnded }: ModuleVideoProps) {
   const theme = useTheme()
   const reached = useRef(0)
   const [playing, setPlaying] = useState(false)
+  const [begun, setBegun] = useState(false)
 
   useEffect(() => {
     if (!prefersStill()) start(video.current)
   }, [])
 
-  /* Changing the theme loads the other film, which goes on from the same moment. */
+  /* Changing the theme loads the other film, which goes on from the same moment, without its poster. */
   const resume = (player: HTMLVideoElement) => {
     if (reached.current) player.currentTime = reached.current
     if (playing) start(player)
@@ -137,14 +138,17 @@ function ModuleVideo({ module, onProgress, onEnded }: ModuleVideoProps) {
         <video
           ref={video}
           src={videoOf(kit, theme)}
-          poster={posterOf(kit, theme)}
+          poster={begun ? undefined : posterOf(kit, theme)}
           width={1920}
           height={1080}
           muted
           playsInline
           preload="metadata"
           aria-label={videoAlt[kit]}
-          onPlay={() => setPlaying(true)}
+          onPlay={() => {
+            setPlaying(true)
+            setBegun(true)
+          }}
           onPause={() => setPlaying(false)}
           onLoadedMetadata={({ currentTarget }) => resume(currentTarget)}
           onTimeUpdate={({ currentTarget }) => advance(currentTarget)}
