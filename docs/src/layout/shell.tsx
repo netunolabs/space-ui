@@ -18,7 +18,7 @@ export function Shell() {
       <div className="mx-auto flex max-w-[1440px]">
         <aside
           data-sidebar-scroll
-          className="sticky top-(--docs-navbar) hidden h-[calc(100dvh-var(--docs-navbar))] w-72 shrink-0 overflow-y-auto border-r border-rule [scrollbar-gutter:stable] lg:block"
+          className="sticky top-(--docs-navbar) hidden h-[calc(100dvh-var(--docs-navbar))] w-58 shrink-0 overflow-y-auto border-r border-rule [scrollbar-gutter:stable] lg:block"
         >
           <Sidebar />
         </aside>
