@@ -1,32 +1,14 @@
-import {
-  IconArrowLeft,
-  IconCheck,
-  IconChevronDown,
-  IconComponents,
-} from "@tabler/icons-react"
+import { IconArrowLeft, IconComponents } from "@tabler/icons-react"
 import { cn } from "cn"
 import { lazy, Suspense } from "react"
-import { Link, Navigate, useNavigate, useParams } from "react-router"
+import { Link, Navigate, useParams } from "react-router"
 
-import { Button, buttonVariants } from "@/components/ui/button"
-import {
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuItemIcon,
-  MenuTrigger,
-} from "@/components/ui/menu"
+import { buttonVariants } from "@/components/ui/button"
 import { kitHref } from "~/content/kit-paths"
-import {
-  demoHref,
-  demoNamed,
-  type LiveDemo,
-  liveDemos,
-} from "~/content/live-demos"
+import { demoNamed, type LiveDemo } from "~/content/live-demos"
 import { PageErrorBoundary } from "~/layout/page-error"
 import { usePageTitle } from "~/layout/page-title"
 import { ThemeToggle } from "~/layout/theme-toggle"
-import { KitIcon } from "~/ui/kit-icon"
 import { LazyDemo, Skeleton } from "~/ui/lazy-demo"
 
 const Studio = lazy(() =>
@@ -65,7 +47,6 @@ export function DemoPage() {
           <IconComponents aria-hidden="true" />
           Components
         </Link>
-        <DemoMenu current={demo} />
         <ThemeToggle />
       </header>
       <main className="min-h-0 flex-1">
@@ -74,31 +55,6 @@ export function DemoPage() {
         </PageErrorBoundary>
       </main>
     </div>
-  )
-}
-
-function DemoMenu({ current }: { current: LiveDemo }) {
-  const navigate = useNavigate()
-  return (
-    <Menu onAction={(href) => navigate(href)}>
-      <MenuTrigger render={<Button variant="outline" size="sm" />}>
-        More demos
-        <IconChevronDown aria-hidden="true" />
-      </MenuTrigger>
-      <MenuContent align="end" className="w-60">
-        {liveDemos.map((demo) => (
-          <MenuItem key={demo.slug} value={demoHref(demo)}>
-            <MenuItemIcon>
-              <KitIcon kit={demo.kit} />
-            </MenuItemIcon>
-            <span className="flex-1">{demo.title}</span>
-            {demo === current && (
-              <IconCheck aria-label="Open now" className="size-4" />
-            )}
-          </MenuItem>
-        ))}
-      </MenuContent>
-    </Menu>
   )
 }
 

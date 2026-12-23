@@ -1,9 +1,9 @@
 import { products } from "~/content/products"
 import { paintingNamed } from "~/content/scenery"
+import { LicensesLink } from "~/layout/licenses-link"
 import { usePageTitle } from "~/layout/page-title"
 import { KitTree } from "~/ui/kit-tree"
 import { PaintedCard } from "~/ui/painted-card"
-import { PaintingCredits } from "~/ui/painting-credits"
 import { ProductShowcase } from "~/ui/product-showcase"
 
 const steps = [
@@ -101,7 +101,7 @@ export function Introduction() {
       </section>
 
       <footer className="mt-24 border-t border-rule pt-6">
-        <PaintingCredits />
+        <LicensesLink />
       </footer>
     </article>
   )

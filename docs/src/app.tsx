@@ -21,6 +21,7 @@ import { DemosPage } from "./pages/demos"
 import { Home } from "./pages/home"
 import { Installation } from "./pages/installation"
 import { Introduction } from "./pages/introduction"
+import { Licenses } from "./pages/licenses"
 import { NotFound } from "./pages/not-found"
 import { QuickStart } from "./pages/quick-start"
 
@@ -32,6 +33,7 @@ export function App() {
           <Route index element={<Home />} />
           <Route path="demo" element={<DemosPage />} />
           <Route path="demo/:slug" element={<DemoPage />} />
+          <Route path="licenses" element={<Licenses />} />
           <Route element={<Shell />}>
             <Route path="introduction" element={<Introduction />} />
             <Route path="quick-start" element={<QuickStart />} />

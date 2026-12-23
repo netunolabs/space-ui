@@ -1,11 +1,11 @@
 import { author } from "~/content/author"
-import { PaintingCredits } from "~/ui/painting-credits"
+import { LicensesLink } from "./licenses-link"
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-rule">
-      <div className="site-column grid gap-4 px-5 py-8 text-muted-foreground sm:px-6 md:grid-cols-[auto_minmax(0,40rem)] md:justify-between md:gap-12">
-        <p className="text-sm">
+      <div className="site-column flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-8 text-sm text-muted-foreground sm:px-6">
+        <p>
           Made by{" "}
           <a
             href={author.linkedin}
@@ -16,7 +16,7 @@ export function SiteFooter() {
             {author.name}
           </a>
         </p>
-        <PaintingCredits />
+        <LicensesLink />
       </div>
     </footer>
   )
