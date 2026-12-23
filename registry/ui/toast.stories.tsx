@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, waitFor, within } from "storybook/test"
+import { expect, userEvent, waitFor, within } from "storybook/test"
 
 import { Button } from "./button"
 import { createToaster, Toaster, toast } from "./toast"
@@ -208,7 +208,7 @@ export const Top: Story = {
           front.getBoundingClientRect().bottom + 4,
         )
       })
-      within(front).getByRole("button", { name: "Close" }).focus()
+      await userEvent.keyboard("{F6}")
       await waitFor(() => {
         const [first, second] = cards().sort((a, b) => a.top - b.top)
         expect(second.top - first.bottom).toBeCloseTo(12, 0)

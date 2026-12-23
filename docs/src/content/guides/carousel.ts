@@ -177,7 +177,7 @@ export const guide: Guide = {
           type: "string",
           default: '"N of M"',
           description:
-            "The slide's name, such as Photo 1 of 5. Without it or `aria-labelledby`, the name is its position, and it follows when slides are added, removed or replaced.",
+            "The slide's name, such as Photo 1 of 5. Without it or `aria-labelledby`, the name is its position, and it follows when slides are added, removed, replaced or moved.",
         },
       ],
     },
