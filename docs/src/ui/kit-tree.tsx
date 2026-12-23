@@ -46,7 +46,7 @@ function ModuleCard({ module }: { module: KitModule }) {
           {summary}
         </span>
       </Link>
-      <ul className="grid grid-cols-2 border-t border-rule p-1.5 @3xl:h-[17.375rem] @3xl:grid-cols-1 @3xl:content-start">
+      <ul className="grid grid-cols-2 border-t border-rule p-1.5 @3xl:min-h-[17.375rem] @3xl:grid-cols-1 @3xl:content-start">
         {sections.map((section) => (
           <li key={section.id}>
             <Link

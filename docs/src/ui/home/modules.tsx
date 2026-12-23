@@ -7,6 +7,7 @@ import { kitHref } from "~/content/kit-paths"
 import { type KitModule, kitModules } from "~/content/kits"
 import { paintingNamed, paintingStyle } from "~/content/scenery"
 import type { Kit } from "~/content/types"
+import { PageErrorBoundary } from "~/layout/page-error"
 import { KitIcon } from "~/ui/kit-icon"
 import { Skeleton } from "~/ui/lazy-demo"
 
@@ -57,6 +58,14 @@ export function HomeModules() {
   )
 }
 
+function PreviewError() {
+  return (
+    <p role="alert" className="px-5 py-16 text-center text-muted-foreground">
+      This preview failed to load.
+    </p>
+  )
+}
+
 function ModuleCard({ module, card }: { module: KitModule; card: Card }) {
   const { kit, title, count } = module
   const { Preview, painting, text, wide } = card
@@ -73,16 +82,18 @@ function ModuleCard({ module, card }: { module: KitModule; card: Card }) {
           )}
         >
           <div data-demo="" className="glass-face @container">
-            <Suspense
-              fallback={
-                <Skeleton
-                  label={`Loading the ${title} preview`}
-                  className="h-60 rounded-none"
-                />
-              }
-            >
-              <Preview />
-            </Suspense>
+            <PageErrorBoundary resetKey={kit} fallback={<PreviewError />}>
+              <Suspense
+                fallback={
+                  <Skeleton
+                    label={`Loading the ${title} preview`}
+                    className="h-60 rounded-none"
+                  />
+                }
+              >
+                <Preview />
+              </Suspense>
+            </PageErrorBoundary>
           </div>
         </div>
       </div>

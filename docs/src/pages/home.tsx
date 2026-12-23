@@ -16,9 +16,11 @@ import { HomeModules } from "~/ui/home/modules"
 import { HomeStart } from "~/ui/home/start"
 import { HomeVideos } from "~/ui/home/videos"
 
-const picks = ["workspace", "planning", "faces"].flatMap(
-  (slug) => demoNamed(slug) ?? [],
-)
+const picks = ["workspace", "planning", "faces"].map((slug) => {
+  const demo = demoNamed(slug)
+  if (!demo) throw new Error(`No demo "${slug}"`)
+  return demo
+})
 
 const facts = [
   {

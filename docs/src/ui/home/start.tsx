@@ -3,6 +3,7 @@ import {
   IconFileTypeTsx,
   IconFolderOpen,
 } from "@tabler/icons-react"
+import { cn } from "cn"
 import type { ReactNode } from "react"
 import { Link } from "react-router"
 
@@ -73,8 +74,7 @@ function StartCard({ title, text, link, children }: StartCardProps) {
       <div className="mt-6 mb-6 flex flex-1 flex-col gap-3">{children}</div>
       <Link
         to={link.href}
-        className={buttonVariants({ variant: "outline" })}
-        style={{ alignSelf: "flex-start" }}
+        className={cn(buttonVariants({ variant: "outline" }), "self-start")}
       >
         {link.label}
         <IconArrowRight aria-hidden="true" />
