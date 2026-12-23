@@ -67,7 +67,7 @@ function ThemePicker({
         >
           <span
             aria-hidden="true"
-            className="relative block aspect-8/5 w-full overflow-hidden rounded-lg border border-input outline-offset-2 outline-ring group-focus-visible/theme:outline-3 group-data-checked/theme:border-primary group-data-checked/theme:ring-1 group-data-checked/theme:ring-primary"
+            className="relative block aspect-8/5 w-full overflow-hidden rounded-lg border border-input outline-offset-2 outline-ring group-focus-visible/theme:outline-3 group-data-checked/theme:border-emphasis group-data-checked/theme:ring-1 group-data-checked/theme:ring-emphasis"
           >
             <Scene theme={theme === "dark" ? "dark" : "light"} />
             {theme === "system" && (

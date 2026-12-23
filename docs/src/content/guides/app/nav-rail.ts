@@ -63,7 +63,7 @@ export const guide: Guide = {
     {
       component: "NavRailItem",
       description:
-        "A 36px square with an icon. Hover and the current item share a soft Aurora tint, and the icon goes from `--rail-icon` to `--icon`. The label opens in a tooltip on the right.",
+        "A 36px square with an icon. Hover and the current item share a soft gray tint, and the icon goes from `--rail-icon` to `--icon`. The label opens in a tooltip on the right.",
       props: [
         {
           name: "icon",

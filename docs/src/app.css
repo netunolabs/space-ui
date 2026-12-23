@@ -15,7 +15,7 @@
 
   --docs-rule: color-mix(in srgb, var(--border) 65%, var(--background));
   --docs-card: var(--muted);
-  --docs-eyebrow: light-dark(var(--aurora-deep), var(--aurora));
+  --docs-eyebrow: var(--muted-foreground);
   --docs-navbar: 3.5rem;
 }
 
@@ -81,7 +81,7 @@
   text-transform: uppercase;
 }
 
-/* Prose: links in the text color, Aurora on the underline (3.6:1 on white).
+/* Prose: links in the text color, the emphasis color on the underline.
    A demo (`[data-demo]`) stays out, as in the app. */
 @layer components {
   .doc-prose {
@@ -96,7 +96,7 @@
   .doc-prose a:not([data-plain], [data-demo] *) {
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: var(--aurora);
+    text-decoration-color: var(--emphasis);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
   }
@@ -153,7 +153,7 @@
   }
 }
 
-/* The hero's dot grid, visible only on the right: a light sweeps across it and the Aurora group breathes. */
+/* The hero's dot grid, visible only on the right: a light sweeps across it and the brighter group breathes. */
 @layer components {
   .hero-dots {
     position: absolute;
@@ -208,11 +208,11 @@
 
   .hero-dots::after {
     background:
-      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px) 75% 96px /
-      18px 18px no-repeat,
-      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px)
+      radial-gradient(circle, var(--emphasis) 1.2px, transparent 1.4px) 75% 96px
+      / 18px 18px no-repeat,
+      radial-gradient(circle, var(--emphasis) 1.2px, transparent 1.4px)
       calc(75% + 18px) 96px / 18px 18px no-repeat,
-      radial-gradient(circle, var(--aurora) 1.2px, transparent 1.4px)
+      radial-gradient(circle, var(--emphasis) 1.2px, transparent 1.4px)
       calc(75% + 18px) 114px / 18px 18px no-repeat;
     animation: dots-breathe 4s ease-in-out infinite;
   }

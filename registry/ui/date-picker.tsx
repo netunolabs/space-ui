@@ -11,9 +11,6 @@ import * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
-/* Today gets an Aurora dot and the number keeps its color: Aurora on white doesn't
-   pass text contrast. */
-
 type Picked = {
   value: DP.DatePickerValue
   mode?: DP.DatePickerMode
@@ -163,7 +160,7 @@ function DatePickerContent({
   )
 }
 
-/* `compact` fits a 300px popover with other pieces; `neutral` drops Aurora: the selected day in `--foreground`, today with a ring. */
+/* `compact` fits a 300px popover with other pieces; `neutral` puts the selected day in `--foreground`, today with a ring. */
 type CalendarSize = "default" | "compact"
 type CalendarVariant = "default" | "neutral"
 
@@ -200,7 +197,7 @@ const daySize: Record<CalendarSize, string> = {
 const dayVariant: Record<CalendarVariant, string> = {
   default: cn(
     "hover:text-accent-foreground data-disabled:opacity-30",
-    "data-today:after:absolute data-today:after:bottom-1 data-today:after:left-1/2 data-today:after:size-1 data-today:after:-translate-x-1/2 data-today:after:rounded-full data-today:after:bg-primary",
+    "data-today:after:absolute data-today:after:bottom-1 data-today:after:left-1/2 data-today:after:size-1 data-today:after:-translate-x-1/2 data-today:after:rounded-full data-today:after:bg-emphasis",
     "data-selected:bg-primary data-selected:text-primary-foreground data-selected:hover:bg-primary/90",
     "data-today:data-selected:after:bg-primary-foreground",
   ),

@@ -29,7 +29,7 @@ function FileInputDropzone({
         cn(
           "flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-input px-6 py-8 text-center text-sm text-muted-foreground transition-colors outline-none",
           "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring",
-          "data-drag-accept:border-primary data-drag-accept:bg-accent data-drag-accept:text-accent-foreground",
+          "data-drag-accept:border-emphasis data-drag-accept:bg-accent data-drag-accept:text-accent-foreground",
           "data-drag-reject:border-destructive data-drag-reject:text-destructive",
           "data-disabled:pointer-events-none data-disabled:opacity-50",
           "[&_svg:not([class*='size-'])]:size-6",

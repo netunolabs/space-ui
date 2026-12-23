@@ -27,8 +27,8 @@ export default function TabsVertical() {
         </TabsTab>
       </TabsList>
       <TabsPanel value="colors" className={panel}>
-        Aurora for calls to action, on light neutrals. The agent never puts two
-        accent colors in one post.
+        Dark gray for calls to action, on light neutrals. The agent never puts
+        two accent colors in one post.
       </TabsPanel>
       <TabsPanel value="fonts" className={panel}>
         Host Grotesk for headlines, set in sentence case.

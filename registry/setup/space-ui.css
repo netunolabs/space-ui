@@ -16,6 +16,12 @@
 
   --black: #0a0a0a;
   --white: #ffffff;
+  /* Action: buttons, focus and selection. */
+  --gray: #393939;
+  --gray-soft: #ebebeb;
+  --gray-deep: #1f1f1f;
+
+  /* Data and status: charts, success and an agent's color. Never on a button or link. */
   --aurora: #569571;
   --aurora-soft: #e5ebe8;
   --aurora-deep: #1a3b29;
@@ -53,9 +59,13 @@
   --popover: light-dark(var(--white), #141414);
   --popover-foreground: var(--foreground);
 
-  /* Action: Aurora with white text, 3.5:1: below WCAG AA by choice of the brand. */
-  --primary: var(--aurora);
+  /* Action: the same gray in both themes, with white text (11.5:1). */
+  --primary: var(--gray);
   --primary-foreground: var(--white);
+
+  /* A mark or a filled control (underline, checkbox, switch, progress): `--primary` disappears on the dark background. */
+  --emphasis: light-dark(var(--gray), #d4d4d4);
+  --emphasis-foreground: light-dark(var(--white), var(--black));
 
   --secondary: light-dark(#f2f2f2, #1f1f1f);
   --secondary-foreground: var(--foreground);
@@ -63,9 +73,9 @@
   --muted: light-dark(#f5f5f5, #141414);
   --muted-foreground: light-dark(#525252, #a3a3a3);
 
-  /* Hover and selection: the soft Aurora tone in light, a raised gray in dark. */
-  --accent: light-dark(var(--aurora-soft), #1c1c1c);
-  --accent-foreground: light-dark(var(--aurora-deep), #f5f5f5);
+  /* Hover and selection: the soft gray in light, a raised gray in dark. */
+  --accent: light-dark(var(--gray-soft), #1c1c1c);
+  --accent-foreground: light-dark(var(--gray-deep), #f5f5f5);
 
   /* A single red for both themes: with white text it gives ~5:1. */
   --destructive: #c03b2b;
@@ -73,7 +83,7 @@
 
   --border: light-dark(#e5e5e5, #262626);
   --input: light-dark(#d4d4d4, #333333);
-  --ring: var(--aurora);
+  --ring: light-dark(#737373, #a3a3a3);
 
   --chart-1: var(--aurora);
   --chart-2: var(--uranus);
@@ -207,6 +217,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-emphasis: var(--emphasis);
+  --color-emphasis-foreground: var(--emphasis-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

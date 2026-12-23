@@ -104,7 +104,7 @@ const faceButton =
 const accountTriggers: Record<AccountMenuTriggerVariant, string> = {
   avatar: cn(
     faceButton,
-    "grid size-9 place-items-center hover:bg-aurora/15 focus-visible:ring-offset-2 focus-visible:ring-offset-rail data-open:bg-aurora/15",
+    "grid size-9 place-items-center hover:bg-emphasis/15 focus-visible:ring-offset-2 focus-visible:ring-offset-rail data-open:bg-emphasis/15",
   ),
   row: cn(
     faceButton,

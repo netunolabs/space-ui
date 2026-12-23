@@ -24,7 +24,7 @@ export const guide: Guide = {
       id: "neutral",
       title: "Neutral, for the chat",
       description:
-        '`variant="neutral"` fills a checked box with the foreground color instead of Aurora, for the cards and requests of the AI Chat, where the brand color stays off. The question names the `CheckboxGroup` through `aria-labelledby`.',
+        '`variant="neutral"` fills a checked box with the foreground color instead of the emphasis color, for the cards and requests of the AI Chat, which stay in black and white. The question names the `CheckboxGroup` through `aria-labelledby`.',
     },
   ],
   api: [
@@ -41,7 +41,8 @@ export const guide: Guide = {
           values: [
             {
               name: "default",
-              description: "Aurora with a white mark. Forms and settings.",
+              description:
+                "The emphasis color: dark gray in light, light gray in dark. Forms and settings.",
             },
             {
               name: "neutral",

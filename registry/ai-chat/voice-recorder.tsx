@@ -36,7 +36,7 @@ type VoiceButtonProps = {
   status?: VoiceButtonStatus
   /** The notice about the last dictation, shown in the badge and the tooltip. */
   warning?: string
-  /** On mobile, with an empty draft, the microphone is the main button (Aurora, 40px). */
+  /** On mobile, with an empty draft, the microphone is the main button (primary color, 40px). */
   primary?: boolean
   touch?: boolean
   onStart?: () => void

@@ -141,7 +141,7 @@ export function Toc() {
               className={cn(
                 "-ml-px block border-l py-1 pl-3.5 transition-colors",
                 active === heading.id
-                  ? "border-aurora text-foreground"
+                  ? "border-emphasis text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground",
               )}
             >

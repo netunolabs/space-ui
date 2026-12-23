@@ -27,8 +27,8 @@ export default function SliderComposed() {
         </div>
         <SliderControl className="h-8">
           <SliderTrack className="h-8 rounded-md bg-muted">
-            <SliderIndicator className="rounded-md bg-primary/20" />
-            <SliderThumb className="h-8 w-2.5 rounded-sm bg-primary" />
+            <SliderIndicator className="rounded-md bg-emphasis/20" />
+            <SliderThumb className="h-8 w-2.5 rounded-sm bg-emphasis" />
           </SliderTrack>
         </SliderControl>
       </Slider>

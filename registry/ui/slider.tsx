@@ -100,7 +100,7 @@ function SliderIndicator({
 }: React.ComponentProps<typeof SliderIndicatorPrimitive>) {
   return (
     <SliderIndicatorPrimitive
-      className={partClass("rounded-full bg-primary", className)}
+      className={partClass("rounded-full bg-emphasis", className)}
       {...props}
     />
   )
@@ -114,7 +114,7 @@ function SliderThumb({
   return (
     <SliderThumbPrimitive
       className={partClass(
-        "block size-4 shrink-0 cursor-grab rounded-full border border-primary bg-white shadow-sm transition-[box-shadow] hover:ring-[3px] hover:ring-ring/30 has-focus-visible:ring-[3px] has-focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:hover:ring-0 data-dragging:cursor-grabbing data-dragging:ring-[3px] data-dragging:ring-ring/30 motion-reduce:transition-none",
+        "block size-4 shrink-0 cursor-grab rounded-full border border-emphasis bg-white shadow-sm transition-[box-shadow] hover:ring-[3px] hover:ring-ring/30 has-focus-visible:ring-[3px] has-focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:hover:ring-0 data-dragging:cursor-grabbing data-dragging:ring-[3px] data-dragging:ring-ring/30 motion-reduce:transition-none",
         className,
       )}
       {...props}

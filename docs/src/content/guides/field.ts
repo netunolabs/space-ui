@@ -56,7 +56,7 @@ export const guide: Guide = {
     {
       component: "FieldDescription",
       description:
-        "A `p` in muted text that describes the control, or the set when it sits in a `FieldSet`. Links inside it get an Aurora underline.",
+        "A `p` in muted text that describes the control, or the set when it sits in a `FieldSet`. Links inside it get an underline in the emphasis color.",
       props: [],
     },
     {

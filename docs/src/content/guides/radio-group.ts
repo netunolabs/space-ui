@@ -119,7 +119,8 @@ export const guide: Guide = {
           values: [
             {
               name: "default",
-              description: "Aurora with a dot. For forms and settings.",
+              description:
+                "The emphasis color, with a dot. For forms and settings.",
             },
             {
               name: "neutral",
@@ -159,7 +160,7 @@ export const guide: Guide = {
           type: '"default" | "neutral"',
           default: '"default"',
           description:
-            "The color of the checked circle, as in `Radio`: Aurora, or the foreground with a check.",
+            "The color of the checked circle, as in `Radio`: the emphasis color, or the foreground with a check.",
         },
         {
           name: "indicator",

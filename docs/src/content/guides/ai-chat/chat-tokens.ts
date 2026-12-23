@@ -168,7 +168,7 @@ export const guide: Guide = {
     "Text in a status color uses the `-text` token: `--status-success` and `--status-warning` reach only about 3.5:1 on white, so the base colors are for dots, lines and tints.",
     "`--faint-foreground`, the third text tier for times and keys, still reaches 4.5:1 on `--background` and on `--surface-recessed`.",
     "`StatusDot` is `aria-hidden`: color never carries a meaning alone, so the state goes in words beside it, in a label or in `sr-only` text.",
-    "The base layer gives every element `outline-ring`, so focus outlines use `--ring`, the Aurora green, in both themes.",
+    "The base layer gives every element `outline-ring`, so focus outlines use `--ring`, a mid gray, in both themes.",
     'Under `prefers-reduced-motion: reduce`, or inside a `data-motion="reduce"` ancestor, the chat\'s shine, pulse and spinner animations stop.',
   ],
 }
