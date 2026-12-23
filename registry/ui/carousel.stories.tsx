@@ -413,22 +413,25 @@ export const DefaultNames: Story = {
       canvas.getByRole("button", { name: "Reverse the order" }),
     )
     await waitFor(() => expect(slideNames(canvasElement)).toEqual(expected(3)))
-    const viewport = canvasElement.querySelector(
-      "[data-slot=carousel-viewport]",
-    ) as HTMLElement
-    const slides = [
-      ...canvasElement.querySelectorAll<HTMLElement>(
-        "[data-slot=carousel-item]",
-      ),
-    ]
-    const left = viewport.getBoundingClientRect().left
-    const shown = slides.findIndex(
-      (slide) => Math.abs(slide.getBoundingClientRect().left - left) < 2,
-    )
-    await waitFor(() => expect(activeSlide(canvasElement)).toBe(shown))
-    await expect(slides.map((slide) => slide.inert)).toEqual(
-      slides.map((_, index) => index !== shown),
-    )
+    await waitFor(() => {
+      const viewport = canvasElement.querySelector(
+        "[data-slot=carousel-viewport]",
+      )
+      const slides = [
+        ...canvasElement.querySelectorAll<HTMLElement>(
+          "[data-slot=carousel-item]",
+        ),
+      ]
+      const left = viewport?.getBoundingClientRect().left ?? Number.NaN
+      const shown = slides.findIndex(
+        (slide) => Math.abs(slide.getBoundingClientRect().left - left) < 2,
+      )
+      expect(shown).toBeGreaterThanOrEqual(0)
+      expect(activeSlide(canvasElement)).toBe(shown)
+      expect(slides.map((slide) => slide.inert)).toEqual(
+        slides.map((_, index) => index !== shown),
+      )
+    })
   },
 }
 
