@@ -19,12 +19,15 @@ trap 'kill ${pids[@]+"${pids[@]}"} 2>/dev/null || true; rm -rf "$work"' EXIT
 
 mkdir -p "$out"
 for film in "${films[@]}"; do
-  pids=()
-  for ((part = 0; part < parts; part++)); do
-    node docs/film/record.mjs "$url/film/index.html?film=$film" "$work/$film" "$fps" "$part" "$parts" &
-    pids+=($!)
+  for theme in dark light; do
+    shot="$film-$theme"
+    pids=()
+    for ((part = 0; part < parts; part++)); do
+      node docs/film/record.mjs "$url/film/index.html?film=$film&theme=$theme" "$work/$shot" "$fps" "$part" "$parts" &
+      pids+=($!)
+    done
+    for pid in "${pids[@]}"; do wait "$pid"; done
+    bash docs/film/encode.sh "$work/$shot" "$out/$shot" "$fps"
+    rm -rf "${work:?}/$shot"
   done
-  for pid in "${pids[@]}"; do wait "$pid"; done
-  bash docs/film/encode.sh "$work/$film" "$out/$film" "$fps"
-  rm -rf "${work:?}/$film"
 done

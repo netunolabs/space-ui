@@ -1,8 +1,9 @@
+import type { Theme } from "~/layout/theme"
 import type { Kit } from "./types"
 
-/* The films of `just film`, one per module: `public/home/<kit>.mp4` and its poster. */
-export const videoOf = (kit: Kit) => `/home/${kit}.mp4`
-export const posterOf = (kit: Kit) => `/home/${kit}.jpg`
+/* The films of `just film`: `public/home/<kit>-<theme>.mp4` and its poster. A module's two films have the same timing. */
+export const videoOf = (kit: Kit, theme: Theme) => `/home/${kit}-${theme}.mp4`
+export const posterOf = (kit: Kit, theme: Theme) => `/home/${kit}-${theme}.jpg`
 
 export const videoAlt: Record<Kit, string> = {
   general:

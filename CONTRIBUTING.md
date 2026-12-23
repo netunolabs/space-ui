@@ -57,7 +57,7 @@ just               # lists the commands
 just storybook     # Storybook on :6106
 just docs          # documentation on :3106
 just dev           # both together
-just film          # records the home page videos again (ffmpeg)
+just film          # records the home page videos again, in both themes (ffmpeg)
 just thumbs        # takes the pictures of the demos again
 just lint          # Biome: lint and formatting, changes nothing
 just format        # fixes what Biome can fix

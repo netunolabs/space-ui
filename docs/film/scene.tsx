@@ -12,7 +12,7 @@ import AgentFacesProduct from "../src/demos/products/agent-faces"
 import SchedulePostProduct from "../src/demos/products/schedule-post"
 import WorkspaceProduct from "../src/demos/products/workspace"
 import { Studio } from "../src/demos/studio/studio"
-import { type FilmName, filmName } from "./films"
+import { type FilmName, filmName, filmTheme } from "./films"
 
 const products: Record<FilmName, ComponentType> = {
   general: SchedulePostProduct,
@@ -20,6 +20,8 @@ const products: Record<FilmName, ComponentType> = {
   "ai-chat": () => <Studio agentId="social" />,
   faces: AgentFacesProduct,
 }
+
+document.documentElement.dataset.theme = filmTheme()
 
 const root = document.getElementById("root")
 if (root)

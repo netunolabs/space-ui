@@ -4,10 +4,12 @@ import type { CSSProperties } from "react"
 import { createRoot } from "react-dom/client"
 
 import { direct } from "./director"
-import { filmName, films } from "./films"
+import { filmName, films, filmTheme } from "./films"
 
 const name = filmName()
 const film = films[name]
+const theme = filmTheme()
+document.documentElement.dataset.theme = theme
 
 /* The product runs in a frame, so its dialogs, menus and toasts move with the camera like the rest of it. */
 function Stage() {
@@ -20,7 +22,7 @@ function Stage() {
       <iframe
         id="window"
         title={name}
-        src={`./scene.html?film=${name}`}
+        src={`./scene.html?film=${name}&theme=${theme}`}
         onLoad={({ currentTarget: { contentWindow } }) =>
           contentWindow && direct(film, contentWindow as typeof window)
         }

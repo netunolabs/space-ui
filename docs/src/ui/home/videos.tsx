@@ -10,6 +10,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
 import { posterOf, videoAlt, videoOf } from "~/content/home-videos"
 import { kitHref } from "~/content/kit-paths"
 import { type KitModule, kitModules } from "~/content/kits"
+import { type Theme, useTheme } from "~/layout/theme"
 import { KitIcon } from "~/ui/kit-icon"
 
 const REDUCED = "(prefers-reduced-motion: reduce)"
@@ -21,16 +22,16 @@ const start = (player: HTMLVideoElement | null) => {
 }
 
 /* A poster that is already here covers the gap while the next video loads. */
-function usePosters() {
+function usePosters(theme: Theme) {
   useEffect(() => {
-    for (const { kit } of kitModules) new Image().src = posterOf(kit)
-  }, [])
+    for (const { kit } of kitModules) new Image().src = posterOf(kit, theme)
+  }, [theme])
 }
 
 export function HomeVideos() {
   const [index, setIndex] = useState(0)
   const [progress, setProgress] = useState(0)
-  usePosters()
+  usePosters(useTheme())
 
   const show = (next: number) => {
     setIndex(next)
@@ -102,11 +103,26 @@ type ModuleVideoProps = {
 function ModuleVideo({ module, onProgress, onEnded }: ModuleVideoProps) {
   const { kit, title, summary, count } = module
   const video = useRef<HTMLVideoElement>(null)
+  const theme = useTheme()
+  const reached = useRef(0)
   const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     if (!prefersStill()) start(video.current)
   }, [])
+
+  /* Changing the theme loads the other film, which goes on from the same moment. */
+  const resume = (player: HTMLVideoElement) => {
+    if (reached.current) player.currentTime = reached.current
+    if (playing) start(player)
+  }
+
+  /* Loading another film emits a last `timeupdate` at zero, before it has any data. */
+  const advance = ({ currentTime, duration, readyState }: HTMLVideoElement) => {
+    if (readyState === HTMLMediaElement.HAVE_NOTHING) return
+    reached.current = currentTime
+    onProgress(duration ? currentTime / duration : 0)
+  }
 
   const toggle = () => {
     const player = video.current
@@ -120,8 +136,8 @@ function ModuleVideo({ module, onProgress, onEnded }: ModuleVideoProps) {
       <div className="relative">
         <video
           ref={video}
-          src={videoOf(kit)}
-          poster={posterOf(kit)}
+          src={videoOf(kit, theme)}
+          poster={posterOf(kit, theme)}
           width={1920}
           height={1080}
           muted
@@ -130,9 +146,8 @@ function ModuleVideo({ module, onProgress, onEnded }: ModuleVideoProps) {
           aria-label={videoAlt[kit]}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          onTimeUpdate={({ currentTarget: { currentTime, duration } }) =>
-            onProgress(duration ? currentTime / duration : 0)
-          }
+          onLoadedMetadata={({ currentTarget }) => resume(currentTarget)}
+          onTimeUpdate={({ currentTarget }) => advance(currentTarget)}
           onEnded={onEnded}
           className="block aspect-video w-full"
         />

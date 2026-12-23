@@ -5,7 +5,7 @@ set -euo pipefail
 frames=${1:?}
 out=${2:?}
 fps=${3:?}
-scale="scale=1920:1080:flags=lanczos"
+scale="scale=1920:1080:flags=lanczos+accurate_rnd+full_chroma_int+full_chroma_inp"
 
 ffmpeg -loglevel error -y -framerate "$fps" -i "$frames/%05d.jpg" \
   -vf "$scale:in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" \
