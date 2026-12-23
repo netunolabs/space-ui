@@ -8,3 +8,5 @@ const kitPaths: Record<Kit, string> = {
 }
 
 export const kitHref = (kit: Kit) => kitPaths[kit]
+
+export const entryHref = (kit: Kit, slug: string) => `${kitPaths[kit]}/${slug}`

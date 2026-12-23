@@ -25,4 +25,8 @@ export const products = {
     import("../demos/products/inspector.tsx?demo").then(
       (module) => module.default,
     ),
+  agentFaces: () =>
+    import("../demos/products/agent-faces.tsx?demo").then(
+      (module) => module.default,
+    ),
 } satisfies Record<string, DemoLoader>

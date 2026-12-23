@@ -31,6 +31,7 @@ function demos(): Plugin {
 
 export default defineConfig({
   plugins: [demos(), react(), tailwindcss(), spaceUi(), llms()],
+  build: { license: { fileName: "third-party-licenses.md" } },
   // The kit's `@/` paths point to `registry/`, as in an app after `shadcn add`.
   resolve: {
     alias: [

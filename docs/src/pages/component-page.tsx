@@ -6,7 +6,7 @@ import { findAppEntry } from "~/content/app"
 import { findFacesEntry } from "~/content/faces"
 import { findGeneralEntry } from "~/content/general"
 import { useGuide } from "~/content/guides"
-import { kitHref } from "~/content/nav"
+import { kitHref } from "~/content/kit-paths"
 import { fileNameOf, importOf, inRegistry } from "~/content/registry"
 import type {
   AppEntry,
@@ -16,6 +16,7 @@ import type {
   FacesEntry,
   FacesSection,
   GeneralEntry,
+  GeneralSection,
   Kit,
   Media,
   Priority,
@@ -55,11 +56,11 @@ function GuideBoundary({ children }: { children: ReactNode }) {
 }
 
 export function GeneralComponentRoute() {
-  const entry = findGeneralEntry(useParams().slug ?? "")
-  if (!entry) return <NotFound />
+  const found = findGeneralEntry(useParams().slug ?? "")
+  if (!found) return <NotFound />
   return (
     <GuideBoundary>
-      <GeneralComponentPage key={entry.slug} entry={entry} />
+      <GeneralComponentPage key={found.entry.slug} {...found} />
     </GuideBoundary>
   )
 }
@@ -94,15 +95,23 @@ export function FacesComponentRoute() {
   )
 }
 
-function GeneralComponentPage({ entry }: { entry: GeneralEntry }) {
+function GeneralComponentPage({
+  entry,
+  section,
+}: {
+  entry: GeneralEntry
+  section: GeneralSection
+}) {
   const guide = useGuide("general", entry.slug)
+  const href = kitHref("general")
   const imports = importOf(entry.slug, entry.imports)
   return (
     <DocPage>
       <PageHeader
         trail={[
           { label: "Components" },
-          { label: "General", href: kitHref("general") },
+          { label: "General", href },
+          { label: section.title, href: `${href}#${section.id}` },
         ]}
         title={entry.name}
         description={entry.description}

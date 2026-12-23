@@ -23,6 +23,7 @@ const page = await context.newPage()
 page.on("pageerror", (error) => console.error(error.message))
 await page.clock.install({ time: new Date("2026-12-14T09:00:00-03:00") })
 await page.goto(url, { waitUntil: "networkidle" })
+await page.waitForFunction(() => window.film)
 await page.clock.pauseAt(new Date("2026-12-14T09:01:00-03:00"))
 await page.evaluate(() => document.fonts.ready)
 const cdp = await context.newCDPSession(page)
@@ -44,13 +45,17 @@ const inputs = acts
 
 // React schedules with MessageChannel, which the fake clock doesn't control: the round trip waits for what is in the queue.
 const settle = () =>
-  page.evaluate(
-    () =>
-      new Promise((resolve) => {
-        const channel = new MessageChannel()
-        channel.port1.onmessage = () => resolve()
-        channel.port2.postMessage(0)
-      }),
+  Promise.all(
+    page.frames().map((frame) =>
+      frame.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const channel = new MessageChannel()
+            channel.port1.onmessage = () => resolve()
+            channel.port2.postMessage(0)
+          }),
+      ),
+    ),
   )
 
 const total = Math.round(duration * fps)

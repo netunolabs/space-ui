@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react"
 
 import { writeStored } from "./storage"
 
-type Theme = "light" | "dark"
+export type Theme = "light" | "dark"
 
 const KEY = "space-ui-docs-theme"
 

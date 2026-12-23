@@ -57,7 +57,8 @@ just               # lists the commands
 just storybook     # Storybook on :6106
 just docs          # documentation on :3106
 just dev           # both together
-just film          # records the home page video again (macOS)
+just film          # records the home page videos again, in both themes (ffmpeg)
+just thumbs        # takes the pictures of the demos again
 just lint          # Biome: lint and formatting, changes nothing
 just format        # fixes what Biome can fix
 just registry      # generates registry.json and public/r after a change to the kit
@@ -95,12 +96,12 @@ A component is a thin wrapper around the ui-sdk.
 2. Write `registry/ui/<name>.tsx` (or `registry/ai-chat/`, `registry/app/` or `registry/faces/`, which install in `@/components/ui/ai-chat/`, `@/components/ui/app/` and `@/components/ui/faces/`): the shadcn look tuned to the brand, with the ui-sdk states as Tailwind variants (`data-open:`, `data-checked:`, …) and `partClass` to accept `className` as a function. Design decisions go in the PR description, not in a header comment.
 3. Write the story next to it, `<name>.stories.tsx`.
 4. In the docs, the usage page (Showcase, Installation, Usage, Examples, API reference and Accessibility; for the chat, also In the product and States). The kit lives in `general/`, the chat in `ai-chat/`, the app in `app/` and the faces in `faces/` (the `<kit>` below), and the file name is the page slug:
-   - **Entry:** a kit component gets its page from the entry in `docs/src/content/general-entries.ts` (slug, name, description and `imports`, what the page shows in the import). A chat component fills in the `registry` of its entry in `docs/src/content/ai-chat/<section>.ts`, which already has the states and the product example; an app component or a face does the same in `docs/src/content/app/<section>.ts` or `docs/src/content/faces/<section>.ts`.
+   - **Entry:** a kit component gets its page from the entry in `docs/src/content/general-entries.ts` (slug, name, section, description and `imports`, what the page shows in the import). A chat component fills in the `registry` of its entry in `docs/src/content/ai-chat/<section>.ts`, which already has the states and the product example; an app component or a face does the same in `docs/src/content/app/<section>.ts` or `docs/src/content/faces/<section>.ts`.
    - **Showcase:** `docs/src/demos/<kit>/<slug>.tsx`, with `export default`. It is the live demo over the painting, and its code is the Usage block: short and idiomatic, because it is the first one the reader copies.
    - **Guide:** `docs/src/content/guides/<slug>.ts` for the general kit and `docs/src/content/guides/<kit>/<slug>.ts` for the others, data only (`just check-docs` reads it in Node): `export const guide: Guide = { examples, api, accessibility }`. Use `guides/dialog.ts`, `guides/ai-chat/agent-message.ts`, `guides/app/property-list.ts` and `guides/faces/face-frame.ts` as models.
    - **Examples:** one file per example in the guide, in `docs/src/demos/examples/<slug>/<id>.tsx` for the general kit and `docs/src/demos/examples/<kit>/<slug>/<id>.tsx` for the others. The code on the page is the file itself, so write it as app code.
    - **Demo and example imports:** only `react`, `cn`, `class-variance-authority`, `@tabler/icons-react`, `@ui-sdk/*`, `@/components/ui/…` (with `ai-chat/`, `app/` and `faces/`) and `@/lib/…`, like an app after `shadcn add`.
-   - **Product demo** (a composed screen, on the overviews and the Introduction): `docs/src/demos/products/<name>.tsx`, with its parts in `<name>.<part>.tsx`, registered in `docs/src/content/products.ts` and placed on the page with `ProductShowcase`.
+   - **Product demo** (a composed screen, on the overviews and the Introduction): `docs/src/demos/products/<name>.tsx`, with its parts in `<name>.<part>.tsx`, registered in `docs/src/content/products.ts` and placed on the page with `ProductShowcase`. To show it in the showcase at `/demo`, add it to `docs/src/content/live-demos.ts` and to `docs/film/thumbs.mjs`, then run `just thumbs`.
    - **`just check-docs`** rejects a registry item with no page, a page that points to a missing item or imports what it does not export, a page with no guide, a guide without the three lists, an example id that is repeated or not in kebab-case, an example with no file and a file with no example, an API component that the item does not export, a prop or value that is not in the code of the item, of its direct dependencies or in the ui-sdk docs, and a demo with an import outside the list.
 5. `just registry`, so that the item gets into `registry.json` and `public/r`.
 6. `just check`, `just quality` and `just comments`: they reject broken lint, a component without a story, an outdated registry, an import outside the contract, dead code, a color outside the tokens and a long comment.

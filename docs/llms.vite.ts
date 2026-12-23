@@ -12,11 +12,13 @@ import { states } from "./src/content/ai-chat/states.ts"
 import { account } from "./src/content/app/account.ts"
 import { inspect } from "./src/content/app/inspect.ts"
 import { navigation } from "./src/content/app/navigation.ts"
+import { settings } from "./src/content/app/settings.ts"
 import { shell } from "./src/content/app/shell.ts"
 import { building } from "./src/content/faces/building.ts"
 import { faces } from "./src/content/faces/faces.ts"
 import { patterns } from "./src/content/faces/patterns.ts"
 import { generalEntries } from "./src/content/general-entries.ts"
+import { generalSectionList } from "./src/content/general-sections.ts"
 import { kitHref } from "./src/content/kit-paths.ts"
 import {
   componentsJson,
@@ -28,6 +30,13 @@ import {
 } from "./src/content/setup-snippets.ts"
 
 const FILE = "llms.txt"
+
+const generalSections = generalSectionList.map(({ id, title }) => ({
+  title,
+  entries: generalEntries
+    .filter((entry) => entry.section === id)
+    .map((entry) => ({ ...entry, registry: entry.slug })),
+}))
 
 const chatSections = [
   { title: "Foundations", entries: foundations },
@@ -44,6 +53,7 @@ const appSections = [
   { title: "Shell", entries: shell },
   { title: "Navigation", entries: navigation },
   { title: "Account", entries: account },
+  { title: "Settings", entries: settings },
   { title: "Inspect", entries: inspect },
 ]
 
@@ -88,14 +98,10 @@ function registryUrl(): string {
 }
 
 function componentLines(names: Set<string>): string[] {
-  const general = generalEntries
-    .filter((entry) => names.has(entry.slug))
-    .map((entry) =>
-      line(entry, `${kitHref("general")}/${entry.slug}`, entry.slug),
-    )
   const kits: SectionedKit[] = [
-    { title: "AI Chat", path: kitHref("ai-chat"), sections: chatSections },
+    { title: "General", path: kitHref("general"), sections: generalSections },
     { title: "App", path: kitHref("app"), sections: appSections },
+    { title: "AI Chat", path: kitHref("ai-chat"), sections: chatSections },
     { title: "Faces", path: kitHref("faces"), sections: facesSections },
   ]
   const sectioned = kits.flatMap((kit) =>
@@ -110,7 +116,7 @@ function componentLines(names: Set<string>): string[] {
         : []
     }),
   )
-  return ["## Components", "", ...general, ...sectioned]
+  return ["## Components", ...sectioned]
 }
 
 export function llmsText(): string {
@@ -170,10 +176,10 @@ export function llmsText(): string {
     "- [Quick start](/quick-start): add SPACE UI to a Vite and React app and render the first component.",
     "- [Installation](/installation): the registry, the setup, the fonts, the themes and the agent bridge.",
     `- [General components](${kitHref("general")}): the kit for any app.`,
-    `- [AI Chat components](${kitHref("ai-chat")}): the kit for conversations with AI agents.`,
     `- [App components](${kitHref("app")}): the frame, the menus, the account and the inspector panels around the chat.`,
+    `- [AI Chat components](${kitHref("ai-chat")}): the kit for conversations with AI agents.`,
     `- [Faces components](${kitHref("faces")}): a face for each AI agent, in eight patterns, saved as a recipe and drawn with its state.`,
-    "- [Demo](/demo): a product screen built only with SPACE UI.",
+    "- [Demos](/demo): full product screens built only with SPACE UI, each in its own tab.",
     "",
     ...componentLines(registryNames()),
     "",

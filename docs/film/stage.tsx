@@ -1,23 +1,32 @@
-import "@fontsource-variable/geist"
-import "@fontsource-variable/geist-mono"
-import "../src/app.css"
 import "./stage.css"
 
+import type { CSSProperties } from "react"
 import { createRoot } from "react-dom/client"
-import { MemoryRouter } from "react-router"
 
-import { Studio } from "../src/demos/studio/studio"
 import { direct } from "./director"
+import { filmName, films, filmTheme } from "./films"
 
+const name = filmName()
+const film = films[name]
+const theme = filmTheme()
+document.documentElement.dataset.theme = theme
+
+/* The product runs in a frame, so its dialogs, menus and toasts move with the camera like the rest of it. */
 function Stage() {
+  const backdrop = {
+    "--painting": `url("/scenery/${film.painting}.jpg")`,
+  } as CSSProperties
   return (
     <div id="world">
-      <div id="backdrop" />
-      <div id="window">
-        <MemoryRouter>
-          <Studio agentId="social" />
-        </MemoryRouter>
-      </div>
+      <div id="backdrop" style={backdrop} />
+      <iframe
+        id="window"
+        title={name}
+        src={`./scene.html?film=${name}&theme=${theme}`}
+        onLoad={({ currentTarget: { contentWindow } }) =>
+          contentWindow && direct(film, contentWindow as typeof window)
+        }
+      />
     </div>
   )
 }
@@ -37,12 +46,10 @@ function Cursor() {
 }
 
 const root = document.getElementById("root")
-if (root) {
+if (root)
   createRoot(root).render(
     <>
       <Stage />
       <Cursor />
     </>,
   )
-  direct()
-}

@@ -25,10 +25,16 @@ storybook: _deps
 docs: _deps
     pnpm -C docs dev --port {{ docs_port }} --strictPort --host 127.0.0.1
 
-# Records the home page video again from the demo. Needs macOS and `just docs` running in another terminal.
-[doc("Records the home page video again (macOS, with `just docs` running)")]
-film: _deps
-    bash docs/film/shoot.sh "http://127.0.0.1:{{ docs_port }}/film/index.html"
+# Records the home page videos again, one per module. Needs ffmpeg and `just docs` running in another terminal.
+[doc("Records the home page videos again: `just film [general|app|ai-chat|faces]` (ffmpeg, with `just docs` running)")]
+[positional-arguments]
+film *films: _deps
+    bash docs/film/shoot.sh "http://127.0.0.1:{{ docs_port }}" "$@"
+
+# Takes the pictures of the demos again, for the showcase. Needs `just docs` running in another terminal.
+[doc("Takes the pictures of the demos again (with `just docs` running)")]
+thumbs: _deps
+    node docs/film/thumbs.mjs "http://127.0.0.1:{{ docs_port }}" docs/public/demos
 
 # Storybook and documentation together. Ctrl+C stops both.
 dev: _deps

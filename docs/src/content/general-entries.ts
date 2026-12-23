@@ -4,6 +4,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "accordion",
     name: "Accordion",
+    section: "layout",
     description:
       "A bordered list of headings that open to show their content, one at a time or several. For questions, licenses and other text people look up.",
     imports: [
@@ -16,6 +17,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "alert",
     name: "Alert",
+    section: "feedback",
     description:
       "A message that stays on the page, in a neutral tone or in one of four status tones. For news that comes and goes, use a toast.",
     imports: ["Alert", "AlertTitle", "AlertDescription"],
@@ -23,6 +25,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "alert-dialog",
     name: "Alert dialog",
+    section: "overlays",
     description:
       "A modal that asks the user to confirm or cancel an action. Supports async confirm actions and a confirm() helper callable from anywhere.",
     imports: [
@@ -35,6 +38,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "auto-height",
     name: "Auto height",
+    section: "layout",
     description:
       "A box that animates its height when the content changes. Put it inside a card or a dialog and the panel follows along.",
     imports: ["AutoHeight"],
@@ -42,6 +46,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "button",
     name: "Button",
+    section: "actions",
     description:
       "A button with style variants and sizes. An onClick that returns a Promise puts it in a pending state until it resolves.",
     imports: ["Button"],
@@ -49,6 +54,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "card",
     name: "Card",
+    section: "layout",
     description:
       "A bordered surface that groups a title, its content and its actions.",
     imports: [
@@ -63,6 +69,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "carousel",
     name: "Carousel",
+    section: "layout",
     description:
       "Pages through slides with native scrolling, swipes and the arrow keys. Previous and Next, dot indicators and an autoplay toggle are optional parts.",
     imports: [
@@ -77,6 +84,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "checkbox",
     name: "Checkbox",
+    section: "selection",
     description:
       "A checkbox for on, off and indeterminate choices. CheckboxGroup lets a parent checkbox select or clear the whole group.",
     imports: ["Checkbox", "CheckboxGroup"],
@@ -84,6 +92,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "combobox",
     name: "Combobox",
+    section: "selection",
     description:
       "A text input that filters a list of options as the user types. Supports single selection or multiple selection shown as chips.",
     imports: [
@@ -96,6 +105,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "date-picker",
     name: "Date picker",
+    section: "selection",
     description:
       "A date field with a typed input and a popup calendar. Supports date ranges, multiple months and preset shortcuts.",
     imports: [
@@ -108,6 +118,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "dialog",
     name: "Dialog",
+    section: "overlays",
     description:
       "A modal window for content or forms on top of the page. An action that returns a Promise keeps it open until the Promise resolves.",
     imports: ["Dialog", "DialogTrigger", "DialogContent", "DialogTitle"],
@@ -115,6 +126,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "drawer",
     name: "Drawer",
+    section: "overlays",
     description:
       "A sheet that slides in from an edge of the screen. Drag it to close, rest it on snap points, or step through them with the handle and the keyboard.",
     imports: ["Drawer", "DrawerTrigger", "DrawerContent", "DrawerTitle"],
@@ -122,6 +134,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "field",
     name: "Field",
+    section: "fields",
     description:
       "Wraps a form control with a label, description and error message, and links them to the control for accessibility.",
     imports: ["Field", "FieldLabel", "FieldDescription", "FieldError"],
@@ -129,6 +142,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "file-input",
     name: "File input",
+    section: "fields",
     description:
       "Lets users add files by drag and drop, paste or a button, with type, size and count limits and a preview grid.",
     imports: [
@@ -141,6 +155,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "input",
     name: "Input",
+    section: "fields",
     description:
       "A single-line text input. InputGroup and InputClear add a button that clears the value, for example in a search field.",
     imports: ["Input"],
@@ -148,6 +163,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "kbd",
     name: "Kbd",
+    section: "actions",
     description:
       "Shows a key or a shortcut, such as ⌘ K. KbdGroup lines up the keys of a combination, and the inverse variant sits on dark surfaces like a tooltip.",
     imports: ["Kbd", "KbdGroup"],
@@ -155,6 +171,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "menu",
     name: "Menu",
+    section: "actions",
     description:
       "A dropdown or context menu of actions, with checkbox, radio and submenu items. An async onSelect keeps the item pending until it resolves.",
     imports: ["Menu", "MenuTrigger", "MenuContent", "MenuItem"],
@@ -162,6 +179,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "meter",
     name: "Meter",
+    section: "feedback",
     description:
       "Shows a value within a known range, such as budget used. The bar turns red above a threshold, 90% by default.",
     imports: ["Meter", "MeterLabel", "MeterTrack", "MeterIndicator"],
@@ -169,6 +187,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "otp-input",
     name: "OTP input",
+    section: "fields",
     description:
       "A field for a one-time code, with a slot per character. Pasting or autofill completes every slot at once.",
     imports: ["OTPInput", "OTPInputGroup", "OTPInputSlot", "OTPInputSeparator"],
@@ -176,6 +195,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "password-input",
     name: "Password input",
+    section: "fields",
     description:
       "A password field with a button that shows and hides what was typed. Submitting the form hides the password again so the browser can offer to save it.",
     imports: ["PasswordInput"],
@@ -183,6 +203,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "platform-picker",
     name: "Platform picker",
+    section: "selection",
     description:
       "A group of toggle chips for choosing one or more social platforms. With name, each selected platform is submitted with the form.",
     imports: ["PlatformPicker", "PlatformPickerItem"],
@@ -190,6 +211,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "popover",
     name: "Popover",
+    section: "overlays",
     description:
       "A floating panel anchored to a trigger, for extra details or a short form. Esc closes it and returns focus to the trigger.",
     imports: ["Popover", "PopoverTrigger", "PopoverContent", "PopoverTitle"],
@@ -197,6 +219,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "radio-group",
     name: "Radio group",
+    section: "selection",
     description:
       "A set of options where only one can be chosen, with a single tab stop and arrow keys between them. RadioOption makes a whole row the option.",
     imports: ["RadioGroup", "Radio", "RadioOption"],
@@ -204,6 +227,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "segmented-control",
     name: "Segmented control",
+    section: "selection",
     description:
       "A row of mutually exclusive options for switching a view or filter, such as a time period.",
     imports: ["SegmentedControl", "SegmentedControlItem"],
@@ -211,6 +235,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "select",
     name: "Select",
+    section: "selection",
     description:
       "Picks one or more options from a popup list. Supports groups, multiple selection and a search field inside the popup.",
     imports: ["Select", "SelectTrigger", "SelectContent", "SelectItem"],
@@ -218,6 +243,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "separator",
     name: "Separator",
+    section: "layout",
     description:
       'A horizontal or vertical line between groups of content. SeparatorLabel puts a word in the middle, such as "or".',
     imports: ["Separator", "SeparatorLabel"],
@@ -225,6 +251,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "slider",
     name: "Slider",
+    section: "selection",
     description:
       "Picks a number or a range by dragging a thumb or with the arrow keys. The value can be formatted as currency or a percentage.",
     imports: ["Slider", "SliderControl", "SliderValue"],
@@ -232,6 +259,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "switch",
     name: "Switch",
+    section: "selection",
     description:
       "A toggle for turning a setting on or off. The change can be canceled, for example to ask for confirmation first.",
     imports: ["Switch"],
@@ -239,6 +267,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "tabs",
     name: "Tabs",
+    section: "layout",
     description:
       "Splits related content into panels and shows one at a time, with an indicator that slides under the active tab.",
     imports: ["Tabs", "TabsList", "TabsTab", "TabsPanel"],
@@ -246,6 +275,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "textarea",
     name: "Textarea",
+    section: "fields",
     description:
       "A multi-line text input, such as a post caption. Can grow with its content using autoResize.",
     imports: ["Textarea"],
@@ -253,6 +283,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "time-input",
     name: "Time input",
+    section: "selection",
     description:
       "A segmented field for entering a time of day, with keyboard stepping, min and max limits and 12 or 24 hour clocks.",
     imports: ["TimeInput"],
@@ -260,6 +291,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "toast",
     name: "Toast",
+    section: "feedback",
     description:
       "Shows short, stacked notifications. Call toast() from anywhere, with types, action buttons and promise tracking.",
     imports: ["Toaster", "toast"],
@@ -267,6 +299,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "token-input",
     name: "Token input",
+    section: "fields",
     description:
       "A text editor that turns typed triggers like # and @ into tokens, with a suggestions popup. hashtagTrigger suggests known hashtags.",
     imports: [
@@ -279,6 +312,7 @@ export const generalEntries: GeneralEntry[] = [
   {
     slug: "tooltip",
     name: "Tooltip",
+    section: "overlays",
     description:
       "A short label shown on hover or focus. It also gives an icon-only button its accessible name.",
     imports: ["Tooltip", "TooltipTrigger", "TooltipContent"],

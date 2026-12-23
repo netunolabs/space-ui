@@ -1,0 +1,23 @@
+html {
+  scrollbar-gutter: auto;
+}
+
+/* Video compression erases faint borders: here they are one step stronger. */
+:root {
+  --border: light-dark(#d9d9d9, #343434);
+  --input: light-dark(#c9c9c9, #3c3c3c);
+}
+
+* {
+  /* biome-ignore lint/complexity/noImportantStyles: the film draws its own cursor, over any the product sets. */
+  cursor: none !important;
+}
+
+:is(input, textarea) {
+  caret-animation: manual;
+}
+
+#root {
+  height: 100dvh;
+  overflow: hidden;
+}

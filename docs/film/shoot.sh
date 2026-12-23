@@ -1,22 +1,33 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-url=${1:?usage: shoot.sh <url>}
+usage="usage: shoot.sh <docs url> [general|app|ai-chat|faces ...]"
+url=${1:?$usage}
+shift
+films=("$@")
+[ ${#films[@]} -gt 0 ] || films=(general app ai-chat faces)
+for film in "${films[@]}"; do
+  [ -f "docs/film/films/$film.ts" ] && [ "$film" != index ] || { echo "$usage" >&2; exit 2; }
+done
+command -v ffmpeg >/dev/null || { echo "shoot.sh needs ffmpeg" >&2; exit 1; }
 fps=30
-kbps=1700
+parts=3
+out=docs/public/home
 work=$(mktemp -d)
 pids=()
 trap 'kill ${pids[@]+"${pids[@]}"} 2>/dev/null || true; rm -rf "$work"' EXIT
 
-mkdir -p docs/public/home
-for part in 0 1 2; do
-  node docs/film/record.mjs "$url" "$work/frames" "$fps" "$part" 3 &
-  pids+=($!)
+mkdir -p "$out"
+for film in "${films[@]}"; do
+  for theme in dark light; do
+    shot="$film-$theme"
+    pids=()
+    for ((part = 0; part < parts; part++)); do
+      node docs/film/record.mjs "$url/film/index.html?film=$film&theme=$theme" "$work/$shot" "$fps" "$part" "$parts" &
+      pids+=($!)
+    done
+    for pid in "${pids[@]}"; do wait "$pid"; done
+    bash docs/film/encode.sh "$work/$shot" "$out/$shot" "$fps"
+    rm -rf "${work:?}/$shot"
+  done
 done
-for pid in "${pids[@]}"; do wait "$pid"; done
-
-swiftc -O docs/film/encode.swift -o "$work/encode"
-"$work/encode" "$work/frames" "$work/space-ui.mp4" "$fps" "$kbps"
-mv "$work/space-ui.mp4" docs/public/home/space-ui.mp4
-sips -Z 1920 -s format jpeg -s formatOptions 80 "$work/frames/00012.jpg" \
-  --out docs/public/home/space-ui.jpg >/dev/null
