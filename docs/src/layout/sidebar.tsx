@@ -29,7 +29,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   }, [pathname])
 
   return (
-    <nav ref={root} aria-label="Documentation" className="px-5 py-6">
+    <nav ref={root} aria-label="Documentation" className="px-3 py-6">
       {nav.map((group) => (
         <div key={group.title} className="mb-8 last:mb-0">
           <p className="eyebrow mb-2 px-3 text-muted-foreground">
@@ -58,6 +58,7 @@ function SidebarLink({ link, onNavigate }: { link: Link } & SidebarProps) {
     <NavLink
       to={link.href}
       end
+      title={link.shortTitle && link.title}
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
@@ -68,7 +69,7 @@ function SidebarLink({ link, onNavigate }: { link: Link } & SidebarProps) {
         )
       }
     >
-      {link.title}
+      {link.shortTitle ?? link.title}
     </NavLink>
   )
 }
@@ -110,7 +111,7 @@ function Subgroup({
         </NavLink>
       </div>
       {open && (
-        <div id={id} className="mt-0.5 ml-[13px] border-l border-rule pl-2.5">
+        <div id={id} className="mt-0.5 ml-[13px] border-l border-rule pl-1">
           {subgroup.sections.map((section) => (
             <div
               key={section.title ?? subgroup.title}

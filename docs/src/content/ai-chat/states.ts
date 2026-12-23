@@ -154,6 +154,7 @@ export const states: ChatEntry[] = [
   {
     slug: "live-announcer",
     name: "Screen reader announcements",
+    shortName: "Screen reader",
     imports: ["LiveAnnouncer"],
     registry: "live-announcer",
     priority: "important",

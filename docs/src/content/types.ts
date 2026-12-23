@@ -13,6 +13,8 @@ export type Media =
 type EntryBase = {
   slug: string
   name: string
+  /** For the sidebar, when `name` is too long for one line. */
+  shortName?: string
   description: string
   /** What the page shows in the `import`, checked against the item's file by `just check-docs`. */
   imports: string[]

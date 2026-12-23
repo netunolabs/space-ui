@@ -4,7 +4,7 @@ import { facesSections } from "./faces"
 import { general } from "./general"
 import { kitHref } from "./kit-paths"
 
-export type NavLink = { title: string; href: string }
+export type NavLink = { title: string; shortTitle?: string; href: string }
 
 export type NavSection = { title?: string; links: NavLink[] }
 
@@ -28,7 +28,7 @@ export const facesHref = (slug: string) => `${kitHref("faces")}/${slug}`
 
 type LinkedSection = {
   title: string
-  entries: { slug: string; name: string }[]
+  entries: { slug: string; name: string; shortName?: string }[]
 }
 
 const sectionLinks = (
@@ -39,6 +39,7 @@ const sectionLinks = (
     title: section.title,
     links: section.entries.map((entry) => ({
       title: entry.name,
+      shortTitle: entry.shortName,
       href: href(entry.slug),
     })),
   }))
@@ -62,6 +63,7 @@ export const nav: NavGroup[] = [
           {
             links: general.map((entry) => ({
               title: entry.name,
+              shortTitle: entry.shortName,
               href: generalHref(entry.slug),
             })),
           },
