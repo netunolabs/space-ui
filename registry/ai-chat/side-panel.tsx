@@ -11,11 +11,19 @@ import { cn } from "cn"
 import * as React from "react"
 
 import { Drawer, DrawerContent } from "@/components/ui/drawer"
+import { useKitText } from "@/components/ui/kit-text"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
 
-import { useControllableState, useMediaQuery, useMergedRef } from "./chat-hooks"
+import { useControllableState, useMergedRef } from "./chat-hooks"
 import { IconAction, type IconActionProps } from "./icon-action"
-import { useFocusReturn, useInMotion, useWidth } from "./side-panel.hooks"
+import {
+  percentOf,
+  useDrawerMode,
+  useFocusReturn,
+  useInMotion,
+  useWidth,
+} from "./side-panel.hooks"
+import { sidePanelText } from "./side-panel.text"
 
 type SidePanelPresentation = "auto" | "inline" | "drawer"
 
@@ -43,18 +51,6 @@ function useSidePanel() {
 /* Outside a `SidePanelLayout`, `null`: the conversation header decides on its own whether to show the button. */
 function useOptionalSidePanel() {
   return React.useContext(SidePanelContext)
-}
-
-function useDrawerMode(presentation: SidePanelPresentation) {
-  const compact = useMediaQuery("(max-width: 767px)")
-  return presentation === "drawer" || (presentation === "auto" && compact)
-}
-
-function percentOf(size: ResizableSize, width: number) {
-  if (typeof size === "number" || size.endsWith("%"))
-    return Number.parseFloat(`${size}`)
-  const pixels = Number.parseFloat(size) * (size.endsWith("rem") ? 16 : 1)
-  return width > 0 ? (pixels / width) * 100 : 0
 }
 
 const FOCUS_TARGET =
@@ -112,6 +108,7 @@ function InlineSplit({
   onCommit,
   onEscape,
 }: InlineSplitProps) {
+  const words = useKitText(sidePanelText)
   const ref = React.useRef<HTMLDivElement>(null)
   const groupWidth = useWidth(ref)
   const min = Math.min(50, percentOf(minSize, groupWidth))
@@ -142,8 +139,8 @@ function InlineSplit({
           {main}
         </ResizablePanel>
         <ResizableHandle
-          aria-label="Side panel width"
-          aria-valuetext={`Panel at ${Math.round(size)}% of the width`}
+          aria-label={words.width}
+          aria-valuetext={words.widthValue(Math.round(size))}
           onKeyDown={(event) => {
             const edge = edges[event.key]
             if (edge === undefined) return
@@ -167,7 +164,7 @@ function InlineSplit({
           <aside
             ref={panelRef}
             id={panelId}
-            aria-label="Side panel"
+            aria-label={words.panel}
             data-slot="side-panel"
             className="flex h-full w-full flex-col bg-sidebar text-sm"
             style={pinned > 0 ? { width: pinned } : undefined}
@@ -222,6 +219,7 @@ function SidePanelLayout({
   className,
   ...props
 }: SidePanelLayoutProps) {
+  const words = useKitText(sidePanelText)
   const [shown, setOpen] = useControllableState({
     value: open,
     defaultValue: defaultOpen,
@@ -284,7 +282,7 @@ function SidePanelLayout({
           <Drawer side="right" open={shown} onOpenChange={setOpen}>
             <DrawerContent
               id={panelId}
-              aria-label="Side panel"
+              aria-label={words.panel}
               render={<div data-slot="side-panel" />}
               finalFocus={returnTarget}
               className="gap-0 bg-sidebar p-0 text-sm data-[side=right]:w-[min(85vw,420px)]"
@@ -324,10 +322,11 @@ const HEAD =
   "flex h-12 shrink-0 items-center gap-0.5 border-b pr-[11.5px] pl-2.5"
 
 function CloseAction() {
+  const words = useKitText(sidePanelText)
   const { close } = useSidePanel()
   return (
     <IconAction
-      label="Close panel"
+      label={words.close}
       icon={IconX}
       side="bottom"
       className="ml-auto"
@@ -342,20 +341,22 @@ function SidePanel({
   value,
   defaultValue,
   onValueChange,
-  title = "Side panel",
-  emptyLabel = "Nothing open here",
+  title,
+  emptyLabel,
   className,
   contentClassName,
 }: SidePanelProps) {
+  const words = useKitText(sidePanelText)
+  const name = title ?? words.panel
   if (items.length === 0)
     return (
       <div className={cn("flex h-full min-h-0 flex-col", className)}>
         <div className={HEAD}>
-          <span className="truncate pl-1.5 font-medium">{title}</span>
+          <span className="truncate pl-1.5 font-medium">{name}</span>
           <CloseAction />
         </div>
         <div className="m-4 grid flex-1 place-items-center rounded-xl border border-dashed text-center text-muted-foreground">
-          {emptyLabel}
+          {emptyLabel ?? words.empty}
         </div>
       </div>
     )
@@ -370,7 +371,7 @@ function SidePanel({
     >
       <div className={HEAD}>
         <TabsList
-          aria-label="Open in the panel"
+          aria-label={words.tabs}
           className="h-auto min-w-0 gap-0.5 bg-transparent p-0"
         >
           {() =>
@@ -410,17 +411,14 @@ type SidePanelToggleProps = Omit<
 > & { label?: string }
 
 /* The button at the top of the conversation: opens and closes, and is where the focus falls back to when the panel closes. */
-function SidePanelToggle({
-  label = "Side panel",
-  ref,
-  ...props
-}: SidePanelToggleProps) {
+function SidePanelToggle({ label, ref, ...props }: SidePanelToggleProps) {
+  const words = useKitText(sidePanelText)
   const { open, setOpen, toggleRef, panelId } = useSidePanel()
   const mergedRef = useMergedRef(toggleRef, ref)
   return (
     <IconAction
       ref={mergedRef}
-      label={label}
+      label={label ?? words.panel}
       icon={IconLayoutSidebarRight}
       side="bottom"
       pressed={open}
@@ -442,6 +440,7 @@ export {
   SidePanel,
   SidePanelLayout,
   SidePanelToggle,
+  sidePanelText,
   useOptionalSidePanel,
   useSidePanel,
 }

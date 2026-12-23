@@ -5,6 +5,7 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import { useKitText } from "@/components/ui/kit-text"
 import {
   Menu,
   MenuContent,
@@ -16,6 +17,7 @@ import {
 } from "@/components/ui/menu"
 import { Textarea } from "@/components/ui/textarea"
 
+import { actionApprovalText } from "./action-approval.text"
 import { RequestActions, RequestButton, RequestTitle } from "./request-frame"
 
 type ApprovalDelegate = { id: string; label: string; icon?: Icon }
@@ -27,18 +29,19 @@ type DelegateMenuProps = {
 }
 
 function DelegateMenu({ delegates, onDelegate, disabled }: DelegateMenuProps) {
+  const words = useKitText(actionApprovalText)
   return (
     <Menu onAction={(value) => onDelegate?.(String(value))}>
       <MenuTrigger
         disabled={disabled}
-        aria-label="More options"
+        aria-label={words.options}
         render={<Button variant="quiet" size="icon-sm" />}
       >
         <IconDots aria-hidden="true" stroke={1.75} className="size-3.5" />
       </MenuTrigger>
       <MenuContent side="top" align="end" className="min-w-60">
         <MenuGroup>
-          <MenuGroupLabel>Ask for approval from…</MenuGroupLabel>
+          <MenuGroupLabel>{words.askFrom}</MenuGroupLabel>
           {delegates.map(({ id, label, icon: Glyph }) => (
             <MenuItem key={id} value={id}>
               {Glyph && (
@@ -96,6 +99,7 @@ function ReasonStep({
   resolving,
   onDeny,
 }: ReasonStepProps) {
+  const words = useKitText(actionApprovalText)
   const id = React.useId()
   const [reason, setReason] = React.useState("")
   const [skipped, setSkipped] = React.useState(false)
@@ -119,7 +123,7 @@ function ReasonStep({
         className="mt-2 max-h-40 min-h-20 resize-none bg-background dark:bg-background"
       />
       <span id={`${id}-hint`} className="sr-only">
-        Optional
+        {words.optional}
       </span>
       <RequestActions
         start={
@@ -129,7 +133,7 @@ function ReasonStep({
             busy={resolving && skipped}
             onClick={() => send(true)}
           >
-            Skip
+            {words.skip}
           </RequestButton>
         }
       >
@@ -138,7 +142,7 @@ function ReasonStep({
           busy={resolving && !skipped}
           onClick={() => send(false)}
         >
-          Send reason
+          {words.sendReason}
         </RequestButton>
       </RequestActions>
     </>

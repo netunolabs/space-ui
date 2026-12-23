@@ -10,7 +10,9 @@ import {
   within,
 } from "storybook/test"
 
-import { SendButton } from "./send-button"
+import { KitTextProvider, translate } from "@/components/ui/kit-text"
+
+import { SendButton, sendButtonText } from "./send-button"
 
 const meta = {
   title: "AI Chat/Composer/Send and stop button",
@@ -336,5 +338,52 @@ export const KeepsEditorFocus: Story = {
     await expect(editor).toHaveFocus()
     await userEvent.keyboard(" now")
     await expect(editor).toHaveValue("Pause remarketing now")
+  },
+}
+
+/* Without options, the button keeps its four round corners in every state. */
+export const NoOptions: Story = {
+  name: "Without the options",
+  args: { hasDraft: true, options: false },
+  play: async ({ args }) => {
+    const button = sendButton()
+    await expect(
+      screen.queryByRole("button", { name: "More send options", hidden: true }),
+    ).toBeNull()
+    const style = getComputedStyle(button)
+    await expect(style.borderTopRightRadius).toBe(style.borderTopLeftRadius)
+    await userEvent.click(button)
+    await expect(args.onSend).toHaveBeenCalledOnce()
+  },
+}
+
+const portuguese = [
+  translate(sendButtonText, {
+    send: "Enviar",
+    sendHint: "Enviar (Enter)",
+    options: "Mais opções de envio",
+  }),
+]
+
+/* Every text of the button comes from the provider, and what is left out stays in English. */
+export const Translated: Story = {
+  name: "In another language",
+  args: { hasDraft: true },
+  decorators: [
+    (Story) => (
+      <KitTextProvider texts={portuguese}>
+        <Story />
+      </KitTextProvider>
+    ),
+  ],
+  play: async () => {
+    await userEvent.tab()
+    await expect(sendButton("Enviar")).toHaveFocus()
+    await tooltip("Enviar (Enter)")
+    await userEvent.click(
+      screen.getByRole("button", { name: "Mais opções de envio" }),
+    )
+    const draft = await screen.findByRole("menuitem", { name: "Save as draft" })
+    await waitFor(() => expect(draft).toBeVisible())
   },
 }

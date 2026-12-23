@@ -20,12 +20,18 @@ export const guide: Guide = {
       description:
         "Overlap the avatars with a negative space and a ring in the background color. Since they are hidden from screen readers, the names go in text, here visually hidden after the sentence.",
     },
+    {
+      id: "photo-or-face",
+      title: "A photo or a face",
+      description:
+        "`image` shows the photo, with the initials while it loads and if it fails. `face` takes its place, such as an `OrbFace` for who has not sent a photo.",
+    },
   ],
   api: [
     {
       component: "PersonAvatar",
       description:
-        "A `span` with the initials. It is decorative: the person's name always goes beside it.",
+        "A `span` with the photo, a face or the initials. It is decorative: the person's name always goes beside it.",
       props: [
         {
           name: "name",
@@ -35,11 +41,23 @@ export const guide: Guide = {
             "The full name or the handle. The avatar shows its initials, in upper case.",
         },
         {
+          name: "image",
+          type: "string",
+          description:
+            "The photo's URL. The initials show while it loads and if it fails.",
+        },
+        {
+          name: "face",
+          type: "ReactNode",
+          description:
+            "Drawn in place of the photo and the initials, such as an `OrbFace` of the same size. It fills the box and is clipped to it.",
+        },
+        {
           name: "size",
-          type: "14 | 16 | 20 | 24 | 28",
+          type: "14 | 16 | 20 | 24 | 28 | 32 | 40",
           default: "16",
           description:
-            "The size in pixels. The letters go from 8 to 12px, 1px larger in `brand` at 14 and 16.",
+            "The size in pixels. The letters go from 8 to 16px, 1px larger in `brand` at 14 and 16.",
         },
         {
           name: "initials",

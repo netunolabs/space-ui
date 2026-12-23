@@ -3,6 +3,7 @@
 import { cn } from "cn"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
 import { Textarea } from "@/components/ui/textarea"
 
 import { useAnnouncer } from "./announcer"
@@ -16,6 +17,7 @@ import {
   useOverlayFocusReturn,
 } from "./composer.hooks"
 import { ComposerActions, ComposerCorner, DropOverlay } from "./composer.parts"
+import { composerText } from "./composer.text"
 
 type ComposerApi = {
   /** Focuses the editor with the cursor at the end. */
@@ -163,6 +165,7 @@ type InputOptions = Pick<
 > & {
   draft: ReturnType<typeof useDraft>
   controlled: boolean
+  pastedFile: string
   newLineOnEnter: boolean
 }
 
@@ -211,7 +214,7 @@ function useComposerInput(options: InputOptions) {
     draft.api.addFiles(
       files.length > 0
         ? files
-        : [new File([pasted], "Pasted text.txt", { type: "text/plain" })],
+        : [new File([pasted], options.pastedFile, { type: "text/plain" })],
     )
   }
   return { onKeyDown, onPaste }
@@ -315,6 +318,7 @@ function Composer({
   className,
   ...props
 }: ComposerProps) {
+  const words = useKitText(composerText)
   const live = useAnnouncer("composer-live")
   const draft = useDraft({
     value,
@@ -337,6 +341,7 @@ function Composer({
     onSubmit,
     onRecall,
     onFiles,
+    pastedFile: words.pastedFile,
   })
   const handlers = chainHandlers(props, {
     onPointerDown: focusFromChrome(disabled, draft.api.focus),
@@ -388,4 +393,4 @@ function Composer({
 }
 
 export type { ComposerApi, ComposerProps, ComposerSubmitDetails }
-export { Composer, useComposer }
+export { Composer, composerText, useComposer }

@@ -227,6 +227,22 @@ const natives = cast(
   ).map(([creature, hue], i) => ({ creature, color: hueAt(hue), seed: i + 1 })),
 )
 
+const planets = cast(
+  "planets",
+  (
+    [
+      ["crescent", "pair", 0],
+      ["thin", "trio", 3],
+      ["half", "single", 2],
+      ["crescent", "none", 4],
+      ["thin", "pair", 1],
+      ["crescent", "trio", 5],
+      ["half", "none", 0],
+      ["none", "trio", 2],
+    ] as const
+  ).map(([shade, craters, hue]) => ({ shade, craters, color: hueAt(hue) })),
+)
+
 const SAMPLES: { [S in FaceStyle]: FaceRecipeOf<S>[] } = {
   masks,
   runes,
@@ -236,6 +252,7 @@ const SAMPLES: { [S in FaceStyle]: FaceRecipeOf<S>[] } = {
   worlds,
   visors,
   natives,
+  planets,
 }
 
 /* Eight finished faces per pattern, for previews, galleries and tests. */

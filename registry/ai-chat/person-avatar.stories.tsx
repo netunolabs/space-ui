@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect } from "storybook/test"
+import { expect, waitFor } from "storybook/test"
 
+import { OrbFace } from "@/components/ui/faces/orb-face"
+import { sampleImages } from "../.storybook/samples"
 import { PersonAvatar } from "./person-avatar"
 
 const meta = {
@@ -9,7 +11,7 @@ const meta = {
   tags: ["autodocs"],
   args: { name: "Ana Ribeiro", size: 16 },
   argTypes: {
-    size: { control: "select", options: [14, 16, 20, 24, 28] },
+    size: { control: "select", options: [14, 16, 20, 24, 28, 32, 40] },
     initials: { control: "inline-radio", options: [1, 2] },
     shape: { control: "inline-radio", options: ["circle", "square"] },
     tone: { control: "select", options: ["neutral", "tint", "brand"] },
@@ -46,7 +48,7 @@ export const Default: Story = {
   },
 }
 
-const sizes = [14, 16, 20, 24, 28] as const
+const sizes = [14, 16, 20, 24, 28, 32, 40] as const
 
 /* 14px in the message, 16px in the request and the composer, 20px on the screen, 28px in the comment. */
 export const Sizes: Story = {
@@ -197,5 +199,64 @@ export const BrandSquare: Story = {
       getComputedStyle(large).backgroundColor,
     )
     await expect(small.style.getPropertyValue("--agent")).toBe("var(--mars)")
+  },
+}
+
+/* The photo covers the initials; a broken one leaves them in view. */
+export const Photo: Story = {
+  name: "With a photo",
+  render: () => (
+    <div className="flex items-center gap-3">
+      <PersonAvatar name="Ana Ribeiro" size={32} image={sampleImages[0].src} />
+      <PersonAvatar
+        name="Ana Ribeiro"
+        size={32}
+        image="data:image/png;base64,broken"
+      />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [photo, broken] = avatarsIn(canvasElement)
+    await waitFor(() => expect(photo.querySelector("img")).toBeVisible())
+    await waitFor(() => expect(broken).toHaveTextContent("AR"))
+    await expect(photo.getBoundingClientRect().width).toBe(32)
+  },
+}
+
+/* The face goes over the photo and the initials, clipped to the circle or the square. */
+export const Face: Story = {
+  name: "With a face",
+  render: () => (
+    <div className="flex items-center gap-3">
+      {(["circle", "square"] as const).map((shape) => (
+        <PersonAvatar
+          key={shape}
+          name="Ana Ribeiro"
+          size={40}
+          shape={shape}
+          face={
+            <OrbFace
+              recipe={{
+                v: 1,
+                style: "orbs",
+                look: shape === "circle" ? "free" : "square",
+                color: "nebula",
+                second: "saturn",
+                third: "tide",
+                seed: 7,
+              }}
+              size={40}
+            />
+          }
+        />
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const avatar of avatarsIn(canvasElement)) {
+      const face = avatar.querySelector("[data-slot=face]")
+      await expect(face?.getBoundingClientRect().width).toBe(40)
+      await expect(avatar).not.toHaveTextContent("AR")
+    }
   },
 }

@@ -10,6 +10,7 @@ import {
 import { cn } from "cn"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
 import {
   Menu,
   MenuContent,
@@ -20,15 +21,12 @@ import {
 } from "@/components/ui/menu"
 import { toast } from "@/components/ui/toast"
 
-import {
-  calendarDayDiff,
-  type DateInput,
-  formatDayTime,
-  formatTime,
-} from "./chat-format"
+import { calendarDayDiff, type DateInput } from "./chat-format"
 import { useHydrated, useMediaQuery } from "./chat-hooks"
 import { ChatTime } from "./chat-time"
+import { chatTimeText } from "./chat-time.text"
 import { IconAction, type IconActionProps } from "./icon-action"
+import { messageActionsText } from "./message-actions.text"
 
 type MessageSide = "start" | "end"
 
@@ -51,10 +49,13 @@ function isToday(date: DateInput, { now = Date.now(), timeZone }: TimeOptions) {
 }
 
 /* "Today, 14:32" at the foot of the menu; another day, "Wed, Dec 9, 14:32". */
-function dayLabel(date: DateInput, options: TimeOptions) {
+function useDayLabel(date: DateInput | undefined, options: TimeOptions) {
+  const words = useKitText(messageActionsText)
+  const formats = useKitText(chatTimeText)
+  if (date === undefined) return undefined
   return isToday(date, options)
-    ? `Today, ${formatTime(date, options)}`
-    : formatDayTime(date, options)
+    ? words.today(formats.time(date, options))
+    : formats.dayTime(date, options)
 }
 
 const MessageSideContext = React.createContext<MessageSide>("start")
@@ -173,12 +174,12 @@ type MessageMoreMenuProps = TimeOptions & {
 }
 
 /* Copying from the menu confirms in a toast: the menu closes and the button has nowhere to show the check. */
-async function copyFromMenu(text: string, done: string) {
+async function copyFromMenu(text: string, done: string, failed: string) {
   try {
     await navigator.clipboard.writeText(text)
     toast(done)
   } catch {
-    toast.error("Couldn't copy")
+    toast.error(failed)
   }
 }
 
@@ -195,13 +196,18 @@ type MessageMenuCopyItemProps = {
 function MessageMenuCopyItem({
   text,
   icon: Glyph,
-  done = "Copied",
+  done,
   children,
 }: MessageMenuCopyItemProps) {
+  const words = useKitText(messageActionsText)
   return (
     <MenuItem
       onSelect={() =>
-        copyFromMenu(typeof text === "function" ? text() : text, done)
+        copyFromMenu(
+          typeof text === "function" ? text() : text,
+          done ?? words.copied,
+          words.copyFailed,
+        )
       }
     >
       <MenuItemIcon>
@@ -223,7 +229,9 @@ function MessageMoreMenu({
   children,
   ...props
 }: MessageMoreMenuProps) {
+  const words = useKitText(messageActionsText)
   const knowsToday = useKnowsToday(now)
+  const day = useDayLabel(time, { now, timeZone })
   const empty =
     link === undefined && !onQuote && plainText === undefined && !children
   if (empty) return null
@@ -232,8 +240,8 @@ function MessageMoreMenu({
       <MenuTrigger
         render={
           <MessageAction
-            label="More actions"
-            tooltip="More"
+            label={words.more}
+            tooltip={words.moreTip}
             align={side}
             icon={IconDots}
             className="aria-expanded:bg-accent aria-expanded:text-foreground"
@@ -248,9 +256,9 @@ function MessageMoreMenu({
           <MessageMenuCopyItem
             text={link}
             icon={IconLink}
-            done="Message link copied"
+            done={words.linkCopied}
           >
-            Copy message link
+            {words.copyLink}
           </MessageMenuCopyItem>
         )}
         {onQuote && (
@@ -258,23 +266,23 @@ function MessageMoreMenu({
             <MenuItemIcon>
               <IconQuote stroke={1.75} />
             </MenuItemIcon>
-            Quote in the conversation
+            {words.quote}
           </MenuItem>
         )}
         {plainText !== undefined && (
           <MessageMenuCopyItem text={plainText} icon={IconClipboardText}>
-            Copy as plain text
+            {words.copyPlain}
           </MessageMenuCopyItem>
         )}
         {children}
-        {time !== undefined && knowsToday && (
+        {day !== undefined && knowsToday && (
           <>
             <MenuSeparator />
             <div
               role="none"
               className="px-2 py-1 text-xs font-normal text-faint-foreground tabular-nums"
             >
-              {dayLabel(time, { now, timeZone })}
+              {day}
             </div>
           </>
         )}
@@ -290,4 +298,10 @@ export type {
   MessageMoreMenuProps,
   MessageSide,
 }
-export { MessageAction, MessageActions, MessageMenuCopyItem, MessageMoreMenu }
+export {
+  MessageAction,
+  MessageActions,
+  MessageMenuCopyItem,
+  MessageMoreMenu,
+  messageActionsText,
+}

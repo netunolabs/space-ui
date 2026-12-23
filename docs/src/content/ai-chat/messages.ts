@@ -279,4 +279,61 @@ export const messages: ChatEntry[] = [
     example:
       "The person selects 'delivery in up to 2 business days' and clicks 'Ask for adjustment'.",
   },
+  {
+    slug: "thread-message",
+    name: "Thread message",
+    imports: ["ThreadMessage", "ThreadDivider"],
+    registry: "thread-message",
+    priority: "important",
+    description:
+      "A message in a conversation of many people and agents: who speaks on the left, the text with no bubble, and the actions on hover. ThreadDivider splits the days.",
+    states: [
+      "person",
+      "agent, with a label",
+      "compact (side panel)",
+      "hover or focus with actions",
+      "touch (actions below)",
+      "with reactions and replies",
+    ],
+    example:
+      "'Can we move the launch to Thursday? The photos arrive tomorrow.' from Ana Ribeiro, and the answer from the 'Paid media' agent.",
+  },
+  {
+    slug: "reaction-bar",
+    name: "Reaction bar",
+    imports: ["ReactionBar"],
+    registry: "reaction-bar",
+    priority: "later",
+    description:
+      "The emojis people reacted with below a message, with the count. A click adds the person's own or takes it back.",
+    states: [
+      "reacted by others",
+      "reacted by the person",
+      "with a button to add another",
+    ],
+    example:
+      "'👍 3' pressed and '🎉 1' below 'The Holiday Kit sold out in two days.'",
+  },
+  {
+    slug: "reply-summary",
+    name: "Reply summary",
+    imports: ["ReplySummary"],
+    registry: "reply-summary",
+    priority: "important",
+    description:
+      "One line below a message with who replied, how many times and when, which opens the replies.",
+    states: ["with avatars", "narrow (the detail is cut)", "hover", "focus"],
+    example: "Three avatars, '3 replies' and 'last one 5 min ago'.",
+  },
+  {
+    slug: "reference-card",
+    name: "Reference card",
+    imports: ["ReferenceCard"],
+    registry: "reference-card",
+    priority: "important",
+    description:
+      "An item of another screen inside the conversation, such as a file, a task or a group of posts. It opens the item or offers one action.",
+    states: ["opens on click", "with a status", "with an action", "only shows"],
+    example: "'Holiday campaign brief' with 'Files · updated yesterday'.",
+  },
 ]

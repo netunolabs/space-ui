@@ -37,7 +37,7 @@ const FRAME_CSS = `
 [data-slot=face]{border-radius:22.4%;background:var(--face-tile);color:var(--face-ink);vertical-align:middle}
 [data-slot=face-art]{position:absolute;inset:0;width:100%;height:100%}
 svg[data-slot=face-art]{overflow:visible}
-[data-slot=face][data-look=soft],[data-slot=face][data-look=tile],[data-slot=face][data-look=free]{
+[data-slot=face][data-look=soft],[data-slot=face][data-look=tile],[data-slot=face][data-look=free],[data-slot=face][data-look=square]{
  --face-tile:light-dark(color-mix(in srgb,var(--face) 16%,var(--white)),color-mix(in srgb,var(--face) 30%,color-mix(in srgb,var(--black) 97.5%,var(--white))));
  --face-ink:light-dark(color-mix(in srgb,var(--face) 62%,var(--black)),color-mix(in srgb,var(--face) 50%,var(--white)));
  --face-mid:light-dark(color-mix(in srgb,var(--face) 55%,var(--white)),color-mix(in srgb,var(--face) 85%,var(--white)))}
@@ -45,7 +45,7 @@ svg[data-slot=face-art]{overflow:visible}
 [data-slot=face][data-look=black]{--face-tile:var(--foreground);--face-ink:var(--background);--face-mid:color-mix(in srgb,var(--face-ink) 46%,var(--face-tile))}
 [data-slot=face][data-look=painting]{--face-tile:color-mix(in srgb,var(--black) 80%,var(--white));--face-ink:var(--white);--face-mid:color-mix(in srgb,var(--white) 50%,transparent);
  background:linear-gradient(color-mix(in srgb,var(--black) 20%,transparent),color-mix(in srgb,var(--black) 20%,transparent)),var(--face-painting,none) center/cover,var(--face-tile)}
-[data-slot=face][data-look=free]{--face-tile:transparent;border-radius:0}
+[data-slot=face][data-look=free],[data-slot=face][data-look=square]{--face-tile:transparent;border-radius:0}
 [data-slot=face][data-state=pause]{filter:saturate(.35)}
 [data-slot=face-glyph]{transition:opacity .3s}
 [data-state=pause] [data-slot=face-glyph]{opacity:.34}

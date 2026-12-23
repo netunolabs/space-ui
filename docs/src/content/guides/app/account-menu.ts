@@ -68,6 +68,12 @@ export const guide: Guide = {
           description: "The photo's URL.",
         },
         {
+          name: "face",
+          type: "ReactNode",
+          description:
+            "Drawn in place of the photo and the initials, such as an `OrbFace`. It fills the circle.",
+        },
+        {
           name: "hue",
           type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "Colors the circle of the initials. Without it, gray.",
@@ -145,6 +151,12 @@ export const guide: Guide = {
           name: "image",
           type: "string",
           description: "The photo's URL, as in the trigger.",
+        },
+        {
+          name: "face",
+          type: "ReactNode",
+          description:
+            "Drawn in place of the photo and the initials, such as an `OrbFace`. It fills the circle.",
         },
         {
           name: "hue",

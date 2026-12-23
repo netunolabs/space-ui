@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "title": "Page Header",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/app/page-header.tsx",
+      "content": "import { cn } from \"cn\"\nimport type * as React from \"react\"\n\ntype PageHeaderProps = Omit<React.ComponentProps<\"header\">, \"title\"> & {\n  /** Before the name, such as a back button or the one that opens the menu on phones. */\n  leading?: React.ReactNode\n  /** An avatar, a face, an `IconTile` or an icon, at 20px. */\n  icon?: React.ReactNode\n  /** The page's name, or a breadcrumb that ends with it. */\n  title: React.ReactNode\n  /** One line about the page, after the name. It leaves when the bar is narrow. */\n  about?: React.ReactNode\n  /** The page's buttons, on the right. */\n  children?: React.ReactNode\n}\n\n/* 44px, like the `SidebarHeader` beside it: the two bottom borders meet. */\nfunction PageHeader({\n  leading,\n  icon,\n  title,\n  about,\n  className,\n  children,\n  ...props\n}: PageHeaderProps) {\n  return (\n    <header\n      data-slot=\"page-header\"\n      className={cn(\n        \"@container/page-header h-11 min-w-0 shrink-0 border-b bg-background text-sm\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex h-full min-w-0 items-center gap-2 pr-[11.5px] pl-4\">\n        {leading}\n        {icon}\n        <h1 className=\"min-w-0 truncate font-medium\">{title}</h1>\n        <p className=\"min-w-0 flex-1 truncate text-muted-foreground @max-xl/page-header:invisible\">\n          {about}\n        </p>\n        {children && (\n          <div\n            data-slot=\"page-header-actions\"\n            className=\"flex shrink-0 items-center gap-1\"\n          >\n            {children}\n          </div>\n        )}\n      </div>\n    </header>\n  )\n}\n\nexport type { PageHeaderProps }\nexport { PageHeader }\n",
+      "type": "registry:ui",
+      "target": "@ui/app/page-header.tsx"
+    }
+  ],
+  "categories": [
+    "app"
+  ],
+  "type": "registry:ui"
+}

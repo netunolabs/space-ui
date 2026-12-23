@@ -4,6 +4,8 @@ import { cn } from "cn"
 import * as React from "react"
 import { expect, fn, userEvent } from "storybook/test"
 
+import { OrbFace } from "@/components/ui/faces/orb-face"
+
 import { ChatProse } from "./chat-prose"
 import { IconBox } from "./icon-box"
 import { copyCleanText, MentionPill } from "./mention-pill"
@@ -545,5 +547,38 @@ export const Removed: Story = {
     )
     await expect(getComputedStyle(pill).textDecorationLine).toBe("line-through")
     await expect(canvas.queryByRole("link")).toBeNull()
+  },
+}
+
+/* `leading` takes the place of the initials, the planet or the icon. */
+export const WithFace: Story = {
+  name: "With a face",
+  args: {
+    kind: "person",
+    label: "Ana Ribeiro",
+    status: undefined,
+    href: undefined,
+    leading: (
+      <OrbFace
+        recipe={{
+          v: 1,
+          style: "orbs",
+          look: "free",
+          color: "tide",
+          second: "uranus",
+          third: "saturn",
+          seed: 4,
+        }}
+        size={14}
+      />
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    await expect(
+      canvasElement.querySelector("[data-slot=face]"),
+    ).toBeInTheDocument()
+    await expect(
+      canvasElement.querySelector("[data-slot=person-avatar]"),
+    ).toBeNull()
   },
 }

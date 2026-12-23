@@ -1,7 +1,6 @@
 "use client"
 
 import { IconSelector } from "@tabler/icons-react"
-import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar"
 import { cn } from "cn"
 import type * as React from "react"
 
@@ -31,42 +30,25 @@ type Person = {
   email?: string
   /** The photo's URL. Without it, or while it loads or if it fails, the initials. */
   image?: string
+  /** Drawn in place of the photo and the initials, such as a face. It fills the circle. */
+  face?: React.ReactNode
   /** Colors the initials' circle; without it, gray. */
   hue?: PersonAvatarProps["hue"]
 }
 
-/* Decorative: the name is beside it, or in the trigger's name. */
+/* Without a hue, see-through: the solid gray disappears on the rail's. */
 function Face({
-  name,
-  image,
   hue,
   className,
+  ...person
 }: Omit<Person, "email"> & { className: string }) {
   return (
-    <Avatar
-      aria-hidden="true"
-      className={cn(
-        "relative grid shrink-0 place-items-center overflow-hidden rounded-full",
-        className,
-      )}
-    >
-      {image && (
-        <AvatarImage
-          src={image}
-          alt=""
-          className="absolute inset-0 size-full object-cover"
-        />
-      )}
-      <AvatarFallback className="contents">
-        {/* See-through, because the solid gray disappears on the rail's. */}
-        <PersonAvatar
-          name={name}
-          hue={hue}
-          size={28}
-          className={cn("size-full", !hue && "bg-foreground/8 text-foreground")}
-        />
-      </AvatarFallback>
-    </Avatar>
+    <PersonAvatar
+      {...person}
+      hue={hue}
+      size={28}
+      className={cn(!hue && "bg-foreground/8 text-foreground", className)}
+    />
   )
 }
 
@@ -116,6 +98,7 @@ function AccountMenuTrigger({
   name,
   email,
   image,
+  face,
   hue,
   variant = "avatar",
   label = "Account",
@@ -135,6 +118,7 @@ function AccountMenuTrigger({
       <Face
         name={name}
         image={image}
+        face={face}
         hue={hue}
         className={row ? "size-7" : "size-7.5"}
       />
@@ -176,6 +160,7 @@ function AccountMenuHeader({
   name,
   email,
   image,
+  face,
   hue,
   className,
   ...props
@@ -186,7 +171,13 @@ function AccountMenuHeader({
       className={cn("flex min-w-0 items-center gap-2.5 px-2 py-1.5", className)}
       {...props}
     >
-      <Face name={name} image={image} hue={hue} className="size-8" />
+      <Face
+        name={name}
+        image={image}
+        face={face}
+        hue={hue}
+        className="size-8"
+      />
       <Identity name={name} email={email} />
     </div>
   )

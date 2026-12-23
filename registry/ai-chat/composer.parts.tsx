@@ -5,7 +5,9 @@ import { cn } from "cn"
 import type * as React from "react"
 
 import { Kbd } from "@/components/ui/kbd"
+import { useKitText } from "@/components/ui/kit-text"
 
+import { composerText } from "./composer.text"
 import { IconAction } from "./icon-action"
 
 const oneLineTip = "max-w-none px-2 py-1 font-medium whitespace-nowrap"
@@ -26,11 +28,12 @@ const sheetGrabber =
 type CornerProps = { onCollapse?: () => void; hint: string }
 
 function ComposerCorner({ onCollapse, hint }: CornerProps) {
+  const words = useKitText(composerText)
   return (
     <>
       {onCollapse && (
         <IconAction
-          label="Collapse"
+          label={words.collapse}
           icon={IconChevronDown}
           aria-expanded="true"
           onClick={onCollapse}
@@ -98,6 +101,7 @@ function ActionGroup({ covered, className, children }: ActionGroupProps) {
 }
 
 function DropOverlay() {
+  const words = useKitText(composerText)
   return (
     <div
       aria-hidden="true"
@@ -105,7 +109,7 @@ function DropOverlay() {
       className="pointer-events-none absolute inset-0 z-15 flex items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-ring bg-background/90 text-sm font-medium text-foreground"
     >
       <IconUpload aria-hidden="true" stroke={1.75} className="size-5" />
-      Drop to attach
+      {words.drop}
     </div>
   )
 }

@@ -9,14 +9,15 @@ import {
 import { cn } from "cn"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
 import { toast } from "@/components/ui/toast"
 
 import { Spinner } from "./activity-motion"
-import { formatCount } from "./chat-format"
 import { useRetryFocus } from "./chat-hooks"
 import { Duration } from "./chat-time"
 import { useComposer } from "./composer"
 import { keepEditorFocus } from "./composer.hooks"
+import { composerAttachmentsText } from "./composer-attachments.text"
 import { fileKind, fileKindIcon } from "./file-kind"
 
 type ComposerAttachment = {
@@ -59,10 +60,11 @@ function RemoveButton({
   onRemove,
   className,
 }: Required<Omit<ItemProps, "onOpen">> & { className: string }) {
+  const words = useKitText(composerAttachmentsText)
   return (
     <button
       type="button"
-      aria-label={`Remove ${item.name}`}
+      aria-label={words.remove(item.name)}
       data-slot="composer-attachment-remove"
       onMouseDown={keepEditorFocus}
       onClick={() => onRemove(item.id)}
@@ -74,6 +76,7 @@ function RemoveButton({
 }
 
 function MediaTile({ item, onRemove, onOpen }: ItemProps) {
+  const words = useKitText(composerAttachmentsText)
   return (
     <div
       data-slot="composer-attachment"
@@ -83,7 +86,7 @@ function MediaTile({ item, onRemove, onOpen }: ItemProps) {
     >
       <button
         type="button"
-        aria-label={`Open ${item.name}`}
+        aria-label={words.open(item.name)}
         onClick={() => onOpen?.(item.id)}
         className={cn("absolute inset-0 cursor-zoom-in rounded-lg", focusRing)}
       >
@@ -110,7 +113,7 @@ function MediaTile({ item, onRemove, onOpen }: ItemProps) {
           className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-background/90 py-0.5 text-xs text-foreground"
         >
           <Spinner className="size-3 text-muted-foreground" />
-          Sending
+          {words.sending}
           <span className="sr-only"> {item.name}</span>
         </span>
       )}
@@ -126,6 +129,7 @@ function MediaTile({ item, onRemove, onOpen }: ItemProps) {
 }
 
 function FilePill({ item, onRemove }: Omit<ItemProps, "onOpen">) {
+  const words = useKitText(composerAttachmentsText)
   const Glyph = fileKindIcon(fileKind({ name: item.name }))
   return (
     <span
@@ -147,7 +151,7 @@ function FilePill({ item, onRemove }: Omit<ItemProps, "onOpen">) {
       <span className="truncate">{item.name}</span>
       {item.uploading && (
         <span role="status" className="sr-only">
-          Sending {item.name}
+          {words.sending} {item.name}
         </span>
       )}
       {onRemove && (
@@ -177,13 +181,13 @@ function withUniqueNames(items: ComposerAttachment[]) {
 
 /* Inside the Composer, its live region says which attachment is ready and which one left. */
 function useAttachmentNews(items: ComposerAttachment[]) {
+  const words = useKitText(composerAttachmentsText)
   const composer = useComposer()
   const uploading = React.useRef(new Set<string>())
   const announce = React.useEffectEvent((done: ComposerAttachment[]) => {
     const [only] = done
-    if (only && done.length === 1) composer?.announce(`${only.name} attached`)
-    else if (done.length > 1)
-      composer?.announce(`${done.length} attachments ready`)
+    if (only && done.length === 1) composer?.announce(words.attached(only.name))
+    else if (done.length > 1) composer?.announce(words.ready(done.length))
   })
   React.useEffect(() => {
     const done = items.filter(
@@ -195,7 +199,7 @@ function useAttachmentNews(items: ComposerAttachment[]) {
     announce(done)
   }, [items])
   return (item: ComposerAttachment) =>
-    composer?.announce(`${item.name} removed`)
+    composer?.announce(words.removed(item.name))
 }
 
 /* With undo, the toast announces the removal; without it, the Composer's live region does. */
@@ -207,6 +211,7 @@ function useRemove(
     onRestore,
   }: Pick<ComposerAttachmentsProps, "onRemove" | "onRestore">,
 ) {
+  const words = useKitText(composerAttachmentsText)
   const removed = useAttachmentNews(shown)
   if (!onRemove) return undefined
   return (id: string) => {
@@ -215,8 +220,8 @@ function useRemove(
     onRemove(id)
     if (!item || !name) return
     if (!onRestore) return removed({ ...item, name })
-    toast(`${name} removed`, {
-      action: { label: "Undo", onAction: () => onRestore(item) },
+    toast(words.removed(name), {
+      action: { label: words.undo, onAction: () => onRestore(item) },
     })
   }
 }
@@ -318,11 +323,12 @@ type AttachmentCountProps = Omit<React.ComponentProps<"span">, "children"> & {
 
 /* In the compact composer, a counter replaces the thumbnails, with everything told to the screen reader. */
 function AttachmentCount({ items, className, ...props }: AttachmentCountProps) {
+  const words = useKitText(composerAttachmentsText)
   const uploading = items.filter((item) => item.uploading).length
   if (items.length === 0) return null
   const spoken = [
-    formatCount(items.length, "attachment", "attachments"),
-    uploading > 0 && `${uploading} sending`,
+    words.count(items.length),
+    uploading > 0 && words.countSending(uploading),
   ]
     .filter(Boolean)
     .join(", ")
@@ -348,4 +354,4 @@ export type {
   ComposerAttachment,
   ComposerAttachmentsProps,
 }
-export { AttachmentCount, ComposerAttachments }
+export { AttachmentCount, ComposerAttachments, composerAttachmentsText }

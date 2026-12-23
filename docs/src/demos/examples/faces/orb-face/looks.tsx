@@ -32,7 +32,7 @@ export default function OrbFaceLooks() {
       <ul aria-label="Other agents" className="grid gap-1 border-t pt-4">
         {recent.map((agent) => (
           <li key={agent.name} className="flex h-8 items-center gap-2">
-            <OrbFace recipe={{ ...agent.recipe, look: "tile" }} size={20} />
+            <OrbFace recipe={{ ...agent.recipe, look: "square" }} size={20} />
             {agent.name}
           </li>
         ))}

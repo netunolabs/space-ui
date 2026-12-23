@@ -61,6 +61,11 @@ export const guide: Guide = {
               description:
                 "No tile and square corners, for the 3D patterns. The ink and the second tone are the same as soft.",
             },
+            {
+              name: "square",
+              description:
+                "No tile, for the orbs and the planets, which fill a square with rounded corners themselves.",
+            },
           ],
         },
         {

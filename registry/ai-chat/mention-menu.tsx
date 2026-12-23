@@ -22,12 +22,14 @@ import {
 import { cn } from "cn"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import { Spinner } from "./activity-motion"
 import { AgentAvatar, type AgentHue } from "./agent-avatar"
 import { useAnnouncer } from "./announcer"
-import { formatCount } from "./chat-format"
 import { textLink } from "./chat-prose"
 import { IconBox } from "./icon-box"
+import { mentionMenuText } from "./mention-menu.text"
 import { PersonAvatar } from "./person-avatar"
 import { StatusDot, type StatusTone } from "./status-dot"
 
@@ -172,16 +174,18 @@ type EmptyLineProps = {
 }
 
 function ErrorText() {
+  const words = useKitText(mentionMenuText)
   return (
     <>
       <IconBox icon={IconAlertCircle} tone="inherit" />
-      The search failed.
+      {words.failed}
     </>
   )
 }
 
 /* "Try again" is an option of the list: focus stays in the field, and Enter or Tab triggers it. */
 function RetryLine({ onRetry }: { onRetry: () => void }) {
+  const words = useKitText(mentionMenuText)
   return (
     <TriggerMenuGroup
       className={cn(stateClass, "px-2 py-1.5 text-status-danger-text")}
@@ -191,7 +195,7 @@ function RetryLine({ onRetry }: { onRetry: () => void }) {
       </TriggerMenuGroupLabel>
       <TriggerMenuItem
         value={RETRY}
-        label="Try again"
+        label={words.retry}
         onSelect={(_, details) => {
           details.preventDefault()
           onRetry()
@@ -201,20 +205,21 @@ function RetryLine({ onRetry }: { onRetry: () => void }) {
           "ml-1 cursor-default font-medium data-highlighted:decoration-current",
         )}
       >
-        Try again
+        {words.retry}
       </TriggerMenuItem>
     </TriggerMenuGroup>
   )
 }
 
 function EmptyLine({ state, status, hint }: EmptyLineProps) {
+  const words = useKitText(mentionMenuText)
   if (state.loading)
     return (
       <p className={stateClass}>
         <IconBox tone="inherit">
           <Spinner />
         </IconBox>
-        Searching…
+        {words.searching}
       </p>
     )
   if (status === "error")
@@ -226,19 +231,16 @@ function EmptyLine({ state, status, hint }: EmptyLineProps) {
   if (!state.empty) return null
   return (
     <p className={stateClass}>
-      {state.query ? `Nothing found for “${state.query}”` : hint}
+      {state.query ? words.nothing(state.query) : hint}
     </p>
   )
 }
 
 /* The empty state is already a polite region; with the error, the list only has the retry, which is not a result. */
-function spoken(retryable: boolean) {
+function spoken(words: typeof mentionMenuText.defaults, retryable: boolean) {
   return (state: TriggerMenuStatusState) => {
-    if (state.status === "error")
-      return retryable ? "The search failed. Enter tries again." : ""
-    return state.count > 0
-      ? `${formatCount(state.count, "result", "results")}. Use the arrow keys and Enter to choose.`
-      : ""
+    if (state.status === "error") return retryable ? words.retryHint : ""
+    return state.count > 0 ? words.results(state.count) : ""
   }
 }
 
@@ -255,8 +257,9 @@ function ListBody({
   status: MentionSearchStatus
   onRetry?: () => void
 }) {
+  const words = useKitText(mentionMenuText)
   if (trigger === "/")
-    return <Group label="Commands" items={commands} prefix="/" />
+    return <Group label={words.commands} items={commands} prefix="/" />
   if (status === "error")
     return onRetry ? <RetryLine onRetry={onRetry} /> : null
   return groups.map((group) => (
@@ -270,7 +273,7 @@ function MentionMenu({
   groups = NO_GROUPS,
   commands = NO_ITEMS,
   status = "idle",
-  hint = "Type to search campaigns, posts, files, agents and people",
+  hint,
   onQueryChange,
   onSelect,
   onRetry,
@@ -279,6 +282,7 @@ function MentionMenu({
   className,
   children,
 }: MentionMenuProps) {
+  const words = useKitText(mentionMenuText)
   const { announce, region } = useAnnouncer()
   const [controller] = React.useState(createTriggerMenuController)
   /* The `status` belongs to the @ search: the / commands are local and don't inherit the error or the wait. */
@@ -310,7 +314,7 @@ function MentionMenu({
         const pool = command ? commands : groups.flatMap((group) => group.items)
         const item = pool.find((entry) => entry.value === value)
         if (!item) return
-        announce(`Inserted: ${command ? "/" : ""}${item.label}`)
+        announce(words.inserted(`${command ? "/" : ""}${item.label}`))
         onSelect?.(item, details)
       }}
     >
@@ -329,13 +333,19 @@ function MentionMenu({
         )}
       >
         <TriggerMenuStatus className="sr-only">
-          {spoken(!!retry)}
+          {spoken(words, !!retry)}
         </TriggerMenuStatus>
         <TriggerMenuEmpty>
-          {(state) => <EmptyLine state={state} status={search} hint={hint} />}
+          {(state) => (
+            <EmptyLine
+              state={state}
+              status={search}
+              hint={hint ?? words.hint}
+            />
+          )}
         </TriggerMenuEmpty>
         <TriggerMenuList
-          aria-label="Suggestions"
+          aria-label={words.list}
           tabIndex={0}
           onMouseDown={(event) => event.preventDefault()}
           className="max-h-60 scroll-py-1 overflow-y-auto p-1 transition-opacity empty:hidden aria-busy:opacity-60 reduced-motion:transition-none"
@@ -358,4 +368,4 @@ function MentionMenu({
 const MentionMenuInput = TriggerMenuInput
 
 export type { MentionGroup, MentionItem, MentionMenuProps, MentionSearchStatus }
-export { MentionMenu, MentionMenuInput }
+export { MentionMenu, MentionMenuInput, mentionMenuText }

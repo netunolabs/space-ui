@@ -3,22 +3,19 @@
 import { cn } from "cn"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import { useMotionPause } from "./activity-motion"
 import {
   type DateInput,
   formatClock,
-  formatDay,
-  formatDayTime,
-  formatDuration,
-  formatFullDate,
-  formatRelative,
-  formatTime,
   isDateOnly,
   isoDuration,
   isValidDate,
   toDate,
 } from "./chat-format"
 import { useHydrated } from "./chat-hooks"
+import { chatTimeText } from "./chat-time.text"
 
 /* The clock for whoever shows running time; when off, it schedules nothing. */
 function useNow(intervalMs: number, enabled = true) {
@@ -45,12 +42,6 @@ type ChatTimeProps = Omit<
   timeZone?: string
 }
 
-const formats = {
-  time: formatTime,
-  day: formatDay,
-  "day-time": formatDayTime,
-} as const
-
 /* An invalid date doesn't break the list: the time disappears. Relative without `now` only shows on the client. */
 function ChatTime({
   date,
@@ -60,6 +51,7 @@ function ChatTime({
   className,
   ...props
 }: ChatTimeProps) {
+  const formats = useKitText(chatTimeText)
   const ticking = format === "relative" && now === undefined
   const hydrated = useHydrated()
   const live = useNow(60_000, ticking)
@@ -67,13 +59,13 @@ function ChatTime({
   const options = { timeZone }
   const text =
     format === "relative"
-      ? formatRelative(date, now ?? live, options)
-      : formats[format](date, options)
+      ? formats.relative(date, now ?? live, options)
+      : formats[format === "day-time" ? "dayTime" : format](date, options)
   return (
     <time
       data-slot="chat-time"
       dateTime={isDateOnly(date) ? date : toDate(date).toISOString()}
-      title={formatFullDate(date, options)}
+      title={formats.fullDate(date, options)}
       className={cn(
         "text-xs whitespace-nowrap text-faint-foreground tabular-nums",
         className,
@@ -104,6 +96,7 @@ function Duration({
   className,
   ...props
 }: DurationProps) {
+  const { duration } = useKitText(chatTimeText)
   if (!Number.isFinite(seconds) || seconds < min) return null
   return (
     <time
@@ -113,11 +106,9 @@ function Duration({
       {...props}
     >
       <span aria-hidden="true">
-        {format === "clock" ? formatClock(seconds) : formatDuration(seconds)}
+        {format === "clock" ? formatClock(seconds) : duration(seconds)}
       </span>
-      <span className="sr-only">
-        {formatDuration(seconds, { style: "long" })}
-      </span>
+      <span className="sr-only">{duration(seconds, { style: "long" })}</span>
     </time>
   )
 }
@@ -146,4 +137,4 @@ function ElapsedTime({ startedAt, now, ...props }: ElapsedTimeProps) {
 }
 
 export type { ChatTimeFormat, ChatTimeProps, DurationProps, ElapsedTimeProps }
-export { ChatTime, Duration, ElapsedTime, useNow }
+export { ChatTime, chatTimeText, Duration, ElapsedTime, useNow }

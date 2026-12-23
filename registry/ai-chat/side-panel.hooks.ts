@@ -1,6 +1,21 @@
 "use client"
 
+import type { ResizableSize } from "@ui-sdk/react/resizable"
 import * as React from "react"
+
+import { useMediaQuery } from "./chat-hooks"
+
+function percentOf(size: ResizableSize, width: number) {
+  if (typeof size === "number" || size.endsWith("%"))
+    return Number.parseFloat(`${size}`)
+  const pixels = Number.parseFloat(size) * (size.endsWith("rem") ? 16 : 1)
+  return width > 0 ? (pixels / width) * 100 : 0
+}
+
+function useDrawerMode(presentation: "auto" | "inline" | "drawer") {
+  const compact = useMediaQuery("(max-width: 767px)")
+  return presentation === "drawer" || (presentation === "auto" && compact)
+}
 
 function useWidth(ref: React.RefObject<HTMLElement | null>) {
   const [width, setWidth] = React.useState(0)
@@ -71,4 +86,4 @@ function useFocusReturn(
   return { remember, returnTarget, returnFocus }
 }
 
-export { useFocusReturn, useInMotion, useWidth }
+export { percentOf, useDrawerMode, useFocusReturn, useInMotion, useWidth }

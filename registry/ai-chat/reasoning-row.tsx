@@ -8,7 +8,7 @@ import type { DateInput } from "./chat-format"
 import { ChatProse } from "./chat-prose"
 import { DetailBox } from "./detail-box"
 import {
-  STATUS_WORDS,
+  useStatusWord,
   WorkRowHeader,
   WorkRowIcon,
   WorkRowNested,
@@ -19,7 +19,7 @@ import {
 import {
   hasContent,
   SpentVerb,
-  spentTitle,
+  useSpentTitle,
   useWorkOpen,
   WorkMeta,
   type WorkOpenProps,
@@ -66,6 +66,8 @@ function ReasoningRow({
     onOpenChange,
   })
   const spent = { verb: VERB, running, duration }
+  const title = useSpentTitle(spent)
+  const word = useStatusWord(status)
   return (
     <WorkRowRoot
       status={status}
@@ -76,9 +78,7 @@ function ReasoningRow({
     >
       <WorkRowHeader>
         {icon && <WorkRowIcon icon={icon} />}
-        <WorkRowTitle
-          title={workTitle([spentTitle(spent)], STATUS_WORDS[status])}
-        >
+        <WorkRowTitle title={workTitle([title], word)}>
           <SpentVerb {...spent} />
         </WorkRowTitle>
         <WorkMeta status={status} startedAt={startedAt} now={now} />

@@ -23,6 +23,7 @@ import { cn } from "cn"
 import * as React from "react"
 
 import { buttonVariants } from "./button"
+import { defineText, useKitText } from "./kit-text"
 
 /* ui-sdk only gives `--toast-*` and the `data-*` states: these classes make the stack.
    `--away` is the sign of the way from the edge to the middle. */
@@ -164,6 +165,8 @@ function useToastShortcut(
   }
 }
 
+const toastText = defineText({ region: "Notifications", close: "Close" })
+
 type ToasterProps = Omit<ToastRegionProps, "children">
 
 function Toaster({
@@ -172,13 +175,14 @@ function Toaster({
   shortcut,
   ...props
 }: ToasterProps) {
+  const words = useKitText(toastText)
   const shared = useToastShortcut(toaster, shortcut)
   return (
     <ToastRegion
       toaster={toaster}
       shortcut={shared.shortcut}
       {...shared.claim}
-      aria-label="Notifications"
+      aria-label={words.region}
       className={
         typeof className === "function"
           ? (state) => cn(region, className(state))
@@ -232,7 +236,7 @@ function Toaster({
           </div>
           {data.dismissible !== false && (
             <ToastClose
-              aria-label="Close"
+              aria-label={words.close}
               className="-mt-1 -mr-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring [&_svg]:size-3.5"
             >
               <IconX aria-hidden="true" />
@@ -244,4 +248,11 @@ function Toaster({
   )
 }
 
-export { createToaster, Toaster, type ToasterProps, toast, useToastShortcut }
+export {
+  createToaster,
+  Toaster,
+  type ToasterProps,
+  toast,
+  toastText,
+  useToastShortcut,
+}

@@ -79,7 +79,7 @@ export const liveDemos: LiveDemo[] = [
     slug: "faces",
     kit: "faces",
     title: "Faces for a team",
-    hint: "Pick an agent and build its face, in eight patterns and eight states.",
+    hint: "Pick an agent and build its face, in nine patterns and eight states.",
     painting: "natural-arch",
     load: products.agentFaces,
   },

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reaction-bar",
+  "title": "Reaction Bar",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/chat-format",
+    "@space-ui/kit-text",
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ai-chat/reaction-bar.text.ts",
+      "content": "import { defineText } from \"@/components/ui/kit-text\"\n\nimport { formatCount } from \"./chat-format\"\n\nconst reactionBarText = defineText({\n  label: \"Reactions\",\n  /* The name of each button; `aria-pressed` tells whether the person's own is in it. */\n  reaction: (emoji: string, count: number) =>\n    `${emoji}, ${formatCount(count, \"reaction\", \"reactions\")}`,\n})\n\nexport { reactionBarText }\n",
+      "type": "registry:lib",
+      "target": "@ui/ai-chat/reaction-bar.text.ts"
+    },
+    {
+      "path": "registry/ai-chat/reaction-bar.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport { useKitText } from \"@/components/ui/kit-text\"\n\nimport { formatNumber } from \"./chat-format\"\nimport { reactionBarText } from \"./reaction-bar.text\"\n\ntype Reaction = {\n  emoji: string\n  count: number\n  /** The person is one of those who reacted. */\n  mine?: boolean\n}\n\ntype ReactionBarProps = Omit<React.ComponentProps<\"div\">, \"onToggle\"> & {\n  items: readonly Reaction[]\n  /** A click adds the person's own reaction or takes it back; the app changes the count. */\n  onToggle: (emoji: string) => void\n  /** After the reactions, such as the button of an `EmojiPicker`. */\n  children?: React.ReactNode\n}\n\nfunction ReactionBar({\n  items,\n  onToggle,\n  className,\n  children,\n  ...props\n}: ReactionBarProps) {\n  const words = useKitText(reactionBarText)\n  return (\n    // biome-ignore lint/a11y/useSemanticElements: a fieldset draws its own box and can't be a flex row in every browser\n    <div\n      role=\"group\"\n      aria-label={words.label}\n      data-slot=\"reaction-bar\"\n      data-clipboard-ignore=\"\"\n      className={cn(\n        \"mt-1.5 flex flex-wrap items-center gap-1 text-xs tabular-nums\",\n        className,\n      )}\n      {...props}\n    >\n      {items.map(({ emoji, count, mine = false }) => (\n        <button\n          key={emoji}\n          type=\"button\"\n          aria-pressed={mine}\n          aria-label={words.reaction(emoji, count)}\n          onClick={() => onToggle(emoji)}\n          className=\"inline-flex h-6 cursor-pointer items-center gap-1 rounded-full border bg-background px-2 text-muted-foreground transition-colors outline-none hover:bg-state-active focus-visible:ring-2 focus-visible:ring-ring aria-pressed:border-input aria-pressed:bg-state-active aria-pressed:text-foreground reduced-motion:transition-none\"\n        >\n          <span>{emoji}</span>\n          {formatNumber(count)}\n        </button>\n      ))}\n      {children}\n    </div>\n  )\n}\n\nexport type { Reaction, ReactionBarProps }\nexport { ReactionBar, reactionBarText }\n",
+      "type": "registry:ui",
+      "target": "@ui/ai-chat/reaction-bar.tsx"
+    }
+  ],
+  "categories": [
+    "ai-chat"
+  ],
+  "type": "registry:ui"
+}

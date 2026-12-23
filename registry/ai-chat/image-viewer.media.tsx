@@ -19,9 +19,13 @@ import {
 import { cn } from "cn"
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import { Spinner } from "./activity-motion"
-import { formatClock, formatDuration } from "./chat-format"
+import { formatClock } from "./chat-format"
+import { chatTimeText } from "./chat-time.text"
 import { useImageLoad } from "./image-viewer.state"
+import { imageViewerText } from "./image-viewer.text"
 
 type MediaItem = {
   /** Together with the index, identifies the item in lists; without it, `src` is used. */
@@ -51,22 +55,24 @@ const tile =
   "grid size-40 place-items-center gap-2 rounded-xl bg-media-control text-sm text-white/70 [grid-area:1/1]"
 
 function LoadingTile() {
+  const words = useKitText(imageViewerText)
   return (
-    <div role="img" aria-label="Loading image" className={tile}>
+    <div role="img" aria-label={words.loading} className={tile}>
       <Spinner className="size-5" />
     </div>
   )
 }
 
 function UnavailableTile() {
+  const words = useKitText(imageViewerText)
   return (
     <div
       role="img"
-      aria-label="Image unavailable"
+      aria-label={words.unavailable}
       className={cn(tile, "w-auto grid-flow-col px-6")}
     >
       <IconPhotoOff aria-hidden="true" stroke={1.75} className="size-5" />
-      Image unavailable
+      {words.unavailable}
     </div>
   )
 }
@@ -145,8 +151,27 @@ const fullscreen = (node: AppleVideo | null) => {
   }
 }
 
+function MuteButton({
+  muted,
+  onChange,
+}: {
+  muted: boolean
+  onChange: (muted: boolean) => void
+}) {
+  const words = useKitText(imageViewerText)
+  return (
+    <BarButton
+      label={muted ? words.unmute : words.mute}
+      icon={muted ? IconVolumeOff : IconVolume}
+      onClick={() => onChange(!muted)}
+    />
+  )
+}
+
 /* The frame follows the given ratio inside the stage (a size container); without dimensions, 16:9 with no cropping. */
 function ViewerVideo({ item }: { item: MediaItem }) {
+  const words = useKitText(imageViewerText)
+  const { duration: spokenTime } = useKitText(chatTimeText)
   const video = React.useRef<HTMLVideoElement>(null)
   const [muted, setMuted] = React.useState(false)
   const [state, setState] = React.useState<Playback>({
@@ -207,7 +232,7 @@ function ViewerVideo({ item }: { item: MediaItem }) {
       )}
       <div className="absolute inset-x-0 bottom-0 flex h-8 items-center gap-2.5 bg-media-control px-2.5 text-xs text-white">
         <BarButton
-          label={state.playing ? "Pause video" : "Play video"}
+          label={state.playing ? words.pause : words.play}
           icon={state.playing ? IconPlayerPauseFilled : IconPlayerPlayFilled}
           onClick={toggle}
         />
@@ -217,7 +242,7 @@ function ViewerVideo({ item }: { item: MediaItem }) {
         <Slider
           value={state.time}
           max={Math.max(state.length, 1)}
-          format={(seconds) => formatDuration(seconds, { style: "long" })}
+          format={(seconds) => spokenTime(seconds, { style: "long" })}
           onValueChange={(time) => seek(Number(time))}
           className="min-w-0 flex-1"
         >
@@ -225,19 +250,15 @@ function ViewerVideo({ item }: { item: MediaItem }) {
             <SliderTrack className="relative h-0.75 w-full rounded-full bg-current/30">
               <SliderIndicator className="h-full rounded-full bg-current" />
               <SliderThumb
-                aria-label="Video position"
+                aria-label={words.position}
                 className="top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-current has-focus-visible:ring-2 has-focus-visible:ring-ring"
               />
             </SliderTrack>
           </SliderControl>
         </Slider>
+        <MuteButton muted={muted} onChange={setMuted} />
         <BarButton
-          label={muted ? "Unmute" : "Mute"}
-          icon={muted ? IconVolumeOff : IconVolume}
-          onClick={() => setMuted(!muted)}
-        />
-        <BarButton
-          label="Full screen"
+          label={words.fullScreen}
           icon={IconMaximize}
           onClick={() => fullscreen(video.current)}
         />

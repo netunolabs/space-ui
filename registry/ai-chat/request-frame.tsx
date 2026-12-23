@@ -15,6 +15,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button, type ButtonProps } from "@/components/ui/button"
+import { useKitText } from "@/components/ui/kit-text"
 import {
   SegmentedControl,
   SegmentedControlIndicator,
@@ -27,6 +28,7 @@ import { ChatCardFooter } from "./chat-card"
 import { useChange } from "./chat-hooks"
 import { IconBox } from "./icon-box"
 import { RequestBanner, type RequestBannerProps } from "./request-banner"
+import { requestFrameText } from "./request-frame.text"
 
 /* Reads the text when it changes; what is there on mount, such as a request from the history, stays silent. */
 function useLiveText(text: string | undefined, slot = "request-live") {
@@ -188,6 +190,7 @@ function useConfirmedAction(
   confirmation: RequestConfirmation | undefined,
   action: () => void,
 ) {
+  const words = useKitText(requestFrameText)
   const [open, setOpen] = React.useState(false)
   const run = () => (confirmation ? setOpen(true) : action())
   const dialog = confirmation && (
@@ -209,7 +212,7 @@ function useConfirmedAction(
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>
-            {confirmation.cancelLabel ?? "Back"}
+            {confirmation.cancelLabel ?? words.back}
           </AlertDialogCancel>
           <AlertDialogAction>{confirmation.confirmLabel}</AlertDialogAction>
         </AlertDialogFooter>
@@ -385,6 +388,7 @@ export {
   RequestNote,
   RequestResolution,
   RequestTitle,
+  requestFrameText,
   useConfirmedAction,
   useLiveText,
 }

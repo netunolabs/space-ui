@@ -2,11 +2,16 @@
 
 import * as React from "react"
 
+import { useKitText } from "@/components/ui/kit-text"
+
 import { ChatCardFooter } from "./chat-card"
 import type { DateInput } from "./chat-format"
 import { ChatTime } from "./chat-time"
 import { PersonAvatar } from "./person-avatar"
 import { RequestButton } from "./request-frame"
+import { requestFrameText } from "./request-frame.text"
+
+type Words = typeof requestFrameText.defaults
 
 type RequestWaiting = {
   /** Who will approve, as the initials in the header. */
@@ -29,14 +34,14 @@ type RequestWaitingProps = {
 const shortNameOf = (waiting?: RequestWaiting) =>
   waiting?.shortName?.trim() || waiting?.name.trim().split(/\s+/)[0]
 
-function waitingHead(waiting?: RequestWaiting) {
-  if (!waiting) return { label: "Waiting for approval" }
+function waitingHead(waiting: RequestWaiting | undefined, words: Words) {
+  if (!waiting) return { label: words.waiting }
   const who = shortNameOf(waiting)
   return {
-    label: who ? `Waiting for ${who}` : "Waiting for approval",
+    label: who ? words.waitingFor(who) : words.waiting,
     meta: (
       <>
-        sent{" "}
+        {words.sent}{" "}
         <ChatTime
           date={waiting.sentAt}
           format="relative"
@@ -54,10 +59,10 @@ function waitingHead(waiting?: RequestWaiting) {
 function reminderAnnouncement(
   waiting: RequestWaiting | undefined,
   reminded: boolean | undefined,
+  words: Words,
 ) {
   if (!reminded) return undefined
-  const who = shortNameOf(waiting)
-  return who ? `Reminder sent to ${who}.` : "Reminder sent."
+  return words.remindedNews(shortNameOf(waiting))
 }
 
 type WaitingActionsProps = {
@@ -73,13 +78,14 @@ function WaitingActions({
   onCancelRequest,
   ref,
 }: WaitingActionsProps) {
+  const words = useKitText(requestFrameText)
   return (
     <ChatCardFooter ref={ref} variant="inline">
       <RequestButton look="ghost" disabled={reminded} onClick={onRemind}>
-        {reminded ? "Reminder sent" : "Remind"}
+        {reminded ? words.reminded : words.remind}
       </RequestButton>
       <RequestButton look="ghost" onClick={onCancelRequest}>
-        Cancel request
+        {words.cancel}
       </RequestButton>
     </ChatCardFooter>
   )

@@ -1,3 +1,5 @@
+"use client"
+
 import {
   type Icon,
   IconAlertTriangle,
@@ -11,8 +13,12 @@ import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import type * as React from "react"
 
-import { type DateInput, formatDayTime } from "./chat-format"
+import { useKitText } from "@/components/ui/kit-text"
+
+import type { DateInput } from "./chat-format"
+import { chatTimeText } from "./chat-time.text"
 import { StatusDot, type StatusTone } from "./status-dot"
+import { statusLabelText } from "./status-label.text"
 
 type PublishStatus =
   | "draft"
@@ -29,24 +35,20 @@ type PublishStatus =
 /* `dot` is the 6px dot; `pulse`, the dot that pulses while something is live. */
 type StatusMark = Icon | "dot" | "pulse" | null
 
-const presets: Record<
-  PublishStatus,
-  { tone: StatusTone; mark: StatusMark; text: string }
-> = {
-  draft: { tone: "neutral", mark: "dot", text: "Draft" },
-  queued: { tone: "neutral", mark: IconClock, text: "Queued" },
+const presets: Record<PublishStatus, { tone: StatusTone; mark: StatusMark }> = {
+  draft: { tone: "neutral", mark: "dot" },
+  queued: { tone: "neutral", mark: IconClock },
   "pending-approval": {
     tone: "warning",
     mark: IconClock,
-    text: "Waiting for approval",
   },
-  approved: { tone: "success", mark: IconCheck, text: "Approved" },
-  scheduled: { tone: "info", mark: IconCalendarTime, text: "Scheduled" },
-  published: { tone: "success", mark: IconCheck, text: "Published" },
-  live: { tone: "success", mark: "pulse", text: "Running" },
-  paused: { tone: "neutral", mark: IconPlayerPause, text: "Paused" },
-  failed: { tone: "danger", mark: IconAlertTriangle, text: "Failed" },
-  "needs-you": { tone: "warning", mark: "dot", text: "Needs you" },
+  approved: { tone: "success", mark: IconCheck },
+  scheduled: { tone: "info", mark: IconCalendarTime },
+  published: { tone: "success", mark: IconCheck },
+  live: { tone: "success", mark: "pulse" },
+  paused: { tone: "neutral", mark: IconPlayerPause },
+  failed: { tone: "danger", mark: IconAlertTriangle },
+  "needs-you": { tone: "warning", mark: "dot" },
 }
 
 /* The word is always there: color is never the only sign. */
@@ -78,14 +80,16 @@ type StatusLabelProps = React.ComponentProps<"span"> & {
   timeZone?: string
 }
 
-function presetText(
-  preset: { text: string } | undefined,
-  at: DateInput | undefined,
-  timeZone: string | undefined,
-) {
-  if (!preset || at === undefined) return preset?.text
-  const when = formatDayTime(at, { timeZone })
-  return when ? `${preset.text} · ${when}` : preset.text
+function usePresetText({
+  status,
+  at,
+  timeZone,
+}: Pick<StatusLabelProps, "status" | "at" | "timeZone">) {
+  const words = useKitText(statusLabelText)
+  const { dayTime } = useKitText(chatTimeText)
+  if (!status || at === undefined) return status && words[status]
+  const when = dayTime(at, { timeZone })
+  return when ? `${words[status]} · ${when}` : words[status]
 }
 
 function plainText(node: React.ReactNode): string | undefined {
@@ -118,10 +122,11 @@ function StatusLabel({
   title,
   ...props
 }: StatusLabelProps) {
+  const word = usePresetText({ status, at, timeZone })
   const preset = status ? presets[status] : undefined
   const resolvedTone = tone ?? preset?.tone ?? "neutral"
   const resolvedMark = mark === undefined ? (preset?.mark ?? null) : mark
-  const content = children ?? presetText(preset, at, timeZone)
+  const content = children ?? word
   return (
     <span
       data-slot="status-label"
@@ -138,4 +143,4 @@ function StatusLabel({
 }
 
 export type { PublishStatus, StatusLabelProps, StatusMark }
-export { StatusLabel }
+export { StatusLabel, statusLabelText }

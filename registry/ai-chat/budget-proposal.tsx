@@ -2,6 +2,9 @@
 
 import { IconUserShare } from "@tabler/icons-react"
 import * as React from "react"
+
+import { useKitText } from "@/components/ui/kit-text"
+
 import { useAnnouncer } from "./announcer"
 import {
   type BudgetEffect,
@@ -32,6 +35,7 @@ import {
   RequestTitle,
   useConfirmedAction,
 } from "./request-frame"
+import { requestFrameText } from "./request-frame.text"
 import {
   type RequestWaitingProps,
   reminderAnnouncement,
@@ -218,16 +222,19 @@ function useRefreshFocus() {
 
 const proposalLabel = "Budget proposal"
 
-function bannerHead(props: BudgetProposalProps) {
+type WaitingWords = typeof requestFrameText.defaults
+
+function bannerHead(props: BudgetProposalProps, words: WaitingWords) {
   const { status, stale, summary, waitingFor } = props
   if (status === "partial")
     return { label: proposalLabel, summary: "partly applied" }
-  if (status === "waiting") return { ...waitingHead(waitingFor), summary }
+  if (status === "waiting")
+    return { ...waitingHead(waitingFor, words), summary }
   if (stale) return { label: proposalLabel, summary: "outdated" }
   return { label: proposalLabel, summary }
 }
 
-function frameProps(props: BudgetProposalProps) {
+function frameProps(props: BudgetProposalProps, words: WaitingWords) {
   const { status = "proposed" } = props
   return {
     slot: "budget-proposal",
@@ -236,8 +243,8 @@ function frameProps(props: BudgetProposalProps) {
     resolution: props.resolution,
     announcement:
       props.announcement ||
-      reminderAnnouncement(props.waitingFor, props.reminded),
-    ...bannerHead(props),
+      reminderAnnouncement(props.waitingFor, props.reminded, words),
+    ...bannerHead(props, words),
     error:
       status === "partial"
         ? props.error || "Some changes did not go in."
@@ -255,6 +262,7 @@ function frameProps(props: BudgetProposalProps) {
 /* Move budget between campaigns: before, after, total and impact. Approving always says how many changes. */
 function BudgetProposal(props: BudgetProposalProps) {
   const { lines, status = "proposed" } = props
+  const waitingWords = useKitText(requestFrameText)
   const [values, setValues] = useControllableState({
     value: props.value,
     defaultValue: props.defaultValue ?? {},
@@ -287,7 +295,7 @@ function BudgetProposal(props: BudgetProposalProps) {
   }
 
   return (
-    <RequestFrame {...frameProps(props)}>
+    <RequestFrame {...frameProps(props, waitingWords)}>
       {props.stale ? (
         <StaleNote ref={staleRef} onRefresh={props.onRefresh}>
           {props.stale}

@@ -15,6 +15,10 @@ import type * as React from "react"
 
 import { partClass } from "@/lib/part-class"
 
+import { defineText, useKitText } from "./kit-text"
+
+const dialogText = defineText({ close: "Close" })
+
 /* No Portal: the content opens in the browser's top layer, so the panel is
    `fixed inset-0 m-auto h-fit` and needs no z-index. */
 
@@ -53,6 +57,7 @@ function DialogContent<Payload = unknown>({
   showBackdrop = true,
   ...props
 }: DialogContentProps<Payload>) {
+  const words = useKitText(dialogText)
   return (
     <>
       {showBackdrop && <DialogBackdrop />}
@@ -68,7 +73,7 @@ function DialogContent<Payload = unknown>({
             {typeof children === "function" ? children(state) : children}
             {showCloseButton && (
               <DialogClosePrimitive
-                aria-label="Close"
+                aria-label={words.close}
                 className="absolute top-4 right-4 inline-flex size-7 items-center justify-center rounded-md text-muted-foreground opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring [&_svg]:size-4"
               >
                 <IconX aria-hidden="true" />
@@ -138,4 +143,5 @@ export {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  dialogText,
 }

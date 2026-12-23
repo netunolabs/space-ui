@@ -21,8 +21,8 @@ import {
 import {
   hasContent,
   SpentVerb,
-  spentTitle,
   useKeepFocus,
+  useSpentTitle,
   useWorkOpen,
   type WorkOpenProps,
   type WorkRootAttrs,
@@ -171,6 +171,7 @@ function TurnSummary({
   const preload = usePreload(load)
   const focus = useFocusTarget(detail)
   const announcer = useDetailAnnouncer(detail, expandable && isOpen)
+  const title = useSpentTitle(spent)
   return (
     <WorkRowRoot
       status={status}
@@ -180,7 +181,7 @@ function TurnSummary({
       {...props}
     >
       <WorkRowHeader {...(lazy ? preload : {})}>
-        <WorkRowTitle title={spentTitle(spent)}>
+        <WorkRowTitle title={title}>
           <SpentVerb {...spent} />
         </WorkRowTitle>
         {running && <WorkRowDuration startedAt={startedAt} now={now} strong />}

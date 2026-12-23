@@ -1,10 +1,13 @@
+"use client"
+
+import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import type * as React from "react"
 
 import { type AgentHue, agentHueStyle } from "./agent-avatar"
 
-type PersonAvatarSize = 14 | 16 | 20 | 24 | 28
+type PersonAvatarSize = 14 | 16 | 20 | 24 | 28 | 32 | 40
 
 type PersonAvatarTone = "neutral" | "tint" | "brand"
 
@@ -18,6 +21,8 @@ const personAvatarVariants = cva(
         20: "size-5 text-[11px]",
         24: "size-6 text-[11px]",
         28: "size-7 text-xs",
+        32: "size-8 text-[13px]",
+        40: "size-10 text-base",
       },
       shape: {
         circle: "rounded-full",
@@ -40,6 +45,10 @@ const personAvatarVariants = cva(
 type PersonAvatarProps = Omit<React.ComponentProps<"span">, "children"> & {
   /** "Ana Ribeiro" becomes "AR"; a text of up to 2 letters stays as it is. */
   name: string
+  /** The photo's URL. The initials show while it loads and if it fails. */
+  image?: string
+  /** Drawn in place of the photo and the initials, such as a face of the same size. It fills the box and is clipped to it. */
+  face?: React.ReactNode
   size?: PersonAvatarSize
   /** How many letters: 1 gives only the first ("Ana Ribeiro" becomes "A"). */
   initials?: 1 | 2
@@ -62,9 +71,24 @@ function initialsOf(name: string, count: 1 | 2) {
   return letters.toLocaleUpperCase("en-US")
 }
 
+function Photo({ image, children }: { image: string; children: string }) {
+  return (
+    <Avatar className="absolute inset-0 grid place-items-center">
+      <AvatarImage
+        src={image}
+        alt=""
+        className="absolute inset-0 size-full object-cover"
+      />
+      <AvatarFallback className="contents">{children}</AvatarFallback>
+    </Avatar>
+  )
+}
+
 /* Decorative like the agent avatar: the person's name is always next to it. */
 function PersonAvatar({
   name,
+  image,
+  face,
   size = 16,
   initials = 2,
   shape = "circle",
@@ -74,6 +98,7 @@ function PersonAvatar({
   style,
   ...props
 }: PersonAvatarProps) {
+  const letters = initialsOf(name, initials)
   const resolved = tone ?? (hue ? "tint" : "neutral")
   const colored = resolved !== "neutral"
   return (
@@ -84,12 +109,24 @@ function PersonAvatar({
       aria-hidden="true"
       className={cn(
         personAvatarVariants({ size, shape, tone: resolved }),
+        (face || image) && "relative overflow-hidden",
         className,
       )}
       style={colored ? { ...agentHueStyle(hue ?? "uranus"), ...style } : style}
       {...props}
     >
-      {initialsOf(name, initials)}
+      {face ? (
+        <span
+          data-slot="person-avatar-face"
+          className="flex size-full overflow-hidden *:size-full!"
+        >
+          {face}
+        </span>
+      ) : image ? (
+        <Photo image={image}>{letters}</Photo>
+      ) : (
+        letters
+      )}
     </span>
   )
 }

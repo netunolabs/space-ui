@@ -8,6 +8,7 @@ import {
 import * as React from "react"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 
+import { OrbFace } from "@/components/ui/faces/orb-face"
 import { MenuItem, MenuSeparator } from "@/components/ui/menu"
 import { sampleImages } from "../.storybook/samples"
 import {
@@ -35,7 +36,7 @@ const many: Workspace[] = Array.from({ length: 30 }, (_, index) => ({
 type AccountProps = Partial<
   Pick<
     React.ComponentProps<typeof AccountMenuTrigger>,
-    "variant" | "name" | "email" | "image" | "hue"
+    "variant" | "name" | "email" | "image" | "face" | "hue"
   >
 > &
   Pick<React.ComponentProps<typeof AccountMenuContent>, "side" | "align"> & {
@@ -50,6 +51,7 @@ function Account({
   name = "Maya Chen",
   email = "maya@example.com",
   image,
+  face,
   hue,
   side,
   align,
@@ -65,10 +67,17 @@ function Account({
         name={name}
         email={email}
         image={image}
+        face={face}
         hue={hue}
       />
       <AccountMenuContent side={side} align={align}>
-        <AccountMenuHeader name={name} email={email} image={image} hue={hue} />
+        <AccountMenuHeader
+          name={name}
+          email={email}
+          image={image}
+          face={face}
+          hue={hue}
+        />
         <MenuSeparator />
         {list.length > 0 && (
           <AccountMenuWorkspaces
@@ -310,9 +319,7 @@ export const BrokenPhoto: Story = {
     await waitFor(() =>
       expect(face).toHaveAttribute("data-loading-status", "error"),
     )
-    await expect(
-      face?.querySelector("[data-slot=person-avatar]"),
-    ).toHaveTextContent("MC")
+    await expect(face).toHaveTextContent("MC")
   },
 }
 
@@ -399,5 +406,37 @@ export const ManyWorkspaces: Story = {
       expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight),
     )
     await expect(menu.getBoundingClientRect().top).toBeGreaterThanOrEqual(0)
+  },
+}
+
+export const WithFace: Story = {
+  name: "With a face",
+  render: () => (
+    <Rail>
+      <Account
+        face={
+          <OrbFace
+            recipe={{
+              v: 1,
+              style: "orbs",
+              look: "free",
+              color: "mars",
+              second: "saturn",
+              third: "nebula",
+              seed: 21,
+            }}
+            size={32}
+          />
+        }
+      />
+    </Rail>
+  ),
+  play: async ({ canvas }) => {
+    const trigger = canvas.getByRole("button", { name: "Account: Maya Chen" })
+    const face = trigger.querySelector("[data-slot=face]")
+    await expect(face?.getBoundingClientRect().width).toBe(30)
+    await userEvent.click(trigger)
+    const menu = await page().findByRole("menu")
+    await expect(menu.querySelector("[data-slot=face]")).toBeInTheDocument()
   },
 }

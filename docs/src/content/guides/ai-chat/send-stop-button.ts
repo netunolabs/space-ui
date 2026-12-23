@@ -102,6 +102,13 @@ export const guide: Guide = {
           ],
         },
         {
+          name: "options",
+          type: "boolean",
+          default: "true",
+          description:
+            "`false` takes out the chevron and its menu, for a conversation with no scheduling or drafts.",
+        },
+        {
           name: "menuOpen",
           type: "boolean",
           description: "Whether the send options are open, controlled.",

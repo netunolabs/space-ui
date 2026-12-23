@@ -2,10 +2,13 @@
 
 import * as React from "react"
 
-import { type DateInput, formatDuration } from "./chat-format"
+import { useKitText } from "@/components/ui/kit-text"
+
+import type { DateInput } from "./chat-format"
 import { Duration } from "./chat-time"
+import { chatTimeText } from "./chat-time.text"
 import {
-  STATUS_WORDS,
+  useStatusWord,
   WorkRowDuration,
   WorkRowLines,
   WorkRowNested,
@@ -14,6 +17,7 @@ import {
   WorkRowVerb,
 } from "./work-row"
 import { hasContent } from "./work-row.parts"
+import { workRowText } from "./work-row.text"
 
 /* The root attributes (id, data-*, aria-*), passed on to WorkRowRoot. */
 type WorkRootAttrs = Omit<React.ComponentProps<"div">, "ref" | "title">
@@ -101,12 +105,13 @@ const shown = (duration?: number): duration is number =>
 
 /* The time inside the finished verb: "Thought for 4 s", "Worked for 1 min 28 s". */
 function SpentVerb({ verb, running, duration }: SpentVerbProps) {
+  const words = useKitText(workRowText)
   return (
     <WorkRowVerb>
       {running ? verb.running : verb.done}
       {!running && shown(duration) && (
         <>
-          {" for "}
+          {` ${words.spent} `}
           <Duration seconds={duration} />
         </>
       )}
@@ -115,10 +120,12 @@ function SpentVerb({ verb, running, duration }: SpentVerbProps) {
 }
 
 /* The same text in full, for the `title`: "Thought for 4 seconds". */
-function spentTitle({ verb, running, duration }: SpentVerbProps) {
+function useSpentTitle({ verb, running, duration }: SpentVerbProps) {
+  const words = useKitText(workRowText)
+  const formats = useKitText(chatTimeText)
   if (running) return verb.running.replace(/…$/, "")
   return shown(duration)
-    ? `${verb.done} for ${formatDuration(duration, { style: "long" })}`
+    ? `${verb.done} ${words.spent} ${formats.duration(duration, { style: "long" })}`
     : verb.done
 }
 
@@ -134,7 +141,8 @@ type WorkMetaProps = {
 /* The end of the header: the time (runs while the row runs) and the status word. */
 function WorkMeta({ status, duration, startedAt, now, word }: WorkMetaProps) {
   const running = status === "running"
-  const text = word ?? STATUS_WORDS[status]
+  const statusWord = useStatusWord(status)
+  const text = word ?? statusWord
   return (
     <>
       <WorkRowDuration
@@ -173,8 +181,8 @@ export type {
 export {
   hasContent,
   SpentVerb,
-  spentTitle,
   useKeepFocus,
+  useSpentTitle,
   useWorkOpen,
   WorkMeta,
   WorkReason,

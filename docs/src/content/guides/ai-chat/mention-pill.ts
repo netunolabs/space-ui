@@ -54,7 +54,8 @@ export const guide: Guide = {
             },
             {
               name: "person",
-              description: "Someone on the team, with their initial.",
+              description:
+                "Someone on the team, with their initial or what `leading` draws.",
             },
             {
               name: "conversation",
@@ -91,6 +92,12 @@ export const guide: Guide = {
           name: "hue",
           type: '"uranus" | "tide" | "nebula" | "saturn" | "aurora" | "mars"',
           description: "For an agent: the color of its avatar.",
+        },
+        {
+          name: "leading",
+          type: "ReactNode",
+          description:
+            "Drawn in place of the glyph, such as the person's face at 14px.",
         },
         {
           name: "href",

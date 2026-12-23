@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-tile",
+  "title": "Icon Tile",
+  "dependencies": [
+    "class-variance-authority",
+    "cn"
+  ],
+  "registryDependencies": [
+    "@space-ui/setup"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/icon-tile.tsx",
+      "content": "import { cva } from \"class-variance-authority\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\ntype IconTileHue =\n  | \"graphite\"\n  | \"uranus\"\n  | \"tide\"\n  | \"nebula\"\n  | \"saturn\"\n  | \"aurora\"\n  | \"mars\"\n\ntype IconTileSize = \"sm\" | \"md\" | \"lg\"\n\nconst iconTileVariants = cva(\n  \"inline-grid shrink-0 place-items-center bg-[color-mix(in_oklab,var(--icon-tile)_16%,var(--background))] text-[color-mix(in_oklab,var(--icon-tile)_82%,var(--foreground))]\",\n  {\n    variants: {\n      size: {\n        sm: \"size-5 rounded-[6px] text-[11px] [&>svg]:size-3.5\",\n        md: \"size-9 rounded-lg text-lg [&>svg]:size-5\",\n        lg: \"size-12 rounded-xl text-2xl [&>svg]:size-6.5\",\n      },\n    },\n  },\n)\n\ntype IconTileProps = React.ComponentProps<\"span\"> & {\n  hue?: IconTileHue\n  /** 20px beside a name, 36px in a row or card, 48px at the top of a page. */\n  size?: IconTileSize\n  /** An icon, which takes the size and the color of the tile, or an emoji. */\n  children?: React.ReactNode\n}\n\n/* Graphite is nearly black, so it takes the icon gray, which changes with the theme. */\nconst hueVar = (hue: IconTileHue) =>\n  hue === \"graphite\" ? \"var(--icon)\" : `var(--${hue})`\n\n/* Decorative: the name of the thing it stands for is always beside it. */\nfunction IconTile({\n  hue = \"graphite\",\n  size = \"sm\",\n  className,\n  style,\n  ...props\n}: IconTileProps) {\n  return (\n    <span\n      data-slot=\"icon-tile\"\n      data-hue={hue}\n      aria-hidden=\"true\"\n      className={cn(iconTileVariants({ size }), className)}\n      style={{ \"--icon-tile\": hueVar(hue), ...style } as React.CSSProperties}\n      {...props}\n    />\n  )\n}\n\nexport type { IconTileHue, IconTileProps, IconTileSize }\nexport { IconTile }\n",
+      "type": "registry:ui",
+      "target": "@ui/icon-tile.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
