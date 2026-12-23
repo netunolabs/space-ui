@@ -199,7 +199,8 @@ export const layout: ChatEntry[] = [
     states: [
       "with sections",
       "with a profile",
-      "following the end, with a footer",
+      "following the last item as content arrives",
+      "with a footer",
       "in a side panel",
       "without a close button",
     ],

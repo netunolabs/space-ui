@@ -13,6 +13,8 @@ const mentionPillText = defineText({
   paused: "paused",
   ended: "ended",
   removed: "No longer exists",
+  /* Read by screen readers after the name, in parentheses. */
+  removedNote: "no longer exists",
 })
 
 export { mentionPillText }

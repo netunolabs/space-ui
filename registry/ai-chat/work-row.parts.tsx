@@ -91,6 +91,7 @@ const WorkRowNote = textPart(
 
 type WorkRowStatus = "running" | "done" | "error" | "stopped" | "waiting"
 
+/* Only the English defaults; `useStatusWord` gives the words of the app. */
 const STATUS_WORDS: Partial<Record<WorkRowStatus, string>> = {
   error: workRowText.defaults.error,
   stopped: workRowText.defaults.stopped,

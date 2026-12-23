@@ -13,6 +13,7 @@ type ReferenceCardProps = {
   status?: React.ReactNode
   /** A button on the right. Without it, the whole card opens with `onOpen`. */
   action?: React.ReactNode
+  /** Opens the item from anywhere on the card. It has no effect with an `action`. */
   onOpen?: () => void
   className?: string
 }

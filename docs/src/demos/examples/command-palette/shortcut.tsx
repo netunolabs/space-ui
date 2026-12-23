@@ -18,6 +18,7 @@ export default function CommandPaletteShortcut() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat) return
       if (event.key !== "j" || !(event.metaKey || event.ctrlKey)) return
       event.preventDefault()
       setOpen((now) => !now)

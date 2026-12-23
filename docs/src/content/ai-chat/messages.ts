@@ -303,7 +303,7 @@ export const messages: ChatEntry[] = [
     name: "Reaction bar",
     imports: ["ReactionBar"],
     registry: "reaction-bar",
-    priority: "later",
+    priority: "important",
     description:
       "The emojis people reacted with below a message, with the count. A click adds the person's own or takes it back.",
     states: [

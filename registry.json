@@ -3202,10 +3202,16 @@
         "@space-ui/chat-format",
         "@space-ui/chat-prose",
         "@space-ui/detail-box",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/work-row"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/reasoning-row.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/reasoning-row.text.ts"
+        },
         {
           "path": "registry/ai-chat/reasoning-row.tsx",
           "type": "registry:ui",
@@ -3722,10 +3728,16 @@
         "@space-ui/chat-format",
         "@space-ui/chat-hooks",
         "@space-ui/detail-box",
+        "@space-ui/kit-text",
         "@space-ui/setup",
         "@space-ui/work-row"
       ],
       "files": [
+        {
+          "path": "registry/ai-chat/turn-summary.text.ts",
+          "type": "registry:lib",
+          "target": "@ui/ai-chat/turn-summary.text.ts"
+        },
         {
           "path": "registry/ai-chat/turn-summary.tsx",
           "type": "registry:ui",

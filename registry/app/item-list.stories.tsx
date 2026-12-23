@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { IconCheck } from "@tabler/icons-react"
+import type * as React from "react"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 
 import { AgentAvatar } from "@/components/ui/ai-chat/agent-avatar"
@@ -119,5 +120,52 @@ export const Static: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.queryByRole("link")).toBeNull()
     await expect(canvas.queryByRole("button")).toBeNull()
+  },
+}
+
+/* Like a router's: it calls `onClick` and changes the page by itself. */
+function Link({
+  to,
+  onClick,
+  children,
+  ...props
+}: React.ComponentProps<"a"> & { to: string }) {
+  return (
+    <a
+      {...props}
+      href={to}
+      data-router=""
+      onClick={(event) => {
+        onClick?.(event)
+        event.preventDefault()
+      }}
+    >
+      {children}
+    </a>
+  )
+}
+
+/* The router's link takes the place of the `<a>`, and `onOpen` runs once. */
+export const RouterLink: Story = {
+  name: "With the router's link",
+  args: { title: undefined, "aria-label": "Messages" },
+  render: (args) => (
+    <ItemList {...args}>
+      <ItemRow
+        title="Ana Ribeiro"
+        detail="Can we move the launch to Thursday?"
+        render={<Link to="/ana" />}
+        onOpen={open}
+      />
+    </ItemList>
+  ),
+  play: async ({ canvasElement }) => {
+    open.mockClear()
+    const link = within(canvasElement).getByRole("link", {
+      name: "Ana Ribeiro",
+    })
+    await expect(link).toHaveAttribute("data-router")
+    await userEvent.click(link)
+    await expect(open).toHaveBeenCalledOnce()
   },
 }

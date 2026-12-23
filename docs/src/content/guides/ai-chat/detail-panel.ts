@@ -48,7 +48,7 @@ export const guide: Guide = {
           name: "onClose",
           type: "() => void",
           description:
-            "Runs on the close button. Without it, the button closes the `SidePanelLayout` around; without one, there is no button.",
+            "Runs on the close button. Without it, the button closes the surrounding `SidePanelLayout`; with neither, there is no button.",
         },
       ],
     },

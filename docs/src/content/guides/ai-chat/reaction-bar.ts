@@ -20,7 +20,7 @@ export const guide: Guide = {
           type: "Reaction[]",
           required: true,
           description:
-            "The reactions, as `{ emoji, count, mine }`. `mine` marks the ones the person gave.",
+            "The reactions, as `{ emoji, count, mine }`. One per emoji. `mine` marks the ones the person gave.",
         },
         {
           name: "onToggle",

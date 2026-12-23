@@ -51,9 +51,11 @@ function EmojiGrid({
   onPick: (emoji: string) => void
 }) {
   const [active, setActive] = React.useState(0)
+  /* A shorter list can leave `active` past the end, and the grid out of the Tab order. */
+  const current = Math.min(active, emojis.length - 1)
   const grid = React.useRef<HTMLDivElement>(null)
   const onKeyDown = (event: React.KeyboardEvent) => {
-    const next = nextIndex(event.key, active, columns, emojis.length - 1)
+    const next = nextIndex(event.key, current, columns, emojis.length - 1)
     if (next === undefined) return
     event.preventDefault()
     grid.current?.querySelectorAll("button")[next]?.focus()
@@ -73,7 +75,7 @@ function EmojiGrid({
           type="button"
           aria-label={name}
           title={name}
-          tabIndex={index === active ? 0 : -1}
+          tabIndex={index === current ? 0 : -1}
           onFocus={() => setActive(index)}
           onClick={() => onPick(emoji)}
           className="grid size-8 cursor-pointer place-items-center rounded-lg text-base leading-none outline-none hover:bg-state-active focus-visible:ring-2 focus-visible:ring-ring"

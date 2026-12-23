@@ -30,13 +30,23 @@ type KitTextProviderProps = {
   children?: React.ReactNode
 }
 
+/* An explicit `undefined` would leave the component with no text. */
+const defined = (values: object) =>
+  Object.fromEntries(
+    Object.entries(values).filter(([, value]) => value !== undefined),
+  )
+
 /* Nested, each provider adds to the ones around it. */
 function KitTextProvider({ texts, children }: KitTextProviderProps) {
   const outer = React.useContext(KitTextContext)
   const value = React.useMemo(() => {
     const merged = new Map(outer)
     for (const { text, values } of texts)
-      merged.set(text, { ...text.defaults, ...merged.get(text), ...values })
+      merged.set(text, {
+        ...text.defaults,
+        ...merged.get(text),
+        ...defined(values),
+      })
     return merged
   }, [outer, texts])
   return <KitTextContext value={value}>{children}</KitTextContext>

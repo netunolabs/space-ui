@@ -81,7 +81,7 @@ function spokenState(
   words: Words,
   removed?: boolean,
 ) {
-  if (removed) return ` (${words.removed.toLocaleLowerCase()})`
+  if (removed) return ` (${words.removedNote})`
   return kind === "campaign" && status ? ` · ${words[status]}` : ""
 }
 

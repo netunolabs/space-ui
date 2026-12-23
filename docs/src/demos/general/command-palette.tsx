@@ -10,13 +10,13 @@ const groups = [
     label: "Conversations",
     items: [
       {
-        value: "ana",
+        value: "Ana Ribeiro",
         label: "Ana Ribeiro",
         hint: "Design",
         icon: <IconMessage />,
       },
       {
-        value: "holiday",
+        value: "Holiday campaign",
         label: "Holiday campaign",
         hint: "4 people",
         icon: <IconMessage />,
@@ -28,7 +28,7 @@ const groups = [
     label: "Files",
     items: [
       {
-        value: "guide",
+        value: "Brand guide.pdf",
         label: "Brand guide.pdf",
         hint: "Brand",
         icon: <IconFile />,

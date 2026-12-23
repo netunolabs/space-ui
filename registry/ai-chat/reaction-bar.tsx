@@ -16,6 +16,7 @@ type Reaction = {
 }
 
 type ReactionBarProps = Omit<React.ComponentProps<"div">, "onToggle"> & {
+  /** One per emoji. */
   items: readonly Reaction[]
   /** A click adds the person's own reaction or takes it back; the app changes the count. */
   onToggle: (emoji: string) => void

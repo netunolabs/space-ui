@@ -84,6 +84,23 @@ function Photo({ image, children }: { image: string; children: string }) {
   )
 }
 
+function Content({
+  name,
+  image,
+  face,
+}: Pick<PersonAvatarProps, "name" | "image" | "face">) {
+  if (face)
+    return (
+      <span
+        data-slot="person-avatar-face"
+        className="flex size-full overflow-hidden *:size-full!"
+      >
+        {face}
+      </span>
+    )
+  return image ? <Photo image={image}>{name}</Photo> : name
+}
+
 /* Decorative like the agent avatar: the person's name is always next to it. */
 function PersonAvatar({
   name,
@@ -115,18 +132,7 @@ function PersonAvatar({
       style={colored ? { ...agentHueStyle(hue ?? "uranus"), ...style } : style}
       {...props}
     >
-      {face ? (
-        <span
-          data-slot="person-avatar-face"
-          className="flex size-full overflow-hidden *:size-full!"
-        >
-          {face}
-        </span>
-      ) : image ? (
-        <Photo image={image}>{letters}</Photo>
-      ) : (
-        letters
-      )}
+      <Content name={letters} image={image} face={face} />
     </span>
   )
 }
