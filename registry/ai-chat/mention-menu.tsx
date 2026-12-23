@@ -78,30 +78,12 @@ const NO_ITEMS: MentionItem[] = []
 const NO_GROUPS: MentionGroup[] = []
 const RETRY = "__mention-menu-retry"
 
-/* ui-sdk always adds a space after the name; with one already at the cursor, there would be two (vercel-labs/ui#2278). */
-const spacedInsert =
-  (
-    field: () => Element | null | undefined,
-  ): NonNullable<TriggerDefinition["insert"]> =>
-  (item, { match }) => {
-    const node = field()
-    const next =
-      node instanceof HTMLTextAreaElement || node instanceof HTMLInputElement
-        ? node.value.charAt(match.end)
-        : ""
-    return `${match.trigger}${item.label}${/\s/.test(next) ? "" : " "}`
-  }
-
 /* Without `commands`, the slash stays as text: opening would show only the mentions hint. */
-function useTriggers(editor: TextEditorAdapter | undefined, slash: boolean) {
-  return React.useMemo(() => {
-    const insert = editor?.tokens
-      ? undefined
-      : spacedInsert(() => editor?.element ?? document.activeElement)
-    const mention = { char: "@", filter: false as const, spaces: 2, insert }
-    if (!slash) return [mention]
-    return [mention, { char: "/", boundary: "start" as const, insert }]
-  }, [editor, slash])
+function useTriggers(slash: boolean) {
+  return React.useMemo<TriggerDefinition[]>(() => {
+    const mention = { char: "@", filter: false as const, spaces: 2 }
+    return slash ? [mention, { char: "/", boundary: "start" }] : [mention]
+  }, [slash])
 }
 
 const stateClass =
@@ -302,7 +284,7 @@ function MentionMenu({
   /* The `status` belongs to the @ search: the / commands are local and don't inherit the error or the wait. */
   const [trigger, setTrigger] = React.useState<string | null>(null)
   const search = trigger === "/" ? "idle" : status
-  const triggers = useTriggers(editor, commands.length > 0)
+  const triggers = useTriggers(commands.length > 0)
   /* Choosing an option always closes the menu: after the retry, it reopens on the same search. */
   const retry = onRetry
     ? () => {

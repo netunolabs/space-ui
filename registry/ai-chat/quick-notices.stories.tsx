@@ -714,6 +714,26 @@ export const SharedShortcut: Story = {
   },
 }
 
+/* With nothing focused, F6 still reaches the newest toast, and a second F6 leaves the stack instead of holding the focus. */
+export const ShortcutFromPage: Story = {
+  name: "F6 with nothing focused",
+  render: (args) => <TwoRegionsDemo {...args} />,
+  play: async () => {
+    kitToasts.dismiss()
+    chatNotices.dismiss()
+    chatNotices.warning(EXPIRING)
+    await waitFor(() => expect(toastOf(EXPIRING)).toBeVisible())
+    await userEvent.click(document.body)
+    await expect(document.body).toHaveFocus()
+    await userEvent.keyboard("{F6}")
+    await focusIn(EXPIRING)
+    await userEvent.keyboard("{F6}")
+    await waitFor(() => expect(document.body).toHaveFocus())
+    await expect(toastOf(EXPIRING)).toBeVisible()
+    chatNotices.dismiss()
+  },
+}
+
 function CenterFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-[480px] w-[600px] max-w-full">

@@ -319,7 +319,7 @@ export const Vertical: Story = {
   },
 }
 
-/* Without `aria-label`, each slide is called "N of M" and the name follows when a slide is replaced or removed. */
+/* Without `aria-label`, each slide is called "N of M" and the name follows when a slide is replaced, removed or moved. */
 export const DefaultNames: Story = {
   render: function DefaultNames() {
     const [order, setOrder] = React.useState(photos)
@@ -369,6 +369,13 @@ export const DefaultNames: Story = {
           >
             Remove the first one
           </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setOrder((list) => [...list].reverse())}
+          >
+            Reverse the order
+          </Button>
         </div>
       </div>
     )
@@ -402,6 +409,29 @@ export const DefaultNames: Story = {
     await waitFor(() => expect(slideNames(canvasElement)).toEqual(expected(3)))
     await new Promise((resolve) => requestAnimationFrame(resolve))
     await expect(slideNames(canvasElement)).toEqual(expected(3))
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Reverse the order" }),
+    )
+    await waitFor(() => expect(slideNames(canvasElement)).toEqual(expected(3)))
+    await waitFor(() => {
+      const viewport = canvasElement.querySelector(
+        "[data-slot=carousel-viewport]",
+      )
+      const slides = [
+        ...canvasElement.querySelectorAll<HTMLElement>(
+          "[data-slot=carousel-item]",
+        ),
+      ]
+      const left = viewport?.getBoundingClientRect().left ?? Number.NaN
+      const shown = slides.findIndex(
+        (slide) => Math.abs(slide.getBoundingClientRect().left - left) < 2,
+      )
+      expect(shown).toBeGreaterThanOrEqual(0)
+      expect(activeSlide(canvasElement)).toBe(shown)
+      expect(slides.map((slide) => slide.inert)).toEqual(
+        slides.map((_, index) => index !== shown),
+      )
+    })
   },
 }
 

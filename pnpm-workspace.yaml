@@ -19,8 +19,8 @@ catalog:
   "@types/node": 24.19.2
   "@fontsource-variable/geist": 5.3.0
   # The registry's setup item declares these exact versions; the kit and the docs use the same ones.
-  "@ui-sdk/core": 0.1.0-beta.24
-  "@ui-sdk/react": 0.1.0-beta.24
+  "@ui-sdk/core": 0.1.0-beta.26
+  "@ui-sdk/react": 0.1.0-beta.26
   class-variance-authority: 0.7.1
   cn: 0.5.2
 

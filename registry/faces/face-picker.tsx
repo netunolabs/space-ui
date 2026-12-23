@@ -1,5 +1,6 @@
 "use client"
 
+import { useFieldControl } from "@ui-sdk/react/field"
 import { cn } from "cn"
 import * as React from "react"
 
@@ -166,10 +167,12 @@ function FacePicker({
   className,
   ...props
 }: FacePickerProps) {
+  /* An `aria-label` wins over the label of the Field around it: the default name stays out there. */
+  const inField = useFieldControl() !== null
   return (
     <RadioGroup<FaceStyle>
       data-slot="face-picker"
-      aria-label={getLabel("style")}
+      aria-label={inField ? undefined : getLabel("style")}
       value={value.style}
       onValueChange={(style) =>
         style &&
