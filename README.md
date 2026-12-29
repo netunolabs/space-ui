@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://spaceui.xyz">
+  <a href="https://spaceui.netuno.ai">
     <img src=".github/assets/cover.webp" alt="SPACE UI, UI components for the AI age. A chat where an agent shows the results of a campaign and asks for approval to activate an ad." width="100%">
   </a>
 </p>
@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://spaceui.xyz/demo">Demo</a> ·
-  <a href="https://spaceui.xyz/components">Components</a> ·
-  <a href="https://spaceui.xyz/introduction">Docs</a>
+  <a href="https://spaceui.netuno.ai/demo">Demo</a> ·
+  <a href="https://spaceui.netuno.ai/components">Components</a> ·
+  <a href="https://spaceui.netuno.ai/introduction">Docs</a>
 </p>
 
 ## Use with AI
@@ -21,7 +21,7 @@ Paste this into Claude Code, Cursor or any other coding agent:
 
 ```text
 Set up space-ui in this app by following
-https://spaceui.xyz/llms.txt
+https://spaceui.netuno.ai/llms.txt
 Then build a chat screen with its components.
 ```
 
@@ -49,7 +49,7 @@ npx shadcn@latest add @space-ui/setup
 npx shadcn@latest add @space-ui/button
 ```
 
-**3.** Follow the [quick start](https://spaceui.xyz/quick-start) to connect the styles.
+**3.** Follow the [quick start](https://spaceui.netuno.ai/quick-start) to connect the styles.
 
 ## Contributing
 
